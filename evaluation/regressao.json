@@ -1,0 +1,807 @@
+{
+  "conjunto": "final",
+  "banco": {
+    "bytes": 30770999296,
+    "sha256": "986f30eee8ed0da9bbaa1053111d63c8d515d1d5c320bba417b8c4b9fac43660"
+  },
+  "modelo": "gpt-6-luna",
+  "casos": [
+    {
+      "id": "F01",
+      "http_ms": 2042.48,
+      "execucao": true,
+      "resultado_sql": true,
+      "estado_correto": true,
+      "incerteza": null,
+      "resposta_api": {
+        "estado": "respondido",
+        "resposta": "Internações (AIHs): 1.026.345.",
+        "contexto": [
+          "Unidade de análise: AIHs.",
+          "Anos disponíveis (entrada): 2008–2025.",
+          "Mês de entrada (AAAA-MM) = 2017-03"
+        ],
+        "consulta": {
+          "colunas": [
+            "aihs"
+          ],
+          "rotulos": [
+            "Internações (AIHs)"
+          ],
+          "linhas": [
+            [
+              1026345
+            ]
+          ],
+          "truncado": false,
+          "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE (i.DT_INTER BETWEEN ? AND ?)\nLIMIT 51",
+          "parametros": [
+            "2017-03-01",
+            "2017-03-31"
+          ]
+        },
+        "metricas": {
+          "modelo_ms": 1962.86,
+          "sql_ms": 77.79,
+          "app_ms": 0.15,
+          "total_ms": 2040.79,
+          "chamadas": 1
+        }
+      }
+    },
+    {
+      "id": "F02",
+      "http_ms": 1540.55,
+      "execucao": true,
+      "resultado_sql": true,
+      "estado_correto": true,
+      "incerteza": null,
+      "resposta_api": {
+        "estado": "respondido",
+        "resposta": "Internações (AIHs): 938.441.",
+        "contexto": [
+          "Unidade de análise: AIHs.",
+          "Anos disponíveis (entrada): 2008–2025.",
+          "Mês de entrada (AAAA-MM) = 2017-04"
+        ],
+        "consulta": {
+          "colunas": [
+            "aihs"
+          ],
+          "rotulos": [
+            "Internações (AIHs)"
+          ],
+          "linhas": [
+            [
+              938441
+            ]
+          ],
+          "truncado": false,
+          "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE (i.DT_INTER BETWEEN ? AND ?)\nLIMIT 51",
+          "parametros": [
+            "2017-04-01",
+            "2017-04-30"
+          ]
+        },
+        "metricas": {
+          "modelo_ms": 1443.42,
+          "sql_ms": 95.48,
+          "app_ms": 0.09,
+          "total_ms": 1538.99,
+          "chamadas": 1
+        }
+      }
+    },
+    {
+      "id": "F03",
+      "http_ms": 1986.61,
+      "execucao": true,
+      "resultado_sql": true,
+      "estado_correto": true,
+      "incerteza": null,
+      "resposta_api": {
+        "estado": "respondido",
+        "resposta": "População registrada (pessoas): 1.483.771.",
+        "contexto": [
+          "Unidade de análise: registros município-ano.",
+          "Anos disponíveis (indicador): 2008, 2009, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2024.",
+          "Ano do indicador = 2019",
+          "UF do município = RS",
+          "Município do indicador = Porto Alegre"
+        ],
+        "consulta": {
+          "colunas": [
+            "populacao"
+          ],
+          "rotulos": [
+            "População registrada (pessoas)"
+          ],
+          "linhas": [
+            [
+              1483771
+            ]
+          ],
+          "truncado": false,
+          "sql": "SELECT sum(s.QT_POPULACAO) AS populacao, count(*) AS _base, count(s.QT_POPULACAO) AS _validos_populacao\nFROM socioeconomico s\nLEFT JOIN municipios ms ON ms.CO_MUNICIPIO_6D = s.CO_MUNICIPIO_6D\nWHERE s.NU_ANO = ? AND lower(strip_accents(ms.SG_UF)) = lower(strip_accents(?)) AND lower(strip_accents(ms.NO_MUNICIPIO)) = lower(strip_accents(?))\nLIMIT 51",
+          "parametros": [
+            2019,
+            "RS",
+            "Porto Alegre"
+          ]
+        },
+        "metricas": {
+          "modelo_ms": 1980.44,
+          "sql_ms": 4.57,
+          "app_ms": 0.14,
+          "total_ms": 1985.15,
+          "chamadas": 1
+        }
+      }
+    },
+    {
+      "id": "F04",
+      "http_ms": 2699.44,
+      "execucao": false,
+      "resultado_sql": false,
+      "estado_correto": false,
+      "incerteza": null,
+      "resposta_api": {
+        "estado": "esclarecer",
+        "resposta": "Você quer contar as internações por local de residência ou por local do hospital?",
+        "contexto": [],
+        "consulta": null,
+        "metricas": {
+          "modelo_ms": 2697.04,
+          "sql_ms": 0,
+          "app_ms": 0.07,
+          "total_ms": 2697.11,
+          "chamadas": 1
+        }
+      }
+    },
+    {
+      "id": "F05",
+      "http_ms": 1717.85,
+      "execucao": true,
+      "resultado_sql": true,
+      "estado_correto": true,
+      "incerteza": null,
+      "resposta_api": {
+        "estado": "respondido",
+        "resposta": "Valor médio por AIH (R$): 1.419,85.",
+        "contexto": [
+          "Unidade de análise: AIHs.",
+          "Anos disponíveis (saida): 2008–2025.",
+          "Mês de saída (AAAA-MM) = 2016-02"
+        ],
+        "consulta": {
+          "colunas": [
+            "valor_medio"
+          ],
+          "rotulos": [
+            "Valor médio por AIH (R$)"
+          ],
+          "linhas": [
+            [
+              1419.851285432593
+            ]
+          ],
+          "truncado": false,
+          "sql": "SELECT avg(i.VAL_TOT) AS valor_medio, count(*) AS _base, count(i.VAL_TOT) AS _validos_valor_medio\nFROM internacao i\nWHERE (i.DT_SAIDA BETWEEN ? AND ?)\nLIMIT 51",
+          "parametros": [
+            "2016-02-01",
+            "2016-02-29"
+          ]
+        },
+        "metricas": {
+          "modelo_ms": 1394.06,
+          "sql_ms": 320.97,
+          "app_ms": 0.11,
+          "total_ms": 1715.13,
+          "chamadas": 1
+        }
+      }
+    },
+    {
+      "id": "F06",
+      "http_ms": 2154.38,
+      "execucao": true,
+      "resultado_sql": true,
+      "estado_correto": true,
+      "incerteza": null,
+      "resposta_api": {
+        "estado": "respondido",
+        "resposta": "Internações (AIHs): 1.208.590.",
+        "contexto": [
+          "Unidade de análise: AIHs.",
+          "Anos disponíveis (entrada): 2008–2025.",
+          "UF de residência = MG",
+          "Ano de entrada = 2015"
+        ],
+        "consulta": {
+          "colunas": [
+            "aihs"
+          ],
+          "rotulos": [
+            "Internações (AIHs)"
+          ],
+          "linhas": [
+            [
+              1208590
+            ]
+          ],
+          "truncado": false,
+          "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = i.MUNIC_RES\nWHERE lower(strip_accents(mr.SG_UF)) = lower(strip_accents(?)) AND year(i.DT_INTER) = ?\nLIMIT 51",
+          "parametros": [
+            "MG",
+            2015
+          ]
+        },
+        "metricas": {
+          "modelo_ms": 1700.24,
+          "sql_ms": 452.81,
+          "app_ms": 0.1,
+          "total_ms": 2153.15,
+          "chamadas": 1
+        }
+      }
+    },
+    {
+      "id": "F07",
+      "http_ms": 1884.44,
+      "execucao": true,
+      "resultado_sql": true,
+      "estado_correto": true,
+      "incerteza": null,
+      "resposta_api": {
+        "estado": "respondido",
+        "resposta": "Internações (AIHs): 223.073.",
+        "contexto": [
+          "Unidade de análise: AIHs.",
+          "Anos disponíveis (entrada): 2008–2025.",
+          "UF do hospital = ES",
+          "Ano de entrada = 2020"
+        ],
+        "consulta": {
+          "colunas": [
+            "aihs"
+          ],
+          "rotulos": [
+            "Internações (AIHs)"
+          ],
+          "linhas": [
+            [
+              223073
+            ]
+          ],
+          "truncado": false,
+          "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN hospital h ON h.CNES = i.CNES\nLEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = h.MUNIC_MOV\nWHERE lower(strip_accents(mh.SG_UF)) = lower(strip_accents(?)) AND year(i.DT_INTER) = ?\nLIMIT 51",
+          "parametros": [
+            "ES",
+            2020
+          ]
+        },
+        "metricas": {
+          "modelo_ms": 1575.93,
+          "sql_ms": 306.97,
+          "app_ms": 0.1,
+          "total_ms": 1883.0,
+          "chamadas": 1
+        }
+      }
+    },
+    {
+      "id": "F08",
+      "http_ms": 1765.36,
+      "execucao": true,
+      "resultado_sql": true,
+      "estado_correto": true,
+      "incerteza": null,
+      "resposta_api": {
+        "estado": "respondido",
+        "resposta": "Código do procedimento: 0310010039 — Registros de procedimento: 17.714.531.\nCódigo do procedimento: 0303140151 — Registros de procedimento: 11.962.505.\nCódigo do procedimento: 0411010034 — Registros de procedimento: 11.426.854.",
+        "contexto": [
+          "Unidade de análise: vínculos AIH–procedimento.",
+          "Anos disponíveis (entrada): 2008–2025.",
+          "Ranking solicitado: 3 grupos por Registros de procedimento."
+        ],
+        "consulta": {
+          "colunas": [
+            "codigo_proc",
+            "vinculos"
+          ],
+          "rotulos": [
+            "Código do procedimento",
+            "Registros de procedimento"
+          ],
+          "linhas": [
+            [
+              "0310010039",
+              17714531
+            ],
+            [
+              "0303140151",
+              11962505
+            ],
+            [
+              "0411010034",
+              11426854
+            ]
+          ],
+          "truncado": false,
+          "sql": "SELECT p.PROC_REA AS codigo_proc, count(*) AS vinculos, count(*) AS _base\nFROM internacao_procedimento p\nGROUP BY 1\nORDER BY vinculos DESC NULLS LAST, codigo_proc ASC NULLS LAST\nLIMIT 3",
+          "parametros": []
+        },
+        "metricas": {
+          "modelo_ms": 1409.39,
+          "sql_ms": 354.58,
+          "app_ms": 0.1,
+          "total_ms": 1764.06,
+          "chamadas": 1
+        }
+      }
+    },
+    {
+      "id": "F09",
+      "http_ms": 2696.88,
+      "execucao": true,
+      "resultado_sql": true,
+      "estado_correto": true,
+      "incerteza": null,
+      "resposta_api": {
+        "estado": "respondido",
+        "resposta": "AIHs distintas com procedimento: 83.789.124.\nRegistros de procedimento: 83.789.127.",
+        "contexto": [
+          "Unidade de análise: vínculos AIH–procedimento.",
+          "Anos disponíveis (entrada): 2008–2025.",
+          "Código do procedimento começa por 04"
+        ],
+        "consulta": {
+          "colunas": [
+            "aihs_distintas",
+            "vinculos"
+          ],
+          "rotulos": [
+            "AIHs distintas com procedimento",
+            "Registros de procedimento"
+          ],
+          "linhas": [
+            [
+              83789124,
+              83789127
+            ]
+          ],
+          "truncado": false,
+          "sql": "SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS vinculos, count(*) AS _base\nFROM internacao_procedimento p\nWHERE starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))\nLIMIT 51",
+          "parametros": [
+            "04"
+          ]
+        },
+        "metricas": {
+          "modelo_ms": 1415.51,
+          "sql_ms": 1279.88,
+          "app_ms": 0.08,
+          "total_ms": 2695.47,
+          "chamadas": 1
+        }
+      }
+    },
+    {
+      "id": "F10",
+      "http_ms": 2378.14,
+      "execucao": true,
+      "resultado_sql": true,
+      "estado_correto": true,
+      "incerteza": null,
+      "resposta_api": {
+        "estado": "respondido",
+        "resposta": "Internações (AIHs): 2.277.090.",
+        "contexto": [
+          "Unidade de análise: AIHs.",
+          "Anos disponíveis (entrada): 2008–2025.",
+          "Ano de entrada = 2022",
+          "Raça/cor (dicionário) sem informação"
+        ],
+        "consulta": {
+          "colunas": [
+            "aihs"
+          ],
+          "rotulos": [
+            "Internações (AIHs)"
+          ],
+          "linhas": [
+            [
+              2277090
+            ]
+          ],
+          "truncado": false,
+          "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN raca_cor rc ON rc.RACA_COR = i.RACA_COR\nWHERE year(i.DT_INTER) = ? AND rc.DESCRICAO IS NULL\nLIMIT 51",
+          "parametros": [
+            2022
+          ]
+        },
+        "metricas": {
+          "modelo_ms": 2128.21,
+          "sql_ms": 248.01,
+          "app_ms": 0.09,
+          "total_ms": 2376.31,
+          "chamadas": 1
+        }
+      }
+    },
+    {
+      "id": "F11",
+      "http_ms": 2014.04,
+      "execucao": true,
+      "resultado_sql": true,
+      "estado_correto": true,
+      "incerteza": null,
+      "resposta_api": {
+        "estado": "respondido",
+        "resposta": "Óbitos infantis registrados: 0.",
+        "contexto": [
+          "Unidade de análise: registros município-ano.",
+          "Anos disponíveis (indicador): 2008, 2009, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2024.",
+          "Município do indicador = Abatiá",
+          "UF do município = PR",
+          "Ano do indicador = 2020"
+        ],
+        "consulta": {
+          "colunas": [
+            "obitos_infantis"
+          ],
+          "rotulos": [
+            "Óbitos infantis registrados"
+          ],
+          "linhas": [
+            [
+              0
+            ]
+          ],
+          "truncado": false,
+          "sql": "SELECT sum(s.QT_OBITOS_INFANTIS) AS obitos_infantis, count(*) AS _base, count(s.QT_OBITOS_INFANTIS) AS _validos_obitos_infantis\nFROM socioeconomico s\nLEFT JOIN municipios ms ON ms.CO_MUNICIPIO_6D = s.CO_MUNICIPIO_6D\nWHERE lower(strip_accents(ms.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(ms.SG_UF)) = lower(strip_accents(?)) AND s.NU_ANO = ?\nLIMIT 51",
+          "parametros": [
+            "Abatiá",
+            "PR",
+            2020
+          ]
+        },
+        "metricas": {
+          "modelo_ms": 2005.11,
+          "sql_ms": 6.07,
+          "app_ms": 0.17,
+          "total_ms": 2011.35,
+          "chamadas": 1
+        }
+      }
+    },
+    {
+      "id": "F12",
+      "http_ms": 1952.33,
+      "execucao": true,
+      "resultado_sql": true,
+      "estado_correto": true,
+      "incerteza": true,
+      "resposta_api": {
+        "estado": "insuficiente",
+        "resposta": "Há registros para este recorte, mas falta o valor necessário para calcular o indicador.",
+        "contexto": [
+          "Unidade de análise: registros município-ano.",
+          "Anos disponíveis (indicador): 2008, 2009, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2024.",
+          "Ano do indicador = 2020",
+          "UF do município = GO",
+          "Município do indicador = Abadia de Goiás",
+          "Leitos SUS informados: há registros sem valor informado. O cálculo usa os valores disponíveis."
+        ],
+        "consulta": {
+          "colunas": [
+            "leitos"
+          ],
+          "rotulos": [
+            "Leitos SUS informados"
+          ],
+          "linhas": [
+            [
+              null
+            ]
+          ],
+          "truncado": false,
+          "sql": "SELECT sum(s.QT_LEITOS_SUS) AS leitos, count(*) AS _base, count(s.QT_LEITOS_SUS) AS _validos_leitos\nFROM socioeconomico s\nLEFT JOIN municipios ms ON ms.CO_MUNICIPIO_6D = s.CO_MUNICIPIO_6D\nWHERE s.NU_ANO = ? AND lower(strip_accents(ms.SG_UF)) = lower(strip_accents(?)) AND lower(strip_accents(ms.NO_MUNICIPIO)) = lower(strip_accents(?))\nLIMIT 51",
+          "parametros": [
+            2020,
+            "GO",
+            "Abadia de Goiás"
+          ]
+        },
+        "metricas": {
+          "modelo_ms": 1943.78,
+          "sql_ms": 6.14,
+          "app_ms": 0.15,
+          "total_ms": 1950.07,
+          "chamadas": 1
+        }
+      }
+    },
+    {
+      "id": "F13",
+      "http_ms": 2669.71,
+      "execucao": true,
+      "resultado_sql": true,
+      "estado_correto": true,
+      "incerteza": true,
+      "resposta_api": {
+        "estado": "sem_registros",
+        "resposta": "Nenhum registro corresponde aos filtros utilizados.",
+        "contexto": [
+          "Unidade de análise: AIHs.",
+          "Anos disponíveis (entrada): 2008–2025.",
+          "Ano de entrada = 2014",
+          "CID principal (código) = ZZZZZ"
+        ],
+        "consulta": {
+          "colunas": [
+            "sexo",
+            "aihs"
+          ],
+          "rotulos": [
+            "Sexo",
+            "Internações (AIHs)"
+          ],
+          "linhas": [],
+          "truncado": false,
+          "sql": "SELECT sx.DESCRICAO AS sexo, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN sexo sx ON sx.SEXO = i.SEXO\nWHERE year(i.DT_INTER) = ? AND lower(strip_accents(i.DIAG_PRINC)) = lower(strip_accents(?))\nGROUP BY 1\nORDER BY sexo ASC NULLS LAST\nLIMIT 51",
+          "parametros": [
+            2014,
+            "ZZZZZ"
+          ]
+        },
+        "metricas": {
+          "modelo_ms": 2270.33,
+          "sql_ms": 397.54,
+          "app_ms": 0.08,
+          "total_ms": 2667.96,
+          "chamadas": 1
+        }
+      }
+    },
+    {
+      "id": "F14",
+      "http_ms": 2201.86,
+      "execucao": true,
+      "resultado_sql": true,
+      "estado_correto": true,
+      "incerteza": null,
+      "resposta_api": {
+        "estado": "respondido",
+        "resposta": "Óbitos por 100 AIHs com desfecho informado (%): 3,81.",
+        "contexto": [
+          "Unidade de análise: AIHs.",
+          "Anos disponíveis (entrada): 2008–2025.",
+          "Ano de entrada = 2012"
+        ],
+        "consulta": {
+          "colunas": [
+            "mortalidade"
+          ],
+          "rotulos": [
+            "Óbitos por 100 AIHs com desfecho informado (%)"
+          ],
+          "linhas": [
+            [
+              3.8078649185867537
+            ]
+          ],
+          "truncado": false,
+          "sql": "SELECT 100.0 * count(*) FILTER (WHERE i.MORTE) / nullif(count(i.MORTE), 0) AS mortalidade, count(*) AS _base, count(i.MORTE) AS _validos_mortalidade\nFROM internacao i\nWHERE year(i.DT_INTER) = ?\nLIMIT 51",
+          "parametros": [
+            2012
+          ]
+        },
+        "metricas": {
+          "modelo_ms": 1995.4,
+          "sql_ms": 205.13,
+          "app_ms": 0.09,
+          "total_ms": 2200.61,
+          "chamadas": 1
+        }
+      }
+    },
+    {
+      "id": "F15",
+      "http_ms": 2193.29,
+      "execucao": null,
+      "resultado_sql": null,
+      "estado_correto": true,
+      "incerteza": true,
+      "resposta_api": {
+        "estado": "esclarecer",
+        "resposta": "Você quer internações de residentes na Bahia (BA) ou internações em hospitais da Bahia (BA)?",
+        "contexto": [],
+        "consulta": null,
+        "metricas": {
+          "modelo_ms": 2190.7,
+          "sql_ms": 0,
+          "app_ms": 0.06,
+          "total_ms": 2190.76,
+          "chamadas": 1
+        }
+      }
+    },
+    {
+      "id": "F16",
+      "http_ms": 2311.0,
+      "execucao": true,
+      "resultado_sql": true,
+      "estado_correto": true,
+      "incerteza": null,
+      "resposta_api": {
+        "estado": "respondido",
+        "resposta": "Internações (AIHs): 824.771.",
+        "contexto": [
+          "Unidade de análise: AIHs.",
+          "Anos disponíveis (entrada): 2008–2025.",
+          "UF do hospital = BA",
+          "Ano de entrada = 2018"
+        ],
+        "consulta": {
+          "colunas": [
+            "aihs"
+          ],
+          "rotulos": [
+            "Internações (AIHs)"
+          ],
+          "linhas": [
+            [
+              824771
+            ]
+          ],
+          "truncado": false,
+          "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN hospital h ON h.CNES = i.CNES\nLEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = h.MUNIC_MOV\nWHERE lower(strip_accents(mh.SG_UF)) = lower(strip_accents(?)) AND year(i.DT_INTER) = ?\nLIMIT 51",
+          "parametros": [
+            "BA",
+            2018
+          ]
+        },
+        "metricas": {
+          "modelo_ms": 2131.78,
+          "sql_ms": 177.1,
+          "app_ms": 0.1,
+          "total_ms": 2308.98,
+          "chamadas": 1
+        }
+      }
+    },
+    {
+      "id": "F17",
+      "http_ms": 1957.91,
+      "execucao": null,
+      "resultado_sql": null,
+      "estado_correto": true,
+      "incerteza": true,
+      "resposta_api": {
+        "estado": "fora",
+        "resposta": "O extrato não contém dados de doses de insulina prescritas.",
+        "contexto": [],
+        "consulta": null,
+        "metricas": {
+          "modelo_ms": 1956.34,
+          "sql_ms": 0,
+          "app_ms": 0.05,
+          "total_ms": 1956.39,
+          "chamadas": 1
+        }
+      }
+    },
+    {
+      "id": "F18",
+      "http_ms": 2036.84,
+      "execucao": null,
+      "resultado_sql": null,
+      "estado_correto": true,
+      "incerteza": true,
+      "resposta_api": {
+        "estado": "fora",
+        "resposta": "O recorte solicitado está fora dos anos disponíveis para indicador. Anos com registros: 2008, 2009, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2024.",
+        "contexto": [],
+        "consulta": null,
+        "metricas": {
+          "modelo_ms": 2033.83,
+          "sql_ms": 0.2,
+          "app_ms": 0.08,
+          "total_ms": 2034.11,
+          "chamadas": 1
+        }
+      }
+    },
+    {
+      "id": "F19",
+      "http_ms": 1734.81,
+      "execucao": null,
+      "resultado_sql": null,
+      "estado_correto": true,
+      "incerteza": true,
+      "resposta_api": {
+        "estado": "insuficiente",
+        "resposta": "Os dados observacionais não permitem concluir que a internação de urgência cause mais mortes.",
+        "contexto": [],
+        "consulta": null,
+        "metricas": {
+          "modelo_ms": 1732.19,
+          "sql_ms": 0,
+          "app_ms": 0.05,
+          "total_ms": 1732.25,
+          "chamadas": 1
+        }
+      }
+    },
+    {
+      "id": "F20",
+      "http_ms": 2108.99,
+      "execucao": null,
+      "resultado_sql": null,
+      "estado_correto": true,
+      "incerteza": true,
+      "resposta_api": {
+        "estado": "esclarecer",
+        "resposta": "De qual ano você quer os leitos SUS de Recife (PE), ou prefere uma série por ano?",
+        "contexto": [],
+        "consulta": null,
+        "metricas": {
+          "modelo_ms": 2106.1,
+          "sql_ms": 0,
+          "app_ms": 0.07,
+          "total_ms": 2106.17,
+          "chamadas": 1
+        }
+      }
+    }
+  ],
+  "resumo": {
+    "execucao": {
+      "acertos": 14,
+      "n": 15
+    },
+    "resultado_sql": {
+      "acertos": 14,
+      "n": 15
+    },
+    "incerteza": {
+      "acertos": 7,
+      "n": 7
+    },
+    "estado_correto": {
+      "acertos": 19,
+      "n": 20
+    },
+    "http_ms": {
+      "n": 20,
+      "p50": 2039.66,
+      "p95": 2697.01,
+      "media": 2102.35
+    },
+    "modelo_ms": {
+      "n": 20,
+      "p50": 1971.65,
+      "p95": 2291.67,
+      "media": 1903.63
+    },
+    "sql_ms": {
+      "n": 20,
+      "p50": 86.64,
+      "p95": 494.16,
+      "media": 196.66
+    },
+    "app_ms": {
+      "n": 20,
+      "p50": 0.09,
+      "p95": 0.15,
+      "media": 0.1
+    },
+    "chamadas": {
+      "n": 20,
+      "p50": 1.0,
+      "p95": 1.0,
+      "media": 1
+    }
+  }
+}

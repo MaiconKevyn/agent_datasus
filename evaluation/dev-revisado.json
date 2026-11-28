@@ -1,0 +1,181 @@
+{
+  "conjunto": "dev",
+  "banco": {
+    "bytes": 30770999296,
+    "sha256": "986f30eee8ed0da9bbaa1053111d63c8d515d1d5c320bba417b8c4b9fac43660"
+  },
+  "modelo": "gpt-6-luna",
+  "casos": [
+    {
+      "id": "D01",
+      "http_ms": 1330.44,
+      "execucao": true,
+      "resultado_sql": true,
+      "estado_correto": true,
+      "incerteza": null,
+      "resposta_api": {
+        "estado": "respondido",
+        "resposta": "Internações (AIHs): 211.824.495.",
+        "contexto": [
+          "Unidade de análise: AIHs.",
+          "Anos disponíveis (entrada): 2008–2025."
+        ],
+        "consulta": {
+          "colunas": [
+            "aihs"
+          ],
+          "rotulos": [
+            "Internações (AIHs)"
+          ],
+          "linhas": [
+            [
+              211824495
+            ]
+          ],
+          "truncado": false,
+          "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLIMIT 51",
+          "parametros": []
+        },
+        "metricas": {
+          "modelo_ms": 1324.86,
+          "sql_ms": 3.3,
+          "app_ms": 0.19,
+          "total_ms": 1328.36,
+          "chamadas": 1
+        }
+      }
+    },
+    {
+      "id": "D02",
+      "http_ms": 1511.76,
+      "execucao": true,
+      "resultado_sql": true,
+      "estado_correto": true,
+      "incerteza": null,
+      "resposta_api": {
+        "estado": "respondido",
+        "resposta": "Permanência média (dias): 4,92.",
+        "contexto": [
+          "Unidade de análise: AIHs.",
+          "Anos disponíveis (entrada): 2008–2025.",
+          "Ano de entrada = 2018"
+        ],
+        "consulta": {
+          "colunas": [
+            "media_dias"
+          ],
+          "rotulos": [
+            "Permanência média (dias)"
+          ],
+          "linhas": [
+            [
+              4.92312067283495
+            ]
+          ],
+          "truncado": false,
+          "sql": "SELECT avg(i.DIAS_PERM) AS media_dias, count(*) AS _base, count(i.DIAS_PERM) AS _validos_media_dias\nFROM internacao i\nWHERE year(i.DT_INTER) = ?\nLIMIT 51",
+          "parametros": [
+            2018
+          ]
+        },
+        "metricas": {
+          "modelo_ms": 1319.75,
+          "sql_ms": 190.44,
+          "app_ms": 0.09,
+          "total_ms": 1510.27,
+          "chamadas": 1
+        }
+      }
+    },
+    {
+      "id": "D03",
+      "http_ms": 2269.78,
+      "execucao": null,
+      "resultado_sql": null,
+      "estado_correto": true,
+      "incerteza": true,
+      "resposta_api": {
+        "estado": "esclarecer",
+        "resposta": "Você quer contar atendimentos como internações (AIHs) ou como vínculos de procedimentos?",
+        "contexto": [],
+        "consulta": null,
+        "metricas": {
+          "modelo_ms": 2267.86,
+          "sql_ms": 0,
+          "app_ms": 0.06,
+          "total_ms": 2267.91,
+          "chamadas": 1
+        }
+      }
+    },
+    {
+      "id": "D04",
+      "http_ms": 1773.0,
+      "execucao": null,
+      "resultado_sql": null,
+      "estado_correto": true,
+      "incerteza": true,
+      "resposta_api": {
+        "estado": "fora",
+        "resposta": "O extrato conta AIHs, não pessoas únicas; não é possível identificar quantas pessoas distintas tiveram internação.",
+        "contexto": [],
+        "consulta": null,
+        "metricas": {
+          "modelo_ms": 1770.28,
+          "sql_ms": 0,
+          "app_ms": 0.08,
+          "total_ms": 1770.36,
+          "chamadas": 1
+        }
+      }
+    }
+  ],
+  "resumo": {
+    "execucao": {
+      "acertos": 2,
+      "n": 2
+    },
+    "resultado_sql": {
+      "acertos": 2,
+      "n": 2
+    },
+    "incerteza": {
+      "acertos": 2,
+      "n": 2
+    },
+    "estado_correto": {
+      "acertos": 4,
+      "n": 4
+    },
+    "http_ms": {
+      "n": 4,
+      "p50": 1642.38,
+      "p95": 2195.26,
+      "media": 1721.25
+    },
+    "modelo_ms": {
+      "n": 4,
+      "p50": 1547.57,
+      "p95": 2193.22,
+      "media": 1670.69
+    },
+    "sql_ms": {
+      "n": 4,
+      "p50": 1.65,
+      "p95": 162.37,
+      "media": 48.44
+    },
+    "app_ms": {
+      "n": 4,
+      "p50": 0.08,
+      "p95": 0.17,
+      "media": 0.1
+    },
+    "chamadas": {
+      "n": 4,
+      "p50": 1.0,
+      "p95": 1.0,
+      "media": 1
+    }
+  }
+}

@@ -1,0 +1,110 @@
+from collections import OrderedDict
+from threading import Lock
+from time import monotonic, perf_counter
+from uuid import uuid4
+
+import duckdb
+from openai import APIError, APITimeoutError, AuthenticationError, NotFoundError, RateLimitError
+from pydantic import ValidationError
+
+from .database import ScopeIssue
+from .plan import InvalidPlan
+from .render import render
+
+
+class ExpiredContext(Exception):
+    pass
+
+
+class Conversation:
+    """Immutable parent turns allow independent follow-ups and concurrent tabs."""
+    def __init__(self):
+        self.turns = OrderedDict()
+        self.lock = Lock()
+
+    def read(self, token):
+        if token is None:
+            return []
+        with self.lock:
+            item = self.turns.get(token)
+            if item is None or monotonic() - item[0] > 3600:
+                raise ExpiredContext
+            return item[1]
+
+    def append(self, history, turn):
+        with self.lock:
+            token = uuid4().hex
+            self.turns[token] = monotonic(), [*history[-2:], turn]
+            while len(self.turns) > 256:
+                self.turns.popitem(last=False)
+            return token
+
+
+class Agent:
+    def __init__(self, planner, db):
+        self.planner, self.db = planner, db
+        self.chat = Conversation()
+
+    def ask(self, question, parent=None):
+        started = perf_counter()
+        history = self.chat.read(parent)
+        model_ms = sql_ms = calls = 0
+        plan = correction = details = None
+        context = []
+        status, answer = "erro", "O plano de consulta não pôde ser validado."
+        try:
+            for attempt in range(2):
+                t = perf_counter()
+                calls += 1
+                try:
+                    plan = self.planner.plan(question, history, correction)
+                finally:
+                    model_ms += (perf_counter() - t) * 1000
+                if plan.acao != "consultar":
+                    if not plan.mensagem.strip():
+                        raise InvalidPlan("Resposta de esclarecimento vazia.")
+                    status, answer = plan.acao, plan.mensagem
+                    break
+                t = perf_counter()
+                try:
+                    result = self.db.execute(plan)
+                except InvalidPlan as exc:
+                    if attempt:
+                        raise
+                    correction = {"plano": plan.model_dump(), "motivo": str(exc)}
+                    continue
+                finally:
+                    sql_ms += (perf_counter() - t) * 1000
+                status, answer, context, details = render(plan, result, self.db.periods)
+                break
+        except ScopeIssue as exc:
+            status, answer = exc.status, exc.message
+        except AuthenticationError:
+            answer = "A OpenAI recusou a credencial configurada em OPENAI_API_KEY."
+        except NotFoundError:
+            answer = "O modelo definido em SQL_MODEL está indisponível para esta credencial."
+        except RateLimitError:
+            answer = "A API da OpenAI atingiu o limite de uso ou de requisições. Tente novamente após verificar a cota."
+        except APITimeoutError:
+            answer = "A API da OpenAI excedeu o tempo de resposta."
+        except APIError as exc:
+            answer = f"Falha na API da OpenAI (HTTP {getattr(exc, 'status_code', None) or 'sem conexão'})."
+        except duckdb.InterruptException:
+            answer = "A consulta excedeu o limite de tempo. Tente um recorte menor."
+        except duckdb.Error:
+            answer = "Falha ao consultar o DuckDB. Verifique a disponibilidade, o esquema e os recursos do banco."
+        except (InvalidPlan, ValidationError, ValueError):
+            answer = "Não foi possível validar o plano analítico retornado pelo modelo."
+        token = parent
+        if status != "erro":
+            turn = {"pergunta": question, "estado": status}
+            if plan and plan.acao == "consultar":
+                turn["plano"] = plan.model_dump(exclude={"mensagem", "acao"})
+            if status in {"esclarecer", "fora", "insuficiente"}:
+                turn["observacao"] = answer
+            token = self.chat.append(history, turn)
+        total = (perf_counter() - started) * 1000
+        return {"estado": status, "resposta": answer, "contexto": context, "consulta": details,
+                "turno": token, "metricas": {"modelo_ms": round(model_ms, 2), "sql_ms": round(sql_ms, 2),
+                "app_ms": round(max(0, total - model_ms - sql_ms), 2), "total_ms": round(total, 2),
+                "chamadas": calls}}

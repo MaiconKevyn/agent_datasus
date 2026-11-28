@@ -1,0 +1,351 @@
+{
+  "conjunto": "reserva",
+  "banco": {
+    "bytes": 30770999296,
+    "sha256": "986f30eee8ed0da9bbaa1053111d63c8d515d1d5c320bba417b8c4b9fac43660"
+  },
+  "modelo": "gpt-6-luna",
+  "casos": [
+    {
+      "id": "R01",
+      "http_ms": 2499.03,
+      "execucao": true,
+      "resultado_sql": true,
+      "estado_correto": true,
+      "incerteza": null,
+      "resposta_api": {
+        "estado": "respondido",
+        "resposta": "AIHs com óbito: 103.786.",
+        "contexto": [
+          "Unidade de análise: AIHs.",
+          "Anos disponíveis (entrada): 2008–2025.",
+          "Mês de entrada (AAAA-MM) ≥ 2013-01",
+          "Mês de entrada (AAAA-MM) ≤ 2013-03"
+        ],
+        "consulta": {
+          "colunas": [
+            "obitos"
+          ],
+          "rotulos": [
+            "AIHs com óbito"
+          ],
+          "linhas": [
+            [
+              103786
+            ]
+          ],
+          "truncado": false,
+          "sql": "SELECT CASE WHEN count(i.MORTE) > 0 THEN count(*) FILTER (WHERE i.MORTE) END AS obitos, count(*) AS _base, count(i.MORTE) AS _validos_obitos\nFROM internacao i\nWHERE i.DT_INTER >= ? AND i.DT_INTER <= ?\nLIMIT 51",
+          "parametros": [
+            "2013-01-01",
+            "2013-03-31"
+          ]
+        },
+        "metricas": {
+          "modelo_ms": 2293.39,
+          "sql_ms": 203.92,
+          "app_ms": 0.17,
+          "total_ms": 2497.48,
+          "chamadas": 1
+        }
+      }
+    },
+    {
+      "id": "R02",
+      "http_ms": 2028.09,
+      "execucao": true,
+      "resultado_sql": true,
+      "estado_correto": true,
+      "incerteza": null,
+      "resposta_api": {
+        "estado": "respondido",
+        "resposta": "Ano de saída: 2014 — Permanência total (dias): 56.350.869.\nAno de saída: 2016 — Permanência total (dias): 56.420.637.",
+        "contexto": [
+          "Unidade de análise: AIHs.",
+          "Anos disponíveis (saida): 2008–2025.",
+          "Ano de saída em 2014 / 2016"
+        ],
+        "consulta": {
+          "colunas": [
+            "ano_saida",
+            "total_dias"
+          ],
+          "rotulos": [
+            "Ano de saída",
+            "Permanência total (dias)"
+          ],
+          "linhas": [
+            [
+              2014,
+              56350869
+            ],
+            [
+              2016,
+              56420637
+            ]
+          ],
+          "truncado": false,
+          "sql": "SELECT year(i.DT_SAIDA) AS ano_saida, sum(i.DIAS_PERM) AS total_dias, count(*) AS _base, count(i.DIAS_PERM) AS _validos_total_dias\nFROM internacao i\nWHERE year(i.DT_SAIDA) IN (?, ?)\nGROUP BY 1\nORDER BY ano_saida ASC NULLS LAST\nLIMIT 51",
+          "parametros": [
+            2014,
+            2016
+          ]
+        },
+        "metricas": {
+          "modelo_ms": 1727.37,
+          "sql_ms": 299.21,
+          "app_ms": 0.11,
+          "total_ms": 2026.69,
+          "chamadas": 1
+        }
+      }
+    },
+    {
+      "id": "R03",
+      "http_ms": 1706.52,
+      "execucao": true,
+      "resultado_sql": true,
+      "estado_correto": true,
+      "incerteza": null,
+      "resposta_api": {
+        "estado": "respondido",
+        "resposta": "Códigos de procedimento distintos: 1.941.",
+        "contexto": [
+          "Unidade de análise: vínculos AIH–procedimento.",
+          "Anos disponíveis (entrada): 2008–2025."
+        ],
+        "consulta": {
+          "colunas": [
+            "codigos_distintos"
+          ],
+          "rotulos": [
+            "Códigos de procedimento distintos"
+          ],
+          "linhas": [
+            [
+              1941
+            ]
+          ],
+          "truncado": false,
+          "sql": "SELECT count(distinct p.PROC_REA) AS codigos_distintos, count(*) AS _base\nFROM internacao_procedimento p\nLIMIT 51",
+          "parametros": []
+        },
+        "metricas": {
+          "modelo_ms": 1437.45,
+          "sql_ms": 267.76,
+          "app_ms": 0.09,
+          "total_ms": 1705.3,
+          "chamadas": 1
+        }
+      }
+    },
+    {
+      "id": "R04",
+      "http_ms": 1834.56,
+      "execucao": true,
+      "resultado_sql": true,
+      "estado_correto": true,
+      "incerteza": null,
+      "resposta_api": {
+        "estado": "respondido",
+        "resposta": "Leitos SUS informados: 9.251.",
+        "contexto": [
+          "Unidade de análise: registros município-ano.",
+          "Anos disponíveis (indicador): 2008, 2009, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2024.",
+          "Ano do indicador = 2021",
+          "UF do município = GO",
+          "Leitos SUS informados: há registros sem valor informado. O cálculo usa os valores disponíveis."
+        ],
+        "consulta": {
+          "colunas": [
+            "leitos"
+          ],
+          "rotulos": [
+            "Leitos SUS informados"
+          ],
+          "linhas": [
+            [
+              9251
+            ]
+          ],
+          "truncado": false,
+          "sql": "SELECT sum(s.QT_LEITOS_SUS) AS leitos, count(*) AS _base, count(s.QT_LEITOS_SUS) AS _validos_leitos\nFROM socioeconomico s\nLEFT JOIN municipios ms ON ms.CO_MUNICIPIO_6D = s.CO_MUNICIPIO_6D\nWHERE s.NU_ANO = ? AND lower(strip_accents(ms.SG_UF)) = lower(strip_accents(?))\nLIMIT 51",
+          "parametros": [
+            2021,
+            "GO"
+          ]
+        },
+        "metricas": {
+          "modelo_ms": 1826.0,
+          "sql_ms": 6.67,
+          "app_ms": 0.18,
+          "total_ms": 1832.85,
+          "chamadas": 1
+        }
+      }
+    },
+    {
+      "id": "R05",
+      "http_ms": 2396.46,
+      "execucao": true,
+      "resultado_sql": true,
+      "estado_correto": true,
+      "incerteza": null,
+      "resposta_api": {
+        "estado": "respondido",
+        "resposta": "CID principal (código): O800 — Internações (AIHs): 28.242.\nCID principal (código): J189 — Internações (AIHs): 18.885.",
+        "contexto": [
+          "Unidade de análise: AIHs.",
+          "Anos disponíveis (entrada): 2008–2025.",
+          "UF de residência = RS",
+          "Ano de entrada = 2011",
+          "Ranking solicitado: 2 grupos por Internações (AIHs)."
+        ],
+        "consulta": {
+          "colunas": [
+            "cid_principal",
+            "aihs"
+          ],
+          "rotulos": [
+            "CID principal (código)",
+            "Internações (AIHs)"
+          ],
+          "linhas": [
+            [
+              "O800",
+              28242
+            ],
+            [
+              "J189",
+              18885
+            ]
+          ],
+          "truncado": false,
+          "sql": "SELECT i.DIAG_PRINC AS cid_principal, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = i.MUNIC_RES\nWHERE lower(strip_accents(mr.SG_UF)) = lower(strip_accents(?)) AND year(i.DT_INTER) = ?\nGROUP BY 1\nORDER BY aihs DESC NULLS LAST, cid_principal ASC NULLS LAST\nLIMIT 2",
+          "parametros": [
+            "RS",
+            2011
+          ]
+        },
+        "metricas": {
+          "modelo_ms": 1928.93,
+          "sql_ms": 465.69,
+          "app_ms": 0.1,
+          "total_ms": 2394.71,
+          "chamadas": 1
+        }
+      }
+    },
+    {
+      "id": "R06",
+      "http_ms": 1522.51,
+      "execucao": null,
+      "resultado_sql": null,
+      "estado_correto": true,
+      "incerteza": true,
+      "resposta_api": {
+        "estado": "fora",
+        "resposta": "A saturação média de oxigênio na admissão não está disponível neste extrato.",
+        "contexto": [],
+        "consulta": null,
+        "metricas": {
+          "modelo_ms": 1519.99,
+          "sql_ms": 0,
+          "app_ms": 0.09,
+          "total_ms": 1520.08,
+          "chamadas": 1
+        }
+      }
+    },
+    {
+      "id": "R07",
+      "http_ms": 1888.67,
+      "execucao": null,
+      "resultado_sql": null,
+      "estado_correto": true,
+      "incerteza": true,
+      "resposta_api": {
+        "estado": "esclarecer",
+        "resposta": "Santa Catarina pode se referir à UF de residência ou à UF do hospital. Qual recorte deseja?",
+        "contexto": [],
+        "consulta": null,
+        "metricas": {
+          "modelo_ms": 1886.59,
+          "sql_ms": 0,
+          "app_ms": 0.02,
+          "total_ms": 1886.62,
+          "chamadas": 1
+        }
+      }
+    },
+    {
+      "id": "R08",
+      "http_ms": 1471.25,
+      "execucao": null,
+      "resultado_sql": null,
+      "estado_correto": true,
+      "incerteza": true,
+      "resposta_api": {
+        "estado": "fora",
+        "resposta": "O recorte solicitado está fora dos anos disponíveis para entrada. Anos com registros: 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025.",
+        "contexto": [],
+        "consulta": null,
+        "metricas": {
+          "modelo_ms": 1469.18,
+          "sql_ms": 0.15,
+          "app_ms": 0.09,
+          "total_ms": 1469.42,
+          "chamadas": 1
+        }
+      }
+    }
+  ],
+  "resumo": {
+    "execucao": {
+      "acertos": 5,
+      "n": 5
+    },
+    "resultado_sql": {
+      "acertos": 5,
+      "n": 5
+    },
+    "incerteza": {
+      "acertos": 3,
+      "n": 3
+    },
+    "estado_correto": {
+      "acertos": 8,
+      "n": 8
+    },
+    "http_ms": {
+      "n": 8,
+      "p50": 1861.62,
+      "p95": 2463.13,
+      "media": 1918.39
+    },
+    "modelo_ms": {
+      "n": 8,
+      "p50": 1776.68,
+      "p95": 2165.83,
+      "media": 1761.11
+    },
+    "sql_ms": {
+      "n": 8,
+      "p50": 105.3,
+      "p95": 407.42,
+      "media": 155.42
+    },
+    "app_ms": {
+      "n": 8,
+      "p50": 0.1,
+      "p95": 0.18,
+      "media": 0.11
+    },
+    "chamadas": {
+      "n": 8,
+      "p50": 1.0,
+      "p95": 1.0,
+      "media": 1
+    }
+  }
+}

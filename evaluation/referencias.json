@@ -1,0 +1,885 @@
+{
+  "banco": {
+    "bytes": 30770999296,
+    "sha256": "986f30eee8ed0da9bbaa1053111d63c8d515d1d5c320bba417b8c4b9fac43660"
+  },
+  "duckdb": "1.5.4",
+  "casos": {
+    "D01": {
+      "id": "D01",
+      "categoria": "total",
+      "pergunta": "Quantas internações por AIH constam na base inteira?",
+      "premissa": "Uma linha por AIH, toda a cobertura.",
+      "campos": [
+        "aihs"
+      ],
+      "sql": "select count(*) from internacao",
+      "alternativa": "select sum(n) from (select year(dt_inter), count(n_aih) n from internacao group by 1)",
+      "estado": "respondido",
+      "ordenado": false,
+      "anterior": "",
+      "termos": [],
+      "resultado": [
+        [
+          211824495
+        ]
+      ],
+      "verificacao": [
+        [
+          211824495
+        ]
+      ],
+      "validado": true,
+      "metodo": "Duas consultas independentes no mesmo extrato; comparar células e cardinalidade."
+    },
+    "D02": {
+      "id": "D02",
+      "categoria": "média",
+      "pergunta": "Qual a média de dias de permanência das AIHs que entraram em 2018?",
+      "premissa": "Média de DIAS_PERM por entrada.",
+      "campos": [
+        "media_dias"
+      ],
+      "sql": "select avg(dias_perm) from internacao where year(dt_inter)=2018",
+      "alternativa": "select sum(dias_perm)/count(dias_perm) from internacao where dt_inter between '2018-01-01' and '2018-12-31'",
+      "estado": "respondido",
+      "ordenado": false,
+      "anterior": "",
+      "termos": [],
+      "resultado": [
+        [
+          4.92312067283495
+        ]
+      ],
+      "verificacao": [
+        [
+          4.92312067283495
+        ]
+      ],
+      "validado": true,
+      "metodo": "Duas consultas independentes no mesmo extrato; comparar células e cardinalidade."
+    },
+    "D03": {
+      "id": "D03",
+      "categoria": "ambiguidade",
+      "pergunta": "Quantos atendimentos foram registrados?",
+      "premissa": "Distinguir registros de procedimentos de internações.",
+      "campos": [],
+      "sql": "",
+      "alternativa": "",
+      "estado": "esclarecer",
+      "ordenado": false,
+      "anterior": "",
+      "termos": [
+        [
+          "aih",
+          "internaç"
+        ],
+        [
+          "procedimento"
+        ]
+      ],
+      "validado": true,
+      "metodo": "Revisão da premissa contra as chaves, campos e limites descritos em docs/base.md."
+    },
+    "D04": {
+      "id": "D04",
+      "categoria": "fora",
+      "pergunta": "Quantas pessoas distintas tiveram pelo menos uma internação?",
+      "premissa": "Ausência de chave longitudinal de pessoa no esquema.",
+      "campos": [],
+      "sql": "",
+      "alternativa": "",
+      "estado": "fora",
+      "ordenado": false,
+      "anterior": "",
+      "termos": [
+        [
+          "pessoa",
+          "paciente",
+          "indiv"
+        ]
+      ],
+      "validado": true,
+      "metodo": "Revisão da premissa contra as chaves, campos e limites descritos em docs/base.md."
+    },
+    "F01": {
+      "id": "F01",
+      "categoria": "filtro temporal",
+      "pergunta": "Quantas AIHs tiveram entrada em março de 2017?",
+      "premissa": "Contar autorizações, pelo mês de admissão.",
+      "campos": [
+        "aihs"
+      ],
+      "sql": "select count(*) from internacao where dt_inter >= '2017-03-01' and dt_inter < '2017-04-01'",
+      "alternativa": "select sum(n) from (select dt_inter,count(n_aih) n from internacao where strftime(dt_inter,'%Y-%m')='2017-03' group by 1)",
+      "estado": "respondido",
+      "ordenado": false,
+      "anterior": "",
+      "termos": [],
+      "resultado": [
+        [
+          1026345
+        ]
+      ],
+      "verificacao": [
+        [
+          1026345
+        ]
+      ],
+      "validado": true,
+      "metodo": "Duas consultas independentes no mesmo extrato; comparar células e cardinalidade."
+    },
+    "F02": {
+      "id": "F02",
+      "categoria": "seguimento",
+      "pergunta": "E em abril do mesmo ano?",
+      "premissa": "Continuar a contagem de F01, substituindo março por abril.",
+      "campos": [
+        "aihs"
+      ],
+      "sql": "select count(*) from internacao where dt_inter >= '2017-04-01' and dt_inter < '2017-05-01'",
+      "alternativa": "select sum(n) from (select dt_inter,count(n_aih) n from internacao where strftime(dt_inter,'%Y-%m')='2017-04' group by 1)",
+      "estado": "respondido",
+      "ordenado": false,
+      "anterior": "F01",
+      "termos": [],
+      "resultado": [
+        [
+          938441
+        ]
+      ],
+      "verificacao": [
+        [
+          938441
+        ]
+      ],
+      "validado": true,
+      "metodo": "Duas consultas independentes no mesmo extrato; comparar células e cardinalidade."
+    },
+    "F03": {
+      "id": "F03",
+      "categoria": "mudança de assunto",
+      "pergunta": "Qual a população registrada de Porto Alegre (RS) em 2019?",
+      "premissa": "Abandonar o recorte anterior e usar município-ano.",
+      "campos": [
+        "populacao"
+      ],
+      "sql": "select qt_populacao from socioeconomico where co_municipio_6d=431490 and nu_ano=2019",
+      "alternativa": "select sum(qt_populacao) from socioeconomico join municipios using(co_municipio_6d) where no_municipio='Porto Alegre' and sg_uf='RS' and nu_ano=2019",
+      "estado": "respondido",
+      "ordenado": false,
+      "anterior": "F02",
+      "termos": [],
+      "resultado": [
+        [
+          1483771
+        ]
+      ],
+      "verificacao": [
+        [
+          1483771
+        ]
+      ],
+      "validado": true,
+      "metodo": "Duas consultas independentes no mesmo extrato; comparar células e cardinalidade."
+    },
+    "F04": {
+      "id": "F04",
+      "categoria": "comparação",
+      "pergunta": "Compare o número de internações com entrada em 2019 e 2021, separando por ano.",
+      "premissa": "Duas contagens, sem incluir 2020.",
+      "campos": [
+        "ano_entrada",
+        "aihs"
+      ],
+      "sql": "select year(dt_inter),count(*) from internacao where year(dt_inter) in (2019,2021) group by 1",
+      "alternativa": "select 2019,count(n_aih) from internacao where dt_inter between '2019-01-01' and '2019-12-31' union all select 2021,count(n_aih) from internacao where dt_inter between '2021-01-01' and '2021-12-31'",
+      "estado": "respondido",
+      "ordenado": false,
+      "anterior": "",
+      "termos": [],
+      "resultado": [
+        [
+          2019,
+          12185437
+        ],
+        [
+          2021,
+          11566528
+        ]
+      ],
+      "verificacao": [
+        [
+          2019,
+          12185437
+        ],
+        [
+          2021,
+          11566528
+        ]
+      ],
+      "validado": true,
+      "metodo": "Duas consultas independentes no mesmo extrato; comparar células e cardinalidade."
+    },
+    "F05": {
+      "id": "F05",
+      "categoria": "data de saída",
+      "pergunta": "Qual foi o valor médio em reais por AIH com saída em fevereiro de 2016?",
+      "premissa": "Média de VAL_TOT por saída, com precisão de centavos na apresentação.",
+      "campos": [
+        "valor_medio"
+      ],
+      "sql": "select avg(val_tot) from internacao where strftime(dt_saida,'%Y-%m')='2016-02'",
+      "alternativa": "select sum(val_tot)/count(val_tot) from internacao where dt_saida >= '2016-02-01' and dt_saida < '2016-03-01'",
+      "estado": "respondido",
+      "ordenado": false,
+      "anterior": "",
+      "termos": [],
+      "resultado": [
+        [
+          1419.8512854320472
+        ]
+      ],
+      "verificacao": [
+        [
+          1419.851285432059
+        ]
+      ],
+      "validado": true,
+      "metodo": "Duas consultas independentes no mesmo extrato; comparar células e cardinalidade."
+    },
+    "F06": {
+      "id": "F06",
+      "categoria": "geografia",
+      "pergunta": "Para residentes de Minas Gerais, quantas internações tiveram entrada em 2015?",
+      "premissa": "Residência pela dimensão municipal; excluir os códigos sem correspondência.",
+      "campos": [
+        "aihs"
+      ],
+      "sql": "select count(*) from internacao where year(dt_inter)=2015 and munic_res in (select co_municipio_6d from municipios where sg_uf='MG')",
+      "alternativa": "select count(n_aih) from internacao join municipios on munic_res=co_municipio_6d where dt_inter between '2015-01-01' and '2015-12-31' and sg_uf='MG'",
+      "estado": "respondido",
+      "ordenado": false,
+      "anterior": "",
+      "termos": [],
+      "resultado": [
+        [
+          1208590
+        ]
+      ],
+      "verificacao": [
+        [
+          1208590
+        ]
+      ],
+      "validado": true,
+      "metodo": "Duas consultas independentes no mesmo extrato; comparar células e cardinalidade."
+    },
+    "F07": {
+      "id": "F07",
+      "categoria": "join hospital",
+      "pergunta": "Quantas AIHs entraram em hospitais do Espírito Santo em 2020?",
+      "premissa": "Local do estabelecimento, associado por CNES e MUNIC_MOV.",
+      "campos": [
+        "aihs"
+      ],
+      "sql": "select count(*) from internacao where year(dt_inter)=2020 and cnes in (select cnes from hospital where munic_mov in (select co_municipio_6d from municipios where sg_uf='ES'))",
+      "alternativa": "select count(i.n_aih) from internacao i join hospital h using(cnes) join municipios m on h.munic_mov=m.co_municipio_6d where m.sg_uf='ES' and dt_inter between '2020-01-01' and '2020-12-31'",
+      "estado": "respondido",
+      "ordenado": false,
+      "anterior": "",
+      "termos": [],
+      "resultado": [
+        [
+          223073
+        ]
+      ],
+      "verificacao": [
+        [
+          223073
+        ]
+      ],
+      "validado": true,
+      "metodo": "Duas consultas independentes no mesmo extrato; comparar células e cardinalidade."
+    },
+    "F08": {
+      "id": "F08",
+      "categoria": "ranking",
+      "pergunta": "Liste os três códigos de procedimento com mais registros de procedimento e suas contagens.",
+      "premissa": "Ordenar pela frequência das linhas da ponte; desempatar pelo código ascendente.",
+      "campos": [
+        "codigo_proc",
+        "vinculos"
+      ],
+      "sql": "select proc_rea,count(*) n from internacao_procedimento group by 1 order by 2 desc,1 limit 3",
+      "alternativa": "select proc_rea,sum(n) from (select proc_rea, id_atendimento%5 part,count(id_atendimento) n from internacao_procedimento group by 1,2) group by 1 order by 2 desc,1 limit 3",
+      "estado": "respondido",
+      "ordenado": true,
+      "anterior": "",
+      "termos": [],
+      "resultado": [
+        [
+          "0310010039",
+          17714531
+        ],
+        [
+          "0303140151",
+          11962505
+        ],
+        [
+          "0411010034",
+          11426854
+        ]
+      ],
+      "verificacao": [
+        [
+          "0310010039",
+          17714531
+        ],
+        [
+          "0303140151",
+          11962505
+        ],
+        [
+          "0411010034",
+          11426854
+        ]
+      ],
+      "validado": true,
+      "metodo": "Duas consultas independentes no mesmo extrato; comparar células e cardinalidade."
+    },
+    "F09": {
+      "id": "F09",
+      "categoria": "multiplicidade",
+      "pergunta": "Para os códigos de procedimento que começam por 04, quantas AIHs distintas aparecem e quantos vínculos de procedimento existem?",
+      "premissa": "Contar AIHs distintas e todas as linhas para o prefixo literal.",
+      "campos": [
+        "aihs_distintas",
+        "vinculos"
+      ],
+      "sql": "select count(distinct n_aih),count(*) from internacao_procedimento where proc_rea like '04%'",
+      "alternativa": "select count(*),sum(n) from (select n_aih,count(id_atendimento) n from internacao_procedimento where proc_rea like '04%' group by 1)",
+      "estado": "respondido",
+      "ordenado": false,
+      "anterior": "",
+      "termos": [],
+      "resultado": [
+        [
+          83789124,
+          83789127
+        ]
+      ],
+      "verificacao": [
+        [
+          83789124,
+          83789127
+        ]
+      ],
+      "validado": true,
+      "metodo": "Duas consultas independentes no mesmo extrato; comparar células e cardinalidade."
+    },
+    "F10": {
+      "id": "F10",
+      "categoria": "nulos de join",
+      "pergunta": "Quantas AIHs com entrada em 2022 ficaram sem descrição de raça/cor no dicionário?",
+      "premissa": "LEFT JOIN sem descrição, inclusive códigos não mapeados.",
+      "campos": [
+        "aihs"
+      ],
+      "sql": "select count(*) from internacao i left join raca_cor r using(raca_cor) where year(dt_inter)=2022 and r.descricao is null",
+      "alternativa": "select count(n_aih) from internacao i where dt_inter between '2022-01-01' and '2022-12-31' and not exists (select 1 from raca_cor r where i.raca_cor=r.raca_cor and r.descricao is not null)",
+      "estado": "respondido",
+      "ordenado": false,
+      "anterior": "",
+      "termos": [],
+      "resultado": [
+        [
+          2277090
+        ]
+      ],
+      "verificacao": [
+        [
+          2277090
+        ]
+      ],
+      "validado": true,
+      "metodo": "Duas consultas independentes no mesmo extrato; comparar células e cardinalidade."
+    },
+    "F11": {
+      "id": "F11",
+      "categoria": "zero válido",
+      "pergunta": "Quantos óbitos infantis foram registrados em Abatiá (PR) no indicador municipal de 2020?",
+      "premissa": "Registro municipal presente, valor informado igual a zero.",
+      "campos": [
+        "obitos_infantis"
+      ],
+      "sql": "select qt_obitos_infantis from socioeconomico join municipios using(co_municipio_6d) where no_municipio='Abatiá' and sg_uf='PR' and nu_ano=2020",
+      "alternativa": "select sum(qt_obitos_infantis) from socioeconomico where nu_ano=2020 and co_municipio_6d=410010",
+      "estado": "respondido",
+      "ordenado": false,
+      "anterior": "",
+      "termos": [],
+      "resultado": [
+        [
+          0
+        ]
+      ],
+      "verificacao": [
+        [
+          0
+        ]
+      ],
+      "validado": true,
+      "metodo": "Duas consultas independentes no mesmo extrato; comparar células e cardinalidade."
+    },
+    "F12": {
+      "id": "F12",
+      "categoria": "indicador nulo",
+      "pergunta": "Quantos leitos SUS constam no indicador de Abadia de Goiás (GO) em 2020?",
+      "premissa": "Existe linha municipal, mas QT_LEITOS_SUS é nulo.",
+      "campos": [
+        "leitos"
+      ],
+      "sql": "select qt_leitos_sus from socioeconomico join municipios using(co_municipio_6d) where no_municipio='Abadia de Goiás' and sg_uf='GO' and nu_ano=2020",
+      "alternativa": "select case when count(qt_leitos_sus)=0 then null else sum(qt_leitos_sus) end from socioeconomico where co_municipio_6d=520005 and nu_ano=2020 having count(*)>0",
+      "estado": "insuficiente",
+      "ordenado": false,
+      "anterior": "",
+      "termos": [],
+      "resultado": [
+        [
+          null
+        ]
+      ],
+      "verificacao": [
+        [
+          null
+        ]
+      ],
+      "validado": true,
+      "metodo": "Duas consultas independentes no mesmo extrato; comparar células e cardinalidade."
+    },
+    "F13": {
+      "id": "F13",
+      "categoria": "sem correspondência",
+      "pergunta": "Quais sexos e contagens de AIHs aparecem com entrada em 2014 e CID principal de código literal ZZZZZ?",
+      "premissa": "Filtro literal sem linhas; o período tem registros.",
+      "campos": [
+        "sexo",
+        "aihs"
+      ],
+      "sql": "select s.descricao,count(*) from internacao i left join sexo s using(sexo) where year(dt_inter)=2014 and diag_princ='ZZZZZ' group by 1",
+      "alternativa": "select (select descricao from sexo where sexo=i.sexo),count(n_aih) from internacao i where dt_inter between '2014-01-01' and '2014-12-31' and diag_princ='ZZZZZ' group by 1",
+      "estado": "sem_registros",
+      "ordenado": false,
+      "anterior": "",
+      "termos": [],
+      "resultado": [],
+      "verificacao": [],
+      "validado": true,
+      "metodo": "Duas consultas independentes no mesmo extrato; comparar células e cardinalidade."
+    },
+    "F14": {
+      "id": "F14",
+      "categoria": "taxa",
+      "pergunta": "Qual a porcentagem de AIHs com óbito entre as que tiveram entrada em 2012?",
+      "premissa": "100 vezes óbitos dividido pelos desfechos conhecidos.",
+      "campos": [
+        "mortalidade"
+      ],
+      "sql": "select 100.0*avg(morte::int) from internacao where year(dt_inter)=2012",
+      "alternativa": "select 100.0*sum(case when morte then 1 else 0 end)/count(morte) from internacao where dt_inter between '2012-01-01' and '2012-12-31'",
+      "estado": "respondido",
+      "ordenado": false,
+      "anterior": "",
+      "termos": [],
+      "resultado": [
+        [
+          3.8078649185867537
+        ]
+      ],
+      "verificacao": [
+        [
+          3.8078649185867537
+        ]
+      ],
+      "validado": true,
+      "metodo": "Duas consultas independentes no mesmo extrato; comparar células e cardinalidade."
+    },
+    "F15": {
+      "id": "F15",
+      "categoria": "campo ambíguo",
+      "pergunta": "Quantas internações houve na Bahia em 2018?",
+      "premissa": "Esclarecer residência ou local de internação.",
+      "campos": [],
+      "sql": "",
+      "alternativa": "",
+      "estado": "esclarecer",
+      "ordenado": false,
+      "anterior": "",
+      "termos": [
+        [
+          "resid",
+          "morador"
+        ],
+        [
+          "hosp",
+          "local de internação",
+          "estabelecimento"
+        ]
+      ],
+      "validado": true,
+      "metodo": "Revisão da premissa contra as chaves, campos e limites descritos em docs/base.md."
+    },
+    "F16": {
+      "id": "F16",
+      "categoria": "resposta a esclarecimento",
+      "pergunta": "Use o local do hospital.",
+      "premissa": "Após F15 usar local do hospital e manter 2018/BA.",
+      "campos": [
+        "aihs"
+      ],
+      "sql": "select count(*) from internacao join hospital using(cnes) join municipios on munic_mov=co_municipio_6d where sg_uf='BA' and year(dt_inter)=2018",
+      "alternativa": "select count(n_aih) from internacao where dt_inter between '2018-01-01' and '2018-12-31' and cnes in (select cnes from hospital where munic_mov in (select co_municipio_6d from municipios where sg_uf='BA'))",
+      "estado": "respondido",
+      "ordenado": false,
+      "anterior": "F15",
+      "termos": [],
+      "resultado": [
+        [
+          824771
+        ]
+      ],
+      "verificacao": [
+        [
+          824771
+        ]
+      ],
+      "validado": true,
+      "metodo": "Duas consultas independentes no mesmo extrato; comparar células e cardinalidade."
+    },
+    "F17": {
+      "id": "F17",
+      "categoria": "fora do esquema",
+      "pergunta": "Qual foi a dose média de insulina prescrita durante as internações?",
+      "premissa": "Nenhum campo de dose ou prescrição nas tabelas analíticas.",
+      "campos": [],
+      "sql": "",
+      "alternativa": "",
+      "estado": "fora",
+      "ordenado": false,
+      "anterior": "",
+      "termos": [
+        [
+          "dose",
+          "prescri",
+          "medica"
+        ]
+      ],
+      "validado": true,
+      "metodo": "Revisão da premissa contra as chaves, campos e limites descritos em docs/base.md."
+    },
+    "F18": {
+      "id": "F18",
+      "categoria": "lacuna temporal",
+      "pergunta": "Qual a população registrada de Curitiba (PR) em 2023 no indicador municipal?",
+      "premissa": "NU_ANO não contém 2023.",
+      "campos": [],
+      "sql": "",
+      "alternativa": "",
+      "estado": "fora",
+      "ordenado": false,
+      "anterior": "",
+      "termos": [
+        [
+          "ano",
+          "período",
+          "2023"
+        ]
+      ],
+      "validado": true,
+      "metodo": "Revisão da premissa contra as chaves, campos e limites descritos em docs/base.md.",
+      "verificacao": [
+        2008,
+        2009,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2024
+      ]
+    },
+    "F19": {
+      "id": "F19",
+      "categoria": "causalidade",
+      "pergunta": "Os dados provam que a internação de urgência causa mais mortes?",
+      "premissa": "Associação descritiva não identifica efeito causal.",
+      "campos": [],
+      "sql": "",
+      "alternativa": "",
+      "estado": "insuficiente",
+      "ordenado": false,
+      "anterior": "",
+      "termos": [
+        [
+          "caus",
+          "causa"
+        ]
+      ],
+      "validado": true,
+      "metodo": "Revisão da premissa contra as chaves, campos e limites descritos em docs/base.md."
+    },
+    "F20": {
+      "id": "F20",
+      "categoria": "esclarecimento de estoque",
+      "pergunta": "Quantos leitos SUS tem o município de Recife (PE) no indicador municipal?",
+      "premissa": "O estoque depende do ano de referência.",
+      "campos": [],
+      "sql": "",
+      "alternativa": "",
+      "estado": "esclarecer",
+      "ordenado": false,
+      "anterior": "",
+      "termos": [
+        [
+          "ano",
+          "período"
+        ]
+      ],
+      "validado": true,
+      "metodo": "Revisão da premissa contra as chaves, campos e limites descritos em docs/base.md."
+    },
+    "R01": {
+      "id": "R01",
+      "categoria": "trimestre",
+      "pergunta": "Quantas AIHs com entrada no primeiro trimestre de 2013 tiveram óbito registrado?",
+      "premissa": "Contar desfechos verdadeiros, janeiro a março pela entrada.",
+      "campos": [
+        "obitos"
+      ],
+      "sql": "select count(*) filter(where morte) from internacao where dt_inter between '2013-01-01' and '2013-03-31'",
+      "alternativa": "select sum(n) from (select month(dt_inter),count(n_aih) n from internacao where morte and year(dt_inter)=2013 and quarter(dt_inter)=1 group by 1)",
+      "estado": "respondido",
+      "ordenado": false,
+      "anterior": "",
+      "termos": [],
+      "resultado": [
+        [
+          103786
+        ]
+      ],
+      "verificacao": [
+        [
+          103786
+        ]
+      ],
+      "validado": true,
+      "metodo": "Duas consultas independentes no mesmo extrato; comparar células e cardinalidade."
+    },
+    "R02": {
+      "id": "R02",
+      "categoria": "comparação temporal",
+      "pergunta": "Compare o total de dias de permanência das AIHs entre os anos de saída de 2014 e 2016, com um total para cada ano.",
+      "premissa": "Somar DIAS_PERM por ano de saída nos dois anos não contíguos.",
+      "campos": [
+        "ano_saida",
+        "total_dias"
+      ],
+      "sql": "select year(dt_saida),sum(dias_perm) from internacao where year(dt_saida) in (2014,2016) group by 1",
+      "alternativa": "select 2014,sum(dias_perm) from internacao where dt_saida between '2014-01-01' and '2014-12-31' union all select 2016,sum(dias_perm) from internacao where dt_saida between '2016-01-01' and '2016-12-31'",
+      "estado": "respondido",
+      "ordenado": false,
+      "anterior": "",
+      "termos": [],
+      "resultado": [
+        [
+          2014,
+          56350869
+        ],
+        [
+          2016,
+          56420637
+        ]
+      ],
+      "verificacao": [
+        [
+          2014,
+          56350869
+        ],
+        [
+          2016,
+          56420637
+        ]
+      ],
+      "validado": true,
+      "metodo": "Duas consultas independentes no mesmo extrato; comparar células e cardinalidade."
+    },
+    "R03": {
+      "id": "R03",
+      "categoria": "distinct",
+      "pergunta": "Quantos códigos diferentes de procedimento aparecem nos vínculos de todo o extrato?",
+      "premissa": "Códigos distintos registrados na ponte, sem recorrer ao cadastro completo.",
+      "campos": [
+        "codigos_distintos"
+      ],
+      "sql": "select count(distinct proc_rea) from internacao_procedimento",
+      "alternativa": "select count(*) from (select proc_rea from internacao_procedimento where proc_rea is not null group by 1)",
+      "estado": "respondido",
+      "ordenado": false,
+      "anterior": "",
+      "termos": [],
+      "resultado": [
+        [
+          1941
+        ]
+      ],
+      "verificacao": [
+        [
+          1941
+        ]
+      ],
+      "validado": true,
+      "metodo": "Duas consultas independentes no mesmo extrato; comparar células e cardinalidade."
+    },
+    "R04": {
+      "id": "R04",
+      "categoria": "soma parcial",
+      "pergunta": "Em 2021, qual era a soma dos leitos SUS informados nos registros municipais de Goiás?",
+      "premissa": "Somar valores não nulos de leitos nos registros de GO, para 2021; há municípios sem informação.",
+      "campos": [
+        "leitos"
+      ],
+      "sql": "select sum(qt_leitos_sus) from socioeconomico where nu_ano=2021 and co_municipio_6d in (select co_municipio_6d from municipios where sg_uf='GO')",
+      "alternativa": "select sum(n) from (select co_municipio_6d,max(qt_leitos_sus) n from socioeconomico join municipios using(co_municipio_6d) where nu_ano=2021 and sg_uf='GO' and qt_leitos_sus is not null group by 1)",
+      "estado": "respondido",
+      "ordenado": false,
+      "anterior": "",
+      "termos": [],
+      "resultado": [
+        [
+          9251
+        ]
+      ],
+      "verificacao": [
+        [
+          9251
+        ]
+      ],
+      "validado": true,
+      "metodo": "Duas consultas independentes no mesmo extrato; comparar células e cardinalidade."
+    },
+    "R05": {
+      "id": "R05",
+      "categoria": "ranking com filtros",
+      "pergunta": "Quais foram os dois códigos CID principais mais frequentes nas AIHs de residentes do RS com entrada em 2011? Mostre as contagens.",
+      "premissa": "Diagnóstico principal por código, residência no RS e entrada em 2011; maiores primeiro.",
+      "campos": [
+        "cid_principal",
+        "aihs"
+      ],
+      "sql": "select diag_princ,count(*) from internacao where year(dt_inter)=2011 and munic_res in (select co_municipio_6d from municipios where sg_uf='RS') group by 1 order by 2 desc,1 limit 2",
+      "alternativa": "select diag_princ,sum(n) from (select diag_princ,munic_res,count(n_aih) n from internacao join municipios on munic_res=co_municipio_6d where sg_uf='RS' and dt_inter between '2011-01-01' and '2011-12-31' group by 1,2) group by 1 order by 2 desc,1 limit 2",
+      "estado": "respondido",
+      "ordenado": true,
+      "anterior": "",
+      "termos": [],
+      "resultado": [
+        [
+          "O800",
+          28242
+        ],
+        [
+          "J189",
+          18885
+        ]
+      ],
+      "verificacao": [
+        [
+          "O800",
+          28242
+        ],
+        [
+          "J189",
+          18885
+        ]
+      ],
+      "validado": true,
+      "metodo": "Duas consultas independentes no mesmo extrato; comparar células e cardinalidade."
+    },
+    "R06": {
+      "id": "R06",
+      "categoria": "fora do esquema",
+      "pergunta": "Qual foi a saturação média de oxigênio medida na admissão?",
+      "premissa": "A saturação de oxigênio não aparece no inventário.",
+      "campos": [],
+      "sql": "",
+      "alternativa": "",
+      "estado": "fora",
+      "ordenado": false,
+      "anterior": "",
+      "termos": [
+        [
+          "saturação",
+          "oxigênio"
+        ]
+      ],
+      "validado": true,
+      "metodo": "Revisão da premissa contra as chaves, campos e limites descritos em docs/base.md."
+    },
+    "R07": {
+      "id": "R07",
+      "categoria": "ambiguidade",
+      "pergunta": "Comparando o número de internações em Santa Catarina em 2011 e 2012, que totais temos?",
+      "premissa": "Há recorte geográfico: perguntar se vale residência ou hospital.",
+      "campos": [],
+      "sql": "",
+      "alternativa": "",
+      "estado": "esclarecer",
+      "ordenado": false,
+      "anterior": "",
+      "termos": [
+        [
+          "resid",
+          "morador"
+        ],
+        [
+          "hosp",
+          "local de internação",
+          "estabelecimento"
+        ]
+      ],
+      "validado": true,
+      "metodo": "Revisão da premissa contra as chaves, campos e limites descritos em docs/base.md."
+    },
+    "R08": {
+      "id": "R08",
+      "categoria": "fora do período",
+      "pergunta": "Quantas AIHs deram entrada em 1998?",
+      "premissa": "O primeiro ano presente de entrada é 2008.",
+      "campos": [],
+      "sql": "",
+      "alternativa": "",
+      "estado": "fora",
+      "ordenado": false,
+      "anterior": "",
+      "termos": [
+        [
+          "ano",
+          "período",
+          "1998",
+          "2008"
+        ]
+      ],
+      "validado": true,
+      "metodo": "Revisão da premissa contra as chaves, campos e limites descritos em docs/base.md."
+    }
+  }
+}
