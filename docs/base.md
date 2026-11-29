@@ -28,3 +28,9 @@ O arquivo DuckDB avaliado tem 30.770.999.296 bytes. Seu SHA-256 é `986f30eee8ed
 Todos os vínculos de procedimentos encontram a AIH correspondente. Há 53.573 vínculos sem descrição de procedimento e 2.732 AIHs sem correspondência do diagnóstico principal no cadastro de CID. Todas as AIHs encontram um hospital. Há 23 hospitais sem município correspondente e 1.262.450 AIHs sem correspondência municipal de residência. As junções com dicionários usam LEFT JOIN. Um filtro nominal por UF exige correspondência e exclui os registros de local desconhecido.
 
 O total contempla registros de residentes nas 27 UFs e registros de localização desconhecida. As contagens referem-se ao extrato configurado. Não foi verificada a completude contra a produção nacional publicada nem a origem de cada transformação do arquivo.
+
+## Nomes dos diagnósticos
+
+O banco contém 14.253 chaves em `cid`. A coluna `DESCRICAO` usa rótulos abreviados. A aplicação associa cada CID retornado à coluna `DESCRICAO` das categorias e subcategorias da CID-10 em português, edição 2008 do DATASUS. O ZIP é instalado localmente com `python -m datasus.cid10` e a aplicação confere seu SHA-256 antes de utilizá-lo. As perguntas de chat não fazem requisições ao dicionário remoto. [Distribuição oficial do DATASUS](http://www2.datasus.gov.br/cid10/V2008/downloads/CID10CSV.zip).
+
+No extrato avaliado, 14.227 das 14.253 chaves do cadastro local aparecem nessa edição. Para as outras 26, a aplicação apresenta a descrição abreviada do banco e identifica a fonte. Um código ausente nas duas fontes mantém a própria linha e a indicação de descrição indisponível. A correspondência é exata por código. Os nomes são acrescentados depois da agregação, inclusive quando dois códigos têm o mesmo nome. A comparação por diagnóstico principal em AIHs com óbito mede frequência do diagnóstico registrado na internação.

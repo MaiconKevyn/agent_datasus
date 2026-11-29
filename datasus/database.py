@@ -5,7 +5,7 @@ import unicodedata
 
 import duckdb
 
-from .catalog import AIH, PROC, SOC
+from . import cid10
 from .plan import InvalidPlan, Plan, compile_plan
 
 
@@ -42,6 +42,7 @@ class Database:
         })
         try:
             with closing(self.root.cursor()) as c:
+                self.diagnoses = cid10.load(c)
                 self.periods = {}
                 for key, sql in {
                     "entrada": "SELECT DISTINCT year(DT_INTER) FROM internacao",

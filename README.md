@@ -11,6 +11,7 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements-dev.txt
 # Somente em uma instalação nova, copie o modelo se ainda não houver .env
 test -f .env || cp .env.example .env
+.venv/bin/python -m datasus.cid10
 .venv/bin/python -m uvicorn datasus.api:app --host 127.0.0.1 --port 8765 --no-access-log
 ```
 
@@ -24,6 +25,8 @@ Preencha o arquivo de ambiente antes de iniciar em uma instalação nova. Abra [
 | ANSWER_MODEL | Compatibilidade com a configuração fornecida. O texto e os números da resposta são montados em Python, dispensando uma segunda chamada. |
 
 ## Fazer uma pergunta
+
+O chat usa a data de Brasília no momento da pergunta. “Últimos 5 anos” inclui o ano atual e os quatro anteriores. “Últimos 5 anos completos” termina em dezembro do ano passado. Quando o extrato cobre apenas parte do intervalo anual, a resposta indica os anos disponíveis.
 
 Experimente “Qual foi a permanência média das AIHs por ano de entrada?” e depois “E apenas para residentes do Paraná?”. Expanda **Resultado e SQL** para inspecionar os grupos, a ordem das colunas e os parâmetros posicionais. Uma pergunta como “Quantas internações houve no Paraná?” pede a definição de residência ou local do hospital.
 
@@ -71,3 +74,9 @@ A contagem padrão é de AIHs. Pessoas únicas, reinternações vinculadas a uma
 ```
 
 O teste de navegador abre a interface, envia duas perguntas encadeadas, compara os totais com contagens independentes no banco, expande o SQL e verifica o layout móvel e o reinício da conversa. [Captura da consulta no Chrome](docs/chat.png).
+
+O chat apresenta o nome dos diagnósticos ao lado dos códigos CID no texto e na tabela. O comando `python -m datasus.cid10` instala o dicionário em português. Também aceita `--arquivo` com uma cópia do ZIP oficial. Sem o arquivo, o chat usa o rótulo abreviado do banco e informa sua origem. [Dicionário e cobertura](docs/base.md#nomes-dos-diagnósticos).
+
+Quando o município ou a UF admite dois recortes, o chat oferece **Local de residência** e **Local do hospital**. Você pode clicar ou digitar 1 ou 2. Uma confirmação como “sim” mantém as opções à vista. Ao mudar o agrupamento da mesma medida, o chat leva em conta a população escolhida. Um pedido explícito de alcance nacional altera o recorte.
+
+Os testes focados de comparação anual, esclarecimento e ranking de diagnósticos têm seus comandos e resultados no [relatório do F04 e dos seguimentos](evaluation/F04.md).

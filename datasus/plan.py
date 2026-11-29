@@ -18,7 +18,7 @@ class Filter(StrictModel):
 
 
 class Plan(StrictModel):
-    acao: Literal["consultar", "esclarecer", "fora", "insuficiente"]
+    acao: Literal["consultar", "esclarecer", "esclarecer_local", "fora", "insuficiente"]
     mensagem: str
     fonte: str
     medidas: list[str]
@@ -27,6 +27,24 @@ class Plan(StrictModel):
     ordenar: str
     decrescente: bool
     top: int
+    mudanca_de_local: str = ""
+
+
+def planner_schema():
+    """Constrain identifier tokens during generation; compile_plan enforces source compatibility."""
+    schema = Plan.model_json_schema()
+    props = schema["properties"]
+    # Required in OpenAI strict mode; old saved plans still parse with the empty default.
+    props["mudanca_de_local"].pop("default", None)
+    schema["required"] = list(props)
+    measures = sorted(set().union(*METRICS.values()))
+    dimensions = sorted(set().union(*FIELDS.values()))
+    props["fonte"]["enum"] = ["", *BASE]
+    props["medidas"]["items"]["enum"] = measures
+    props["grupos"]["items"]["enum"] = dimensions
+    schema["$defs"]["Filter"]["properties"]["campo"]["enum"] = dimensions
+    props["ordenar"]["enum"] = ["", *sorted(set(measures) | set(dimensions))]
+    return schema
 
 
 class InvalidPlan(ValueError):
@@ -96,8 +114,10 @@ def compile_plan(plan: Plan, display_rows: int):
     selected = plan.grupos + plan.medidas
     if not (1 <= len(plan.medidas) <= 5 and len(plan.grupos) <= 4 and len(plan.filtros) <= 12):
         raise InvalidPlan("Número de campos fora dos limites.")
-    if len(set(selected)) != len(selected) or any(k not in metrics for k in plan.medidas):
-        raise InvalidPlan("Medida desconhecida, incompatível com a fonte ou repetida.")
+    if len(set(selected)) != len(selected):
+        raise InvalidPlan("Remova a repetição de campos selecionados.")
+    if any(k not in metrics for k in plan.medidas):
+        raise InvalidPlan(f"Medidas permitidas para {plan.fonte}: {', '.join(metrics)}.")
     fields_used = plan.grupos + [f.campo for f in plan.filtros]
     if any(k not in fields for k in fields_used):
         raise InvalidPlan("Dimensão ou filtro incompatível com a fonte.")

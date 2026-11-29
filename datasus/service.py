@@ -7,6 +7,7 @@ import duckdb
 from openai import APIError, APITimeoutError, AuthenticationError, NotFoundError, RateLimitError
 from pydantic import ValidationError
 
+from .clarification import CHOICES, PlaceChoice, keep_confirmed_scope, resolve_reply, scope_from
 from .database import ScopeIssue
 from .plan import InvalidPlan
 from .render import render
@@ -48,6 +49,24 @@ class Agent:
     def ask(self, question, parent=None):
         started = perf_counter()
         history = self.chat.read(parent)
+        pending = None
+        choice = None
+        if history and (stored := history[-1].get("escolha_local")):
+            pending = PlaceChoice(**stored)
+            choice = resolve_reply(question)
+            if choice == "pendente":
+                elapsed = round((perf_counter() - started) * 1000, 2)
+                return {
+                    "estado": "esclarecer", "turno": parent,
+                    "resposta": f"Para {pending.place}, escolha uma opção abaixo ou digite 1 para residência e 2 para hospital.",
+                    "opcoes": list(CHOICES), "contexto": [], "consulta": None,
+                    "metricas": {"modelo_ms": 0, "sql_ms": 0, "app_ms": elapsed, "total_ms": elapsed, "chamadas": 0},
+                }
+            if choice:
+                question = pending.resolve(choice)
+        new_choice = None
+        confirmed = history[-1].get("local_confirmado") if history else None
+        next_scope = None
         model_ms = sql_ms = calls = 0
         plan = correction = details = None
         context = []
@@ -60,13 +79,24 @@ class Agent:
                     plan = self.planner.plan(question, history, correction)
                 finally:
                     model_ms += (perf_counter() - t) * 1000
-                if plan.acao != "consultar":
-                    if not plan.mensagem.strip():
-                        raise InvalidPlan("Resposta de esclarecimento vazia.")
-                    status, answer = plan.acao, plan.mensagem
-                    break
                 t = perf_counter()
                 try:
+                    if plan.acao == "esclarecer_local":
+                        if choice:
+                            raise InvalidPlan("A escolha geográfica já foi confirmada. Use-a no filtro.")
+                        new_choice = PlaceChoice.from_plan(plan.mensagem, question, history)
+                        status, answer = "esclarecer", new_choice.message()
+                        break
+                    if plan.acao != "consultar":
+                        if not plan.mensagem.strip():
+                            raise InvalidPlan("Resposta de esclarecimento vazia.")
+                        status, answer = plan.acao, plan.mensagem
+                        break
+                    if choice:
+                        pending.validate(choice, plan)
+                        next_scope = scope_from(plan)
+                    else:
+                        plan, next_scope = keep_confirmed_scope(confirmed, question, plan)
                     result = self.db.execute(plan)
                 except InvalidPlan as exc:
                     if attempt:
@@ -75,7 +105,7 @@ class Agent:
                     continue
                 finally:
                     sql_ms += (perf_counter() - t) * 1000
-                status, answer, context, details = render(plan, result, self.db.periods)
+                status, answer, context, details = render(plan, result, self.db.periods, self.db.diagnoses)
                 break
         except ScopeIssue as exc:
             status, answer = exc.status, exc.message
@@ -98,6 +128,12 @@ class Agent:
         token = parent
         if status != "erro":
             turn = {"pergunta": question, "estado": status}
+            if next_scope:
+                turn["local_confirmado"] = next_scope
+            elif status == "esclarecer" and confirmed and not new_choice:
+                turn["local_confirmado"] = confirmed
+            if new_choice:
+                turn["escolha_local"] = {"place": new_choice.place, "question": new_choice.question}
             if plan and plan.acao == "consultar":
                 turn["plano"] = plan.model_dump(exclude={"mensagem", "acao"})
             if status in {"esclarecer", "fora", "insuficiente"}:
@@ -105,6 +141,6 @@ class Agent:
             token = self.chat.append(history, turn)
         total = (perf_counter() - started) * 1000
         return {"estado": status, "resposta": answer, "contexto": context, "consulta": details,
-                "turno": token, "metricas": {"modelo_ms": round(model_ms, 2), "sql_ms": round(sql_ms, 2),
+                "opcoes": list(CHOICES) if new_choice else [], "turno": token, "metricas": {"modelo_ms": round(model_ms, 2), "sql_ms": round(sql_ms, 2),
                 "app_ms": round(max(0, total - model_ms - sql_ms), 2), "total_ms": round(total, 2),
                 "chamadas": calls}}

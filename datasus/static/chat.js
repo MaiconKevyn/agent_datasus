@@ -20,11 +20,23 @@ function details(box, data) {
   const wrap = node("div", null, panel);
   wrap.className = "scroll";
   const table = node("table", null, wrap), header = node("tr", null, table.createTHead());
-  data.rotulos.forEach(name => node("th", name, header));
+  const cidColumn = data.colunas.indexOf("cid_principal");
+  data.rotulos.forEach((name, i) => {
+    node("th", name, header);
+    if (i === cidColumn) node("th", "Diagnóstico", header);
+  });
   const body = table.createTBody();
   data.linhas.forEach(row => {
     const tr = node("tr", null, body);
-    row.forEach((value, i) => node("td", typeof value === "number" && !/^(ano($|_)|codigo_)/.test(data.colunas[i]) ? value.toLocaleString("pt-BR", {maximumFractionDigits: 6}) : value === null ? "Sem informação" : String(value), tr));
+    row.forEach((value, i) => {
+      const numeric = typeof value === "number" && !/^(ano($|_)|codigo_)/.test(data.colunas[i]);
+      node("td", numeric ? value.toLocaleString("pt-BR", {maximumFractionDigits: 6}) : value === null ? "Sem informação" : String(value), tr);
+      if (i === cidColumn) {
+        const info = data.diagnosticos?.[value ?? ""];
+        const cell = node("td", info?.nome ?? "Descrição indisponível", tr);
+        if (info) cell.title = info.fonte;
+      }
+    });
   });
   node("small", data.truncado ? "Exibição parcial dos grupos." : data.linhas.length + " linha(s) de resultado.", panel);
   node("pre", data.sql, panel);
@@ -46,13 +58,23 @@ form.addEventListener("submit", async event => {
   statusLine.textContent = "Analisando a pergunta…";
   try {
     const response = await fetch("/api/chat", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pergunta:text,turno:turn})});
-    if (response.status === 409) { turn = null; throw Error("A conversa expirou. Reenvie a pergunta com os filtros desejados."); }
+    if (response.status === 409) { turn = null; thread.querySelectorAll(".choices").forEach(el => el.remove()); throw Error("A conversa expirou. Reenvie a pergunta com os filtros desejados."); }
     if (!response.ok) throw Error("Falha na comunicação com a API local.");
     const data = await response.json();
+    if (data.estado !== "erro") thread.querySelectorAll(".choices").forEach(el => el.remove());
     turn = data.turno;
     const titles = {respondido:"Resultado",esclarecer:"Esclarecimento",fora:"Cobertura da base",insuficiente:"Limitação dos dados",sem_registros:"Sem registros",erro:"Falha técnica"};
     const box = message(titles[data.estado], data.resposta, "reply");
     if (data.contexto.length) node("small", data.contexto.join("\n"), box);
+    if (data.opcoes?.length) {
+      const choices = node("div", null, box);
+      choices.className = "choices";
+      data.opcoes.forEach((label, i) => {
+        const button = node("button", (i + 1) + ". " + label, choices);
+        button.type = "button";
+        button.onclick = () => { input.value = label; form.requestSubmit(); };
+      });
+    }
     if (data.consulta) details(box, data.consulta);
     if (data.estado === "erro") input.value = text;
     box.scrollIntoView({block:"start"});

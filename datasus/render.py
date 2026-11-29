@@ -16,13 +16,31 @@ def display(value, key=""):
     return str(value)
 
 
-def render(p, r, periods):
+def render(p, r, periods, diagnoses):
     items = FIELDS[p.fonte] | METRICS[p.fonte]
     keys = p.grupos + p.medidas
     data = [dict(zip(r.columns, row)) for row in r.rows]
     labels = [items[k].label for k in keys]
     values = [[row[k] for k in keys] for row in data]
-    filters = [f"{items[f.campo].label} {OPS[f.op]} {' / '.join(f.valores)}".rstrip() for f in p.filtros]
+    cid_names = {}
+
+    def with_name(code):
+        key = str(code or "")
+        if key not in cid_names:
+            cid_names[key] = diagnoses.lookup(code)
+        info = cid_names[key]
+        return f"{display(code)} ({info['nome']})"
+
+    filters = []
+    for f in p.filtros:
+        terms = f.valores
+        if f.campo == "cid_principal" and f.op in ("igual", "em"):
+            terms = [with_name(code) for code in terms]
+        filters.append(f"{items[f.campo].label} {OPS[f.op]} {' / '.join(terms)}".rstrip())
+    if "cid_principal" in p.grupos:
+        for row in data:
+            with_name(row["cid_principal"])
+
     time_fields = set(p.grupos) | {f.campo for f in p.filtros}
     references = [ref for ref in ("entrada", "saida") if any(k.endswith("_" + ref) for k in time_fields)]
     if not references:
@@ -33,13 +51,32 @@ def render(p, r, periods):
         year_text = (f"{years[0]}–{years[-1]}" if len(years) == years[-1] - years[0] + 1
                      else ", ".join(map(str, years)))
         context.append(f"Anos disponíveis ({ref}): {year_text}.")
+        year_field = "ano" if ref == "indicador" else f"ano_{ref}"
+        annual = [f for f in p.filtros if f.campo == year_field]
+        if len(annual) == 2 and {f.op for f in annual} == {"min", "max"}:
+            bounds = {f.op: int(f.valores[0]) for f in annual}
+            first, last = bounds["min"], bounds["max"]
+            covered = [y for y in years if first <= y <= last]
+            if len(covered) < last - first + 1:
+                context.append(f"Cobertura parcial de {first} a {last}. Anos com dados no período "
+                               f"({ref}): {', '.join(map(str, covered))}.")
     context.extend(filters)
     if p.top:
         context.append(f"Ranking solicitado: {p.top} grupos por {items[p.ordenar].label}.")
     if p.fonte == "procedimentos" and p.grupos and "aihs_distintas" in p.medidas:
         context.append("Uma AIH pode aparecer em mais de um grupo de procedimentos.")
+    if "cid_principal" in p.grupos and "obitos" in p.medidas:
+        context.append("O ranking por contagem descreve os diagnósticos principais registrados nas AIHs com óbito."
+                       if p.top and p.ordenar == "obitos" else
+                       "O diagnóstico principal é o registrado na internação com óbito.")
+        context.append("Estabelecer a causa do óbito requer informação específica sobre a causa de morte.")
+    if cid_names:
+        sources = sorted({info["fonte"] for info in cid_names.values()})
+        context.append("Descrições dos diagnósticos: " + ", ".join(sources) + ".")
     preview = {"colunas": keys, "rotulos": labels, "linhas": values, "truncado": r.truncated,
                "sql": r.sql, "parametros": r.parameters}
+    if cid_names:
+        preview["diagnosticos"] = cid_names
     if not data or not any(row["_base"] for row in data):
         preview["linhas"] = []
         return "sem_registros", "Nenhum registro corresponde aos filtros utilizados.", context, preview
@@ -59,7 +96,11 @@ def render(p, r, periods):
     else:
         lines = []
         for row in values[:5]:
-            group = " · ".join(f"{items[key].label}: {display(v, key)}" for key, v in zip(p.grupos, row))
+            parts = []
+            for key, value in zip(p.grupos, row):
+                formatted = with_name(value) if key == "cid_principal" else display(value, key)
+                parts.append(f"{items[key].label}: {formatted}")
+            group = " · ".join(parts)
             measures = ", ".join(f"{items[k].label}: {display(v)}" for k, v in zip(p.medidas, row[len(p.grupos):]))
             lines.append(f"{group} — {measures}.")
         answer = "\n".join(lines)
