@@ -1,0 +1,83 @@
+{
+  "id": "GT081",
+  "system": "agent-txt2sql-langgraph",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "procedimento",
+      "total_internacoes"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "Feminino",
+        "PARTO NORMAL",
+        17712676
+      ],
+      [
+        "Feminino",
+        "PARTO CESARIANO",
+        11425181
+      ],
+      [
+        "Feminino",
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        5730851
+      ],
+      [
+        "Feminino",
+        "TRATAMENTO DE INTERCORRENCIAS CLINICAS NA GRAVIDEZ",
+        3641746
+      ],
+      [
+        "Feminino",
+        "CURETAGEM POS-ABORTAMENTO / PUERPERAL",
+        3096343
+      ],
+      [
+        "Masculino",
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        6231654
+      ],
+      [
+        "Masculino",
+        "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+        2530770
+      ],
+      [
+        "Masculino",
+        "TRATAMENTO DE OUTRAS DOENCAS BACTERIANAS",
+        2418076
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": true,
+  "cause": "escopo",
+  "reason": "A resposta apresenta os cinco procedimentos e as contagens para cada sexo, e todos os valores coincidem com o resultado esperado. O SQL executado, porém, consulta apenas `procedimentos` e não inclui `procedimentos_manuais`, como faz a referência; portanto, não calcula integralmente o escopo solicitado, embora as dez linhas exibidas coincidam com as esperadas. Os nomes das colunas são apenas aliases diferentes.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez nomes, rótulos de sexo e números apresentados correspondem às linhas retornadas pela execução SQL. COUNT(DISTINCT i.N_AIH) conta cada internação uma vez por procedimento, conforme solicitado. A prévia de replay está truncada, mas native_rows contém os dez resultados completos; não há afirmações factuais sem suporte."
+  }
+}

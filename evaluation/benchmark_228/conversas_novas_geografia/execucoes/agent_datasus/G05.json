@@ -1,0 +1,150 @@
+[
+  {
+    "state": "respondido",
+    "answer": "Internações (AIHs): 4.173.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "aihs"
+      ],
+      "rotulos": [
+        "Internações (AIHs)"
+      ],
+      "linhas": [
+        [
+          4173
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN hospital h ON h.CNES = i.CNES\nLEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END\nWHERE (i.DT_INTER BETWEEN ? AND ?) AND lower(strip_accents(mh.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(mh.SG_UF)) = lower(strip_accents(?))\nLIMIT 30001",
+      "parametros": [
+        "2014-10-01",
+        "2014-10-31",
+        "Campina Grande",
+        "PB"
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (entrada): 2008–2025.",
+      "Mês de entrada (AAAA-MM) = 2014-10",
+      "Município do hospital = Campina Grande",
+      "UF do hospital = PB"
+    ],
+    "history_used": false,
+    "question": "Preciso do número de internações iniciadas em outubro de 2014 em Campina Grande (PB). Qual é o total?",
+    "seconds": 2.172802082961425
+  },
+  {
+    "state": "respondido",
+    "answer": "Internações (AIHs): 1.996.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "aihs"
+      ],
+      "rotulos": [
+        "Internações (AIHs)"
+      ],
+      "linhas": [
+        [
+          1996
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nWHERE (i.DT_INTER BETWEEN ? AND ?) AND lower(strip_accents(mr.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(mr.SG_UF)) = lower(strip_accents(?))\nLIMIT 30001",
+      "parametros": [
+        "2014-10-01",
+        "2014-10-31",
+        "Campina Grande",
+        "PB"
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (entrada): 2008–2025.",
+      "Mês de entrada (AAAA-MM) = 2014-10",
+      "Município de residência = Campina Grande",
+      "UF de residência = PB"
+    ],
+    "history_used": true,
+    "question": "Use o endereço de quem foi internado, mesmo que o atendimento ocorresse fora da cidade.",
+    "seconds": 2.085473000071943
+  },
+  {
+    "state": "respondido",
+    "answer": "Internações (AIHs): 402.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "aihs"
+      ],
+      "rotulos": [
+        "Internações (AIHs)"
+      ],
+      "linhas": [
+        [
+          402
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nWHERE (i.DT_INTER BETWEEN ? AND ?) AND lower(strip_accents(mr.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(mr.SG_UF)) = lower(strip_accents(?)) AND i.DIAS_PERM > ?\nLIMIT 30001",
+      "parametros": [
+        "2014-10-01",
+        "2014-10-31",
+        "Campina Grande",
+        "PB",
+        6
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (entrada): 2008–2025.",
+      "Mês de entrada (AAAA-MM) = 2014-10",
+      "Município de residência = Campina Grande",
+      "UF de residência = PB",
+      "Dias de permanência > 6"
+    ],
+    "history_used": true,
+    "question": "Consegue me dizer quantas daquelas internações tiveram permanência registrada de pelo menos sete dias?",
+    "seconds": 2.383712665992789
+  },
+  {
+    "state": "respondido",
+    "answer": "Internações (AIHs): 261.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "aihs"
+      ],
+      "rotulos": [
+        "Internações (AIHs)"
+      ],
+      "linhas": [
+        [
+          261
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nWHERE (i.DT_INTER BETWEEN ? AND ?) AND lower(strip_accents(mr.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(mr.SG_UF)) = lower(strip_accents(?)) AND i.DIAS_PERM > ?\nLIMIT 30001",
+      "parametros": [
+        "2014-10-01",
+        "2014-10-31",
+        "Campina Grande",
+        "PB",
+        9
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (entrada): 2008–2025.",
+      "Mês de entrada (AAAA-MM) = 2014-10",
+      "Município de residência = Campina Grande",
+      "UF de residência = PB",
+      "Dias de permanência > 9"
+    ],
+    "history_used": true,
+    "question": "Troque o limite de sete para dez dias e mantenha o restante.",
+    "seconds": 2.445775708067231
+  }
+]

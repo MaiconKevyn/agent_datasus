@@ -1,0 +1,97 @@
+{
+  "id": "GT118",
+  "system": "agent-txt2sql-langgraph",
+  "category": "agregacao_simples",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "CNES",
+      "NO_HOSPITAL",
+      "total_internacoes"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "0010529",
+        "HRPL",
+        197493
+      ],
+      [
+        "2082209",
+        "PS E MATERNIDADE NAIR FONSECA LEITAO ARANTES",
+        171611
+      ],
+      [
+        "2338114",
+        "HOSPITAL SANTA LUCIA",
+        140128
+      ],
+      [
+        "2772299",
+        "HOSPITAL MUNICIPAL SANTA INES",
+        125309
+      ],
+      [
+        "2328003",
+        "HOSPITAL E CASA DE SAUDE DE RUSSAS",
+        115356
+      ],
+      [
+        "0004170",
+        "MATERNIDADE TSYLLA BALBINO",
+        113215
+      ],
+      [
+        "2577763",
+        "HOSPITAL DOUTOR EULALINO IGNACIO DE ANDRADE HZS",
+        113056
+      ],
+      [
+        "0003840",
+        "MATERNIDADE ALBERT SABIN",
+        110860
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Incorrect",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A consulta filtra internações com VAL_UTI > 0, mas a referência e a informação do catálogo indicam MARCA_UTI > 0 para identificar uso de UTI. Assim, a execução não estabelece quais hospitais atendem ao critério pedido. A lista apresentada corresponde à execução, mas difere dos resultados esperados: por exemplo, omite CNES 2351994 (128.663), 6303153 (122.035) e 2006340 (117.395), e inclui CNES com volumes menores. Como não há evidência de que os hospitais listados necessariamente tiveram internações com uso de UTI segundo MARCA_UTI, não classifico isso como alegação inventada ou diretamente contradita pelos dados disponíveis.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Todos os dez CNES, nomes e totais correspondem às linhas retornadas pela execução, na mesma ordem. A consulta define ausência de internações com VAL_UTI > 0; embora o catálogo recomende MARCA_UTI > 0 para identificar uso de UTI, a resposta descreve corretamente o filtro que a própria consulta aplicou."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta acerta os três primeiros CNES e seus volumes, mas não apresenta os dez hospitais pedidos. A consulta executada filtra por VAL_UTI > 0, enquanto a referência define uso de UTI por MARCA_UTI > 0; por isso, os resultados divergem. Por exemplo, a referência inclui 2351994 com 128.663 internações, mas a resposta o omite e inclui CNES com volumes menores, como 0003840 (110.860). Assim, a execução não sustenta que a lista apresentada corresponda ao critério solicitado.",
+    "review": {
+      "label": "Incorrect",
+      "complete": false,
+      "faithful": false,
+      "hallucination": false,
+      "sql_semantic": false,
+      "sql_equivalent_representation": false,
+      "cause": "filtro",
+      "reason": "A consulta filtra internações com VAL_UTI > 0, mas a referência e a informação do catálogo indicam MARCA_UTI > 0 para identificar uso de UTI. Assim, a execução não estabelece quais hospitais atendem ao critério pedido. A lista apresentada corresponde à execução, mas difere dos resultados esperados: por exemplo, omite CNES 2351994 (128.663), 6303153 (122.035) e 2006340 (117.395), e inclui CNES com volumes menores. Como não há evidência de que os hospitais listados necessariamente tiveram internações com uso de UTI segundo MARCA_UTI, não classifico isso como alegação inventada ou diretamente contradita pelos dados disponíveis."
+    }
+  }
+}

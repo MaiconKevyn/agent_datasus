@@ -1,0 +1,49 @@
+{
+  "id": "NI26",
+  "system": "agent_datasus",
+  "category": "Procedimento",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs_distintas",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        4134900,
+        4134900
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 4134900,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 4.134.900 AIHs distintas, igual ao resultado esperado e ao valor retornado pela execução. O SQL aplica os filtros de ano de saída e prefixo do procedimento; as faixas particionam os números de AIH, permitindo somar as contagens distintas sem duplicar AIHs.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O número 4.134.900 corresponde ao resultado da execução: soma das contagens distintas de N_AIH, filtradas por alta em 2011 e código de procedimento iniciado por 04. O catálogo confirma que o procedimento está na tabela internacao_procedimento e que N_AIH identifica a AIH."
+  }
+}

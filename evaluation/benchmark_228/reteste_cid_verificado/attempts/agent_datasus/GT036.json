@@ -1,0 +1,52 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 11.325.421.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Ano de entrada = 2015"
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE year(i.DT_INTER) = ?\nLIMIT 51",
+  "params": [
+    2015
+  ],
+  "rows": [
+    [
+      11325421
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.13225,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.427921750000678,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5011,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5008
+        },
+        "output_tokens": 131,
+        "output_tokens_details": {
+          "reasoning_tokens": 25
+        },
+        "total_tokens": 5142
+      }
+    }
+  ],
+  "wall_seconds": 3.7981090000248514,
+  "system": "agent_datasus",
+  "id": "GT036",
+  "question": "Quantas internações tiveram entrada em 2015?"
+}

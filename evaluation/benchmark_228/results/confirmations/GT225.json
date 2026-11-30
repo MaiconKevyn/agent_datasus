@@ -1,0 +1,112 @@
+{
+  "id": "GT225",
+  "original": {
+    "id": "GT225",
+    "difficulty": "hard",
+    "question": "Qual a taxa de mortalidade por sexo e faixa etaria nas internacoes por COVID ou coronavirus?",
+    "query": "WITH base AS (SELECT s.\"DESCRICAO\" AS sexo, CASE WHEN i.\"IDADE\" < 40 THEN '00-39' WHEN i.\"IDADE\" BETWEEN 40 AND 59 THEN '40-59' WHEN i.\"IDADE\" BETWEEN 60 AND 79 THEN '60-79' ELSE '80+' END AS faixa_etaria, CASE WHEN i.\"IDADE\" < 40 THEN 1 WHEN i.\"IDADE\" BETWEEN 40 AND 59 THEN 2 WHEN i.\"IDADE\" BETWEEN 60 AND 79 THEN 3 ELSE 4 END AS ordem, i.\"MORTE\" FROM internacoes i JOIN sexo s ON i.\"SEXO\" = s.\"SEXO\" WHERE i.\"DIAG_PRINC\" IN ('B342', 'B972') AND i.\"IDADE\" IS NOT NULL) SELECT sexo, faixa_etaria, COUNT(*) AS total_internacoes, SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM base GROUP BY sexo, faixa_etaria, ordem ORDER BY sexo, ordem;",
+    "tables": [
+      "internacoes",
+      "sexo"
+    ],
+    "notes": "Tema: doencas especificas. Metrica: mortality_cross_tab. Denominador/escopo: internacoes B342/B972 por sexo e faixa. Calcula taxa por sexo e faixa etaria para B342/B972.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...\" BETWEEN 60 AND 79 THEN 3 ELSE 4 END AS ordem, i.\"MORTE\" FROM internacoes i JOIN sexo s ON i.\"SEXO\" = s.\"SEXO\" WHERE i...\n                                                                          ^",
+    "seconds": 0.0007779999868944287,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual a taxa de mortalidade por sexo e faixa etária (0-39, 40-59, 60-79, 80 ou mais) nas internações por COVID ou coronavírus?",
+    "sql": "WITH base AS (SELECT s.\"DESCRICAO\" AS sexo, CASE WHEN i.\"IDADE\" < 40 THEN '00-39' WHEN i.\"IDADE\" BETWEEN 40 AND 59 THEN '40-59' WHEN i.\"IDADE\" BETWEEN 60 AND 79 THEN '60-79' ELSE '80+' END AS faixa_etaria, CASE WHEN i.\"IDADE\" < 40 THEN 1 WHEN i.\"IDADE\" BETWEEN 40 AND 59 THEN 2 WHEN i.\"IDADE\" BETWEEN 60 AND 79 THEN 3 ELSE 4 END AS ordem, i.\"MORTE\" FROM internacao i JOIN sexo s ON i.\"SEXO\" = s.\"SEXO\" WHERE i.\"DIAG_PRINC\" IN ('B342', 'B972') AND i.\"IDADE\" IS NOT NULL) SELECT sexo, faixa_etaria, COUNT(*) AS total_internacoes, SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM base GROUP BY sexo, faixa_etaria, ordem ORDER BY sexo, ordem",
+    "category": "agregacao_complexa",
+    "prior_reason": "Faixas não ditas (explicitadas); COVID aceita B342 só. Rótulo de faixa é CASE."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual a taxa de óbito durante a internação, por sexo e faixa etária (0–39, 40–59, 60–79 e 80 anos ou mais), entre as internações cujo diagnóstico principal esteja codificado como B34.2 ou B97.2?",
+    "reason": "A consulta calcula corretamente a proporção de óbitos por internação, sexo e faixa etária, e a junção com sexo não exclui os códigos presentes no fato. Porém, B34.2 e B97.2, usados pela consulta original, não definem por si só internações por COVID-19. A pergunta foi ajustada para nomear precisamente os códigos analisados, sem atribuir a eles um significado mais amplo."
+  },
+  "status": "Corrected",
+  "question": "Qual a taxa de óbito durante a internação, por sexo e faixa etária (0–39, 40–59, 60–79 e 80 anos ou mais), entre as internações cujo diagnóstico principal esteja codificado como B34.2 ou B97.2?",
+  "sql": "WITH base AS (SELECT s.\"DESCRICAO\" AS sexo, CASE WHEN i.\"IDADE\" < 40 THEN '00-39' WHEN i.\"IDADE\" BETWEEN 40 AND 59 THEN '40-59' WHEN i.\"IDADE\" BETWEEN 60 AND 79 THEN '60-79' ELSE '80+' END AS faixa_etaria, CASE WHEN i.\"IDADE\" < 40 THEN 1 WHEN i.\"IDADE\" BETWEEN 40 AND 59 THEN 2 WHEN i.\"IDADE\" BETWEEN 60 AND 79 THEN 3 ELSE 4 END AS ordem, i.\"MORTE\" FROM internacao i JOIN sexo s ON i.\"SEXO\" = s.\"SEXO\" WHERE i.\"DIAG_PRINC\" IN ('B342', 'B972') AND i.\"IDADE\" IS NOT NULL) SELECT sexo, faixa_etaria, COUNT(*) AS total_internacoes, SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM base GROUP BY sexo, faixa_etaria, ordem ORDER BY sexo, ordem",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "sexo",
+      "faixa_etaria",
+      "total_internacoes",
+      "total_mortes",
+      "taxa_mortalidade"
+    ],
+    "rows": [
+      [
+        "Feminino",
+        "00-39",
+        151054,
+        10669,
+        7.06
+      ],
+      [
+        "Feminino",
+        "40-59",
+        277215,
+        42649,
+        15.38
+      ],
+      [
+        "Feminino",
+        "60-79",
+        313843,
+        81206,
+        25.87
+      ],
+      [
+        "Feminino",
+        "80+",
+        115024,
+        40433,
+        35.15
+      ],
+      [
+        "Masculino",
+        "00-39",
+        180950,
+        14655,
+        8.1
+      ],
+      [
+        "Masculino",
+        "40-59",
+        368539,
+        59979,
+        16.27
+      ],
+      [
+        "Masculino",
+        "60-79",
+        358297,
+        103416,
+        28.86
+      ],
+      [
+        "Masculino",
+        "80+",
+        106866,
+        41284,
+        38.63
+      ]
+    ],
+    "truncated": false,
+    "seconds": 1.0211497499840334
+  },
+  "difficulty": "hard",
+  "category": "agregacao_complexa",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta esclarecida e o SQL são semanticamente consistentes: contam internações com diagnóstico principal B342 ou B972, agrupam por sexo e pelas faixas etárias pedidas, e calculam óbitos durante a internação divididos pelo total de internações de cada grupo. IDADE está em anos; a junção com sexo não duplica internações e respeita o mapeamento do fato (1 masculino, 3 feminino). A métrica usa MORTE, não CID_MORTE: portanto mede óbito durante a internação, não sua causa. O escopo temporal é toda a base, sem recorte de ano, e não há filtro temporal não solicitado."
+  }
+}

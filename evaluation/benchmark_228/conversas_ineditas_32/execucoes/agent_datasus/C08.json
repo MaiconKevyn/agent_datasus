@@ -1,0 +1,88 @@
+[
+  {
+    "state": "fora",
+    "answer": "O extrato local não contém consultas ambulatoriais, inclusive as que não geraram internação.",
+    "choices": [],
+    "result": null,
+    "context": [],
+    "history_used": false,
+    "question": "Quero o total de consultas ambulatoriais feitas no Brasil em março de 2013, inclusive as que nunca geraram internação.",
+    "seconds": 3.13259900000412
+  },
+  {
+    "state": "respondido",
+    "answer": "Internações (AIHs): 952.786.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "aihs"
+      ],
+      "rotulos": [
+        "Internações (AIHs)"
+      ],
+      "linhas": [
+        [
+          952786
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE (i.DT_INTER BETWEEN ? AND ?)\nLIMIT 30001",
+      "parametros": [
+        "2013-03-01",
+        "2013-03-31"
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (entrada): 2008–2025.",
+      "Mês de entrada (AAAA-MM) = 2013-03"
+    ],
+    "history_used": true,
+    "question": "Vamos ficar com as internações: quantas começaram no país em março de 2013?",
+    "seconds": 2.328181167016737
+  },
+  {
+    "state": "respondido",
+    "answer": "Internações (AIHs): 176.693.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "aihs"
+      ],
+      "rotulos": [
+        "Internações (AIHs)"
+      ],
+      "linhas": [
+        [
+          176693
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN car_int ci ON ci.CAR_INT = i.CAR_INT\nWHERE (i.DT_INTER BETWEEN ? AND ?) AND lower(strip_accents(ci.DESCRICAO)) = lower(strip_accents(?))\nLIMIT 30001",
+      "parametros": [
+        "2013-03-01",
+        "2013-03-31",
+        "Eletivo"
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (entrada): 2008–2025.",
+      "Mês de entrada (AAAA-MM) = 2013-03",
+      "Caráter da internação = Eletivo"
+    ],
+    "history_used": true,
+    "question": "Nesse conjunto, conte apenas as internações eletivas.",
+    "seconds": 2.374480416998267
+  },
+  {
+    "state": "fora",
+    "answer": "O extrato não contém o tempo de espera entre a chegada à recepção e a entrada na sala de triagem.",
+    "choices": [],
+    "result": null,
+    "context": [],
+    "history_used": true,
+    "question": "E qual foi a mediana da espera dessas pessoas, em minutos, entre chegar à recepção e entrar na sala de triagem?",
+    "seconds": 2.439060124917887
+  }
+]

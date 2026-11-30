@@ -1,0 +1,83 @@
+{
+  "id": "GT129",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid_principal",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 51,
+    "rows": [
+      [
+        "A00",
+        13,
+        13
+      ],
+      [
+        "A000",
+        312,
+        312
+      ],
+      [
+        "A001",
+        14,
+        14
+      ],
+      [
+        "A009",
+        189,
+        189
+      ],
+      [
+        "A01",
+        1,
+        1
+      ],
+      [
+        "A010",
+        46,
+        46
+      ],
+      [
+        "A011",
+        12,
+        12
+      ],
+      [
+        "A012",
+        5,
+        5
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta lista corretamente os primeiros 50 códigos distintos exibidos, com contagens compatíveis com a execução, mas não cobre os 8.571 códigos solicitados; a ressalva informa que a exibição foi limitada. Além disso, o SQL executado não aplica os filtros da referência que excluem códigos nulos, vazios ou iguais a '0'/'0000'.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": false,
+    "reason": "Os códigos e as contagens exibidos correspondem às linhas retornadas pela execução, e a nota de exibição limitada é compatível com o resultado. Porém, os nomes/descrições dos diagnósticos não aparecem na consulta nem nos metadados fornecidos; portanto, não há evidência disponível para validar esses rótulos."
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "GT121",
+  "system": "health-system-chatbot",
+  "category": "outros",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio",
+      "uf",
+      "internacoes",
+      "taxa_obito_pct",
+      "posicao_volume",
+      "posicao_taxa_obito"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        "Rio Grande",
+        "RS",
+        241710,
+        6.55,
+        12,
+        20
+      ],
+      [
+        "São Leopoldo",
+        "RS",
+        208175,
+        6.88,
+        14,
+        12
+      ],
+      [
+        "Bagé",
+        "RS",
+        136302,
+        7.22,
+        20,
+        7
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta identifica os três municípios presentes nas duas classificações: Bagé (RS), São Leopoldo (RS) e Rio Grande (RS), e informa corretamente suas internações e posições. Os valores conferem com a execução: Bagé, 136.302 internações e 7,22% (20º e 7º); São Leopoldo, 208.175 e 6,88% (14º e 12º); Rio Grande, 241.710 e 6,55% (12º e 20º). Também informa corretamente que não há municípios do MA entre os resultados. O SQL calcula a interseção dos 20 primeiros em volume e em taxa, considerando conjuntamente MA e RS e aplicando o desempate solicitado. As colunas adicionais são auxiliares; os municípios e valores pedidos correspondem aos esperados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os três municípios, seus volumes, taxas e posições correspondem às linhas retornadas pela execução. A afirmação de que não há municípios do MA entre os resultados também é sustentada: a consulta retorna apenas os três municípios do RS. A taxa é calculada como percentual de internações com óbito, e o JOIN usado exclui municípios sem correspondência na tabela municipal."
+  }
+}

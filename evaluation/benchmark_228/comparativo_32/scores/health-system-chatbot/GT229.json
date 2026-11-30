@@ -1,0 +1,92 @@
+{
+  "id": "GT229",
+  "system": "health-system-chatbot",
+  "category": "hospital",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf_residencia",
+      "uf_hospital",
+      "par_de_ufs",
+      "internacoes"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "GO",
+        "DF",
+        "GO → DF",
+        687190
+      ],
+      [
+        "MA",
+        "PI",
+        "MA → PI",
+        152276
+      ],
+      [
+        "MG",
+        "SP",
+        "MG → SP",
+        141547
+      ],
+      [
+        "BA",
+        "PE",
+        "BA → PE",
+        128697
+      ],
+      [
+        "PE",
+        "BA",
+        "PE → BA",
+        78724
+      ],
+      [
+        "SC",
+        "PR",
+        "SC → PR",
+        58944
+      ],
+      [
+        "BA",
+        "SE",
+        "BA → SE",
+        52131
+      ],
+      [
+        "PB",
+        "PE",
+        "PB → PE",
+        48319
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente o maior par, GO → DF (687.190), os três seguintes e o intervalo dos cinco demais valores (de 38.936 a 78.724). Também ressalva que 2025 está incompleto. Porém, não identifica individualmente todos os dez pares solicitados. O SQL calcula os pares e volumes pedidos; a coluna auxiliar com o par concatenado não altera os resultados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os quatro pares e respectivos volumes citados correspondem às linhas retornadas. A faixa de 38.936 a 78.724 para os demais pares também confere com os seis valores restantes. O texto descreve corretamente as geografias usadas pela consulta, e a base cobre altas de 2008 a 2025, com 2025 incompleto, conforme o catálogo."
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "GT050",
+  "system": "agent_datasus",
+  "category": "taxa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1.7460138517769461,
+        42054821,
+        42054821
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1.75,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 1,75%, correspondente a 1,746% arredondado a duas casas. O SQL considera internações com idade entre 30 e 45 anos, inclusive; nessa faixa, os 42.054.821 registros têm desfecho válido, então o denominador coincide com a base de internações. A formulação «por 100 AIHs com desfecho informado» é compatível com o cálculo.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta retorna 1,7460%, que arredondado a duas casas é 1,75%. O numerador conta AIHs com MORTE verdadeira e o denominador conta AIHs com MORTE não nula; a execução mostra 42.054.821 AIHs em ambos os totais. A faixa etária aplicada é inclusiva, de 30 a 45 anos."
+  }
+}

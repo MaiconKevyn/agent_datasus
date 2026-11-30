@@ -1,0 +1,125 @@
+{
+  "id": "GT115",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "especialidade",
+      "hospital",
+      "cnes",
+      "valor_total",
+      "aihs",
+      "_base",
+      "_validos_valor_total"
+    ],
+    "row_count": 183,
+    "rows": [
+      [
+        "Cirúrgico",
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        "2078015",
+        1830467859.02,
+        402874,
+        402874,
+        402874
+      ],
+      [
+        "Clínico",
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        "2078015",
+        1186730005.36,
+        347061,
+        347061,
+        347061
+      ],
+      [
+        "Crônicos",
+        "CASAS ANDRE LUIZ GUARULHOS",
+        "2082276",
+        262814507.23,
+        1177,
+        1177,
+        1177
+      ],
+      [
+        "Leito dia / AIDS",
+        "HOSPITAL NOSSA SENHORA DA CONCEICAO",
+        "2237571",
+        3184775.2,
+        5771,
+        5771,
+        5771
+      ],
+      [
+        "Leito dia / cirúrgico",
+        "HOSPITAL DAS CLINICAS FAEPA RIBEIRAO PRETO",
+        "2082187",
+        44320505.68,
+        58031,
+        58031,
+        58031
+      ],
+      [
+        "Leito dia / geriatria",
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        "2078015",
+        537190.79,
+        8437,
+        8437,
+        8437
+      ],
+      [
+        "Leito dia / intercorrência pós-transplante",
+        "HOSPITAL AMARAL CARVALHO JAU",
+        "2083086",
+        23122426.22,
+        26558,
+        26558,
+        26558
+      ],
+      [
+        "Leito dia / saúde mental",
+        "CLINICA DR HELIO ROTENBERG",
+        "0016292",
+        21371721.24,
+        32916,
+        32916,
+        32916
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "truncamento",
+  "reason": "A resposta apresenta as especialidades, hospitais, CNES e receitas, incluindo empates em Saúde mental (longa permanência), e informa 183 grupos. Os valores e registros visíveis coincidem com a execução. Porém, a prévia da execução está truncada; por isso, não é possível confirmar todas as linhas listadas nem comprovar que o conjunto completo corresponde integralmente ao esperado. Não há contradição demonstrada que caracterize alucinação. O SQL calcula o ranking solicitado, com o limite de pelo menos 501 internações.",
+  "projection_match": [
+    "especialidade",
+    "CNES",
+    "receita_total"
+  ],
+  "representation_only": false,
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores, nomes, CNES e contagens apresentados correspondem às linhas retornadas pela execução. O SQL considera todas as internações, aplica o mínimo de 501 AIHs por hospital e especialidade e seleciona o maior valor total por especialidade. Na especialidade “Saúde mental (longa permanência)”, vários hospitais empatam em receita zero; incluí-los é consistente com a execução e com a inclusão de empates."
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "state": "respondido",
+  "answer": "Óbitos por 100 AIHs com desfecho informado (%): 7,84.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "UF de residência = RS",
+    "Ano de entrada = 2021"
+  ],
+  "sql": "SELECT 100.0 * count(*) FILTER (WHERE i.MORTE) / nullif(count(i.MORTE), 0) AS mortalidade, count(*) AS _base, count(i.MORTE) AS _validos_mortalidade\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = i.MUNIC_RES\nWHERE lower(strip_accents(mr.SG_UF)) = lower(strip_accents(?)) AND year(i.DT_INTER) = ?\nLIMIT 51",
+  "params": [
+    "RS",
+    2021
+  ],
+  "rows": [
+    [
+      7.839529250222019
+    ]
+  ],
+  "columns": [
+    "mortalidade"
+  ],
+  "sql_seconds": 0.21611000000000002,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.975556915975176,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 3364,
+        "input_tokens_details": {
+          "cache_write_tokens": 43,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 43
+          },
+          "cached_tokens": 3318
+        },
+        "output_tokens": 156,
+        "output_tokens_details": {
+          "reasoning_tokens": 61
+        },
+        "total_tokens": 3520
+      }
+    }
+  ],
+  "wall_seconds": 4.289696958963759,
+  "system": "agent_datasus",
+  "id": "GT049",
+  "question": "Qual foi a taxa de mortalidade das internações de pacientes residentes no Rio Grande do Sul, com entrada no hospital em 2021?"
+}

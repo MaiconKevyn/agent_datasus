@@ -1,0 +1,56 @@
+{
+  "id": "GT177",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "valor_medio",
+      "_base",
+      "_validos_valor_medio"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "Feminino",
+        1336.041386158646,
+        123759548,
+        123759548
+      ],
+      [
+        "Masculino",
+        1974.7408307169605,
+        88064947,
+        88064947
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa o custo médio por AIH para os dois sexos, com os valores corretos arredondados a duas casas: Feminino, R$ 1.336,04; Masculino, R$ 1.974,74. Ambos correspondem às médias obtidas na execução. O SQL agrupa por sexo e calcula a média de VAL_TOT; embora não exclua explicitamente valores nulos, a função AVG os ignora, portanto calcula o indicador solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores médios por AIH correspondem aos resultados da consulta, arredondados para centavos. Os rótulos de sexo também são sustentados pela junção com a dimensão sexo; no fato, os registros femininos são codificados como 3 e os masculinos como 1."
+  }
+}

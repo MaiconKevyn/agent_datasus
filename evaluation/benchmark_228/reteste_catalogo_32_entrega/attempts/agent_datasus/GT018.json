@@ -1,0 +1,57 @@
+{
+  "state": "respondido",
+  "answer": "Município do indicador: São Paulo · UF do município: SP — População registrada (pessoas): 11.895.578.",
+  "context": [
+    "Unidade de análise: registros município-ano.",
+    "Anos disponíveis (indicador): 2008, 2009, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2024.",
+    "Ano do indicador = 2024",
+    "Ranking solicitado: 1 grupos por População registrada (pessoas)."
+  ],
+  "sql": "SELECT ms.NO_MUNICIPIO AS municipio, ms.SG_UF AS uf, sum(s.QT_POPULACAO) AS populacao, count(*) AS _base, count(s.QT_POPULACAO) AS _validos_populacao\nFROM socioeconomico s\nLEFT JOIN municipios ms ON ms.CO_MUNICIPIO_6D = s.CO_MUNICIPIO_6D\nWHERE s.NU_ANO = ?\nGROUP BY 1, 2\nORDER BY populacao DESC NULLS LAST, municipio ASC NULLS LAST, uf ASC NULLS LAST\nLIMIT 1",
+  "params": [
+    2024
+  ],
+  "rows": [
+    [
+      "São Paulo",
+      "SP",
+      11895578
+    ]
+  ],
+  "columns": [
+    "municipio",
+    "uf",
+    "populacao"
+  ],
+  "sql_seconds": 0.0033,
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.7101360419765115,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 6492,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 6489
+        },
+        "output_tokens": 213,
+        "output_tokens_details": {
+          "reasoning_tokens": 94
+        },
+        "total_tokens": 6705
+      }
+    }
+  ],
+  "wall_seconds": 7.33421125006862,
+  "system": "agent_datasus",
+  "id": "GT018",
+  "question": "Segundo os dados socioeconômicos disponíveis, qual município tinha a maior população no ano mais recente disponível (2024) e quantos habitantes tinha?"
+}

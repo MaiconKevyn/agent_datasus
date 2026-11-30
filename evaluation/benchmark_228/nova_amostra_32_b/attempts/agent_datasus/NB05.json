@@ -1,0 +1,52 @@
+{
+  "state": "sem_registros",
+  "answer": "Nenhum registro corresponde aos filtros utilizados. Internações (AIHs): 0.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Ano de entrada = 2017",
+    "Especialidade do leito da AIH = Pediatria",
+    "Idade registrada em anos completos no SIHRD9 ≤ 0"
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE year(i.DT_INTER) = ? AND lower(strip_accents(CASE i.ESPEC WHEN 1 THEN 'Cirúrgico' WHEN 2 THEN 'Obstétrico' WHEN 3 THEN 'Clínico' WHEN 4 THEN 'Crônicos' WHEN 5 THEN 'Psiquiatria' WHEN 6 THEN 'Pneumologia sanitária' WHEN 7 THEN 'Pediátrico' WHEN 8 THEN 'Reabilitação' WHEN 9 THEN 'Leito dia / cirúrgico' WHEN 10 THEN 'Leito dia / AIDS' WHEN 11 THEN 'Leito dia / fibrose cística' WHEN 12 THEN 'Leito dia / intercorrência pós-transplante' WHEN 13 THEN 'Leito dia / geriatria' WHEN 14 THEN 'Leito dia / saúde mental' WHEN 17 THEN 'Não documentado' WHEN 87 THEN 'Saúde mental (longa permanência)' ELSE 'Código ' || cast(i.ESPEC as varchar) END)) = lower(strip_accents(?)) AND i.IDADE <= ?\nLIMIT 30001",
+  "params": [
+    2017,
+    "Pediatria",
+    0
+  ],
+  "rows": [],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.87863,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.184833958046511,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8390,
+        "input_tokens_details": {
+          "cache_write_tokens": 43,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 43
+          },
+          "cached_tokens": 8344
+        },
+        "output_tokens": 238,
+        "output_tokens_details": {
+          "reasoning_tokens": 91
+        },
+        "total_tokens": 8628
+      }
+    }
+  ],
+  "wall_seconds": 5.3948859999654815,
+  "system": "agent_datasus",
+  "id": "NB05",
+  "question": "Nas internações iniciadas em 2017 em leito pediátrico, quantas eram de crianças com menos de um ano completo?"
+}

@@ -1,0 +1,46 @@
+{
+  "state": "answered",
+  "answer": "Total de leitos SUS nos municípios do Espírito Santo em 2019: 4.312.",
+  "sql": "SELECT SUM(s.QT_LEITOS_SUS) AS leitos_sus\nFROM socioeconomico s\nJOIN municipios m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D\nWHERE s.NU_ANO = 2019\n  AND m.SG_UF = 'ES'",
+  "rows": [
+    [
+      4312
+    ]
+  ],
+  "columns": [
+    "leitos_sus"
+  ],
+  "sql_seconds": 0.0015655000461265445,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.796060000080615,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12767,
+        "completion_tokens": 307,
+        "total_tokens": 13074,
+        "prompt_tokens_details": {
+          "cached_tokens": 12574,
+          "cache_write_tokens": 190,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 51,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 6.4572914589662105,
+  "system": "text-to-sql-chatbot",
+  "id": "NI30",
+  "question": "Somando os indicadores municipais de 2019 do Espírito Santo, quantos leitos SUS havia no estado?"
+}

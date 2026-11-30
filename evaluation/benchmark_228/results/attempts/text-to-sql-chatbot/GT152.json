@@ -1,0 +1,67 @@
+{
+  "state": "answered",
+  "answer": "A mediana do valor total das internações com valor informado é **R$ 572,14**. Valores iguais a zero foram incluídos, se houver.",
+  "sql": "SELECT median(VAL_TOT) AS mediana_valor_total\nFROM internacao\nWHERE VAL_TOT IS NOT NULL",
+  "rows": [
+    [
+      572.1400000000001
+    ]
+  ],
+  "columns": [
+    "mediana_valor_total"
+  ],
+  "sql_seconds": 3.815614416031167,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 8.165106959000695,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12313,
+        "completion_tokens": 277,
+        "total_tokens": 12590,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 21,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 133,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 455,
+        "completion_tokens": 36,
+        "total_tokens": 491,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 8.834112917014863,
+  "system": "text-to-sql-chatbot",
+  "id": "GT152",
+  "question": "Qual a mediana do valor total das internações com valor informado?"
+}

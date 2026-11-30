@@ -1,0 +1,92 @@
+{
+  "id": "GT127",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid_principal",
+      "inicial",
+      "final",
+      "diferenca"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "A09",
+        1023825,
+        425235,
+        598590
+      ],
+      [
+        "O800",
+        4100669,
+        3573748,
+        526921
+      ],
+      [
+        "J459",
+        764752,
+        295966,
+        468786
+      ],
+      [
+        "O808",
+        552701,
+        214717,
+        337984
+      ],
+      [
+        "O809",
+        1130350,
+        794469,
+        335881
+      ],
+      [
+        "A049",
+        463823,
+        129206,
+        334617
+      ],
+      [
+        "J188",
+        436925,
+        136288,
+        300637
+      ],
+      [
+        "O821",
+        622829,
+        338103,
+        284726
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta lista os 10 diagnósticos e apresenta corretamente os valores de 2008–2012, 2019–2023 e a queda absoluta, conforme os resultados esperados. O SQL usa contagem >= 1001, equivalente a mais de 1.000 para contagens inteiras. Embora retorne códigos CID em vez de descrições, os códigos identificam os mesmos diagnósticos; as linhas exibidas correspondem integralmente às entidades e aos valores pedidos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez códigos, contagens e quedas apresentados coincidem com as linhas retornadas pela execução, e cada queda corresponde à subtração verificável entre os dois períodos. A consulta usa DT_INTER, conforme o pedido, e aplica o mínimo de 1.001 internações no período inicial. Os rótulos dos diagnósticos são afirmações fornecidas junto à resposta; não há evidência disponível que contradiga esses rótulos."
+  }
+}

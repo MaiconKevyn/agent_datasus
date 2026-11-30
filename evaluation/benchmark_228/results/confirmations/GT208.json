@@ -1,0 +1,151 @@
+{
+  "id": "GT208",
+  "original": {
+    "id": "GT208",
+    "difficulty": "hard",
+    "question": "Quais diagnosticos apresentam maior diferenca de permanencia media entre criancas e adultos, considerando diagnosticos com pelo menos 1000 internacoes em cada grupo?",
+    "query": "WITH agg AS (SELECT c.\"DESCRICAO\" AS diagnostico, CASE WHEN i.\"IDADE\" < 18 THEN 'criancas' ELSE 'adultos' END AS grupo_idade, COUNT(*) AS total_internacoes, AVG(i.\"DIAS_PERM\") AS media_dias FROM internacoes i JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" WHERE i.\"IDADE\" IS NOT NULL AND i.\"DIAS_PERM\" IS NOT NULL GROUP BY c.\"DESCRICAO\", grupo_idade), piv AS (SELECT diagnostico, MAX(CASE WHEN grupo_idade = 'criancas' THEN total_internacoes END) AS n_criancas, MAX(CASE WHEN grupo_idade = 'adultos' THEN total_internacoes END) AS n_adultos, MAX(CASE WHEN grupo_idade = 'criancas' THEN media_dias END) AS media_criancas, MAX(CASE WHEN grupo_idade = 'adultos' THEN media_dias END) AS media_adultos FROM agg GROUP BY diagnostico) SELECT diagnostico, n_criancas, n_adultos, ROUND(media_criancas, 2) AS media_criancas, ROUND(media_adultos, 2) AS media_adultos, ROUND(ABS(media_adultos - media_criancas), 2) AS diferenca_absoluta FROM piv WHERE n_criancas >= 1000 AND n_adultos >= 1000 ORDER BY diferenca_absoluta DESC LIMIT 10;",
+    "tables": [
+      "internacoes",
+      "cid"
+    ],
+    "notes": "Tema: permanencia. Metrica: difference_avg_los. Denominador/escopo: diagnosticos com >=1000 em cada grupo. Usa CTE e pivot condicional para comparar permanencia media criancas vs adultos.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...*) AS total_internacoes, AVG(i.\"DIAS_PERM\") AS media_dias FROM internacoes i JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" WHERE...\n                                                                          ^",
+    "seconds": 0.0008278749883174896,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais diagnósticos apresentam maior diferença de permanência média entre crianças (menores de 18 anos) e adultos, considerando diagnósticos com pelo menos 1000 internações em cada grupo? Liste os 10 primeiros.",
+    "sql": "WITH agg AS (\n  SELECT i.DIAG_PRINC AS cid, c.DESCRICAO AS diagnostico, CASE WHEN i.IDADE < 18 THEN 'criancas' ELSE 'adultos' END AS grupo,\n         COUNT(*) AS n, AVG(i.DIAS_PERM) AS media\n  FROM internacao i LEFT JOIN cid c ON i.DIAG_PRINC = c.CID GROUP BY 1, 2, 3),\npiv AS (\n  SELECT cid, diagnostico,\n         MAX(CASE WHEN grupo = 'criancas' THEN n END) AS n_criancas, MAX(CASE WHEN grupo = 'adultos' THEN n END) AS n_adultos,\n         MAX(CASE WHEN grupo = 'criancas' THEN media END) AS media_criancas, MAX(CASE WHEN grupo = 'adultos' THEN media END) AS media_adultos\n  FROM agg GROUP BY 1, 2)\nSELECT diagnostico, n_criancas, n_adultos, ROUND(media_criancas, 2) AS media_criancas, ROUND(media_adultos, 2) AS media_adultos,\n       ROUND(ABS(media_adultos - media_criancas), 2) AS diferenca_absoluta\nFROM piv WHERE n_criancas >= 1000 AND n_adultos >= 1000 ORDER BY diferenca_absoluta DESC LIMIT 10",
+    "category": "agregacao_complexa",
+    "prior_reason": "Gold agrupava pela descrição e fundia códigos F70x-F79x; 'crianças' explicitado como menores de 18."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais códigos de diagnóstico CID-10 apresentam a maior diferença absoluta na permanência média entre crianças (menores de 18 anos) e adultos (18 anos ou mais), considerando apenas códigos com pelo menos 1.000 internações em cada grupo? Liste os 10 primeiros, com o código e a descrição.",
+    "sql": "WITH agg AS (\n  SELECT\n    i.DIAG_PRINC AS cid,\n    COALESCE(c.DESCRICAO, cm.DESCRICAO) AS diagnostico,\n    CASE WHEN i.IDADE < 18 THEN 'criancas' ELSE 'adultos' END AS grupo,\n    COUNT(*) AS n,\n    AVG(i.DIAS_PERM) AS media\n  FROM internacao i\n  LEFT JOIN cid c ON i.DIAG_PRINC = c.CID\n  LEFT JOIN cid_manuais cm ON i.DIAG_PRINC = cm.CID\n  GROUP BY 1, 2, 3\n), piv AS (\n  SELECT\n    cid,\n    diagnostico,\n    MAX(CASE WHEN grupo = 'criancas' THEN n END) AS n_criancas,\n    MAX(CASE WHEN grupo = 'adultos' THEN n END) AS n_adultos,\n    MAX(CASE WHEN grupo = 'criancas' THEN media END) AS media_criancas,\n    MAX(CASE WHEN grupo = 'adultos' THEN media END) AS media_adultos\n  FROM agg\n  GROUP BY 1, 2\n)\nSELECT\n  cid,\n  diagnostico,\n  n_criancas,\n  n_adultos,\n  ROUND(media_criancas, 2) AS media_criancas,\n  ROUND(media_adultos, 2) AS media_adultos,\n  ROUND(ABS(media_adultos - media_criancas), 2) AS diferenca_absoluta\nFROM piv\nWHERE n_criancas >= 1000 AND n_adultos >= 1000\nORDER BY diferenca_absoluta DESC, cid\nLIMIT 10",
+    "reason": "A candidata calcula a comparação por código CID, mas não exibe o código; descrições podem não identificar univocamente cada diagnóstico. A pergunta foi especificada como comparação por código CID-10, preservando o corte etário, os mínimos por grupo e o limite de 10. O SQL inclui códigos ausentes da dimensão cid por meio de cid_manuais e usa desempate determinístico. A idade está documentada em anos completos e a granularidade da fato é uma linha por AIH.",
+    "second_review": {
+      "status": "Corrected",
+      "question": "Quais diagnósticos apresentam a maior diferença absoluta na permanência média entre crianças (menores de 18 anos) e adultos (18 anos ou mais), considerando diagnósticos com pelo menos 1.000 internações em cada grupo? Liste os 10 primeiros, com a descrição do diagnóstico.",
+      "sql": "WITH agg AS (\n  SELECT\n    COALESCE(c.DESCRICAO, cm.DESCRICAO) AS diagnostico,\n    CASE WHEN i.IDADE < 18 THEN 'criancas' ELSE 'adultos' END AS grupo_idade,\n    COUNT(*) AS total_internacoes,\n    AVG(i.DIAS_PERM) AS media_dias\n  FROM internacao i\n  LEFT JOIN cid c ON i.DIAG_PRINC = c.CID\n  LEFT JOIN cid_manuais cm ON i.DIAG_PRINC = cm.CID\n  WHERE i.IDADE IS NOT NULL\n    AND i.DIAS_PERM IS NOT NULL\n  GROUP BY 1, 2\n), piv AS (\n  SELECT\n    diagnostico,\n    MAX(CASE WHEN grupo_idade = 'criancas' THEN total_internacoes END) AS n_criancas,\n    MAX(CASE WHEN grupo_idade = 'adultos' THEN total_internacoes END) AS n_adultos,\n    MAX(CASE WHEN grupo_idade = 'criancas' THEN media_dias END) AS media_criancas,\n    MAX(CASE WHEN grupo_idade = 'adultos' THEN media_dias END) AS media_adultos\n  FROM agg\n  GROUP BY diagnostico\n)\nSELECT\n  diagnostico,\n  n_criancas,\n  n_adultos,\n  ROUND(media_criancas, 2) AS media_criancas,\n  ROUND(media_adultos, 2) AS media_adultos,\n  ROUND(ABS(media_adultos - media_criancas), 2) AS diferenca_absoluta\nFROM piv\nWHERE n_criancas >= 1000 AND n_adultos >= 1000\nORDER BY diferenca_absoluta DESC\nLIMIT 10",
+      "reason": "A candidata muda a granularidade da intenção original: compara códigos CID individualmente, enquanto a pergunta original e a consulta de referência agrupam pelo diagnóstico descrito. Ajustei a redação e o SQL para preservar essa granularidade, usar a tabela SIHRD9 internacao e incluir diagnósticos ausentes da dimensão cid por meio de cid_manuais. A comparação continua sendo entre médias de DIAS_PERM por internação, com o mínimo de 1.000 internações em cada grupo etário."
+    }
+  },
+  "status": "Unverifiable",
+  "question": "Quais códigos de diagnóstico CID-10 apresentam a maior diferença absoluta na permanência média entre crianças (menores de 18 anos) e adultos (18 anos ou mais), considerando apenas códigos com pelo menos 1.000 internações em cada grupo? Liste os 10 primeiros, com o código e a descrição.",
+  "sql": "WITH agg AS (\n  SELECT\n    i.DIAG_PRINC AS cid,\n    COALESCE(c.DESCRICAO, cm.DESCRICAO) AS diagnostico,\n    CASE WHEN i.IDADE < 18 THEN 'criancas' ELSE 'adultos' END AS grupo,\n    COUNT(*) AS n,\n    AVG(i.DIAS_PERM) AS media\n  FROM internacao i\n  LEFT JOIN cid c ON i.DIAG_PRINC = c.CID\n  LEFT JOIN cid_manuais cm ON i.DIAG_PRINC = cm.CID\n  GROUP BY 1, 2, 3\n), piv AS (\n  SELECT\n    cid,\n    diagnostico,\n    MAX(CASE WHEN grupo = 'criancas' THEN n END) AS n_criancas,\n    MAX(CASE WHEN grupo = 'adultos' THEN n END) AS n_adultos,\n    MAX(CASE WHEN grupo = 'criancas' THEN media END) AS media_criancas,\n    MAX(CASE WHEN grupo = 'adultos' THEN media END) AS media_adultos\n  FROM agg\n  GROUP BY 1, 2\n)\nSELECT\n  cid,\n  diagnostico,\n  n_criancas,\n  n_adultos,\n  ROUND(media_criancas, 2) AS media_criancas,\n  ROUND(media_adultos, 2) AS media_adultos,\n  ROUND(ABS(media_adultos - media_criancas), 2) AS diferenca_absoluta\nFROM piv\nWHERE n_criancas >= 1000 AND n_adultos >= 1000\nORDER BY diferenca_absoluta DESC, cid\nLIMIT 10",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "cid",
+      "diagnostico",
+      "n_criancas",
+      "n_adultos",
+      "media_criancas",
+      "media_adultos",
+      "diferenca_absoluta"
+    ],
+    "rows": [
+      [
+        "G608",
+        "Outr neuropatias hereditarias e idiopaticas",
+        1029,
+        1842,
+        21.38,
+        7.1,
+        14.28
+      ],
+      [
+        "F068",
+        "Out trans ment esp dev les disf cer doen fis",
+        1350,
+        39807,
+        9.72,
+        22.05,
+        12.33
+      ],
+      [
+        "F232",
+        "Transt psicotico agudo tipo esquizofrenico",
+        1398,
+        9418,
+        29.23,
+        17.21,
+        12.02
+      ],
+      [
+        "H602",
+        "Otite externa maligna",
+        1070,
+        1278,
+        4.62,
+        16.07,
+        11.45
+      ],
+      [
+        "J961",
+        "Insuf respirat cronica",
+        5737,
+        14816,
+        25.41,
+        14.65,
+        10.76
+      ],
+      [
+        "G710",
+        "Distrofia muscular",
+        4731,
+        5655,
+        19.76,
+        9.3,
+        10.46
+      ],
+      [
+        "P059",
+        "Retardo NE do crescimento fetal",
+        6352,
+        1805,
+        13.07,
+        3.2,
+        9.87
+      ],
+      [
+        "H368",
+        "Outr transt retinianos em doenc COP",
+        2248,
+        2055,
+        9.48,
+        0.19,
+        9.29
+      ],
+      [
+        "K458",
+        "Outr hernias abdom espec s/obstr ou gangrena",
+        3351,
+        14164,
+        11.59,
+        2.61,
+        8.98
+      ],
+      [
+        "B231",
+        "Doenc p/HIV result linfadenopatias generaliz",
+        3047,
+        2009,
+        0.2,
+        9.03,
+        8.83
+      ]
+    ],
+    "truncated": false,
+    "seconds": 6.331793499994092
+  },
+  "difficulty": "hard",
+  "category": "agregacao_complexa"
+}

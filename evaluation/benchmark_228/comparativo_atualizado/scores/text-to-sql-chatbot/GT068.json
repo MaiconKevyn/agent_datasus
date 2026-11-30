@@ -1,0 +1,83 @@
+{
+  "id": "GT068",
+  "system": "text-to-sql-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_procedimento",
+      "procedimento",
+      "internacoes"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "0310010039",
+        "PARTO NORMAL",
+        17714531
+      ],
+      [
+        "0303140151",
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        11962505
+      ],
+      [
+        "0411010034",
+        "PARTO CESARIANO",
+        11426853
+      ],
+      [
+        "0303010061",
+        "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+        4765150
+      ],
+      [
+        "0303010037",
+        "TRATAMENTO DE OUTRAS DOENCAS BACTERIANAS",
+        4592711
+      ],
+      [
+        "0415010012",
+        "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+        4393964
+      ],
+      [
+        "0303140046",
+        "TRATAMENTO DAS DOENCAS CRONICAS DAS VIAS AEREAS INFERIORES",
+        4058453
+      ],
+      [
+        "0303060212",
+        "TRATAMENTO DE INSUFICIENCIA CARDIACA",
+        4041532
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente os três primeiros procedimentos e suas contagens, além da faixa de contagens dos demais. Porém, não identifica individualmente os procedimentos do 4º ao 10º lugar, como solicitado. Os valores apresentados são sustentados pelos resultados. O SQL calcula a contagem de internações distintas por procedimento; as linhas exibidas correspondem às entidades e aos valores esperados, e a coluna adicional com o código não altera essa equivalência.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As afirmações e os números apresentados são sustentados pelas linhas retornadas: parto normal lidera com 17.714.531 internações; pneumonias ou influenza tem 11.962.505; parto cesariano, 11.426.853; e o intervalo dos demais valores citados corresponde ao menor e ao maior do restante do top 10. A consulta conta AIHs distintas por procedimento, e a frase sobre contar cada internação uma vez por procedimento descreve corretamente esse método. O recorte temporal corresponde ao período disponível na base."
+  }
+}

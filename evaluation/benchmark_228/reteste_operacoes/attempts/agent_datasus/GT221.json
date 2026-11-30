@@ -1,0 +1,120 @@
+{
+  "state": "respondido",
+  "answer": "UF do hospital: MA · CNES do estabelecimento: 9161449 · Estabelecimento (nome): HOSPITAL DE CUIDADOS INTENSIVOS HCI — Óbitos por 100 AIHs com desfecho informado (%): 61,40.\nUF do hospital: MA · CNES do estabelecimento: 9065768 · Estabelecimento (nome): HOSPITAL MACRORREGIONAL DRA RUTH NOLETO — Óbitos por 100 AIHs com desfecho informado (%): 47,49.\nUF do hospital: MA · CNES do estabelecimento: 2308800 · Estabelecimento (nome): HOSPITAL DA CIDADE DR JACKSON LAGO — Óbitos por 100 AIHs com desfecho informado (%): 47,19.\nUF do hospital: MA · CNES do estabelecimento: 3388301 · Estabelecimento (nome): COMPLEXO HOSPITALAR GENTIL FILHO — Óbitos por 100 AIHs com desfecho informado (%): 46,13.\nUF do hospital: MA · CNES do estabelecimento: 2531208 · Estabelecimento (nome): INCOR SANTA MONICA — Óbitos por 100 AIHs com desfecho informado (%): 45,53.\nUF do hospital: RS · CNES do estabelecimento: 2693801 · Estabelecimento (nome): ASSOCIACAO HOSPITALAR VILA NOVA — Óbitos por 100 AIHs com desfecho informado (%): 53,71.\nUF do hospital: RS · CNES do estabelecimento: 2257815 · Estabelecimento (nome): HOSPITAL SAO VICENTE DE PAULO — Óbitos por 100 AIHs com desfecho informado (%): 46,61.\nUF do hospital: RS · CNES do estabelecimento: 2263858 · Estabelecimento (nome): HOSPITAL DE CARIDADE SAO VICENTE DE PAULO — Óbitos por 100 AIHs com desfecho informado (%): 46,43.\nUF do hospital: RS · CNES do estabelecimento: 0181927 · Estabelecimento (nome): HOSPITAL REGIONAL NELSON CORNETET — Óbitos por 100 AIHs com desfecho informado (%): 44,62.\nUF do hospital: RS · CNES do estabelecimento: 2257548 · Estabelecimento (nome): HOSPITAL NOSSA SENHORA APARECIDA DE CAMAQUA — Óbitos por 100 AIHs com desfecho informado (%): 41,98.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "UF do hospital em MA / RS",
+    "Internação com utilização de UTI = true",
+    "Ranking solicitado: 5 grupos por Óbitos por 100 AIHs com desfecho informado (%).",
+    "Ranking separado por UF do hospital.",
+    "Cada grupo deve ter pelo menos 501 AIHs."
+  ],
+  "sql": "SELECT * FROM (\nSELECT mh.SG_UF AS uf_hosp, i.CNES AS cnes, h.NO_HOSPITAL AS hospital, 100.0 * count(*) FILTER (WHERE i.MORTE) / nullif(count(i.MORTE), 0) AS mortalidade, count(*) AS _base, count(i.MORTE) AS _validos_mortalidade\nFROM internacao i\nLEFT JOIN hospital h ON h.CNES = i.CNES\nLEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = h.MUNIC_MOV\nWHERE lower(strip_accents(mh.SG_UF)) IN (lower(strip_accents(?)), lower(strip_accents(?))) AND (i.MARCA_UTI > 0) = ?\nGROUP BY 1, 2, 3\nHAVING count(*) >= ?\n) AS grupos\nQUALIFY row_number() OVER (PARTITION BY uf_hosp ORDER BY mortalidade DESC NULLS LAST, uf_hosp ASC NULLS LAST, cnes ASC NULLS LAST, hospital ASC NULLS LAST) <= ?\nORDER BY uf_hosp, mortalidade DESC NULLS LAST, uf_hosp ASC NULLS LAST, cnes ASC NULLS LAST, hospital ASC NULLS LAST\nLIMIT 30001",
+  "params": [
+    "MA",
+    "RS",
+    true,
+    501,
+    5
+  ],
+  "rows": [
+    [
+      "MA",
+      "9161449",
+      "HOSPITAL DE CUIDADOS INTENSIVOS HCI",
+      61.39705882352941
+    ],
+    [
+      "MA",
+      "9065768",
+      "HOSPITAL MACRORREGIONAL DRA RUTH NOLETO",
+      47.48637189582072
+    ],
+    [
+      "MA",
+      "2308800",
+      "HOSPITAL DA CIDADE DR JACKSON LAGO",
+      47.19283342343038
+    ],
+    [
+      "MA",
+      "3388301",
+      "COMPLEXO HOSPITALAR GENTIL FILHO",
+      46.12946109009101
+    ],
+    [
+      "MA",
+      "2531208",
+      "INCOR SANTA MONICA",
+      45.52845528455285
+    ],
+    [
+      "RS",
+      "2693801",
+      "ASSOCIACAO HOSPITALAR VILA NOVA",
+      53.71381758601857
+    ],
+    [
+      "RS",
+      "2257815",
+      "HOSPITAL SAO VICENTE DE PAULO",
+      46.60596026490066
+    ],
+    [
+      "RS",
+      "2263858",
+      "HOSPITAL DE CARIDADE SAO VICENTE DE PAULO",
+      46.4336940931021
+    ],
+    [
+      "RS",
+      "0181927",
+      "HOSPITAL REGIONAL NELSON CORNETET",
+      44.621790423317144
+    ],
+    [
+      "RS",
+      "2257548",
+      "HOSPITAL NOSSA SENHORA APARECIDA DE CAMAQUA",
+      41.98167239404353
+    ]
+  ],
+  "columns": [
+    "uf_hosp",
+    "cnes",
+    "hospital",
+    "mortalidade"
+  ],
+  "sql_seconds": 0.31312,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.063135874981526,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5668,
+        "input_tokens_details": {
+          "cache_write_tokens": 5665,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 5665
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 341,
+        "output_tokens_details": {
+          "reasoning_tokens": 197
+        },
+        "total_tokens": 6009
+      }
+    }
+  ],
+  "wall_seconds": 5.660527541011106,
+  "system": "agent_datasus",
+  "id": "GT221",
+  "question": "Em cada estado, Maranhão e Rio Grande do Sul, quais são os cinco hospitais com maior taxa de óbito nas internações com uso de UTI? Considere o estado do estabelecimento e apenas hospitais com mais de 500 internações com uso de UTI."
+}

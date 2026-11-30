@@ -1,0 +1,83 @@
+{
+  "id": "GT174",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "capitulo_cid",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "XV. Gravidez, parto e puerpério",
+        41827920,
+        41827920
+      ],
+      [
+        "X. Doenças do aparelho respiratório",
+        22409110,
+        22409110
+      ],
+      [
+        "XIX. Lesões, envenenamento e outras consequências de causas externas",
+        20987126,
+        20987126
+      ],
+      [
+        "IX. Doenças do aparelho circulatório",
+        20838983,
+        20838983
+      ],
+      [
+        "XI. Doenças do aparelho digestivo",
+        20304448,
+        20304448
+      ],
+      [
+        "I. Algumas doenças infecciosas e parasitárias",
+        16650558,
+        16650558
+      ],
+      [
+        "XIV. Doenças do aparelho geniturinário",
+        14817348,
+        14817348
+      ],
+      [
+        "II. Neoplasias [tumores]",
+        14187094,
+        14187094
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "juncao",
+  "reason": "A resposta informa corretamente os cinco primeiros capítulos e seus totais, mas omite os outros cinco solicitados; dizer que eles aparecem nos detalhes da consulta não os apresenta na resposta. O SQL não reproduz a junção de referência com cid_manuais: por isso, embora os resultados coincidam em várias linhas, há diferenças nos totais de XIV (14.817.348, contra 14.818.424) e II (14.187.094, contra 14.187.103).",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os cinco capítulos e as contagens informadas correspondem às linhas retornadas pela consulta. A observação de que os demais grupos estão nos detalhes da consulta também é compatível com os resultados, que incluem os dez grupos. A resposta não apresenta os cinco restantes no texto, mas a falta de cobertura não é alucinação."
+  }
+}

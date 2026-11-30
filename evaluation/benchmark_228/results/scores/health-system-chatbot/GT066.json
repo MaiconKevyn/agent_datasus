@@ -1,0 +1,74 @@
+{
+  "id": "GT066",
+  "system": "health-system-chatbot",
+  "category": "temporal",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano",
+      "internacoes"
+    ],
+    "row_count": 18,
+    "rows": [
+      [
+        2008,
+        10847124
+      ],
+      [
+        2009,
+        11114932
+      ],
+      [
+        2010,
+        11348269
+      ],
+      [
+        2011,
+        11267107
+      ],
+      [
+        2012,
+        11103230
+      ],
+      [
+        2013,
+        11179448
+      ],
+      [
+        2014,
+        11353704
+      ],
+      [
+        2015,
+        11325421
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente os totais mínimo e máximo — 10.531.843 em 2020 e 14.035.832 em 2024 — e descreve corretamente a tendência, mas não apresenta os totais de todos os anos, como solicitado. O SQL calcula a contagem por ano de internação; ordenar por ano em vez de ordenar pelo total não altera os resultados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": false,
+    "reason": "Os valores citados para 2020, 2024 e 2025 correspondem aos resultados da consulta, e a interpretação de “ano de entrada” como DT_INTER também está correta. Porém, a afirmação de que os registros cresceram até 2024 após a queda de 2020 contradiz os próprios dados: houve queda de 2021 para 2022? Não; o crescimento foi contínuo de 2020 a 2024. Há, contudo, uma queda de 2010 para 2011, anterior a 2020, portanto a descrição do período após 2020 é sustentada. A ressalva de que 2025 está incompleto, respaldada pelo catálogo, foi omitida, mas falta de cobertura não é alucinação."
+  }
+}

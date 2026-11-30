@@ -1,0 +1,67 @@
+{
+  "state": "answered",
+  "answer": "Foram registradas **52.237.009 internações** entre janeiro e março, somando todos os anos disponíveis (2008–2025), com base na data de entrada.",
+  "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao\nWHERE month(DT_INTER) BETWEEN 1 AND 3",
+  "rows": [
+    [
+      52237009
+    ]
+  ],
+  "columns": [
+    "internacoes"
+  ],
+  "sql_seconds": 0.11942595895379782,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.9003582920413464,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12486,
+        "completion_tokens": 216,
+        "total_tokens": 12702,
+        "prompt_tokens_details": {
+          "cached_tokens": 12483,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 54,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 467,
+        "completion_tokens": 41,
+        "total_tokens": 508,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 4.4124052920378745,
+  "system": "text-to-sql-chatbot",
+  "id": "GT155",
+  "question": "Quantas internações ocorreram no primeiro trimestre? Considere a data de internação (entrada)."
+}

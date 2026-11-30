@@ -13,7 +13,7 @@ from openai import APIError, OpenAI
 from ..clarification import CHOICES, resolve_reply
 from ..plan import InvalidPlan
 from ..service import Conversation
-from .formatting import scalar_answer
+from .formatting import display_value, scalar_answer
 from .prompts import ANSWER_SYSTEM_PROMPT, SQL_SYSTEM_PROMPT
 from .query import QuerySession
 from .schema import SQL_SCHEMA, SQL_SCHEMA_COM_HISTORICO
@@ -135,9 +135,16 @@ class TextToSQLAgent:
             return "sem_registros", "Nenhum registro encontrado para o recorte solicitado.", details, context
         if len(result.rows) == 1 and all(v is None for v in result.rows[0]):
             return "insuficiente", "A consulta não encontrou valores informados para a medida solicitada.", details, context
-        answer = scalar_answer(plan, result, attempt)
+        precision = {item["coluna"]: item["casas"] for item in plan.get("precisao_decimal", [])
+                     if item["coluna"] in columns}
+        displayed = result.rows
+        if precision:
+            displayed = [[display_value(value, precision.get(column)) for column, value in zip(columns, row)]
+                         for row in result.rows]
+            details["linhas_formatadas"] = displayed
+        answer = scalar_answer(plan, result, attempt, precision.get(columns[0]))
         if answer is None:
-            evidence = {"pergunta": question, "sql": sql, "colunas": columns, "amostra": result.rows[:50],
+            evidence = {"pergunta": question, "sql": sql, "colunas": columns, "amostra": displayed[:50],
                         "linhas_retornadas": len(result.rows), "truncado": result.truncated, "suposicoes": context}
             answer = llm.complete(self.answer_model, ANSWER_SYSTEM_PROMPT, json.dumps(evidence, ensure_ascii=False, default=str))
         return "respondido", answer, details, context

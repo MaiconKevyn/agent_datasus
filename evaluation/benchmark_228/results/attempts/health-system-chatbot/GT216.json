@@ -1,0 +1,145 @@
+{
+  "state": "answered",
+  "answer": "A média móvel simples da proporção de internações encerradas por óbito subiu de **4,28% em 2008** para um pico de **6,71% em 2022**, e recuou para **6,35% em 2023**. O cálculo usa o ano indicado e até os dois anos anteriores; nos primeiros anos, considera apenas os anos disponíveis. O recorte geográfico é por **residência** dos pacientes no Rio Grande do Sul.",
+  "sql": "WITH anual AS (\n    SELECT\n        year(i.DT_SAIDA) AS ano,\n        COUNT(*) FILTER (WHERE i.MORTE) * 1.0 / COUNT(*) AS proporcao_anual\n    FROM internacao i\n    JOIN municipios m\n      ON i.MUNIC_RES = m.CO_MUNICIPIO_6D\n    WHERE m.SG_UF = 'RS'\n      AND year(i.DT_SAIDA) BETWEEN 2008 AND 2023\n    GROUP BY year(i.DT_SAIDA)\n), anos AS (\n    SELECT unnest(range(2008, 2024)) AS ano\n), serie AS (\n    SELECT a.ano, n.proporcao_anual\n    FROM anos a\n    LEFT JOIN anual n USING (ano)\n)\nSELECT\n    ano,\n    proporcao_anual,\n    AVG(proporcao_anual) OVER (\n        ORDER BY ano\n        ROWS BETWEEN 2 PRECEDING AND CURRENT ROW\n    ) AS media_movel_simples_ate_3_anos\nFROM serie\nORDER BY ano",
+  "rows": [
+    {
+      "ano": 2008,
+      "proporcao_anual": 0.042845543074528404,
+      "media_movel_simples_ate_3_anos": 0.042845543074528404
+    },
+    {
+      "ano": 2009,
+      "proporcao_anual": 0.044841276378432694,
+      "media_movel_simples_ate_3_anos": 0.04384340972648055
+    },
+    {
+      "ano": 2010,
+      "proporcao_anual": 0.04596595401193102,
+      "media_movel_simples_ate_3_anos": 0.04455092448829737
+    },
+    {
+      "ano": 2011,
+      "proporcao_anual": 0.04621650710130349,
+      "media_movel_simples_ate_3_anos": 0.04567457916388907
+    },
+    {
+      "ano": 2012,
+      "proporcao_anual": 0.04604373449560415,
+      "media_movel_simples_ate_3_anos": 0.04607539853627956
+    },
+    {
+      "ano": 2013,
+      "proporcao_anual": 0.04786988764898309,
+      "media_movel_simples_ate_3_anos": 0.04671004308196358
+    },
+    {
+      "ano": 2014,
+      "proporcao_anual": 0.04716770083950501,
+      "media_movel_simples_ate_3_anos": 0.04702710766136408
+    },
+    {
+      "ano": 2015,
+      "proporcao_anual": 0.04801781713741151,
+      "media_movel_simples_ate_3_anos": 0.047685135208633204
+    },
+    {
+      "ano": 2016,
+      "proporcao_anual": 0.05130784038152838,
+      "media_movel_simples_ate_3_anos": 0.048831119452814965
+    },
+    {
+      "ano": 2017,
+      "proporcao_anual": 0.05059139699282463,
+      "media_movel_simples_ate_3_anos": 0.04997235150392151
+    },
+    {
+      "ano": 2018,
+      "proporcao_anual": 0.05218801602573538,
+      "media_movel_simples_ate_3_anos": 0.05136241780002946
+    },
+    {
+      "ano": 2019,
+      "proporcao_anual": 0.05172095442428971,
+      "media_movel_simples_ate_3_anos": 0.05150012248094991
+    },
+    {
+      "ano": 2020,
+      "proporcao_anual": 0.06344130017509762,
+      "media_movel_simples_ate_3_anos": 0.055783423541707566
+    },
+    {
+      "ano": 2021,
+      "proporcao_anual": 0.07876043862001131,
+      "media_movel_simples_ate_3_anos": 0.06464089773979954
+    },
+    {
+      "ano": 2022,
+      "proporcao_anual": 0.05917087705661355,
+      "media_movel_simples_ate_3_anos": 0.0671242052839075
+    },
+    {
+      "ano": 2023,
+      "proporcao_anual": 0.05260193596351357,
+      "media_movel_simples_ate_3_anos": 0.06351108388004614
+    }
+  ],
+  "columns": [
+    "ano",
+    "proporcao_anual",
+    "media_movel_simples_ate_3_anos"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.33414087496930733,
+  "executed": true,
+  "kind": "answered",
+  "latency": 10.23284449998755,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12796,
+        "completion_tokens": 887,
+        "total_tokens": 13683,
+        "prompt_tokens_details": {
+          "cached_tokens": 12793,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 446,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 1106,
+        "completion_tokens": 104,
+        "total_tokens": 1210,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1103,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 11.238068749953527,
+  "system": "health-system-chatbot",
+  "id": "GT216",
+  "question": "Qual é, de 2008 a 2023, a média móvel simples de até três anos da proporção anual de internações encerradas por óbito entre as internações de residentes no Rio Grande do Sul, agrupadas pelo ano da alta?"
+}

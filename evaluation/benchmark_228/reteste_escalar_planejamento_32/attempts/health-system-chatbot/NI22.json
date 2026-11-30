@@ -1,0 +1,66 @@
+{
+  "state": "answered",
+  "answer": "Santa Catarina possui 175 estabelecimentos com código de gestão 2, contando CNES distintos, independentemente de terem internações no período.",
+  "sql": "SELECT COUNT(DISTINCT h.CNES) AS estabelecimentos\nFROM hospital h\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE m.SG_UF = 'SC'\n  AND h.GESTAO = '2'",
+  "rows": [
+    {
+      "estabelecimentos": 175
+    }
+  ],
+  "columns": [
+    "estabelecimentos"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.04404374992009252,
+  "executed": true,
+  "kind": "answered",
+  "latency": 10.873775457963347,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12778,
+        "completion_tokens": 247,
+        "total_tokens": 13025,
+        "prompt_tokens_details": {
+          "cached_tokens": 12775,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 55,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 463,
+        "completion_tokens": 31,
+        "total_tokens": 494,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 11.56242175004445,
+  "system": "health-system-chatbot",
+  "id": "NI22",
+  "question": "No cadastro hospitalar, quantos estabelecimentos de Santa Catarina possuem código de gestão 2? Conte CNES distintos, mesmo que não tenham internações no período."
+}

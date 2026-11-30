@@ -1,0 +1,69 @@
+{
+  "state": "answered",
+  "answer": "Entre os hospitais com pelo menos 1.000 altas em 2019, o maior valor médio por AIH foi **R$ 13.557,42**, no CNES **2077507**. Os valores são nominais, sem correção inflacionária. A contagem de altas considera a data de saída, e o desempate foi feito pela média integral antes do arredondamento.",
+  "sql": "SELECT i.CNES AS cnes,\n       ROUND(AVG(i.VAL_TOT), 2) AS media_valor_total_reais\nFROM internacao i\nWHERE year(i.DT_SAIDA) = 2019\nGROUP BY i.CNES\nHAVING COUNT(*) >= 1000\nORDER BY AVG(i.VAL_TOT) DESC, i.CNES ASC\nLIMIT 1",
+  "rows": [
+    [
+      "2077507",
+      13557.42
+    ]
+  ],
+  "columns": [
+    "cnes",
+    "media_valor_total_reais"
+  ],
+  "sql_seconds": 0.31537191697862,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 10.541620249976404,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 13032,
+        "completion_tokens": 535,
+        "total_tokens": 13567,
+        "prompt_tokens_details": {
+          "cached_tokens": 12574,
+          "cache_write_tokens": 455,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 196,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 599,
+        "completion_tokens": 85,
+        "total_tokens": 684,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 11.199363583000377,
+  "system": "text-to-sql-chatbot",
+  "id": "NB16",
+  "question": "Entre os hospitais com pelo menos mil altas em 2019, qual o maior valor médio por AIH? Informe o CNES e a média nominal do valor total em reais. Em empate na média integral, escolha o menor CNES."
+}

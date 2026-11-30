@@ -1,0 +1,54 @@
+{
+  "id": "GT170",
+  "system": "agent-txt2sql-langgraph",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "complexidade_assistencial",
+      "quantidade_internacoes"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        "Alta complexidade",
+        14664431
+      ],
+      [
+        "Média complexidade",
+        197160052
+      ],
+      [
+        "Sem classificação",
+        12
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente 197.160.052 internações de média complexidade e 12 sem classificação, mas apresenta alta complexidade como 146.644.431, enquanto o resultado é 14.664.431. O total informado, 211.824.495, também não corresponde à soma dos resultados, que é 211.824.495? Na verdade, 197.160.052 + 14.664.431 + 12 = 211.824.495; o total está correto para os valores efetivamente obtidos, mas não para o valor de alta complexidade escrito na resposta. O SQL calcula as quantidades pedidas; a diferença de ordenação não altera os resultados.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": true,
+    "reason": "A resposta informa 146.644.431 internações de alta complexidade, mas o resultado da execução mostra 14.664.431. Os valores de média complexidade (197.160.052) e sem classificação (12) estão corretos; o total de 211.824.495 também corresponde à soma dos valores exibidos no resultado."
+  }
+}

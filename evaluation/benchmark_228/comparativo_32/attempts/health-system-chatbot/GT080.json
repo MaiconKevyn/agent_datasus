@@ -1,0 +1,66 @@
+{
+  "state": "answered",
+  "answer": "Foram registrados 700.133 óbitos em internações de pacientes residentes no estado do RS.",
+  "sql": "SELECT COUNT(*) AS obitos\nFROM internacao i\nJOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D\nWHERE m.SG_UF = 'RS'\n  AND i.MORTE = TRUE",
+  "rows": [
+    {
+      "obitos": 700133
+    }
+  ],
+  "columns": [
+    "obitos"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.36130420898552984,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.298411916010082,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12316,
+        "completion_tokens": 228,
+        "total_tokens": 12544,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 24,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 79,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 440,
+        "completion_tokens": 23,
+        "total_tokens": 463,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 5.015263624954969,
+  "system": "health-system-chatbot",
+  "id": "GT080",
+  "question": "Quantos óbitos em internações de pacientes residentes no estado do RS foram registrados?"
+}

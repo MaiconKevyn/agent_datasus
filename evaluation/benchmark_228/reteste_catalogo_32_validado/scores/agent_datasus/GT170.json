@@ -1,0 +1,58 @@
+{
+  "id": "GT170",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "complexidade",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        "Alta complexidade",
+        14664431,
+        14664431
+      ],
+      [
+        "Média complexidade",
+        197160052,
+        197160052
+      ],
+      [
+        null,
+        12,
+        12
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa as três quantidades solicitadas: média complexidade, 197.160.052; alta complexidade, 14.664.431; e sem classificação, 12. «Sem informação» identifica corretamente o grupo sem classificação. O resultado da consulta registra esse último grupo como NULL, mas os dados confirmam os mesmos valores e grupos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os três rótulos e as contagens correspondem ao resultado da consulta. A linha sem rótulo da junção LEFT JOIN corresponde aos 12 registros com COMPLEX = 0, sem classificação na dimensão, conforme o catálogo."
+  }
+}

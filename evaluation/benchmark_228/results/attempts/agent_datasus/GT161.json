@@ -1,0 +1,59 @@
+{
+  "state": "respondido",
+  "answer": "UF do hospital: MA — Estabelecimentos distintos com AIH: 353.\nUF do hospital: RS — Estabelecimentos distintos com AIH: 371.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "UF do hospital em MA / RS"
+  ],
+  "sql": "SELECT mh.SG_UF AS uf_hosp, count(distinct i.CNES) AS hospitais, count(*) AS _base\nFROM internacao i\nLEFT JOIN hospital h ON h.CNES = i.CNES\nLEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = h.MUNIC_MOV\nWHERE lower(strip_accents(mh.SG_UF)) IN (lower(strip_accents(?)), lower(strip_accents(?)))\nGROUP BY 1\nORDER BY uf_hosp ASC NULLS LAST\nLIMIT 51",
+  "params": [
+    "MA",
+    "RS"
+  ],
+  "rows": [
+    [
+      "MA",
+      353
+    ],
+    [
+      "RS",
+      371
+    ]
+  ],
+  "columns": [
+    "uf_hosp",
+    "hospitais"
+  ],
+  "sql_seconds": 0.5050899999999999,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.8393610840430483,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 2366,
+        "input_tokens_details": {
+          "cache_write_tokens": 43,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 43
+          },
+          "cached_tokens": 2320
+        },
+        "output_tokens": 327,
+        "output_tokens_details": {
+          "reasoning_tokens": 242
+        },
+        "total_tokens": 2693
+      }
+    }
+  ],
+  "wall_seconds": 4.9494173339917324,
+  "system": "agent_datasus",
+  "id": "GT161",
+  "question": "Quantos hospitais cadastrados estão localizados no Maranhão (MA) e no Rio Grande do Sul (RS), segundo o município do estabelecimento?"
+}

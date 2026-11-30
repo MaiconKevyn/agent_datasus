@@ -1,0 +1,112 @@
+{
+  "id": "GT227",
+  "system": "agent-txt2sql-langgraph",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "faixa_etaria",
+      "posicao",
+      "PROC_REA",
+      "procedimento",
+      "total_aihs"
+    ],
+    "row_count": 18,
+    "rows": [
+      [
+        "Feminino",
+        "18 a 64 anos",
+        1,
+        "0310010039",
+        "PARTO NORMAL",
+        15592060
+      ],
+      [
+        "Feminino",
+        "18 a 64 anos",
+        2,
+        "0411010034",
+        "PARTO CESARIANO",
+        10441176
+      ],
+      [
+        "Feminino",
+        "18 a 64 anos",
+        3,
+        "0303100044",
+        "TRATAMENTO DE INTERCORRENCIAS CLINICAS NA GRAVIDEZ",
+        3277093
+      ],
+      [
+        "Feminino",
+        "65 anos ou mais",
+        1,
+        "0303140151",
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        2017122
+      ],
+      [
+        "Feminino",
+        "65 anos ou mais",
+        2,
+        "0303060212",
+        "TRATAMENTO DE INSUFICIENCIA CARDIACA",
+        1254740
+      ],
+      [
+        "Feminino",
+        "65 anos ou mais",
+        3,
+        "0303040149",
+        "TRATAMENTO DE ACIDENTE VASCULAR CEREBRAL - AVC (ISQUEMICO OU HEMORRAGICO AGUDO)",
+        1041721
+      ],
+      [
+        "Feminino",
+        "Menor de 18 anos",
+        1,
+        "0303140151",
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        2274193
+      ],
+      [
+        "Feminino",
+        "Menor de 18 anos",
+        2,
+        "0310010039",
+        "PARTO NORMAL",
+        2120493
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": true,
+  "cause": "juncao",
+  "reason": "A resposta lista corretamente os três procedimentos e as contagens para as seis combinações de sexo e faixa etária; os 18 pares procedimento-valor correspondem aos resultados esperados. Porém, o SQL usa junção interna apenas com a tabela procedimentos, podendo excluir procedimentos sem correspondência nessa tabela, enquanto a referência preserva esses casos com junções à esquerda e um nome alternativo. A prévia obtida coincide com os resultados esperados, e suas diferenças de rótulo das faixas e colunas auxiliares não alteram as entidades nem os valores pedidos.",
+  "projection_match": null,
+  "representation_only": true,
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os rótulos, números e posições apresentados correspondem às 18 linhas da execução. A consulta conta COUNT(DISTINCT N_AIH) por procedimento, conforme solicitado, e a dimensão sexo rotula corretamente os códigos presentes no fato. A prévia de replay está truncada, mas native_rows mostra todas as linhas."
+  }
+}

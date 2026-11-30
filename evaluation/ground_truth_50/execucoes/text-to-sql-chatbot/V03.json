@@ -1,0 +1,22 @@
+{
+  "state": "answered",
+  "answer": "Dias de julho de 2016 com mais entradas que saídas nacionais: 15. “Entradas” significa internações pela data de entrada (DT_INTER); “saídas”, altas pela data de saída (DT_SAIDA). Compara os totais nacionais em cada dia do calendário, incluindo dias sem registros como total zero.",
+  "context": [
+    "“Entradas” significa internações pela data de entrada (DT_INTER); “saídas”, altas pela data de saída (DT_SAIDA).",
+    "Compara os totais nacionais em cada dia do calendário, incluindo dias sem registros como total zero."
+  ],
+  "sql": "WITH dias AS (\n    SELECT CAST(d AS DATE) AS dia\n    FROM generate_series(DATE '2016-07-01', DATE '2016-07-31', INTERVAL '1 day') AS t(d)\n), entradas AS (\n    SELECT DT_INTER AS dia, COUNT(*) AS total_entradas\n    FROM internacao\n    WHERE DT_INTER >= DATE '2016-07-01' AND DT_INTER < DATE '2016-08-01'\n    GROUP BY DT_INTER\n), saidas AS (\n    SELECT DT_SAIDA AS dia, COUNT(*) AS total_saidas\n    FROM internacao\n    WHERE DT_SAIDA >= DATE '2016-07-01' AND DT_SAIDA < DATE '2016-08-01'\n    GROUP BY DT_SAIDA\n)\nSELECT COUNT(*) FILTER (\n           WHERE COALESCE(e.total_entradas, 0) > COALESCE(s.total_saidas, 0)\n       ) AS dias_com_mais_entradas_que_saidas\nFROM dias d\nLEFT JOIN entradas e ON e.dia = d.dia\nLEFT JOIN saidas s ON s.dia = d.dia;",
+  "rows": [
+    [
+      15
+    ]
+  ],
+  "columns": [
+    "dias_com_mais_entradas_que_saidas"
+  ],
+  "truncated": false,
+  "error": null,
+  "id": "V03",
+  "pergunta": "Em quantos dias de julho de 2016 o total nacional de entradas superou o de saídas daquele mesmo dia?",
+  "segundos": 5.624068207922392
+}

@@ -1,0 +1,308 @@
+{
+  "id": "GT203",
+  "original": {
+    "id": "GT203",
+    "difficulty": "hard",
+    "question": "Como a taxa de mortalidade por doencas respiratorias compara inverno e fora do inverno por ano?",
+    "query": "WITH base AS (SELECT EXTRACT(YEAR FROM \"DT_INTER\") AS ano, CASE WHEN EXTRACT(MONTH FROM \"DT_INTER\") IN (6, 7, 8) THEN 'inverno' ELSE 'fora_inverno' END AS periodo, \"MORTE\" FROM internacoes WHERE \"DIAG_PRINC\" LIKE 'J%' AND \"DT_INTER\" IS NOT NULL) SELECT ano, periodo, COUNT(*) AS total_internacoes, SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM base GROUP BY ano, periodo ORDER BY ano, periodo;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Tema: doencas respiratorias. Metrica: mortality_rate_comparison. Denominador/escopo: internacoes respiratorias por ano e periodo. Classifica meses 6-8 como inverno e calcula taxa de mortalidade por ano/periodo.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... 'inverno' ELSE 'fora_inverno' END AS periodo, \"MORTE\" FROM internacoes WHERE \"DIAG_PRINC\" LIKE 'J%' AND \"DT_INTER\"...\n                                                                       ^",
+    "seconds": 0.0008095000521279871,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Como a taxa de mortalidade por doencas respiratorias compara inverno e fora do inverno por ano? Considere a data de internação (entrada).",
+    "sql": "WITH base AS (SELECT EXTRACT(YEAR FROM \"DT_INTER\") AS ano, CASE WHEN EXTRACT(MONTH FROM \"DT_INTER\") IN (6, 7, 8) THEN 'inverno' ELSE 'fora_inverno' END AS periodo, \"MORTE\" FROM internacao WHERE \"DIAG_PRINC\" LIKE 'J%' AND \"DT_INTER\" IS NOT NULL) SELECT ano, periodo, COUNT(*) AS total_internacoes, SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM base GROUP BY ano, periodo ORDER BY ano, periodo",
+    "category": "agregacao_complexa",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Como a taxa de mortalidade por doenças respiratórias compara os meses de junho a agosto (inverno) com os demais meses, por ano de internação (entrada)?",
+    "reason": "A consulta usa corretamente internações com diagnóstico principal iniciado por J, calcula óbitos durante a internação como proporção das internações e agrupa pelo ano e período da data de entrada. Especificar os meses que definem “inverno” elimina a ambiguidade; a SQL candidata já está correta para essa interpretação."
+  },
+  "status": "Ambiguous",
+  "question": "Como a taxa de mortalidade por doenças respiratórias compara os meses de junho a agosto (inverno) com os demais meses, por ano de internação (entrada)?",
+  "sql": "WITH base AS (SELECT EXTRACT(YEAR FROM \"DT_INTER\") AS ano, CASE WHEN EXTRACT(MONTH FROM \"DT_INTER\") IN (6, 7, 8) THEN 'inverno' ELSE 'fora_inverno' END AS periodo, \"MORTE\" FROM internacao WHERE \"DIAG_PRINC\" LIKE 'J%' AND \"DT_INTER\" IS NOT NULL) SELECT ano, periodo, COUNT(*) AS total_internacoes, SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM base GROUP BY ano, periodo ORDER BY ano, periodo",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "ano",
+      "periodo",
+      "total_internacoes",
+      "total_mortes",
+      "taxa_mortalidade"
+    ],
+    "rows": [
+      [
+        2008,
+        "fora_inverno",
+        1006268,
+        47017,
+        4.67
+      ],
+      [
+        2008,
+        "inverno",
+        390269,
+        18205,
+        4.66
+      ],
+      [
+        2009,
+        "fora_inverno",
+        1086412,
+        52225,
+        4.81
+      ],
+      [
+        2009,
+        "inverno",
+        451161,
+        21988,
+        4.87
+      ],
+      [
+        2010,
+        "fora_inverno",
+        1069239,
+        57530,
+        5.38
+      ],
+      [
+        2010,
+        "inverno",
+        383617,
+        21358,
+        5.57
+      ],
+      [
+        2011,
+        "fora_inverno",
+        1047257,
+        59922,
+        5.72
+      ],
+      [
+        2011,
+        "inverno",
+        360407,
+        22327,
+        6.19
+      ],
+      [
+        2012,
+        "fora_inverno",
+        937899,
+        59816,
+        6.38
+      ],
+      [
+        2012,
+        "inverno",
+        374241,
+        23430,
+        6.26
+      ],
+      [
+        2013,
+        "fora_inverno",
+        943162,
+        63348,
+        6.72
+      ],
+      [
+        2013,
+        "inverno",
+        373474,
+        24737,
+        6.62
+      ],
+      [
+        2014,
+        "fora_inverno",
+        896105,
+        64171,
+        7.16
+      ],
+      [
+        2014,
+        "inverno",
+        351513,
+        24242,
+        6.9
+      ],
+      [
+        2015,
+        "fora_inverno",
+        872957,
+        65935,
+        7.55
+      ],
+      [
+        2015,
+        "inverno",
+        334014,
+        25231,
+        7.55
+      ],
+      [
+        2016,
+        "fora_inverno",
+        821085,
+        68575,
+        8.35
+      ],
+      [
+        2016,
+        "inverno",
+        334789,
+        26357,
+        7.87
+      ],
+      [
+        2017,
+        "fora_inverno",
+        855472,
+        67988,
+        7.95
+      ],
+      [
+        2017,
+        "inverno",
+        331530,
+        26779,
+        8.08
+      ],
+      [
+        2018,
+        "fora_inverno",
+        836628,
+        68329,
+        8.17
+      ],
+      [
+        2018,
+        "inverno",
+        343741,
+        27520,
+        8.01
+      ],
+      [
+        2019,
+        "fora_inverno",
+        857692,
+        69835,
+        8.14
+      ],
+      [
+        2019,
+        "inverno",
+        333099,
+        28247,
+        8.48
+      ],
+      [
+        2020,
+        "fora_inverno",
+        576282,
+        69283,
+        12.02
+      ],
+      [
+        2020,
+        "inverno",
+        169447,
+        23474,
+        13.85
+      ],
+      [
+        2021,
+        "fora_inverno",
+        604890,
+        69501,
+        11.49
+      ],
+      [
+        2021,
+        "inverno",
+        198471,
+        23218,
+        11.7
+      ],
+      [
+        2022,
+        "fora_inverno",
+        888392,
+        80155,
+        9.02
+      ],
+      [
+        2022,
+        "inverno",
+        344737,
+        30867,
+        8.95
+      ],
+      [
+        2023,
+        "fora_inverno",
+        942883,
+        79438,
+        8.43
+      ],
+      [
+        2023,
+        "inverno",
+        368569,
+        30341,
+        8.23
+      ],
+      [
+        2024,
+        "fora_inverno",
+        978043,
+        87854,
+        8.98
+      ],
+      [
+        2024,
+        "inverno",
+        385860,
+        33211,
+        8.61
+      ],
+      [
+        2025,
+        "fora_inverno",
+        942381,
+        78849,
+        8.37
+      ],
+      [
+        2025,
+        "inverno",
+        417124,
+        35565,
+        8.53
+      ]
+    ],
+    "truncated": false,
+    "seconds": 1.775162875012029
+  },
+  "difficulty": "hard",
+  "category": "agregacao_complexa",
+  "confirmation": {
+    "ok": false,
+    "status": "Ambiguous",
+    "reason": "A taxa é calculada coerentemente como óbitos durante a internação sobre internações cujo diagnóstico principal começa por J, agrupadas pelo ano de entrada e comparando junho–agosto aos demais meses. Porém, esse recorte não representa necessariamente todas as doenças respiratórias: a COVID-19 nesta base é codificada como B342, fora do capítulo J, então fica excluída. Além disso, os resultados incluem 2025, período incompleto, e não sinalizam essa limitação de cobertura."
+  }
+}

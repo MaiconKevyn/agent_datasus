@@ -1,0 +1,63 @@
+{
+  "id": "GT047",
+  "system": "agent_datasus",
+  "category": "temporal",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        6246063,
+        6246063
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 6246063,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta informa 6.246.063 internações, igual ao resultado esperado e ao obtido pela execução. O SQL conta AIHs com diagnóstico principal do capítulo J e entrada em junho, julho ou agosto, conforme o pedido.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A resposta informa 6.246.063 AIHs, exatamente o resultado da execução SQL. O filtro usa o capítulo J do diagnóstico principal e os meses de entrada junho, julho e agosto, conforme os dados de contexto e o pedido."
+  },
+  "answer_reconciliation": {
+    "first_label": "Incorrect",
+    "first_reason": "A resposta informa 6.246.063, número que coincide com o esperado e com a contagem executada. Porém, o SQL executado filtra pelo capítulo «X. Doenças do aparelho respiratório», enquanto a referência exige diagnósticos principais iniciados por J. A coincidência numérica não demonstra que a contagem seja do escopo solicitado; portanto, a consulta não calcula semanticamente o pedido nem comprova que as entidades contadas sejam equivalentes.",
+    "review": {
+      "label": "Correct",
+      "complete": true,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": true,
+      "sql_equivalent_representation": true,
+      "cause": "nenhum",
+      "reason": "A resposta informa 6.246.063 internações, igual ao resultado esperado e ao obtido pela execução. O SQL conta AIHs com diagnóstico principal do capítulo J e entrada em junho, julho ou agosto, conforme o pedido."
+    }
+  }
+}

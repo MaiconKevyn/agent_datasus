@@ -1,0 +1,74 @@
+{
+  "id": "GT179",
+  "system": "agent_datasus",
+  "category": "taxa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "raca",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 5,
+    "rows": [
+      [
+        "Amarela",
+        4.299999664199528,
+        2680163,
+        2680163
+      ],
+      [
+        "Branca",
+        4.937022998030736,
+        70083044,
+        70083044
+      ],
+      [
+        "Indígena",
+        2.057139554334596,
+        588244,
+        588244
+      ],
+      [
+        "Parda",
+        3.7037222228516473,
+        81997213,
+        81997213
+      ],
+      [
+        "Preta",
+        5.20383538017073,
+        7966355,
+        7966355
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta as cinco raças/cores e as respectivas taxas, todas compatíveis com os resultados esperados ao arredondar para duas casas decimais. O SQL calcula a proporção de óbitos entre AIHs com desfecho informado por raça/cor; as diferenças numéricas decorrem da precisão decimal não arredondada.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os percentuais e rótulos correspondem ao resultado SQL, arredondados a duas casas. O filtro inclui apenas as categorias de raça/cor 1 a 5, como mostram a consulta e as linhas retornadas; portanto, a resposta não afirma cobrir a categoria “Sem informação”. A expressão “AIHs com desfecho informado” é compatível com o resultado: MORTE não tem valores ausentes, e os denominadores válidos são iguais às bases de cada categoria."
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "state": "answerable",
+  "answer": "Foram 1.633.079 AIHs encerradas em 2013 com diagnóstico secundário preenchido e diferente do principal.",
+  "sql": "SELECT COUNT(*) AS total_aih FROM internacao WHERE EXTRACT(YEAR FROM DT_SAIDA) = 2013 AND DIAG_SECUN IS NOT NULL AND DIAG_SECUN NOT IN ('', '0000', '0') AND DIAG_SECUN <> DIAG_PRINC;",
+  "rows": [
+    {
+      "total_aih": 1633079
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.6759250164031982,
+  "executed": true,
+  "kind": "answered",
+  "latency": 13.281019916990772,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8696,
+        "completion_tokens": 390,
+        "total_tokens": 9086,
+        "prompt_tokens_details": {
+          "cached_tokens": 8693,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 195,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8924,
+        "completion_tokens": 440,
+        "total_tokens": 9364,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 279,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 268,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 210,
+        "completion_tokens": 30,
+        "total_tokens": 240,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 14.181068292004056,
+  "system": "agent-txt2sql-langgraph",
+  "id": "NI19",
+  "question": "Entre as AIHs encerradas em 2013, quantas tinham diagnóstico secundário preenchido no campo DIAG_SECUN com um código diferente do diagnóstico principal? Desconsidere vazios e o marcador 0000."
+}

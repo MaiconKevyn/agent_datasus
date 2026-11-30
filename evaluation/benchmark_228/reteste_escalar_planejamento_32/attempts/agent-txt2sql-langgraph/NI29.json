@@ -1,0 +1,63 @@
+{
+  "state": "answerable",
+  "answer": "A população registrada para Campo Grande (MS) em 2018 foi de **885.711 habitantes**.",
+  "sql": "SELECT s.QT_POPULACAO AS populacao FROM socioeconomico s JOIN municipios m ON m.CO_MUNICIPIO_6D = s.CO_MUNICIPIO_6D WHERE m.NO_MUNICIPIO ILIKE 'Campo Grande' AND m.SG_UF = 'MS' AND s.NU_ANO = 2018;",
+  "rows": [
+    {
+      "populacao": 885711
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.0045299530029296875,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.35643954097759,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8669,
+        "completion_tokens": 167,
+        "total_tokens": 8836,
+        "prompt_tokens_details": {
+          "cached_tokens": 8666,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 195,
+        "completion_tokens": 25,
+        "total_tokens": 220,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 5.30783483304549,
+  "system": "agent-txt2sql-langgraph",
+  "id": "NI29",
+  "question": "Qual população está registrada no indicador municipal de Campo Grande (MS) para 2018?"
+}

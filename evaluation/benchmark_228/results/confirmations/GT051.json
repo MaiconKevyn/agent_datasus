@@ -1,0 +1,110 @@
+{
+  "id": "GT051",
+  "original": {
+    "id": "GT051",
+    "difficulty": "medium",
+    "question": "Quais são os 10 municípios com mais internações?",
+    "query": "SELECT m.\"NO_MUNICIPIO\" AS municipio, COUNT(i.\"N_AIH\") AS total_internacoes FROM internacoes i JOIN municipios m ON i.\"MUNIC_RES\" = m.\"CO_MUNICIPIO_6D\" GROUP BY m.\"NO_MUNICIPIO\" ORDER BY total_internacoes DESC LIMIT 10;",
+    "tables": [
+      "internacoes",
+      "municipios"
+    ],
+    "notes": "JOIN: Regional equity analysis - infrastructure planning",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...\" AS municipio, COUNT(i.\"N_AIH\") AS total_internacoes FROM internacoes i JOIN municipios m ON i.\"MUNIC_RES\" = m.\"CO_MU...\n                                                                      ^",
+    "seconds": 0.0006450829678215086,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais são os 10 municípios com mais internações?",
+    "sql": "SELECT m.SG_UF AS uf, m.NO_MUNICIPIO AS municipio, COUNT(*) AS total_internacoes\nFROM internacao i JOIN municipios m\n  ON m.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nGROUP BY m.CO_MUNICIPIO_6D, 1, 2 ORDER BY total_internacoes DESC LIMIT 10",
+    "category": "join_dimensao",
+    "prior_reason": "DF corrigido."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais são os 10 municípios de residência dos pacientes com mais internações? Considere as regiões administrativas do Distrito Federal como Brasília.",
+    "sql": "SELECT m.SG_UF AS uf, m.NO_MUNICIPIO AS municipio, COUNT(*) AS total_internacoes\nFROM internacao i\nJOIN municipios m\n  ON m.CO_MUNICIPIO_6D = CASE\n    WHEN i.MUNIC_RES BETWEEN 530000 AND 530099 THEN 530010\n    ELSE i.MUNIC_RES\n  END\nGROUP BY m.SG_UF, m.NO_MUNICIPIO\nORDER BY total_internacoes DESC\nLIMIT 10;",
+    "reason": "A intenção é contar internações por município de residência, e cada linha de internacao corresponde a uma AIH. A consulta candidata agrega códigos no intervalo 530000–539999 como Brasília, embora o catálogo identifique como regiões administrativas do DF apenas códigos 5300xx; o intervalo mais amplo pode associar códigos indevidos a Brasília. A pergunta esclarece a convenção adotada para o DF.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Quais são os 10 municípios de residência dos pacientes com mais internações? Considere as regiões administrativas do Distrito Federal como Brasília.",
+      "reason": "A consulta conta uma linha por AIH e usa o município de residência, conforme a intenção original. Agrupar os códigos das regiões administrativas do DF em Brasília é uma forma adequada de incluí-los, pois esses códigos não constam na dimensão municipios."
+    }
+  },
+  "status": "Corrected",
+  "question": "Quais são os 10 municípios de residência dos pacientes com mais internações? Considere as regiões administrativas do Distrito Federal como Brasília.",
+  "sql": "SELECT m.SG_UF AS uf, m.NO_MUNICIPIO AS municipio, COUNT(*) AS total_internacoes\nFROM internacao i\nJOIN municipios m\n  ON m.CO_MUNICIPIO_6D = CASE\n    WHEN i.MUNIC_RES BETWEEN 530000 AND 530099 THEN 530010\n    ELSE i.MUNIC_RES\n  END\nGROUP BY m.SG_UF, m.NO_MUNICIPIO\nORDER BY total_internacoes DESC\nLIMIT 10;",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "uf",
+      "municipio",
+      "total_internacoes"
+    ],
+    "rows": [
+      [
+        "SP",
+        "São Paulo",
+        10422020
+      ],
+      [
+        "RJ",
+        "Rio de Janeiro",
+        3969784
+      ],
+      [
+        "BA",
+        "Salvador",
+        2576301
+      ],
+      [
+        "CE",
+        "Fortaleza",
+        2529412
+      ],
+      [
+        "MG",
+        "Belo Horizonte",
+        2456799
+      ],
+      [
+        "DF",
+        "Brasília",
+        2134824
+      ],
+      [
+        "PR",
+        "Curitiba",
+        2034729
+      ],
+      [
+        "AM",
+        "Manaus",
+        1941940
+      ],
+      [
+        "PE",
+        "Recife",
+        1875925
+      ],
+      [
+        "RS",
+        "Porto Alegre",
+        1786945
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.7297252499847673
+  },
+  "difficulty": "medium",
+  "category": "join_dimensao",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta final esclarece razoavelmente “municípios” como municípios de residência, sem trocar a métrica clínica: COUNT(*) conta internações (linhas da tabela), não pessoas únicas. O SQL usa MUNIC_RES, agrega por município e UF, e consolida os códigos 5300xx do DF em Brasília, conforme solicitado. O JOIN com municipios mantém os demais códigos de residência válidos; os identificadores usados existem no schema. A consulta cobre todo o período disponível na base, inclusive 2025 incompleto, então os totais são os registros presentes nesse arquivo, não uma série anual completa."
+  }
+}

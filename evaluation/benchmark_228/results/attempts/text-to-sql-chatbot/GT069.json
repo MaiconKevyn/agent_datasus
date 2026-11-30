@@ -1,0 +1,116 @@
+{
+  "state": "answered",
+  "answer": "Os diagnósticos principais mais frequentes foram **parto espontâneo cefálico (O800)**, com **13.546.739 internações**, seguido por **pneumonia não especificada (J189)**, com **4.719.124**, e **parto único espontâneo não especificado (O809)**, com **3.433.207**. Também aparecem entre os dez mais frequentes infecção do trato urinário (2.827.145), acidente vascular cerebral não especificado (2.703.251) e diarreia e gastroenterite de provável origem infecciosa (2.515.635).",
+  "sql": "SELECT i.DIAG_PRINC AS codigo_cid,\n       COALESCE(c.DESCRICAO, cm.DESCRICAO) AS diagnostico,\n       COUNT(*) AS internacoes\nFROM internacao i\nLEFT JOIN cid c ON i.DIAG_PRINC = c.CID\nLEFT JOIN cid_manuais cm ON i.DIAG_PRINC = cm.CID\nGROUP BY i.DIAG_PRINC, COALESCE(c.DESCRICAO, cm.DESCRICAO)\nORDER BY internacoes DESC\nLIMIT 10",
+  "rows": [
+    [
+      "O800",
+      "Parto espontaneo cefalico",
+      13546739
+    ],
+    [
+      "J189",
+      "Pneumonia NE",
+      4719124
+    ],
+    [
+      "O809",
+      "Parto unico espontaneo NE",
+      3433207
+    ],
+    [
+      "N390",
+      "Infecc do trato urinario de localiz NE",
+      2827145
+    ],
+    [
+      "I64",
+      "Acid vasc cerebr NE como hemorrag isquemico",
+      2703251
+    ],
+    [
+      "A09",
+      "Diarreia e gastroenterite orig infecc presum",
+      2516535
+    ],
+    [
+      "I500",
+      "Insuf cardiaca congestiva",
+      2135024
+    ],
+    [
+      "Z302",
+      "Esterilizacao",
+      2104129
+    ],
+    [
+      "B342",
+      "Infecc p/coronavirus NE",
+      1869780
+    ],
+    [
+      "K409",
+      "Hernia inguinal unilat NE s/obstr gangrena",
+      1765872
+    ]
+  ],
+  "columns": [
+    "codigo_cid",
+    "diagnostico",
+    "internacoes"
+  ],
+  "sql_seconds": 1.9934864589595236,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 7.118695041979663,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12450,
+        "completion_tokens": 304,
+        "total_tokens": 12754,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 158,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 76,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 678,
+        "completion_tokens": 137,
+        "total_tokens": 815,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 7.682516292028595,
+  "system": "text-to-sql-chatbot",
+  "id": "GT069",
+  "question": "Quais são os 10 códigos CID-10 de diagnóstico principal mais frequentes nas internações?"
+}

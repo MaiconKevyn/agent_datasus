@@ -1,0 +1,83 @@
+{
+  "id": "GT061",
+  "system": "text-to-sql-chatbot",
+  "category": "agregacao_simples",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "idade_anos",
+      "internacoes",
+      "percentual_total"
+    ],
+    "row_count": 130,
+    "rows": [
+      [
+        0,
+        8934410,
+        4.22
+      ],
+      [
+        1,
+        5373762,
+        2.54
+      ],
+      [
+        2,
+        2463297,
+        1.16
+      ],
+      [
+        3,
+        2028575,
+        0.96
+      ],
+      [
+        4,
+        1790000,
+        0.85
+      ],
+      [
+        5,
+        1608075,
+        0.76
+      ],
+      [
+        6,
+        1437955,
+        0.68
+      ],
+      [
+        7,
+        1300432,
+        0.61
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente que a idade 0 tem 8.934.410 internações (4,22%), que a idade 22 tem 3.907.925 (1,84%) e que a exibição omite 80 das 130 linhas. Porém, não apresenta a distribuição por idade solicitada, apenas alguns destaques e uma tendência geral. A afirmação de que o total corresponde ao período de 2008 a 2025 não é sustentada pelos resultados exibidos. O SQL agrupa e conta as internações por idade, como pedido; a ordenação diferente e a coluna percentual extra não alteram essa representação.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": true,
+    "reason": "A afirmação de que o maior número de internações ocorreu aos 0 anos é contradita pelos dados: aos 0 anos há 8.934.410 internações, enquanto aos 22 anos há 3.907.925? Na verdade, 8.934.410 é maior que 3.907.925, então essa afirmação está correta. Porém, a resposta diz que foram omitidas 80 linhas na exibição, quando o resultado tem 130 idades e a amostra mostra as idades 0–99 e 126–129, deixando 26 linhas intermediárias de fora. Os demais valores citados e a descrição da queda na infância seguida de aumento até o início da vida adulta são compatíveis com os dados apresentados."
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "state": "respondido",
+  "answer": "AIHs com óbito: 5.303.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Especialidade do leito da AIH = Psiquiatria"
+  ],
+  "sql": "SELECT CASE WHEN count(i.MORTE) > 0 THEN count(*) FILTER (WHERE i.MORTE) END AS obitos, count(*) AS _base, count(i.MORTE) AS _validos_obitos\nFROM internacao i\nWHERE lower(strip_accents(CASE i.ESPEC WHEN 1 THEN 'Cirúrgico' WHEN 2 THEN 'Obstétrico' WHEN 3 THEN 'Clínico' WHEN 4 THEN 'Crônicos' WHEN 5 THEN 'Psiquiatria' WHEN 6 THEN 'Pneumologia sanitária' WHEN 7 THEN 'Pediátrico' WHEN 8 THEN 'Reabilitação' WHEN 9 THEN 'Leito dia / cirúrgico' WHEN 10 THEN 'Leito dia / AIDS' WHEN 11 THEN 'Leito dia / fibrose cística' WHEN 12 THEN 'Leito dia / intercorrência pós-transplante' WHEN 13 THEN 'Leito dia / geriatria' WHEN 14 THEN 'Leito dia / saúde mental' WHEN 17 THEN 'Não documentado' WHEN 87 THEN 'Saúde mental (longa permanência)' ELSE 'Código ' || cast(i.ESPEC as varchar) END)) = lower(strip_accents(?))\nLIMIT 51",
+  "params": [
+    "Psiquiatria"
+  ],
+  "rows": [
+    [
+      5303
+    ]
+  ],
+  "columns": [
+    "obitos"
+  ],
+  "sql_seconds": 11.79957,
+  "executed": true,
+  "kind": "answered",
+  "latency": 15.143803082988597,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 4465,
+        "input_tokens_details": {
+          "cache_write_tokens": 36,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 36
+          },
+          "cached_tokens": 4426
+        },
+        "output_tokens": 169,
+        "output_tokens_details": {
+          "reasoning_tokens": 68
+        },
+        "total_tokens": 4634
+      }
+    }
+  ],
+  "wall_seconds": 16.41972900001565,
+  "system": "agent_datasus",
+  "id": "GT107",
+  "question": "Quantas internações com especialidade do leito registrada como Psiquiatria resultaram em óbito?"
+}

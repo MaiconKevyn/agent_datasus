@@ -1,0 +1,49 @@
+{
+  "id": "GT041",
+  "system": "agent_datasus",
+  "category": "temporal",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "hospitais",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1372,
+        960622
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1372,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 1.372 estabelecimentos hospitalares distintos, coincidente com o resultado esperado para internações com uso de UTI e entrada em 2020. O SQL aplica ambos os filtros e conta CNES distintos; a coluna auxiliar de contagem de internações não altera a resposta.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O resultado da execução sustenta os 1.372 CNES distintos no recorte de internações com MARCA_UTI > 0 e entrada em 2020. A unidade AIH, a definição de uso de UTI e o intervalo disponível de anos de entrada também são compatíveis com o catálogo."
+  }
+}

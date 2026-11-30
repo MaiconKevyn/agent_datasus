@@ -1,0 +1,92 @@
+{
+  "id": "GT085",
+  "system": "agent_datasus",
+  "category": "taxa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "especialidade",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 16,
+    "rows": [
+      [
+        "Cirúrgico",
+        2.0743214313648144,
+        67953885,
+        67953885
+      ],
+      [
+        "Clínico",
+        9.448396064277023,
+        76642691,
+        76642691
+      ],
+      [
+        "Crônicos",
+        23.646592545311503,
+        404202,
+        404202
+      ],
+      [
+        "Leito dia / AIDS",
+        0.05800924969406081,
+        125842,
+        125842
+      ],
+      [
+        "Leito dia / cirúrgico",
+        0.1262535759076144,
+        2022913,
+        2022913
+      ],
+      [
+        "Leito dia / fibrose cística",
+        2.803738317757009,
+        107,
+        107
+      ],
+      [
+        "Leito dia / geriatria",
+        0.011798017932987258,
+        8476,
+        8476
+      ],
+      [
+        "Leito dia / intercorrência pós-transplante",
+        0.32547302381664717,
+        110301,
+        110301
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta as 16 especialidades e suas taxas de mortalidade, com valores que correspondem aos resultados esperados arredondados a duas casas decimais. A indicação de óbitos por 100 AIHs com desfecho informado é compatível com o cálculo, que desconsidera registros sem valor de mortalidade.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os 16 rótulos correspondem ao mapeamento de internacao.ESPEC documentado no catálogo, e os percentuais apresentados coincidem com os resultados da execução arredondados a duas casas. A unidade AIH também é compatível com a granularidade da tabela."
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "state": "respondido",
+  "answer": "Valor mediano das AIHs (R$): 572,14.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Valor total da AIH informado = true"
+  ],
+  "sql": "SELECT median(i.VAL_TOT) AS valor_mediano, count(*) AS _base, count(i.VAL_TOT) AS _validos_valor_mediano\nFROM internacao i\nWHERE (i.VAL_TOT IS NOT NULL) = ?\nLIMIT 30001",
+  "params": [
+    true
+  ],
+  "rows": [
+    [
+      572.1400000000001
+    ]
+  ],
+  "columns": [
+    "valor_mediano"
+  ],
+  "sql_seconds": 4.49481,
+  "executed": true,
+  "kind": "answered",
+  "latency": 6.346284832980018,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5666,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5663
+        },
+        "output_tokens": 110,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 5776
+      }
+    }
+  ],
+  "wall_seconds": 7.937086458026897,
+  "system": "agent_datasus",
+  "id": "GT152",
+  "question": "Qual a mediana do valor total das internações com valor informado?"
+}

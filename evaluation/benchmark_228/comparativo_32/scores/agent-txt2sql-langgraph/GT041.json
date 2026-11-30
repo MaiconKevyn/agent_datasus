@@ -1,0 +1,47 @@
+{
+  "id": "GT041",
+  "system": "agent-txt2sql-langgraph",
+  "category": "temporal",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "estabelecimentos_hospitalares_distintos"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1372
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1372,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta informa 1.372, igual ao resultado esperado para internações com MARCA_UTI > 0. Porém, o SQL executado filtra VAL_UTI > 0, não o campo MARCA_UTI da referência. A coincidência do total não comprova que os filtros selecionam as mesmas internações ou estabelecimentos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O resultado da execução retorna 1.372 valores distintos de CNES com VAL_UTI > 0 e DT_INTER em 2020, sustentando a contagem informada. O catálogo identifica CNES como código do estabelecimento e DT_INTER como data de entrada. Embora VAL_UTI > 0 indique valor de UTI faturado, e não necessariamente uso de UTI, a resposta reproduz fielmente o filtro e o resultado da consulta."
+  }
+}

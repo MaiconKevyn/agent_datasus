@@ -1,0 +1,84 @@
+{
+  "state": "answerable",
+  "answer": "A mediana foi de **9 dias** de permanência.",
+  "sql": "SELECT MEDIAN(i.DIAS_PERM) AS mediana_dias_permanencia FROM internacao AS i WHERE i.CAR_INT = 2 AND EXTRACT(YEAR FROM i.DT_SAIDA) = 2018 AND i.VAL_UTI > 0;",
+  "rows": [
+    {
+      "mediana_dias_permanencia": 9.0
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.3515021800994873,
+  "executed": true,
+  "kind": "answered",
+  "latency": 9.388826709007844,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8680,
+        "completion_tokens": 164,
+        "total_tokens": 8844,
+        "prompt_tokens_details": {
+          "cached_tokens": 8677,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8912,
+        "completion_tokens": 377,
+        "total_tokens": 9289,
+        "prompt_tokens_details": {
+          "cached_tokens": 8909,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 218,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 200,
+        "completion_tokens": 16,
+        "total_tokens": 216,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 10.407192958053201,
+  "system": "agent-txt2sql-langgraph",
+  "id": "NI07",
+  "question": "Qual foi a mediana dos dias de permanência para as internações de urgência com alta em 2018 e uso de UTI?"
+}

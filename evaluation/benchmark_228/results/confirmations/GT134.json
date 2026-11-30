@@ -1,0 +1,135 @@
+{
+  "id": "GT134",
+  "original": {
+    "id": "GT134",
+    "difficulty": "hard",
+    "question": "Qual a média de dias de internação por especialidade médica, comparando lado a lado os estados MA e RS?",
+    "query": "SELECT e.\"DESCRICAO\" AS especialidade, ROUND(AVG(CASE WHEN mu.\"SG_UF\" = 'MA' THEN i.\"DIAS_PERM\" END), 2) AS media_dias_MA, ROUND(AVG(CASE WHEN mu.\"SG_UF\" = 'RS' THEN i.\"DIAS_PERM\" END), 2) AS media_dias_RS FROM internacoes i JOIN especialidade e ON i.\"ESPEC\" = e.\"ESPEC\" JOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\" WHERE mu.\"SG_UF\" IN ('MA', 'RS') GROUP BY e.\"DESCRICAO\" HAVING COUNT(CASE WHEN mu.\"SG_UF\" = 'MA' THEN 1 END) > 0 AND COUNT(CASE WHEN mu.\"SG_UF\" = 'RS' THEN 1 END) > 0 ORDER BY especialidade;",
+    "tables": [
+      "internacoes",
+      "especialidade",
+      "municipios"
+    ],
+    "notes": "HARD: 3-table JOIN + CASE WHEN pivot (AVG per state in separate columns) + HAVING dual presence condition. No hidden support threshold is applied because the question asks only for side-by-side averages. Result: 13 specialties. CLINICOS: MA 4.50 days vs RS 7.06 days; CIRURGICO: MA 4.16 vs RS 4.22; OBSTETRICOS: MA 2.18 vs RS 2.65.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...\" = 'RS' THEN i.\"DIAS_PERM\" END), 2) AS media_dias_RS FROM internacoes i JOIN especialidade e ON i.\"ESPEC\" = e.\"ESPEC...\n                                                                      ^",
+    "seconds": 0.0011283329804427922,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual a média de dias de internação por especialidade médica, comparando lado a lado os estados MA e RS?",
+    "sql": "SELECT i.ESPEC AS espec, CASE i.ESPEC WHEN 1 THEN 'Cirúrgico' WHEN 2 THEN 'Obstétrico' WHEN 3 THEN 'Clínico' WHEN 4 THEN 'Crônicos' WHEN 5 THEN 'Psiquiatria' WHEN 6 THEN 'Pneumologia sanitária' WHEN 7 THEN 'Pediátrico' WHEN 8 THEN 'Reabilitação' WHEN 9 THEN 'Leito dia / cirúrgico' WHEN 10 THEN 'Leito dia / AIDS' WHEN 11 THEN 'Leito dia / fibrose cística' WHEN 12 THEN 'Leito dia / intercorrência pós-transplante' WHEN 13 THEN 'Leito dia / geriatria' WHEN 14 THEN 'Leito dia / saúde mental' WHEN 17 THEN 'Não documentado' WHEN 87 THEN 'Saúde mental (longa permanência)' END AS especialidade,\n       ROUND(AVG(CASE WHEN m.SG_UF = 'MA' THEN i.DIAS_PERM END), 2) AS media_dias_ma,\n       ROUND(AVG(CASE WHEN m.SG_UF = 'RS' THEN i.DIAS_PERM END), 2) AS media_dias_rs\nFROM internacao i JOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D\nWHERE m.SG_UF IN ('MA', 'RS') GROUP BY 1, 2\nHAVING COUNT(*) FILTER (WHERE m.SG_UF = 'MA') > 0 AND COUNT(*) FILTER (WHERE m.SG_UF = 'RS') > 0\nORDER BY 1",
+    "category": "join_dimensao",
+    "prior_reason": "Mesmo problema do join ESPEC x especialidade."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual é a média de dias de internação por especialidade do leito, conforme a classificação da AIH, comparando lado a lado os estados MA e RS, definidos pela residência do paciente?",
+    "reason": "A coluna ESPEC representa a especialidade do leito na classificação da AIH, não uma especialidade médica; por isso, a pergunta foi esclarecida para preservar o construto que a consulta mede. A consulta candidata usa os códigos e rótulos correspondentes de ESPEC e compara as médias por estado de residência, sem aplicar um limite mínimo de internações."
+  },
+  "status": "Invalid",
+  "question": "Qual é a média de dias de internação por especialidade do leito, conforme a classificação da AIH, comparando lado a lado os estados MA e RS, definidos pela residência do paciente?",
+  "sql": "SELECT i.ESPEC AS espec, CASE i.ESPEC WHEN 1 THEN 'Cirúrgico' WHEN 2 THEN 'Obstétrico' WHEN 3 THEN 'Clínico' WHEN 4 THEN 'Crônicos' WHEN 5 THEN 'Psiquiatria' WHEN 6 THEN 'Pneumologia sanitária' WHEN 7 THEN 'Pediátrico' WHEN 8 THEN 'Reabilitação' WHEN 9 THEN 'Leito dia / cirúrgico' WHEN 10 THEN 'Leito dia / AIDS' WHEN 11 THEN 'Leito dia / fibrose cística' WHEN 12 THEN 'Leito dia / intercorrência pós-transplante' WHEN 13 THEN 'Leito dia / geriatria' WHEN 14 THEN 'Leito dia / saúde mental' WHEN 17 THEN 'Não documentado' WHEN 87 THEN 'Saúde mental (longa permanência)' END AS especialidade,\n       ROUND(AVG(CASE WHEN m.SG_UF = 'MA' THEN i.DIAS_PERM END), 2) AS media_dias_ma,\n       ROUND(AVG(CASE WHEN m.SG_UF = 'RS' THEN i.DIAS_PERM END), 2) AS media_dias_rs\nFROM internacao i JOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D\nWHERE m.SG_UF IN ('MA', 'RS') GROUP BY 1, 2\nHAVING COUNT(*) FILTER (WHERE m.SG_UF = 'MA') > 0 AND COUNT(*) FILTER (WHERE m.SG_UF = 'RS') > 0\nORDER BY 1",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "espec",
+      "especialidade",
+      "media_dias_ma",
+      "media_dias_rs"
+    ],
+    "rows": [
+      [
+        1,
+        "Cirúrgico",
+        4.15,
+        4.12
+      ],
+      [
+        2,
+        "Obstétrico",
+        2.24,
+        2.66
+      ],
+      [
+        3,
+        "Clínico",
+        4.67,
+        7.08
+      ],
+      [
+        4,
+        "Crônicos",
+        16.3,
+        18.6
+      ],
+      [
+        5,
+        "Psiquiatria",
+        29.82,
+        16.36
+      ],
+      [
+        6,
+        "Pneumologia sanitária",
+        14.77,
+        15.34
+      ],
+      [
+        7,
+        "Pediátrico",
+        5.07,
+        6.54
+      ],
+      [
+        8,
+        "Reabilitação",
+        8.15,
+        16.71
+      ],
+      [
+        9,
+        "Leito dia / cirúrgico",
+        0.64,
+        0.03
+      ],
+      [
+        10,
+        "Leito dia / AIDS",
+        19.54,
+        28.15
+      ],
+      [
+        12,
+        "Leito dia / intercorrência pós-transplante",
+        8.14,
+        13.69
+      ],
+      [
+        14,
+        "Leito dia / saúde mental",
+        31.36,
+        28.98
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        10.02,
+        14.02
+      ]
+    ],
+    "truncated": false,
+    "seconds": 4.089932790957391
+  },
+  "difficulty": "hard",
+  "category": "join_dimensao",
+  "confirmation": {
+    "ok": false,
+    "status": "Invalid",
+    "reason": "A pergunta original foi razoavelmente esclarecida como especialidade do leito pela classificação da AIH e geografia por residência; ESPEC e MUNIC_RES atendem a essa interpretação. Porém, o HAVING exige que cada especialidade apareça em ambos os estados e exclui as que existem em apenas um, embora a pergunta peça a comparação por especialidade. Assim, o resultado omite categorias e não representa a comparação completa. O JOIN com municipios não afeta os recortes MA e RS; AVG(DIAS_PERM) calcula a média por internação, não por pessoa única."
+  }
+}

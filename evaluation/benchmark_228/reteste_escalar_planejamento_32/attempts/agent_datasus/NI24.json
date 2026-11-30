@@ -1,0 +1,67 @@
+{
+  "state": "respondido",
+  "answer": "UF do estabelecimento: SP — Códigos distintos de estabelecimentos hospitalares no cadastro: 906.\nUF do estabelecimento: MG — Códigos distintos de estabelecimentos hospitalares no cadastro: 662.\nUF do estabelecimento: BA — Códigos distintos de estabelecimentos hospitalares no cadastro: 650.\nUF do estabelecimento: PR — Códigos distintos de estabelecimentos hospitalares no cadastro: 523.\nUF do estabelecimento: GO — Códigos distintos de estabelecimentos hospitalares no cadastro: 411.",
+  "context": [
+    "Unidade de análise: registros do cadastro de estabelecimentos hospitalares.",
+    "Ranking solicitado: 5 grupos por Códigos distintos de estabelecimentos hospitalares no cadastro."
+  ],
+  "sql": "SELECT mc.SG_UF AS uf, count(distinct d.CNES) AS codigos_cadastrais_distintos, count(*) AS _base\nFROM hospital d\nLEFT JOIN municipios mc ON mc.CO_MUNICIPIO_6D = CASE WHEN d.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE d.MUNIC_MOV END\nGROUP BY 1\nORDER BY codigos_cadastrais_distintos DESC NULLS LAST, uf ASC NULLS LAST\nLIMIT 5",
+  "params": [],
+  "rows": [
+    [
+      "SP",
+      906
+    ],
+    [
+      "MG",
+      662
+    ],
+    [
+      "BA",
+      650
+    ],
+    [
+      "PR",
+      523
+    ],
+    [
+      "GO",
+      411
+    ]
+  ],
+  "columns": [
+    "uf",
+    "codigos_cadastrais_distintos"
+  ],
+  "sql_seconds": 0.00442,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.443249625037424,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8239,
+        "input_tokens_details": {
+          "cache_write_tokens": 59,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 59
+          },
+          "cached_tokens": 8177
+        },
+        "output_tokens": 334,
+        "output_tokens_details": {
+          "reasoning_tokens": 216
+        },
+        "total_tokens": 8573
+      }
+    }
+  ],
+  "wall_seconds": 5.684315167018212,
+  "system": "agent_datasus",
+  "id": "NI24",
+  "question": "Quais são as cinco UFs com mais estabelecimentos no cadastro hospitalar? Informe a UF e o número de CNES distintos. Atribua ao DF os códigos das regiões administrativas e desempate por sigla."
+}

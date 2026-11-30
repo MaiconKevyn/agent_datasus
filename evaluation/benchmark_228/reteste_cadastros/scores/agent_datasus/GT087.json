@@ -1,0 +1,101 @@
+{
+  "id": "GT087",
+  "system": "agent_datasus",
+  "category": "taxa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf_res",
+      "ano_entrada",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 36,
+    "rows": [
+      [
+        "MA",
+        2008,
+        1.3610287888514652,
+        341139,
+        341139
+      ],
+      [
+        "MA",
+        2009,
+        1.4393541855497427,
+        377322,
+        377322
+      ],
+      [
+        "MA",
+        2010,
+        1.4240385208963515,
+        404975,
+        404975
+      ],
+      [
+        "MA",
+        2011,
+        1.5804426889361733,
+        412163,
+        412163
+      ],
+      [
+        "MA",
+        2012,
+        1.9026024739878569,
+        396930,
+        396930
+      ],
+      [
+        "MA",
+        2013,
+        2.1084157932232386,
+        419699,
+        419699
+      ],
+      [
+        "MA",
+        2014,
+        2.2046950396132163,
+        423596,
+        423596
+      ],
+      [
+        "MA",
+        2015,
+        2.3491192268899677,
+        426330,
+        426330
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente os valores de MA de 2008 a 2012 (1,36%, 1,44%, 1,42%, 1,58% e 1,90%), mas omite os demais anos e toda a série do RS; dizer que estão nos detalhes da consulta não apresenta esses resultados na resposta. O SQL calcula as taxas anuais por UF pedidas. Embora use count(MORTE) no denominador, nos resultados exibidos essa contagem coincide com count(*); arredondadas a duas casas, as taxas correspondem às esperadas.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os cinco percentuais apresentados para MA correspondem aos resultados da consulta, arredondados a duas casas. A taxa usa óbitos divididos pelas AIHs com MORTE informado, conforme descrito. A frase sobre os demais grupos é compatível com as linhas restantes do resultado; a resposta apenas não detalha toda a série."
+  }
+}

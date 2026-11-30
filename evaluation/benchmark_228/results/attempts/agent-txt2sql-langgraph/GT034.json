@@ -1,0 +1,59 @@
+{
+  "state": "technical_error",
+  "answer": "Nao foi possivel executar a consulta SQL: (_duckdb.CatalogException) Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: EXPLAIN SELECT COUNT(*) AS total_internacoes FROM main.internacoes WHERE DIAS_PERM > 30;\n                                                          ^\n[SQL: EXPLAIN SELECT COUNT(*) AS total_internacoes FROM main.internacoes WHERE DIAS_PERM > 30;]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+  "sql": "SELECT COUNT(*) AS total_internacoes FROM main.internacoes WHERE DIAS_PERM > 30;",
+  "rows": [],
+  "error": "(_duckdb.CatalogException) Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: EXPLAIN SELECT COUNT(*) AS total_internacoes FROM main.internacoes WHERE DIAS_PERM > 30;\n                                                          ^\n[SQL: EXPLAIN SELECT COUNT(*) AS total_internacoes FROM main.internacoes WHERE DIAS_PERM > 30;]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+  "sql_seconds": 0.003977060317993164,
+  "executed": false,
+  "kind": "error",
+  "latency": 4.0296553750522435,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8663,
+        "completion_tokens": 109,
+        "total_tokens": 8772,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 18,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8804,
+        "completion_tokens": 178,
+        "total_tokens": 8982,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 159,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 81,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 4.995196000032593,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT034",
+  "question": "Quantas internações duraram mais de 30 dias?"
+}

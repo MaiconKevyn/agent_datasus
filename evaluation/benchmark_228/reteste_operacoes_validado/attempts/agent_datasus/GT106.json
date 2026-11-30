@@ -1,0 +1,111 @@
+{
+  "state": "respondido",
+  "answer": "Especialidade do leito da AIH: Cirúrgico — Valor médio por AIH (R$): 2.168,90.\nEspecialidade do leito da AIH: Clínico — Valor médio por AIH (R$): 1.499,25.\nEspecialidade do leito da AIH: Crônicos — Valor médio por AIH (R$): 7.351,48.\nEspecialidade do leito da AIH: Leito dia / AIDS — Valor médio por AIH (R$): 152,98.\nEspecialidade do leito da AIH: Leito dia / cirúrgico — Valor médio por AIH (R$): 556,18.\nEspecialidade do leito da AIH: Leito dia / fibrose cística — Valor médio por AIH (R$): 1.282,12.\nEspecialidade do leito da AIH: Leito dia / geriatria — Valor médio por AIH (R$): 63,74.\nEspecialidade do leito da AIH: Leito dia / intercorrência pós-transplante — Valor médio por AIH (R$): 1.012,18.\nEspecialidade do leito da AIH: Leito dia / saúde mental — Valor médio por AIH (R$): 690,89.\nEspecialidade do leito da AIH: Não documentado — Valor médio por AIH (R$): 28.701,56.\nEspecialidade do leito da AIH: Obstétrico — Valor médio por AIH (R$): 609,98.\nEspecialidade do leito da AIH: Pediátrico — Valor médio por AIH (R$): 1.876,69.\nEspecialidade do leito da AIH: Pneumologia sanitária — Valor médio por AIH (R$): 2.948,31.\nEspecialidade do leito da AIH: Psiquiatria — Valor médio por AIH (R$): 2.047,73.\nEspecialidade do leito da AIH: Reabilitação — Valor médio por AIH (R$): 629,40.\nEspecialidade do leito da AIH: Saúde mental (longa permanência) — Valor médio por AIH (R$): 0,00.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025."
+  ],
+  "sql": "SELECT CASE i.ESPEC WHEN 1 THEN 'Cirúrgico' WHEN 2 THEN 'Obstétrico' WHEN 3 THEN 'Clínico' WHEN 4 THEN 'Crônicos' WHEN 5 THEN 'Psiquiatria' WHEN 6 THEN 'Pneumologia sanitária' WHEN 7 THEN 'Pediátrico' WHEN 8 THEN 'Reabilitação' WHEN 9 THEN 'Leito dia / cirúrgico' WHEN 10 THEN 'Leito dia / AIDS' WHEN 11 THEN 'Leito dia / fibrose cística' WHEN 12 THEN 'Leito dia / intercorrência pós-transplante' WHEN 13 THEN 'Leito dia / geriatria' WHEN 14 THEN 'Leito dia / saúde mental' WHEN 17 THEN 'Não documentado' WHEN 87 THEN 'Saúde mental (longa permanência)' ELSE 'Código ' || cast(i.ESPEC as varchar) END AS especialidade, avg(i.VAL_TOT) AS valor_medio, count(*) AS _base, count(i.VAL_TOT) AS _validos_valor_medio\nFROM internacao i\nGROUP BY 1\nORDER BY especialidade ASC NULLS LAST\nLIMIT 30001",
+  "params": [],
+  "rows": [
+    [
+      "Cirúrgico",
+      2168.9019691969897
+    ],
+    [
+      "Clínico",
+      1499.2464226838113
+    ],
+    [
+      "Crônicos",
+      7351.480214348203
+    ],
+    [
+      "Leito dia / AIDS",
+      152.97951812593558
+    ],
+    [
+      "Leito dia / cirúrgico",
+      556.1751073288375
+    ],
+    [
+      "Leito dia / fibrose cística",
+      1282.1157009345793
+    ],
+    [
+      "Leito dia / geriatria",
+      63.743983010854066
+    ],
+    [
+      "Leito dia / intercorrência pós-transplante",
+      1012.1775385535442
+    ],
+    [
+      "Leito dia / saúde mental",
+      690.8900916959648
+    ],
+    [
+      "Não documentado",
+      28701.561905606824
+    ],
+    [
+      "Obstétrico",
+      609.9760208834118
+    ],
+    [
+      "Pediátrico",
+      1876.6941099676787
+    ],
+    [
+      "Pneumologia sanitária",
+      2948.3100806753982
+    ],
+    [
+      "Psiquiatria",
+      2047.7345844683055
+    ],
+    [
+      "Reabilitação",
+      629.4035468767205
+    ],
+    [
+      "Saúde mental (longa permanência)",
+      0.0
+    ]
+  ],
+  "columns": [
+    "especialidade",
+    "valor_medio"
+  ],
+  "sql_seconds": 2.03719,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.085620875004679,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5634,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5631
+        },
+        "output_tokens": 139,
+        "output_tokens_details": {
+          "reasoning_tokens": 42
+        },
+        "total_tokens": 5773
+      }
+    }
+  ],
+  "wall_seconds": 6.283877249981742,
+  "system": "agent_datasus",
+  "id": "GT106",
+  "question": "Qual é o custo médio das internações por especialidade do leito registrada na AIH?"
+}

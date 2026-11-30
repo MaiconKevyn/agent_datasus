@@ -1,0 +1,61 @@
+{
+  "id": "GT175",
+  "original": {
+    "id": "GT175",
+    "difficulty": "medium",
+    "question": "Qual a taxa de mortalidade por sexo?",
+    "query": "SELECT s.\"DESCRICAO\" AS sexo, COUNT(*) AS total_internacoes, SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM internacoes i JOIN sexo s ON i.\"SEXO\" = s.\"SEXO\" GROUP BY s.\"DESCRICAO\" ORDER BY taxa_mortalidade DESC;",
+    "tables": [
+      "internacoes",
+      "sexo"
+    ],
+    "notes": "Tema: mortalidade hospitalar. Metrica: mortality_rate. Denominador/escopo: internacoes por sexo. Numerador MORTE=true; denominador internacoes do sexo.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM internacoes i JOIN sexo s ON i.\"SEXO\" = s.\"SEXO\" GROUP BY...\n                                                                        ^",
+    "seconds": 0.0006005410104990005,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual a taxa de mortalidade por sexo?",
+    "sql": "SELECT s.\"DESCRICAO\" AS sexo, ROUND(SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM internacao i JOIN sexo s ON i.\"SEXO\" = s.\"SEXO\" GROUP BY s.\"DESCRICAO\" ORDER BY taxa_mortalidade DESC",
+    "category": "taxa",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Qual a taxa de mortalidade hospitalar por sexo?",
+    "reason": "A consulta calcula, para cada sexo, a proporção de internações com MORTE = true entre as internações daquele sexo. A junção com sexo classifica corretamente os códigos presentes no fato (1 = masculino; 3 = feminino), e não há multiplicação de linhas."
+  },
+  "status": "Corrected",
+  "question": "Qual a taxa de mortalidade hospitalar por sexo?",
+  "sql": "SELECT s.\"DESCRICAO\" AS sexo, ROUND(SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM internacao i JOIN sexo s ON i.\"SEXO\" = s.\"SEXO\" GROUP BY s.\"DESCRICAO\" ORDER BY taxa_mortalidade DESC",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "sexo",
+      "taxa_mortalidade"
+    ],
+    "rows": [
+      [
+        "Masculino",
+        5.57
+      ],
+      [
+        "Feminino",
+        3.41
+      ]
+    ],
+    "truncated": false,
+    "seconds": 1.64756395900622
+  },
+  "difficulty": "medium",
+  "category": "taxa",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta final esclarece razoavelmente que se trata de mortalidade hospitalar. O SQL calcula, por sexo, internações com MORTE dividido por todas as internações daquele sexo, multiplicado por 100; essa é a taxa por internação, não por pessoa única. O join com sexo não duplica nem exclui registros: os códigos do fato (1 e 3) têm correspondência única, masculina e feminina, respectivamente. Não há filtros ou joins adicionais que alterem a cobertura. O resultado abrange as internações disponíveis de 2008 a 2025; os últimos meses de 2025 estão incompletos."
+  }
+}

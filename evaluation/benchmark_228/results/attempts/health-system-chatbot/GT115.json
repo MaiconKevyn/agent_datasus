@@ -1,0 +1,188 @@
+{
+  "state": "answered",
+  "answer": "Os hospitais com maior receita total nominal por especialidade, entre aqueles com mais de 500 internações na especialidade, foram:\n\n| Especialidade | Hospital | Internações | Receita total nominal |\n|---|---|---:|---:|\n| Cirúrgico | HC da FMUSP Hospital das Clínicas São Paulo | 402.874 | R$ 1.830.467.859,02 |\n| Obstétrico | Maternidade Dona Evangelina Rosa | 200.431 | R$ 158.162.596,62 |\n| Clínico | HC da FMUSP Hospital das Clínicas São Paulo | 347.061 | R$ 1.186.730.005,36 |\n| Crônicos | Casas André Luiz Guarulhos | 1.177 | R$ 262.814.507,23 |\n| Psiquiatria | Instituto Américo Bairral de Psiquiatria | 30.669 | R$ 119.991.061,90 |\n| Pneumologia sanitária | Hospital Leonor Mendes de Barros | 4.518 | R$ 50.899.716,85 |\n| Pediátrico | IMIP | 236.082 | R$ 452.379.934,68 |\n| Reabilitação | Sarah Brasília | 56.861 | R$ 36.854.290,40 |\n| Leito dia / cirúrgico | Hospital das Clínicas FAEPA Ribeirão Preto | 58.031 | R$ 44.320.505,68 |\n| Leito dia / AIDS | Hospital Nossa Senhora da Conceição | 5.771 | R$ 3.184.775,20 |\n| Leito dia / intercorrência pós-transplante | Hospital Amaral Carvalho Jaú | 26.558 | R$ 23.122.426,22 |\n| Leito dia / geriatria | HC da FMUSP Hospital das Clínicas São Paulo | 8.437 | R$ 537.190,79 |\n| Leito dia / saúde mental | Clínica Dr. Hélio Rotenberg | 32.916 | R$ 21.371.721,24 |\n| Não documentado | Hospital de Amor Nossa Senhora | 1.613 | R$ 44.552.797,67 |\n| Saúde mental (longa permanência) | Hospital São José | 4.535 | R$ 0,00 |\n\nOs valores financeiros são nominais, sem ajuste pela inflação. O limite de mais de 500 internações foi aplicado a cada combinação de hospital e especialidade, considerando todo o período disponível; em caso de empate na receita, foi selecionado o menor código CNES.",
+  "sql": "WITH receita_hospital_especialidade AS (\n    SELECT\n        i.ESPEC AS codigo_especialidade,\n        CASE i.ESPEC\n            WHEN 1 THEN 'Cirúrgico'\n            WHEN 2 THEN 'Obstétrico'\n            WHEN 3 THEN 'Clínico'\n            WHEN 4 THEN 'Crônicos'\n            WHEN 5 THEN 'Psiquiatria'\n            WHEN 6 THEN 'Pneumologia sanitária'\n            WHEN 7 THEN 'Pediátrico'\n            WHEN 8 THEN 'Reabilitação'\n            WHEN 9 THEN 'Leito dia / cirúrgico'\n            WHEN 10 THEN 'Leito dia / AIDS'\n            WHEN 11 THEN 'Leito dia / fibrose cística'\n            WHEN 12 THEN 'Leito dia / intercorrência pós-transplante'\n            WHEN 13 THEN 'Leito dia / geriatria'\n            WHEN 14 THEN 'Leito dia / saúde mental'\n            WHEN 17 THEN 'Não documentado'\n            WHEN 87 THEN 'Saúde mental (longa permanência)'\n            ELSE 'Não classificada (' || CAST(i.ESPEC AS VARCHAR) || ')'\n        END AS especialidade,\n        i.CNES,\n        h.NO_HOSPITAL AS hospital,\n        COUNT(*) AS internacoes,\n        SUM(i.VAL_TOT) AS receita_total_nominal\n    FROM internacao i\n    JOIN hospital h ON i.CNES = h.CNES\n    GROUP BY i.ESPEC, i.CNES, h.NO_HOSPITAL\n    HAVING COUNT(*) > 500\n)\nSELECT\n    codigo_especialidade,\n    especialidade,\n    CNES AS cnes,\n    hospital,\n    internacoes,\n    ROUND(receita_total_nominal, 2) AS receita_total_nominal\nFROM receita_hospital_especialidade\nQUALIFY ROW_NUMBER() OVER (\n    PARTITION BY codigo_especialidade\n    ORDER BY receita_total_nominal DESC, CNES\n) = 1\nORDER BY codigo_especialidade",
+  "rows": [
+    {
+      "codigo_especialidade": 1,
+      "especialidade": "Cirúrgico",
+      "cnes": "2078015",
+      "hospital": "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+      "internacoes": 402874,
+      "receita_total_nominal": 1830467859.02
+    },
+    {
+      "codigo_especialidade": 2,
+      "especialidade": "Obstétrico",
+      "cnes": "2323397",
+      "hospital": "MATERNIDADE DONA EVANGELINA ROSA",
+      "internacoes": 200431,
+      "receita_total_nominal": 158162596.62
+    },
+    {
+      "codigo_especialidade": 3,
+      "especialidade": "Clínico",
+      "cnes": "2078015",
+      "hospital": "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+      "internacoes": 347061,
+      "receita_total_nominal": 1186730005.36
+    },
+    {
+      "codigo_especialidade": 4,
+      "especialidade": "Crônicos",
+      "cnes": "2082276",
+      "hospital": "CASAS ANDRE LUIZ GUARULHOS",
+      "internacoes": 1177,
+      "receita_total_nominal": 262814507.23
+    },
+    {
+      "codigo_especialidade": 5,
+      "especialidade": "Psiquiatria",
+      "cnes": "2085143",
+      "hospital": "INSTITUTO AMERICO BAIRRAL DE PSIQUIATRIA",
+      "internacoes": 30669,
+      "receita_total_nominal": 119991061.9
+    },
+    {
+      "codigo_especialidade": 6,
+      "especialidade": "Pneumologia sanitária",
+      "cnes": "3753433",
+      "hospital": "HOSPITAL LEONOR MENDES DE BARROS",
+      "internacoes": 4518,
+      "receita_total_nominal": 50899716.85
+    },
+    {
+      "codigo_especialidade": 7,
+      "especialidade": "Pediátrico",
+      "cnes": "0000434",
+      "hospital": "IMIP",
+      "internacoes": 236082,
+      "receita_total_nominal": 452379934.68
+    },
+    {
+      "codigo_especialidade": 8,
+      "especialidade": "Reabilitação",
+      "cnes": "2673916",
+      "hospital": "SARAH BRASILIA",
+      "internacoes": 56861,
+      "receita_total_nominal": 36854290.4
+    },
+    {
+      "codigo_especialidade": 9,
+      "especialidade": "Leito dia / cirúrgico",
+      "cnes": "2082187",
+      "hospital": "HOSPITAL DAS CLINICAS FAEPA RIBEIRAO PRETO",
+      "internacoes": 58031,
+      "receita_total_nominal": 44320505.68
+    },
+    {
+      "codigo_especialidade": 10,
+      "especialidade": "Leito dia / AIDS",
+      "cnes": "2237571",
+      "hospital": "HOSPITAL NOSSA SENHORA DA CONCEICAO",
+      "internacoes": 5771,
+      "receita_total_nominal": 3184775.2
+    },
+    {
+      "codigo_especialidade": 12,
+      "especialidade": "Leito dia / intercorrência pós-transplante",
+      "cnes": "2083086",
+      "hospital": "HOSPITAL AMARAL CARVALHO JAU",
+      "internacoes": 26558,
+      "receita_total_nominal": 23122426.22
+    },
+    {
+      "codigo_especialidade": 13,
+      "especialidade": "Leito dia / geriatria",
+      "cnes": "2078015",
+      "hospital": "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+      "internacoes": 8437,
+      "receita_total_nominal": 537190.79
+    },
+    {
+      "codigo_especialidade": 14,
+      "especialidade": "Leito dia / saúde mental",
+      "cnes": "0016292",
+      "hospital": "CLINICA DR HELIO ROTENBERG",
+      "internacoes": 32916,
+      "receita_total_nominal": 21371721.24
+    },
+    {
+      "codigo_especialidade": 17,
+      "especialidade": "Não documentado",
+      "cnes": "9662561",
+      "hospital": "HOSPITAL DE AMOR NOSSA SENHORA",
+      "internacoes": 1613,
+      "receita_total_nominal": 44552797.67
+    },
+    {
+      "codigo_especialidade": 87,
+      "especialidade": "Saúde mental (longa permanência)",
+      "cnes": "0002275",
+      "hospital": "HOSPITAL SAO JOSE",
+      "internacoes": 4535,
+      "receita_total_nominal": 0.0
+    }
+  ],
+  "columns": [
+    "codigo_especialidade",
+    "especialidade",
+    "cnes",
+    "hospital",
+    "internacoes",
+    "receita_total_nominal"
+  ],
+  "attempts": 1,
+  "sql_seconds": 1.2441367499995977,
+  "executed": true,
+  "kind": "answered",
+  "latency": 12.8871946670115,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12347,
+        "completion_tokens": 824,
+        "total_tokens": 13171,
+        "prompt_tokens_details": {
+          "cached_tokens": 12344,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 167,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 1458,
+        "completion_tokens": 689,
+        "total_tokens": 2147,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1455,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 121,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 13.904836292029358,
+  "system": "health-system-chatbot",
+  "id": "GT115",
+  "question": "Para cada especialidade do leito registrada na AIH, qual hospital teve a maior receita total nominal de internações, considerando apenas hospitais com mais de 500 internações nessa especialidade? Considere todas as internações disponíveis na base."
+}

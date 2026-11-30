@@ -1,0 +1,53 @@
+{
+  "id": "GT161",
+  "system": "agent_datasus",
+  "category": "hospital",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf",
+      "cadastrados",
+      "_base"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "MA",
+        353,
+        353
+      ],
+      [
+        "RS",
+        371,
+        371
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os dois totais pedidos por UF: MA = 353 e RS = 371, correspondentes aos resultados da execução. O SQL agrupa os registros hospitalares pela UF do município do estabelecimento e calcula as contagens solicitadas.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores informados correspondem exatamente à execução: 353 estabelecimentos com município associado à UF MA e 371 à UF RS. A contagem é de registros da tabela hospital, conforme a unidade de análise indicada. A consulta usa o município do estabelecimento (MUNIC_MOV); o LEFT JOIN pode deixar de associar códigos de regiões administrativas do DF, mas isso não afeta as UFs solicitadas."
+  }
+}

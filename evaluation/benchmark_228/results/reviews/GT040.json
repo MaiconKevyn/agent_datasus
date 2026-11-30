@@ -1,0 +1,63 @@
+{
+  "id": "GT040",
+  "original": {
+    "id": "GT040",
+    "difficulty": "easy",
+    "question": "Qual a taxa de mortalidade infantil média no Brasil?",
+    "query": "SELECT AVG(\"VL_MORT_INFANTIL\") AS taxa_media_mortalidade_infantil FROM socioeconomico WHERE \"VL_MORT_INFANTIL\" IS NOT NULL;",
+    "tables": [
+      "socioeconomico"
+    ],
+    "notes": "CRITICAL: dado_ibge was replaced by socioeconomico. Use current wide-format column VL_MORT_INFANTIL. Result: ~19.23",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": true,
+    "columns": [
+      "taxa_media_mortalidade_infantil"
+    ],
+    "rows": [
+      [
+        13.429597867079291
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.001127124996855855
+  },
+  "candidate": {
+    "question": "Qual foi a taxa de mortalidade infantil do Brasil em 2021, em óbitos infantis por mil nascidos vivos?",
+    "sql": "SELECT ROUND(1000.0 * SUM(QT_OBITOS_INFANTIS) / SUM(QT_NASCIDOS_VIVOS), 2) AS taxa FROM socioeconomico WHERE NU_ANO = 2021",
+    "category": "socioeconomico",
+    "prior_reason": "socioeconomico tem óbitos infantis e nascidos vivos; ano e definição fixados no enunciado."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual foi a taxa média de mortalidade infantil registrada nos indicadores socioeconômicos municipais disponíveis no Brasil, considerando todos os anos disponíveis?",
+    "sql": "SELECT AVG(VL_MORT_INFANTIL) AS taxa_media_mortalidade_infantil FROM socioeconomico WHERE VL_MORT_INFANTIL IS NOT NULL;",
+    "reason": "A candidata mudou o construto: calcula uma razão nacional agregada para 2021, enquanto a intenção original é a média do indicador VL_MORT_INFANTIL disponível em socioeconomico. A redação explicita que se trata da média dos registros municipais e dos anos disponíveis, não de uma taxa nacional ponderada por nascidos vivos. A consulta usa somente valores não nulos.",
+    "second_review": {
+      "status": "Corrected",
+      "question": "Qual foi a média aritmética simples dos valores disponíveis de mortalidade infantil nos indicadores socioeconômicos municipais do Brasil, considerando todos os municípios e anos disponíveis, sem ponderação?",
+      "reason": "A consulta calcula a média dos valores não nulos por registro municipal-ano, atribuindo o mesmo peso a cada registro; não calcula uma taxa nacional ponderada pela população. A redação explicita essa granularidade e evita sugerir que o resultado seja uma taxa nacional agregada."
+    }
+  },
+  "status": "Unverifiable",
+  "question": "Qual foi a taxa média de mortalidade infantil registrada nos indicadores socioeconômicos municipais disponíveis no Brasil, considerando todos os anos disponíveis?",
+  "sql": "SELECT AVG(VL_MORT_INFANTIL) AS taxa_media_mortalidade_infantil FROM socioeconomico WHERE VL_MORT_INFANTIL IS NOT NULL;",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "taxa_media_mortalidade_infantil"
+    ],
+    "rows": [
+      [
+        13.429597867079291
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.0006153329741209745
+  },
+  "difficulty": "easy",
+  "category": "socioeconomico"
+}

@@ -1,0 +1,46 @@
+{
+  "state": "answered",
+  "answer": "Valor nominal total de UTI nas internações de alta complexidade com óbito e saída em 2024: R$ 118.340.508,00 (valor nominal). “Com saída em 2024” usa o ano de DT_SAIDA, conforme a competência da base. “Valor nominal de UTI” corresponde à soma de VAL_UTI, sem correção inflacionária. Os procedimentos sugeridos não foram usados como filtros, pois não correspondem ao recorte solicitado.",
+  "sql": "SELECT ROUND(SUM(VAL_UTI), 2) AS valor_uti_total\nFROM internacao\nWHERE COMPLEX = 3\n  AND year(DT_SAIDA) = 2024\n  AND MORTE = TRUE",
+  "rows": [
+    [
+      118340508.0
+    ]
+  ],
+  "columns": [
+    "valor_uti_total"
+  ],
+  "sql_seconds": 0.3949282090179622,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.086072959005833,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12874,
+        "completion_tokens": 392,
+        "total_tokens": 13266,
+        "prompt_tokens_details": {
+          "cached_tokens": 12574,
+          "cache_write_tokens": 297,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 69,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 5.849009707919322,
+  "system": "text-to-sql-chatbot",
+  "id": "NB15",
+  "question": "Para as internações de alta complexidade com saída em 2024, qual foi o valor nominal de UTI somado apenas nas AIHs que registraram óbito?"
+}

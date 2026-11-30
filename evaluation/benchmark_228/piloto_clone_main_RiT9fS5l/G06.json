@@ -1,0 +1,119 @@
+[
+  {
+    "question": "Quero um único total para todo o Brasil: quantas internações começaram em janeiro de 2023?",
+    "state": "respondido",
+    "answer": "Internações iniciadas no Brasil em janeiro de 2023: 1.059.726. “Começaram” foi interpretado como a data de entrada, DT_INTER.",
+    "result": {
+      "linhas": [
+        [
+          1059726
+        ]
+      ],
+      "colunas": [
+        "internacoes"
+      ],
+      "rotulos": [
+        "internacoes"
+      ],
+      "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao\nWHERE DT_INTER >= DATE '2023-01-01'\n  AND DT_INTER < DATE '2023-02-01';",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 2.2994030829286203,
+    "metrics": {
+      "modelo_ms": 2204.99,
+      "chamadas": 1,
+      "sql_ms": 76.66,
+      "total_ms": 2281.8,
+      "app_ms": 0.15
+    },
+    "context": [
+      "“Começaram” foi interpretado como a data de entrada, DT_INTER."
+    ]
+  },
+  {
+    "question": "E qual é esse número se o recorte for Mossoró, no Rio Grande do Norte?",
+    "state": "esclarecer",
+    "answer": "Você quer considerar o local de residência do paciente ou o local da internação (município do hospital)?",
+    "result": null,
+    "options": [
+      "Local de residência",
+      "Local do hospital"
+    ],
+    "seconds": 3.80892954103183,
+    "metrics": {
+      "modelo_ms": 3792.79,
+      "chamadas": 1,
+      "sql_ms": 3.14,
+      "total_ms": 3796.11,
+      "app_ms": 0.18
+    },
+    "context": []
+  },
+  {
+    "question": "Nesse caso use o município onde fica o hospital que prestou o atendimento.",
+    "state": "respondido",
+    "answer": "Internações iniciadas em janeiro de 2023 em hospitais de Mossoró (atendimento): 2.245.",
+    "result": {
+      "linhas": [
+        [
+          2245
+        ]
+      ],
+      "colunas": [
+        "internacoes"
+      ],
+      "rotulos": [
+        "internacoes"
+      ],
+      "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE i.DT_INTER >= DATE '2023-01-01'\n  AND i.DT_INTER < DATE '2023-02-01'\n  AND strip_accents(m.NO_MUNICIPIO) = strip_accents('Mossoró')\n  AND m.SG_UF = 'RN';",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 3.9442067079944536,
+    "metrics": {
+      "modelo_ms": 3786.0,
+      "chamadas": 1,
+      "sql_ms": 150.98,
+      "total_ms": 3937.24,
+      "app_ms": 0.26
+    },
+    "context": []
+  },
+  {
+    "question": "E quantas dessas admissões locais foram de pessoas com 80 anos completos ou mais?",
+    "state": "respondido",
+    "answer": "Internações iniciadas em janeiro de 2023 em hospitais de Mossoró/RN, pacientes com 80 anos ou mais: 140. “Admissões locais” mantém o recorte de atendimento: município onde fica o hospital, não residência do paciente. Mantém o período de janeiro de 2023 pela data de entrada (DT_INTER), conforme a pergunta inicial.",
+    "result": {
+      "linhas": [
+        [
+          140
+        ]
+      ],
+      "colunas": [
+        "internacoes"
+      ],
+      "rotulos": [
+        "internacoes"
+      ],
+      "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE i.DT_INTER >= DATE '2023-01-01'\n  AND i.DT_INTER < DATE '2023-02-01'\n  AND strip_accents(m.NO_MUNICIPIO) = strip_accents('Mossoró')\n  AND m.SG_UF = 'RN'\n  AND i.IDADE >= 80;",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 4.159759874921292,
+    "metrics": {
+      "modelo_ms": 4013.64,
+      "chamadas": 1,
+      "sql_ms": 140.59,
+      "total_ms": 4154.41,
+      "app_ms": 0.18
+    },
+    "context": [
+      "“Admissões locais” mantém o recorte de atendimento: município onde fica o hospital, não residência do paciente.",
+      "Mantém o período de janeiro de 2023 pela data de entrada (DT_INTER), conforme a pergunta inicial."
+    ]
+  }
+]

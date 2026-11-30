@@ -1,0 +1,730 @@
+{
+  "items": [
+    {
+      "id": "NB01",
+      "question": "No dia 29 de fevereiro de 2020, quantas entradas e quantas saídas hospitalares ficaram registradas no Brasil? Quero as duas contagens.",
+      "category": "Calendário",
+      "difficulty": "fácil",
+      "sql": "select count(*) filter(where dt_inter=date '2020-02-29') entradas,count(*) filter(where dt_saida=date '2020-02-29') saidas from internacao",
+      "expected": {
+        "ok": true,
+        "columns": [
+          "entradas",
+          "saidas"
+        ],
+        "rows": [
+          [
+            24523,
+            38902
+          ]
+        ],
+        "truncated": false,
+        "seconds": 0.2617794999387115
+      }
+    },
+    {
+      "id": "NB02",
+      "question": "Das AIHs iniciadas em novembro de 2021, quantas ainda estavam abertas em 1º de dezembro, considerando somente aquelas cuja data de saída foi posterior a 1º de dezembro?",
+      "category": "Calendário",
+      "difficulty": "média",
+      "sql": "select count(*) aihs from internacao where dt_inter between date '2021-11-01' and date '2021-11-30' and dt_saida>date '2021-12-01'",
+      "expected": {
+        "ok": true,
+        "columns": [
+          "aihs"
+        ],
+        "rows": [
+          [
+            122408
+          ]
+        ],
+        "truncated": false,
+        "seconds": 0.07551870902534574
+      }
+    },
+    {
+      "id": "NB03",
+      "question": "Qual foi o mês de 2010 com menos altas eletivas? Informe o mês e a quantidade; se houver empate, escolha o primeiro no calendário.",
+      "category": "Calendário",
+      "difficulty": "média",
+      "sql": "select month(dt_saida) mes,count(*) altas from internacao where year(dt_saida)=2010 and car_int=1 group by 1 order by altas,mes limit 1",
+      "expected": {
+        "ok": true,
+        "columns": [
+          "mes",
+          "altas"
+        ],
+        "rows": [
+          [
+            1,
+            156239
+          ]
+        ],
+        "truncated": false,
+        "seconds": 0.18218491692095995
+      }
+    },
+    {
+      "id": "NB04",
+      "question": "Em janeiro de 2023, quantos dias tiveram mais de 35 mil internações iniciadas no país? Conte os dias, não as AIHs.",
+      "category": "Calendário",
+      "difficulty": "difícil",
+      "sql": "select count(*) dias from (select dt_inter from internacao where dt_inter between date '2023-01-01' and date '2023-01-31' group by 1 having count(*)>35000)",
+      "expected": {
+        "ok": true,
+        "columns": [
+          "dias"
+        ],
+        "rows": [
+          [
+            20
+          ]
+        ],
+        "truncated": false,
+        "seconds": 0.06908845808357
+      }
+    },
+    {
+      "id": "NB05",
+      "question": "Nas internações iniciadas em 2017 em leito pediátrico, quantas eram de crianças com menos de um ano completo?",
+      "category": "Perfil",
+      "difficulty": "fácil",
+      "sql": "select count(*) aihs from internacao where year(dt_inter)=2017 and espec=7 and idade=0",
+      "expected": {
+        "ok": true,
+        "columns": [
+          "aihs"
+        ],
+        "rows": [
+          [
+            460056
+          ]
+        ],
+        "truncated": false,
+        "seconds": 0.4558132500387728
+      }
+    },
+    {
+      "id": "NB06",
+      "question": "Quantas AIHs iniciadas em 2020 registraram tanto raça/cor indígena quanto sexo feminino?",
+      "category": "Perfil",
+      "difficulty": "fácil",
+      "sql": "select count(*) aihs from internacao where year(dt_inter)=2020 and raca_cor=5 and sexo=3",
+      "expected": {
+        "ok": true,
+        "columns": [
+          "aihs"
+        ],
+        "rows": [
+          [
+            21007
+          ]
+        ],
+        "truncated": false,
+        "seconds": 0.28746941697318107
+      }
+    },
+    {
+      "id": "NB07",
+      "question": "Das internações com saída em 2011 e idade registrada de 18 a 24 anos completos, que percentual tem raça/cor sem informação (código 99)?",
+      "category": "Perfil",
+      "difficulty": "média",
+      "sql": "select round(100.0*count(*) filter(where raca_cor=99)/count(*),2) percentual from internacao where year(dt_saida)=2011 and idade between 18 and 24",
+      "expected": {
+        "ok": true,
+        "columns": [
+          "percentual"
+        ],
+        "rows": [
+          [
+            35.56
+          ]
+        ],
+        "truncated": false,
+        "seconds": 0.15127433300949633
+      }
+    },
+    {
+      "id": "NB08",
+      "question": "Entre as AIHs iniciadas em 2018 de pessoas com 60 anos ou mais, qual a idade completa mais frequente para cada sexo registrado? Informe o nome do sexo, a idade e a contagem. Prefira a menor idade em empate.",
+      "category": "Perfil",
+      "difficulty": "difícil",
+      "sql": "with c as (select sexo,idade,count(*) n from internacao where year(dt_inter)=2018 and idade>=60 group by 1,2) select case when sexo=1 then 'Masculino' else 'Feminino' end sexo,idade,n from c qualify row_number() over(partition by c.sexo order by n desc,idade)=1 order by 1",
+      "expected": {
+        "ok": true,
+        "columns": [
+          "sexo",
+          "IDADE",
+          "n"
+        ],
+        "rows": [
+          [
+            "Feminino",
+            60,
+            64505
+          ],
+          [
+            "Masculino",
+            60,
+            73206
+          ]
+        ],
+        "truncated": false,
+        "seconds": 0.13275645801331848
+      }
+    },
+    {
+      "id": "NB09",
+      "question": "Quantos dias de permanência somaram, juntos, os registros encerrados em 2015 em leitos de reabilitação?",
+      "category": "Assistência",
+      "difficulty": "fácil",
+      "sql": "select sum(dias_perm)::bigint dias from internacao where year(dt_saida)=2015 and espec=8",
+      "expected": {
+        "ok": true,
+        "columns": [
+          "dias"
+        ],
+        "rows": [
+          [
+            175420
+          ]
+        ],
+        "truncated": false,
+        "seconds": 0.1519835829967633
+      }
+    },
+    {
+      "id": "NB10",
+      "question": "Entre as saídas de 2021 em leitos obstétricos, quantas AIHs registraram a realização do exame VDRL?",
+      "category": "Assistência",
+      "difficulty": "média",
+      "sql": "select count(*) aihs from internacao where year(dt_saida)=2021 and espec=2 and ind_vdrl",
+      "expected": {
+        "ok": true,
+        "columns": [
+          "aihs"
+        ],
+        "rows": [
+          [
+            1304832
+          ]
+        ],
+        "truncated": false,
+        "seconds": 0.18438258301466703
+      }
+    },
+    {
+      "id": "NB11",
+      "question": "Nas internações de urgência encerradas em 2014, que proporção percentual teve zero dias de permanência registrados?",
+      "category": "Assistência",
+      "difficulty": "média",
+      "sql": "select round(100.0*count(*) filter(where dias_perm=0)/count(*),2) percentual from internacao where year(dt_saida)=2014 and car_int=2",
+      "expected": {
+        "ok": true,
+        "columns": [
+          "percentual"
+        ],
+        "rows": [
+          [
+            2.83
+          ]
+        ],
+        "truncated": false,
+        "seconds": 0.14556112501304597
+      }
+    },
+    {
+      "id": "NB12",
+      "question": "Dos hospitais com pelo menos 500 internações encerradas em 2022, quantos não tiveram nenhum óbito nessas internações daquele ano?",
+      "category": "Assistência",
+      "difficulty": "difícil",
+      "sql": "select count(*) hospitais from (select cnes from internacao where year(dt_saida)=2022 group by 1 having count(*)>=500 and count(*) filter(where morte)=0)",
+      "expected": {
+        "ok": true,
+        "columns": [
+          "hospitais"
+        ],
+        "rows": [
+          [
+            313
+          ]
+        ],
+        "truncated": false,
+        "seconds": 0.15917691600043327
+      }
+    },
+    {
+      "id": "NB13",
+      "question": "Qual o maior valor nominal registrado só para serviços hospitalares em uma AIH com alta em junho de 2018?",
+      "category": "Financeiro",
+      "difficulty": "fácil",
+      "sql": "select max(val_sh) valor_maximo from internacao where dt_saida between date '2018-06-01' and date '2018-06-30'",
+      "expected": {
+        "ok": true,
+        "columns": [
+          "valor_maximo"
+        ],
+        "rows": [
+          [
+            225424.65999999997
+          ]
+        ],
+        "truncated": false,
+        "seconds": 0.451807374949567
+      }
+    },
+    {
+      "id": "NB14",
+      "question": "Quantas AIHs encerradas em 2020 tiveram valor total de pelo menos R$ 5 mil, mas valor de serviços profissionais inferior a R$ 100?",
+      "category": "Financeiro",
+      "difficulty": "média",
+      "sql": "select count(*) aihs from internacao where year(dt_saida)=2020 and val_tot>=5000 and val_sp<100",
+      "expected": {
+        "ok": true,
+        "columns": [
+          "aihs"
+        ],
+        "rows": [
+          [
+            962
+          ]
+        ],
+        "truncated": false,
+        "seconds": 0.7808455829508603
+      }
+    },
+    {
+      "id": "NB15",
+      "question": "Para as internações de alta complexidade com saída em 2024, qual foi o valor nominal de UTI somado apenas nas AIHs que registraram óbito?",
+      "category": "Financeiro",
+      "difficulty": "média",
+      "sql": "select cast(sum(val_uti::decimal(18,2)) as double) valor_uti from internacao where year(dt_saida)=2024 and complex=3 and morte",
+      "expected": {
+        "ok": true,
+        "columns": [
+          "valor_uti"
+        ],
+        "rows": [
+          [
+            118340508.0
+          ]
+        ],
+        "truncated": false,
+        "seconds": 0.1965432500001043
+      }
+    },
+    {
+      "id": "NB16",
+      "question": "Entre os hospitais com pelo menos mil altas em 2019, qual o maior valor médio por AIH? Informe o CNES e a média nominal do valor total em reais. Em empate na média integral, escolha o menor CNES.",
+      "category": "Financeiro",
+      "difficulty": "difícil",
+      "sql": "select cnes,round(avg(val_tot),2) media from internacao where year(dt_saida)=2019 group by cnes having count(*)>=1000 order by avg(val_tot) desc nulls last,cnes limit 1",
+      "expected": {
+        "ok": true,
+        "columns": [
+          "CNES",
+          "media"
+        ],
+        "rows": [
+          [
+            "2077507",
+            13557.42
+          ]
+        ],
+        "truncated": false,
+        "seconds": 0.1396310409763828
+      }
+    },
+    {
+      "id": "NB17",
+      "question": "Quantos CNES diferentes receberam, em 2012, internações iniciadas por residentes de Rio Branco (AC)? Inclua hospitais de qualquer UF.",
+      "category": "Território",
+      "difficulty": "fácil",
+      "sql": "select count(distinct cnes) hospitais from internacao where year(dt_inter)=2012 and munic_res=120040",
+      "expected": {
+        "ok": true,
+        "columns": [
+          "hospitais"
+        ],
+        "rows": [
+          [
+            74
+          ]
+        ],
+        "truncated": false,
+        "seconds": 0.21785158407874405
+      }
+    },
+    {
+      "id": "NB18",
+      "question": "Em quais UFs estavam os hospitais que encerraram internações de residentes de Palmas (TO) em 2016? Liste só as siglas distintas, incluindo o DF se houver ocorrência.",
+      "category": "Território",
+      "difficulty": "média",
+      "sql": "select distinct m.sg_uf uf from internacao i join hospital h using(cnes) join municipios m on m.co_municipio_6d=case when h.munic_mov between 530000 and 539999 then 530010 else h.munic_mov end where i.munic_res=172100 and year(i.dt_saida)=2016 order by 1",
+      "expected": {
+        "ok": true,
+        "columns": [
+          "uf"
+        ],
+        "rows": [
+          [
+            "BA"
+          ],
+          [
+            "CE"
+          ],
+          [
+            "DF"
+          ],
+          [
+            "GO"
+          ],
+          [
+            "MA"
+          ],
+          [
+            "MG"
+          ],
+          [
+            "MS"
+          ],
+          [
+            "MT"
+          ],
+          [
+            "PA"
+          ],
+          [
+            "PB"
+          ],
+          [
+            "PE"
+          ],
+          [
+            "PI"
+          ],
+          [
+            "PR"
+          ],
+          [
+            "RJ"
+          ],
+          [
+            "RS"
+          ],
+          [
+            "SC"
+          ],
+          [
+            "SP"
+          ],
+          [
+            "TO"
+          ]
+        ],
+        "truncated": false,
+        "seconds": 0.10063249990344048
+      }
+    },
+    {
+      "id": "NB19",
+      "question": "Nas internações iniciadas em 2019 em hospitais de Belo Horizonte, quantas eram simultaneamente de residentes do próprio município e de caráter eletivo?",
+      "category": "Território",
+      "difficulty": "média",
+      "sql": "select count(*) aihs from internacao i join hospital h using(cnes) where year(i.dt_inter)=2019 and h.munic_mov=310620 and i.munic_res=310620 and i.car_int=1",
+      "expected": {
+        "ok": true,
+        "columns": [
+          "aihs"
+        ],
+        "rows": [
+          [
+            26807
+          ]
+        ],
+        "truncated": false,
+        "seconds": 0.10038475005421788
+      }
+    },
+    {
+      "id": "NB20",
+      "question": "Considerando as altas de 2018 de residentes do Pará, quais três UFs fora do Pará receberam mais dessas internações? Informe destino e volume; desempate por sigla. Inclua todas as regiões administrativas no DF.",
+      "category": "Território",
+      "difficulty": "difícil",
+      "sql": "select m.sg_uf destino,count(*) volume from internacao i join hospital h using(cnes) join municipios m on m.co_municipio_6d=case when h.munic_mov between 530000 and 539999 then 530010 else h.munic_mov end join municipios r on r.co_municipio_6d=i.munic_res where r.sg_uf='PA' and m.sg_uf<>'PA' and year(i.dt_saida)=2018 group by 1 order by volume desc,destino limit 3",
+      "expected": {
+        "ok": true,
+        "columns": [
+          "destino",
+          "volume"
+        ],
+        "rows": [
+          [
+            "AP",
+            2256
+          ],
+          [
+            "MA",
+            2152
+          ],
+          [
+            "TO",
+            871
+          ]
+        ],
+        "truncated": false,
+        "seconds": 0.12233995797578245
+      }
+    },
+    {
+      "id": "NB21",
+      "question": "Quantos códigos distintos de diagnóstico principal da categoria C50 aparecem nas AIHs encerradas em 2012?",
+      "category": "Diagnósticos",
+      "difficulty": "fácil",
+      "sql": "select count(distinct diag_princ) codigos from internacao where year(dt_saida)=2012 and starts_with(diag_princ,'C50')",
+      "expected": {
+        "ok": true,
+        "columns": [
+          "codigos"
+        ],
+        "rows": [
+          [
+            9
+          ]
+        ],
+        "truncated": false,
+        "seconds": 0.4400205409619957
+      }
+    },
+    {
+      "id": "NB22",
+      "question": "Das internações iniciadas em 2016 com diagnóstico principal da categoria J45, quantas foram de pessoas com idade de 5 a 14 anos e terminaram em óbito?",
+      "category": "Diagnósticos",
+      "difficulty": "média",
+      "sql": "select count(*) aihs from internacao where year(dt_inter)=2016 and left(diag_princ,3)='J45' and idade between 5 and 14 and morte",
+      "expected": {
+        "ok": true,
+        "columns": [
+          "aihs"
+        ],
+        "rows": [
+          [
+            13
+          ]
+        ],
+        "truncated": false,
+        "seconds": 0.24029741599224508
+      }
+    },
+    {
+      "id": "NB23",
+      "question": "Entre as AIHs encerradas em 2010 com CID_MORTE preenchido com um código válido (nem vazio nem 0000), quantas têm o mesmo código em CID_MORTE e DIAG_PRINC?",
+      "category": "Diagnósticos",
+      "difficulty": "média",
+      "sql": "select count(*) aihs from internacao where year(dt_saida)=2010 and trim(cid_morte) not in ('','0000') and cid_morte=diag_princ",
+      "expected": {
+        "ok": true,
+        "columns": [
+          "aihs"
+        ],
+        "rows": [
+          [
+            229030
+          ]
+        ],
+        "truncated": false,
+        "seconds": 0.8418601669836789
+      }
+    },
+    {
+      "id": "NB24",
+      "question": "Para cada ano de entrada de 2020 a 2022, qual percentual das AIHs da categoria principal N18 tinha código completo N189? Use todas as subcategorias e a própria categoria N18, quando registrada, no denominador.",
+      "category": "Diagnósticos",
+      "difficulty": "difícil",
+      "sql": "select year(dt_inter) ano,round(100.0*count(*) filter(where diag_princ='N189')/count(*),2) percentual from internacao where year(dt_inter) between 2020 and 2022 and starts_with(diag_princ,'N18') group by 1 order by 1",
+      "expected": {
+        "ok": true,
+        "columns": [
+          "ano",
+          "percentual"
+        ],
+        "rows": [
+          [
+            2020,
+            59.5
+          ],
+          [
+            2021,
+            59.82
+          ],
+          [
+            2022,
+            59.45
+          ]
+        ],
+        "truncated": false,
+        "seconds": 0.2662419170374051
+      }
+    },
+    {
+      "id": "NB25",
+      "question": "No cadastro de municípios, qual é o código IBGE de sete dígitos de Santarém, no Pará?",
+      "category": "Cadastros e procedimentos",
+      "difficulty": "fácil",
+      "sql": "select co_municipio_7d codigo from municipios where sg_uf='PA' and no_municipio='Santarém'",
+      "expected": {
+        "ok": true,
+        "columns": [
+          "codigo"
+        ],
+        "rows": [
+          [
+            1506807
+          ]
+        ],
+        "truncated": false,
+        "seconds": 0.0004639580147340894
+      }
+    },
+    {
+      "id": "NB26",
+      "question": "Quantos valores distintos de código de natureza constam no cadastro de estabelecimentos hospitalares de Londrina (PR)? Desconsidere códigos nulos e vazios.",
+      "category": "Cadastros e procedimentos",
+      "difficulty": "média",
+      "sql": "select count(distinct nullif(trim(natureza),'')) naturezas from hospital where munic_mov=411370",
+      "expected": {
+        "ok": true,
+        "columns": [
+          "naturezas"
+        ],
+        "rows": [
+          [
+            6
+          ]
+        ],
+        "truncated": false,
+        "seconds": 0.0009276249911636114
+      }
+    },
+    {
+      "id": "NB27",
+      "question": "Entre os registros de procedimentos ligados a AIHs iniciadas em março de 2013, quantos códigos de procedimento distintos aparecem em internações de urgência?",
+      "category": "Cadastros e procedimentos",
+      "difficulty": "média",
+      "sql": "select count(distinct p.proc_rea) codigos from internacao_procedimento p join internacao i using(n_aih) where i.dt_inter between date '2013-03-01' and date '2013-03-31' and car_int=2",
+      "expected": {
+        "ok": true,
+        "columns": [
+          "codigos"
+        ],
+        "rows": [
+          [
+            1488
+          ]
+        ],
+        "truncated": false,
+        "seconds": 0.8342222920618951
+      }
+    },
+    {
+      "id": "NB28",
+      "question": "Entre as internações iniciadas em 2021, quantas AIHs tiveram pelo menos dois códigos de procedimento distintos? Linhas repetidas do mesmo código devem contar uma única vez para essa decisão.",
+      "category": "Cadastros e procedimentos",
+      "difficulty": "difícil",
+      "sql": "select count(*) aihs from (select p.n_aih from internacao_procedimento p join internacao i using(n_aih) where year(dt_inter)=2021 group by 1 having count(distinct proc_rea)>=2)",
+      "expected": {
+        "ok": true,
+        "columns": [
+          "aihs"
+        ],
+        "rows": [
+          [
+            0
+          ]
+        ],
+        "truncated": false,
+        "seconds": 0.8260209170402959
+      }
+    },
+    {
+      "id": "NB29",
+      "question": "Quantos médicos foram registrados no indicador municipal de Niterói (RJ) de 2014?",
+      "category": "Indicadores",
+      "difficulty": "fácil",
+      "sql": "select qt_medicos medicos from socioeconomico where co_municipio_6d=330330 and nu_ano=2014",
+      "expected": {
+        "ok": true,
+        "columns": [
+          "medicos"
+        ],
+        "rows": [
+          [
+            3982
+          ]
+        ],
+        "truncated": false,
+        "seconds": 0.0015239589847624302
+      }
+    },
+    {
+      "id": "NB30",
+      "question": "No cadastro de indicadores de Sergipe, quantos municípios informaram mais enfermeiros do que médicos em 2021? Exclua comparações com dado ausente.",
+      "category": "Indicadores",
+      "difficulty": "média",
+      "sql": "select count(distinct s.co_municipio_6d) municipios from socioeconomico s join municipios m using(co_municipio_6d) where sg_uf='SE' and nu_ano=2021 and qt_enfermeiros>qt_medicos",
+      "expected": {
+        "ok": true,
+        "columns": [
+          "municipios"
+        ],
+        "rows": [
+          [
+            22
+          ]
+        ],
+        "truncated": false,
+        "seconds": 0.001300125033594668
+      }
+    },
+    {
+      "id": "NB31",
+      "question": "Qual foi a variação absoluta da população registrada de Florianópolis (SC) entre os indicadores de 2015 e 2021? Calcule a população de 2021 menos a de 2015, em habitantes.",
+      "category": "Indicadores",
+      "difficulty": "média",
+      "sql": "select max(qt_populacao) filter(where nu_ano=2021)-max(qt_populacao) filter(where nu_ano=2015) variacao from socioeconomico where co_municipio_6d=420540 and nu_ano in (2015,2021)",
+      "expected": {
+        "ok": true,
+        "columns": [
+          "variacao"
+        ],
+        "rows": [
+          [
+            46834
+          ]
+        ],
+        "truncated": false,
+        "seconds": 0.0003696669591590762
+      }
+    },
+    {
+      "id": "NB32",
+      "question": "Para o conjunto dos municípios de Mato Grosso do Sul em 2019 com população positiva e número de leitos SUS informado, calcule os leitos SUS por 10 mil habitantes. Use a soma de leitos dividida pela soma da população dos municípios elegíveis.",
+      "category": "Indicadores",
+      "difficulty": "difícil",
+      "sql": "select round(10000.0*sum(qt_leitos_sus)/sum(qt_populacao),2) taxa from socioeconomico join municipios using(co_municipio_6d) where sg_uf='MS' and nu_ano=2019 and qt_populacao>0 and qt_leitos_sus is not null",
+      "expected": {
+        "ok": true,
+        "columns": [
+          "taxa"
+        ],
+        "rows": [
+          [
+            11.82
+          ]
+        ],
+        "truncated": false,
+        "seconds": 0.0015793329803273082
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "GT140",
+  "original": {
+    "id": "GT140",
+    "difficulty": "easy",
+    "question": "Quantas internacoes por COVID ou coronavirus foram registradas?",
+    "query": "SELECT COUNT(*) AS total_covid_coronavirus FROM internacoes WHERE \"DIAG_PRINC\" IN ('B342', 'B972');",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Tema: doencas especificas. Metrica: count. Denominador/escopo: internacoes com codigos B342/B972. Usa os codigos de coronavirus presentes no catalogo CID: B342 e B972.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT COUNT(*) AS total_covid_coronavirus FROM internacoes WHERE \"DIAG_PRINC\" IN ('B342', 'B972');\n                                                        ^",
+    "seconds": 0.0006074169650673866,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantas internacoes por COVID ou coronavirus foram registradas?",
+    "sql": "SELECT COUNT(*) AS total_covid_coronavirus FROM internacao WHERE \"DIAG_PRINC\" IN ('B342', 'B972')",
+    "category": "filtro",
+    "prior_reason": "COVID aceita B342 só (código documentado) ou B342+B972."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quantas internações tiveram como diagnóstico principal infecção por coronavírus?",
+    "reason": "A consulta conta AIHs cujo diagnóstico principal é B342 ou B972, códigos de coronavírus indicados na intenção original. Esses códigos, por si só, não identificam especificamente COVID-19; a redação foi ajustada para não sugerir que a contagem seja exclusivamente de casos de COVID-19."
+  },
+  "status": "Invalid",
+  "question": "Quantas internações tiveram como diagnóstico principal infecção por coronavírus?",
+  "sql": "SELECT COUNT(*) AS total_covid_coronavirus FROM internacao WHERE \"DIAG_PRINC\" IN ('B342', 'B972')",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "total_covid_coronavirus"
+    ],
+    "rows": [
+      [
+        1871788
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.28760941699147224
+  },
+  "difficulty": "easy",
+  "category": "filtro",
+  "confirmation": {
+    "ok": false,
+    "status": "Invalid",
+    "reason": "A unidade e o campo estão adequados para contar internações por diagnóstico principal: cada linha de `internacao` é uma AIH, e `DIAG_PRINC` é o diagnóstico principal. Porém, o filtro também inclui `B972`, que não foi pedido nem é identificado pelo dicionário como o código a usar para infecção por coronavírus; para COVID/coronavírus nesta base, a orientação é filtrar `DIAG_PRINC = 'B342'`. Assim, o SQL pode incluir diagnósticos além do recorte esclarecido. A contagem é de internações, não de pessoas únicas; sem período especificado, abrange 2008–2025, cujo fim está incompleto."
+  }
+}

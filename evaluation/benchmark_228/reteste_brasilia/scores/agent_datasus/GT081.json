@@ -1,0 +1,101 @@
+{
+  "id": "GT081",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "procedimento",
+      "codigo_proc",
+      "aihs_distintas",
+      "_base"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "Feminino",
+        "PARTO NORMAL",
+        "0310010039",
+        17712676,
+        17712676
+      ],
+      [
+        "Feminino",
+        "PARTO CESARIANO",
+        "0411010034",
+        11425181,
+        11425182
+      ],
+      [
+        "Feminino",
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        "0303140151",
+        5730851,
+        5730851
+      ],
+      [
+        "Feminino",
+        "TRATAMENTO DE INTERCORRENCIAS CLINICAS NA GRAVIDEZ",
+        "0303100044",
+        3641746,
+        3641746
+      ],
+      [
+        "Feminino",
+        "CURETAGEM POS-ABORTAMENTO / PUERPERAL",
+        "0411020013",
+        3096343,
+        3096343
+      ],
+      [
+        "Masculino",
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        "0303140151",
+        6231654,
+        6231654
+      ],
+      [
+        "Masculino",
+        "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+        "0415010012",
+        2530770,
+        2530770
+      ],
+      [
+        "Masculino",
+        "TRATAMENTO DE OUTRAS DOENCAS BACTERIANAS",
+        "0303010037",
+        2418076,
+        2418076
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os cinco procedimentos por sexo e suas contagens de AIHs distintas, correspondendo aos dez resultados esperados. Os códigos também coincidem com os dados da execução. A diferença de uma unidade em _base para PARTO CESARIANO não afeta a contagem solicitada, que é 11.425.181 AIHs distintas.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": false,
+    "reason": "O SQL restringe as AIHs a faixas de N_AIH abaixo de 5.254.208.767.924, portanto não cobre a base inteira; ainda assim, os valores apresentados correspondem às linhas retornadas por essa execução, inclusive os números e rótulos. O resultado de replay confirma essas contagens, e a divergência de uma linha entre AIHs distintas e _base no parto cesariano feminino também aparece nos dados. Não há base para afirmar que essas contagens sejam inventadas; porém, o contexto diz que os anos disponíveis são 2008–2025, algo que o filtro por N_AIH não demonstra. Como a resposta não declara explicitamente um intervalo temporal específico, essa possível limitação não sustenta uma contradição central nem torna os valores em si alucinações. As afirmações factuais da resposta são fiéis ao resultado executado."
+  }
+}

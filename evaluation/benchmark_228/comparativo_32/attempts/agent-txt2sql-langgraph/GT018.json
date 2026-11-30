@@ -1,0 +1,65 @@
+{
+  "state": "answerable",
+  "answer": "Em 2024, o município mais populoso era São Paulo, com 11.895.578 habitantes.",
+  "sql": "SELECT m.NO_MUNICIPIO AS municipio, s.NU_ANO AS ano, s.QT_POPULACAO AS habitantes FROM socioeconomico AS s JOIN municipios AS m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D WHERE s.NU_ANO = (SELECT MAX(NU_ANO) FROM socioeconomico) ORDER BY s.QT_POPULACAO DESC LIMIT 1;",
+  "rows": [
+    {
+      "municipio": "São Paulo",
+      "ano": 2024,
+      "habitantes": 11895578
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.008486032485961914,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.6510385000146925,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8681,
+        "completion_tokens": 309,
+        "total_tokens": 8990,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 8678,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 104,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 246,
+        "completion_tokens": 26,
+        "total_tokens": 272,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 6.049001249950379,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT018",
+  "question": "Segundo os dados socioeconômicos disponíveis, qual município tinha a maior população no ano mais recente disponível (2024) e quantos habitantes tinha?"
+}

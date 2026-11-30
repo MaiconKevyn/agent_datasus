@@ -1,0 +1,110 @@
+{
+  "id": "GT077",
+  "system": "agent_datasus",
+  "category": "outros",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio_res",
+      "codigo_res",
+      "uf_res",
+      "media_dias",
+      "_base",
+      "_validos_media_dias"
+    ],
+    "row_count": 51,
+    "rows": [
+      [
+        "Abadia de Goiás",
+        520005,
+        "GO",
+        4.694915254237288,
+        13688,
+        13688
+      ],
+      [
+        "Abadia dos Dourados",
+        310010,
+        "MG",
+        4.965671641791045,
+        7370,
+        7370
+      ],
+      [
+        "Abadiânia",
+        520010,
+        "GO",
+        5.162489626556017,
+        12050,
+        12050
+      ],
+      [
+        "Abaetetuba",
+        150010,
+        "PA",
+        3.9316294496547712,
+        202909,
+        202909
+      ],
+      [
+        "Abaeté",
+        310020,
+        "MG",
+        3.853716606561395,
+        28561,
+        28561
+      ],
+      [
+        "Abaiara",
+        230010,
+        "CE",
+        4.708874458874459,
+        9240,
+        9240
+      ],
+      [
+        "Abaré",
+        290020,
+        "BA",
+        3.889365404935049,
+        16089,
+        16089
+      ],
+      [
+        "Abatiá",
+        410010,
+        "PR",
+        4.043208908406524,
+        12752,
+        12752
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "truncamento",
+  "reason": "A resposta apresenta médias e identificadores coerentes com a execução para os 50 municípios exibidos, mas não cobre todos os municípios pedidos; ela própria informa que a exibição foi limitada a 50 grupos. O SQL também aplica LIMIT 51, portanto não calcula/apresenta o conjunto completo. Além disso, o CASE do join associa códigos de residência do DF, como 530180, a Brasília, enquanto a referência mantém esses códigos sem nome de município; por isso, a consulta não preserva integralmente os rótulos esperados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os municípios, códigos, UFs e médias exibidos correspondem às linhas retornadas pela consulta; as médias foram arredondadas para duas casas. A consulta agrupa por código municipal além do nome, preservando municípios distintos com nomes iguais. A resposta também informa corretamente que a exibição foi limitada a 50 grupos após ordenação."
+  }
+}

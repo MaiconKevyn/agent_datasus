@@ -1,0 +1,49 @@
+{
+  "id": "GT027",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uso_uti",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        168889,
+        168889
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 168889,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 168.889, igual ao total esperado de internações obstétricas com uso de UTI. O contexto identifica a especialidade 2 como obstétrica. O SQL calcula esse total; a coluna auxiliar de base também vale 168.889 e não altera o resultado pedido.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A resposta informa 168.889 internações. A execução filtrou ESPEC = 2 (obstétrico, conforme o catálogo) e MARCA_UTI > 0 (utilização de UTI), retornando exatamente 168.889 AIHs."
+  }
+}

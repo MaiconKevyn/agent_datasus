@@ -1,0 +1,169 @@
+{
+  "id": "GT227",
+  "original": {
+    "id": "GT227",
+    "difficulty": "hard",
+    "question": "Quais sao os 3 procedimentos mais realizados por sexo e faixa etaria?",
+    "query": "WITH base AS (SELECT s.\"DESCRICAO\" AS sexo, CASE WHEN i.\"IDADE\" < 18 THEN '<18' WHEN i.\"IDADE\" BETWEEN 18 AND 64 THEN '18-64' ELSE '65+' END AS faixa_etaria, p.\"NOME_PROC\" AS procedimento, COUNT(*) AS total_procedimentos FROM internacao_procedimento ip JOIN internacoes i ON ip.\"N_AIH\" = i.\"N_AIH\" JOIN sexo s ON i.\"SEXO\" = s.\"SEXO\" JOIN procedimentos p ON ip.\"PROC_REA\" = p.\"PROC_REA\" WHERE i.\"IDADE\" IS NOT NULL GROUP BY s.\"DESCRICAO\", faixa_etaria, p.\"NOME_PROC\"), ranked AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY sexo, faixa_etaria ORDER BY total_procedimentos DESC) AS rn FROM base) SELECT sexo, faixa_etaria, procedimento, total_procedimentos FROM ranked WHERE rn <= 3 ORDER BY sexo, faixa_etaria, rn;",
+    "tables": [
+      "internacao_procedimento",
+      "internacoes",
+      "sexo",
+      "procedimentos"
+    ],
+    "notes": "Tema: procedimentos. Metrica: top_n_per_group. Denominador/escopo: procedimentos por sexo e faixa. Usa janela por sexo/faixa etaria para top 3 procedimentos.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...*) AS total_procedimentos FROM internacao_procedimento ip JOIN internacoes i ON ip.\"N_AIH\" = i.\"N_AIH\" JOIN sexo s ON i...\n                                                                          ^",
+    "seconds": 0.0008029169985093176,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais são os 3 procedimentos mais realizados para cada combinação de sexo e faixa etária (menor de 18, 18 a 59, 60 ou mais)?",
+    "sql": "SELECT sexo, faixa_etaria, procedimento, total FROM (\n  SELECT s.DESCRICAO AS sexo,\n         CASE WHEN i.IDADE < 18 THEN '<18' WHEN i.IDADE < 60 THEN '18-59' ELSE '60+' END AS faixa_etaria,\n         p.NOME_PROC AS procedimento, COUNT(DISTINCT ip.N_AIH) AS total\n  FROM internacao_procedimento ip JOIN internacao i ON i.N_AIH = ip.N_AIH\n  JOIN sexo s ON i.SEXO = s.SEXO JOIN procedimentos p ON ip.PROC_REA = p.PROC_REA\n  GROUP BY 1, 2, 3)\nQUALIFY ROW_NUMBER() OVER (PARTITION BY sexo, faixa_etaria ORDER BY total DESC) <= 3\nORDER BY sexo, faixa_etaria, total DESC",
+    "category": "agregacao_complexa",
+    "prior_reason": "Pergunta não definia as faixas etárias que o gold usava; faixas explicitadas no enunciado. PROC_REA migrado."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais são os três procedimentos com maior número de internações para cada combinação de sexo e faixa etária (menor de 18 anos, 18 a 64 anos e 65 anos ou mais)? Conte cada AIH uma única vez por procedimento.",
+    "reason": "A redação candidata esclarece a unidade de contagem: cada AIH conta uma vez por procedimento, evitando contar linhas repetidas de internacao_procedimento como realizações distintas. O SQL candidato usa a tabela e a chave corretas, inclui os procedimentos das tabelas complementares e desempata pela ordem do código. A consulta original usava uma tabela inexistente no catálogo, contava linhas e podia excluir procedimentos sem correspondência na dimensão principal."
+  },
+  "status": "Corrected",
+  "question": "Quais são os três procedimentos com maior número de internações para cada combinação de sexo e faixa etária (menor de 18 anos, 18 a 64 anos e 65 anos ou mais)? Conte cada AIH uma única vez por procedimento.",
+  "sql": "WITH base AS (\n  SELECT\n    s.DESCRICAO AS sexo,\n    CASE\n      WHEN i.IDADE < 18 THEN '<18'\n      WHEN i.IDADE <= 64 THEN '18-64'\n      ELSE '65+'\n    END AS faixa_etaria,\n    ip.PROC_REA,\n    COALESCE(p.NOME_PROC, pm.NOME_PROC, ip.PROC_REA) AS procedimento,\n    COUNT(DISTINCT i.N_AIH) AS total_internacoes\n  FROM internacao_procedimento ip\n  JOIN internacao i ON i.N_AIH = ip.N_AIH\n  JOIN sexo s ON i.SEXO = s.SEXO\n  LEFT JOIN procedimentos p ON ip.PROC_REA = p.PROC_REA\n  LEFT JOIN procedimentos_manuais pm ON ip.PROC_REA = pm.PROC_REA\n  GROUP BY 1, 2, 3, 4\n), ranked AS (\n  SELECT *, ROW_NUMBER() OVER (\n    PARTITION BY sexo, faixa_etaria\n    ORDER BY total_internacoes DESC, PROC_REA\n  ) AS rn\n  FROM base\n)\nSELECT sexo, faixa_etaria, procedimento, total_internacoes\nFROM ranked\nWHERE rn <= 3\nORDER BY sexo, faixa_etaria, rn;",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "sexo",
+      "faixa_etaria",
+      "procedimento",
+      "total_internacoes"
+    ],
+    "rows": [
+      [
+        "Feminino",
+        "18-64",
+        "PARTO NORMAL",
+        15592060
+      ],
+      [
+        "Feminino",
+        "18-64",
+        "PARTO CESARIANO",
+        10441176
+      ],
+      [
+        "Feminino",
+        "18-64",
+        "TRATAMENTO DE INTERCORRENCIAS CLINICAS NA GRAVIDEZ",
+        3277093
+      ],
+      [
+        "Feminino",
+        "65+",
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        2017122
+      ],
+      [
+        "Feminino",
+        "65+",
+        "TRATAMENTO DE INSUFICIENCIA CARDIACA",
+        1254740
+      ],
+      [
+        "Feminino",
+        "65+",
+        "TRATAMENTO DE ACIDENTE VASCULAR CEREBRAL - AVC (ISQUEMICO OU HEMORRAGICO AGUDO)",
+        1041721
+      ],
+      [
+        "Feminino",
+        "<18",
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        2274193
+      ],
+      [
+        "Feminino",
+        "<18",
+        "PARTO NORMAL",
+        2120493
+      ],
+      [
+        "Feminino",
+        "<18",
+        "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+        1267067
+      ],
+      [
+        "Masculino",
+        "18-64",
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        1631629
+      ],
+      [
+        "Masculino",
+        "18-64",
+        "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+        1594409
+      ],
+      [
+        "Masculino",
+        "18-64",
+        "DIAGNOSTICO E/OU ATENDIMENTO DE URGENCIA EM CLINICA MEDICA",
+        1196837
+      ],
+      [
+        "Masculino",
+        "65+",
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        1887001
+      ],
+      [
+        "Masculino",
+        "65+",
+        "TRATAMENTO DE INSUFICIENCIA CARDIACA",
+        1193766
+      ],
+      [
+        "Masculino",
+        "65+",
+        "TRATAMENTO DE ACIDENTE VASCULAR CEREBRAL - AVC (ISQUEMICO OU HEMORRAGICO AGUDO)",
+        1050630
+      ],
+      [
+        "Masculino",
+        "<18",
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        2713024
+      ],
+      [
+        "Masculino",
+        "<18",
+        "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+        1392522
+      ],
+      [
+        "Masculino",
+        "<18",
+        "TRATAMENTO DAS DOENCAS CRONICAS DAS VIAS AEREAS INFERIORES",
+        868107
+      ]
+    ],
+    "truncated": false,
+    "seconds": 35.17745037499117
+  },
+  "difficulty": "hard",
+  "category": "agregacao_complexa",
+  "resource_retry": {
+    "initial_error": "interrupt error: interrupted!",
+    "successful": true
+  },
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta final esclarece razoavelmente a original: define faixas etárias, combinações por sexo e faixa e a unidade como internações (AIHs), não pessoas únicas. O SQL é semanticamente consistente: IDADE já está em anos, SEXO mapeia os códigos existentes do fato, e COUNT(DISTINCT N_AIH) conta cada AIH uma vez por código de procedimento, mesmo com linhas repetidas na tabela de procedimentos. Os agrupamentos por código evitam fundir procedimentos distintos; as dimensões de procedimentos são unidas por LEFT JOIN, preservando códigos sem rótulo. O escopo temporal é toda a base disponível (2008–2025), sem filtro temporal solicitado; os totais incluem 2025, cujo fim está incompleto. A saída indica 18 linhas, compatível com até três resultados para cada uma das seis combinações, embora a lista exibida contenha apenas cinco linhas."
+  }
+}

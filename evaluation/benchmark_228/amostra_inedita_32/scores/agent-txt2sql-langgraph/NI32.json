@@ -1,0 +1,47 @@
+{
+  "id": "NI32",
+  "system": "agent-txt2sql-langgraph",
+  "category": "Indicadores",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "quantidade_municipios"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        2
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 2,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": true,
+  "cause": "granularidade",
+  "reason": "A resposta informa corretamente 2 municípios, conforme o resultado obtido, e contempla a exclusão de registros sem informação de leitos. Porém, o SQL usa COUNT(*) em vez de COUNT(DISTINCT município); assim, não garante a contagem de municípios caso haja mais de um registro qualificável por município.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta retorna 2 para municípios da Bahia em 2021 com população positiva e QT_LEITOS_SUS igual a zero, excluindo valores nulos. A resposta relata exatamente esse resultado."
+  }
+}

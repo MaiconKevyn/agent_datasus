@@ -1,0 +1,51 @@
+{
+  "id": "GT099",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "valor_total",
+      "_base",
+      "_validos_valor_total"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        174226967528.23,
+        14795490,
+        14795490
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 174226967528.23,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa o total faturado de R$ 174.226.967.528,23, correspondente ao valor esperado para internações com utilização de UTI. A consulta executada aplica esse filtro e soma VAL_TOT para as 14.795.490 internações, sem valores ausentes.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O valor informado coincide com a soma de VAL_TOT retornada pela execução para internações com MARCA_UTI > 0. O catálogo confirma que esse filtro identifica internações que utilizaram UTI; a unidade monetária de VAL_TOT é reais."
+  }
+}

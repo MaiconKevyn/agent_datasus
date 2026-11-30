@@ -1,0 +1,83 @@
+{
+  "id": "GT051",
+  "system": "health-system-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio",
+      "uf",
+      "internacoes"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "São Paulo",
+        "SP",
+        10422020
+      ],
+      [
+        "Rio de Janeiro",
+        "RJ",
+        3969784
+      ],
+      [
+        "Brasília",
+        "DF",
+        2910843
+      ],
+      [
+        "Salvador",
+        "BA",
+        2576301
+      ],
+      [
+        "Fortaleza",
+        "CE",
+        2529412
+      ],
+      [
+        "Belo Horizonte",
+        "MG",
+        2456799
+      ],
+      [
+        "Curitiba",
+        "PR",
+        2034729
+      ],
+      [
+        "Manaus",
+        "AM",
+        1941940
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "escopo",
+  "reason": "A resposta apresenta os dez municípios e os valores coincidem com a execução fornecida. Porém, Brasília aparece com 2.910.843 internações, enquanto o resultado esperado para agrupar as regiões administrativas do DF com Brasília é 2.134.824; isso também altera sua posição no ranking. A consulta aplicada mapeia códigos de 530000 a 539999, faixa mais ampla que a referência (530000 a 530099).",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez municípios e suas contagens correspondem ao resultado SQL, inclusive a agregação dos códigos de regiões administrativas do DF sob Brasília. A resposta também esclarece corretamente que a contagem é de internações por município de residência, não de pacientes únicos; a base tem uma linha por AIH."
+  }
+}

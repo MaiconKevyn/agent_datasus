@@ -1,0 +1,49 @@
+{
+  "id": "GT144",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        2063285,
+        2063285
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 2063285,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 2.063.285 internações (AIHs), igual ao total esperado de internações com diagnóstico principal I21. O SQL executado filtra a categoria I21 e conta os registros, produzindo o mesmo resultado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta conta as AIHs cuja categoria dos três primeiros caracteres de DIAG_PRINC é I21 e retorna 2.063.285. A resposta reproduz esse resultado; a unidade AIH também está indicada no contexto."
+  }
+}

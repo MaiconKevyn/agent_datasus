@@ -1,0 +1,53 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 1.149.239.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "CID principal (código) = I10 (Hipertensão essencial (primária))",
+    "Descrições dos diagnósticos: DATASUS CID-10 V2008."
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE lower(strip_accents(i.DIAG_PRINC)) = lower(strip_accents(?))\nLIMIT 30001",
+  "params": [
+    "I10"
+  ],
+  "rows": [
+    [
+      1149239
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.3043,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.222449249937199,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 6566,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 6563
+        },
+        "output_tokens": 145,
+        "output_tokens_details": {
+          "reasoning_tokens": 34
+        },
+        "total_tokens": 6711
+      }
+    }
+  ],
+  "wall_seconds": 3.452789583010599,
+  "system": "agent_datasus",
+  "id": "GT142",
+  "question": "Quantas internações do SUS tiveram hipertensão essencial (CID-10 I10) como diagnóstico principal?"
+}

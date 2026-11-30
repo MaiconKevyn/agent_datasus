@@ -1,0 +1,61 @@
+{
+  "id": "GT163",
+  "original": {
+    "id": "GT163",
+    "difficulty": "easy",
+    "question": "Quantos registros socioeconomicos possuem populacao informada?",
+    "query": "SELECT COUNT(*) AS registros_com_populacao FROM socioeconomico WHERE \"QT_POPULACAO\" IS NOT NULL;",
+    "tables": [
+      "socioeconomico"
+    ],
+    "notes": "Tema: socioeconomico. Metrica: count. Denominador/escopo: registros socioeconomicos com populacao. Conta registros socioeconomicos com QT_POPULACAO informado.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": true,
+    "columns": [
+      "registros_com_populacao"
+    ],
+    "rows": [
+      [
+        77965
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.001804750005248934
+  },
+  "candidate": {
+    "question": "Quantos registros socioeconomicos possuem populacao informada?",
+    "sql": "SELECT COUNT(*) AS registros FROM socioeconomico WHERE QT_POPULACAO IS NOT NULL",
+    "category": "socioeconomico",
+    "prior_reason": "socioeconomico tem dados."
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Quantos registros socioeconômicos possuem população informada?",
+    "reason": "A pergunta e a consulta preservam o mesmo construto: contar registros da tabela socioeconomico com QT_POPULACAO não nulo. A consulta candidata é equivalente à original; a execução retorna 77.965 registros."
+  },
+  "status": "Corrected",
+  "question": "Quantos registros socioeconômicos possuem população informada?",
+  "sql": "SELECT COUNT(*) AS registros FROM socioeconomico WHERE QT_POPULACAO IS NOT NULL",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "registros"
+    ],
+    "rows": [
+      [
+        77965
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.0010642079869285226
+  },
+  "difficulty": "easy",
+  "category": "socioeconomico",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta pede a contagem de registros socioeconômicos com população informada, e o SQL conta exatamente as linhas de `socioeconomico` em que `QT_POPULACAO` não é NULL. A tabela tem 77.965 registros e o resultado informado conta esse escopo cadastral, sem filtros ou joins que alterem a contagem."
+  }
+}

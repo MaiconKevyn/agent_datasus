@@ -1,0 +1,101 @@
+{
+  "id": "GT225",
+  "system": "agent-txt2sql-langgraph",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "faixa_etaria",
+      "total_internacoes",
+      "total_obitos",
+      "taxa_obito_percentual"
+    ],
+    "row_count": 8,
+    "rows": [
+      [
+        "Feminino",
+        "0–39",
+        151054,
+        10669,
+        7.063037059594582
+      ],
+      [
+        "Feminino",
+        "40–59",
+        277215,
+        42649,
+        15.38480962429883
+      ],
+      [
+        "Feminino",
+        "60–79",
+        313843,
+        81206,
+        25.87472079989039
+      ],
+      [
+        "Feminino",
+        "80 anos ou mais",
+        115024,
+        40433,
+        35.15179440812352
+      ],
+      [
+        "Masculino",
+        "0–39",
+        180950,
+        14655,
+        8.098922354241504
+      ],
+      [
+        "Masculino",
+        "40–59",
+        368539,
+        59979,
+        16.274804023454777
+      ],
+      [
+        "Masculino",
+        "60–79",
+        358297,
+        103416,
+        28.863205664574362
+      ],
+      [
+        "Masculino",
+        "80 anos ou mais",
+        106866,
+        41284,
+        38.631557277337976
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta as oito combinações de sexo e faixa etária solicitadas, com contagens de internações, óbitos e taxas. Os valores correspondem aos resultados da execução; as taxas estão arredondadas a duas casas decimais. A conclusão de que as taxas são maiores entre os homens em cada faixa e aumentam com a idade também é sustentada pelos dados. O SQL calcula as taxas nos grupos pedidos; os rótulos das faixas são apenas representações diferentes.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os números, as taxas arredondadas e o resumo comparativo correspondem às oito linhas retornadas pela execução. Os códigos B342 e B972 foram usados no filtro; a resposta não acrescenta afirmações factuais além dos resultados."
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "state": "respondido",
+  "answer": "Raça/cor identificada (categorias 1 a 5): Sim — Óbitos por 100 AIHs com desfecho informado (%): 4,31.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Raça/cor identificada (categorias 1 a 5) = true"
+  ],
+  "sql": "SELECT coalesce(rc.RACA_COR BETWEEN 1 AND 5, false) AS raca_identificada, 100.0 * count(*) FILTER (WHERE i.MORTE) / nullif(count(i.MORTE), 0) AS mortalidade, count(*) AS _base, count(i.MORTE) AS _validos_mortalidade\nFROM internacao i\nLEFT JOIN raca_cor rc ON rc.RACA_COR = i.RACA_COR\nWHERE coalesce(rc.RACA_COR BETWEEN 1 AND 5, false) = ?\nGROUP BY 1\nORDER BY raca_identificada ASC NULLS LAST\nLIMIT 51",
+  "params": [
+    true
+  ],
+  "rows": [
+    [
+      true,
+      4.309994906224761
+    ]
+  ],
+  "columns": [
+    "raca_identificada",
+    "mortalidade"
+  ],
+  "sql_seconds": 0.41831,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.019791290978901,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 3186,
+        "input_tokens_details": {
+          "cache_write_tokens": 28,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 28
+          },
+          "cached_tokens": 3155
+        },
+        "output_tokens": 83,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 3269
+      }
+    }
+  ],
+  "wall_seconds": 3.383180500008166,
+  "system": "agent_datasus",
+  "id": "GT179",
+  "question": "Qual a taxa de mortalidade por raça/cor identificada?"
+}

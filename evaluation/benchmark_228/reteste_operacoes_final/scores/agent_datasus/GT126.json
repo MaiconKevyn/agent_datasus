@@ -1,0 +1,73 @@
+{
+  "id": "GT126",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "quantil",
+      "grupos",
+      "minimo",
+      "maximo",
+      "media"
+    ],
+    "row_count": 4,
+    "rows": [
+      [
+        1,
+        1768,
+        1,
+        1905,
+        641.5972850678733
+      ],
+      [
+        2,
+        1768,
+        1905,
+        9091,
+        4936.907239819005
+      ],
+      [
+        3,
+        1768,
+        9092,
+        30096,
+        17346.903280542985
+      ],
+      [
+        4,
+        1767,
+        30116,
+        871017,
+        96939.6570458404
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa os quatro quartis, com a quantidade de hospitais (apresentada como «número de grupos») e os intervalos mínimo–máximo: 1.768 (1–1.905), 1.768 (1.905–9.091), 1.768 (9.092–30.096) e 1.767 (30.116–871.017). Os valores conferem com a execução. As médias são informação adicional e estão arredondadas a duas casas decimais; o SQL calcula os volumes por CNES e os distribui em quatro grupos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores apresentados correspondem à execução SQL: número de grupos, mínimos e máximos, e médias arredondadas. A unidade «AIHs» também é coerente com a contagem de linhas por CNES. «Número de grupos» funciona como rótulo para o número de hospitais agrupados por CNES."
+  }
+}

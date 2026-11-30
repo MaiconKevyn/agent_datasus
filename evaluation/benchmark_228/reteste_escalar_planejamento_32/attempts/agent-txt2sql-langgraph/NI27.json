@@ -1,0 +1,84 @@
+{
+  "state": "answerable",
+  "answer": "Entre as AIHs com entrada em 2019, **52.935** tiveram mais de uma linha de procedimento realizado, contando também os códigos repetidos.",
+  "sql": "WITH aih_com_multiplas_linhas AS ( SELECT ip.N_AIH FROM internacao_procedimento AS ip JOIN internacao AS i ON i.N_AIH = ip.N_AIH WHERE i.DT_INTER >= DATE '2019-01-01' AND i.DT_INTER < DATE '2020-01-01' GROUP BY ip.N_AIH HAVING COUNT(*) > 1 ) SELECT COUNT(*) AS total_aihs FROM aih_com_multiplas_linhas;",
+  "rows": [
+    {
+      "total_aihs": 52935
+    }
+  ],
+  "error": null,
+  "sql_seconds": 1.2735412120819092,
+  "executed": true,
+  "kind": "answered",
+  "latency": 11.837420625030063,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8681,
+        "completion_tokens": 320,
+        "total_tokens": 9001,
+        "prompt_tokens_details": {
+          "cached_tokens": 8678,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 92,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8991,
+        "completion_tokens": 369,
+        "total_tokens": 9360,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 346,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 151,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 234,
+        "completion_tokens": 35,
+        "total_tokens": 269,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 12.947826916933991,
+  "system": "agent-txt2sql-langgraph",
+  "id": "NI27",
+  "question": "Entre as AIHs com entrada em 2019, quantas tiveram mais de uma linha de procedimento realizado, mesmo quando o código se repetiu?"
+}

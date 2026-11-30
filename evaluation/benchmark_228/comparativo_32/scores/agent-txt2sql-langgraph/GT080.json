@@ -1,0 +1,47 @@
+{
+  "id": "GT080",
+  "system": "agent-txt2sql-langgraph",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "total_obitos"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        700133
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 700133,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 700.133 óbitos, correspondente ao resultado da execução para pacientes residentes no RS (700133). O SQL aplica os filtros de óbito e residência no RS e calcula a contagem solicitada; a diferença no alias da coluna não altera o resultado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O valor de 700.133 corresponde ao resultado da consulta, que conta internações com óbito entre pacientes cuja residência foi associada a um município do RS. O catálogo confirma que MUNIC_RES representa o município de residência e MORTE indica óbito durante a internação."
+  }
+}

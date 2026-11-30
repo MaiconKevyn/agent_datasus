@@ -1,0 +1,46 @@
+{
+  "state": "answered",
+  "answer": "AIHs com pelo menos 3 diárias de acompanhante, alta em 2014: 2.336.293. “Com alta em 2014” é interpretado pelo ano de DT_SAIDA. “Diárias de acompanhante” refere-se ao campo DIAR_ACOM da internação, não a procedimentos SIGTAP.",
+  "sql": "SELECT COUNT(*) AS aihs_com_tres_ou_mais_diarias_acompanhante\nFROM internacao\nWHERE year(DT_SAIDA) = 2014\n  AND DIAR_ACOM >= 3",
+  "rows": [
+    [
+      2336293
+    ]
+  ],
+  "columns": [
+    "aihs_com_tres_ou_mais_diarias_acompanhante"
+  ],
+  "sql_seconds": 0.19412025006022304,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.584489749977365,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12868,
+        "completion_tokens": 348,
+        "total_tokens": 13216,
+        "prompt_tokens_details": {
+          "cached_tokens": 12508,
+          "cache_write_tokens": 357,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 48,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 6.206955541973002,
+  "system": "text-to-sql-chatbot",
+  "id": "NI05",
+  "question": "Em quantas AIHs com alta em 2014 foram registradas pelo menos três diárias de acompanhante?"
+}

@@ -1,0 +1,22 @@
+{
+  "state": "answered",
+  "answer": "Internações com alta em 2014 e óbito: mesma categoria CID, códigos completos diferentes: 6.239. Interpreto “mesma categoria de três caracteres” como igualdade entre os três primeiros caracteres dos códigos CID sem ponto. O recorte de 2014 é por data de alta; a causa do óbito está disponível nesse período.",
+  "context": [
+    "Interpreto “mesma categoria de três caracteres” como igualdade entre os três primeiros caracteres dos códigos CID sem ponto.",
+    "O recorte de 2014 é por data de alta; a causa do óbito está disponível nesse período."
+  ],
+  "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao i\nWHERE year(i.DT_SAIDA) = 2014\n  AND i.MORTE = TRUE\n  AND i.CID_MORTE NOT IN ('', '0000')\n  AND i.DIAG_PRINC <> i.CID_MORTE\n  AND substr(i.DIAG_PRINC, 1, 3) = substr(i.CID_MORTE, 1, 3);",
+  "rows": [
+    [
+      6239
+    ]
+  ],
+  "columns": [
+    "internacoes"
+  ],
+  "truncated": false,
+  "error": null,
+  "id": "V25",
+  "pergunta": "Entre as internações com alta em 2014 por óbito e CID de causa da morte preenchido, quantas tinham a mesma categoria de três caracteres no CID de morte e no diagnóstico principal, mas códigos completos diferentes? Ignore causa nula, vazia ou 0000.",
+  "segundos": 4.810051582986489
+}

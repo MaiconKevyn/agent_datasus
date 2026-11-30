@@ -1,0 +1,17 @@
+{
+  "GT019": {
+    "intervalos": {
+      "530000–530099": 412231,
+      "530100–539999": 205733,
+      "530000–539999": 617964
+    },
+    "regra_congelada": "SELECT m.SG_UF AS uf, m.NO_MUNICIPIO AS municipio, COUNT(*) AS total_internacoes\nFROM internacao i JOIN municipios m\n  ON m.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nWHERE i.ESPEC = 2 GROUP BY m.CO_MUNICIPIO_6D, 1, 2 ORDER BY total_internacoes DESC LIMIT 5",
+    "regra_congelada_GT051": "SELECT m.SG_UF AS uf, m.NO_MUNICIPIO AS municipio, COUNT(*) AS total_internacoes\nFROM internacao i\nJOIN municipios m\n  ON m.CO_MUNICIPIO_6D = CASE\n    WHEN i.MUNIC_RES BETWEEN 530000 AND 530099 THEN 530010\n    ELSE i.MUNIC_RES\n  END\nGROUP BY m.SG_UF, m.NO_MUNICIPIO\nORDER BY total_internacoes DESC\nLIMIT 10;"
+  },
+  "GT115": {
+    "linhas_esperadas": 183,
+    "linhas_entregues": 15,
+    "empatados_codigo_87": 169,
+    "metodo_sql": "row_number"
+  }
+}

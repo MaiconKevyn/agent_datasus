@@ -1,0 +1,113 @@
+[
+  {
+    "question": "Nos hospitais de Maringá (PR), quantas internações tiveram saída em maio de 2016, independentemente de onde morava o paciente?",
+    "state": "respondido",
+    "answer": "Internações com saída em maio de 2016 nos hospitais de Maringá (PR): 3.060. Maringá se refere ao município de Maringá, Paraná (código IBGE 411520), e a localização é a do hospital, independentemente da residência do paciente.",
+    "result": {
+      "linhas": [
+        [
+          3060
+        ]
+      ],
+      "colunas": [
+        "internacoes"
+      ],
+      "rotulos": [
+        "internacoes"
+      ],
+      "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE strip_accents(m.NO_MUNICIPIO) = strip_accents('Maringá')\n  AND m.SG_UF = 'PR'\n  AND year(i.DT_SAIDA) = 2016\n  AND month(i.DT_SAIDA) = 5;",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 4.890983291086741,
+    "metrics": {
+      "modelo_ms": 4623.93,
+      "chamadas": 1,
+      "sql_ms": 244.63,
+      "total_ms": 4868.84,
+      "app_ms": 0.29
+    },
+    "context": [
+      "Maringá se refere ao município de Maringá, Paraná (código IBGE 411520), e a localização é a do hospital, independentemente da residência do paciente."
+    ]
+  },
+  {
+    "question": "Dentre essas saídas, quantas eram de pacientes do sexo masculino?",
+    "state": "respondido",
+    "answer": "Internações de pacientes do sexo masculino atendidas em hospitais de Maringá (PR), com saída em maio de 2016: 1.402.",
+    "result": {
+      "linhas": [
+        [
+          1402
+        ]
+      ],
+      "colunas": [
+        "internacoes_masculinas"
+      ],
+      "rotulos": [
+        "internacoes_masculinas"
+      ],
+      "sql": "SELECT COUNT(*) AS internacoes_masculinas\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE strip_accents(m.NO_MUNICIPIO) = strip_accents('Maringá')\n  AND m.SG_UF = 'PR'\n  AND year(i.DT_SAIDA) = 2016\n  AND month(i.DT_SAIDA) = 5\n  AND i.SEXO = 1;",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 4.546293624909595,
+    "metrics": {
+      "modelo_ms": 4297.24,
+      "chamadas": 1,
+      "sql_ms": 242.71,
+      "total_ms": 4540.1,
+      "app_ms": 0.15
+    },
+    "context": []
+  },
+  {
+    "question": "Desses pacientes, qual foi o tempo médio em minutos entre a chamada da ambulância e sua chegada ao hospital?",
+    "state": "fora",
+    "answer": "Não é possível calcular o tempo entre a chamada da ambulância e a chegada ao hospital com as tabelas disponíveis: elas não contêm esses horários.",
+    "result": null,
+    "options": [],
+    "seconds": 3.312966624973342,
+    "metrics": {
+      "modelo_ms": 3298.91,
+      "chamadas": 1,
+      "sql_ms": 4.5,
+      "total_ms": 3303.54,
+      "app_ms": 0.13
+    },
+    "context": []
+  },
+  {
+    "question": "Voltando aos homens daquele levantamento, quantas dessas internações terminaram em óbito hospitalar?",
+    "state": "respondido",
+    "answer": "Óbitos hospitalares entre internações masculinas atendidas em Maringá (PR), com alta em maio de 2016: 67.",
+    "result": {
+      "linhas": [
+        [
+          67
+        ]
+      ],
+      "colunas": [
+        "obitos_hospitalares"
+      ],
+      "rotulos": [
+        "obitos_hospitalares"
+      ],
+      "sql": "SELECT COUNT(*) AS obitos_hospitalares\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE strip_accents(m.NO_MUNICIPIO) = strip_accents('Maringá')\n  AND m.SG_UF = 'PR'\n  AND year(i.DT_SAIDA) = 2016\n  AND month(i.DT_SAIDA) = 5\n  AND i.SEXO = 1\n  AND i.MORTE = TRUE;",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 3.43430383305531,
+    "metrics": {
+      "modelo_ms": 3180.55,
+      "chamadas": 1,
+      "sql_ms": 244.88,
+      "total_ms": 3425.66,
+      "app_ms": 0.24
+    },
+    "context": []
+  }
+]

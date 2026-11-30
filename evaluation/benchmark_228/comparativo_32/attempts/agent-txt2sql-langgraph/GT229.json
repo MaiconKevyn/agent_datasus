@@ -1,0 +1,131 @@
+{
+  "state": "answerable",
+  "answer": "Os 10 pares com maior volume de internações interestaduais entre 2008 e 2025 foram:\n\n| UF de residência | UF do hospital | Internações |\n|---|---|---:|\n| GO | DF | 222.061 |\n| MA | PI | 152.276 |\n| MG | SP | 141.547 |\n| BA | PE | 128.697 |\n| PE | BA | 78.724 |\n| SC | PR | 58.944 |\n| BA | SE | 52.131 |\n| PB | PE | 48.319 |\n| PR | SC | 43.608 |\n| PA | AP | 37.836 |\n\nO período inclui 2025, que está incompleto.",
+  "sql": "SELECT mr.SG_UF AS uf_residencia, mh.SG_UF AS uf_hospital, COUNT(*) AS total_internacoes FROM internacao AS i JOIN municipios AS mr ON i.MUNIC_RES = mr.CO_MUNICIPIO_6D JOIN hospital AS h ON i.CNES = h.CNES JOIN municipios AS mh ON h.MUNIC_MOV = mh.CO_MUNICIPIO_6D WHERE i.DT_SAIDA >= DATE '2008-01-01' AND i.DT_SAIDA < DATE '2026-01-01' AND mr.SG_UF <> mh.SG_UF GROUP BY mr.SG_UF, mh.SG_UF ORDER BY total_internacoes DESC LIMIT 10;",
+  "rows": [
+    {
+      "uf_residencia": "GO",
+      "uf_hospital": "DF",
+      "total_internacoes": 222061
+    },
+    {
+      "uf_residencia": "MA",
+      "uf_hospital": "PI",
+      "total_internacoes": 152276
+    },
+    {
+      "uf_residencia": "MG",
+      "uf_hospital": "SP",
+      "total_internacoes": 141547
+    },
+    {
+      "uf_residencia": "BA",
+      "uf_hospital": "PE",
+      "total_internacoes": 128697
+    },
+    {
+      "uf_residencia": "PE",
+      "uf_hospital": "BA",
+      "total_internacoes": 78724
+    },
+    {
+      "uf_residencia": "SC",
+      "uf_hospital": "PR",
+      "total_internacoes": 58944
+    },
+    {
+      "uf_residencia": "BA",
+      "uf_hospital": "SE",
+      "total_internacoes": 52131
+    },
+    {
+      "uf_residencia": "PB",
+      "uf_hospital": "PE",
+      "total_internacoes": 48319
+    },
+    {
+      "uf_residencia": "PR",
+      "uf_hospital": "SC",
+      "total_internacoes": 43608
+    },
+    {
+      "uf_residencia": "PA",
+      "uf_hospital": "AP",
+      "total_internacoes": 37836
+    }
+  ],
+  "error": null,
+  "sql_seconds": 2.154927968978882,
+  "executed": true,
+  "kind": "answered",
+  "latency": 11.199443542049266,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8699,
+        "completion_tokens": 322,
+        "total_tokens": 9021,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 54,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 9119,
+        "completion_tokens": 490,
+        "total_tokens": 9609,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 474,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 209,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 579,
+        "completion_tokens": 157,
+        "total_tokens": 736,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 12.202010708977468,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT229",
+  "question": "Quais são os 10 pares de UF de residência do paciente e UF do hospital com maior volume de internações interestaduais, considerando as altas de 2008 a 2025? O ano de 2025 está incompleto."
+}

@@ -1,0 +1,92 @@
+{
+  "id": "GT063",
+  "system": "agent_datasus",
+  "category": "agregacao_simples",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "idade",
+      "media_dias",
+      "_base",
+      "_validos_media_dias"
+    ],
+    "row_count": 130,
+    "rows": [
+      [
+        0,
+        8.374347494686274,
+        8934410,
+        8934410
+      ],
+      [
+        1,
+        4.511565082338965,
+        5373762,
+        5373762
+      ],
+      [
+        2,
+        3.923093317614563,
+        2463297,
+        2463297
+      ],
+      [
+        3,
+        3.659732570893361,
+        2028575,
+        2028575
+      ],
+      [
+        4,
+        3.4909893854748604,
+        1790000,
+        1790000
+      ],
+      [
+        5,
+        3.367943659344247,
+        1608075,
+        1608075
+      ],
+      [
+        6,
+        3.3569242431091375,
+        1437955,
+        1437955
+      ],
+      [
+        7,
+        3.4064749252556075,
+        1300432,
+        1300432
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta a média de dias internados para cada uma das 130 idades, com valores compatíveis com os resultados obtidos e arredondados a duas casas decimais. O SQL agrupa por idade e calcula AVG(DIAS_PERM); a ordenação crescente, em vez da decrescente da referência, não altera as entidades nem os valores.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores visíveis na saída correspondem às médias calculadas por idade; a consulta retorna 130 grupos, compatíveis com as idades de 0 a 129. A unidade de idade em anos completos é respaldada pelo catálogo. As linhas não exibidas na prévia não são motivo suficiente para considerar os valores inventados."
+  }
+}

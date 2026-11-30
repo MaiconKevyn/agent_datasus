@@ -1,0 +1,92 @@
+{
+  "id": "GT211",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano_entrada",
+      "capitulo_cid",
+      "percentual_aihs",
+      "_base"
+    ],
+    "row_count": 51,
+    "rows": [
+      [
+        2019,
+        "I. Algumas doenças infecciosas e parasitárias",
+        6.637037309371834,
+        808752
+      ],
+      [
+        2019,
+        "II. Neoplasias [tumores]",
+        7.277186694248225,
+        886757
+      ],
+      [
+        2019,
+        "III. Doenças do sangue e dos órgãos hematopoéticos",
+        0.9091918492541547,
+        110789
+      ],
+      [
+        2019,
+        "IV. Doenças endócrinas, nutricionais e metabólicas",
+        2.0281340751259065,
+        247137
+      ],
+      [
+        2019,
+        "IX. Doenças do aparelho circulatório",
+        9.687859368523263,
+        1180508
+      ],
+      [
+        2019,
+        "V. Transtornos mentais e comportamentais",
+        1.9467910752810917,
+        237225
+      ],
+      [
+        2019,
+        "VI. Doenças do sistema nervoso",
+        1.673497634922736,
+        203923
+      ],
+      [
+        2019,
+        "VII. Doenças do olho e anexos",
+        1.107584405877278,
+        134964
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "truncamento",
+  "reason": "Os percentuais apresentados para 2019 e 2020 e para os oito capítulos listados de 2021 são sustentados pelos resultados executados. Porém, a resposta não cobre todos os capítulos de 2021 nem apresenta 2022 e 2023; portanto, não responde ao pedido completo. A ressalva de exibição limitada a 50 grupos explica a omissão, mas não a supre. O SQL agrupa por ano de DT_INTER e capítulo, calcula a participação dentro de cada ano e filtra 2019–2023.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os rótulos, anos e percentuais exibidos correspondem às linhas fornecidas pela execução; os percentuais foram arredondados para duas casas decimais. A resposta cobre apenas parte do pedido, parando em 2021, mas a falta de cobertura não é uma alucinação. A nota sobre limite de exibição também aparece no contexto fornecido."
+  }
+}

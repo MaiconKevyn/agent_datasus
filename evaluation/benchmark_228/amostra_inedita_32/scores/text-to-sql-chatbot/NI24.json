@@ -1,0 +1,62 @@
+{
+  "id": "NI24",
+  "system": "text-to-sql-chatbot",
+  "category": "Cadastro",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf",
+      "cnes_distintos"
+    ],
+    "row_count": 5,
+    "rows": [
+      [
+        "SP",
+        906
+      ],
+      [
+        "MG",
+        662
+      ],
+      [
+        "BA",
+        650
+      ],
+      [
+        "PR",
+        523
+      ],
+      [
+        "GO",
+        411
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa as cinco UFs e seus números de CNES distintos, em ordem decrescente: SP 906, MG 662, BA 650, PR 523 e GO 411. Também afirma a atribuição ao DF dos códigos das regiões administrativas. O SQL agrupa esses códigos como DF e os resultados exibidos coincidem integralmente com os esperados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Todos os valores e siglas informados coincidem com as linhas retornadas pela execução SQL. A consulta conta CNES distintos por UF, usa a localização do estabelecimento e atribui ao DF os códigos de municípios entre 530000 e 539999; a ordenação também aplica desempate por sigla."
+  }
+}

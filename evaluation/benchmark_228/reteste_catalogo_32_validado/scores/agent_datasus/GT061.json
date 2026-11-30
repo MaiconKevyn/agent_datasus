@@ -1,0 +1,83 @@
+{
+  "id": "GT061",
+  "system": "agent_datasus",
+  "category": "agregacao_simples",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "idade",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 130,
+    "rows": [
+      [
+        0,
+        8934410,
+        8934410
+      ],
+      [
+        1,
+        5373762,
+        5373762
+      ],
+      [
+        2,
+        2463297,
+        2463297
+      ],
+      [
+        3,
+        2028575,
+        2028575
+      ],
+      [
+        4,
+        1790000,
+        1790000
+      ],
+      [
+        5,
+        1608075,
+        1608075
+      ],
+      [
+        6,
+        1437955,
+        1437955
+      ],
+      [
+        7,
+        1300432,
+        1300432
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "truncamento",
+  "reason": "A resposta apresenta a distribuição para as 130 idades, e os valores exibidos até a idade 64 coincidem com os resultados disponíveis. Porém, tanto a prévia do resultado quanto os dados esperados estão truncados; não é possível confirmar, com as linhas disponíveis, os valores apresentados para as idades seguintes. A consulta agrupa corretamente por idade e conta as internações, embora ordene por idade crescente, em vez de pelo total. Sem comprovação de todas as linhas, não se pode afirmar equivalência integral da representação.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta agrupa as AIHs por IDADE e conta as linhas; o catálogo confirma que cada linha de internacao é uma AIH e que IDADE está expressa em anos completos, com valores de 0 a 129. Os números exibidos coincidem com os dados fornecidos para as linhas disponíveis; a prévia não mostra todas as linhas, o que não basta para considerar inventados os valores omitidos. O total de 130 grupos é compatível com as idades de 0 a 129."
+  }
+}

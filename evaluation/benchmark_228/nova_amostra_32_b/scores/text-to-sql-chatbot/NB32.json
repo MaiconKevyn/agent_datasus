@@ -1,0 +1,47 @@
+{
+  "id": "NB32",
+  "system": "text-to-sql-chatbot",
+  "category": "Indicadores",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "leitos_sus_por_10_mil_habitantes"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        11.82
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 11.82,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 11,82 leitos SUS por 10 mil habitantes para MS em 2019. O SQL calcula a razão entre a soma dos leitos SUS e a soma da população dos municípios elegíveis, com população positiva e leitos não nulos, e o resultado obtido coincide com o esperado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O valor 11,82 é sustentado pela execução SQL. A definição de elegibilidade corresponde aos filtros aplicados: população positiva e QT_LEITOS_SUS não nulo, permitindo valores zero. O cálculo agrega leitos e população dos municípios de MS com indicadores de 2019 que correspondem à dimensão de municípios."
+  }
+}

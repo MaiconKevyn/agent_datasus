@@ -1,0 +1,74 @@
+{
+  "id": "GT189",
+  "system": "health-system-chatbot",
+  "category": "socioeconomico",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf",
+      "media_municipal_medicos_por_mil"
+    ],
+    "row_count": 27,
+    "rows": [
+      [
+        "AC",
+        0.82
+      ],
+      [
+        "AL",
+        1.57
+      ],
+      [
+        "AM",
+        0.77
+      ],
+      [
+        "AP",
+        0.8
+      ],
+      [
+        "BA",
+        1.35
+      ],
+      [
+        "CE",
+        1.32
+      ],
+      [
+        "DF",
+        3.92
+      ],
+      [
+        "ES",
+        2.56
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta resume corretamente a faixa e os extremos: Amazonas tem 0,77, DF 3,92, Rio de Janeiro 3,54 e São Paulo 2,96; também identifica corretamente Amapá e Pará entre os menores, ambos com 0,80. Porém, a pergunta pede a média por UF e o texto não apresenta os valores das demais UFs. O SQL calcula as médias por UF em 2021; AVG ignora valores nulos, e a execução exibiu as 27 UFs com valores iguais aos esperados. A ordenação e o alias diferentes não alteram as entidades ou os valores.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores citados coincidem com as linhas retornadas: mínimo de 0,77 no Amazonas, máximo de 3,92 no Distrito Federal, Rio de Janeiro em 3,54 e São Paulo em 2,96. Os menores do grupo mencionado são Amazonas, Amapá e Pará, entre 0,77 e 0,80. A consulta calcula AVG por UF, isto é, uma média simples dos valores municipais, e restringe os dados a 2021; dizer que considera municípios com registro nesse ano é compatível com o filtro e a junção."
+  }
+}

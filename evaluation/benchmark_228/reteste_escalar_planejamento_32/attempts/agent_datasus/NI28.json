@@ -1,0 +1,67 @@
+{
+  "state": "respondido",
+  "answer": "Código do procedimento: 0310010039 — Registros de procedimento: 17.180.\nCódigo do procedimento: 0411010034 — Registros de procedimento: 5.705.\nCódigo do procedimento: 0411020013 — Registros de procedimento: 3.321.",
+  "context": [
+    "Unidade de análise: vínculos AIH–procedimento.",
+    "Anos disponíveis (saida): 2008–2025.",
+    "UF do hospital = SE",
+    "Ano de saída ≥ 2015",
+    "Ano de saída ≤ 2015",
+    "Ranking solicitado: 3 grupos por Registros de procedimento."
+  ],
+  "sql": "SELECT p.PROC_REA AS codigo_proc, count(*) AS vinculos, count(*) AS _base\nFROM internacao_procedimento p\nLEFT JOIN internacao i ON i.N_AIH = p.N_AIH\nLEFT JOIN hospital h ON h.CNES = i.CNES\nLEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END\nWHERE lower(strip_accents(mh.SG_UF)) = lower(strip_accents(?)) AND year(i.DT_SAIDA) >= ? AND year(i.DT_SAIDA) <= ?\nGROUP BY 1\nORDER BY vinculos DESC NULLS LAST, codigo_proc ASC NULLS LAST\nLIMIT 3",
+  "params": [
+    "SE",
+    2015,
+    2015
+  ],
+  "rows": [
+    [
+      "0310010039",
+      17180
+    ],
+    [
+      "0411010034",
+      5705
+    ],
+    [
+      "0411020013",
+      3321
+    ]
+  ],
+  "columns": [
+    "codigo_proc",
+    "vinculos"
+  ],
+  "sql_seconds": 0.7673300000000001,
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.086209333036095,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8234,
+        "input_tokens_details": {
+          "cache_write_tokens": 54,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 54
+          },
+          "cached_tokens": 8177
+        },
+        "output_tokens": 307,
+        "output_tokens_details": {
+          "reasoning_tokens": 149
+        },
+        "total_tokens": 8541
+      }
+    }
+  ],
+  "wall_seconds": 6.397005292004906,
+  "system": "agent_datasus",
+  "id": "NI28",
+  "question": "Quais foram os três códigos de procedimento com mais registros associados a internações com alta em hospitais de Sergipe em 2015? Informe código e quantidade de linhas e desempate por código."
+}

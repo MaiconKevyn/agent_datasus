@@ -1,0 +1,28 @@
+{
+  "id": "GT178",
+  "system": "agent-txt2sql-langgraph",
+  "category": "agregacao_complexa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": false,
+  "replay_ok": false,
+  "replay": {
+    "columns": null,
+    "row_count": 0,
+    "rows": [],
+    "truncated": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... r.DESCRICAO AS raca_cor, COUNT(*) AS total_internacoes FROM main.internacoes AS i JOIN main.raca_cor AS r ON i.RACA_COR...\n                                                                        ^"
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Execution Error",
+  "complete": false,
+  "faithful": null,
+  "hallucination": null,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "execucao",
+  "reason": "(_duckdb.CatalogException) Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... r.DESCRICAO AS raca_cor, COUNT(*) AS total_internacoes FROM main.internacoes AS i JOIN main.raca_cor AS r ON i.RACA_COR...\n                                                                        ^\n[SQL: EXPLAIN WITH internacoes_por_raca AS ( SELECT r.DESCRICAO AS raca_cor, COUNT(*) AS total_internacoes FROM main.internacoes AS i JOIN main.raca_cor AS r ON i.RACA_COR = r.RACA_COR GROUP BY r.DESCRICAO ) SELECT raca_cor, total_internacoes, 100.0 * total_internacoes / SUM(total_internacoes) OVER () AS percentual FROM internacoes_por_raca ORDER BY total_internacoes DESC;]\n(Background on this error at: https://sqlalche.me/e/20/f405)"
+}

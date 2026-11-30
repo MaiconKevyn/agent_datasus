@@ -1,0 +1,19 @@
+{
+  "state": "answered",
+  "answer": "Internações pediátricas com mais diárias de acompanhante que dias de permanência — alta em junho de 2018: 1.920.",
+  "context": [],
+  "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao i\nWHERE i.ESPEC = 7\n  AND year(i.DT_SAIDA) = 2018\n  AND month(i.DT_SAIDA) = 6\n  AND i.DIAR_ACOM > i.DIAS_PERM;",
+  "rows": [
+    [
+      1920
+    ]
+  ],
+  "columns": [
+    "internacoes"
+  ],
+  "truncated": false,
+  "error": null,
+  "id": "V06",
+  "pergunta": "Em internações pediátricas (especialidade do leito) com alta em junho de 2018, quantas registraram mais diárias de acompanhante do que dias de permanência?",
+  "segundos": 3.23451474995818
+}

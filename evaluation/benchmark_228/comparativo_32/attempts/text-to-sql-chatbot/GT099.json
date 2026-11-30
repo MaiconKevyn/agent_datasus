@@ -1,0 +1,67 @@
+{
+  "state": "answered",
+  "answer": "O valor total faturado pelas internações que utilizaram UTI foi de **R$ 174.226.967.528,22**. Os valores são nominais.",
+  "sql": "SELECT SUM(VAL_TOT) AS valor_total_faturado\nFROM internacao\nWHERE MARCA_UTI > 0",
+  "rows": [
+    [
+      174226967528.21817
+    ]
+  ],
+  "columns": [
+    "valor_total_faturado"
+  ],
+  "sql_seconds": 0.15531304199248552,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.923069499898702,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12323,
+        "completion_tokens": 193,
+        "total_tokens": 12516,
+        "prompt_tokens_details": {
+          "cached_tokens": 12320,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 51,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 429,
+        "completion_tokens": 39,
+        "total_tokens": 468,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 4.564408999984153,
+  "system": "text-to-sql-chatbot",
+  "id": "GT099",
+  "question": "Qual foi o valor total faturado pelas internações que utilizaram UTI, considerando todo o valor da internação?"
+}

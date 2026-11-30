@@ -1,0 +1,100 @@
+{
+  "id": "GT180",
+  "original": {
+    "id": "GT180",
+    "difficulty": "medium",
+    "question": "Qual o total de internacoes por mes em 2023?",
+    "query": "SELECT EXTRACT(MONTH FROM \"DT_INTER\") AS mes, COUNT(*) AS total_internacoes FROM internacoes WHERE EXTRACT(YEAR FROM \"DT_INTER\") = 2023 GROUP BY mes ORDER BY mes;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Tema: temporal. Metrica: time_series. Denominador/escopo: internacoes em 2023. Agrupa internacoes de 2023 por mes de entrada.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... FROM \"DT_INTER\") AS mes, COUNT(*) AS total_internacoes FROM internacoes WHERE EXTRACT(YEAR FROM \"DT_INTER\") = 2023 GROUP...\n                                                                        ^",
+    "seconds": 0.0006970409885980189,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual o total de internacoes por mes em 2023? Considere a data de internação (entrada).",
+    "sql": "SELECT EXTRACT(MONTH FROM \"DT_INTER\") AS mes, COUNT(*) AS total_internacoes FROM internacao WHERE EXTRACT(YEAR FROM \"DT_INTER\") = 2023 GROUP BY mes ORDER BY mes",
+    "category": "temporal",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Qual o total de internações por mês em 2023? Considere a data de internação (entrada).",
+    "reason": "A pergunta mantém a intenção original de agrupar as internações de 2023 pelo mês de entrada. O SQL conta linhas de internacao, cuja granularidade é uma AIH, e filtra e agrupa corretamente por DT_INTER."
+  },
+  "status": "Corrected",
+  "question": "Qual o total de internações por mês em 2023? Considere a data de internação (entrada).",
+  "sql": "SELECT EXTRACT(MONTH FROM \"DT_INTER\") AS mes, COUNT(*) AS total_internacoes FROM internacao WHERE EXTRACT(YEAR FROM \"DT_INTER\") = 2023 GROUP BY mes ORDER BY mes",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "mes",
+      "total_internacoes"
+    ],
+    "rows": [
+      [
+        1,
+        1059726
+      ],
+      [
+        2,
+        978941
+      ],
+      [
+        3,
+        1172498
+      ],
+      [
+        4,
+        1082939
+      ],
+      [
+        5,
+        1185252
+      ],
+      [
+        6,
+        1117054
+      ],
+      [
+        7,
+        1120308
+      ],
+      [
+        8,
+        1167290
+      ],
+      [
+        9,
+        1089849
+      ],
+      [
+        10,
+        1125844
+      ],
+      [
+        11,
+        1089637
+      ],
+      [
+        12,
+        1042184
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.941012374998536
+  },
+  "difficulty": "medium",
+  "category": "temporal",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta final preserva o pedido original e esclarece que o agrupamento deve usar a data de entrada. O SQL usa DT_INTER para filtrar 2023 e agrupar por mês; COUNT(*) conta internações, pois cada linha de internacao corresponde a uma AIH única. Não há joins que possam duplicar registros nem filtros adicionais não solicitados."
+  }
+}

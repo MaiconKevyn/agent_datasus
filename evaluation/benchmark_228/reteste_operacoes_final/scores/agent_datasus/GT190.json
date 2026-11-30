@@ -1,0 +1,101 @@
+{
+  "id": "GT190",
+  "system": "agent_datasus",
+  "category": "socioeconomico",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio",
+      "uf",
+      "maior_taxa_infantil",
+      "_base",
+      "_validos_maior_taxa_infantil"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "Rio da Conceição",
+        "TO",
+        96.77,
+        1,
+        1
+      ],
+      [
+        "Mirim Doce",
+        "SC",
+        95.24,
+        1,
+        1
+      ],
+      [
+        "Capão Alto",
+        "SC",
+        90.91,
+        1,
+        1
+      ],
+      [
+        "Coronel Pilar",
+        "RS",
+        90.91,
+        1,
+        1
+      ],
+      [
+        "Cruzália",
+        "SP",
+        90.91,
+        1,
+        1
+      ],
+      [
+        "Porto Vera Cruz",
+        "RS",
+        90.91,
+        1,
+        1
+      ],
+      [
+        "Maurilândia do Tocantins",
+        "TO",
+        83.33,
+        1,
+        1
+      ],
+      [
+        "Presidente Kubitschek",
+        "MG",
+        83.33,
+        1,
+        1
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa os 10 municípios, UFs e taxas corretos para 2021. Os valores e entidades coincidem com o resultado esperado; a ordenação dos municípios empatados pode variar. O SQL agrupa por município e UF e calcula a maior taxa, e os dados executados mostram uma única linha válida por grupo, tornando o resultado equivalente ao ranking solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez municípios, UFs e valores informados correspondem às linhas do resultado da consulta, inclusive as duas últimas, que aparecem na amostra apresentada no texto e no total de linhas indicado. A consulta foi filtrada para 2021 e ordenada pela maior taxa municipal registrada. A expressão “por mil nascidos vivos” é compatível com o indicador VL_MORT_INFANTIL do catálogo."
+  }
+}

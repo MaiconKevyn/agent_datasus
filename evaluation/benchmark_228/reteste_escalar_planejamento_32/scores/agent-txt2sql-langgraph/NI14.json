@@ -1,0 +1,47 @@
+{
+  "id": "NI14",
+  "system": "agent-txt2sql-langgraph",
+  "category": "Território",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "total_altas"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        60314
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 60314,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 60.314 altas, correspondendo ao resultado esperado. O SQL filtra altas de 2017 em hospitais de Curitiba para pacientes residentes em outro município e retorna o mesmo total; a contagem distinta de AIH não altera o resultado observado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O resultado da execução informa 60.314 AIHs. A consulta conta altas com DT_SAIDA em 2017, realizadas em hospitais cujo município de atendimento é Curitiba, e exclui as internações cujo código de residência coincide com o código do município do hospital. A resposta corresponde ao resultado e aos filtros da consulta."
+  }
+}

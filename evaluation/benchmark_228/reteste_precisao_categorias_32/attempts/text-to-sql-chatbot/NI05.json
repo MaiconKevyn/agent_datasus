@@ -1,0 +1,46 @@
+{
+  "state": "answered",
+  "answer": "AIHs com pelo menos três diárias de acompanhante, alta em 2014: 2.336.293.",
+  "sql": "SELECT COUNT(*) AS aihs\nFROM internacao\nWHERE year(DT_SAIDA) = 2014\n  AND DIAR_ACOM >= 3",
+  "rows": [
+    [
+      2336293
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.18556091596838087,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.8469680420821533,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12934,
+        "completion_tokens": 223,
+        "total_tokens": 13157,
+        "prompt_tokens_details": {
+          "cached_tokens": 12574,
+          "cache_write_tokens": 357,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 34,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 3.545501208049245,
+  "system": "text-to-sql-chatbot",
+  "id": "NI05",
+  "question": "Em quantas AIHs com alta em 2014 foram registradas pelo menos três diárias de acompanhante?"
+}

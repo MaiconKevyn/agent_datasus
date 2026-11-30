@@ -1,0 +1,74 @@
+{
+  "id": "GT189",
+  "system": "text-to-sql-chatbot",
+  "category": "socioeconomico",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf",
+      "media_medicos_por_mil_habitantes"
+    ],
+    "row_count": 27,
+    "rows": [
+      [
+        "AC",
+        0.82
+      ],
+      [
+        "AL",
+        1.57
+      ],
+      [
+        "AM",
+        0.77
+      ],
+      [
+        "AP",
+        0.8
+      ],
+      [
+        "BA",
+        1.35
+      ],
+      [
+        "CE",
+        1.32
+      ],
+      [
+        "DF",
+        3.92
+      ],
+      [
+        "ES",
+        2.56
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente o intervalo e identifica as maiores e menores médias, mas não apresenta os valores para todas as UFs solicitadas. As alegações incluídas correspondem aos resultados: de 0,77 no Amazonas a 3,92 no Distrito Federal; Rio de Janeiro 3,54, São Paulo 2,96, Santa Catarina 2,66, Amapá e Pará 0,80. O SQL calcula a média por UF em 2021; os 27 pares UF-valor exibidos coincidem com os valores esperados, embora a ordem e o alias da coluna sejam diferentes.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores citados aparecem no resultado da consulta. A ordem das maiores e menores médias também confere com as 27 UFs retornadas. A descrição de média aritmética simples corresponde ao AVG por UF, sem ponderação populacional; a consulta inclui municípios com registro de 2021 que casam com a tabela municipios."
+  }
+}

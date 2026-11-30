@@ -1,0 +1,186 @@
+{
+  "state": "respondido",
+  "answer": "Capítulo do diagnóstico principal: I. Algumas doenças infecciosas e parasitárias · Nome do procedimento: TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS · Código do procedimento: 0303010061 — Registros de procedimento: 4.731.121.\nCapítulo do diagnóstico principal: II. Neoplasias [tumores] · Nome do procedimento: TRATAMENTO CLINICO DE PACIENTE ONCOLOGICO · Código do procedimento: 0304100021 — Registros de procedimento: 2.092.425.\nCapítulo do diagnóstico principal: III. Doenças do sangue e dos órgãos hematopoéticos · Nome do procedimento: TRATAMENTO DE ANEMIA APLASTICA E OUTRAS ANEMIAS · Código do procedimento: 0303020032 — Registros de procedimento: 539.512.\nCapítulo do diagnóstico principal: IV. Doenças endócrinas, nutricionais e metabólicas · Nome do procedimento: TRATAMENTO DE DIABETES MELLITUS · Código do procedimento: 0303030038 — Registros de procedimento: 1.807.168.\nCapítulo do diagnóstico principal: IX. Doenças do aparelho circulatório · Nome do procedimento: TRATAMENTO DE INSUFICIENCIA CARDIACA · Código do procedimento: 0303060212 — Registros de procedimento: 4.019.464.\nCapítulo do diagnóstico principal: V. Transtornos mentais e comportamentais · Nome do procedimento: TRATAMENTO EM PSIQUIATRIA (POR DIA) · Código do procedimento: 0303170093 — Registros de procedimento: 4.281.276.\nCapítulo do diagnóstico principal: VI. Doenças do sistema nervoso · Nome do procedimento: TRATAMENTO DE CRISES EPILETICAS NAO CONTROLADAS · Código do procedimento: 0303040165 — Registros de procedimento: 765.412.\nCapítulo do diagnóstico principal: VII. Doenças do olho e anexos · Nome do procedimento: FACOEMULSIFICACAO C/ IMPLANTE DE LENTE INTRA-OCULAR DOBRAVEL · Código do procedimento: 0405050372 — Registros de procedimento: 622.245.\nCapítulo do diagnóstico principal: VIII. Doenças do ouvido e da apófise mastóide · Nome do procedimento: TRATAMENTO DE DOENCA DO OUVIDO EXTERNO MEDIO E DA MASTOIDE · Código do procedimento: 0303140070 — Registros de procedimento: 148.861.\nCapítulo do diagnóstico principal: X. Doenças do aparelho respiratório · Nome do procedimento: TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE) · Código do procedimento: 0303140151 — Registros de procedimento: 11.696.513.\nCapítulo do diagnóstico principal: XI. Doenças do aparelho digestivo · Nome do procedimento: COLECISTECTOMIA · Código do procedimento: 0407030026 — Registros de procedimento: 2.204.914.\nCapítulo do diagnóstico principal: XII. Doenças da pele e do tecido subcutâneo · Nome do procedimento: EXTIRPACAO E SUPRESSAO DE LESAO DE PELE E DE TECIDO CELULAR SUBCUTANEO · Código do procedimento: 0401020100 — Registros de procedimento: 666.814.\nCapítulo do diagnóstico principal: XIII. Doenças do sistema osteomuscular e do tecido conjuntivo · Nome do procedimento: TRATAMENTO C/ CIRURGIAS MULTIPLAS · Código do procedimento: 0415010012 — Registros de procedimento: 347.487.\nCapítulo do diagnóstico principal: XIV. Doenças do aparelho geniturinário · Nome do procedimento: TRATAMENTO DE OUTRAS DOENCAS DO APARELHO URINARIO · Código do procedimento: 0303150050 — Registros de procedimento: 2.541.318.\nCapítulo do diagnóstico principal: XIX. Lesões, envenenamento e outras consequências de causas externas · Nome do procedimento: TRATAMENTO DE TRAUMATISMOS DE LOCALIZACAO ESPECIFICADA / NAO ESPECIFICADA · Código do procedimento: 0308010019 — Registros de procedimento: 2.047.323.\nCapítulo do diagnóstico principal: XV. Gravidez, parto e puerpério · Nome do procedimento: PARTO NORMAL · Código do procedimento: 0310010039 — Registros de procedimento: 17.638.613.\nCapítulo do diagnóstico principal: XVI. Algumas afecções originadas no período perinatal · Nome do procedimento: TRATAMENTO DE OUTROS TRANSTORNOS ORIGINADOS NO PERIODO PERINATAL · Código do procedimento: 0303160039 — Registros de procedimento: 1.413.521.\nCapítulo do diagnóstico principal: XVII. Malformações congênitas, deformidades e anomalias cromossômicas · Nome do procedimento: TRATAMENTO C/ CIRURGIAS MULTIPLAS · Código do procedimento: 0415010012 — Registros de procedimento: 143.582.\nCapítulo do diagnóstico principal: XVIII. Sintomas, sinais e achados anormais · Nome do procedimento: DIAGNOSTICO E/OU ATENDIMENTO DE URGENCIA EM CLINICA MEDICA · Código do procedimento: 0301060088 — Registros de procedimento: 619.199.\nCapítulo do diagnóstico principal: XX. Causas externas de morbidade e de mortalidade · Nome do procedimento: DIAGNOSTICO E/OU ATENDIMENTO DE URGENCIA EM CLINICA MEDICA · Código do procedimento: 0301060088 — Registros de procedimento: 5.887.\nCapítulo do diagnóstico principal: XXI. Fatores que influenciam o estado de saúde · Nome do procedimento: LAQUEADURA TUBARIA · Código do procedimento: 0409060186 — Registros de procedimento: 884.555.\nCapítulo do diagnóstico principal: XXII. Códigos para propósitos especiais · Nome do procedimento: TRATAMENTO DE INFECCAO PELO CORONAVIRUS ? COVID 19 · Código do procedimento: 0303010223 — Registros de procedimento: 1.413.",
+  "context": [
+    "Unidade de análise: vínculos AIH–procedimento.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Ranking solicitado: 1 grupos por Registros de procedimento.",
+    "Ranking separado por Capítulo do diagnóstico principal.",
+    "Empates no limite do ranking estão incluídos."
+  ],
+  "sql": "SELECT * FROM (\nSELECT cd.DS_CAPITULO AS capitulo_cid, pr.NOME_PROC AS procedimento, p.PROC_REA AS codigo_proc, count(*) AS vinculos, count(*) AS _base\nFROM internacao_procedimento p\nLEFT JOIN internacao i ON i.N_AIH = p.N_AIH\nLEFT JOIN (SELECT CID, DS_CAPITULO FROM cid UNION ALL SELECT m.CID, m.DS_CAPITULO FROM cid_manuais m ANTI JOIN cid USING (CID)) cd ON cd.CID = i.DIAG_PRINC\nLEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA\nGROUP BY 1, 2, 3\n) AS grupos\nQUALIFY rank() OVER (PARTITION BY capitulo_cid ORDER BY vinculos DESC NULLS LAST) <= ?\nORDER BY capitulo_cid, vinculos DESC NULLS LAST, capitulo_cid ASC NULLS LAST, procedimento ASC NULLS LAST, codigo_proc ASC NULLS LAST\nLIMIT 51",
+  "params": [
+    1
+  ],
+  "rows": [
+    [
+      "I. Algumas doenças infecciosas e parasitárias",
+      "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+      "0303010061",
+      4731121
+    ],
+    [
+      "II. Neoplasias [tumores]",
+      "TRATAMENTO CLINICO DE PACIENTE ONCOLOGICO",
+      "0304100021",
+      2092425
+    ],
+    [
+      "III. Doenças do sangue e dos órgãos hematopoéticos",
+      "TRATAMENTO DE ANEMIA APLASTICA E OUTRAS ANEMIAS",
+      "0303020032",
+      539512
+    ],
+    [
+      "IV. Doenças endócrinas, nutricionais e metabólicas",
+      "TRATAMENTO DE DIABETES MELLITUS",
+      "0303030038",
+      1807168
+    ],
+    [
+      "IX. Doenças do aparelho circulatório",
+      "TRATAMENTO DE INSUFICIENCIA CARDIACA",
+      "0303060212",
+      4019464
+    ],
+    [
+      "V. Transtornos mentais e comportamentais",
+      "TRATAMENTO EM PSIQUIATRIA (POR DIA)",
+      "0303170093",
+      4281276
+    ],
+    [
+      "VI. Doenças do sistema nervoso",
+      "TRATAMENTO DE CRISES EPILETICAS NAO CONTROLADAS",
+      "0303040165",
+      765412
+    ],
+    [
+      "VII. Doenças do olho e anexos",
+      "FACOEMULSIFICACAO C/ IMPLANTE DE LENTE INTRA-OCULAR DOBRAVEL",
+      "0405050372",
+      622245
+    ],
+    [
+      "VIII. Doenças do ouvido e da apófise mastóide",
+      "TRATAMENTO DE DOENCA DO OUVIDO EXTERNO MEDIO E DA MASTOIDE",
+      "0303140070",
+      148861
+    ],
+    [
+      "X. Doenças do aparelho respiratório",
+      "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+      "0303140151",
+      11696513
+    ],
+    [
+      "XI. Doenças do aparelho digestivo",
+      "COLECISTECTOMIA",
+      "0407030026",
+      2204914
+    ],
+    [
+      "XII. Doenças da pele e do tecido subcutâneo",
+      "EXTIRPACAO E SUPRESSAO DE LESAO DE PELE E DE TECIDO CELULAR SUBCUTANEO",
+      "0401020100",
+      666814
+    ],
+    [
+      "XIII. Doenças do sistema osteomuscular e do tecido conjuntivo",
+      "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+      "0415010012",
+      347487
+    ],
+    [
+      "XIV. Doenças do aparelho geniturinário",
+      "TRATAMENTO DE OUTRAS DOENCAS DO APARELHO URINARIO",
+      "0303150050",
+      2541318
+    ],
+    [
+      "XIX. Lesões, envenenamento e outras consequências de causas externas",
+      "TRATAMENTO DE TRAUMATISMOS DE LOCALIZACAO ESPECIFICADA / NAO ESPECIFICADA",
+      "0308010019",
+      2047323
+    ],
+    [
+      "XV. Gravidez, parto e puerpério",
+      "PARTO NORMAL",
+      "0310010039",
+      17638613
+    ],
+    [
+      "XVI. Algumas afecções originadas no período perinatal",
+      "TRATAMENTO DE OUTROS TRANSTORNOS ORIGINADOS NO PERIODO PERINATAL",
+      "0303160039",
+      1413521
+    ],
+    [
+      "XVII. Malformações congênitas, deformidades e anomalias cromossômicas",
+      "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+      "0415010012",
+      143582
+    ],
+    [
+      "XVIII. Sintomas, sinais e achados anormais",
+      "DIAGNOSTICO E/OU ATENDIMENTO DE URGENCIA EM CLINICA MEDICA",
+      "0301060088",
+      619199
+    ],
+    [
+      "XX. Causas externas de morbidade e de mortalidade",
+      "DIAGNOSTICO E/OU ATENDIMENTO DE URGENCIA EM CLINICA MEDICA",
+      "0301060088",
+      5887
+    ],
+    [
+      "XXI. Fatores que influenciam o estado de saúde",
+      "LAQUEADURA TUBARIA",
+      "0409060186",
+      884555
+    ],
+    [
+      "XXII. Códigos para propósitos especiais",
+      "TRATAMENTO DE INFECCAO PELO CORONAVIRUS ? COVID 19",
+      "0303010223",
+      1413
+    ]
+  ],
+  "columns": [
+    "capitulo_cid",
+    "procedimento",
+    "codigo_proc",
+    "vinculos"
+  ],
+  "sql_seconds": 15.76702,
+  "executed": true,
+  "kind": "answered",
+  "latency": 18.607126749993768,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5039,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5036
+        },
+        "output_tokens": 270,
+        "output_tokens_details": {
+          "reasoning_tokens": 164
+        },
+        "total_tokens": 5309
+      }
+    }
+  ],
+  "wall_seconds": 19.920712249993812,
+  "system": "agent_datasus",
+  "id": "GT210",
+  "question": "Para cada capítulo CID do diagnóstico principal com internações e procedimentos registrados, qual procedimento realizado aparece mais vezes nas linhas de procedimentos? Inclua todos os procedimentos empatados na primeira posição de cada capítulo."
+}

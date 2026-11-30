@@ -1,0 +1,101 @@
+{
+  "id": "GT087",
+  "system": "agent_datasus",
+  "category": "taxa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano_entrada",
+      "uf_res",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 36,
+    "rows": [
+      [
+        2008,
+        "MA",
+        1.3610287888514652,
+        341139,
+        341139
+      ],
+      [
+        2008,
+        "RS",
+        4.32524652528657,
+        719196,
+        719196
+      ],
+      [
+        2009,
+        "MA",
+        1.4393541855497427,
+        377322,
+        377322
+      ],
+      [
+        2009,
+        "RS",
+        4.485298249990747,
+        729539,
+        729539
+      ],
+      [
+        2010,
+        "MA",
+        1.4240385208963515,
+        404975,
+        404975
+      ],
+      [
+        2010,
+        "RS",
+        4.597212862731206,
+        722677,
+        722677
+      ],
+      [
+        2011,
+        "MA",
+        1.5804426889361733,
+        412163,
+        412163
+      ],
+      [
+        2011,
+        "RS",
+        4.622384753331692,
+        710975,
+        710975
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta as 36 combinações de ano e UF (MA e RS), de 2008 a 2025, com as taxas correspondentes aos valores esperados arredondados a duas casas decimais. A execução mostra que a contagem de desfechos informados coincide com a base em todos os grupos, portanto o denominador usado no SQL equivale ao total de AIHs para estes dados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores anuais para MA e RS correspondem aos resultados da execução, arredondados a duas casas decimais. O texto identifica o ano como ano de entrada, conforme o uso de DT_INTER na consulta, e a UF como residência do paciente. O denominador usa AIHs com MORTE não nulo; o resultado indica que todas as AIHs nesses grupos têm esse campo informado. A ressalva é que a junção exclui códigos de residência do DF sem correspondência na dimensão, mas isso não afeta os estados MA e RS."
+  }
+}

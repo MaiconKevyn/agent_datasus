@@ -1,0 +1,101 @@
+{
+  "id": "GT089",
+  "system": "health-system-chatbot",
+  "category": "hospital",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cnes",
+      "hospital",
+      "internacoes_obstetricas",
+      "obitos",
+      "percentual_obitos"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "5585422",
+        "HOSPITAL REGIONAL DO BAIXO AMAZONAS DO PA DR WALDEMAR PENNA",
+        706,
+        7,
+        0.99
+      ],
+      [
+        "5599504",
+        "HOSPITAL REGIONAL DO SUDESTE DO PARA DR GERALDO VELOSO",
+        522,
+        5,
+        0.96
+      ],
+      [
+        "5597501",
+        "HOSPITAL REGIONAL PUBLICO DA TRANSAMAZONICA",
+        1224,
+        10,
+        0.82
+      ],
+      [
+        "2016419",
+        "UNIDADE HOSPITALAR DE CANUTAMA",
+        2464,
+        19,
+        0.77
+      ],
+      [
+        "2179628",
+        "SANTA CASA DE BOM SUCESSO",
+        1120,
+        7,
+        0.63
+      ],
+      [
+        "2267454",
+        "HOSPITAL MUNICIPAL AUGUSTINHO GESUALD BLANC",
+        1354,
+        8,
+        0.59
+      ],
+      [
+        "2246872",
+        "HOSPITAL SANTA LUCIA CASCA",
+        683,
+        4,
+        0.59
+      ],
+      [
+        "2244314",
+        "HOSPITAL GETUINAR DAVILA DO NASCIMENTO",
+        519,
+        3,
+        0.58
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta identifica corretamente os dois primeiros hospitais e seus percentuais arredondados: 0,99% (7/706) e 0,96% (5/522). Também informa corretamente que, entre os dez, os percentuais vão de 0,46% a 0,99%, e descreve os filtros usados. Porém, a pergunta solicita os dez hospitais, e a resposta não apresenta a lista completa. O SQL calcula os hospitais e percentuais pedidos; os valores com duas casas decimais são arredondamentos dos resultados de referência.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dois primeiros hospitais, seus percentuais e contagens correspondem às linhas retornadas pela consulta. A faixa de 0,46% a 0,99% é verificável entre as dez linhas retornadas; a prévia resumida não exibe todas, mas a resposta não inventa uma linha específica. A definição de ESPEC = 2 como leito obstétrico está respaldada pelo catálogo, e o filtro de mais de 500 internações, o uso de MORTE = TRUE e a descrição do critério são fiéis ao SQL executado."
+  }
+}

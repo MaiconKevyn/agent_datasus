@@ -1,0 +1,83 @@
+{
+  "id": "GT067",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "especialidade",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 16,
+    "rows": [
+      [
+        "BUCO MAXILO FACIAL",
+        67953885,
+        67953885
+      ],
+      [
+        "CARDIOLOGIA",
+        37822440,
+        37822440
+      ],
+      [
+        "CIRURGIA GERAL",
+        76642691,
+        76642691
+      ],
+      [
+        "CIRURGICO/DIAGNOSTICO/TERAPEUTICO",
+        22636907,
+        22636907
+      ],
+      [
+        "ENDOCRINOLOGIA",
+        404202,
+        404202
+      ],
+      [
+        "GASTROENTEROLOGIA",
+        3121276,
+        3121276
+      ],
+      [
+        "GINECOLOGIA",
+        120359,
+        120359
+      ],
+      [
+        "NEFROLOGIAUROLOGIA",
+        287498,
+        287498
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Incorrect",
+  "complete": false,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "rotulo",
+  "reason": "A resposta lista apenas cinco grupos e associa os valores a rótulos que não correspondem às especialidades pedidas na referência. Por exemplo, 67.953.885 corresponde a Cirúrgico, não a BUCO MAXILO FACIAL; 37.822.440 corresponde a Obstétrico, não a CARDIOLOGIA; e 76.642.691 corresponde a Clínico, não a CIRURGIA GERAL. Embora os pares de rótulo e valor apareçam no resultado executado, eles não representam a classificação solicitada. A frase sobre os demais grupos não fornece suas quantidades no texto.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": true,
+    "reason": "As contagens citadas correspondem aos resultados da consulta, mas os rótulos foram obtidos juntando internacao.ESPEC à dimensão especialidade. O catálogo afirma explicitamente que esses códigos usam domínios diferentes e que essa junção troca os rótulos; portanto, não são quantidades sustentadas para as especialidades nomeadas."
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "state": "answered",
+  "answer": "Altas de pacientes com 90 anos ou mais no primeiro semestre de 2019: 71.501.",
+  "sql": "SELECT COUNT(*) AS altas\nFROM internacao\nWHERE IDADE >= 90\n  AND DT_SAIDA >= DATE '2019-01-01'\n  AND DT_SAIDA < DATE '2019-07-01'",
+  "rows": [
+    [
+      71501
+    ]
+  ],
+  "columns": [
+    "altas"
+  ],
+  "sql_seconds": 0.13823600008618087,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.0241244999924675,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12873,
+        "completion_tokens": 287,
+        "total_tokens": 13160,
+        "prompt_tokens_details": {
+          "cached_tokens": 12574,
+          "cache_write_tokens": 296,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 42,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 4.6845360830193385,
+  "system": "text-to-sql-chatbot",
+  "id": "NI02",
+  "question": "Quantas altas de pacientes com 90 anos completos ou mais ocorreram no primeiro semestre de 2019?"
+}

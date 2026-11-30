@@ -1,0 +1,135 @@
+[
+  {
+    "state": "answered",
+    "answer": "Internações iniciadas em julho de 2021 entre moradores de Niterói (RJ): 1.649.",
+    "history_used": 0,
+    "history_turns": [],
+    "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao i\nWHERE i.MUNIC_RES = 330330\n  AND i.DT_INTER >= DATE '2021-07-01'\n  AND i.DT_INTER < DATE '2021-08-01';",
+    "result": {
+      "columns": [
+        "internacoes"
+      ],
+      "rows": [
+        [
+          1649
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.208,
+      "truncated": false
+    },
+    "question": "Quantas internações começaram em julho de 2021 entre moradores de Niterói (RJ), mesmo que tenham procurado um hospital em outra cidade?",
+    "seconds": 3.6060874999966472
+  },
+  {
+    "state": "answered",
+    "answer": "Internações iniciadas em julho de 2021 de moradores de Niterói, com 40 a 59 anos completos: 341. Mantive o período pela data de entrada (DT_INTER), como na consulta anterior. Interpretei 40 a 59 anos como intervalo inclusivo de idade em anos completos.",
+    "history_used": 1,
+    "history_turns": [
+      "Quantas internações começaram em julho de 2021 entre moradores de Niterói (RJ), mesmo que tenham procurado um hospital em outra cidade?"
+    ],
+    "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao i\nWHERE i.MUNIC_RES = 330330\n  AND i.DT_INTER >= DATE '2021-07-01'\n  AND i.DT_INTER < DATE '2021-08-01'\n  AND i.IDADE BETWEEN 40 AND 59;",
+    "continuity": {
+      "kind": "acompanhamento",
+      "kept": [
+        "residência em Niterói: MUNIC_RES = 330330",
+        "período de entrada em julho de 2021: DT_INTER entre 2021-07-01 (inclusive) e 2021-08-01 (exclusivo)"
+      ],
+      "dropped": []
+    },
+    "assumptions": [
+      "Mantive o período pela data de entrada (DT_INTER), como na consulta anterior.",
+      "Interpretei 40 a 59 anos como intervalo inclusivo de idade em anos completos."
+    ],
+    "result": {
+      "columns": [
+        "internacoes"
+      ],
+      "rows": [
+        [
+          341
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.114,
+      "truncated": false
+    },
+    "question": "Separe para mim só as de pessoas de 40 a 59 anos completos: quantas ficam?",
+    "seconds": 5.030525750014931
+  },
+  {
+    "state": "answered",
+    "answer": "Dias de permanência somados — residentes de Niterói, entrada em julho de 2021, 40 a 59 anos: 2.867 dias. “Nessa faixa” refere-se à faixa etária de 40 a 59 anos completos. Mantido o recorte por data de entrada em julho de 2021, conforme a pergunta anterior.",
+    "history_used": 2,
+    "history_turns": [
+      "Quantas internações começaram em julho de 2021 entre moradores de Niterói (RJ), mesmo que tenham procurado um hospital em outra cidade?",
+      "Separe para mim só as de pessoas de 40 a 59 anos completos: quantas ficam?"
+    ],
+    "sql": "SELECT SUM(i.DIAS_PERM) AS dias_permanencia\nFROM internacao i\nWHERE i.MUNIC_RES = 330330\n  AND i.DT_INTER >= DATE '2021-07-01'\n  AND i.DT_INTER < DATE '2021-08-01'\n  AND i.IDADE BETWEEN 40 AND 59;",
+    "continuity": {
+      "kind": "acompanhamento",
+      "kept": [
+        "Residência em Niterói: MUNIC_RES = 330330",
+        "Entrada em julho de 2021: DT_INTER entre 2021-07-01 (inclusive) e 2021-08-01 (exclusive)",
+        "Idade de 40 a 59 anos completos: IDADE BETWEEN 40 AND 59"
+      ],
+      "dropped": []
+    },
+    "assumptions": [
+      "“Nessa faixa” refere-se à faixa etária de 40 a 59 anos completos.",
+      "Mantido o recorte por data de entrada em julho de 2021, conforme a pergunta anterior."
+    ],
+    "result": {
+      "columns": [
+        "dias_permanencia"
+      ],
+      "rows": [
+        [
+          2867
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.12,
+      "truncated": false
+    },
+    "question": "Nessa faixa, qual foi o total de dias de permanência somados?",
+    "seconds": 4.438588542048819
+  },
+  {
+    "state": "answered",
+    "answer": "Dias de permanência somados — moradores de Niterói, entradas em julho de 2021, sem restrição de idade: 11.859 dias.",
+    "history_used": 3,
+    "history_turns": [
+      "Quantas internações começaram em julho de 2021 entre moradores de Niterói (RJ), mesmo que tenham procurado um hospital em outra cidade?",
+      "Separe para mim só as de pessoas de 40 a 59 anos completos: quantas ficam?",
+      "Nessa faixa, qual foi o total de dias de permanência somados?"
+    ],
+    "sql": "SELECT SUM(i.DIAS_PERM) AS dias_permanencia\nFROM internacao i\nWHERE i.MUNIC_RES = 330330\n  AND i.DT_INTER >= DATE '2021-07-01'\n  AND i.DT_INTER < DATE '2021-08-01';",
+    "continuity": {
+      "kind": "acompanhamento",
+      "kept": [
+        "município de residência: MUNIC_RES = 330330 (Niterói)",
+        "mês de entrada: DT_INTER de 2021-07-01 até antes de 2021-08-01",
+        "métrica: soma de DIAS_PERM"
+      ],
+      "dropped": [
+        "faixa etária de 40 a 59 anos: removida conforme pedido"
+      ]
+    },
+    "result": {
+      "columns": [
+        "dias_permanencia"
+      ],
+      "rows": [
+        [
+          11859
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.064,
+      "truncated": false
+    },
+    "question": "Tire a restrição de idade e refaça a soma para o mesmo mês.",
+    "seconds": 4.423069417010993
+  }
+]

@@ -1,0 +1,67 @@
+{
+  "state": "answered",
+  "answer": "O total foi de **21.272.224 internações** de residentes no Maranhão e no Rio Grande do Sul. O recorte considera o estado de residência do paciente, não o local de atendimento, e a competência temporal segue a data de saída.",
+  "sql": "SELECT COUNT(*) AS total_internacoes\nFROM internacao i\nJOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D\nWHERE m.SG_UF IN ('MA', 'RS')",
+  "rows": [
+    [
+      21272224
+    ]
+  ],
+  "columns": [
+    "total_internacoes"
+  ],
+  "sql_seconds": 0.38012212503235787,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.6601234580157325,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12757,
+        "completion_tokens": 271,
+        "total_tokens": 13028,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 465,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 63,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 514,
+        "completion_tokens": 54,
+        "total_tokens": 568,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 5.332264791999478,
+  "system": "text-to-sql-chatbot",
+  "id": "GT072",
+  "question": "Qual o total de internações de residentes no Maranhão e no Rio Grande do Sul, considerando o estado de residência do paciente?"
+}

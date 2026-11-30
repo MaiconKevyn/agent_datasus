@@ -1,0 +1,67 @@
+{
+  "state": "answered",
+  "answer": "Foram registradas **2.063.285 internações** por infarto agudo do miocárdio. A contagem considera apenas o CID-10 I21 como diagnóstico principal; não inclui I22 nem I23.",
+  "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao\nWHERE DIAG_PRINC LIKE 'I21%'",
+  "rows": [
+    [
+      2063285
+    ]
+  ],
+  "columns": [
+    "internacoes"
+  ],
+  "sql_seconds": 0.23763400001917034,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.405124665994663,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12790,
+        "completion_tokens": 261,
+        "total_tokens": 13051,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 498,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 68,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 486,
+        "completion_tokens": 50,
+        "total_tokens": 536,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 5.034746165969409,
+  "system": "text-to-sql-chatbot",
+  "id": "GT144",
+  "question": "Quantas internações por infarto agudo do miocárdio foram registradas?"
+}

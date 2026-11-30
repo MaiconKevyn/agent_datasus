@@ -1,0 +1,47 @@
+{
+  "id": "NB05",
+  "system": "text-to-sql-chatbot",
+  "category": "Perfil",
+  "difficulty": "fácil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "internacoes"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        460056
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 460056,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 460.056 internações, igual ao resultado obtido, e aplica os filtros solicitados: início em 2017 pela DT_INTER, leito pediátrico (ESPEC = 7) e idade registrada como 0 anos completos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O número 460.056 é sustentado pela execução SQL apresentada. O filtro usa DT_INTER para internações iniciadas em 2017, ESPEC = 7 para leito pediátrico conforme o domínio da AIH e IDADE = 0 para menores de um ano completo, segundo os metadados. A tabela internacao tem uma linha por AIH, portanto COUNT(*) corresponde ao número de internações neste recorte."
+  }
+}

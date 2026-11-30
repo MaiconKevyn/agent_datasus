@@ -1,0 +1,51 @@
+{
+  "id": "GT152",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "valor_mediano",
+      "_base",
+      "_validos_valor_mediano"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        572.1400000000001,
+        211824495,
+        211824495
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 572.1400000000001,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa a mediana do valor total das internações com valor informado: R$ 572,14. A execução obteve 572,1400000000001 para 211.824.495 valores não nulos, equivalente ao valor esperado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A mediana informada de R$ 572,14 corresponde ao resultado SQL (572,1400000000001), e o contexto indica que o cálculo foi feito sobre AIHs com VAL_TOT informado. A execução mostra 211.824.495 valores válidos."
+  }
+}

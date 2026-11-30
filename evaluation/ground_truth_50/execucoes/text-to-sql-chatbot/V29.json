@@ -1,0 +1,25 @@
+{
+  "state": "answered",
+  "answer": "As duas categorias presentes em mais hospitais diferentes foram: **S82**, em **302 CNES distintos**, e **S52**, em **258 CNES distintos**.",
+  "context": [],
+  "sql": "WITH contagem AS (\n  SELECT\n    substr(i.DIAG_PRINC, 1, 3) AS codigo_categoria,\n    COUNT(DISTINCT i.CNES) AS cnes_distintos\n  FROM internacao i\n  WHERE i.DT_SAIDA = DATE '2021-06-03'\n    AND i.ESPEC = 1\n  GROUP BY substr(i.DIAG_PRINC, 1, 3)\n)\nSELECT\n  codigo_categoria AS codigo,\n  cnes_distintos AS quantidade_cnes\nFROM contagem\nORDER BY quantidade_cnes DESC, codigo ASC\nLIMIT 2;",
+  "rows": [
+    [
+      "S82",
+      302
+    ],
+    [
+      "S52",
+      258
+    ]
+  ],
+  "columns": [
+    "codigo",
+    "quantidade_cnes"
+  ],
+  "truncated": false,
+  "error": null,
+  "id": "V29",
+  "pergunta": "Das categorias de três caracteres do diagnóstico principal nas altas de leitos cirúrgicos em 3 de junho de 2021, quais duas apareceram em mais hospitais diferentes? Informe código e quantidade de CNES distintos. Desempate pelo código crescente.",
+  "segundos": 6.004107290995307
+}

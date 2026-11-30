@@ -1,0 +1,53 @@
+{
+  "id": "GT035",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid_principal",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        "O800",
+        13546739,
+        13546739
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "rotulo",
+  "reason": "A resposta identifica O800 como “Parto espontâneo cefálico” e informa 13.546.739 internações, conforme os dados. Não há empate a listar. O SQL calcula corretamente o código mais frequente e sua contagem, mas não retorna a descrição do diagnóstico; portanto, não representa integralmente as colunas pedidas na referência.",
+  "projection_match": [
+    "codigo_diagnostico",
+    "total"
+  ],
+  "representation_only": false,
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A execução retorna O800 com 13.546.739 AIHs como primeiro colocado no ranking de diagnósticos principais. A descrição «Parto espontâneo cefálico» é compatível com os metadados fornecidos, que identificam O800 como diagnóstico, não procedimento. Não há empate indicado."
+  }
+}

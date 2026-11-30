@@ -1,0 +1,121 @@
+{
+  "state": "answerable",
+  "answer": "Os 10 códigos CID-10 de diagnóstico principal mais frequentes são:\n\n| Código | Internações |\n|---|---:|\n| O800 | 13.546.739 |\n| J189 | 4.719.124 |\n| O809 | 3.433.207 |\n| N390 | 2.827.145 |\n| I64 | 2.703.251 |\n| A09 | 2.516.535 |\n| I500 | 2.135.024 |\n| Z302 | 2.104.129 |\n| B342 | 1.869.780 |\n| K409 | 1.765.872 |",
+  "sql": "SELECT i.DIAG_PRINC AS codigo_cid10, COUNT(*) AS total_internacoes FROM internacao AS i WHERE i.DIAG_PRINC IS NOT NULL AND i.DIAG_PRINC <> '' AND i.DIAG_PRINC <> '0' GROUP BY i.DIAG_PRINC ORDER BY total_internacoes DESC, codigo_cid10 LIMIT 10;",
+  "rows": [
+    {
+      "codigo_cid10": "O800",
+      "total_internacoes": 13546739
+    },
+    {
+      "codigo_cid10": "J189",
+      "total_internacoes": 4719124
+    },
+    {
+      "codigo_cid10": "O809",
+      "total_internacoes": 3433207
+    },
+    {
+      "codigo_cid10": "N390",
+      "total_internacoes": 2827145
+    },
+    {
+      "codigo_cid10": "I64",
+      "total_internacoes": 2703251
+    },
+    {
+      "codigo_cid10": "A09",
+      "total_internacoes": 2516535
+    },
+    {
+      "codigo_cid10": "I500",
+      "total_internacoes": 2135024
+    },
+    {
+      "codigo_cid10": "Z302",
+      "total_internacoes": 2104129
+    },
+    {
+      "codigo_cid10": "B342",
+      "total_internacoes": 1869780
+    },
+    {
+      "codigo_cid10": "K409",
+      "total_internacoes": 1765872
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.41675472259521484,
+  "executed": true,
+  "kind": "answered",
+  "latency": 7.064641584001947,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8671,
+        "completion_tokens": 188,
+        "total_tokens": 8859,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 26,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8946,
+        "completion_tokens": 266,
+        "total_tokens": 9212,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 301,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 103,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 411,
+        "completion_tokens": 140,
+        "total_tokens": 551,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 8.003789332986344,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT069",
+  "question": "Quais são os 10 códigos CID-10 de diagnóstico principal mais frequentes nas internações?"
+}

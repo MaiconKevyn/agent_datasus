@@ -1,0 +1,46 @@
+{
+  "state": "answered",
+  "answer": "Percentual do valor total faturado correspondente a serviços profissionais em AIHs eletivas encerradas em 2023: 22,05%.",
+  "sql": "SELECT ROUND(100.0 * SUM(VAL_SP) / NULLIF(SUM(VAL_TOT), 0), 2) AS percentual_servicos_profissionais\nFROM internacao\nWHERE CAR_INT = 1\n  AND year(DT_SAIDA) = 2023",
+  "rows": [
+    [
+      22.05
+    ]
+  ],
+  "columns": [
+    "percentual_servicos_profissionais"
+  ],
+  "sql_seconds": 0.3657984579913318,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.456415041000582,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12910,
+        "completion_tokens": 326,
+        "total_tokens": 13236,
+        "prompt_tokens_details": {
+          "cached_tokens": 12508,
+          "cache_write_tokens": 399,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 66,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 5.094784165965393,
+  "system": "text-to-sql-chatbot",
+  "id": "NI12",
+  "question": "Entre as AIHs eletivas encerradas em 2023, que percentual do valor total faturado correspondeu a serviços profissionais? Divida a soma dos valores profissionais pela soma dos valores totais."
+}

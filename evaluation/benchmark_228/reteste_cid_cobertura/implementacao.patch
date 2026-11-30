@@ -1,0 +1,850 @@
+diff --git a/datasus/catalog.py b/datasus/catalog.py
+index c32577f..52f1faa 100644
+--- a/datasus/catalog.py
++++ b/datasus/catalog.py
+@@ -1,5 +1,5 @@
+ """Reviewed SQL expressions. No identifier or expression supplied by the model is SQL."""
+-from dataclasses import dataclass
++from dataclasses import dataclass, replace
+ 
+ AIH, PROC, SOC = "internacoes", "procedimentos", "indicadores"
+ BASE = {AIH: "internacao i", PROC: "internacao_procedimento p", SOC: "socioeconomico s"}
+@@ -14,6 +14,7 @@ class Item:
+     kind: str = "texto"
+     observed: str = ""
+     month_date: str = ""
++    presence_of: str = ""
+ 
+ 
+ def number(label, sql, *joins):
+@@ -24,14 +25,41 @@ def measure(label, sql, observed=""):
+     return Item(label, sql, observed=observed)
+ 
+ 
++# SIHRD9 uses the AIH bed classification here. The CNES reference has different codes.
++BED_SPECIALTIES = {
++    1: "Cirúrgico", 2: "Obstétrico", 3: "Clínico", 4: "Crônicos", 5: "Psiquiatria",
++    6: "Pneumologia sanitária", 7: "Pediátrico", 8: "Reabilitação", 9: "Leito dia / cirúrgico",
++    10: "Leito dia / AIDS", 11: "Leito dia / fibrose cística",
++    12: "Leito dia / intercorrência pós-transplante", 13: "Leito dia / geriatria",
++    14: "Leito dia / saúde mental", 17: "Não documentado", 87: "Saúde mental (longa permanência)",
++}
++BED_LABEL = ("CASE i.ESPEC " + " ".join(f"WHEN {code} THEN '{label}'" for code, label in BED_SPECIALTIES.items())
++             + " ELSE 'Código ' || cast(i.ESPEC as varchar) END")
++SECONDARY_CODES = ["i.DIAG_SECUN", *(f"i.DIAGSEC{n}" for n in range(1, 10))]
++HAS_SECONDARY = "(" + " OR ".join(f"coalesce(trim({col}), '') NOT IN ('', '0000')" for col in SECONDARY_CODES) + ")"
++
++
+ METRICS = {
+     AIH: {
+         "aihs": measure("Internações (AIHs)", "count(*)"),
+         "obitos": measure("AIHs com óbito", "CASE WHEN count(i.MORTE) > 0 THEN count(*) FILTER (WHERE i.MORTE) END", "i.MORTE"),
+         "mortalidade": measure("Óbitos por 100 AIHs com desfecho informado (%)", "100.0 * count(*) FILTER (WHERE i.MORTE) / nullif(count(i.MORTE), 0)", "i.MORTE"),
+         "media_dias": measure("Permanência média (dias)", "avg(i.DIAS_PERM)", "i.DIAS_PERM"),
++        "max_dias": measure("Maior permanência registrada por internação (dias)", "max(i.DIAS_PERM)", "i.DIAS_PERM"),
+         "total_dias": measure("Permanência total (dias)", "sum(i.DIAS_PERM)", "i.DIAS_PERM"),
+-        "valor_total": measure("Valor total das AIHs (R$)", "sum(i.VAL_TOT)", "i.VAL_TOT"),
++        "idade_media": measure("Idade média registrada (anos)", "avg(i.IDADE)", "i.IDADE"),
++        "idade_minima": measure("Menor idade registrada (anos)", "min(i.IDADE)", "i.IDADE"),
++        "idade_mediana": measure("Idade mediana registrada (anos)", "median(i.IDADE)", "i.IDADE"),
++        "percentual_aihs": measure("Percentual do total de AIHs no recorte (%)", "100.0 * count(*) / nullif(sum(count(*)) over (), 0)"),
++        "valor_maximo": measure("Maior valor nominal de uma AIH (R$)", "max(i.VAL_TOT)", "i.VAL_TOT"),
++        "valor_mediano": measure("Valor mediano das AIHs (R$)", "median(i.VAL_TOT)", "i.VAL_TOT"),
++        "profissional_maximo": measure("Maior valor de serviços profissionais por AIH (R$)", "max(i.VAL_SP)", "i.VAL_SP"),
++        "servico_hospitalar_medio": measure("Valor médio de serviços hospitalares por AIH com VAL_SH informado (R$)", "avg(i.VAL_SH)", "i.VAL_SH"),
++        "custo_dia_calendario": measure("Média dos valores por dia-calendário de cada AIH (R$)",
++                                        "avg(i.VAL_TOT / (date_diff('day', i.DT_INTER, i.DT_SAIDA) + 1)) FILTER (WHERE i.DT_SAIDA >= i.DT_INTER)",
++                                        "CASE WHEN i.DT_SAIDA >= i.DT_INTER THEN i.VAL_TOT END"),
++        "profissional_total": measure("Total de serviços profissionais (R$)", "cast(sum(cast(i.VAL_SP as decimal(18,2))) as double)", "i.VAL_SP"),
++        "valor_total": measure("Valor total das AIHs (R$)", "cast(sum(cast(i.VAL_TOT as decimal(18,2))) as double)", "i.VAL_TOT"),
+         "valor_medio": measure("Valor médio por AIH (R$)", "avg(i.VAL_TOT)", "i.VAL_TOT"),
+         "hospitais": measure("Estabelecimentos distintos com AIH", "count(distinct i.CNES)"),
+     },
+@@ -40,7 +68,14 @@ METRICS = {
+         "aihs_distintas": measure("AIHs distintas com procedimento", "count(distinct p.N_AIH)"),
+         "codigos_distintos": measure("Códigos de procedimento distintos", "count(distinct p.PROC_REA)"),
+     },
+-    SOC: {"registros": measure("Registros município-ano", "count(*)")},
++    SOC: {
++        "registros": measure("Registros município-ano", "count(*)"),
++        "maior_pib_per_capita": measure("Maior PIB per capita municipal observado (R$)", "max(s.VL_PIB_PERCAPITA)", "s.VL_PIB_PERCAPITA"),
++        "media_medicos_por_mil": measure("Média simples das taxas municipais de médicos por mil habitantes",
++                                         "avg(s.VL_MEDICOS_1000)", "s.VL_MEDICOS_1000"),
++        "maior_taxa_infantil": measure("Maior taxa municipal registrada de mortalidade infantil por mil nascidos vivos",
++                                       "max(s.VL_MORT_INFANTIL)", "s.VL_MORT_INFANTIL"),
++    },
+ }
+ for name, label, column in [
+     ("populacao", "População registrada (pessoas)", "QT_POPULACAO"),
+@@ -59,6 +94,29 @@ ADMISSION_FIELDS = {
+     "mes_saida": Item("Mês de saída (AAAA-MM)", "strftime(i.DT_SAIDA, '%Y-%m')", kind="mes", month_date="i.DT_SAIDA"),
+     "data_entrada": Item("Data de entrada", "i.DT_INTER", kind="data"),
+     "data_saida": Item("Data de saída", "i.DT_SAIDA", kind="data"),
++    "mes_civil_entrada": Item("Mês de entrada em qualquer ano (1–12)", "month(i.DT_INTER)", kind="mes_civil"),
++    "mes_civil_saida": Item("Mês de saída em qualquer ano (1–12)", "month(i.DT_SAIDA)", kind="mes_civil"),
++    "raca_identificada": Item("Preenchimento de raça/cor (sim/não)", "coalesce(rc.RACA_COR BETWEEN 1 AND 5, false)", ("raca",), "booleano"),
++    "categoria_cid": Item("Categoria do CID principal (uma letra e dois dígitos)", "upper(left(i.DIAG_PRINC, 3))", kind="categoria_cid"),
++    "diagnostico_nome": Item("Nome do diagnóstico principal para resolução no dicionário", "i.DIAG_PRINC", kind="nome_cid"),
++    "idade": number("Idade registrada em anos completos no SIHRD9", "i.IDADE"),
++    "faixa_idade": Item("Faixas contíguas de idade definidas por cortes_idade", "i.IDADE"),
++    "uti": Item("Internação com utilização de UTI", "(i.MARCA_UTI > 0)", kind="booleano"),
++    "hospital_sem_obito_na_base": Item("Estabelecimento sem qualquer óbito em todas as suas AIHs no arquivo",
++                                      "(i.CNES IS NOT NULL AND i.CNES NOT IN (SELECT CNES FROM internacao WHERE CNES IS NOT NULL AND MORTE))",
++                                      kind="booleano"),
++    "hospital_sem_uti_na_base": Item("Estabelecimento sem qualquer uso de UTI em todas as suas AIHs no arquivo",
++                                    "(i.CNES IS NOT NULL AND i.CNES NOT IN (SELECT CNES FROM internacao WHERE CNES IS NOT NULL AND MARCA_UTI > 0))",
++                                    kind="booleano"),
++    "fim_de_semana_entrada": Item("Entrada no sábado ou domingo", "(dayofweek(i.DT_INTER) IN (0, 6))", kind="booleano"),
++    "diagnostico_secundario_informado": Item("Há CID secundário registrado nos campos de qualquer período", HAS_SECONDARY, kind="booleano"),
++    "valor_informado": Item("Valor total da AIH informado", "(i.VAL_TOT IS NOT NULL)", kind="booleano", presence_of="i.VAL_TOT"),
++    "servico_hospitalar_informado": Item("Valor de serviços hospitalares (VAL_SH) informado", "(i.VAL_SH IS NOT NULL)", kind="booleano", presence_of="i.VAL_SH"),
++    "codigo_leito": number("Código da especialidade do leito na AIH", "i.ESPEC"),
++    "complexidade": Item("Complexidade assistencial", "cx.DESCRICAO", ("complexidade",)),
++    "contraceptivo": Item("Método contraceptivo registrado em CONTRACEP1", "ct.DESCRICAO", ("contraceptivo",)),
++    "vinculo_previdenciario": Item("Vínculo previdenciário informado no dicionário", "vp.DESCRICAO", ("vinculo",)),
++    "regiao_saude_res": Item("Região de saúde de residência", "mr.NO_REGIAO_SAUDE", ("res",)),
+     "dias": number("Dias de permanência", "i.DIAS_PERM"),
+     "uf_res": Item("UF de residência", "mr.SG_UF", ("res",)),
+     "municipio_res": Item("Município de residência", "mr.NO_MUNICIPIO", ("res",)),
+@@ -70,7 +128,7 @@ ADMISSION_FIELDS = {
+     "sexo": Item("Sexo", "sx.DESCRICAO", ("sexo",)),
+     "raca": Item("Raça/cor (dicionário)", "rc.DESCRICAO", ("raca",)),
+     "carater": Item("Caráter da internação", "ci.DESCRICAO", ("carater",)),
+-    "especialidade": Item("Especialidade", "es.DESCRICAO", ("especialidade",)),
++    "especialidade": Item("Especialidade do leito da AIH", BED_LABEL),
+     "cid_principal": Item("CID principal (código)", "i.DIAG_PRINC"),
+     "capitulo_cid": Item("Capítulo do diagnóstico principal", "cd.DS_CAPITULO", ("cid",)),
+     "obito_registrado": Item("Óbito na AIH", "i.MORTE", kind="booleano"),
+@@ -78,7 +136,7 @@ ADMISSION_FIELDS = {
+ FIELDS = {
+     AIH: ADMISSION_FIELDS,
+     PROC: {
+-        **{k: Item(v.label, v.sql, ("admissao", *v.joins), v.kind, month_date=v.month_date) for k, v in ADMISSION_FIELDS.items()},
++        **{k: replace(v, joins=("admissao", *v.joins)) for k, v in ADMISSION_FIELDS.items()},
+         "codigo_proc": Item("Código do procedimento", "p.PROC_REA"),
+         "procedimento": Item("Nome do procedimento", "pr.NOME_PROC", ("procedimento",)),
+     },
+@@ -90,18 +148,59 @@ FIELDS = {
+         "leitos_informados": number("Quantidade de leitos SUS no registro", "s.QT_LEITOS_SUS"),
+     },
+ }
++# Each entry is a separate reference population. Counts never join admissions.
++REGISTRIES = {
++    "cad_especialidade": ("especialidade", "especialidades do CNES", "ESPEC"),
++    "cad_nacionalidade": ("nacionalidade", "nacionalidades", "NACIONAL"),
++    "cad_raca": ("raca_cor", "categorias de raça/cor", "RACA_COR"),
++    "cad_vinculo": ("vincprev", "tipos de vínculo previdenciário", "VINCPREV"),
++    "cad_instrucao": ("instrucao", "níveis de instrução", "INSTRU"),
++    "cad_municipio": ("municipios", "municípios", "CO_MUNICIPIO_6D"),
++    "cad_hospital": ("hospital", "estabelecimentos hospitalares", "CNES"),
++    "cad_cid": ("cid", "códigos CID", "CID"),
++}
++for source, (table, label, code) in REGISTRIES.items():
++    BASE[source] = f"{table} d"
++    GRAIN[source] = f"registros do cadastro de {label}"
++    FIELDS[source] = {"codigo": Item("Código cadastral", f"cast(d.{code} as varchar)")}
++    METRICS[source] = {"cadastrados": measure(f"Total no cadastro de {label}", "count(*)")}
++    if source == "cad_cid":
++        FIELDS[source]["codigo"] = Item("Código CID cadastral", "d.CID", kind="codigo_cid")
++    if source not in {"cad_municipio", "cad_hospital"}:
++        FIELDS[source]["descricao"] = Item("Descrição cadastral", "d.DESCRICAO")
++        METRICS[source]["descricao_cadastral"] = measure("Descrição cadastrada", "min(d.DESCRICAO)")
++FIELDS["cad_municipio"].update(municipio=Item("Município", "d.NO_MUNICIPIO"), uf=Item("UF", "d.SG_UF"))
++FIELDS["cad_hospital"].update(municipio=Item("Município do estabelecimento", "mc.NO_MUNICIPIO", ("municipio_cadastro",)),
++                             uf=Item("UF do estabelecimento", "mc.SG_UF", ("municipio_cadastro",)))
++METRICS["cad_municipio"].update(
++    ufs_distintas=measure("UFs distintas no cadastro municipal", "count(distinct d.SG_UF)"),
++    latitude=measure("Latitude (graus)", "min(d.latitude)"),
++    longitude=measure("Longitude (graus)", "min(d.longitude)"),
++)
++LOOKUP_KEYS = {"descricao_cadastral": {"codigo"}, "latitude": {"codigo", "municipio"}, "longitude": {"codigo", "municipio"}}
++
+ JOINS = {
+     "admissao": "LEFT JOIN internacao i ON i.N_AIH = p.N_AIH",
+-    "res": "LEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = i.MUNIC_RES",
++    "res": "LEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END",
+     "hospital": "LEFT JOIN hospital h ON h.CNES = i.CNES",
+     "local": "LEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = h.MUNIC_MOV",
+     "sexo": "LEFT JOIN sexo sx ON sx.SEXO = i.SEXO",
+     "raca": "LEFT JOIN raca_cor rc ON rc.RACA_COR = i.RACA_COR",
+     "carater": "LEFT JOIN car_int ci ON ci.CAR_INT = i.CAR_INT",
+-    "especialidade": "LEFT JOIN especialidade es ON es.ESPEC = i.ESPEC",
++    "complexidade": "LEFT JOIN complexidade cx ON cx.COMPLEX = i.COMPLEX",
++    "contraceptivo": "LEFT JOIN contraceptivos ct ON ct.CONTRACEPTIVO = i.CONTRACEP1",
++    "vinculo": "LEFT JOIN vincprev vp ON vp.VINCPREV = i.VINCPREV",
+     "cid": "LEFT JOIN cid cd ON cd.CID = i.DIAG_PRINC",
+     "procedimento": "LEFT JOIN procedimentos pr ON pr.PROC_REA = p.PROC_REA",
+     "municipio": "LEFT JOIN municipios ms ON ms.CO_MUNICIPIO_6D = s.CO_MUNICIPIO_6D",
++    "municipio_cadastro": "LEFT JOIN municipios mc ON mc.CO_MUNICIPIO_6D = d.MUNIC_MOV",
++}
++
++SUPPLEMENTARY_JOINS = {
++    "cid_manuais": ("cid", "LEFT JOIN (SELECT CID, DS_CAPITULO FROM cid UNION ALL "
++                    "SELECT m.CID, m.DS_CAPITULO FROM cid_manuais m ANTI JOIN cid USING (CID)) cd ON cd.CID = i.DIAG_PRINC"),
++    "procedimentos_manuais": ("procedimento", "LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL "
++                              "SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA"),
+ }
+ 
+ 
+@@ -113,5 +212,6 @@ def vocabulary():
+         *(f"{k} mede {describe(v)}." for k, v in METRICS.items()),
+         f"internacoes agrupa/filtra por {describe(ADMISSION_FIELDS)}.",
+         "procedimentos aceita os mesmos campos e codigo_proc, procedimento.",
++        *(f"{k} agrupa/filtra por {describe(FIELDS[k])}." for k in REGISTRIES),
+         f"indicadores agrupa/filtra por {describe(FIELDS[SOC])}.",
+     ])
+diff --git a/datasus/cid10.py b/datasus/cid10.py
+index 207aaae..eb22ddf 100644
+--- a/datasus/cid10.py
++++ b/datasus/cid10.py
+@@ -2,6 +2,8 @@
+ import argparse
+ import csv
+ import hashlib
++import re
++import unicodedata
+ from io import BytesIO, TextIOWrapper
+ from pathlib import Path
+ from tempfile import NamedTemporaryFile
+@@ -30,6 +32,47 @@ class DiagnosisNames:
+         self.official = official
+         self.local = local
+ 
++        self.by_name = {}
++        for dictionary in (official, local):
++            for code, name in dictionary.items():
++                if name:
++                    self.by_name.setdefault(self.normalize(name), set()).add(code)
++        # Only attach synonyms to a diagnosis confirmed by its full dictionary title.
++        aliases = {"Acidente vascular cerebral, não especificado como hemorrágico ou isquêmico":
++                   ("acidente vascular cerebral inespecífico", "AVC inespecífico", "AVC não especificado")}
++        for name, synonyms in aliases.items():
++            for synonym in synonyms:
++                self.by_name.setdefault(self.normalize(synonym), set()).update(self.resolve(name))
++        self.max_words = {}
++        for name, codes in self.by_name.items():
++            words = name.split()
++            if words and codes:
++                self.max_words[words[0]] = max(len(words), self.max_words.get(words[0], 0))
++
++    @staticmethod
++    def normalize(name):
++        text = unicodedata.normalize("NFKD", name.casefold())
++        return " ".join(re.findall(r"[^\W_]+", "".join(c for c in text if not unicodedata.combining(c))))
++
++    def resolve(self, name):
++        return self.by_name.get(self.normalize(name), set())
++
++    def mentions(self, question):
++        """Find the longest exact dictionary phrase at each word boundary."""
++        words = self.normalize(question).split()
++        matches = {}
++        start = 0
++        while start < len(words):
++            end = min(len(words), start + self.max_words.get(words[start], 0))
++            while end > start:
++                phrase = " ".join(words[start:end])
++                if codes := self.by_name.get(phrase):
++                    matches[phrase] = sorted(codes)
++                    break
++                end -= 1
++            start = max(start + 1, end)
++        return matches
++
+     def lookup(self, code):
+         key = str(code or "").upper().replace(".", "").strip()
+         if name := self.official.get(key):
+diff --git a/datasus/clarification.py b/datasus/clarification.py
+index f33d851..133265d 100644
+--- a/datasus/clarification.py
++++ b/datasus/clarification.py
+@@ -54,6 +54,20 @@ class PlaceChoice:
+ GEO_FIELDS = {"uf_res", "municipio_res", "codigo_res", "uf_hosp", "municipio_hosp"}
+ 
+ 
++def detail_state_count(plan, question, display_rows):
++    """A grouped AIH count can answer both readings of a total over named states."""
++    if plan.fonte != "internacoes" or plan.medidas != ["aihs"] or plan.grupos or plan.top:
++        return plan
++    selections = [f for f in plan.filtros if f.campo in {"uf_res", "uf_hosp"}
++                  and f.op == "em" and len(set(f.valores)) > 1]
++    if len(selections) != 1 or len(set(selections[0].valores)) > display_rows:
++        return plan
++    combined = r"\b(junt[oa]s|somad[oa]s|em conjunto|total (?:combinado|conjunto|geral)|(?:so|apenas|somente) (?:o )?total|(?:um )?unico (?:valor|numero|total)|sem (?:separar|discriminar|detalhar|desagregar))\b"
++    if re.search(combined, normalized(question)):
++        return plan
++    return plan.model_copy(update={"grupos": [selections[0].campo]})
++
++
+ def scope_from(plan):
+     return {"fonte": plan.fonte, "medidas": plan.medidas,
+             "filtros": [f.model_dump() for f in plan.filtros if f.campo in GEO_FIELDS]}
+diff --git a/datasus/database.py b/datasus/database.py
+index 6c13f74..e3ac738 100644
+--- a/datasus/database.py
++++ b/datasus/database.py
+@@ -1,12 +1,15 @@
+ from contextlib import closing
+ from dataclasses import dataclass
++from functools import cached_property
++import re
+ from threading import Timer
+ import unicodedata
+ 
+ import duckdb
+ 
+ from . import cid10
+-from .plan import InvalidPlan, Plan, compile_plan
++from .catalog import BED_SPECIALTIES, SUPPLEMENTARY_JOINS
++from .plan import Filter, InvalidPlan, Plan, compile_plan
+ 
+ 
+ @dataclass
+@@ -42,6 +45,7 @@ class Database:
+         })
+         try:
+             with closing(self.root.cursor()) as c:
++                self.supplementary_tables = {row[0] for row in c.execute("SHOW TABLES").fetchall()} & SUPPLEMENTARY_JOINS.keys()
+                 self.diagnoses = cid10.load(c)
+                 self.periods = {}
+                 for key, sql in {
+@@ -66,7 +70,20 @@ class Database:
+     def close(self):
+         self.root.close()
+ 
++    @cached_property
++    def age_profile_supported(self):
++        # Raw SIH files can encode days/months directly. Check the normalized extract contract.
++        bounds = {0: (0, 0), 2: (0, 1), 3: (0, 1), 4: (0, 99), 5: (100, 150)}
++        with closing(self.root.cursor()) as cursor:
++            profile = cursor.execute("SELECT COD_IDADE, min(IDADE), max(IDADE) FROM internacao "
++                                     "WHERE IDADE IS NOT NULL GROUP BY COD_IDADE").fetchall()
++        return bool(profile) and all(code in bounds and low >= bounds[code][0] and high <= bounds[code][1]
++                                     for code, low, high in profile)
++
+     def check_scope(self, p):
++        fields = {*p.grupos, *p.medidas, *(f.campo for f in p.filtros)}
++        if fields & {"idade", "idade_media", "idade_minima", "idade_mediana", "faixa_idade"} and not self.age_profile_supported:
++            raise ScopeIssue("insuficiente", "O perfil de idade deste arquivo não confirma o registro em anos completos.")
+         for f in p.filtros:
+             if f.campo in {"municipio_res", "municipio_hosp", "municipio"} and f.op in ("igual", "em"):
+                 uf_field = {"municipio_res": "uf_res", "municipio_hosp": "uf_hosp", "municipio": "uf"}[f.campo]
+@@ -92,8 +109,45 @@ class Database:
+             if not candidates:
+                 raise ScopeIssue("fora", f"O recorte solicitado está fora dos anos disponíveis para {key}. Anos com registros: {', '.join(map(str, available))}.")
+ 
++    def resolve_filters(self, plan):
++        filters = []
++        for f in plan.filtros:
++            if f.campo == "capitulo_cid" and f.op == "igual" and len(f.valores) == 1 and re.fullmatch("[a-zA-Z]", f.valores[0]):
++                tables = ["cid"] + (["cid_manuais"] if "cid_manuais" in self.supplementary_tables else [])
++                labels_sql = " UNION ".join(f"SELECT DS_CAPITULO FROM {t} WHERE starts_with(CID, ?) AND DS_CAPITULO IS NOT NULL" for t in tables)
++                with closing(self.root.cursor()) as cur:
++                    labels = [v[0] for v in cur.execute(labels_sql, [f.valores[0].upper()] * len(tables)).fetchall()]
++                if len(labels) != 1:
++                    raise ScopeIssue("esclarecer", "Qual o título do capítulo CID? A letra informada não identifica um capítulo único no cadastro.")
++                f = f.model_copy(update={"valores": labels})
++            if f.campo == "especialidade" and f.op in {"igual", "em"}:
++                values = [v.strip() for v in f.valores]
++                if all(v.isascii() and v.isdigit() for v in values):
++                    f = Filter(campo="codigo_leito", op=f.op, valores=values)
++                else:
++                    labels = [BED_SPECIALTIES.get(int(v), f"Código {v}") if re.fullmatch(r"[0-9]{1,3}", v) else v
++                              for v in values]
++                    f = f.model_copy(update={"valores": labels})
++            if f.campo == "cid_principal" and f.op in {"igual", "em", "prefixo"}:
++                values = [v.strip().upper() for v in f.valores]
++                f = f.model_copy(update={"valores": [v.replace(".", "") if re.fullmatch(r"[A-Z][0-9]{2}\.[0-9A-Z]", v)
++                                                    else v for v in values]})
++            if f.campo != "diagnostico_nome":
++                filters.append(f)
++                continue
++            if f.op != "igual" or len(f.valores) != 1:
++                raise InvalidPlan("A busca por nome de diagnóstico requer um termo exato.")
++            codes = self.diagnoses.resolve(f.valores[0])
++            if len(codes) != 1:
++                raise ScopeIssue("esclarecer", "Qual é o código CID-10? O termo não identifica um único diagnóstico no dicionário.")
++            code, = codes
++            filters.append(Filter(campo="categoria_cid" if len(code) == 3 else "cid_principal",
++                                  op="igual", valores=[code]))
++        return plan.model_copy(update={"filtros": filters})
++
+     def execute(self, plan: Plan):
+-        sql, args = compile_plan(plan, self.settings.display_rows)
++        plan = self.resolve_filters(plan)
++        sql, args = compile_plan(plan, self.settings.display_rows, self.supplementary_tables)
+         self.check_scope(plan)
+         with closing(self.root.cursor()) as c:
+             validate_read(c, sql)
+diff --git a/datasus/plan.py b/datasus/plan.py
+index 442730a..794f425 100644
+--- a/datasus/plan.py
++++ b/datasus/plan.py
+@@ -1,10 +1,12 @@
++import re
+ from calendar import monthrange
++from dataclasses import replace
+ from datetime import date
+ from typing import Literal
+ 
+-from pydantic import BaseModel, ConfigDict
++from pydantic import BaseModel, ConfigDict, Field
+ 
+-from .catalog import BASE, FIELDS, JOINS, METRICS, SOC
++from .catalog import BASE, FIELDS, JOINS, LOOKUP_KEYS, METRICS, SOC, SUPPLEMENTARY_JOINS
+ 
+ 
+ class StrictModel(BaseModel):
+@@ -13,7 +15,7 @@ class StrictModel(BaseModel):
+ 
+ class Filter(StrictModel):
+     campo: str
+-    op: Literal["igual", "em", "min", "max", "prefixo", "nulo", "presente"]
++    op: Literal["igual", "em", "min", "max", "prefixo", "nulo", "presente", "fora_intervalo"]
+     valores: list[str]
+ 
+ 
+@@ -28,6 +30,11 @@ class Plan(StrictModel):
+     decrescente: bool
+     top: int
+     mudanca_de_local: str = ""
++    cortes_idade: list[int] = Field(default_factory=list)
++    minimo_aihs: int = 0
++    top_por: list[str] = Field(default_factory=list)
++    percentual_por: list[str] = Field(default_factory=list)
++    incluir_empates: bool = False
+ 
+ 
+ def planner_schema():
+@@ -35,13 +42,16 @@ def planner_schema():
+     schema = Plan.model_json_schema()
+     props = schema["properties"]
+     # Required in OpenAI strict mode; old saved plans still parse with the empty default.
+-    props["mudanca_de_local"].pop("default", None)
++    for prop in props.values():
++        prop.pop("default", None)
+     schema["required"] = list(props)
+     measures = sorted(set().union(*METRICS.values()))
+     dimensions = sorted(set().union(*FIELDS.values()))
+     props["fonte"]["enum"] = ["", *BASE]
+     props["medidas"]["items"]["enum"] = measures
+     props["grupos"]["items"]["enum"] = dimensions
++    props["top_por"]["items"]["enum"] = dimensions
++    props["percentual_por"]["items"]["enum"] = dimensions
+     schema["$defs"]["Filter"]["properties"]["campo"]["enum"] = dimensions
+     props["ordenar"]["enum"] = ["", *sorted(set(measures) | set(dimensions))]
+     return schema
+@@ -51,10 +61,33 @@ class InvalidPlan(ValueError):
+     pass
+ 
+ 
++GROUP_IDENTITIES = {"municipio": "uf", "municipio_res": "uf_res", "municipio_hosp": "uf_hosp",
++                    "hospital": "cnes", "procedimento": "codigo_proc"}
++
++
++def missing_group_identities(plan):
++    fixed = {f.campo for f in plan.filtros if f.op in ("igual", "em") and len(f.valores) == 1}
++    return [identity for name, identity in GROUP_IDENTITIES.items()
++            if name in plan.grupos and identity not in plan.grupos and identity not in fixed]
++
++
+ def typed_value(raw, kind):
+     if not raw or len(raw) > 120:
+         raise InvalidPlan("Valor de filtro vazio ou longo.")
+     try:
++        if kind == "codigo_cid":
++            if not re.fullmatch(r"[A-Z][0-9]{2}(?:\.?[0-9A-Z])?", raw.upper()):
++                raise ValueError
++            return raw.upper().replace(".", "")
++        if kind == "categoria_cid":
++            if not re.fullmatch(r"[A-Z][0-9]{2}", raw.upper()):
++                raise ValueError
++            return raw.upper()
++        if kind == "mes_civil":
++            month = int(raw)
++            if not 1 <= month <= 12:
++                raise ValueError
++            return month
+         if kind == "inteiro":
+             value = int(raw)
+             if abs(value) >= 2**63:
+@@ -76,7 +109,14 @@ def predicate(f, item):
+     if f.op in ("nulo", "presente"):
+         if f.valores:
+             raise InvalidPlan("Teste de nulos espera lista vazia.")
+-        return expr + (" IS NULL" if f.op == "nulo" else " IS NOT NULL"), []
++        return (item.presence_of or expr) + (" IS NULL" if f.op == "nulo" else " IS NOT NULL"), []
++    if f.op == "fora_intervalo":
++        if f.campo not in {"ano", "ano_entrada", "ano_saida"} or len(f.valores) != 2:
++            raise InvalidPlan("Fora do intervalo requer dois anos inclusivos em ordem.")
++        start, end = (typed_value(v, item.kind) for v in f.valores)
++        if start > end:
++            raise InvalidPlan("O ano inicial deve preceder o final.")
++        return f"{expr} NOT BETWEEN ? AND ?", [start, end]
+     if not 1 <= len(f.valores) <= (30 if f.op == "em" else 1):
+         raise InvalidPlan("Quantidade de valores incompatível com o operador.")
+     values = [typed_value(v, item.kind) for v in f.valores]
+@@ -107,10 +147,20 @@ def predicate(f, item):
+     return f"{expr} {operator} {param}", values
+ 
+ 
+-def compile_plan(plan: Plan, display_rows: int):
++def compile_plan(plan: Plan, display_rows: int, supplementary_tables=()):
+     if plan.acao != "consultar" or plan.fonte not in BASE:
+         raise InvalidPlan("Selecione uma fonte analítica.")
+     fields, metrics = FIELDS[plan.fonte], METRICS[plan.fonte]
++    cuts = plan.cortes_idade
++    if cuts or "faixa_idade" in plan.grupos or any(f.campo == "faixa_idade" for f in plan.filtros):
++        if ("faixa_idade" not in fields or not 1 <= len(cuts) <= 20 or cuts != sorted(set(cuts))
++                or cuts[0] < 1 or cuts[-1] > 150 or "faixa_idade" not in plan.grupos):
++            raise InvalidPlan("Faixas de idade exigem agrupamento e cortes crescentes de 1 a 150 anos.")
++        expr = "CASE WHEN i.IDADE IS NULL THEN NULL "
++        for start, end in zip([0, *cuts], cuts):
++            expr += f"WHEN i.IDADE < {end} THEN '{start}–{end-1}' "
++        expr += f"ELSE '{cuts[-1]}+' END"
++        fields = {**fields, "faixa_idade": replace(fields["faixa_idade"], sql=expr)}
+     selected = plan.grupos + plan.medidas
+     if not (1 <= len(plan.medidas) <= 5 and len(plan.grupos) <= 4 and len(plan.filtros) <= 12):
+         raise InvalidPlan("Número de campos fora dos limites.")
+@@ -118,20 +168,34 @@ def compile_plan(plan: Plan, display_rows: int):
+         raise InvalidPlan("Remova a repetição de campos selecionados.")
+     if any(k not in metrics for k in plan.medidas):
+         raise InvalidPlan(f"Medidas permitidas para {plan.fonte}: {', '.join(metrics)}.")
++    for key in set(plan.medidas) & LOOKUP_KEYS.keys():
++        if plan.grupos or not any(f.campo in LOOKUP_KEYS[key] and f.op == "igual" for f in plan.filtros):
++            raise InvalidPlan("A consulta de atributo cadastral requer uma chave exata e nenhum grupo.")
++    if "diagnostico_nome" in plan.grupos or any(f.campo == "diagnostico_nome" for f in plan.filtros):
++        raise InvalidPlan("Resolva o nome do diagnóstico antes de compilar.")
+     fields_used = plan.grupos + [f.campo for f in plan.filtros]
+     if any(k not in fields for k in fields_used):
+         raise InvalidPlan("Dimensão ou filtro incompatível com a fonte.")
++    if plan.percentual_por:
++        if "percentual_aihs" not in plan.medidas or not set(plan.percentual_por) < set(plan.grupos):
++            raise InvalidPlan("O denominador por partição requer percentual_aihs e um subconjunto dos grupos.")
++        partition = ", ".join(fields[k].sql for k in plan.percentual_por)
++        metrics = {**metrics, "percentual_aihs": replace(metrics["percentual_aihs"],
++                   sql=f"100.0 * count(*) / nullif(sum(count(*)) over (partition by {partition}), 0)")}
+     if not 0 <= plan.top <= 500 or (plan.ordenar and plan.ordenar not in selected):
+         raise InvalidPlan("Ordenação ou quantidade solicitada inválida.")
+     if plan.top and (not plan.grupos or not plan.ordenar):
+         raise InvalidPlan("Ranking requer grupos e ordenação explícita.")
+-    for name, identity in (("municipio","uf"), ("municipio_res","uf_res"), ("municipio_hosp","uf_hosp"),
+-                           ("hospital","cnes"), ("procedimento","codigo_proc")):
+-        if name in plan.grupos and identity not in plan.grupos:
+-            fixed = any(f.campo == identity and f.op in ("igual","em") and len(f.valores) == 1 for f in plan.filtros)
+-            if not fixed:
+-                raise InvalidPlan(f"Para distinguir homônimos, agrupe {name} também por {identity}.")
+-    if plan.fonte == SOC and set(plan.medidas) != {"registros"}:
++    if plan.top_por and (len(set(plan.top_por)) != len(plan.top_por) or not set(plan.top_por) < set(plan.grupos)):
++        raise InvalidPlan("Um ranking por grupo requer partições e uma dimensão adicional a classificar.")
++    window_rank = bool(plan.top_por or plan.incluir_empates)
++    if window_rank and (not plan.top or plan.ordenar not in plan.medidas):
++        raise InvalidPlan("Rankings por partição ou com empates requerem top e uma medida de ordenação.")
++    if plan.minimo_aihs and (plan.fonte != "internacoes" or not plan.grupos or not 1 <= plan.minimo_aihs < 2**63):
++        raise InvalidPlan("O mínimo de AIHs se aplica por grupo na fonte de internações.")
++    if identities := missing_group_identities(plan):
++        raise InvalidPlan(f"Para distinguir homônimos, agrupe também por {', '.join(identities)}.")
++    if plan.fonte == SOC and set(plan.medidas) - {"registros", "maior_pib_per_capita"}:
+         single_year = any(f.campo == "ano" and f.op in ("igual","em") and len(f.valores) == 1 for f in plan.filtros)
+         if not single_year and "ano" not in plan.grupos:
+             raise InvalidPlan("Indicadores requerem um ano específico ou agrupamento por ano.")
+@@ -143,7 +207,8 @@ def compile_plan(plan: Plan, display_rows: int):
+             expressions.append(f"count({col}) AS _validos_{k}")
+     joins = {j for k in fields_used for j in fields[k].joins}
+     lines = ["SELECT " + ", ".join(expressions), "FROM " + BASE[plan.fonte]]
+-    lines.extend(sql for key, sql in JOINS.items() if key in joins)
++    available_joins = {**JOINS, **dict(SUPPLEMENTARY_JOINS[t] for t in supplementary_tables)}
++    lines.extend(sql for key, sql in available_joins.items() if key in joins)
+     conditions, args = [], []
+     for f in plan.filtros:
+         condition, values = predicate(f, fields[f.campo])
+@@ -153,11 +218,22 @@ def compile_plan(plan: Plan, display_rows: int):
+         lines.append("WHERE " + " AND ".join(conditions))
+     if plan.grupos:
+         lines.append("GROUP BY " + ", ".join(str(i + 1) for i in range(len(plan.grupos))))
++        if plan.minimo_aihs:
++            lines.append("HAVING count(*) >= ?")
++            args.append(plan.minimo_aihs)
+         order = []
+         if plan.ordenar:
+             direction = "DESC" if plan.decrescente else "ASC"
+             order.append(f"{plan.ordenar} {direction} NULLS LAST")
+         order.extend(f"{k} ASC NULLS LAST" for k in plan.grupos if k != plan.ordenar)
+-        lines.append("ORDER BY " + ", ".join(order))
+-    lines.append(f"LIMIT {min(plan.top or display_rows + 1, display_rows + 1)}")
++        if window_rank:
++            lines = ["SELECT * FROM (", *lines, ") AS grupos"]
++            partition = "PARTITION BY " + ", ".join(plan.top_por) + " " if plan.top_por else ""
++            rank_order = order[:1] if plan.incluir_empates else order
++            func = "rank" if plan.incluir_empates else "row_number"
++            lines.append(f"QUALIFY {func}() OVER ({partition}ORDER BY {', '.join(rank_order)}) <= ?")
++            args.append(plan.top)
++        lines.append("ORDER BY " + ", ".join([*plan.top_por, *order]))
++    limit = display_rows + 1 if window_rank else min(plan.top or display_rows + 1, display_rows + 1)
++    lines.append(f"LIMIT {limit}")
+     return "\n".join(lines), args
+diff --git a/datasus/planner.py b/datasus/planner.py
+index 0a98a79..d2859bd 100644
+--- a/datasus/planner.py
++++ b/datasus/planner.py
+@@ -1,10 +1,12 @@
+ import json
++import re
+ from datetime import datetime
+ from zoneinfo import ZoneInfo
+ 
+ from openai import OpenAI
+ 
+ from .catalog import vocabulary
++from .database import normalized
+ from .plan import Plan, planner_schema
+ 
+ RULES = """Interprete perguntas analíticas em português sobre o extrato local do DATASUS.
+@@ -38,10 +40,30 @@ use vinculos. Em rankings de diagnósticos específicos, agrupe por cid_principa
+ acrescenta os nomes após a consulta. Use capitulo_cid quando pedirem capítulos. Um ranking de
+ diagnósticos mais frequentes em mortes é descritivo: conte obitos por diagnóstico principal.
+ Respeite perguntas sobre taxa ou causalidade. Ao continuar o mesmo recorte conserve local e sexo.
+-Para filtrar por CID, use código fornecido ou capítulo literal; não invente códigos nem agrupamentos. Idade simples não tem unidade uniforme e não está no catálogo.
++Perguntas sobre cadastros, tabelas de referência, descrições de códigos e coordenadas municipais usam cad_*.
++Conte cadastrados na dimensão pertinente. Para UFs distintas use cad_municipio/ufs_distintas.
++Para atributos pontuais use descricao_cadastral por codigo ou latitude/longitude por municipio ou codigo.
++Municípios e seus cadastros têm geografia própria; esclarecer_local só se aplica a recortes de AIHs.
++Copie o nome de município fornecido; nunca suponha a UF de um município quando não foi citada.
++Para filtrar por CID use o código fornecido, ou filtre diagnostico_nome igual ao termo literal para busca no dicionário.
++Não atribua códigos com base em memória. Intervalos de categorias CID usam min e max inclusivos em categoria_cid.
++Raça/cor tem duas dimensões. Para discriminar categorias de raça/cor, agrupe por raca.
++Quando forem pedidas as categorias identificadas, mantenha grupos=[raca] (e outras dimensões pedidas)
++e filtre raca_identificada igual true. Para um total escalar de registros identificados basta o filtro.
++Agrupe pelo booleano raca_identificada apenas para comparar preenchidos com não preenchidos.
++Taxa de mortalidade por característica da internação usa mortalidade hospitalar salvo referência a uma população externa.
++Um mês civil sem ano se aplica a todos os anos (mes_civil_entrada/saida). Anos fora de um período inclusivo usam
++fora_intervalo com dois limites. Não descarte as observações anteriores ao início nem as posteriores ao fim.
++Neste extrato SIHRD9, idade é a idade registrada em anos completos. Use limites inclusivos para filtros
++de idade. Especialidade nas internações é a do leito na AIH; obstétrico é o código 2. O cadastro CNES
++tem classificação própria. Para distribuição percentual do recorte inteiro, agrupe pela categoria e use
++percentual_aihs. Se faltar registro e a pergunta pedir somente informados, filtre a descrição por presente.
+ Os indicadores municipais têm lacunas de anos e de valores. Se for preciso um ano para um
+ estoque (população, leitos, equipe), pergunte ou agrupe por ano se for uma série.
+-Comparação lado a lado: agrupe pelo campo comparado e use 'em' para a seleção. Pedidos de diferença
++Para contagens em várias UFs nomeadas, filtre as siglas com 'em' e apresente uma linha por UF,
++usando a mesma dimensão geográfica do filtro. Isso também atende a "total" em várias UFs.
++Se pedirem explicitamente um único valor conjunto, ou usarem as UFs como recorte para outra análise,
++preserve a granularidade pedida. Comparação lado a lado: agrupe pelo campo comparado e use 'em' para a seleção. Pedidos de diferença
+ aritmética, crescimento relativo e junção de populações incompatíveis excedem este catálogo.
+ Retorne plano completo. Siga o último turno; reutilize contexto para continuação ou esclarecimento.
+ Se um local foi confirmado na conversa, trocar agrupamentos na mesma medida mantém o recorte.
+@@ -56,6 +78,14 @@ datas AAAA-MM-DD. nulo/presente testam SQL NULL e exigem valores vazios. Quando
+ pedida não tem descrição no dicionário use filtro nulo na dimensão de descrição.
+ Em ranking escolha campo ordenar, decrescente e quantidade top; se não há ranking use top 0.
+ Se pedirem todos os grupos deixe o limite de exibição para o sistema. Não use SQL livre.
++Para faixas contíguas desde zero, grupo faixa_idade e cortes_idade com o primeiro ano de cada faixa após a inicial.
++Para top K dentro de cada grupo, inclua a dimensão de partição em grupos e em top_por. Um pedido explícito
++de todos os empatados usa incluir_empates. minimo_aihs é o volume mínimo inclusivo por grupo após filtros
++(mais de N significa N+1). Sem essas operações use listas vazias, zero e false.
++Para distribuição dentro de cada período ou categoria, use percentual_por com as dimensões do denominador.
++Os municípios de residência do DF são identificados como Brasília, inclusive suas regiões administrativas.
++O caráter da internação usa os rótulos Eletivo e Urgência. Doenças do aparelho respiratório correspondem ao
++capítulo J da CID-10. Respeite recortes mais específicos fornecidos pelo usuário.
+ """
+ 
+ 
+@@ -75,10 +105,28 @@ class Planner:
+         calendar_context = (f"Data de referência da aplicação: {today.isoformat()} (Brasília). "
+                             f'Hoje, "últimos 5 anos" corresponde a {today.year - 4} a {today.year}.')
+         content = {"pergunta": question, "historico": history}
++        instructions = self.instructions
++        wording = normalized(question)
++        if "procedimento" in wording and re.search(r"\b(?:sem (?:o )?codigo|codigo (?:ausente|nulo|nao informado))\b", wording):
++            instructions += ("\nAusência do código do procedimento realizado é representada por "
++                             "codigo_proc com op=nulo e valores=[]. Contagens de registros usam vinculos. "
++                             "A falta de descrição é um critério distinto e só é relevante quando solicitada.")
++        if "hospita" in wording and re.search(r"\b(?:nunca|nenhum[a]?|sem)\b", wording):
++            instructions += ("\nPara ausência de evento em TODAS as internações de um estabelecimento "
++                             "na base inteira, use hospital_sem_obito_na_base ou hospital_sem_uti_na_base. "
++                             "Filtrar o desfecho de uma AIH individual não verifica o histórico do hospital. "
++                             "Se a ausência for restrita a um período, preserve o período pedido.")
++        if correction and "dicionario_cid" in correction:
++            content["dicionario_cid"] = correction["dicionario_cid"]
++            correction = {key: value for key, value in correction.items() if key != "dicionario_cid"}
++            instructions += ("\nO dicionário local já verificou os termos listados em dicionario_cid. "
++                             "Para um diagnóstico solicitado com correspondência única, use diagnostico_nome "
++                             "igual ao termo identificado. Preserve qualificadores, negações e todos os demais "
++                             "recortes pedidos. Se houver vários códigos possíveis, esclareça a ambiguidade.")
+         if correction:
+             content["revisar"] = correction
+         response = self.client.responses.create(
+-            model=self.model, store=False, instructions=f"{self.instructions}\n{calendar_context}",
++            model=self.model, store=False, instructions=f"{instructions}\n{calendar_context}",
+             input=json.dumps(content, ensure_ascii=False),
+             text={"format": self.format},
+         )
+diff --git a/datasus/render.py b/datasus/render.py
+index aa13be6..a9c21e5 100644
+--- a/datasus/render.py
++++ b/datasus/render.py
+@@ -1,10 +1,18 @@
+-from .catalog import FIELDS, GRAIN, METRICS, SOC
++from .catalog import FIELDS, GRAIN, LOOKUP_KEYS, METRICS, REGISTRIES, SOC
+ 
+-OPS = {"igual": "=", "em": "em", "min": "≥", "max": "≤", "prefixo": "começa por",
++OPS = {"fora_intervalo": "fora do intervalo inclusivo", "igual": "=", "em": "em", "min": "≥", "max": "≤", "prefixo": "começa por",
+        "nulo": "sem informação", "presente": "com informação"}
+ 
++HOSPITAL_EVENTS = {
++    "obito_registrado": ("com pelo menos uma internação sem óbito no recorte", "com pelo menos um óbito registrado no recorte"),
++    "uti": ("com pelo menos uma internação sem UTI no recorte", "com pelo menos uma internação com UTI no recorte"),
++    "hospital_sem_obito_na_base": ("com pelo menos um óbito registrado na base", "sem nenhum óbito registrado na base"),
++    "hospital_sem_uti_na_base": ("com pelo menos uma internação com UTI na base", "sem nenhuma internação com UTI na base"),
++}
+ 
+ def display(value, key=""):
++    if key in {"latitude", "longitude"} and value is not None:
++        return str(value).replace(".", ",")
+     if key in {"ano", "ano_entrada", "ano_saida", "codigo_municipio", "codigo_res"} and value is not None:
+         return str(value)
+     if value is None:
+@@ -21,6 +29,11 @@ def render(p, r, periods, diagnoses):
+     keys = p.grupos + p.medidas
+     data = [dict(zip(r.columns, row)) for row in r.rows]
+     labels = [items[k].label for k in keys]
++    if p.medidas == ["hospitais"] and not p.grupos:
++        events = [HOSPITAL_EVENTS[f.campo][f.valores[0].lower() == "true"] for f in p.filtros
++                  if f.campo in HOSPITAL_EVENTS and f.op in {"igual", "em"} and len(f.valores) == 1]
++        if events:
++            labels = ["Hospitais distintos " + " e ".join(events)]
+     values = [[row[k] for k in keys] for row in data]
+     cid_names = {}
+ 
+@@ -43,7 +56,7 @@ def render(p, r, periods, diagnoses):
+ 
+     time_fields = set(p.grupos) | {f.campo for f in p.filtros}
+     references = [ref for ref in ("entrada", "saida") if any(k.endswith("_" + ref) for k in time_fields)]
+-    if not references:
++    if not references and p.fonte not in REGISTRIES:
+         references = ["indicador" if p.fonte == SOC else "entrada"]
+     context = [f"Unidade de análise: {GRAIN[p.fonte]}."]
+     for ref in references:
+@@ -63,6 +76,12 @@ def render(p, r, periods, diagnoses):
+     context.extend(filters)
+     if p.top:
+         context.append(f"Ranking solicitado: {p.top} grupos por {items[p.ordenar].label}.")
++        if p.top_por:
++            context.append("Ranking separado por " + ", ".join(items[k].label for k in p.top_por) + ".")
++        if p.incluir_empates:
++            context.append("Empates no limite do ranking estão incluídos.")
++    if p.minimo_aihs:
++        context.append(f"Cada grupo deve ter pelo menos {p.minimo_aihs} AIHs.")
+     if p.fonte == "procedimentos" and p.grupos and "aihs_distintas" in p.medidas:
+         context.append("Uma AIH pode aparecer em mais de um grupo de procedimentos.")
+     if "cid_principal" in p.grupos and "obitos" in p.medidas:
+@@ -77,9 +96,15 @@ def render(p, r, periods, diagnoses):
+                "sql": r.sql, "parametros": r.parameters}
+     if cid_names:
+         preview["diagnosticos"] = cid_names
+-    if not data or not any(row["_base"] for row in data):
++    if set(p.medidas) & LOOKUP_KEYS.keys() and data and data[0]["_base"] > 1:
++        return "esclarecer", "A chave corresponde a vários registros. Especifique o código cadastral.", context, None
++    registry_count = p.fonte in REGISTRIES and set(p.medidas) <= {"cadastrados", "ufs_distintas"}
++    if not data or (not registry_count and not any(row["_base"] for row in data)):
+         preview["linhas"] = []
+-        return "sem_registros", "Nenhum registro corresponde aos filtros utilizados.", context, preview
++        answer = "Nenhum registro corresponde aos filtros utilizados."
++        if not p.grupos and set(p.medidas) <= {"aihs", "hospitais", "vinculos", "aihs_distintas", "codigos_distintos", "registros"}:
++            answer += " " + " ".join(f"{label}: 0." for label in labels)
++        return "sem_registros", answer, context, preview
+ 
+     for key in p.medidas:
+         support = "_validos_" + key
+@@ -92,20 +117,29 @@ def render(p, r, periods, diagnoses):
+     if all(all(row[len(p.grupos) + i] is None for i in range(len(p.medidas))) for row in values):
+         return "insuficiente", "Há registros para este recorte, mas falta o valor necessário para calcular o indicador.", context, preview
+     if not p.grupos:
+-        answer = "\n".join(f"{label}: {display(v)}." for label, v in zip(labels, values[0]))
++        answer = "\n".join(f"{label}: {display(v, key)}." for label, v, key in zip(labels, values[0], keys))
+     else:
+         lines = []
+-        for row in values[:5]:
++        for row, record in zip(values, data):
+             parts = []
+             for key, value in zip(p.grupos, row):
+                 formatted = with_name(value) if key == "cid_principal" else display(value, key)
+                 parts.append(f"{items[key].label}: {formatted}")
+             group = " · ".join(parts)
+             measures = ", ".join(f"{items[k].label}: {display(v)}" for k, v in zip(p.medidas, row[len(p.grupos):]))
++            if p.medidas == ["percentual_aihs"]:
++                measures += f" ({display(record['_base'])} AIHs)"
+             lines.append(f"{group} — {measures}.")
++        if (len(p.grupos) == 1 and p.medidas == ["aihs"]
++                and not p.top and not r.truncated
++                and any(f.campo == p.grupos[0] and f.op == "em" and len(set(f.valores)) > 1 for f in p.filtros)):
++            total = sum(row["aihs"] for row in data)
++            group_label = "das UFs selecionadas" if p.grupos[0] in {"uf_res", "uf_hosp"} else "dos grupos selecionados"
++            lines.append(f"Total {group_label}: {display(total)} internações.")
+         answer = "\n".join(lines)
+-        if len(values) > 5:
+-            answer += "\nOs demais grupos exibidos estão nos detalhes da consulta."
++
+     if r.truncated:
+-        context.append(f"Exibição limitada a {len(values)} grupos após agregação e ordenação.")
++        limit_message = f"Exibição limitada a {len(values)} grupos após agregação e ordenação."
++        context.append(limit_message)
++        answer += "\n" + limit_message
+     return "respondido", answer, context, preview
+diff --git a/datasus/service.py b/datasus/service.py
+index 35bbd0d..679de9a 100644
+--- a/datasus/service.py
++++ b/datasus/service.py
+@@ -7,9 +7,9 @@ import duckdb
+ from openai import APIError, APITimeoutError, AuthenticationError, NotFoundError, RateLimitError
+ from pydantic import ValidationError
+ 
+-from .clarification import CHOICES, PlaceChoice, keep_confirmed_scope, resolve_reply, scope_from
++from .clarification import CHOICES, PlaceChoice, detail_state_count, keep_confirmed_scope, resolve_reply, scope_from
+ from .database import ScopeIssue
+-from .plan import InvalidPlan
++from .plan import InvalidPlan, missing_group_identities
+ from .render import render
+ 
+ 
+@@ -72,11 +72,15 @@ class Agent:
+         context = []
+         status, answer = "erro", "O plano de consulta não pôde ser validado."
+         try:
++            cid_matches = self.db.diagnoses.mentions(question)
+             for attempt in range(2):
+                 t = perf_counter()
+                 calls += 1
+                 try:
+-                    plan = self.planner.plan(question, history, correction)
++                    context_for_plan = correction
++                    if cid_matches:
++                        context_for_plan = {**(correction or {}), "dicionario_cid": cid_matches}
++                    plan = self.planner.plan(question, history, context_for_plan)
+                 finally:
+                     model_ms += (perf_counter() - t) * 1000
+                 t = perf_counter()
+@@ -97,6 +101,9 @@ class Agent:
+                         next_scope = scope_from(plan)
+                     else:
+                         plan, next_scope = keep_confirmed_scope(confirmed, question, plan)
++                    plan = detail_state_count(plan, question, self.db.settings.display_rows)
++                    if identities := missing_group_identities(plan):
++                        plan = plan.model_copy(update={"grupos": [*plan.grupos, *identities]})
+                     result = self.db.execute(plan)
+                 except InvalidPlan as exc:
+                     if attempt:
+@@ -121,9 +128,13 @@ class Agent:
+             answer = f"Falha na API da OpenAI (HTTP {getattr(exc, 'status_code', None) or 'sem conexão'})."
+         except duckdb.InterruptException:
+             answer = "A consulta excedeu o limite de tempo. Tente um recorte menor."
++        except duckdb.OutOfMemoryException:
++            answer = "A consulta excedeu a memória disponível para o DuckDB."
+         except duckdb.Error:
+             answer = "Falha ao consultar o DuckDB. Verifique a disponibilidade, o esquema e os recursos do banco."
+-        except (InvalidPlan, ValidationError, ValueError):
++        except InvalidPlan as exc:
++            answer = f"Não foi possível validar o plano analítico. {exc}"
++        except (ValidationError, ValueError):
+             answer = "Não foi possível validar o plano analítico retornado pelo modelo."
+         token = parent
+         if status != "erro":

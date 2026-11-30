@@ -1,0 +1,54 @@
+{
+  "state": "respondido",
+  "answer": "AIHs com óbito: 4.591.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Categoria do CID principal (uma letra e dois dígitos) ≥ G00",
+    "Categoria do CID principal (uma letra e dois dígitos) ≤ G03"
+  ],
+  "sql": "SELECT CASE WHEN count(i.MORTE) > 0 THEN count(*) FILTER (WHERE i.MORTE) END AS obitos, count(*) AS _base, count(i.MORTE) AS _validos_obitos\nFROM internacao i\nWHERE upper(left(i.DIAG_PRINC, 3)) >= ? AND upper(left(i.DIAG_PRINC, 3)) <= ?\nLIMIT 51",
+  "params": [
+    "G00",
+    "G03"
+  ],
+  "rows": [
+    [
+      4591
+    ]
+  ],
+  "columns": [
+    "obitos"
+  ],
+  "sql_seconds": 0.8000499999999999,
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.917973625008017,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5028,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5025
+        },
+        "output_tokens": 188,
+        "output_tokens_details": {
+          "reasoning_tokens": 65
+        },
+        "total_tokens": 5216
+      }
+    }
+  ],
+  "wall_seconds": 7.206141125003342,
+  "system": "agent_datasus",
+  "id": "GT014",
+  "question": "Quantas internações terminaram em óbito entre aquelas com diagnóstico principal de meningite das categorias CID-10 G00 a G03?"
+}

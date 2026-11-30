@@ -1,0 +1,92 @@
+{
+  "id": "GT129",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid_principal",
+      "obitos",
+      "_base",
+      "_validos_obitos"
+    ],
+    "row_count": 51,
+    "rows": [
+      [
+        "A00",
+        13,
+        13,
+        13
+      ],
+      [
+        "A000",
+        312,
+        312,
+        312
+      ],
+      [
+        "A001",
+        14,
+        14,
+        14
+      ],
+      [
+        "A009",
+        189,
+        189,
+        189
+      ],
+      [
+        "A01",
+        1,
+        1,
+        1
+      ],
+      [
+        "A010",
+        46,
+        46,
+        46
+      ],
+      [
+        "A011",
+        12,
+        12,
+        12
+      ],
+      [
+        "A012",
+        5,
+        5,
+        5
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta informa corretamente cinco códigos e suas contagens: A00 (13), A000 (312), A001 (14), A009 (189) e A01 (1). Porém, não apresenta os demais códigos solicitados; dizer que estão nos detalhes da consulta não substitui listá-los na resposta. Além disso, o SQL agrupa os registros com óbito sem excluir diagnósticos nulos, vazios ou códigos '0'/'0000', como exige a referência. As alegações numéricas exibidas são sustentadas pelos resultados disponíveis.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os cinco códigos e suas contagens correspondem às linhas retornadas pela consulta. A frase sobre os demais grupos é compatível com a prévia limitada, que mostra apenas parte dos resultados."
+  }
+}

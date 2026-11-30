@@ -1,0 +1,69 @@
+{
+  "state": "answered",
+  "answer": "Em 29 de fevereiro de 2020, foram registradas **24.523 entradas** e **38.902 saídas hospitalares** no Brasil. As contagens são independentes: uma saída pode corresponder a uma internação iniciada em outra data, e vice-versa.",
+  "sql": "SELECT COUNT(*) FILTER (WHERE DT_INTER = DATE '2020-02-29') AS entradas,\n       COUNT(*) FILTER (WHERE DT_SAIDA = DATE '2020-02-29') AS saidas\nFROM internacao",
+  "rows": [
+    [
+      24523,
+      38902
+    ]
+  ],
+  "columns": [
+    "entradas",
+    "saidas"
+  ],
+  "sql_seconds": 0.1682726249564439,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 9.92894020897802,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12939,
+        "completion_tokens": 361,
+        "total_tokens": 13300,
+        "prompt_tokens_details": {
+          "cached_tokens": 12574,
+          "cache_write_tokens": 362,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 70,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 537,
+        "completion_tokens": 62,
+        "total_tokens": 599,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 10.641405417001806,
+  "system": "text-to-sql-chatbot",
+  "id": "NB01",
+  "question": "No dia 29 de fevereiro de 2020, quantas entradas e quantas saídas hospitalares ficaram registradas no Brasil? Quero as duas contagens."
+}

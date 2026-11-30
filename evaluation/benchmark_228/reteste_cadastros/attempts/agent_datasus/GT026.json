@@ -1,0 +1,52 @@
+{
+  "state": "respondido",
+  "answer": "Valor médio por AIH (R$): 5.360,05.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Óbito na AIH = true"
+  ],
+  "sql": "SELECT avg(i.VAL_TOT) AS valor_medio, count(*) AS _base, count(i.VAL_TOT) AS _validos_valor_medio\nFROM internacao i\nWHERE i.MORTE = ?\nLIMIT 51",
+  "params": [
+    true
+  ],
+  "rows": [
+    [
+      5360.046977060727
+    ]
+  ],
+  "columns": [
+    "valor_medio"
+  ],
+  "sql_seconds": 0.64239,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.408510875015054,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 3187,
+        "input_tokens_details": {
+          "cache_write_tokens": 29,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 29
+          },
+          "cached_tokens": 3155
+        },
+        "output_tokens": 79,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 3266
+      }
+    }
+  ],
+  "wall_seconds": 3.8736771249677986,
+  "system": "agent_datasus",
+  "id": "GT026",
+  "question": "Qual o valor médio das internações que resultaram em óbito?"
+}

@@ -1,0 +1,67 @@
+{
+  "id": "GT095",
+  "original": {
+    "id": "GT095",
+    "difficulty": "easy",
+    "question": "Quantas categorias de raça/cor estão cadastradas?",
+    "query": "SELECT COUNT(*) AS total_categorias FROM raca_cor;",
+    "tables": [
+      "raca_cor"
+    ],
+    "notes": "Simple count of lookup table. Result: 7 categories (Branca, Preta, Parda, Amarela, Indigena, Sem informacao, Nao declarada).",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": true,
+    "columns": [
+      "total_categorias"
+    ],
+    "rows": [
+      [
+        5
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.0031725410372018814
+  },
+  "candidate": {
+    "question": "Quantas categorias de raça/cor estão cadastradas?",
+    "sql": "SELECT COUNT(*) AS total_categorias FROM raca_cor",
+    "category": "agregacao_simples",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quantas categorias de raça/cor estão cadastradas na tabela de referência?",
+    "sql": "SELECT COUNT(*) AS total_categorias FROM raca_cor;",
+    "reason": "A tabela de referência contém 5 categorias, conforme o catálogo. A pergunta original pode ser entendida como incluindo todos os códigos usados no fato, mas o código 99 («Sem informação») não está cadastrado na dimensão; a contagem da tabela responde à intenção de contar categorias cadastradas. O SQL candidato é executável e já retorna essa contagem, sem necessidade de alteração.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Quantas categorias de raça/cor estão cadastradas na tabela de referência?",
+      "reason": "A pergunta corresponde à contagem de registros da dimensão `raca_cor`, que contém cinco categorias. O código 99 («Sem informação») existe no fato, mas não está cadastrado nessa dimensão; a contagem candidata está correta."
+    }
+  },
+  "status": "Corrected",
+  "question": "Quantas categorias de raça/cor estão cadastradas na tabela de referência?",
+  "sql": "SELECT COUNT(*) AS total_categorias FROM raca_cor;",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "total_categorias"
+    ],
+    "rows": [
+      [
+        5
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.00036633299896493554
+  },
+  "difficulty": "easy",
+  "category": "agregacao_simples",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta final esclarece que a contagem é das categorias cadastradas na tabela de referência. `raca_cor` é a dimensão correspondente e contém cinco categorias (códigos 1 a 5); `COUNT(*)` retorna esse total. O código 99, «Sem informação», existe no fato, mas não na dimensão, e não integra a contagem solicitada."
+  }
+}

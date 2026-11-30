@@ -1,0 +1,18 @@
+{
+  "state": "respondido",
+  "answer": "Códigos de natureza distintos em estabelecimentos do Amazonas com pelo menos 3 CNES: 5.",
+  "context": [],
+  "sql": "WITH naturezas AS (\n    SELECT h.NATUREZA\n    FROM hospital h\n    JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\n    WHERE m.SG_UF = 'AM'\n      AND h.NATUREZA IS NOT NULL\n      AND trim(h.NATUREZA) <> ''\n    GROUP BY h.NATUREZA\n    HAVING COUNT(DISTINCT h.CNES) >= 3\n)\nSELECT COUNT(*) AS codigos_natureza\nFROM naturezas;",
+  "rows": [
+    [
+      5
+    ]
+  ],
+  "columns": [
+    "codigos_natureza"
+  ],
+  "truncated": false,
+  "id": "V40",
+  "pergunta": "Quantos códigos de natureza distintos no cadastro hospitalar do estado do Amazonas aparecem em pelo menos três CNES diferentes? Desconsidere natureza nula ou em branco; use o local do estabelecimento.",
+  "segundos": 2.970020166016184
+}

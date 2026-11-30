@@ -1,0 +1,52 @@
+{
+  "state": "sem_registros",
+  "answer": "Nenhum registro corresponde aos filtros utilizados. Saídas hospitalares registradas (AIHs com data de saída): 0.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (saida): 2008–2025.",
+    "Ano de saída = 2019",
+    "Internação com utilização de UTI = true",
+    "Valor faturado de uti por AIH (R$; VAL_UTI) = 0"
+  ],
+  "sql": "SELECT count(i.DT_SAIDA) AS altas, count(*) AS _base\nFROM internacao i\nWHERE year(i.DT_SAIDA) = ? AND (i.MARCA_UTI > 0) = ? AND i.VAL_UTI = ?\nLIMIT 30001",
+  "params": [
+    2019,
+    true,
+    0.0
+  ],
+  "rows": [],
+  "columns": [
+    "altas"
+  ],
+  "sql_seconds": 0.35481999999999997,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.9346709590172395,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8565,
+        "input_tokens_details": {
+          "cache_write_tokens": 8562,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 8562
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 200,
+        "output_tokens_details": {
+          "reasoning_tokens": 55
+        },
+        "total_tokens": 8765
+      }
+    }
+  ],
+  "wall_seconds": 4.23392754199449,
+  "system": "agent_datasus",
+  "id": "NI11",
+  "question": "Das AIHs com alta em 2019, quantas registraram uso de UTI e valor de UTI igual a zero na mesma internação?"
+}

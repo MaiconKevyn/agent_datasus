@@ -1,0 +1,115 @@
+{
+  "id": "GT085",
+  "system": "health-system-chatbot",
+  "category": "taxa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_especialidade",
+      "especialidade_do_leito",
+      "internacoes",
+      "obitos",
+      "taxa_mortalidade_pct"
+    ],
+    "row_count": 16,
+    "rows": [
+      [
+        17,
+        "Não documentado",
+        2818,
+        1258,
+        44.64
+      ],
+      [
+        4,
+        "Crônicos",
+        404202,
+        95580,
+        23.65
+      ],
+      [
+        3,
+        "Clínico",
+        76642691,
+        7241505,
+        9.45
+      ],
+      [
+        6,
+        "Pneumologia sanitária",
+        120359,
+        7743,
+        6.43
+      ],
+      [
+        11,
+        "Leito dia / fibrose cística",
+        107,
+        3,
+        2.8
+      ],
+      [
+        1,
+        "Cirúrgico",
+        67953885,
+        1409582,
+        2.07
+      ],
+      [
+        7,
+        "Pediátrico",
+        22636907,
+        353963,
+        1.56
+      ],
+      [
+        12,
+        "Leito dia / intercorrência pós-transplante",
+        110301,
+        359,
+        0.33
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente algumas taxas e extremos, mas a pergunta pede a taxa por especialidade e o texto omite várias categorias e seus valores, como leito-dia/fibrose cística (2,80%), pneumologia sanitária (6,43%) e saúde mental de longa permanência (0,32%). Os valores e demais afirmações apresentados são sustentados pelo resultado; a consulta calcula as taxas para as 16 especialidades.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os rótulos de especialidade correspondem ao domínio de internacao.ESPEC, e as taxas e contagens citadas coincidem com o resultado da consulta. A definição da taxa como óbitos divididos pelas internações está de acordo com a aritmética apresentada. O intervalo 2008–2025 e a ressalva de que 2025 está incompleto são respaldados pelo catálogo."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta informa corretamente algumas taxas da execução: não documentado 44,64%, crônicos 23,65%, clínico 9,45%, cirúrgico 2,07%, pediátrico 1,56%, obstétrico 0,03% e geriatria 0,01%. Porém, a pergunta solicita a taxa por especialidade e são 16 especialidades; a resposta omite várias delas. Também afirma que a base cobre 2008 a 2025 e que 2025 está incompleto, informação não sustentada pelos resultados apresentados. O SQL calcula corretamente as taxas; as colunas adicionais de contagens são auxiliares e os valores pedidos coincidem com a referência.",
+    "review": {
+      "label": "Partially Correct",
+      "complete": false,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": true,
+      "sql_equivalent_representation": true,
+      "cause": "redacao",
+      "reason": "A resposta informa corretamente algumas taxas e extremos, mas a pergunta pede a taxa por especialidade e o texto omite várias categorias e seus valores, como leito-dia/fibrose cística (2,80%), pneumologia sanitária (6,43%) e saúde mental de longa permanência (0,32%). Os valores e demais afirmações apresentados são sustentados pelo resultado; a consulta calcula as taxas para as 16 especialidades."
+    }
+  }
+}

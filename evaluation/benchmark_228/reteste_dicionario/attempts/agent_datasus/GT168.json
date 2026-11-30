@@ -1,0 +1,55 @@
+{
+  "state": "respondido",
+  "answer": "Sexo: Feminino — Internações (AIHs): 123.759.548.\nSexo: Masculino — Internações (AIHs): 88.064.947.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025."
+  ],
+  "sql": "SELECT sx.DESCRICAO AS sexo, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN sexo sx ON sx.SEXO = i.SEXO\nGROUP BY 1\nORDER BY sexo ASC NULLS LAST\nLIMIT 51",
+  "params": [],
+  "rows": [
+    [
+      "Feminino",
+      123759548
+    ],
+    [
+      "Masculino",
+      88064947
+    ]
+  ],
+  "columns": [
+    "sexo",
+    "aihs"
+  ],
+  "sql_seconds": 0.80352,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.5475765829905868,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 3352,
+        "input_tokens_details": {
+          "cache_write_tokens": 31,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 31
+          },
+          "cached_tokens": 3318
+        },
+        "output_tokens": 61,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 3413
+      }
+    }
+  ],
+  "wall_seconds": 3.795229541021399,
+  "system": "agent_datasus",
+  "id": "GT168",
+  "question": "Qual a distribuição de internações por sexo, em número e percentual do total?"
+}

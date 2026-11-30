@@ -1,0 +1,106 @@
+{
+  "id": "GT077",
+  "system": "agent-txt2sql-langgraph",
+  "category": "outros",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_municipio",
+      "municipio",
+      "uf",
+      "media_dias_internacao"
+    ],
+    "row_count": 5570,
+    "rows": [
+      [
+        120001,
+        "Acrelândia",
+        "AC",
+        4.573640483383686
+      ],
+      [
+        120005,
+        "Assis Brasil",
+        "AC",
+        3.8839985420083836
+      ],
+      [
+        120010,
+        "Brasiléia",
+        "AC",
+        4.127295097482491
+      ],
+      [
+        120013,
+        "Bujari",
+        "AC",
+        5.767991845056065
+      ],
+      [
+        120017,
+        "Capixaba",
+        "AC",
+        4.9093071662206365
+      ],
+      [
+        120020,
+        "Cruzeiro do Sul",
+        "AC",
+        4.0905666878088125
+      ],
+      [
+        120025,
+        "Epitaciolândia",
+        "AC",
+        4.259418486254101
+      ],
+      [
+        120030,
+        "Feijó",
+        "AC",
+        4.554279149913842
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "truncamento",
+  "reason": "Os exemplos de Rio Branco (5,39 dias) e Jordão (6,15 dias) conferem com a execução, e código/UF/nome distinguem municípios. Mas a resposta não apresenta a série solicitada e afirma que só as primeiras 20 linhas foram fornecidas, embora a prévia exibida contenha mais linhas. Além disso, a execução própria registra 1.000 linhas, contra 5.588 na referência; o SQL usa JOIN interno, que pode excluir códigos sem correspondência na tabela de municípios, enquanto a referência os preserva com LEFT JOIN.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os exemplos de Rio Branco (5,39 dias) e Jordão (6,15 dias) correspondem aos valores da execução, arredondados. Código, UF e nome distinguem municípios homônimos. A execução registra 1.000 linhas no resultado apresentado e a evidência de replay informa 5.570 linhas no total; dizer que só as primeiras 20 foram fornecidas é compatível com a amostra exibida."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "Os exemplos de Jordão (6,15 dias) e Rio Branco (5,39 dias) correspondem aos valores exibidos, mas a resposta não apresenta os municípios solicitados. Além disso, afirma que o resultado contém 1.000 linhas e que só foram fornecidas as primeiras 20; a execução informa 5.570 linhas e exibe mais de 20. O SQL agrupa por código, nome e UF, mas usa JOIN interno: retorna 5.570 linhas, contra 5.588 na referência com LEFT JOIN, excluindo registros sem correspondência na tabela de municípios.",
+    "review": {
+      "label": "Partially Correct",
+      "complete": false,
+      "faithful": false,
+      "hallucination": true,
+      "sql_semantic": false,
+      "sql_equivalent_representation": false,
+      "cause": "truncamento",
+      "reason": "Os exemplos de Rio Branco (5,39 dias) e Jordão (6,15 dias) conferem com a execução, e código/UF/nome distinguem municípios. Mas a resposta não apresenta a série solicitada e afirma que só as primeiras 20 linhas foram fornecidas, embora a prévia exibida contenha mais linhas. Além disso, a execução própria registra 1.000 linhas, contra 5.588 na referência; o SQL usa JOIN interno, que pode excluir códigos sem correspondência na tabela de municípios, enquanto a referência os preserva com LEFT JOIN."
+    }
+  }
+}

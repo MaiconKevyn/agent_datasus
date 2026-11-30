@@ -1,0 +1,101 @@
+{
+  "id": "GT225",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "faixa_idade",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 8,
+    "rows": [
+      [
+        "Feminino",
+        "0–39",
+        7.063037059594582,
+        151054,
+        151054
+      ],
+      [
+        "Feminino",
+        "40–59",
+        15.38480962429883,
+        277215,
+        277215
+      ],
+      [
+        "Feminino",
+        "60–79",
+        25.87472079989039,
+        313843,
+        313843
+      ],
+      [
+        "Feminino",
+        "80+",
+        35.15179440812352,
+        115024,
+        115024
+      ],
+      [
+        "Masculino",
+        "0–39",
+        8.098922354241504,
+        180950,
+        180950
+      ],
+      [
+        "Masculino",
+        "40–59",
+        16.274804023454777,
+        368539,
+        368539
+      ],
+      [
+        "Masculino",
+        "60–79",
+        28.863205664574362,
+        358297,
+        358297
+      ],
+      [
+        "Masculino",
+        "80+",
+        38.631557277337976,
+        106866,
+        106866
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta as oito combinações de sexo e faixa etária solicitadas, com taxas que correspondem aos resultados: 7,06%, 15,38%, 25,87% e 35,15% para Feminino; 8,10%, 16,27%, 28,86% e 38,63% para Masculino. A taxa calculada usa AIHs com desfecho informado; nos resultados, o total de desfechos informados coincide com o total de internações em todos os grupos. O SQL retorna as taxas e os mesmos grupos; as colunas auxiliares não alteram a representação do que foi pedido.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os oito percentuais e rótulos de sexo e faixa etária correspondem aos resultados da consulta, com arredondamento para duas casas. A taxa usa óbitos sobre AIHs com MORTE informado; o resultado mostra que todas as AIHs dos grupos têm desfecho informado. A consulta filtra exatamente os códigos B342 e B972, equivalentes aos códigos B34.2 e B97.2 sem ponto. «Cortes_contíguos» é uma descrição compatível com as faixas definidas no SQL."
+  }
+}

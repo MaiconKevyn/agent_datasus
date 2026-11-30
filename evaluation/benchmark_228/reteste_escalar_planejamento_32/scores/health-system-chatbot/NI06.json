@@ -1,0 +1,47 @@
+{
+  "id": "NI06",
+  "system": "health-system-chatbot",
+  "category": "Assistência",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "percentual_com_uso_uti"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        14.93
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 14.93,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa que 14,93% das internações de pessoas com pelo menos 75 anos iniciadas em 2022 tiveram uso de UTI. O SQL aplica esse escopo e conta MARCA_UTI > 0, sem exigir cobrança; o resultado obtido é 14,93%, igual ao esperado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O percentual de 14,93% corresponde ao resultado da consulta, que calcula a proporção de internações com IDADE >= 75 e ano de DT_INTER igual a 2022 em que MARCA_UTI > 0. O uso de MARCA_UTI como indicador de utilização de UTI, independentemente da cobrança, é respaldado pelo catálogo. A resposta também explicita que o recorte é pela data de entrada."
+  }
+}

@@ -1,0 +1,104 @@
+[
+  {
+    "state": "answered",
+    "answer": "Internações com saída em maio de 2016 nos hospitais de Maringá (PR): 3.060. “Nos hospitais de Maringá” significa internações realizadas em estabelecimentos localizados em Maringá, PR, independentemente do município de residência do paciente.",
+    "history_used": 0,
+    "history_turns": [],
+    "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE m.CO_MUNICIPIO_6D = 411520\n  AND m.SG_UF = 'PR'\n  AND year(i.DT_SAIDA) = 2016\n  AND month(i.DT_SAIDA) = 5;",
+    "assumptions": [
+      "“Nos hospitais de Maringá” significa internações realizadas em estabelecimentos localizados em Maringá, PR, independentemente do município de residência do paciente."
+    ],
+    "result": {
+      "columns": [
+        "internacoes"
+      ],
+      "rows": [
+        [
+          3060
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.162,
+      "truncated": false
+    },
+    "question": "Nos hospitais de Maringá (PR), quantas internações tiveram saída em maio de 2016, independentemente de onde morava o paciente?",
+    "seconds": 4.758004624978639
+  },
+  {
+    "state": "answered",
+    "answer": "Internações de pacientes masculinos com saída em maio de 2016 nos hospitais de Maringá (PR): 1.402.",
+    "history_used": 1,
+    "history_turns": [
+      "Nos hospitais de Maringá (PR), quantas internações tiveram saída em maio de 2016, independentemente de onde morava o paciente?"
+    ],
+    "sql": "SELECT COUNT(*) AS internacoes_masculinas\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE m.CO_MUNICIPIO_6D = 411520\n  AND m.SG_UF = 'PR'\n  AND year(i.DT_SAIDA) = 2016\n  AND month(i.DT_SAIDA) = 5\n  AND i.SEXO = 1;",
+    "continuity": {
+      "kind": "acompanhamento",
+      "kept": [
+        "local do atendimento: hospitais de Maringá (PR), CNES associados ao município 411520",
+        "período de saída: maio de 2016"
+      ],
+      "dropped": []
+    },
+    "result": {
+      "columns": [
+        "internacoes_masculinas"
+      ],
+      "rows": [
+        [
+          1402
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.148,
+      "truncated": false
+    },
+    "question": "Dentre essas saídas, quantas eram de pacientes do sexo masculino?",
+    "seconds": 4.391422375105321
+  },
+  {
+    "state": "refused",
+    "answer": "O SIH/SUS descrito não registra os horários da chamada da ambulância e da chegada ao hospital. Portanto, não é possível calcular o tempo médio entre esses eventos.",
+    "history_used": 2,
+    "history_turns": [
+      "Nos hospitais de Maringá (PR), quantas internações tiveram saída em maio de 2016, independentemente de onde morava o paciente?",
+      "Dentre essas saídas, quantas eram de pacientes do sexo masculino?"
+    ],
+    "question": "Desses pacientes, qual foi o tempo médio em minutos entre a chamada da ambulância e sua chegada ao hospital?",
+    "seconds": 3.9224396250210702
+  },
+  {
+    "state": "answered",
+    "answer": "Internações masculinas com óbito hospitalar em hospitais de Maringá (PR), alta em maio de 2016: 67.",
+    "history_used": 2,
+    "history_turns": [
+      "Nos hospitais de Maringá (PR), quantas internações tiveram saída em maio de 2016, independentemente de onde morava o paciente?",
+      "Dentre essas saídas, quantas eram de pacientes do sexo masculino?"
+    ],
+    "sql": "SELECT COUNT(*) AS internacoes_com_obito\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE m.CO_MUNICIPIO_6D = 411520\n  AND m.SG_UF = 'PR'\n  AND year(i.DT_SAIDA) = 2016\n  AND month(i.DT_SAIDA) = 5\n  AND i.SEXO = 1\n  AND i.MORTE = TRUE;",
+    "continuity": {
+      "kind": "acompanhamento",
+      "kept": [
+        "Local do atendimento: hospitais em Maringá (PR)",
+        "Período: alta em maio de 2016",
+        "Sexo masculino: SEXO = 1"
+      ],
+      "dropped": []
+    },
+    "result": {
+      "columns": [
+        "internacoes_com_obito"
+      ],
+      "rows": [
+        [
+          67
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.151,
+      "truncated": false
+    },
+    "question": "Voltando aos homens daquele levantamento, quantas dessas internações terminaram em óbito hospitalar?",
+    "seconds": 4.057922707987018
+  }
+]

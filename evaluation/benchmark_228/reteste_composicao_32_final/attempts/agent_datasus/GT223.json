@@ -1,0 +1,90 @@
+{
+  "state": "respondido",
+  "answer": "Quantil de PIB per capita\tMunicípios\tInternações (AIHs)\tHabitantes\tInternações (AIHs) por 1000 habitantes\n1\t1.114\t276.564\t5.236.111\t52,82\n2\t1.114\t543.566\t9.664.862\t56,24\n3\t1.114\t907.877\t15.561.823\t58,34\n4\t1.114\t1.524.756\t24.995.075\t61,00\n5\t1.114\t8.313.765\t157.859.768\t52,67",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Ano de entrada = 2021"
+  ],
+  "sql": "WITH eventos AS (SELECT i.MUNIC_RES AS codigo_res, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE year(i.DT_INTER) = ?\nGROUP BY 1), municipios_ano AS (\n        SELECT s.CO_MUNICIPIO_6D AS codigo, min(s.VL_PIB_PERCAPITA) AS indicador,\n               CASE WHEN count(*) = 1 THEN min(s.QT_POPULACAO)\n                    ELSE error('Mais de um indicador por município e ano') END AS habitantes\n        FROM socioeconomico s  WHERE s.NU_ANO = ? AND s.VL_PIB_PERCAPITA IS NOT NULL AND s.QT_POPULACAO > 0\n        GROUP BY s.CO_MUNICIPIO_6D\n    ), estratos AS (\n        SELECT codigo, habitantes, ntile(5) OVER (ORDER BY indicador, codigo) AS quantil\n        FROM municipios_ano\n    )\n    SELECT quantil, count(*) AS municipios, sum(coalesce(e.aihs, 0)) AS aihs,\n           sum(habitantes) AS populacao, ? * sum(coalesce(e.aihs, 0))::DOUBLE / sum(habitantes) AS taxa\n    FROM estratos LEFT JOIN eventos e ON codigo = e.codigo_res\n    GROUP BY quantil ORDER BY quantil LIMIT 30001",
+  "params": [
+    2021,
+    2021,
+    1000
+  ],
+  "rows": [
+    [
+      1,
+      1114,
+      276564,
+      5236111,
+      52.81858998023533
+    ],
+    [
+      2,
+      1114,
+      543566,
+      9664862,
+      56.24146521698913
+    ],
+    [
+      3,
+      1114,
+      907877,
+      15561823,
+      58.34001581948336
+    ],
+    [
+      4,
+      1114,
+      1524756,
+      24995075,
+      61.00225744471661
+    ],
+    [
+      5,
+      1114,
+      8313765,
+      157859768,
+      52.66550879512252
+    ]
+  ],
+  "columns": [
+    "quantil",
+    "municipios",
+    "aihs",
+    "populacao",
+    "taxa"
+  ],
+  "sql_seconds": 0.39306,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.836307166959159,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8156,
+        "input_tokens_details": {
+          "cache_write_tokens": 8153,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 8153
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 277,
+        "output_tokens_details": {
+          "reasoning_tokens": 99
+        },
+        "total_tokens": 8433
+      }
+    }
+  ],
+  "wall_seconds": 5.3196170419687405,
+  "system": "agent_datasus",
+  "id": "GT223",
+  "question": "Como varia, por quintil de PIB per capita de 2021, a taxa de AIHs por mil habitantes entre os municípios com PIB per capita e população disponíveis nesse ano? Considere as internações iniciadas em 2021 e o município de residência do paciente."
+}

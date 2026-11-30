@@ -1,0 +1,92 @@
+{
+  "id": "GT077",
+  "system": "text-to-sql-chatbot",
+  "category": "outros",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_municipio",
+      "municipio",
+      "uf",
+      "media_dias_internacao"
+    ],
+    "row_count": 5588,
+    "rows": [
+      [
+        120001,
+        "Acrelândia",
+        "AC",
+        4.57
+      ],
+      [
+        120005,
+        "Assis Brasil",
+        "AC",
+        3.88
+      ],
+      [
+        120010,
+        "Brasiléia",
+        "AC",
+        4.13
+      ],
+      [
+        120013,
+        "Bujari",
+        "AC",
+        5.77
+      ],
+      [
+        120017,
+        "Capixaba",
+        "AC",
+        4.91
+      ],
+      [
+        120020,
+        "Cruzeiro do Sul",
+        "AC",
+        4.09
+      ],
+      [
+        120025,
+        "Epitaciolândia",
+        "AC",
+        4.26
+      ],
+      [
+        120030,
+        "Feijó",
+        "AC",
+        4.55
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "redacao",
+  "reason": "O SQL calcula a média por código de município de residência, mantendo separados municípios de mesmo nome; os 5.588 grupos também correspondem à contagem esperada. Porém, a resposta não apresenta a lista de municípios e valores solicitada, apesar de afirmar que há valores apresentados e linhas omitidas. A prévia de execução não substitui essa lista no texto. Batalha (AL), com 3,29 dias, e Jordão (AC), com 6,15 dias, constam nos resultados, mas a afirmação de que as internações abrangem 2008 a 2025 não é sustentada pela execução. O SQL arredonda as médias a duas casas e altera alguns rótulos de município/UF sem correspondência integral comprovada com a representação de referência.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": true,
+    "reason": "O total de 5.588 municípios é sustentado pela execução, e a consulta agrupa pelo código de residência. Porém, a afirmação de que a maior média entre os municípios exibidos é 6,15 em Jordão contradiz a execução: as últimas linhas fornecidas incluem Wanderlândia com 6,22 dias. Também não há suporte para dizer que foram omitidas exatamente 5.538 linhas, pois a prévia da execução contém mais do que 50 registros além das últimas linhas."
+  }
+}

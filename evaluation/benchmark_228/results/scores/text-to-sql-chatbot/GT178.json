@@ -1,0 +1,74 @@
+{
+  "id": "GT178",
+  "system": "text-to-sql-chatbot",
+  "category": "agregacao_complexa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_raca_cor",
+      "raca_cor",
+      "internacoes",
+      "percentual"
+    ],
+    "row_count": 5,
+    "rows": [
+      [
+        3,
+        "Parda",
+        81997213,
+        50.21
+      ],
+      [
+        1,
+        "Branca",
+        70083044,
+        42.91
+      ],
+      [
+        2,
+        "Preta",
+        7966355,
+        4.88
+      ],
+      [
+        4,
+        "Amarela",
+        2680163,
+        1.64
+      ],
+      [
+        5,
+        "Indígena",
+        588244,
+        0.36
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta as cinco categorias e seus percentuais — parda 50,21%, branca 42,91%, preta 4,88%, amarela 1,64% e indígena 0,36% — e esclarece que os registros sem informação foram excluídos do numerador e do denominador. Os resultados executados confirmam esses valores e mostram as mesmas categorias; a coluna de código é apenas auxiliar.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os percentuais e rótulos correspondem às linhas retornadas pela execução. O filtro exclui RACA_COR = 99, e os percentuais usam como denominador a soma das internações restantes, conforme declarado. A aritmética é consistente com as contagens."
+  }
+}

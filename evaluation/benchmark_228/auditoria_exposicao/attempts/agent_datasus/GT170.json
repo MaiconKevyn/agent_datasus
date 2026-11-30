@@ -1,0 +1,59 @@
+{
+  "state": "respondido",
+  "answer": "Complexidade assistencial: Alta complexidade — Internações (AIHs): 14.664.431.\nComplexidade assistencial: Média complexidade — Internações (AIHs): 197.160.052.\nComplexidade assistencial: Sem informação — Internações (AIHs): 12.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025."
+  ],
+  "sql": "SELECT cx.DESCRICAO AS complexidade, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN complexidade cx ON cx.COMPLEX = i.COMPLEX\nGROUP BY 1\nORDER BY complexidade ASC NULLS LAST\nLIMIT 30001",
+  "params": [],
+  "rows": [
+    [
+      "Alta complexidade",
+      14664431
+    ],
+    [
+      "Média complexidade",
+      197160052
+    ],
+    [
+      null,
+      12
+    ]
+  ],
+  "columns": [
+    "complexidade",
+    "aihs"
+  ],
+  "sql_seconds": 0.70669,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.6300439580809325,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5636,
+        "input_tokens_details": {
+          "cache_write_tokens": 36,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 36
+          },
+          "cached_tokens": 5597
+        },
+        "output_tokens": 153,
+        "output_tokens_details": {
+          "reasoning_tokens": 57
+        },
+        "total_tokens": 5789
+      }
+    }
+  ],
+  "wall_seconds": 5.808927625068463,
+  "system": "agent_datasus",
+  "id": "GT170",
+  "question": "Qual a quantidade de internações do SUS por complexidade assistencial registrada, incluindo os registros sem classificação?"
+}

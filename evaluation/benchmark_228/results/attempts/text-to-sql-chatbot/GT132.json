@@ -1,0 +1,110 @@
+{
+  "state": "answered",
+  "answer": "No Maranhão, os três maiores valores médios de VAL_SH por internação foram: Clínica São Francisco (R$ 3.872,27; 18.854 internações), UTI Grajaú (R$ 3.839,19; 972) e Clínica La Ravardiere Ltda (R$ 3.259,43; 28.954). No Rio Grande do Sul, foram: Instituto de Cardiologia (R$ 5.167,94; 109.084), Hospital Sanatório Partenon (R$ 3.934,13; 3.471) e Hospital Regional de Santa Maria (R$ 3.030,63; 12.987).\n\nOs valores financeiros são nominais; o estado corresponde à localização do estabelecimento. Considerou-se VAL_SH informado como valor não nulo, incluindo possíveis zeros, e o período completo disponível foi 2008–2025.",
+  "sql": "WITH medias AS (\n    SELECT\n        m.SG_UF AS uf,\n        h.CNES AS cnes,\n        h.NO_HOSPITAL AS hospital,\n        COUNT(*) AS internacoes_com_valor_informado,\n        AVG(i.VAL_SH) AS valor_medio_servicos_hospitalares\n    FROM internacao i\n    JOIN hospital h ON i.CNES = h.CNES\n    LEFT JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\n    WHERE h.MUNIC_MOV IS NOT NULL\n      AND i.VAL_SH IS NOT NULL\n      AND m.SG_UF IN ('MA', 'RS')\n    GROUP BY m.SG_UF, h.CNES, h.NO_HOSPITAL\n    HAVING COUNT(*) > 500\n)\nSELECT\n    uf,\n    cnes,\n    hospital,\n    internacoes_com_valor_informado,\n    ROUND(valor_medio_servicos_hospitalares, 2) AS valor_medio_val_sh\nFROM medias\nQUALIFY ROW_NUMBER() OVER (\n    PARTITION BY uf\n    ORDER BY valor_medio_servicos_hospitalares DESC, cnes\n) <= 3\nORDER BY uf, valor_medio_val_sh DESC\nLIMIT 10000",
+  "rows": [
+    [
+      "MA",
+      "2455781",
+      "CLINICA SAO FRANCISCO",
+      18854,
+      3872.27
+    ],
+    [
+      "MA",
+      "0145602",
+      "UTI GRAJAU",
+      972,
+      3839.19
+    ],
+    [
+      "MA",
+      "2698056",
+      "CLINICA LA RAVARDIERE LTDA",
+      28954,
+      3259.43
+    ],
+    [
+      "RS",
+      "2237849",
+      "INSTITUTO DE CARDIOLOGIA",
+      109084,
+      5167.94
+    ],
+    [
+      "RS",
+      "2237121",
+      "HOSPITAL SANATORIO PARTENON",
+      3471,
+      3934.13
+    ],
+    [
+      "RS",
+      "9575936",
+      "HOSPITAL REGIONAL DE SANTA MARIA",
+      12987,
+      3030.63
+    ]
+  ],
+  "columns": [
+    "uf",
+    "cnes",
+    "hospital",
+    "internacoes_com_valor_informado",
+    "valor_medio_val_sh"
+  ],
+  "sql_seconds": 0.31712545797927305,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 7.342508292000275,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12917,
+        "completion_tokens": 491,
+        "total_tokens": 13408,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 625,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 979,
+        "completion_tokens": 194,
+        "total_tokens": 1173,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 7.926327875000425,
+  "system": "text-to-sql-chatbot",
+  "id": "GT132",
+  "question": "Quais são os 3 hospitais com maior valor médio de serviços hospitalares (VAL_SH) por internação em cada um dos estados do Maranhão e do Rio Grande do Sul, considerando hospitais com mais de 500 internações com VAL_SH informado? O estado é o do município onde o estabelecimento está localizado."
+}

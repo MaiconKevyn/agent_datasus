@@ -1,0 +1,63 @@
+{
+  "state": "respondido",
+  "answer": "Estabelecimento (nome): HOSPITAL GERAL ROBERTO SANTOS · CNES do estabelecimento: 0003859 — Internações (AIHs): 347.722.\nEstabelecimento (nome): HOSPITAL SANTO ANTONIO · CNES do estabelecimento: 2802104 — Internações (AIHs): 338.938.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "UF do hospital em BA / SE",
+    "Ranking solicitado: 2 grupos por Internações (AIHs)."
+  ],
+  "sql": "SELECT h.NO_HOSPITAL AS hospital, i.CNES AS cnes, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN hospital h ON h.CNES = i.CNES\nLEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = h.MUNIC_MOV\nWHERE lower(strip_accents(mh.SG_UF)) IN (lower(strip_accents(?)), lower(strip_accents(?)))\nGROUP BY 1, 2\nORDER BY aihs DESC NULLS LAST, hospital ASC NULLS LAST, cnes ASC NULLS LAST\nLIMIT 2",
+  "params": [
+    "BA",
+    "SE"
+  ],
+  "rows": [
+    [
+      "HOSPITAL GERAL ROBERTO SANTOS",
+      "0003859",
+      347722
+    ],
+    [
+      "HOSPITAL SANTO ANTONIO",
+      "2802104",
+      338938
+    ]
+  ],
+  "columns": [
+    "hospital",
+    "cnes",
+    "aihs"
+  ],
+  "sql_seconds": 0.77895,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.782490624987986,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5647,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5644
+        },
+        "output_tokens": 115,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 5762
+      }
+    }
+  ],
+  "wall_seconds": 4.898558624961879,
+  "system": "agent_datasus",
+  "id": "ranking_conjunto",
+  "question": "Considerando Bahia e Sergipe em conjunto pela UF do estabelecimento, quais foram os dois hospitais com mais internações em toda a base? Quero dois no total."
+}

@@ -1,0 +1,119 @@
+{
+  "state": "respondido",
+  "answer": "Ano de entrada: 2008 — Internações (AIHs): 10.847.124.\nAno de entrada: 2009 — Internações (AIHs): 11.114.932.\nAno de entrada: 2010 — Internações (AIHs): 11.348.269.\nAno de entrada: 2011 — Internações (AIHs): 11.267.107.\nAno de entrada: 2012 — Internações (AIHs): 11.103.230.\nAno de entrada: 2013 — Internações (AIHs): 11.179.448.\nAno de entrada: 2014 — Internações (AIHs): 11.353.704.\nAno de entrada: 2015 — Internações (AIHs): 11.325.421.\nAno de entrada: 2016 — Internações (AIHs): 11.256.224.\nAno de entrada: 2017 — Internações (AIHs): 11.522.847.\nAno de entrada: 2018 — Internações (AIHs): 11.857.648.\nAno de entrada: 2019 — Internações (AIHs): 12.185.437.\nAno de entrada: 2020 — Internações (AIHs): 10.531.843.\nAno de entrada: 2021 — Internações (AIHs): 11.566.528.\nAno de entrada: 2022 — Internações (AIHs): 12.363.890.\nAno de entrada: 2023 — Internações (AIHs): 13.231.522.\nAno de entrada: 2024 — Internações (AIHs): 14.035.832.\nAno de entrada: 2025 — Internações (AIHs): 13.733.489.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025."
+  ],
+  "sql": "SELECT year(i.DT_INTER) AS ano_entrada, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nGROUP BY 1\nORDER BY ano_entrada ASC NULLS LAST\nLIMIT 51",
+  "params": [],
+  "rows": [
+    [
+      2008,
+      10847124
+    ],
+    [
+      2009,
+      11114932
+    ],
+    [
+      2010,
+      11348269
+    ],
+    [
+      2011,
+      11267107
+    ],
+    [
+      2012,
+      11103230
+    ],
+    [
+      2013,
+      11179448
+    ],
+    [
+      2014,
+      11353704
+    ],
+    [
+      2015,
+      11325421
+    ],
+    [
+      2016,
+      11256224
+    ],
+    [
+      2017,
+      11522847
+    ],
+    [
+      2018,
+      11857648
+    ],
+    [
+      2019,
+      12185437
+    ],
+    [
+      2020,
+      10531843
+    ],
+    [
+      2021,
+      11566528
+    ],
+    [
+      2022,
+      12363890
+    ],
+    [
+      2023,
+      13231522
+    ],
+    [
+      2024,
+      14035832
+    ],
+    [
+      2025,
+      13733489
+    ]
+  ],
+  "columns": [
+    "ano_entrada",
+    "aihs"
+  ],
+  "sql_seconds": 0.22369999999999998,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.9186029999982566,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5017,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5014
+        },
+        "output_tokens": 128,
+        "output_tokens_details": {
+          "reasoning_tokens": 36
+        },
+        "total_tokens": 5145
+      }
+    }
+  ],
+  "wall_seconds": 4.114865084004123,
+  "system": "agent_datasus",
+  "id": "GT066",
+  "question": "Qual o total de internações por ano de entrada (data de internação)?"
+}

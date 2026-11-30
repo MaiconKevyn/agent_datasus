@@ -1,0 +1,74 @@
+{
+  "id": "GT183",
+  "system": "agent-txt2sql-langgraph",
+  "category": "temporal",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano_admissao",
+      "total_internacoes_com_uso_uti"
+    ],
+    "row_count": 18,
+    "rows": [
+      [
+        2008,
+        486997
+      ],
+      [
+        2009,
+        530144
+      ],
+      [
+        2010,
+        573535
+      ],
+      [
+        2011,
+        609847
+      ],
+      [
+        2012,
+        638477
+      ],
+      [
+        2013,
+        645119
+      ],
+      [
+        2014,
+        681684
+      ],
+      [
+        2015,
+        702911
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta informa corretamente, conforme os resultados obtidos pela execução, os valores de 2008 (486.997), 2021 (1.183.431), 2022 (1.080.146), 2024 (1.262.681) e 2025 (1.211.324), além da tendência geral. Porém, não apresenta a evolução anual completa solicitada. O SQL usa VAL_UTI > 0, enquanto a referência define uso de UTI por MARCA_UTI > 0; por isso, os resultados não são equivalentes. Por exemplo, a referência traz 472.825 internações em 2008 e 1.211.282 em 2025.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": true,
+    "reason": "Os números e a descrição da tendência correspondem à execução SQL. Porém, a resposta os rotula como internações com uso de UTI, embora a consulta filtre VAL_UTI > 0, que indica valor de UTI faturado, não uso de UTI. O catálogo distingue esse indicador de MARCA_UTI > 0 e informa que não são intercambiáveis; portanto, a afirmação central não é sustentada pelo resultado."
+  }
+}

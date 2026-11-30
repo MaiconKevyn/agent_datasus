@@ -1,0 +1,78 @@
+{
+  "id": "GT173",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid_principal",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 7,
+    "rows": [
+      [
+        "I219",
+        1456345,
+        1456345
+      ],
+      [
+        "I210",
+        284308,
+        284308
+      ],
+      [
+        "I214",
+        103792,
+        103792
+      ],
+      [
+        "I211",
+        87839,
+        87839
+      ],
+      [
+        "I213",
+        79753,
+        79753
+      ],
+      [
+        "I212",
+        31095,
+        31095
+      ],
+      [
+        "I21",
+        20153,
+        20153
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta lista os sete CIDs I21 encontrados, com as contagens em AIHs corretas e na mesma ordem do resultado. Embora o pedido mencione 10, a execução retornou apenas sete grupos, e todos foram incluídos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": false,
+    "reason": "Os códigos e as contagens listados correspondem exatamente à execução. Porém, as descrições por extenso dos CIDs não aparecem nos dados fornecidos; o catálogo apenas informa que existe uma dimensão de descrições CID, sem fornecer esses rótulos. A resposta apresenta sete resultados, não dez, mas essa falta de cobertura não é alucinação."
+  }
+}

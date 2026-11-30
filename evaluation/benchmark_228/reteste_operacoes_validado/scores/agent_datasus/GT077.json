@@ -1,0 +1,110 @@
+{
+  "id": "GT077",
+  "system": "agent_datasus",
+  "category": "outros",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio_res",
+      "codigo_res",
+      "uf_res",
+      "media_dias",
+      "_base",
+      "_validos_media_dias"
+    ],
+    "row_count": 5588,
+    "rows": [
+      [
+        "Abadia de Goiás",
+        520005,
+        "GO",
+        4.694915254237288,
+        13688,
+        13688
+      ],
+      [
+        "Abadia dos Dourados",
+        310010,
+        "MG",
+        4.965671641791045,
+        7370,
+        7370
+      ],
+      [
+        "Abadiânia",
+        520010,
+        "GO",
+        5.162489626556017,
+        12050,
+        12050
+      ],
+      [
+        "Abaetetuba",
+        150010,
+        "PA",
+        3.9316294496547712,
+        202909,
+        202909
+      ],
+      [
+        "Abaeté",
+        310020,
+        "MG",
+        3.853716606561395,
+        28561,
+        28561
+      ],
+      [
+        "Abaiara",
+        230010,
+        "CE",
+        4.708874458874459,
+        9240,
+        9240
+      ],
+      [
+        "Abaré",
+        290020,
+        "BA",
+        3.889365404935049,
+        16089,
+        16089
+      ],
+      [
+        "Abatiá",
+        410010,
+        "PR",
+        4.043208908406524,
+        12752,
+        12752
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "rotulo",
+  "reason": "A resposta apresenta os 5.588 grupos, separa os municípios por código e informa a média de permanência com arredondamento razoável; os valores conferem com os dados executados nos exemplos disponíveis. Para os códigos especiais 530xxx, exibe “Sem informação” onde a referência retorna nome e UF nulos, uma diferença de rótulo. O SQL calcula a média por código de residência, mas a equivalência integral da representação não está comprovada pelo comparador e pelas linhas exibidas.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": false,
+    "reason": "Os valores e a estrutura da tabela são, em geral, compatíveis com a execução, inclusive o total de 5.588 grupos. Porém, para os códigos 530020 a 530180, a consulta retorna município e UF nulos porque esses códigos não têm correspondência na junção com a dimensão `municipios`. A resposta os rotula como “Sem informação” e ainda afirma que isso indica valor nulo na coluna da base, o que não é sustentado: os códigos de residência estão presentes; o nulo decorre da ausência de rótulo na dimensão. Como esse erro afeta apenas parte dos grupos, não considero que contradiga materialmente o resultado central."
+  }
+}

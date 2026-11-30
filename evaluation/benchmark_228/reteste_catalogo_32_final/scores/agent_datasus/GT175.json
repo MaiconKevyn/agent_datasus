@@ -1,0 +1,56 @@
+{
+  "id": "GT175",
+  "system": "agent_datasus",
+  "category": "taxa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "Feminino",
+        3.412303994516851,
+        123759548,
+        123759548
+      ],
+      [
+        "Masculino",
+        5.572806397078738,
+        88064947,
+        88064947
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa as taxas para ambos os sexos: 3,41% para Feminino e 5,57% para Masculino, correspondentes aos valores esperados. A execução mostra que a contagem de valores válidos de MORTE coincide com a base de AIHs em cada sexo, e as taxas sem arredondamento são 3,4123% e 5,5728%; portanto, o denominador usado no SQL produz os mesmos resultados, arredondados a duas casas.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os percentuais correspondem ao cálculo da execução: 3,4123% para feminino e 5,5728% para masculino, arredondados a duas casas. O denominador usado é o total de AIHs de cada sexo; todas têm valor informado para MORTE. O mapeamento de sexo é compatível com o catálogo, que indica que o fato contém feminino (código 3) e masculino (código 1)."
+  }
+}

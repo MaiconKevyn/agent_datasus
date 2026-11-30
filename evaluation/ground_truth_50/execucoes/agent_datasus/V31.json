@@ -1,0 +1,22 @@
+{
+  "state": "respondido",
+  "answer": "Municípios de residência do Paraná com internações iniciadas em março de 2017 em hospitais do próprio estado e de outros estados: 112. “Internações iniciadas em março de 2017” é filtrado pela data de entrada (DT_INTER), não pela data de alta. Municípios de residência são identificados por MUNIC_RES e UF de residência PR; o estado do hospital é identificado pelo município de atendimento. Cada município é contado uma vez, independentemente de quantas internações ocorreram; não é necessário vincular internações à mesma pessoa.",
+  "context": [
+    "“Internações iniciadas em março de 2017” é filtrado pela data de entrada (DT_INTER), não pela data de alta.",
+    "Municípios de residência são identificados por MUNIC_RES e UF de residência PR; o estado do hospital é identificado pelo município de atendimento.",
+    "Cada município é contado uma vez, independentemente de quantas internações ocorreram; não é necessário vincular internações à mesma pessoa."
+  ],
+  "sql": "SELECT COUNT(*) AS municipios_com_atendimento_nos_dois_tipos FROM ( SELECT i.MUNIC_RES FROM internacao i JOIN municipios mr ON i.MUNIC_RES = mr.CO_MUNICIPIO_6D AND mr.SG_UF = 'PR' JOIN hospital h ON i.CNES = h.CNES LEFT JOIN municipios mh ON h.MUNIC_MOV = mh.CO_MUNICIPIO_6D WHERE i.DT_INTER >= DATE '2017-03-01' AND i.DT_INTER < DATE '2017-04-01' GROUP BY i.MUNIC_RES HAVING COUNT(*) FILTER (WHERE mh.SG_UF = 'PR') > 0 AND COUNT(*) FILTER (WHERE mh.SG_UF IS DISTINCT FROM 'PR') > 0 ) municipios;",
+  "rows": [
+    [
+      112
+    ]
+  ],
+  "columns": [
+    "municipios_com_atendimento_nos_dois_tipos"
+  ],
+  "truncated": false,
+  "id": "V31",
+  "pergunta": "Em março de 2017, em quantos municípios de residência do Paraná houve pacientes com internações iniciadas tanto em hospitais do próprio Paraná quanto em hospitais de outro estado? Conte municípios, sem exigir que seja a mesma pessoa.",
+  "segundos": 17.532848624978215
+}

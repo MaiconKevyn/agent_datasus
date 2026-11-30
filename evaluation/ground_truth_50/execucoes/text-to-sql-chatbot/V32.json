@@ -1,0 +1,22 @@
+{
+  "state": "answered",
+  "answer": "Municípios baianos de residência (exceto Salvador), com ≥5 AIHs em hospitais de Salvador, entrada em janeiro de 2020: 259. “Entrada em janeiro de 2020” foi interpretada como DT_INTER no intervalo de 1º a 31 de janeiro de 2020. “Nos hospitais de Salvador” refere-se ao município do estabelecimento; “residência” refere-se ao município de residência do paciente. Internações com código de residência sem correspondência na dimensão de municípios não entram na contagem da Bahia.",
+  "context": [
+    "“Entrada em janeiro de 2020” foi interpretada como DT_INTER no intervalo de 1º a 31 de janeiro de 2020.",
+    "“Nos hospitais de Salvador” refere-se ao município do estabelecimento; “residência” refere-se ao município de residência do paciente. Internações com código de residência sem correspondência na dimensão de municípios não entram na contagem da Bahia."
+  ],
+  "sql": "WITH aih_por_municipio AS (\n  SELECT i.MUNIC_RES,\n         COUNT(*) AS total_aihs\n  FROM internacao i\n  JOIN hospital h ON i.CNES = h.CNES\n  JOIN municipios mh ON h.MUNIC_MOV = mh.CO_MUNICIPIO_6D\n  JOIN municipios mr ON i.MUNIC_RES = mr.CO_MUNICIPIO_6D\n  WHERE mh.CO_MUNICIPIO_6D = 292740\n    AND mh.SG_UF = 'BA'\n    AND mr.SG_UF = 'BA'\n    AND i.MUNIC_RES <> 292740\n    AND i.DT_INTER >= DATE '2020-01-01'\n    AND i.DT_INTER < DATE '2020-02-01'\n  GROUP BY i.MUNIC_RES\n  HAVING COUNT(*) >= 5\n)\nSELECT COUNT(*) AS municipios_distintos\nFROM aih_por_municipio;",
+  "rows": [
+    [
+      259
+    ]
+  ],
+  "columns": [
+    "municipios_distintos"
+  ],
+  "truncated": false,
+  "error": null,
+  "id": "V32",
+  "pergunta": "Nos hospitais de Salvador (BA), quantos municípios distintos de residência da própria Bahia, excluindo Salvador, tiveram ao menos cinco AIHs com entrada em janeiro de 2020?",
+  "segundos": 4.786228457931429
+}

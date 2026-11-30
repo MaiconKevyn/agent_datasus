@@ -1,0 +1,80 @@
+{
+  "id": "GT223",
+  "system": "text-to-sql-chatbot",
+  "category": "outros",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "quintil_pib_per_capita",
+      "municipios",
+      "internacoes_iniciadas",
+      "populacao",
+      "aihs_por_mil_habitantes"
+    ],
+    "row_count": 5,
+    "rows": [
+      [
+        1,
+        1114,
+        276564,
+        5236111,
+        52.82
+      ],
+      [
+        2,
+        1114,
+        543566,
+        9664862,
+        56.24
+      ],
+      [
+        3,
+        1114,
+        907877,
+        15561823,
+        58.34
+      ],
+      [
+        4,
+        1114,
+        1524756,
+        24995075,
+        61.0
+      ],
+      [
+        5,
+        1114,
+        8313765,
+        157859768,
+        52.67
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta descreve corretamente a tendência: a taxa sobe de 52,82 no 1º quintil a 61,00 no 4º e cai para 52,67 no 5º. Também informa corretamente que o 5º quintil tem 8.313.765 internações e 1.114 municípios, e que a taxa é ponderada pela população. Porém, não apresenta as taxas dos quintis intermediários: 56,24 no 2º e 58,34 no 3º. O SQL calcula a taxa por quintil e seus resultados correspondem aos esperados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores das taxas, a subida até ao 4º quintil e a queda no 5º correspondem às linhas retornadas. O 5º quintil também tem o maior número de internações iniciadas (8.313.765), e cada quintil contém 1.114 municípios. A ponderação pela população é compatível com a fórmula da consulta."
+  }
+}

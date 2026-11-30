@@ -1,0 +1,291 @@
+{
+  "state": "answered",
+  "answer": "O custo médio por dia-calendário e o número de internações variam por especialidade e desfecho. Entre os grupos com mais internações, o valor foi de R$ 493,79 para internações cirúrgicas sem óbito (66.544.303) e R$ 1.330,02 com óbito (1.409.582); nas clínicas, R$ 151,42 sem óbito (69.401.186) e R$ 487,24 com óbito (7.241.505). O maior custo médio informado foi em “Não documentado”: R$ 2.861,50 sem óbito (1.560) e R$ 3.012,50 com óbito (1.258); em saúde mental de longa permanência, foi R$ 0,00 para ambos os desfechos.\n\nOs valores são nominais. Os dias foram contados de forma inclusiva, e a média considera o custo diário de cada AIH; não houve recorte temporal.",
+  "sql": "SELECT\n  i.ESPEC AS codigo_especialidade,\n  CASE i.ESPEC\n    WHEN 1 THEN 'Cirúrgico'\n    WHEN 2 THEN 'Obstétrico'\n    WHEN 3 THEN 'Clínico'\n    WHEN 4 THEN 'Crônicos'\n    WHEN 5 THEN 'Psiquiatria'\n    WHEN 6 THEN 'Pneumologia sanitária'\n    WHEN 7 THEN 'Pediátrico'\n    WHEN 8 THEN 'Reabilitação'\n    WHEN 9 THEN 'Leito dia / cirúrgico'\n    WHEN 10 THEN 'Leito dia / AIDS'\n    WHEN 11 THEN 'Leito dia / fibrose cística'\n    WHEN 12 THEN 'Leito dia / intercorrência pós-transplante'\n    WHEN 13 THEN 'Leito dia / geriatria'\n    WHEN 14 THEN 'Leito dia / saúde mental'\n    WHEN 17 THEN 'Não documentado'\n    WHEN 87 THEN 'Saúde mental (longa permanência)'\n    ELSE 'Outra classificação'\n  END AS especialidade_leito,\n  CASE WHEN i.MORTE THEN 'Óbito' ELSE 'Não óbito' END AS desfecho,\n  COUNT(*) AS internacoes,\n  ROUND(AVG(i.VAL_TOT / (date_diff('day', i.DT_INTER, i.DT_SAIDA) + 1)), 2) AS custo_medio_por_dia_calendario\nFROM internacao i\nGROUP BY 1, 2, 3\nORDER BY 1, 3",
+  "rows": [
+    {
+      "codigo_especialidade": 1,
+      "especialidade_leito": "Cirúrgico",
+      "desfecho": "Não óbito",
+      "internacoes": 66544303,
+      "custo_medio_por_dia_calendario": 493.79
+    },
+    {
+      "codigo_especialidade": 1,
+      "especialidade_leito": "Cirúrgico",
+      "desfecho": "Óbito",
+      "internacoes": 1409582,
+      "custo_medio_por_dia_calendario": 1330.02
+    },
+    {
+      "codigo_especialidade": 2,
+      "especialidade_leito": "Obstétrico",
+      "desfecho": "Não óbito",
+      "internacoes": 37811332,
+      "custo_medio_por_dia_calendario": 195.96
+    },
+    {
+      "codigo_especialidade": 2,
+      "especialidade_leito": "Obstétrico",
+      "desfecho": "Óbito",
+      "internacoes": 11108,
+      "custo_medio_por_dia_calendario": 512.87
+    },
+    {
+      "codigo_especialidade": 3,
+      "especialidade_leito": "Clínico",
+      "desfecho": "Não óbito",
+      "internacoes": 69401186,
+      "custo_medio_por_dia_calendario": 151.42
+    },
+    {
+      "codigo_especialidade": 3,
+      "especialidade_leito": "Clínico",
+      "desfecho": "Óbito",
+      "internacoes": 7241505,
+      "custo_medio_por_dia_calendario": 487.24
+    },
+    {
+      "codigo_especialidade": 4,
+      "especialidade_leito": "Crônicos",
+      "desfecho": "Não óbito",
+      "internacoes": 308622,
+      "custo_medio_por_dia_calendario": 189.95
+    },
+    {
+      "codigo_especialidade": 4,
+      "especialidade_leito": "Crônicos",
+      "desfecho": "Óbito",
+      "internacoes": 95580,
+      "custo_medio_por_dia_calendario": 85.21
+    },
+    {
+      "codigo_especialidade": 5,
+      "especialidade_leito": "Psiquiatria",
+      "desfecho": "Não óbito",
+      "internacoes": 3115973,
+      "custo_medio_por_dia_calendario": 89.93
+    },
+    {
+      "codigo_especialidade": 5,
+      "especialidade_leito": "Psiquiatria",
+      "desfecho": "Óbito",
+      "internacoes": 5303,
+      "custo_medio_por_dia_calendario": 48.87
+    },
+    {
+      "codigo_especialidade": 6,
+      "especialidade_leito": "Pneumologia sanitária",
+      "desfecho": "Não óbito",
+      "internacoes": 112616,
+      "custo_medio_por_dia_calendario": 149.76
+    },
+    {
+      "codigo_especialidade": 6,
+      "especialidade_leito": "Pneumologia sanitária",
+      "desfecho": "Óbito",
+      "internacoes": 7743,
+      "custo_medio_por_dia_calendario": 230.07
+    },
+    {
+      "codigo_especialidade": 7,
+      "especialidade_leito": "Pediátrico",
+      "desfecho": "Não óbito",
+      "internacoes": 22282944,
+      "custo_medio_por_dia_calendario": 173.7
+    },
+    {
+      "codigo_especialidade": 7,
+      "especialidade_leito": "Pediátrico",
+      "desfecho": "Óbito",
+      "internacoes": 353963,
+      "custo_medio_por_dia_calendario": 927.94
+    },
+    {
+      "codigo_especialidade": 8,
+      "especialidade_leito": "Reabilitação",
+      "desfecho": "Não óbito",
+      "internacoes": 286849,
+      "custo_medio_por_dia_calendario": 47.43
+    },
+    {
+      "codigo_especialidade": 8,
+      "especialidade_leito": "Reabilitação",
+      "desfecho": "Óbito",
+      "internacoes": 649,
+      "custo_medio_por_dia_calendario": 65.11
+    },
+    {
+      "codigo_especialidade": 9,
+      "especialidade_leito": "Leito dia / cirúrgico",
+      "desfecho": "Não óbito",
+      "internacoes": 2020359,
+      "custo_medio_por_dia_calendario": 532.8
+    },
+    {
+      "codigo_especialidade": 9,
+      "especialidade_leito": "Leito dia / cirúrgico",
+      "desfecho": "Óbito",
+      "internacoes": 2554,
+      "custo_medio_por_dia_calendario": 742.49
+    },
+    {
+      "codigo_especialidade": 10,
+      "especialidade_leito": "Leito dia / AIDS",
+      "desfecho": "Não óbito",
+      "internacoes": 125769,
+      "custo_medio_por_dia_calendario": 12.77
+    },
+    {
+      "codigo_especialidade": 10,
+      "especialidade_leito": "Leito dia / AIDS",
+      "desfecho": "Óbito",
+      "internacoes": 73,
+      "custo_medio_por_dia_calendario": 58.06
+    },
+    {
+      "codigo_especialidade": 11,
+      "especialidade_leito": "Leito dia / fibrose cística",
+      "desfecho": "Não óbito",
+      "internacoes": 104,
+      "custo_medio_por_dia_calendario": 66.62
+    },
+    {
+      "codigo_especialidade": 11,
+      "especialidade_leito": "Leito dia / fibrose cística",
+      "desfecho": "Óbito",
+      "internacoes": 3,
+      "custo_medio_por_dia_calendario": 283.41
+    },
+    {
+      "codigo_especialidade": 12,
+      "especialidade_leito": "Leito dia / intercorrência pós-transplante",
+      "desfecho": "Não óbito",
+      "internacoes": 109942,
+      "custo_medio_por_dia_calendario": 117.11
+    },
+    {
+      "codigo_especialidade": 12,
+      "especialidade_leito": "Leito dia / intercorrência pós-transplante",
+      "desfecho": "Óbito",
+      "internacoes": 359,
+      "custo_medio_por_dia_calendario": 677.22
+    },
+    {
+      "codigo_especialidade": 13,
+      "especialidade_leito": "Leito dia / geriatria",
+      "desfecho": "Não óbito",
+      "internacoes": 8475,
+      "custo_medio_por_dia_calendario": 20.86
+    },
+    {
+      "codigo_especialidade": 13,
+      "especialidade_leito": "Leito dia / geriatria",
+      "desfecho": "Óbito",
+      "internacoes": 1,
+      "custo_medio_por_dia_calendario": 35.03
+    },
+    {
+      "codigo_especialidade": 14,
+      "especialidade_leito": "Leito dia / saúde mental",
+      "desfecho": "Não óbito",
+      "internacoes": 248929,
+      "custo_medio_por_dia_calendario": 24.15
+    },
+    {
+      "codigo_especialidade": 14,
+      "especialidade_leito": "Leito dia / saúde mental",
+      "desfecho": "Óbito",
+      "internacoes": 46,
+      "custo_medio_por_dia_calendario": 30.02
+    },
+    {
+      "codigo_especialidade": 17,
+      "especialidade_leito": "Não documentado",
+      "desfecho": "Não óbito",
+      "internacoes": 1560,
+      "custo_medio_por_dia_calendario": 2861.5
+    },
+    {
+      "codigo_especialidade": 17,
+      "especialidade_leito": "Não documentado",
+      "desfecho": "Óbito",
+      "internacoes": 1258,
+      "custo_medio_por_dia_calendario": 3012.5
+    },
+    {
+      "codigo_especialidade": 87,
+      "especialidade_leito": "Saúde mental (longa permanência)",
+      "desfecho": "Não óbito",
+      "internacoes": 314791,
+      "custo_medio_por_dia_calendario": 0.0
+    },
+    {
+      "codigo_especialidade": 87,
+      "especialidade_leito": "Saúde mental (longa permanência)",
+      "desfecho": "Óbito",
+      "internacoes": 1014,
+      "custo_medio_por_dia_calendario": 0.0
+    }
+  ],
+  "columns": [
+    "codigo_especialidade",
+    "especialidade_leito",
+    "desfecho",
+    "internacoes",
+    "custo_medio_por_dia_calendario"
+  ],
+  "attempts": 1,
+  "sql_seconds": 1.2065353749785572,
+  "executed": true,
+  "kind": "answered",
+  "latency": 10.556271874986123,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12745,
+        "completion_tokens": 884,
+        "total_tokens": 13629,
+        "prompt_tokens_details": {
+          "cached_tokens": 12742,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 310,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 1528,
+        "completion_tokens": 217,
+        "total_tokens": 1745,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1525,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 11.21671895799227,
+  "system": "health-system-chatbot",
+  "id": "GT230",
+  "question": "Qual é o custo médio por dia-calendário de internação, calculado pela média do custo total por dia de cada AIH, por especialidade do leito conforme a classificação da AIH e por desfecho (óbito ou não durante a internação)? Inclua a quantidade de internações em cada grupo."
+}

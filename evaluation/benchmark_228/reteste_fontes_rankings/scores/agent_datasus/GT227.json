@@ -1,0 +1,110 @@
+{
+  "id": "GT227",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "procedimento",
+      "sexo",
+      "faixa_idade",
+      "codigo_proc",
+      "aihs_distintas",
+      "_base"
+    ],
+    "row_count": 18,
+    "rows": [
+      [
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        "Feminino",
+        "0–17",
+        "0303140151",
+        2274193,
+        2274193
+      ],
+      [
+        "PARTO NORMAL",
+        "Feminino",
+        "0–17",
+        "0310010039",
+        2120493,
+        2120493
+      ],
+      [
+        "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+        "Feminino",
+        "0–17",
+        "0303010061",
+        1267067,
+        1267067
+      ],
+      [
+        "PARTO NORMAL",
+        "Feminino",
+        "18–64",
+        "0310010039",
+        15592060,
+        15592060
+      ],
+      [
+        "PARTO CESARIANO",
+        "Feminino",
+        "18–64",
+        "0411010034",
+        10441176,
+        10441177
+      ],
+      [
+        "TRATAMENTO DE INTERCORRENCIAS CLINICAS NA GRAVIDEZ",
+        "Feminino",
+        "18–64",
+        "0303100044",
+        3277093,
+        3277093
+      ],
+      [
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        "Feminino",
+        "65+",
+        "0303140151",
+        2017122,
+        2017122
+      ],
+      [
+        "TRATAMENTO DE INSUFICIENCIA CARDIACA",
+        "Feminino",
+        "65+",
+        "0303060212",
+        1254740,
+        1254740
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os três procedimentos e o número de AIHs distintas para cada uma das seis combinações de sexo e faixa etária. Os nomes e valores correspondem aos resultados esperados; as faixas 0–17, 18–64 e 65+ representam os cortes solicitados. Os códigos acrescentados são compatíveis com os procedimentos exibidos. O SQL calcula as AIHs distintas por procedimento e grupo etário e seleciona os três primeiros de cada grupo. Embora a consulta executada tenha uma contagem auxiliar de vínculos diferente para parto cesariano (10.441.177 contra 10.441.176 AIHs distintas), a resposta informa o valor correto de AIHs distintas, 10.441.176.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os 18 procedimentos, rótulos, faixas etárias e contagens apresentados correspondem às linhas retornadas pela execução. A consulta conta AIHs distintas por procedimento e combinação de sexo e faixa etária, e os cortes de idade usados são os informados na resposta."
+  }
+}

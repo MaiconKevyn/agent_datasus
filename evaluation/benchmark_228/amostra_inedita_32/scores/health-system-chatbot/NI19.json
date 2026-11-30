@@ -1,0 +1,47 @@
+{
+  "id": "NI19",
+  "system": "health-system-chatbot",
+  "category": "Diagnóstico",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "internacoes"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1633079
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1633079,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": true,
+  "cause": "filtro",
+  "reason": "A resposta informa corretamente 1.633.079, igual ao resultado esperado e ao resultado obtido. Porém, o SQL executado não aplica TRIM a DIAG_SECUN; assim, não exclui valores compostos apenas por espaços, ao contrário do SQL de referência e do pedido de desconsiderar vazios. A diferença não altera o total exibido, mas o SQL não implementa integralmente o filtro solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O valor 1.633.079 corresponde ao resultado da consulta executada. O filtro usa altas em 2013, exclui DIAG_SECUN vazio e '0000', e exige que o diagnóstico secundário seja diferente do principal, conforme solicitado. A afirmação descreve corretamente o recorte consultado."
+  }
+}

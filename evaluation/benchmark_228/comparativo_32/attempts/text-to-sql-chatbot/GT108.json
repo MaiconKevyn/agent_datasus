@@ -1,0 +1,96 @@
+{
+  "state": "answered",
+  "answer": "Foram registradas **81.997.213 internações de pacientes pardos**, **70.083.044 de brancos**, **7.966.355 de pretos**, **2.680.163 de amarelos** e **588.244 de indígenas**. Em **48.509.476 internações**, a raça/cor estava sem informação. A contagem considera todo o período disponível, sem recorte por ano.",
+  "sql": "SELECT i.RACA_COR AS codigo_raca_cor,\n       COALESCE(r.DESCRICAO, 'Sem informação') AS raca_cor,\n       COUNT(*) AS internacoes\nFROM internacao i\nLEFT JOIN raca_cor r ON i.RACA_COR = r.RACA_COR\nGROUP BY i.RACA_COR, COALESCE(r.DESCRICAO, 'Sem informação')\nORDER BY internacoes DESC\nLIMIT 10000",
+  "rows": [
+    [
+      3,
+      "Parda",
+      81997213
+    ],
+    [
+      1,
+      "Branca",
+      70083044
+    ],
+    [
+      99,
+      "Sem informação",
+      48509476
+    ],
+    [
+      2,
+      "Preta",
+      7966355
+    ],
+    [
+      4,
+      "Amarela",
+      2680163
+    ],
+    [
+      5,
+      "Indígena",
+      588244
+    ]
+  ],
+  "columns": [
+    "codigo_raca_cor",
+    "raca_cor",
+    "internacoes"
+  ],
+  "sql_seconds": 1.0042270419653505,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.812813416006975,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12310,
+        "completion_tokens": 333,
+        "total_tokens": 12643,
+        "prompt_tokens_details": {
+          "cached_tokens": 12307,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 84,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 564,
+        "completion_tokens": 92,
+        "total_tokens": 656,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 6.3904542500386015,
+  "system": "text-to-sql-chatbot",
+  "id": "GT108",
+  "question": "Quantas internações por raça/cor do paciente?"
+}

@@ -1,0 +1,85 @@
+{
+  "state": "answered",
+  "answer": "Os quatro códigos de diagnóstico principal mais frequentes foram: **I638 — 13.817 internações; I639 — 2.208; I635 — 2.044; e I630 — 1.186**. Considerei todos os códigos iniciados por I63 e ordenei por quantidade, usando o código para desempatar.",
+  "sql": "SELECT i.DIAG_PRINC AS codigo_cid,\n       COALESCE(c.DESCRICAO, cm.DESCRICAO) AS diagnostico,\n       COUNT(*) AS internacoes\nFROM internacao i\nLEFT JOIN cid c ON i.DIAG_PRINC = c.CID\nLEFT JOIN cid_manuais cm ON i.DIAG_PRINC = cm.CID\nWHERE year(i.DT_SAIDA) = 2020\n  AND i.DIAG_PRINC LIKE 'I63%'\nGROUP BY i.DIAG_PRINC, c.DESCRICAO, cm.DESCRICAO\nORDER BY internacoes DESC, codigo_cid ASC\nLIMIT 4",
+  "rows": [
+    {
+      "codigo_cid": "I638",
+      "diagnostico": "Outr infartos cerebrais",
+      "internacoes": 13817
+    },
+    {
+      "codigo_cid": "I639",
+      "diagnostico": "Infarto cerebral NE",
+      "internacoes": 2208
+    },
+    {
+      "codigo_cid": "I635",
+      "diagnostico": "Inf cer dev oclusao estenose NE art cerebr",
+      "internacoes": 2044
+    },
+    {
+      "codigo_cid": "I630",
+      "diagnostico": "Infarto cerebr dev tromb arterias pre-cerebr",
+      "internacoes": 1186
+    }
+  ],
+  "columns": [
+    "codigo_cid",
+    "diagnostico",
+    "internacoes"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.2055032909847796,
+  "executed": true,
+  "kind": "answered",
+  "latency": 12.8042603750946,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12729,
+        "completion_tokens": 316,
+        "total_tokens": 13045,
+        "prompt_tokens_details": {
+          "cached_tokens": 12726,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 690,
+        "completion_tokens": 75,
+        "total_tokens": 765,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 13.4871956249699,
+  "system": "health-system-chatbot",
+  "id": "NI20",
+  "question": "Entre as internações com alta em 2020 e diagnóstico principal da categoria I63, quais foram os quatro códigos completos de diagnóstico principal mais frequentes? Informe código e quantidade, usando ordem de código para desempatar."
+}

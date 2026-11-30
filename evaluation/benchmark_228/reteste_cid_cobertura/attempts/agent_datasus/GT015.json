@@ -1,0 +1,51 @@
+{
+  "state": "respondido",
+  "answer": "Descrição cadastrada: Tuberc respirat c/conf bacteriol e histolog.",
+  "context": [
+    "Unidade de análise: registros do cadastro de códigos CID.",
+    "Código CID cadastral = A15"
+  ],
+  "sql": "SELECT min(d.DESCRICAO) AS descricao_cadastral, count(*) AS _base\nFROM cid d\nWHERE d.CID = ?\nLIMIT 51",
+  "params": [
+    "A15"
+  ],
+  "rows": [
+    [
+      "Tuberc respirat c/conf bacteriol e histolog"
+    ]
+  ],
+  "columns": [
+    "descricao_cadastral"
+  ],
+  "sql_seconds": 0.0020299999999999997,
+  "executed": true,
+  "kind": "answered",
+  "latency": 7.251433417026419,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5009,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5006
+        },
+        "output_tokens": 157,
+        "output_tokens_details": {
+          "reasoning_tokens": 50
+        },
+        "total_tokens": 5166
+      }
+    }
+  ],
+  "wall_seconds": 8.597883915994316,
+  "system": "agent_datasus",
+  "id": "GT015",
+  "question": "Qual a descrição do código CID A15?"
+}

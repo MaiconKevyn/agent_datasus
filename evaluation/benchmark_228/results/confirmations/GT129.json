@@ -1,0 +1,110 @@
+{
+  "id": "GT129",
+  "original": {
+    "id": "GT129",
+    "difficulty": "hard",
+    "question": "Quais códigos CID aparecem como diagnóstico principal em óbitos registrados?",
+    "query": "SELECT c.\"CID\", c.\"DESCRICAO\", COUNT(*) AS total_mortes FROM internacoes i JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" WHERE i.\"MORTE\" = true AND i.\"DIAG_PRINC\" IS NOT NULL GROUP BY c.\"CID\", c.\"DESCRICAO\" ORDER BY total_mortes DESC LIMIT 10;",
+    "tables": [
+      "internacoes",
+      "cid"
+    ],
+    "notes": "Policy update: analytical death-cause questions use internacoes.DIAG_PRINC joined to cid with MORTE = true; CID_MORTE is audit-only and is not the default death-cause dimension. This replaces the previous CID_MORTE anti-join requirement, which is not coherent under the DIAG_PRINC + MORTE=true policy.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...LECT c.\"CID\", c.\"DESCRICAO\", COUNT(*) AS total_mortes FROM internacoes i JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" WHERE...\n                                                                      ^",
+    "seconds": 0.0007425420335493982,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantos códigos CID distintos aparecem como diagnóstico principal em internações que terminaram em óbito?",
+    "sql": "SELECT COUNT(DISTINCT DIAG_PRINC) AS cids FROM internacao WHERE MORTE",
+    "category": "join_dimensao",
+    "prior_reason": "Lista com milhares de códigos; reescrita para contagem."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais são os 10 códigos CID mais frequentes como diagnóstico principal nas internações que terminaram em óbito?",
+    "sql": "SELECT i.DIAG_PRINC AS CID, COALESCE(c.DESCRICAO, cm.DESCRICAO) AS DESCRICAO, COUNT(*) AS total_mortes FROM internacao i LEFT JOIN cid c ON i.DIAG_PRINC = c.CID LEFT JOIN cid_manuais cm ON i.DIAG_PRINC = cm.CID WHERE i.MORTE = TRUE GROUP BY i.DIAG_PRINC, COALESCE(c.DESCRICAO, cm.DESCRICAO) ORDER BY total_mortes DESC, CID LIMIT 10",
+    "reason": "A candidata mudou a solicitação de identificar códigos para contar códigos distintos. A pergunta original e sua consulta indicam uma lista ordenada dos 10 códigos mais frequentes; explicitei esse limite na redação. A consulta usa a tabela correta, conta internações com óbito por diagnóstico principal e inclui códigos ausentes de cid por meio de cid_manuais.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Quais são os 10 códigos CID mais frequentes como diagnóstico principal nas internações que terminaram em óbito?",
+      "reason": "A pergunta preserva o construto indicado pela intenção original e explicita o limite de 10 já presente na consulta de referência. A consulta conta AIHs com MORTE = TRUE por diagnóstico principal; os LEFT JOINs às dimensões CID e CID manuais preservam diagnósticos sem correspondência em uma delas, sem excluir internações."
+    }
+  },
+  "status": "Corrected",
+  "question": "Quais são os 10 códigos CID mais frequentes como diagnóstico principal nas internações que terminaram em óbito?",
+  "sql": "SELECT i.DIAG_PRINC AS CID, COALESCE(c.DESCRICAO, cm.DESCRICAO) AS DESCRICAO, COUNT(*) AS total_mortes FROM internacao i LEFT JOIN cid c ON i.DIAG_PRINC = c.CID LEFT JOIN cid_manuais cm ON i.DIAG_PRINC = cm.CID WHERE i.MORTE = TRUE GROUP BY i.DIAG_PRINC, COALESCE(c.DESCRICAO, cm.DESCRICAO) ORDER BY total_mortes DESC, CID LIMIT 10",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "CID",
+      "DESCRICAO",
+      "total_mortes"
+    ],
+    "rows": [
+      [
+        "A419",
+        "Septicemia NE",
+        680939
+      ],
+      [
+        "J189",
+        "Pneumonia NE",
+        449206
+      ],
+      [
+        "I64",
+        "Acid vasc cerebr NE como hemorrag isquemico",
+        419416
+      ],
+      [
+        "B342",
+        "Infecc p/coronavirus NE",
+        394001
+      ],
+      [
+        "J960",
+        "Insuf respirat aguda",
+        260604
+      ],
+      [
+        "I500",
+        "Insuf cardiaca congestiva",
+        229732
+      ],
+      [
+        "I509",
+        "Insuf cardiaca NE",
+        178232
+      ],
+      [
+        "A499",
+        "Infecc bacter NE",
+        160991
+      ],
+      [
+        "I219",
+        "Infarto agudo do miocardio NE",
+        153559
+      ],
+      [
+        "A418",
+        "Outr septicemias espec",
+        144695
+      ]
+    ],
+    "truncated": false,
+    "seconds": 3.5229450420010835
+  },
+  "difficulty": "hard",
+  "category": "join_dimensao",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta final é semanticamente equivalente à original: especifica que os códigos devem ser os de DIAG_PRINC nas internações com MORTE=TRUE. Embora a pergunta original diga “óbitos registrados”, o esclarecimento como internações que terminaram em óbito é razoável e não substitui a variável clínica por CID_MORTE, cuja cobertura histórica é parcial. O SQL usa a unidade disponível — internações/AIHs, não pessoas únicas — e COUNT(*) é adequado ao grão de uma linha por AIH; os LEFT JOINs às dimensões CID não excluem internações e não multiplicam linhas. O ranking e o desempate são compatíveis com os 10 mais frequentes. O resultado descreve diagnósticos principais associados a internações com óbito, não causas do óbito."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "state": "answered",
+  "answer": "Hospitais de Goiânia com saídas em janeiro e em todos os demais meses de 2020: 33. Interpretei “hospitais do município de Goiânia” como estabelecimentos localizados em Goiânia, usando o município do hospital (MUNIC_MOV), não a residência dos pacientes. “Em cada um dos outros onze meses” significa pelo menos uma saída em todos os meses de fevereiro a dezembro de 2020, além de janeiro.",
+  "context": [
+    "Interpretei “hospitais do município de Goiânia” como estabelecimentos localizados em Goiânia, usando o município do hospital (MUNIC_MOV), não a residência dos pacientes.",
+    "“Em cada um dos outros onze meses” significa pelo menos uma saída em todos os meses de fevereiro a dezembro de 2020, além de janeiro."
+  ],
+  "sql": "WITH hospitais_mensais AS (\n  SELECT i.CNES\n  FROM internacao i\n  JOIN hospital h ON i.CNES = h.CNES\n  JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\n  WHERE m.CO_MUNICIPIO_6D = 520870\n    AND m.SG_UF = 'GO'\n    AND year(i.DT_SAIDA) = 2020\n  GROUP BY i.CNES\n  HAVING COUNT(DISTINCT month(i.DT_SAIDA)) = 12\n)\nSELECT COUNT(*) AS hospitais\nFROM hospitais_mensais;",
+  "rows": [
+    [
+      33
+    ]
+  ],
+  "columns": [
+    "hospitais"
+  ],
+  "truncated": false,
+  "error": null,
+  "id": "V35",
+  "pergunta": "Dos hospitais do município de Goiânia (GO) que registraram saídas em janeiro de 2020, quantos também registraram pelo menos uma saída em cada um dos outros onze meses daquele ano?",
+  "segundos": 4.964786499971524
+}

@@ -1,0 +1,92 @@
+{
+  "id": "GT125",
+  "original": {
+    "id": "GT125",
+    "difficulty": "hard",
+    "question": "Qual a distribuição e percentual de internações em UTI por dia da semana?",
+    "query": "SELECT t.dia_semana, COUNT(*) AS total_internacoes_uti, ROUND(COUNT(*) * 100.0 / SUM(COUNT(*)) OVER (), 2) AS pct_total FROM internacoes i JOIN tempo t ON i.\"DT_INTER\" = t.data WHERE i.\"VAL_UTI\" > 0 GROUP BY t.dia_semana ORDER BY t.dia_semana;",
+    "tables": [
+      "internacoes",
+      "tempo"
+    ],
+    "notes": "HARD: JOIN with tempo dimension table + window function SUM() OVER () for percentage + VAL_UTI > 0 filter. dia_semana: 1=Monday ... 7=Sunday. Result: 7 rows. Weekdays (Mon-Fri) each ~15%, weekends lower (~13%). Mon: 175,763 (15.85%); Fri: 164,461 (14.83%).",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...(*) * 100.0 / SUM(COUNT(*)) OVER (), 2) AS pct_total FROM internacoes i JOIN tempo t ON i.\"DT_INTER\" = t.data WHERE...\n                                                                     ^",
+    "seconds": 0.0006811660132370889,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual a distribuição e percentual de internações em UTI por dia da semana?",
+    "sql": "SELECT dayofweek(DT_SAIDA) AS dia_semana,\n       COUNT(*) AS internacoes_uti,\n       ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 2) AS percentual\nFROM internacao\nWHERE MARCA_UTI > 0\nGROUP BY 1\nORDER BY 1",
+    "category": "agregacao_complexa",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual a distribuição e o percentual das internações com valor de UTI registrado, agrupadas pelo dia da semana da internação?",
+    "sql": "SELECT dayofweek(DT_INTER) AS dia_semana,\n       COUNT(*) AS total_internacoes_uti,\n       ROUND(COUNT(*) * 100.0 / SUM(COUNT(*)) OVER (), 2) AS percentual\nFROM internacao\nWHERE VAL_UTI > 0\nGROUP BY 1\nORDER BY 1",
+    "reason": "A intenção original usa VAL_UTI > 0, que identifica internações com valor de UTI registrado; MARCA_UTI > 0 mede utilização de UTI e muda o critério. O SQL candidato também agrupava pelo dia da alta, mas o original especifica DT_INTER. A pergunta explicita essas convenções para evitar ambiguidade.",
+    "second_review": {
+      "status": "Corrected",
+      "question": "Qual a distribuição e o percentual das internações em que houve utilização de UTI, agrupadas pelo dia da semana da internação?",
+      "sql": "SELECT CAST(strftime(DT_INTER, '%u') AS INTEGER) AS dia_semana, COUNT(*) AS total_internacoes_uti, ROUND(COUNT(*) * 100.0 / SUM(COUNT(*)) OVER (), 2) AS percentual FROM internacao WHERE MARCA_UTI > 0 GROUP BY 1 ORDER BY 1",
+      "reason": "O SQL candidato filtra VAL_UTI > 0, que indica valor de UTI faturado, não necessariamente todas as internações em que houve utilização de UTI. Para esse construto, o catálogo define MARCA_UTI > 0. O SQL substituto agrupa pelo dia da semana de DT_INTER, mantendo a intenção original de considerar o dia da internação; a numeração resultante é ISO, de segunda-feira (1) a domingo (7)."
+    }
+  },
+  "status": "Unverifiable",
+  "question": "Qual a distribuição e o percentual das internações com valor de UTI registrado, agrupadas pelo dia da semana da internação?",
+  "sql": "SELECT dayofweek(DT_INTER) AS dia_semana,\n       COUNT(*) AS total_internacoes_uti,\n       ROUND(COUNT(*) * 100.0 / SUM(COUNT(*)) OVER (), 2) AS percentual\nFROM internacao\nWHERE VAL_UTI > 0\nGROUP BY 1\nORDER BY 1",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "dia_semana",
+      "total_internacoes_uti",
+      "percentual"
+    ],
+    "rows": [
+      [
+        0,
+        1695074,
+        11.38
+      ],
+      [
+        1,
+        2411155,
+        16.19
+      ],
+      [
+        2,
+        2364389,
+        15.88
+      ],
+      [
+        3,
+        2339658,
+        15.71
+      ],
+      [
+        4,
+        2272450,
+        15.26
+      ],
+      [
+        5,
+        2140844,
+        14.38
+      ],
+      [
+        6,
+        1667072,
+        11.2
+      ]
+    ],
+    "truncated": false,
+    "seconds": 8.977360040997155
+  },
+  "difficulty": "hard",
+  "category": "agregacao_complexa"
+}

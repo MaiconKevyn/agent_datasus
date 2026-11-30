@@ -1,0 +1,110 @@
+{
+  "id": "GT077",
+  "system": "agent_datasus",
+  "category": "outros",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio_res",
+      "uf_res",
+      "codigo_res",
+      "media_dias",
+      "_base",
+      "_validos_media_dias"
+    ],
+    "row_count": 51,
+    "rows": [
+      [
+        "Abadia de Goiás",
+        "GO",
+        520005,
+        4.694915254237288,
+        13688,
+        13688
+      ],
+      [
+        "Abadia dos Dourados",
+        "MG",
+        310010,
+        4.965671641791045,
+        7370,
+        7370
+      ],
+      [
+        "Abadiânia",
+        "GO",
+        520010,
+        5.162489626556017,
+        12050,
+        12050
+      ],
+      [
+        "Abaetetuba",
+        "PA",
+        150010,
+        3.9316294496547712,
+        202909,
+        202909
+      ],
+      [
+        "Abaeté",
+        "MG",
+        310020,
+        3.853716606561395,
+        28561,
+        28561
+      ],
+      [
+        "Abaiara",
+        "CE",
+        230010,
+        4.708874458874459,
+        9240,
+        9240
+      ],
+      [
+        "Abaré",
+        "BA",
+        290020,
+        3.889365404935049,
+        16089,
+        16089
+      ],
+      [
+        "Abatiá",
+        "PR",
+        410010,
+        4.043208908406524,
+        12752,
+        12752
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "truncamento",
+  "reason": "As cinco médias apresentadas correspondem aos valores obtidos para esses municípios, identificados por nome, UF e código. Porém, a pergunta pede os municípios separadamente, e a resposta traz apenas cinco; a execução contém 51 grupos, enquanto o resultado esperado tem 5.588. O SQL executado calcula a média por município, mas a resposta não apresenta todos os grupos solicitados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os cinco municípios apresentados correspondem aos primeiros cinco grupos retornados pela consulta, com nomes, UFs, códigos e médias coerentes com os resultados; as médias foram arredondadas para duas casas decimais. A nota de que os demais grupos estão nos detalhes é compatível com a exibição limitada a 50 grupos."
+  }
+}

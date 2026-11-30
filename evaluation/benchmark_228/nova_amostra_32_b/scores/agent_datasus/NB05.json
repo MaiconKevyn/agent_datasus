@@ -1,0 +1,49 @@
+{
+  "id": "NB05",
+  "system": "agent_datasus",
+  "category": "Perfil",
+  "difficulty": "fácil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        0,
+        0
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": {
+    "expected": 460056,
+    "literal_found": false
+  },
+  "label": "Incorrect",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta informa 0 internações, mas a consulta de referência retorna 460056. O SQL aplicado filtrou idade ≤ 0; o pedido é por crianças com menos de um ano completo, correspondente ao valor de idade igual a 0, e o resultado executado não sustenta a contagem apresentada.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A resposta informa zero AIHs, em concordância com a execução reproduzida: a contagem foi 0 para internações com entrada em 2017, leito pediátrico e IDADE ≤ 0. O catálogo confirma que IDADE é registrada em anos completos e que ESPEC=7 corresponde a leito pediátrico."
+  }
+}

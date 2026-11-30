@@ -1,0 +1,161 @@
+{
+  "state": "answerable",
+  "answer": "A média estadual de mortalidade foi **5,19%**. Os 10 municípios com taxas mais altas, considerando apenas municípios com mais de 500 internações, são:\n\n| Município | Internações | Óbitos | Mortalidade |\n|---|---:|---:|---:|\n| Pinheiro Machado | 12.580 | 972 | 7,73% |\n| Pirapó | 2.972 | 227 | 7,64% |\n| Santo Antônio das Missões | 10.637 | 804 | 7,56% |\n| Morro Redondo | 6.100 | 461 | 7,56% |\n| Uruguaiana | 118.716 | 8.701 | 7,33% |\n| Rosário do Sul | 53.202 | 3.867 | 7,27% |\n| Bagé | 136.302 | 9.841 | 7,22% |\n| Bozano | 2.322 | 166 | 7,15% |\n| Dezesseis de Novembro | 3.656 | 257 | 7,03% |\n| Eugênio de Castro | 2.986 | 207 | 6,93% |\n\nAs taxas correspondem a óbitos durante a internação, para pacientes residentes em cada município.",
+  "sql": "WITH agregados_municipais AS ( SELECT m.CO_MUNICIPIO_6D, m.NO_MUNICIPIO, COUNT(*) AS total_internacoes, COUNT(*) FILTER (WHERE i.MORTE = true) AS total_obitos FROM internacao AS i JOIN municipios AS m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D WHERE m.SG_UF = 'RS' GROUP BY m.CO_MUNICIPIO_6D, m.NO_MUNICIPIO ), taxa_estadual AS ( SELECT SUM(total_obitos)::DOUBLE / SUM(total_internacoes) AS taxa_mortalidade_estadual FROM agregados_municipais ), taxas_municipais AS ( SELECT CO_MUNICIPIO_6D, NO_MUNICIPIO, total_internacoes, total_obitos, total_obitos::DOUBLE / total_internacoes AS taxa_mortalidade FROM agregados_municipais WHERE total_internacoes > 500 ) SELECT tm.CO_MUNICIPIO_6D AS codigo_municipio, tm.NO_MUNICIPIO AS municipio, tm.total_internacoes, tm.total_obitos, tm.taxa_mortalidade, te.taxa_mortalidade_estadual FROM taxas_municipais AS tm CROSS JOIN taxa_estadual AS te WHERE tm.taxa_mortalidade > te.taxa_mortalidade_estadual ORDER BY tm.taxa_mortalidade DESC LIMIT 10;",
+  "rows": [
+    {
+      "codigo_municipio": 431450,
+      "municipio": "Pinheiro Machado",
+      "total_internacoes": 12580,
+      "total_obitos": 972,
+      "taxa_mortalidade": 0.07726550079491255,
+      "taxa_mortalidade_estadual": 0.05194621442276794
+    },
+    {
+      "codigo_municipio": 431455,
+      "municipio": "Pirapó",
+      "total_internacoes": 2972,
+      "total_obitos": 227,
+      "taxa_mortalidade": 0.07637954239569314,
+      "taxa_mortalidade_estadual": 0.05194621442276794
+    },
+    {
+      "codigo_municipio": 431770,
+      "municipio": "Santo Antônio das Missões",
+      "total_internacoes": 10637,
+      "total_obitos": 804,
+      "taxa_mortalidade": 0.07558522139701043,
+      "taxa_mortalidade_estadual": 0.05194621442276794
+    },
+    {
+      "codigo_municipio": 431245,
+      "municipio": "Morro Redondo",
+      "total_internacoes": 6100,
+      "total_obitos": 461,
+      "taxa_mortalidade": 0.07557377049180328,
+      "taxa_mortalidade_estadual": 0.05194621442276794
+    },
+    {
+      "codigo_municipio": 432240,
+      "municipio": "Uruguaiana",
+      "total_internacoes": 118716,
+      "total_obitos": 8701,
+      "taxa_mortalidade": 0.07329256376562553,
+      "taxa_mortalidade_estadual": 0.05194621442276794
+    },
+    {
+      "codigo_municipio": 431640,
+      "municipio": "Rosário do Sul",
+      "total_internacoes": 53202,
+      "total_obitos": 3867,
+      "taxa_mortalidade": 0.07268523739709033,
+      "taxa_mortalidade_estadual": 0.05194621442276794
+    },
+    {
+      "codigo_municipio": 430160,
+      "municipio": "Bagé",
+      "total_internacoes": 136302,
+      "total_obitos": 9841,
+      "taxa_mortalidade": 0.07219996771874221,
+      "taxa_mortalidade_estadual": 0.05194621442276794
+    },
+    {
+      "codigo_municipio": 430258,
+      "municipio": "Bozano",
+      "total_internacoes": 2322,
+      "total_obitos": 166,
+      "taxa_mortalidade": 0.0714900947459087,
+      "taxa_mortalidade_estadual": 0.05194621442276794
+    },
+    {
+      "codigo_municipio": 430635,
+      "municipio": "Dezesseis de Novembro",
+      "total_internacoes": 3656,
+      "total_obitos": 257,
+      "taxa_mortalidade": 0.07029540481400437,
+      "taxa_mortalidade_estadual": 0.05194621442276794
+    },
+    {
+      "codigo_municipio": 430783,
+      "municipio": "Eugênio de Castro",
+      "total_internacoes": 2986,
+      "total_obitos": 207,
+      "taxa_mortalidade": 0.06932350971198928,
+      "taxa_mortalidade_estadual": 0.05194621442276794
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.21727681159973145,
+  "executed": true,
+  "kind": "answered",
+  "latency": 12.889746999950148,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8709,
+        "completion_tokens": 643,
+        "total_tokens": 9352,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 64,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 147,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 9434,
+        "completion_tokens": 734,
+        "total_tokens": 10168,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 789,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 231,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 1233,
+        "completion_tokens": 284,
+        "total_tokens": 1517,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1230,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 13.83761308301473,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT113",
+  "question": "Quais são os 10 municípios do RS com taxa de mortalidade acima da média estadual, considerando internações de pacientes residentes em cada município, apenas municípios com mais de 500 internações e todo o período disponível na base? A mortalidade corresponde a óbitos durante a internação."
+}

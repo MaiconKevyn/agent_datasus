@@ -1,0 +1,66 @@
+{
+  "state": "answered",
+  "answer": "Foram 52.935 AIHs com entrada em 2019 que tiveram mais de uma linha de procedimento realizado, contando também linhas com códigos repetidos. A data de entrada foi considerada como DT_INTER.",
+  "sql": "SELECT COUNT(*) AS aih_com_mais_de_uma_linha_procedimento\nFROM (\n    SELECT i.N_AIH\n    FROM internacao i\n    JOIN internacao_procedimento ip ON ip.N_AIH = i.N_AIH\n    WHERE year(i.DT_INTER) = 2019\n    GROUP BY i.N_AIH\n    HAVING COUNT(*) > 1\n) AS aih_multiplas_linhas",
+  "rows": [
+    {
+      "aih_com_mais_de_uma_linha_procedimento": 52935
+    }
+  ],
+  "columns": [
+    "aih_com_mais_de_uma_linha_procedimento"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.7797107499791309,
+  "executed": true,
+  "kind": "answered",
+  "latency": 7.272003040998243,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12784,
+        "completion_tokens": 334,
+        "total_tokens": 13118,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 492,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 114,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 533,
+        "completion_tokens": 45,
+        "total_tokens": 578,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 7.894491708022542,
+  "system": "health-system-chatbot",
+  "id": "NI27",
+  "question": "Entre as AIHs com entrada em 2019, quantas tiveram mais de uma linha de procedimento realizado, mesmo quando o código se repetiu?"
+}

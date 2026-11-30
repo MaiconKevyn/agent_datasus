@@ -1,0 +1,50 @@
+{
+  "id": "GT111",
+  "original": {
+    "id": "GT111",
+    "difficulty": "hard",
+    "question": "Quantos hospitais registraram internações mas nunca tiveram nenhum óbito registrado?",
+    "query": "SELECT COUNT(*) AS hospitais_sem_obito FROM (SELECT DISTINCT i.\"CNES\" FROM internacoes i WHERE NOT EXISTS (SELECT 1 FROM internacoes d WHERE d.\"CNES\" = i.\"CNES\" AND d.\"MORTE\" = true)) sub;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "HARD: anti-join pattern via NOT EXISTS correlated subquery. Finds hospitals with at least one admission but zero deaths. Result: 101 hospitals.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...(*) AS hospitais_sem_obito FROM (SELECT DISTINCT i.\"CNES\" FROM internacoes i WHERE NOT EXISTS (SELECT 1 FROM internacoes...\n                                                                          ^",
+    "seconds": 0.000752124993596226,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantos hospitais registraram internações mas nunca tiveram nenhum óbito registrado?",
+    "sql": "SELECT COUNT(*) AS hospitais_sem_obito FROM (SELECT DISTINCT i.\"CNES\" FROM internacao i WHERE NOT EXISTS (SELECT 1 FROM internacao d WHERE d.\"CNES\" = i.\"CNES\" AND d.\"MORTE\" = true)) sub",
+    "category": "filtro",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Quantos hospitais registraram internações mas nunca tiveram nenhum óbito registrado?",
+    "reason": "A consulta conta estabelecimentos CNES com ao menos uma internação e exclui os que têm qualquer internação com MORTE = true. Isso corresponde à intenção original; o resultado informado nas notas não altera a semântica."
+  },
+  "status": "Corrected",
+  "question": "Quantos hospitais registraram internações mas nunca tiveram nenhum óbito registrado?",
+  "sql": "SELECT COUNT(*) AS hospitais_sem_obito FROM (SELECT DISTINCT i.\"CNES\" FROM internacao i WHERE NOT EXISTS (SELECT 1 FROM internacao d WHERE d.\"CNES\" = i.\"CNES\" AND d.\"MORTE\" = true)) sub",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "hospitais_sem_obito"
+    ],
+    "rows": [
+      [
+        1052
+      ]
+    ],
+    "truncated": false,
+    "seconds": 49.106996416987386
+  },
+  "difficulty": "hard",
+  "category": "filtro"
+}

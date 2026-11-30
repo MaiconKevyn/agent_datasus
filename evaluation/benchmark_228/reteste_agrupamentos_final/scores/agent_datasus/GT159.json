@@ -1,0 +1,49 @@
+{
+  "id": "GT159",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        0,
+        0
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 0,
+    "literal_found": false
+  },
+  "label": "Incorrect",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A pergunta pede a quantidade de internações com VAL_TOT nulo. O SQL contou registros com MORTE nulo, um filtro diferente; o zero obtido por essa consulta não comprova a resposta solicitada. O texto informa que nenhum registro corresponde aos filtros usados, o que é compatível com a execução, mas não responde à pergunta sobre VAL_TOT.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta retornou zero linhas para o filtro utilizado (MORTE IS NULL), sustentando a afirmação de que nenhum registro corresponde aos filtros. A consulta não verifica se VAL_TOT é nulo, mas essa falta de cobertura não torna a afirmação feita alucinatória."
+  }
+}

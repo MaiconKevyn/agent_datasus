@@ -1,0 +1,126 @@
+{
+  "id": "GT183",
+  "original": {
+    "id": "GT183",
+    "difficulty": "medium",
+    "question": "Qual a evolucao anual das internacoes com uso de UTI?",
+    "query": "SELECT EXTRACT(YEAR FROM \"DT_INTER\") AS ano, COUNT(*) AS internacoes_uti FROM internacoes WHERE \"MARCA_UTI\" <> 0 AND \"DT_INTER\" IS NOT NULL GROUP BY ano ORDER BY ano;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Tema: UTI. Metrica: time_series. Denominador/escopo: internacoes com MARCA_UTI diferente de 0. Conta internacoes com MARCA_UTI diferente de zero por ano.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... FROM \"DT_INTER\") AS ano, COUNT(*) AS internacoes_uti FROM internacoes WHERE \"MARCA_UTI\" <> 0 AND \"DT_INTER\" IS NOT...\n                                                                      ^",
+    "seconds": 0.0005881660035811365,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual a evolucao anual das internacoes com uso de UTI?",
+    "sql": "SELECT year(DT_SAIDA) AS ano, COUNT(*) AS internacoes_uti FROM internacao WHERE \"MARCA_UTI\" <> 0 AND DT_SAIDA IS NOT NULL GROUP BY ano ORDER BY ano",
+    "category": "temporal",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual foi a evolução anual das internações com uso de UTI, agrupadas pelo ano de admissão?",
+    "sql": "SELECT year(DT_INTER) AS ano, COUNT(*) AS internacoes_uti FROM internacao WHERE MARCA_UTI > 0 GROUP BY ano ORDER BY ano;",
+    "reason": "A intenção original define a série pelo ano de admissão (DT_INTER), mas a SQL candidata agrupa pelo ano de alta (DT_SAIDA), o que pode atribuir uma internação a outro ano. A pergunta explicita a convenção temporal. MARCA_UTI > 0 identifica uso de UTI; a contagem é de internações/AIHs.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Qual foi a evolução anual das internações com uso de UTI, agrupadas pelo ano de admissão?",
+      "reason": "A pergunta explicita que o agrupamento é pelo ano de admissão, preservando a intenção original. O SQL conta AIHs com MARCA_UTI > 0, equivalente a diferente de zero para o domínio documentado, e agrupa por DT_INTER. Cada linha de internacao representa uma AIH."
+    }
+  },
+  "status": "Corrected",
+  "question": "Qual foi a evolução anual das internações com uso de UTI, agrupadas pelo ano de admissão?",
+  "sql": "SELECT year(DT_INTER) AS ano, COUNT(*) AS internacoes_uti FROM internacao WHERE MARCA_UTI > 0 GROUP BY ano ORDER BY ano;",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "ano",
+      "internacoes_uti"
+    ],
+    "rows": [
+      [
+        2008,
+        472825
+      ],
+      [
+        2009,
+        513958
+      ],
+      [
+        2010,
+        554192
+      ],
+      [
+        2011,
+        587204
+      ],
+      [
+        2012,
+        615975
+      ],
+      [
+        2013,
+        645117
+      ],
+      [
+        2014,
+        681680
+      ],
+      [
+        2015,
+        702906
+      ],
+      [
+        2016,
+        724642
+      ],
+      [
+        2017,
+        764700
+      ],
+      [
+        2018,
+        799542
+      ],
+      [
+        2019,
+        854889
+      ],
+      [
+        2020,
+        960622
+      ],
+      [
+        2021,
+        1183405
+      ],
+      [
+        2022,
+        1080112
+      ],
+      [
+        2023,
+        1179799
+      ],
+      [
+        2024,
+        1262640
+      ],
+      [
+        2025,
+        1211282
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.41396495804656297
+  },
+  "difficulty": "medium",
+  "category": "temporal"
+}

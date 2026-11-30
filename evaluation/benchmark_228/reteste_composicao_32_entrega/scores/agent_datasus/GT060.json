@@ -1,0 +1,51 @@
+{
+  "id": "GT060",
+  "system": "agent_datasus",
+  "category": "agregacao_simples",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "valor_medio",
+      "_base",
+      "_validos_valor_medio"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1601.5774033852113,
+        211824495,
+        211824495
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1601.5774033675011,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa a média nominal por AIH de R$ 1.601,58, arredondamento adequado da média obtida na execução (R$ 1.601,5774). O SQL calcula a média de VAL_TOT para todas as internações, conforme solicitado; a diferença mínima em relação ao valor de referência não altera o resultado apresentado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A média calculada é R$ 1.601,58 por AIH, arredondando o resultado da execução (R$ 1.601,5774). O catálogo também informa essa média nominal de VAL_TOT e que a base tem uma linha por AIH."
+  }
+}

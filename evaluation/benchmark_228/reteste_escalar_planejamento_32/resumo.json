@@ -1,0 +1,222 @@
+{
+  "metricas": [
+    {
+      "agente": "text-to-sql-chatbot",
+      "rodada": "antes",
+      "acertos": 32,
+      "recusas": 0,
+      "equivalentes": 32,
+      "p50": 6.662,
+      "p95": 10.743,
+      "corretas_ate_8s": 25,
+      "classes": {
+        "Correct": 32
+      },
+      "chamadas": {
+        "2": 32
+      }
+    },
+    {
+      "agente": "text-to-sql-chatbot",
+      "rodada": "depois",
+      "acertos": 31,
+      "recusas": 0,
+      "equivalentes": 31,
+      "p50": 4.287,
+      "p95": 9.738,
+      "corretas_ate_8s": 27,
+      "classes": {
+        "Correct": 31,
+        "Partially Correct": 1
+      },
+      "chamadas": {
+        "1": 25,
+        "2": 7
+      }
+    },
+    {
+      "agente": "agent_datasus",
+      "rodada": "antes",
+      "acertos": 17,
+      "recusas": 12,
+      "equivalentes": 16,
+      "p50": 4.968,
+      "p95": 12.522,
+      "corretas_ate_8s": 17,
+      "classes": {
+        "Correct": 17,
+        "Unanswered": 12,
+        "Incorrect": 1,
+        "Execution Error": 1,
+        "Partially Correct": 1
+      },
+      "chamadas": {
+        "1": 20,
+        "2": 12
+      }
+    },
+    {
+      "agente": "agent_datasus",
+      "rodada": "depois",
+      "acertos": 29,
+      "recusas": 1,
+      "equivalentes": 29,
+      "p50": 3.844,
+      "p95": 9.225,
+      "corretas_ate_8s": 27,
+      "classes": {
+        "Correct": 29,
+        "Incorrect": 1,
+        "Unanswered": 1,
+        "Execution Error": 1
+      },
+      "chamadas": {
+        "1": 30,
+        "2": 2
+      }
+    },
+    {
+      "agente": "health-system-chatbot",
+      "rodada": "antes",
+      "acertos": 31,
+      "recusas": 1,
+      "equivalentes": 31,
+      "p50": 6.921,
+      "p95": 10.724,
+      "corretas_ate_8s": 24,
+      "classes": {
+        "Correct": 31,
+        "Unanswered": 1
+      },
+      "chamadas": {
+        "2": 31,
+        "1": 1
+      }
+    },
+    {
+      "agente": "health-system-chatbot",
+      "rodada": "depois",
+      "acertos": 32,
+      "recusas": 0,
+      "equivalentes": 32,
+      "p50": 11.36,
+      "p95": 15.786,
+      "corretas_ate_8s": 2,
+      "classes": {
+        "Correct": 32
+      },
+      "chamadas": {
+        "2": 31,
+        "3": 1
+      }
+    },
+    {
+      "agente": "agent-txt2sql-langgraph",
+      "rodada": "antes",
+      "acertos": 28,
+      "recusas": 0,
+      "equivalentes": 28,
+      "p50": 14.227,
+      "p95": 19.398,
+      "corretas_ate_8s": 0,
+      "classes": {
+        "Correct": 28,
+        "Execution Error": 2,
+        "Incorrect": 2
+      },
+      "chamadas": {
+        "3": 22,
+        "2": 10
+      }
+    },
+    {
+      "agente": "agent-txt2sql-langgraph",
+      "rodada": "depois",
+      "acertos": 30,
+      "recusas": 0,
+      "equivalentes": 30,
+      "p50": 9.479,
+      "p95": 13.232,
+      "corretas_ate_8s": 9,
+      "classes": {
+        "Correct": 30,
+        "Incorrect": 2
+      },
+      "chamadas": {
+        "3": 24,
+        "2": 8
+      }
+    }
+  ],
+  "transicoes": {
+    "text-to-sql-chatbot": {
+      "recuperadas": [],
+      "perdidas": [
+        "NI08"
+      ],
+      "recusas_recuperadas": [],
+      "preservadas": 31,
+      "p50_nos_acertos_preservados_antes": 6.65645020804368,
+      "p50_nos_acertos_preservados_depois": 4.262649292009883
+    },
+    "agent_datasus": {
+      "recuperadas": [
+        "NI05",
+        "NI07",
+        "NI08",
+        "NI12",
+        "NI15",
+        "NI20",
+        "NI22",
+        "NI23",
+        "NI24",
+        "NI27",
+        "NI28",
+        "NI31",
+        "NI32"
+      ],
+      "perdidas": [
+        "NI09"
+      ],
+      "recusas_recuperadas": [
+        "NI05",
+        "NI07",
+        "NI12",
+        "NI15",
+        "NI22",
+        "NI23",
+        "NI24",
+        "NI27",
+        "NI28",
+        "NI31",
+        "NI32"
+      ],
+      "preservadas": 16,
+      "p50_nos_acertos_preservados_antes": 3.6625929794972762,
+      "p50_nos_acertos_preservados_depois": 4.023193354019895
+    },
+    "health-system-chatbot": {
+      "recuperadas": [
+        "NI22"
+      ],
+      "perdidas": [],
+      "recusas_recuperadas": [
+        "NI22"
+      ],
+      "preservadas": 31,
+      "p50_nos_acertos_preservados_antes": 6.933364207972772,
+      "p50_nos_acertos_preservados_depois": 11.415069750044495
+    },
+    "agent-txt2sql-langgraph": {
+      "recuperadas": [
+        "NI08",
+        "NI27"
+      ],
+      "perdidas": [],
+      "recusas_recuperadas": [],
+      "preservadas": 28,
+      "p50_nos_acertos_preservados_antes": 14.227031562535558,
+      "p50_nos_acertos_preservados_depois": 9.44842997950036
+    }
+  }
+}

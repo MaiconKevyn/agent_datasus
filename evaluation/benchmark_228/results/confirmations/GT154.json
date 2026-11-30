@@ -1,0 +1,55 @@
+{
+  "id": "GT154",
+  "original": {
+    "id": "GT154",
+    "difficulty": "easy",
+    "question": "Quantas internacoes ocorreram no mes de janeiro?",
+    "query": "SELECT COUNT(*) AS internacoes_janeiro FROM internacoes WHERE EXTRACT(MONTH FROM \"DT_INTER\") = 1;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Tema: temporal. Metrica: count. Denominador/escopo: internacoes com DT_INTER em janeiro. Conta internacoes cujo mes de entrada e janeiro.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT COUNT(*) AS internacoes_janeiro FROM internacoes WHERE EXTRACT(MONTH FROM \"DT_INTER\") = 1;\n                                                    ^",
+    "seconds": 0.0015433329972438514,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantas internacoes ocorreram no mes de janeiro? Considere a data de internação (entrada).",
+    "sql": "SELECT COUNT(*) AS internacoes_janeiro FROM internacao WHERE EXTRACT(MONTH FROM \"DT_INTER\") = 1",
+    "category": "temporal",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Quantas internações ocorreram no mês de janeiro? Considere a data de internação (entrada).",
+    "sql": null,
+    "reason": "A redação esclarece que o recorte usa a data de entrada, como na intenção original. O SQL conta as internações cuja DT_INTER cai em janeiro e não introduz filtros ou junções que alterem a contagem."
+  },
+  "status": "Corrected",
+  "question": "Quantas internações ocorreram no mês de janeiro? Considere a data de internação (entrada).",
+  "sql": "SELECT COUNT(*) AS internacoes_janeiro FROM internacao WHERE EXTRACT(MONTH FROM \"DT_INTER\") = 1",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "internacoes_janeiro"
+    ],
+    "rows": [
+      [
+        17340897
+      ]
+    ],
+    "truncated": false,
+    "seconds": 2.419870290963445
+  },
+  "difficulty": "easy",
+  "category": "temporal",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta esclarece que o recorte deve usar a data de entrada, e o SQL filtra corretamente o mês de janeiro em DT_INTER. COUNT(*) conta internações (uma linha por AIH, com N_AIH único), não pessoas únicas. Como não foi especificado um ano, a consulta soma as internações de todos os janeiros disponíveis na base, de 2008 a 2025."
+  }
+}

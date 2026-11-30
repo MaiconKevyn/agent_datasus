@@ -1,0 +1,53 @@
+{
+  "id": "GT168",
+  "system": "text-to-sql-chatbot",
+  "category": "armadilha",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "SEXO",
+      "internacoes",
+      "percentual_total"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        3,
+        123759548,
+        58.43
+      ],
+      [
+        1,
+        88064947,
+        41.57
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "rotulo",
+  "reason": "Os números e percentuais estão corretos: sexo 3 teve 123.759.548 internações (58,43%) e sexo 1, 88.064.947 (41,57%). Porém, a pergunta pede a distribuição por sexo, e a resposta não informa as descrições das categorias; os códigos não permitem identificar os rótulos solicitados. O SQL executado também retornou códigos em vez das descrições esperadas (“Feminino” e “Masculino”).",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": false,
+    "reason": "As contagens e percentuais correspondem ao resultado da consulta, e a suposição de período integral é compatível com a ausência de filtro temporal. Porém, afirmar que não é possível identificar as categorias contradiz o catálogo: no fato, sexo 1 é masculino e sexo 3 é feminino."
+  }
+}

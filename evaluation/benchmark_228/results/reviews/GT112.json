@@ -1,0 +1,131 @@
+{
+  "id": "GT112",
+  "original": {
+    "id": "GT112",
+    "difficulty": "hard",
+    "question": "Qual o crescimento percentual anual de internações no estado do RS entre 2008 e 2023, retornando apenas anos com ano anterior disponível?",
+    "query": "WITH internacoes_por_ano AS (SELECT EXTRACT(YEAR FROM i.\"DT_INTER\") AS ano, COUNT(*) AS total_internacoes FROM internacoes i JOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\" WHERE mu.\"SG_UF\" = 'RS' AND i.\"DT_INTER\" IS NOT NULL AND EXTRACT(YEAR FROM i.\"DT_INTER\") BETWEEN 2008 AND 2023 GROUP BY ano), crescimento_percentual AS (SELECT ano, total_internacoes, LAG(total_internacoes) OVER (ORDER BY ano) AS total_anterior FROM internacoes_por_ano) SELECT ano, total_internacoes, ROUND((total_internacoes - total_anterior) * 100.0 / NULLIF(total_anterior, 0), 2) AS crescimento_percentual FROM crescimento_percentual WHERE total_anterior IS NOT NULL ORDER BY ano;",
+    "tables": [
+      "internacoes",
+      "municipios"
+    ],
+    "notes": "HARD: LAG window function over annual counts with JOIN + EXTRACT. Growth is defined only when a previous-year denominator exists, so the output starts in 2009 while using 2008 as the base year. Result: 15 rows (2009-2023); 2009: +1.43%, 2010: -0.96%, 2011: -1.63%, 2012: +1.77%.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... FROM i.\"DT_INTER\") AS ano, COUNT(*) AS total_internacoes FROM internacoes i JOIN municipios mu ON i.\"MUNIC_RES\" = mu....\n                                                                          ^",
+    "seconds": 0.0008139589917846024,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual o crescimento percentual anual de internações no estado do RS entre 2008 e 2023, retornando apenas anos com ano anterior disponível?",
+    "sql": "WITH internacoes_por_ano AS (SELECT year(i.DT_SAIDA) AS ano, COUNT(*) AS total_internacoes FROM internacao i JOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\" WHERE mu.\"SG_UF\" = 'RS' AND i.DT_SAIDA IS NOT NULL AND year(i.DT_SAIDA) BETWEEN 2008 AND 2023 GROUP BY ano), crescimento_percentual AS (SELECT ano, total_internacoes, LAG(total_internacoes) OVER (ORDER BY ano) AS total_anterior FROM internacoes_por_ano) SELECT ano, total_internacoes, ROUND((total_internacoes - total_anterior) * 100.0 / NULLIF(total_anterior, 0), 2) AS crescimento_percentual FROM crescimento_percentual WHERE total_anterior IS NOT NULL ORDER BY ano",
+    "category": "agregacao_complexa",
+    "prior_reason": "'No estado do RS' aceita residência ou local do atendimento."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual foi o crescimento percentual anual das internações de pacientes residentes no estado do RS, por ano de entrada (data de internação), entre 2008 e 2023? Retorne apenas os anos para os quais há contagem do ano anterior.",
+    "sql": "WITH internacoes_por_ano AS (SELECT year(i.DT_INTER) AS ano, COUNT(*) AS total_internacoes FROM internacao i JOIN municipios mu ON i.MUNIC_RES = mu.CO_MUNICIPIO_6D WHERE mu.SG_UF = 'RS' AND year(i.DT_INTER) BETWEEN 2008 AND 2023 GROUP BY ano), crescimento_percentual AS (SELECT ano, total_internacoes, LAG(total_internacoes) OVER (ORDER BY ano) AS total_anterior FROM internacoes_por_ano) SELECT ano, total_internacoes, ROUND((total_internacoes - total_anterior) * 100.0 / NULLIF(total_anterior, 0), 2) AS crescimento_percentual FROM crescimento_percentual WHERE total_anterior IS NOT NULL ORDER BY ano",
+    "reason": "A consulta original define o período pelo ano de entrada (DT_INTER) e seleciona pacientes residentes no RS (MUNIC_RES); a candidata mudou a data para alta (DT_SAIDA). A redação foi explicitada para fixar essas convenções. A contagem é de AIHs, e LAG compara anos consecutivos disponíveis.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Qual foi o crescimento percentual anual das internações de pacientes residentes no estado do RS, por ano de entrada (data de internação), entre 2008 e 2023? Retorne apenas os anos para os quais há contagem do ano anterior.",
+      "reason": "A consulta conta AIHs por ano de entrada e município de residência, filtra municípios do RS e calcula a variação em relação à contagem anterior disponível. A junção não duplica internações, pois a dimensão de municípios tem uma linha por código municipal. Não é necessário substituir o SQL."
+    }
+  },
+  "status": "Corrected",
+  "question": "Qual foi o crescimento percentual anual das internações de pacientes residentes no estado do RS, por ano de entrada (data de internação), entre 2008 e 2023? Retorne apenas os anos para os quais há contagem do ano anterior.",
+  "sql": "WITH internacoes_por_ano AS (SELECT year(i.DT_INTER) AS ano, COUNT(*) AS total_internacoes FROM internacao i JOIN municipios mu ON i.MUNIC_RES = mu.CO_MUNICIPIO_6D WHERE mu.SG_UF = 'RS' AND year(i.DT_INTER) BETWEEN 2008 AND 2023 GROUP BY ano), crescimento_percentual AS (SELECT ano, total_internacoes, LAG(total_internacoes) OVER (ORDER BY ano) AS total_anterior FROM internacoes_por_ano) SELECT ano, total_internacoes, ROUND((total_internacoes - total_anterior) * 100.0 / NULLIF(total_anterior, 0), 2) AS crescimento_percentual FROM crescimento_percentual WHERE total_anterior IS NOT NULL ORDER BY ano",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "ano",
+      "total_internacoes",
+      "crescimento_percentual"
+    ],
+    "rows": [
+      [
+        2009,
+        729539,
+        1.44
+      ],
+      [
+        2010,
+        722677,
+        -0.94
+      ],
+      [
+        2011,
+        710975,
+        -1.62
+      ],
+      [
+        2012,
+        723531,
+        1.77
+      ],
+      [
+        2013,
+        738183,
+        2.03
+      ],
+      [
+        2014,
+        764249,
+        3.53
+      ],
+      [
+        2015,
+        759829,
+        -0.58
+      ],
+      [
+        2016,
+        750360,
+        -1.25
+      ],
+      [
+        2017,
+        753112,
+        0.37
+      ],
+      [
+        2018,
+        747394,
+        -0.76
+      ],
+      [
+        2019,
+        769415,
+        2.95
+      ],
+      [
+        2020,
+        664747,
+        -13.6
+      ],
+      [
+        2021,
+        719533,
+        8.24
+      ],
+      [
+        2022,
+        772181,
+        7.32
+      ],
+      [
+        2023,
+        799640,
+        3.56
+      ]
+    ],
+    "truncated": false,
+    "seconds": 2.7953577080043033
+  },
+  "difficulty": "hard",
+  "category": "agregacao_complexa"
+}

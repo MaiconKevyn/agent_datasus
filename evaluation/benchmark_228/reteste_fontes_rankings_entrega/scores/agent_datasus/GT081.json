@@ -1,0 +1,101 @@
+{
+  "id": "GT081",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "procedimento",
+      "codigo_proc",
+      "aihs_distintas",
+      "_base"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "Feminino",
+        "PARTO NORMAL",
+        "0310010039",
+        17712676,
+        17712676
+      ],
+      [
+        "Feminino",
+        "PARTO CESARIANO",
+        "0411010034",
+        11425181,
+        11425182
+      ],
+      [
+        "Feminino",
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        "0303140151",
+        5730851,
+        5730851
+      ],
+      [
+        "Feminino",
+        "TRATAMENTO DE INTERCORRENCIAS CLINICAS NA GRAVIDEZ",
+        "0303100044",
+        3641746,
+        3641746
+      ],
+      [
+        "Feminino",
+        "CURETAGEM POS-ABORTAMENTO / PUERPERAL",
+        "0411020013",
+        3096343,
+        3096343
+      ],
+      [
+        "Masculino",
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        "0303140151",
+        6231654,
+        6231654
+      ],
+      [
+        "Masculino",
+        "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+        "0415010012",
+        2530770,
+        2530770
+      ],
+      [
+        "Masculino",
+        "TRATAMENTO DE OUTRAS DOENCAS BACTERIANAS",
+        "0303010037",
+        2418076,
+        2418076
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta informa os cinco procedimentos de cada sexo e suas contagens de AIHs distintas. Os nomes e valores coincidem com os resultados esperados e com a execução; os códigos adicionais também estão presentes no resultado executado. O SQL calcula contagens distintas por procedimento e sexo e seleciona os cinco maiores em cada grupo. A representação tabular não é integralmente equivalente para o comparador, pois inclui colunas adicionais não solicitadas.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez procedimentos, rótulos, códigos e contagens informados coincidem com as linhas retornadas pela execução SQL, que contabiliza AIHs distintas por procedimento e sexo e seleciona os cinco primeiros de cada sexo. O contexto também sustenta a unidade AIH e o período disponível. A consulta aplica filtros por faixa de N_AIH, mas isso não torna os números apresentados infiéis ao resultado efetivamente executado."
+  }
+}

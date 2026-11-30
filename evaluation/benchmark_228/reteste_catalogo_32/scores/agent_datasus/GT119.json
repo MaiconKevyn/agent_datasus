@@ -1,0 +1,101 @@
+{
+  "id": "GT119",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "especialidade",
+      "sexo",
+      "uti_valor_medio",
+      "_base",
+      "_validos_uti_valor_medio"
+    ],
+    "row_count": 32,
+    "rows": [
+      [
+        "Cirúrgico",
+        "Feminino",
+        217.339242518937,
+        34030646,
+        34030646
+      ],
+      [
+        "Cirúrgico",
+        "Masculino",
+        316.2336238448037,
+        33923239,
+        33923239
+      ],
+      [
+        "Clínico",
+        "Feminino",
+        364.18244258315724,
+        38647833,
+        38647833
+      ],
+      [
+        "Clínico",
+        "Masculino",
+        459.4026163824848,
+        37994858,
+        37994858
+      ],
+      [
+        "Crônicos",
+        "Feminino",
+        0.0,
+        181457,
+        181457
+      ],
+      [
+        "Crônicos",
+        "Masculino",
+        0.0,
+        222745,
+        222745
+      ],
+      [
+        "Leito dia / AIDS",
+        "Feminino",
+        0.3928337528218169,
+        38539,
+        38539
+      ],
+      [
+        "Leito dia / AIDS",
+        "Masculino",
+        0.10572099469663129,
+        87303,
+        87303
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Incorrect",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta apresenta médias incluindo valores zero, embora a pergunta e a referência considerem apenas internações com VAL_UTI > 0. Por exemplo, para Cirúrgico/Feminino, informa R$ 217,34 em vez de R$ 2.799,32; para Clínico/Masculino, R$ 459,40 em vez de R$ 5.150,81. Os números apresentados correspondem à execução do SQL usado, então não são inventados, mas esse SQL não aplica o filtro necessário.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os 32 rótulos e valores apresentados correspondem às linhas retornadas pela execução, com arredondamento para centavos. A média é de VAL_UTI e inclui zeros, como indicado. A consulta filtra VAL_SH IS NOT NULL, não VAL_UTI; portanto, o resultado não demonstra que o recorte aplicado foi especificamente por valor de UTI registrado. Ainda assim, não há contradição numérica entre a resposta e o resultado executado."
+  }
+}

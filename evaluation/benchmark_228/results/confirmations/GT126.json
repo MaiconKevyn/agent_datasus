@@ -1,0 +1,83 @@
+{
+  "id": "GT126",
+  "original": {
+    "id": "GT126",
+    "difficulty": "hard",
+    "question": "Como se distribuem os hospitais em quartis de volume de internações? Mostre o número de hospitais e o intervalo de internações por quartil.",
+    "query": "SELECT ntile_grupo, COUNT(*) AS total_hospitais, MIN(total_internacoes) AS min_internacoes, MAX(total_internacoes) AS max_internacoes, ROUND(AVG(total_internacoes), 0) AS media_internacoes FROM (SELECT \"CNES\", total_internacoes, NTILE(4) OVER (ORDER BY total_internacoes) AS ntile_grupo FROM (SELECT \"CNES\", COUNT(*) AS total_internacoes FROM internacoes GROUP BY \"CNES\") sub) ranked GROUP BY ntile_grupo ORDER BY ntile_grupo;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "HARD: NTILE(4) window function over double-nested subquery. Result: 4 rows (quartiles). Q1 (lowest): 178 hospitals, 1–3,372 admissions, avg 1,172; Q4 (highest): 177 hospitals, 26,785–584,036 admissions, avg 79,634.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... FROM (SELECT \"CNES\", COUNT(*) AS total_internacoes FROM internacoes GROUP BY \"CNES\") sub) ranked GROUP BY ntile_grupo...\n                                                                    ^",
+    "seconds": 0.0006512500112876296,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Como se distribuem os hospitais em quartis de volume de internações? Mostre o número de hospitais e o intervalo de internações por quartil.",
+    "sql": "SELECT ntile_grupo, COUNT(*) AS total_hospitais, MIN(total_internacoes) AS min_internacoes, MAX(total_internacoes) AS max_internacoes, ROUND(AVG(total_internacoes), 0) AS media_internacoes FROM (SELECT \"CNES\", total_internacoes, NTILE(4) OVER (ORDER BY total_internacoes) AS ntile_grupo FROM (SELECT \"CNES\", COUNT(*) AS total_internacoes FROM internacao GROUP BY \"CNES\") sub) ranked GROUP BY ntile_grupo ORDER BY ntile_grupo",
+    "category": "agregacao_complexa",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Como se distribuem os hospitais em quartis de volume de internações? Mostre o número de hospitais e o intervalo de internações por quartil.",
+    "reason": "A consulta conta as AIHs de cada CNES na tabela internacao, que tem uma linha por internação, e divide os hospitais em quatro grupos de tamanhos tão próximos quanto possível por volume. Os mínimos e máximos apresentam o intervalo de internações de cada grupo. Os totais e intervalos observados são compatíveis com os 7.071 estabelecimentos do catálogo."
+  },
+  "status": "Corrected",
+  "question": "Como se distribuem os hospitais em quartis de volume de internações? Mostre o número de hospitais e o intervalo de internações por quartil.",
+  "sql": "SELECT ntile_grupo, COUNT(*) AS total_hospitais, MIN(total_internacoes) AS min_internacoes, MAX(total_internacoes) AS max_internacoes, ROUND(AVG(total_internacoes), 0) AS media_internacoes FROM (SELECT \"CNES\", total_internacoes, NTILE(4) OVER (ORDER BY total_internacoes) AS ntile_grupo FROM (SELECT \"CNES\", COUNT(*) AS total_internacoes FROM internacao GROUP BY \"CNES\") sub) ranked GROUP BY ntile_grupo ORDER BY ntile_grupo",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "ntile_grupo",
+      "total_hospitais",
+      "min_internacoes",
+      "max_internacoes",
+      "media_internacoes"
+    ],
+    "rows": [
+      [
+        1,
+        1768,
+        1,
+        1905,
+        642.0
+      ],
+      [
+        2,
+        1768,
+        1905,
+        9091,
+        4937.0
+      ],
+      [
+        3,
+        1768,
+        9092,
+        30096,
+        17347.0
+      ],
+      [
+        4,
+        1767,
+        30116,
+        871017,
+        96940.0
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.5503880829783157
+  },
+  "difficulty": "hard",
+  "category": "agregacao_complexa",
+  "confirmation": {
+    "ok": true,
+    "reason": "A consulta corresponde à pergunta: conta as internações por CNES na tabela `internacao`, atribui os hospitais a quatro grupos por volume com `NTILE(4)` e informa, para cada grupo, o número de hospitais e os limites mínimo e máximo de internações. A agregação não usa joins que possam duplicar registros. O escopo é o dos hospitais com internações registradas na base, e o volume conta internações/AIHs, não pessoas únicas. Os intervalos podem compartilhar um limite quando há empates, pois `NTILE` pode separar hospitais com o mesmo volume. Os totais abrangem a cobertura disponível (2008–2025), com o fim de 2025 incompleto."
+  }
+}

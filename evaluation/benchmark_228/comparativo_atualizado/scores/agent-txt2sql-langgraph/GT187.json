@@ -1,0 +1,50 @@
+{
+  "id": "GT187",
+  "system": "agent-txt2sql-langgraph",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "estado_residencia",
+      "valor_total_internacoes"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "MA",
+        7780473719.0
+      ],
+      [
+        "RS",
+        23982815639.0
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "agregacao",
+  "reason": "A resposta informa corretamente os totais de MA e RS, arredondados ao real: R$ 7.780.473.719 e R$ 23.982.815.639. Os valores com centavos esperados são R$ 7.780.473.718,55 e R$ 23.982.815.639,20. O SQL calcula as somas para os dois estados, mas arredonda para zero casas decimais; portanto, seus resultados não são equivalentes aos valores esperados com centavos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores e estados informados correspondem às duas linhas retornadas pela execução SQL. O filtro usa o município de residência, conforme indicado na consulta, e o arredondamento para reais inteiros corresponde aos resultados exibidos."
+  }
+}

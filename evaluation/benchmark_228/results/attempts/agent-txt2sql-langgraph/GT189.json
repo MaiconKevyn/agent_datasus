@@ -1,0 +1,168 @@
+{
+  "state": "answerable",
+  "answer": "Em 2021, a média municipal de médicos por mil habitantes variou por UF. Entre os resultados apresentados, o DF teve a maior média (3,922), seguido pelo RJ (3,542); a menor foi no AM (0,772).\n\nA consulta retornou 27 UFs, mas só há valores para 20 na amostra fornecida.",
+  "sql": "SELECT m.SG_UF AS uf, AVG(s.VL_MEDICOS_1000) AS media_municipal_medicos_por_mil_habitantes FROM socioeconomico AS s JOIN municipios AS m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D WHERE s.NU_ANO = 2021 AND s.VL_MEDICOS_1000 IS NOT NULL GROUP BY m.SG_UF ORDER BY m.SG_UF;",
+  "rows": [
+    {
+      "uf": "AC",
+      "media_municipal_medicos_por_mil_habitantes": 0.8197045454545456
+    },
+    {
+      "uf": "AL",
+      "media_municipal_medicos_por_mil_habitantes": 1.5681549019607839
+    },
+    {
+      "uf": "AM",
+      "media_municipal_medicos_por_mil_habitantes": 0.7720532258064516
+    },
+    {
+      "uf": "AP",
+      "media_municipal_medicos_por_mil_habitantes": 0.79815625
+    },
+    {
+      "uf": "BA",
+      "media_municipal_medicos_por_mil_habitantes": 1.3541318944844112
+    },
+    {
+      "uf": "CE",
+      "media_municipal_medicos_por_mil_habitantes": 1.319524456521739
+    },
+    {
+      "uf": "DF",
+      "media_municipal_medicos_por_mil_habitantes": 3.922
+    },
+    {
+      "uf": "ES",
+      "media_municipal_medicos_por_mil_habitantes": 2.5559294871794878
+    },
+    {
+      "uf": "GO",
+      "media_municipal_medicos_por_mil_habitantes": 1.826603658536585
+    },
+    {
+      "uf": "MA",
+      "media_municipal_medicos_por_mil_habitantes": 0.8453059907834102
+    },
+    {
+      "uf": "MG",
+      "media_municipal_medicos_por_mil_habitantes": 2.056308323563891
+    },
+    {
+      "uf": "MS",
+      "media_municipal_medicos_por_mil_habitantes": 1.7972329113924053
+    },
+    {
+      "uf": "MT",
+      "media_municipal_medicos_por_mil_habitantes": 1.3837842857142857
+    },
+    {
+      "uf": "PA",
+      "media_municipal_medicos_por_mil_habitantes": 0.795601388888889
+    },
+    {
+      "uf": "PB",
+      "media_municipal_medicos_por_mil_habitantes": 1.3699170403587453
+    },
+    {
+      "uf": "PE",
+      "media_municipal_medicos_por_mil_habitantes": 1.3712556756756757
+    },
+    {
+      "uf": "PI",
+      "media_municipal_medicos_por_mil_habitantes": 0.8432455357142856
+    },
+    {
+      "uf": "PR",
+      "media_municipal_medicos_por_mil_habitantes": 2.0129721804511305
+    },
+    {
+      "uf": "RJ",
+      "media_municipal_medicos_por_mil_habitantes": 3.541500000000001
+    },
+    {
+      "uf": "RN",
+      "media_municipal_medicos_por_mil_habitantes": 1.559236526946108
+    },
+    {
+      "uf": "RO",
+      "media_municipal_medicos_por_mil_habitantes": 1.3922500000000004
+    },
+    {
+      "uf": "RR",
+      "media_municipal_medicos_por_mil_habitantes": 0.88304
+    },
+    {
+      "uf": "RS",
+      "media_municipal_medicos_por_mil_habitantes": 2.6083710261569384
+    },
+    {
+      "uf": "SC",
+      "media_municipal_medicos_por_mil_habitantes": 2.6638928813559315
+    },
+    {
+      "uf": "SE",
+      "media_municipal_medicos_por_mil_habitantes": 1.2510119999999996
+    },
+    {
+      "uf": "SP",
+      "media_municipal_medicos_por_mil_habitantes": 2.9634840310077526
+    },
+    {
+      "uf": "TO",
+      "media_municipal_medicos_por_mil_habitantes": 0.98791726618705
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.003351926803588867,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.3424387089908123,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8669,
+        "completion_tokens": 195,
+        "total_tokens": 8864,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 24,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 810,
+        "completion_tokens": 77,
+        "total_tokens": 887,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 4.268165249959566,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT189",
+  "question": "Qual a média municipal de médicos por mil habitantes, por UF, em 2021?"
+}

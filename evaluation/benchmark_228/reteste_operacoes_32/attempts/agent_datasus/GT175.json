@@ -1,0 +1,55 @@
+{
+  "state": "respondido",
+  "answer": "Sexo: Feminino — Óbitos por 100 AIHs com desfecho informado (%): 3,41.\nSexo: Masculino — Óbitos por 100 AIHs com desfecho informado (%): 5,57.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025."
+  ],
+  "sql": "SELECT sx.DESCRICAO AS sexo, 100.0 * count(*) FILTER (WHERE i.MORTE) / nullif(count(i.MORTE), 0) AS mortalidade, count(*) AS _base, count(i.MORTE) AS _validos_mortalidade\nFROM internacao i\nLEFT JOIN sexo sx ON sx.SEXO = i.SEXO\nGROUP BY 1\nORDER BY sexo ASC NULLS LAST\nLIMIT 30001",
+  "params": [],
+  "rows": [
+    [
+      "Feminino",
+      3.412303994516851
+    ],
+    [
+      "Masculino",
+      5.572806397078738
+    ]
+  ],
+  "columns": [
+    "sexo",
+    "mortalidade"
+  ],
+  "sql_seconds": 0.76107,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.246480792062357,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 7006,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 7003
+        },
+        "output_tokens": 156,
+        "output_tokens_details": {
+          "reasoning_tokens": 60
+        },
+        "total_tokens": 7162
+      }
+    }
+  ],
+  "wall_seconds": 4.47623049991671,
+  "system": "agent_datasus",
+  "id": "GT175",
+  "question": "Qual a taxa de mortalidade hospitalar por sexo?"
+}

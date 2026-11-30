@@ -1,0 +1,62 @@
+{
+  "id": "GT171",
+  "system": "agent_datasus",
+  "category": "taxa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "complexidade",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        "Alta complexidade",
+        3.6200518110794753,
+        14664431,
+        14664431
+      ],
+      [
+        "Média complexidade",
+        4.361878033994432,
+        197160052,
+        197160052
+      ],
+      [
+        null,
+        0.0,
+        12,
+        12
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta as taxas por complexidade: 3,62% para alta, 4,36% para média e 0,00% para sem informação, correspondendo aos valores de referência após arredondamento. A execução mostra que, em todos os grupos, os registros com desfecho informado (14.664.431, 197.160.052 e 12) coincidem com o total de internações; portanto, o denominador usado no SQL não altera as taxas. O grupo sem informação corresponde às 12 internações não classificadas na referência.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As taxas apresentadas correspondem ao resultado da consulta, arredondado para duas casas decimais. «Sem informação» rotula o grupo sem descrição na junção: são 12 AIHs com COMPLEX = 0, sem óbitos, portanto 0,00%. O denominador da consulta inclui todas as AIHs de cada grupo, e MORTE é uma coluna booleana registrada para todas elas; a expressão «desfecho informado» é, portanto, compatível com os dados. A nota sobre anos disponíveis é uma informação genérica respaldada pelo catálogo."
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "faixa_valores": {
+    "pergunta": "Quantas AIHs têm valor de serviços profissionais estritamente entre 10,50 e 12,75 reais?",
+    "referencia": "select count(*) from internacao where VAL_SP > 10.50 and VAL_SP < 12.75",
+    "esperado": 5162734,
+    "resposta": "Internações (AIHs): 5.162.734.",
+    "confere": true
+  },
+  "periodo_alta": {
+    "pergunta": "Quantas AIHs tiveram alta no terceiro trimestre de 2016?",
+    "referencia": "select count(*) from internacao where year(DT_SAIDA)=2016 and quarter(DT_SAIDA)=3",
+    "esperado": 2878559,
+    "resposta": "Internações (AIHs): 2.878.559.",
+    "confere": true
+  },
+  "media_zeros": {
+    "pergunta": "Qual o valor médio de UTI por AIH, incluindo lançamentos zero e excluindo só os valores nulos?",
+    "referencia": "select avg(VAL_UTI) from internacao where VAL_UTI is not null",
+    "esperado": 302.08389925430725,
+    "resposta": "Média do valor faturado de UTI por AIH com valor informado (R$): 302,08.",
+    "confere": true
+  },
+  "media_cobrada": {
+    "pergunta": "Qual foi a média dos valores positivos de serviços profissionais nas internações?",
+    "referencia": "select avg(VAL_SP) from internacao where VAL_SP>0",
+    "esperado": 257.99346282121877,
+    "resposta": "Média do valor de serviços profissionais nas AIHs com cobrança positiva (R$): 257,99.",
+    "confere": true
+  }
+}

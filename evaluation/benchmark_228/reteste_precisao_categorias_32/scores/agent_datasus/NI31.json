@@ -1,0 +1,66 @@
+{
+  "id": "NI31",
+  "system": "agent_datasus",
+  "category": "Indicadores",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio",
+      "codigo_municipio",
+      "nascidos_vivos",
+      "_base",
+      "_validos_nascidos_vivos"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        "Fortaleza",
+        230440,
+        36718,
+        1,
+        1
+      ],
+      [
+        "Caucaia",
+        230370,
+        5428,
+        1,
+        1
+      ],
+      [
+        "Maracanaú",
+        230765,
+        4420,
+        1,
+        1
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa os três municípios e seus valores corretos para 2017: Fortaleza, 36.718; Caucaia, 5.428; e Maracanaú, 4.420. Os códigos municipais adicionais também correspondem aos dados. O SQL retorna os mesmos municípios e valores nas colunas solicitadas; as demais colunas são auxiliares.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os três municípios, seus códigos de 6 dígitos e os números de nascidos vivos correspondem às linhas retornadas pela execução para o Ceará em 2017. A ordenação também usa o código municipal crescente como desempate."
+  }
+}

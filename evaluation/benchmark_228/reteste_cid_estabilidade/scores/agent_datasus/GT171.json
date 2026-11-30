@@ -1,0 +1,62 @@
+{
+  "id": "GT171",
+  "system": "agent_datasus",
+  "category": "taxa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "complexidade",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        "Alta complexidade",
+        3.6200518110794753,
+        14664431,
+        14664431
+      ],
+      [
+        "Média complexidade",
+        4.361878033994432,
+        197160052,
+        197160052
+      ],
+      [
+        null,
+        0.0,
+        12,
+        12
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta as três taxas por complexidade: Alta complexidade, 3,62%; Média complexidade, 4,36%; e Sem informação, 0,00%. Os valores correspondem aos resultados esperados, e “Sem informação” identifica o grupo sem complexidade classificada. Embora o SQL use a contagem de desfechos não nulos como denominador, na execução essa contagem coincide com o total de internações em todas as linhas.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os percentuais correspondem aos resultados da consulta, arredondados para duas casas decimais: 3,62% para alta complexidade, 4,36% para média complexidade e 0,00% para o grupo sem rótulo, que tem 12 AIHs. A unidade de análise, AIHs, também está sustentada pelo contexto."
+  }
+}

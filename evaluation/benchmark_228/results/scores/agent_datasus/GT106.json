@@ -1,0 +1,106 @@
+{
+  "id": "GT106",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "especialidade",
+      "valor_medio",
+      "_base",
+      "_validos_valor_medio"
+    ],
+    "row_count": 16,
+    "rows": [
+      [
+        "BUCO MAXILO FACIAL",
+        2168.9019691970448,
+        67953885,
+        67953885
+      ],
+      [
+        "CARDIOLOGIA",
+        609.9760208834196,
+        37822440,
+        37822440
+      ],
+      [
+        "CIRURGIA GERAL",
+        1499.246422683809,
+        76642691,
+        76642691
+      ],
+      [
+        "CIRURGICO/DIAGNOSTICO/TERAPEUTICO",
+        1876.694109967676,
+        22636907,
+        22636907
+      ],
+      [
+        "ENDOCRINOLOGIA",
+        7351.480214348203,
+        404202,
+        404202
+      ],
+      [
+        "GASTROENTEROLOGIA",
+        2047.7345844683032,
+        3121276,
+        3121276
+      ],
+      [
+        "GINECOLOGIA",
+        2948.3100806754005,
+        120359,
+        120359
+      ],
+      [
+        "NEFROLOGIAUROLOGIA",
+        629.403546876721,
+        287498,
+        287498
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "escopo",
+  "reason": "A resposta apresenta apenas cinco grupos e remete os demais aos detalhes, sem informar os valores solicitados para todas as especialidades do leito. Os valores citados correspondem à execução, mas os rótulos são especialidades médicas, não as categorias de especialidade do leito pedidas (por exemplo, R$ 2.168,90 aparece como “BUCO MAXILO FACIAL” em vez de “Cirúrgico”). Assim, a consulta agrupa pela dimensão errada; a coincidência dos valores não torna as entidades equivalentes.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os cinco rótulos e valores apresentados correspondem às linhas da execução, arredondados para centavos. A resposta informa que os demais grupos estão nos detalhes da consulta; não afirma valores específicos para eles. Embora a junção use rótulos de uma dimensão que não corresponde à codificação de especialidade do leito na AIH, os rótulos e médias relatados são fiéis ao resultado dessa execução."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "Os valores apresentados correspondem a médias retornadas pela consulta, mas os rótulos não são as especialidades do leito definidas pela AIH na pergunta. Por exemplo, R$ 2.168,90 deveria estar associado a “Cirúrgico”, não a “BUCO MAXILO FACIAL”; R$ 609,98, a “Obstétrico”, não a “CARDIOLOGIA”. A resposta também não informa os demais pares solicitados — dizer que estão nos detalhes da consulta não os apresenta no texto. O SQL agrupa por descrições da tabela especialidade em vez de apresentar os códigos ESPEC e suas categorias correspondentes.",
+    "review": {
+      "label": "Partially Correct",
+      "complete": false,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": false,
+      "sql_equivalent_representation": false,
+      "cause": "escopo",
+      "reason": "A resposta apresenta apenas cinco grupos e remete os demais aos detalhes, sem informar os valores solicitados para todas as especialidades do leito. Os valores citados correspondem à execução, mas os rótulos são especialidades médicas, não as categorias de especialidade do leito pedidas (por exemplo, R$ 2.168,90 aparece como “BUCO MAXILO FACIAL” em vez de “Cirúrgico”). Assim, a consulta agrupa pela dimensão errada; a coincidência dos valores não torna as entidades equivalentes."
+    }
+  }
+}

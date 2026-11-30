@@ -1,0 +1,74 @@
+{
+  "id": "GT129",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid_principal",
+      "_base"
+    ],
+    "row_count": 8571,
+    "rows": [
+      [
+        "A00",
+        13
+      ],
+      [
+        "A000",
+        312
+      ],
+      [
+        "A001",
+        14
+      ],
+      [
+        "A009",
+        189
+      ],
+      [
+        "A01",
+        1
+      ],
+      [
+        "A010",
+        46
+      ],
+      [
+        "A011",
+        12
+      ],
+      [
+        "A012",
+        5
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": null,
+  "hallucination": null,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os códigos distintos de diagnóstico principal associados a internações com óbito e informa o total de 8.571 grupos, compatível com o resultado executado. O SQL agrupa por código e filtra óbitos; cada grupo corresponde a um código distinto. A coluna de contagem é apenas auxiliar, e a lista exibida no texto não deve ser confundida com a prévia truncada do resultado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": null,
+    "hallucination": null,
+    "material_contradiction": false,
+    "reason": "A execução confirma o filtro por óbito registrado e retorna 8.571 códigos distintos; os primeiros e últimos códigos mostrados também coincidem com a evidência disponível. Como a saída foi truncada e não é possível conferir todos os códigos da lista contra a execução, não dá para avaliar a fidelidade integral sem presumir que os itens não visíveis estão corretos."
+  }
+}

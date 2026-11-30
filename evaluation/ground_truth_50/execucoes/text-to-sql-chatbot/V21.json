@@ -1,0 +1,22 @@
+{
+  "state": "answered",
+  "answer": "Internações com diagnóstico secundário antigo e CID de notificação reais, alta em 2013: 6.678. Interpretei “internações com alta em 2013” pela data de saída (DT_SAIDA). Os procedimentos sugeridos não correspondem à pergunta e não foram usados como filtros.",
+  "context": [
+    "Interpretei “internações com alta em 2013” pela data de saída (DT_SAIDA).",
+    "Os procedimentos sugeridos não correspondem à pergunta e não foram usados como filtros."
+  ],
+  "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao\nWHERE year(DT_SAIDA) = 2013\n  AND DIAG_SECUN IS NOT NULL\n  AND DIAG_SECUN NOT IN ('', '0000')\n  AND CID_NOTIF IS NOT NULL\n  AND CID_NOTIF NOT IN ('', '0000');",
+  "rows": [
+    [
+      6678
+    ]
+  ],
+  "columns": [
+    "internacoes"
+  ],
+  "truncated": false,
+  "error": null,
+  "id": "V21",
+  "pergunta": "Nas internações com alta em 2013, quantas tinham simultaneamente diagnóstico secundário antigo e CID de notificação preenchidos com códigos reais? Exclua nulos, brancos e 0000 nos dois campos.",
+  "segundos": 4.152894125087187
+}

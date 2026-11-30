@@ -1,0 +1,47 @@
+{
+  "id": "NI22",
+  "system": "agent-txt2sql-langgraph",
+  "category": "Cadastro",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "total_estabelecimentos"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        175
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 175,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 175 estabelecimentos de Santa Catarina com código de gestão 2, contando CNES distintos. O resultado da consulta também é 175 e corresponde ao escopo solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O resultado da execução informa 175 CNES distintos. A consulta filtra estabelecimentos com código de gestão '2' e município de atendimento em Santa Catarina; a afirmação reproduz fielmente essa contagem. A junção com municípios pode deixar de fora códigos de regiões administrativas do DF, mas isso não afeta o recorte de SC."
+  }
+}

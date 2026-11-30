@@ -1,0 +1,70 @@
+{
+  "id": "GT091",
+  "original": {
+    "id": "GT091",
+    "difficulty": "hard",
+    "question": "Quais são os 5 hospitais mais eficientes em custo por dia de internação (com mais de 1000 internações)?",
+    "query": "SELECT h.\"CNES\", ROUND(SUM(i.\"VAL_TOT\") / NULLIF(SUM(i.\"DIAS_PERM\"), 0), 2) AS custo_por_dia FROM internacoes i JOIN hospital h ON i.\"CNES\" = h.\"CNES\" WHERE i.\"VAL_TOT\" IS NOT NULL GROUP BY h.\"CNES\" HAVING COUNT(*) > 1000 ORDER BY custo_por_dia ASC LIMIT 5;",
+    "tables": [
+      "internacoes",
+      "hospital"
+    ],
+    "notes": "HARD: computed ratio SUM(VAL_TOT)/SUM(DIAS_PERM) + JOIN hospital + HAVING. Uses NULLIF on summed days to avoid division by zero without dropping support rows.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...\") / NULLIF(SUM(i.\"DIAS_PERM\"), 0), 2) AS custo_por_dia FROM internacoes i JOIN hospital h ON i.\"CNES\" = h.\"CNES\" WHERE...\n                                                                        ^",
+    "seconds": 0.0007516670157201588,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais são os 5 hospitais mais eficientes em custo por dia de internação (com mais de 1000 internações)?",
+    "sql": "SELECT h.\"CNES\", ROUND(SUM(i.\"VAL_TOT\") / NULLIF(SUM(i.\"DIAS_PERM\"), 0), 2) AS custo_por_dia FROM internacao i JOIN hospital h ON i.\"CNES\" = h.\"CNES\" WHERE i.\"VAL_TOT\" IS NOT NULL GROUP BY h.\"CNES\" HAVING COUNT(*) > 1000 ORDER BY custo_por_dia ASC LIMIT 5;",
+    "category": "outros",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Quais são os 5 hospitais com menor custo total faturado por dia de internação, considerando hospitais com mais de 1.000 internações?",
+    "sql": null,
+    "reason": "A consulta calcula, por CNES, o valor total faturado dividido pela soma dos dias de permanência, e considera hospitais com mais de 1.000 AIHs. O JOIN por CNES não multiplica linhas. O resultado pode conter menos de cinco hospitais quando menos de cinco atendem aos critérios; a execução retornou quatro. A redação explicita que “eficiência” está sendo entendida como menor custo faturado por dia, sem alterar a consulta."
+  },
+  "status": "Corrected",
+  "question": "Quais são os 5 hospitais com menor custo total faturado por dia de internação, considerando hospitais com mais de 1.000 internações?",
+  "sql": "SELECT h.\"CNES\", ROUND(SUM(i.\"VAL_TOT\") / NULLIF(SUM(i.\"DIAS_PERM\"), 0), 2) AS custo_por_dia FROM internacao i JOIN hospital h ON i.\"CNES\" = h.\"CNES\" WHERE i.\"VAL_TOT\" IS NOT NULL GROUP BY h.\"CNES\" HAVING COUNT(*) > 1000 ORDER BY custo_por_dia ASC LIMIT 5;",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "CNES",
+      "custo_por_dia"
+    ],
+    "rows": [
+      [
+        "0009695",
+        5.38
+      ],
+      [
+        "2270196",
+        5.44
+      ],
+      [
+        "0018368",
+        8.29
+      ],
+      [
+        "0010448",
+        11.81
+      ],
+      [
+        "2438917",
+        13.91
+      ]
+    ],
+    "truncated": false,
+    "seconds": 12.99997333297506
+  },
+  "difficulty": "hard",
+  "category": "outros"
+}

@@ -1,0 +1,46 @@
+{
+  "state": "answered",
+  "answer": "População registrada em Campo Grande (MS), 2018: 885.711. Interpretei «população» como o valor registrado em socioeconomico.QT_POPULACAO para Campo Grande (MS) no ano de 2018.",
+  "sql": "SELECT s.QT_POPULACAO AS populacao\nFROM municipios m\nJOIN socioeconomico s\n  ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D\nWHERE strip_accents(m.NO_MUNICIPIO) = strip_accents('Campo Grande')\n  AND m.SG_UF = 'MS'\n  AND s.NU_ANO = 2018\nLIMIT 100",
+  "rows": [
+    [
+      885711
+    ]
+  ],
+  "columns": [
+    "populacao"
+  ],
+  "sql_seconds": 0.0029473339673131704,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.209986750036478,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 13030,
+        "completion_tokens": 395,
+        "total_tokens": 13425,
+        "prompt_tokens_details": {
+          "cached_tokens": 12574,
+          "cache_write_tokens": 453,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 85,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 4.8284612079150975,
+  "system": "text-to-sql-chatbot",
+  "id": "NI29",
+  "question": "Qual população está registrada no indicador municipal de Campo Grande (MS) para 2018?"
+}

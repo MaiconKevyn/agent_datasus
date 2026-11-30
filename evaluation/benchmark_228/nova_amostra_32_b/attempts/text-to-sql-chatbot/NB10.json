@@ -1,0 +1,46 @@
+{
+  "state": "answered",
+  "answer": "AIHs com VDRL registrado em leitos obstétricos, saídas em 2021: 1.304.832. “Saídas de 2021” refere-se à data de alta, DT_SAIDA. “Leitos obstétricos” corresponde a ESPEC = 2 no domínio da AIH. VDRL registrado não significa resultado positivo.",
+  "sql": "SELECT COUNT(*) AS aihs_com_vdrl_registrado\nFROM internacao\nWHERE year(DT_SAIDA) = 2021\n  AND ESPEC = 2\n  AND IND_VDRL = TRUE",
+  "rows": [
+    [
+      1304832
+    ]
+  ],
+  "columns": [
+    "aihs_com_vdrl_registrado"
+  ],
+  "sql_seconds": 0.20251695800106972,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.8929937079083174,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12973,
+        "completion_tokens": 369,
+        "total_tokens": 13342,
+        "prompt_tokens_details": {
+          "cached_tokens": 12574,
+          "cache_write_tokens": 396,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 56,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 4.6025854999898,
+  "system": "text-to-sql-chatbot",
+  "id": "NB10",
+  "question": "Entre as saídas de 2021 em leitos obstétricos, quantas AIHs registraram a realização do exame VDRL?"
+}

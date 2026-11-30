@@ -1,0 +1,128 @@
+[
+  {
+    "state": "esclarecer",
+    "answer": "Você quer considerar o local de residência do paciente ou o local da internação (município do hospital)?",
+    "history_used": 0,
+    "history_turns": [],
+    "question": "Para Londrina, no Paraná, preciso do volume de internações de urgência iniciadas em agosto de 2019. Qual foi?",
+    "seconds": 3.5652243330841884
+  },
+  {
+    "state": "answered",
+    "answer": "Internações de urgência iniciadas em agosto de 2019 em hospitais de Londrina (PR): 3.485. “Iniciadas em agosto de 2019” significa filtrar pela data de entrada, DT_INTER, e não pela competência usual da base (DT_SAIDA). A cidade do hospital atendente é a cidade do estabelecimento executante (hospital.MUNIC_MOV).",
+    "history_used": 1,
+    "history_turns": [
+      "Para Londrina, no Paraná, preciso do volume de internações de urgência iniciadas em agosto de 2019. Qual foi?"
+    ],
+    "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE i.CAR_INT = 2\n  AND i.DT_INTER >= DATE '2019-08-01'\n  AND i.DT_INTER < DATE '2019-09-01'\n  AND strip_accents(m.NO_MUNICIPIO) = strip_accents('Londrina')\n  AND m.SG_UF = 'PR';",
+    "continuity": {
+      "kind": "acompanhamento",
+      "kept": [
+        "Filtro de urgência: CAR_INT = 2",
+        "Período de início em agosto de 2019: DT_INTER",
+        "Cidade do hospital atendente: Londrina, Paraná"
+      ],
+      "dropped": []
+    },
+    "assumptions": [
+      "“Iniciadas em agosto de 2019” significa filtrar pela data de entrada, DT_INTER, e não pela competência usual da base (DT_SAIDA).",
+      "A cidade do hospital atendente é a cidade do estabelecimento executante (hospital.MUNIC_MOV)."
+    ],
+    "result": {
+      "columns": [
+        "internacoes"
+      ],
+      "rows": [
+        [
+          3485
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.197,
+      "truncated": false
+    },
+    "question": "Quero pela cidade do hospital que atendeu.",
+    "seconds": 5.35707883303985
+  },
+  {
+    "state": "answered",
+    "answer": "Internações de urgência de mulheres atendidas em Londrina/PR, iniciadas em agosto de 2019: 1.844. “Dentro desse total” mantém todos os recortes da pergunta anterior; acrescenta apenas o filtro de mulheres. A perspectiva geográfica é o município do hospital que atendeu, conforme esclarecido anteriormente. O período é definido pela data de entrada (DT_INTER), como solicitado.",
+    "history_used": 2,
+    "history_turns": [
+      "Para Londrina, no Paraná, preciso do volume de internações de urgência iniciadas em agosto de 2019. Qual foi?",
+      "Quero pela cidade do hospital que atendeu."
+    ],
+    "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE i.CAR_INT = 2\n  AND i.SEXO = 3\n  AND i.DT_INTER >= DATE '2019-08-01'\n  AND i.DT_INTER < DATE '2019-09-01'\n  AND strip_accents(m.NO_MUNICIPIO) = strip_accents('Londrina')\n  AND m.SG_UF = 'PR';",
+    "continuity": {
+      "kind": "acompanhamento",
+      "kept": [
+        "Urgência: CAR_INT = 2",
+        "Data de entrada em agosto de 2019: DT_INTER entre 2019-08-01 (inclusive) e 2019-09-01 (exclusive)",
+        "Local do atendimento: município do hospital, por CNES e hospital.MUNIC_MOV",
+        "Município do atendimento: Londrina/PR"
+      ],
+      "dropped": []
+    },
+    "assumptions": [
+      "“Dentro desse total” mantém todos os recortes da pergunta anterior; acrescenta apenas o filtro de mulheres.",
+      "A perspectiva geográfica é o município do hospital que atendeu, conforme esclarecido anteriormente.",
+      "O período é definido pela data de entrada (DT_INTER), como solicitado."
+    ],
+    "result": {
+      "columns": [
+        "internacoes"
+      ],
+      "rows": [
+        [
+          1844
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.268,
+      "truncated": false
+    },
+    "question": "Dentro desse total, conte só as mulheres.",
+    "seconds": 5.5701168339001015
+  },
+  {
+    "state": "answered",
+    "answer": "Internações de urgência de mulheres atendidas em Londrina (PR), iniciadas em agosto de 2018: 1.773. “Agosto do ano anterior” significa agosto de 2018, tomando agosto de 2019 como referência. Mantive o recorte de mulheres solicitado na rodada anterior, além do município do hospital, urgência e data de entrada.",
+    "history_used": 3,
+    "history_turns": [
+      "Para Londrina, no Paraná, preciso do volume de internações de urgência iniciadas em agosto de 2019. Qual foi?",
+      "Quero pela cidade do hospital que atendeu.",
+      "Dentro desse total, conte só as mulheres."
+    ],
+    "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE i.CAR_INT = 2\n  AND i.SEXO = 3\n  AND i.DT_INTER >= DATE '2018-08-01'\n  AND i.DT_INTER < DATE '2018-09-01'\n  AND strip_accents(m.NO_MUNICIPIO) = strip_accents('Londrina')\n  AND m.SG_UF = 'PR';",
+    "continuity": {
+      "kind": "acompanhamento",
+      "kept": [
+        "geografia de atendimento: hospital.CNES → hospital.MUNIC_MOV → municipios",
+        "município do hospital: strip_accents(m.NO_MUNICIPIO) = strip_accents('Londrina') e m.SG_UF = 'PR'",
+        "caráter de urgência: i.CAR_INT = 2",
+        "sexo feminino: i.SEXO = 3",
+        "data de entrada em agosto, alterada de 2019 para 2018"
+      ],
+      "dropped": []
+    },
+    "assumptions": [
+      "“Agosto do ano anterior” significa agosto de 2018, tomando agosto de 2019 como referência.",
+      "Mantive o recorte de mulheres solicitado na rodada anterior, além do município do hospital, urgência e data de entrada."
+    ],
+    "result": {
+      "columns": [
+        "internacoes"
+      ],
+      "rows": [
+        [
+          1773
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.21,
+      "truncated": false
+    },
+    "question": "Consegue repetir esse último recorte em agosto do ano anterior?",
+    "seconds": 5.601703249965794
+  }
+]

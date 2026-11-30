@@ -1,0 +1,232 @@
+{
+  "state": "respondido",
+  "answer": "Ano de entrada: 2008 · UF de residência: MA — Óbitos por 100 AIHs com desfecho informado (%): 1,36.\nAno de entrada: 2008 · UF de residência: RS — Óbitos por 100 AIHs com desfecho informado (%): 4,33.\nAno de entrada: 2009 · UF de residência: MA — Óbitos por 100 AIHs com desfecho informado (%): 1,44.\nAno de entrada: 2009 · UF de residência: RS — Óbitos por 100 AIHs com desfecho informado (%): 4,49.\nAno de entrada: 2010 · UF de residência: MA — Óbitos por 100 AIHs com desfecho informado (%): 1,42.\nOs demais grupos exibidos estão nos detalhes da consulta.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "UF de residência em MA / RS"
+  ],
+  "sql": "SELECT year(i.DT_INTER) AS ano_entrada, mr.SG_UF AS uf_res, 100.0 * count(*) FILTER (WHERE i.MORTE) / nullif(count(i.MORTE), 0) AS mortalidade, count(*) AS _base, count(i.MORTE) AS _validos_mortalidade\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = i.MUNIC_RES\nWHERE lower(strip_accents(mr.SG_UF)) IN (lower(strip_accents(?)), lower(strip_accents(?)))\nGROUP BY 1, 2\nORDER BY ano_entrada ASC NULLS LAST, uf_res ASC NULLS LAST\nLIMIT 51",
+  "params": [
+    "MA",
+    "RS"
+  ],
+  "rows": [
+    [
+      2008,
+      "MA",
+      1.3610287888514652
+    ],
+    [
+      2008,
+      "RS",
+      4.32524652528657
+    ],
+    [
+      2009,
+      "MA",
+      1.4393541855497427
+    ],
+    [
+      2009,
+      "RS",
+      4.485298249990747
+    ],
+    [
+      2010,
+      "MA",
+      1.4240385208963515
+    ],
+    [
+      2010,
+      "RS",
+      4.597212862731206
+    ],
+    [
+      2011,
+      "MA",
+      1.5804426889361733
+    ],
+    [
+      2011,
+      "RS",
+      4.622384753331692
+    ],
+    [
+      2012,
+      "MA",
+      1.9026024739878569
+    ],
+    [
+      2012,
+      "RS",
+      4.615420762897513
+    ],
+    [
+      2013,
+      "MA",
+      2.1084157932232386
+    ],
+    [
+      2013,
+      "RS",
+      4.796913502478382
+    ],
+    [
+      2014,
+      "MA",
+      2.2046950396132163
+    ],
+    [
+      2014,
+      "RS",
+      4.706973774254203
+    ],
+    [
+      2015,
+      "MA",
+      2.3491192268899677
+    ],
+    [
+      2015,
+      "RS",
+      4.808976756612343
+    ],
+    [
+      2016,
+      "MA",
+      2.4960693743225164
+    ],
+    [
+      2016,
+      "RS",
+      5.124207047283971
+    ],
+    [
+      2017,
+      "MA",
+      2.416565520136525
+    ],
+    [
+      2017,
+      "RS",
+      5.061531352574384
+    ],
+    [
+      2018,
+      "MA",
+      2.336042865664798
+    ],
+    [
+      2018,
+      "RS",
+      5.224018389229777
+    ],
+    [
+      2019,
+      "MA",
+      2.449624654286843
+    ],
+    [
+      2019,
+      "RS",
+      5.171721372731231
+    ],
+    [
+      2020,
+      "MA",
+      3.739684740881703
+    ],
+    [
+      2020,
+      "RS",
+      6.409807039369865
+    ],
+    [
+      2021,
+      "MA",
+      3.878747513342506
+    ],
+    [
+      2021,
+      "RS",
+      7.839529250222019
+    ],
+    [
+      2022,
+      "MA",
+      2.9055725211413312
+    ],
+    [
+      2022,
+      "RS",
+      5.900300577196279
+    ],
+    [
+      2023,
+      "MA",
+      2.908918971702283
+    ],
+    [
+      2023,
+      "RS",
+      5.261367615426942
+    ],
+    [
+      2024,
+      "MA",
+      2.9355011043512236
+    ],
+    [
+      2024,
+      "RS",
+      5.483413488208309
+    ],
+    [
+      2025,
+      "MA",
+      2.9336525532124234
+    ],
+    [
+      2025,
+      "RS",
+      5.144557400204912
+    ]
+  ],
+  "columns": [
+    "ano_entrada",
+    "uf_res",
+    "mortalidade"
+  ],
+  "sql_seconds": 0.33212,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.339893541997299,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 3363,
+        "input_tokens_details": {
+          "cache_write_tokens": 3360,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 3360
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 148,
+        "output_tokens_details": {
+          "reasoning_tokens": 57
+        },
+        "total_tokens": 3511
+      }
+    }
+  ],
+  "wall_seconds": 5.862996082985774,
+  "system": "agent_datasus",
+  "id": "GT087",
+  "question": "Qual a evolução anual da taxa de mortalidade por UF de residência do paciente (MA e RS), considerando o ano de internação?"
+}

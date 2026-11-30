@@ -1,0 +1,51 @@
+{
+  "id": "GT058",
+  "system": "agent_datasus",
+  "category": "agregacao_simples",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "total_dias",
+      "_base",
+      "_validos_total_dias"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1042157458,
+        211824495,
+        211824495
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1042157458,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa o total de 1.042.157.458 dias, que corresponde ao resultado da soma de DIAS_PERM para todas as internações. O SQL calcula essa soma sem filtro; as colunas auxiliares não alteram o valor solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O total de 1.042.157.458 dias corresponde ao valor retornado por SUM(DIAS_PERM). A unidade é dias de permanência, conforme o catálogo; o contexto também identifica corretamente a unidade de análise como AIHs e o intervalo de anos disponíveis como 2008–2025."
+  }
+}

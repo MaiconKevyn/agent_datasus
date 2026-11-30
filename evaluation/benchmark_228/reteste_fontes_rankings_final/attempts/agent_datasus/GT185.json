@@ -1,0 +1,99 @@
+{
+  "state": "respondido",
+  "answer": "Estabelecimento (nome): HOSPITAL DO ROCIO · CNES do estabelecimento: 0013846 — Internações com UTI: 150.919.\nEstabelecimento (nome): SANTA CASA DE BELO HORIZONTE · CNES do estabelecimento: 0027014 — Internações com UTI: 148.080.\nEstabelecimento (nome): HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO · CNES do estabelecimento: 2078015 — Internações com UTI: 140.982.\nEstabelecimento (nome): HOSPITAL DE BASE DE SAO JOSE DO RIO PRETO · CNES do estabelecimento: 2077396 — Internações com UTI: 110.335.\nEstabelecimento (nome): HOSPITAL ANGELINA CARON · CNES do estabelecimento: 0013633 — Internações com UTI: 110.198.\nEstabelecimento (nome): IMIP · CNES do estabelecimento: 0000434 — Internações com UTI: 90.156.\nEstabelecimento (nome): HC DA FMUSP INSTITUTO DO CORACAO INCOR SAO PAULO · CNES do estabelecimento: 2071568 — Internações com UTI: 83.320.\nEstabelecimento (nome): HOSPITAL DAS CLINICAS FAEPA RIBEIRAO PRETO · CNES do estabelecimento: 2082187 — Internações com UTI: 81.403.\nEstabelecimento (nome): HOSPITAL BP · CNES do estabelecimento: 2080575 — Internações com UTI: 79.462.\nEstabelecimento (nome): HOSPITAL DE CLINICAS · CNES do estabelecimento: 2237601 — Internações com UTI: 78.902.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Ranking solicitado: 10 grupos por Internações com UTI."
+  ],
+  "sql": "SELECT h.NO_HOSPITAL AS hospital, i.CNES AS cnes, count(*) FILTER (WHERE i.MARCA_UTI > 0) AS uso_uti, count(*) AS _base\nFROM internacao i\nLEFT JOIN hospital h ON h.CNES = i.CNES\nGROUP BY 1, 2\nORDER BY uso_uti DESC NULLS LAST, hospital ASC NULLS LAST, cnes ASC NULLS LAST\nLIMIT 10",
+  "params": [],
+  "rows": [
+    [
+      "HOSPITAL DO ROCIO",
+      "0013846",
+      150919
+    ],
+    [
+      "SANTA CASA DE BELO HORIZONTE",
+      "0027014",
+      148080
+    ],
+    [
+      "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+      "2078015",
+      140982
+    ],
+    [
+      "HOSPITAL DE BASE DE SAO JOSE DO RIO PRETO",
+      "2077396",
+      110335
+    ],
+    [
+      "HOSPITAL ANGELINA CARON",
+      "0013633",
+      110198
+    ],
+    [
+      "IMIP",
+      "0000434",
+      90156
+    ],
+    [
+      "HC DA FMUSP INSTITUTO DO CORACAO INCOR SAO PAULO",
+      "2071568",
+      83320
+    ],
+    [
+      "HOSPITAL DAS CLINICAS FAEPA RIBEIRAO PRETO",
+      "2082187",
+      81403
+    ],
+    [
+      "HOSPITAL BP",
+      "2080575",
+      79462
+    ],
+    [
+      "HOSPITAL DE CLINICAS",
+      "2237601",
+      78902
+    ]
+  ],
+  "columns": [
+    "hospital",
+    "cnes",
+    "uso_uti"
+  ],
+  "sql_seconds": 2.5388,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.988361707946751,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5632,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5629
+        },
+        "output_tokens": 179,
+        "output_tokens_details": {
+          "reasoning_tokens": 79
+        },
+        "total_tokens": 5811
+      }
+    }
+  ],
+  "wall_seconds": 6.541934542008676,
+  "system": "agent_datasus",
+  "id": "GT185",
+  "question": "Quais são os 10 hospitais com maior volume de internações em UTI?"
+}

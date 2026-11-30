@@ -1,0 +1,58 @@
+{
+  "id": "NI08",
+  "system": "health-system-chatbot",
+  "category": "Assistência",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano",
+      "diferenca_mortalidade_pp"
+    ],
+    "row_count": 4,
+    "rows": [
+      [
+        2016,
+        19.27
+      ],
+      [
+        2017,
+        18.49
+      ],
+      [
+        2018,
+        18.17
+      ],
+      [
+        2019,
+        17.51
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa as diferenças para todos os anos solicitados: 19,27 p.p. em 2016, 18,49 em 2017, 18,17 em 2018 e 17,51 em 2019. Os valores correspondem aos resultados da execução, e a redução ao longo do período também é sustentada por eles. O SQL calcula a diferença entre as taxas de mortalidade com UTI (MARCA_UTI > 0) e sem UTI (MARCA_UTI = 0), conforme solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores e os anos correspondem ao resultado da execução. A definição de mortalidade como proporção de AIHs com MORTE=TRUE e de UTI como MARCA_UTI > 0 é compatível com a consulta e o catálogo. A redução ao longo do período também é sustentada pelos valores apresentados."
+  }
+}

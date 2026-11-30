@@ -1,0 +1,84 @@
+{
+  "state": "answerable",
+  "answer": "Entre as internações de pessoas com 75 anos ou mais iniciadas em 2022, **14,93% tiveram uso de UTI**.",
+  "sql": "SELECT 100.0 * COUNT(*) FILTER (WHERE i.MARCA_UTI <> 0) / NULLIF(COUNT(*), 0) AS percentual_com_uso_uti FROM internacao AS i WHERE i.IDADE >= 75 AND i.DT_INTER >= DATE '2022-01-01' AND i.DT_INTER < DATE '2023-01-01';",
+  "rows": [
+    {
+      "percentual_com_uso_uti": 14.928059614294142
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.19315624237060547,
+  "executed": true,
+  "kind": "answered",
+  "latency": 16.499385625007562,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8687,
+        "completion_tokens": 201,
+        "total_tokens": 8888,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 42,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8947,
+        "completion_tokens": 569,
+        "total_tokens": 9516,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 302,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 364,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 234,
+        "completion_tokens": 34,
+        "total_tokens": 268,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 17.39405954198446,
+  "system": "agent-txt2sql-langgraph",
+  "id": "NI06",
+  "question": "Entre as internações de pessoas com pelo menos 75 anos que começaram em 2022, qual percentual teve uso de UTI, independentemente de haver cobrança de UTI?"
+}

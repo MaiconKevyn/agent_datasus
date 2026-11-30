@@ -1,0 +1,51 @@
+{
+  "id": "GT153",
+  "original": {
+    "id": "GT153",
+    "difficulty": "easy",
+    "question": "Quantas internacoes possuem CID de morte preenchido?",
+    "query": "SELECT COUNT(*) AS total_cid_morte_preenchido FROM internacoes WHERE \"CID_MORTE\" IS NOT NULL AND \"CID_MORTE\" <> '0';",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Tema: mortalidade hospitalar. Metrica: count. Denominador/escopo: internacoes com CID_MORTE preenchido. Conta CID_MORTE preenchido e diferente de zero.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT COUNT(*) AS total_cid_morte_preenchido FROM internacoes WHERE \"CID_MORTE\" IS NOT NULL AND \"CID_MORTE...\n                                                           ^",
+    "seconds": 0.0008024999988265336,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantas internacoes possuem CID de morte preenchido?",
+    "sql": "SELECT COUNT(*) AS total_cid_morte_preenchido FROM internacao WHERE CID_MORTE NOT IN ('', '0000')",
+    "category": "filtro",
+    "prior_reason": "`CID_MORTE <> '0'` casava as 211,8 milhões de linhas no sihrd9."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quantas internações possuem CID de morte preenchido?",
+    "sql": "SELECT COUNT(*) AS total_cid_morte_preenchido FROM internacao WHERE CID_MORTE NOT IN ('', '0000')",
+    "reason": "Ajustei a tabela para o nome correto no SIHRD9 (`internacao`) e o filtro para excluir os placeholders documentados: vazio até 2014 e '0000' a partir de 2015. Assim, a consulta conta os 2.843.719 registros com CID de morte real; comparar apenas com '0' não identifica esses placeholders."
+  },
+  "status": "Corrected",
+  "question": "Quantas internações possuem CID de morte preenchido?",
+  "sql": "SELECT COUNT(*) AS total_cid_morte_preenchido FROM internacao WHERE CID_MORTE NOT IN ('', '0000')",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "total_cid_morte_preenchido"
+    ],
+    "rows": [
+      [
+        2843719
+      ]
+    ],
+    "truncated": false,
+    "seconds": 1.284460958035197
+  },
+  "difficulty": "easy",
+  "category": "filtro"
+}

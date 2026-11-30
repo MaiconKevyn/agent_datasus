@@ -1,0 +1,62 @@
+{
+  "id": "NI24",
+  "system": "health-system-chatbot",
+  "category": "Cadastro",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf",
+      "cnes_distintos"
+    ],
+    "row_count": 5,
+    "rows": [
+      [
+        "SP",
+        906
+      ],
+      [
+        "MG",
+        662
+      ],
+      [
+        "BA",
+        650
+      ],
+      [
+        "PR",
+        523
+      ],
+      [
+        "GO",
+        411
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente as cinco UFs e os respectivos números de CNES distintos: SP 906, MG 662, BA 650, PR 523 e GO 411, em concordância com o resultado da execução. O SQL também atribui os códigos de regiões administrativas ao DF. A resposta, porém, não explicita essa regra nem o critério de desempate por sigla; por isso, não cobre textualmente todos os componentes solicitados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As cinco UFs e as contagens correspondem exatamente às linhas retornadas pela execução. A atribuição da UF pela localização do estabelecimento é compatível com o uso de hospital.MUNIC_MOV, e o SQL atribui ao DF os códigos de regiões administrativas conforme indicado no catálogo."
+  }
+}

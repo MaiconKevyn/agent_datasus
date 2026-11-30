@@ -1,0 +1,82 @@
+{
+  "state": "respondido",
+  "answer": "Raça/cor (dicionário): Amarela — Óbitos por 100 AIHs com desfecho informado (%): 4,30, Internações (AIHs): 2.680.163, AIHs com óbito: 115.247.\nRaça/cor (dicionário): Branca — Óbitos por 100 AIHs com desfecho informado (%): 4,94, Internações (AIHs): 70.083.044, AIHs com óbito: 3.460.016.\nRaça/cor (dicionário): Indígena — Óbitos por 100 AIHs com desfecho informado (%): 2,06, Internações (AIHs): 588.244, AIHs com óbito: 12.101.\nRaça/cor (dicionário): Parda — Óbitos por 100 AIHs com desfecho informado (%): 3,70, Internações (AIHs): 81.997.213, AIHs com óbito: 3.036.949.\nRaça/cor (dicionário): Preta — Óbitos por 100 AIHs com desfecho informado (%): 5,20, Internações (AIHs): 7.966.355, AIHs com óbito: 414.556.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Preenchimento de raça/cor (sim/não) = true"
+  ],
+  "sql": "SELECT rc.DESCRICAO AS raca, 100.0 * count(*) FILTER (WHERE i.MORTE) / nullif(count(i.MORTE), 0) AS mortalidade, count(*) AS aihs, CASE WHEN count(i.MORTE) > 0 THEN count(*) FILTER (WHERE i.MORTE) END AS obitos, count(*) AS _base, count(i.MORTE) AS _validos_mortalidade, count(i.MORTE) AS _validos_obitos\nFROM internacao i\nLEFT JOIN raca_cor rc ON rc.RACA_COR = i.RACA_COR\nWHERE coalesce(rc.RACA_COR BETWEEN 1 AND 5, false) = ?\nGROUP BY 1\nORDER BY raca ASC NULLS LAST\nLIMIT 30001",
+  "params": [
+    true
+  ],
+  "rows": [
+    [
+      "Amarela",
+      4.299999664199528,
+      2680163,
+      115247
+    ],
+    [
+      "Branca",
+      4.937022998030736,
+      70083044,
+      3460016
+    ],
+    [
+      "Indígena",
+      2.057139554334596,
+      588244,
+      12101
+    ],
+    [
+      "Parda",
+      3.7037222228516473,
+      81997213,
+      3036949
+    ],
+    [
+      "Preta",
+      5.20383538017073,
+      7966355,
+      414556
+    ]
+  ],
+  "columns": [
+    "raca",
+    "mortalidade",
+    "aihs",
+    "obitos"
+  ],
+  "sql_seconds": 0.5735,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.4123338340432383,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5665,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5662
+        },
+        "output_tokens": 119,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 5784
+      }
+    }
+  ],
+  "wall_seconds": 4.164943124982528,
+  "system": "agent_datasus",
+  "id": "GT179",
+  "question": "Qual a taxa de mortalidade por raça/cor identificada?"
+}

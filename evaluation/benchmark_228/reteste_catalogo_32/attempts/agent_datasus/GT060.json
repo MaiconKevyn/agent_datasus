@@ -1,0 +1,49 @@
+{
+  "state": "respondido",
+  "answer": "Valor médio por AIH (R$): 1.601,58.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025."
+  ],
+  "sql": "SELECT avg(i.VAL_TOT) AS valor_medio, count(*) AS _base, count(i.VAL_TOT) AS _validos_valor_medio\nFROM internacao i\nLIMIT 30001",
+  "params": [],
+  "rows": [
+    [
+      1601.5774033674998
+    ]
+  ],
+  "columns": [
+    "valor_medio"
+  ],
+  "sql_seconds": 0.13782,
+  "executed": true,
+  "kind": "answered",
+  "latency": 6.592947207973339,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 6484,
+        "input_tokens_details": {
+          "cache_write_tokens": 35,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 35
+          },
+          "cached_tokens": 6446
+        },
+        "output_tokens": 187,
+        "output_tokens_details": {
+          "reasoning_tokens": 93
+        },
+        "total_tokens": 6671
+      }
+    }
+  ],
+  "wall_seconds": 7.791331457905471,
+  "system": "agent_datasus",
+  "id": "GT060",
+  "question": "Qual foi o valor médio nominal total das AIHs por internação no período coberto pela base?"
+}

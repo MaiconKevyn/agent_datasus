@@ -1,0 +1,51 @@
+{
+  "id": "GT050",
+  "system": "agent_datasus",
+  "category": "taxa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1.7460138517769461,
+        42054821,
+        42054821
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1.75,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 1,75%, que corresponde ao resultado de 1,746013…% arredondado a duas casas. O SQL filtra idades de 30 a 45 anos, inclusive; nessa execução, os 42.054.821 registros também têm desfecho válido, então o denominador usado coincide com o total de internações do grupo.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O resultado da consulta é 1,7460%, que arredondado a duas casas decimais corresponde a 1,75%. O denominador é 42.054.821 AIHs com idade registrada entre 30 e 45 anos, inclusive; todas têm o campo MORTE informado. A unidade AIH, a idade em anos completos e o intervalo disponível estão respaldados pelos dados e pelo catálogo."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "NB15",
+  "system": "text-to-sql-chatbot",
+  "category": "Financeiro",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "valor_uti_total"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        118340508.0
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 118340508.0,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta informa R$ 118.340.508,00, igual ao resultado esperado para a soma de VAL_UTI nas internações de alta complexidade (COMPLEX = 3), com óbito e saída em 2024. O SQL aplica esses mesmos filtros e calcula a soma solicitada.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": false,
+    "reason": "O valor de R$ 118.340.508,00 é sustentado pelo resultado da execução; o catálogo também confirma que COMPLEX = 3 é alta complexidade, VAL_UTI está em reais e os valores são nominais, e que DT_SAIDA é a data de competência. Porém, a afirmação de que havia «procedimentos sugeridos» que não foram usados como filtros não tem respaldo nos dados fornecidos."
+  }
+}

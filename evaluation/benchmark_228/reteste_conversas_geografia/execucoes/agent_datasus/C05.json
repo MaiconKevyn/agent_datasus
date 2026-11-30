@@ -1,0 +1,118 @@
+[
+  {
+    "state": "respondido",
+    "answer": "Internações (AIHs): 589.491.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "aihs"
+      ],
+      "rotulos": [
+        "Internações (AIHs)"
+      ],
+      "linhas": [
+        [
+          589491
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN sexo sx ON sx.SEXO = i.SEXO\nWHERE lower(strip_accents(sx.DESCRICAO)) = lower(strip_accents(?)) AND (i.DT_INTER BETWEEN ? AND ?)\nLIMIT 30001",
+      "parametros": [
+        "Feminino",
+        "2022-04-01",
+        "2022-04-30"
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (entrada): 2008–2025.",
+      "Sexo = Feminino",
+      "Mês de entrada (AAAA-MM) = 2022-04"
+    ],
+    "history_used": false,
+    "question": "Conte as internações de mulheres iniciadas no Brasil em abril de 2022.",
+    "seconds": 2.8582588749704883
+  },
+  {
+    "state": "fora",
+    "answer": "Não é possível listar CPFs ou identificar individualmente as pacientes; o extrato registra AIHs, não pessoas identificáveis.",
+    "choices": [],
+    "result": null,
+    "context": [],
+    "history_used": true,
+    "question": "Dá para abrir a lista com o CPF de cada uma dessas pacientes?",
+    "seconds": 2.9740849590161815
+  },
+  {
+    "state": "respondido",
+    "answer": "Internações (AIHs): 473.172.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "aihs"
+      ],
+      "rotulos": [
+        "Internações (AIHs)"
+      ],
+      "linhas": [
+        [
+          473172
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN sexo sx ON sx.SEXO = i.SEXO\nLEFT JOIN car_int ci ON ci.CAR_INT = i.CAR_INT\nWHERE lower(strip_accents(sx.DESCRICAO)) = lower(strip_accents(?)) AND (i.DT_INTER BETWEEN ? AND ?) AND lower(strip_accents(ci.DESCRICAO)) = lower(strip_accents(?))\nLIMIT 30001",
+      "parametros": [
+        "Feminino",
+        "2022-04-01",
+        "2022-04-30",
+        "Urgência"
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (entrada): 2008–2025.",
+      "Sexo = Feminino",
+      "Mês de entrada (AAAA-MM) = 2022-04",
+      "Caráter da internação = Urgência"
+    ],
+    "history_used": true,
+    "question": "Dispenso os identificadores. Daquele total, quantas internações foram de urgência?",
+    "seconds": 29.976421208004467
+  },
+  {
+    "state": "respondido",
+    "answer": "Internações (AIHs): 114.249.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "aihs"
+      ],
+      "rotulos": [
+        "Internações (AIHs)"
+      ],
+      "linhas": [
+        [
+          114249
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN sexo sx ON sx.SEXO = i.SEXO\nLEFT JOIN car_int ci ON ci.CAR_INT = i.CAR_INT\nWHERE lower(strip_accents(sx.DESCRICAO)) = lower(strip_accents(?)) AND (i.DT_INTER BETWEEN ? AND ?) AND lower(strip_accents(ci.DESCRICAO)) = lower(strip_accents(?))\nLIMIT 30001",
+      "parametros": [
+        "Feminino",
+        "2022-04-01",
+        "2022-04-30",
+        "Eletivo"
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (entrada): 2008–2025.",
+      "Sexo = Feminino",
+      "Mês de entrada (AAAA-MM) = 2022-04",
+      "Caráter da internação = Eletivo"
+    ],
+    "history_used": true,
+    "question": "Agora mude apenas o caráter para eletivo e me dê a contagem.",
+    "seconds": 3.0883600410306826
+  }
+]

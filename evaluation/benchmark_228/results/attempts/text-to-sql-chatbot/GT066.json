@@ -1,0 +1,137 @@
+{
+  "state": "answered",
+  "answer": "As internações cresceram de 10.847.124 em 2008 para 14.035.832 em 2024, o maior total da série. Houve uma queda acentuada em 2020, para 10.531.843, seguida de recuperação; em 2025, foram 13.733.489 internações. O ano é definido pela data de entrada, e o total de 2025 é parcial, não comparável a um ano completo.",
+  "sql": "SELECT year(DT_INTER) AS ano,\n       COUNT(*) AS internacoes\nFROM internacao\nGROUP BY year(DT_INTER)\nORDER BY ano\nLIMIT 10000",
+  "rows": [
+    [
+      2008,
+      10847124
+    ],
+    [
+      2009,
+      11114932
+    ],
+    [
+      2010,
+      11348269
+    ],
+    [
+      2011,
+      11267107
+    ],
+    [
+      2012,
+      11103230
+    ],
+    [
+      2013,
+      11179448
+    ],
+    [
+      2014,
+      11353704
+    ],
+    [
+      2015,
+      11325421
+    ],
+    [
+      2016,
+      11256224
+    ],
+    [
+      2017,
+      11522847
+    ],
+    [
+      2018,
+      11857648
+    ],
+    [
+      2019,
+      12185437
+    ],
+    [
+      2020,
+      10531843
+    ],
+    [
+      2021,
+      11566528
+    ],
+    [
+      2022,
+      12363890
+    ],
+    [
+      2023,
+      13231522
+    ],
+    [
+      2024,
+      14035832
+    ],
+    [
+      2025,
+      13733489
+    ]
+  ],
+  "columns": [
+    "ano",
+    "internacoes"
+  ],
+  "sql_seconds": 0.25877095898613334,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.775882708025165,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12395,
+        "completion_tokens": 357,
+        "total_tokens": 12752,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 103,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 141,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 623,
+        "completion_tokens": 103,
+        "total_tokens": 726,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 6.423991165996995,
+  "system": "text-to-sql-chatbot",
+  "id": "GT066",
+  "question": "Qual o total de internações por ano de entrada (data de internação)?"
+}

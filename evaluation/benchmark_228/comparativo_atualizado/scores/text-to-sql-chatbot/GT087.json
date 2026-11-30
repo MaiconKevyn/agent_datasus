@@ -1,0 +1,92 @@
+{
+  "id": "GT087",
+  "system": "text-to-sql-chatbot",
+  "category": "taxa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano",
+      "uf",
+      "internacoes",
+      "taxa_obito_pct"
+    ],
+    "row_count": 36,
+    "rows": [
+      [
+        2008,
+        "MA",
+        341139,
+        1.36
+      ],
+      [
+        2008,
+        "RS",
+        719196,
+        4.33
+      ],
+      [
+        2009,
+        "MA",
+        377322,
+        1.44
+      ],
+      [
+        2009,
+        "RS",
+        729539,
+        4.49
+      ],
+      [
+        2010,
+        "MA",
+        404975,
+        1.42
+      ],
+      [
+        2010,
+        "RS",
+        722677,
+        4.6
+      ],
+      [
+        2011,
+        "MA",
+        412163,
+        1.58
+      ],
+      [
+        2011,
+        "RS",
+        710975,
+        4.62
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente que o RS teve taxa maior que o MA em todos os anos, além dos valores de 2008 e 2025 e dos picos de 2021. Porém, omite as taxas dos demais anos, então não apresenta a evolução anual solicitada. O SQL calcula a taxa por UF e ano; embora inclua a contagem de internações e use outra ordem de colunas, as 36 linhas exibidas correspondem aos valores esperados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores citados correspondem às linhas executadas: em todos os anos de 2008 a 2025, a taxa do RS supera a do MA; os valores de 2008, 2025 e os picos de 2021 também conferem. A consulta usa MUNIC_RES para UF de residência e DT_INTER para o ano de entrada, conforme declarado na resposta. A junção interna pode excluir residências sem correspondência em municipios, mas a resposta descreve fielmente o resultado dessa consulta."
+  }
+}

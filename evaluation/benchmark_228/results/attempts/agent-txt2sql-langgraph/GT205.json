@@ -1,0 +1,993 @@
+{
+  "state": "answerable",
+  "answer": "A taxa estadual de uso de UTI foi de **7,86%**. **114 municípios** com mais de 1.000 internações de residentes ficaram acima dessa média.\n\nAs maiores taxas foram em **Bagé (13,18%)**, **Cidreira (12,54%)**, **Imbé (12,14%)**, **Rosário do Sul (12,00%)** e **Tramandaí (11,93%)**.",
+  "sql": "WITH municipio_taxas AS ( SELECT m.NO_MUNICIPIO AS municipio, m.SG_UF AS uf, COUNT(*) AS total_internacoes, COUNT(*) FILTER (WHERE i.VAL_UTI > 0) AS internacoes_com_uti, COUNT(*) FILTER (WHERE i.VAL_UTI > 0)::DOUBLE / COUNT(*) AS taxa_uso_uti FROM internacao i JOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D WHERE m.SG_UF = 'RS' GROUP BY m.NO_MUNICIPIO, m.SG_UF ), taxa_estadual AS ( SELECT COUNT(*) FILTER (WHERE i.VAL_UTI > 0)::DOUBLE / COUNT(*) AS taxa_uso_uti_estadual FROM internacao i JOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D WHERE m.SG_UF = 'RS' ) SELECT mt.municipio, mt.uf, mt.total_internacoes, mt.internacoes_com_uti, mt.taxa_uso_uti, te.taxa_uso_uti_estadual FROM municipio_taxas mt CROSS JOIN taxa_estadual te WHERE mt.total_internacoes > 1000 AND mt.taxa_uso_uti > te.taxa_uso_uti_estadual ORDER BY mt.taxa_uso_uti DESC, mt.municipio;",
+  "rows": [
+    {
+      "municipio": "Bagé",
+      "uf": "RS",
+      "total_internacoes": 136302,
+      "internacoes_com_uti": 17965,
+      "taxa_uso_uti": 0.13180290824786137,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Cidreira",
+      "uf": "RS",
+      "total_internacoes": 16470,
+      "internacoes_com_uti": 2065,
+      "taxa_uso_uti": 0.12537947783849424,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Imbé",
+      "uf": "RS",
+      "total_internacoes": 27105,
+      "internacoes_com_uti": 3291,
+      "taxa_uso_uti": 0.12141671278361926,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Rosário do Sul",
+      "uf": "RS",
+      "total_internacoes": 53202,
+      "internacoes_com_uti": 6386,
+      "taxa_uso_uti": 0.12003308146310289,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Tramandaí",
+      "uf": "RS",
+      "total_internacoes": 60367,
+      "internacoes_com_uti": 7202,
+      "taxa_uso_uti": 0.11930359302267796,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "São Borja",
+      "uf": "RS",
+      "total_internacoes": 93820,
+      "internacoes_com_uti": 11168,
+      "taxa_uso_uti": 0.11903645278192283,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Barra do Ribeiro",
+      "uf": "RS",
+      "total_internacoes": 11800,
+      "internacoes_com_uti": 1401,
+      "taxa_uso_uti": 0.11872881355932204,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Balneário Pinhal",
+      "uf": "RS",
+      "total_internacoes": 12450,
+      "internacoes_com_uti": 1440,
+      "taxa_uso_uti": 0.11566265060240964,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Bozano",
+      "uf": "RS",
+      "total_internacoes": 2322,
+      "internacoes_com_uti": 265,
+      "taxa_uso_uti": 0.11412575366063739,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Capão do Leão",
+      "uf": "RS",
+      "total_internacoes": 22432,
+      "internacoes_com_uti": 2557,
+      "taxa_uso_uti": 0.11398894436519258,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Arroio do Padre",
+      "uf": "RS",
+      "total_internacoes": 2119,
+      "internacoes_com_uti": 241,
+      "taxa_uso_uti": 0.11373289287399717,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Candiota",
+      "uf": "RS",
+      "total_internacoes": 7109,
+      "internacoes_com_uti": 806,
+      "taxa_uso_uti": 0.11337740891827261,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Nova Santa Rita",
+      "uf": "RS",
+      "total_internacoes": 25471,
+      "internacoes_com_uti": 2885,
+      "taxa_uso_uti": 0.11326606729221468,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Três de Maio",
+      "uf": "RS",
+      "total_internacoes": 27318,
+      "internacoes_com_uti": 3066,
+      "taxa_uso_uti": 0.11223369207116188,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Morro Redondo",
+      "uf": "RS",
+      "total_internacoes": 6100,
+      "internacoes_com_uti": 681,
+      "taxa_uso_uti": 0.11163934426229508,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Alegrete",
+      "uf": "RS",
+      "total_internacoes": 104699,
+      "internacoes_com_uti": 11604,
+      "taxa_uso_uti": 0.11083200412611391,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Guaíba",
+      "uf": "RS",
+      "total_internacoes": 93811,
+      "internacoes_com_uti": 10385,
+      "taxa_uso_uti": 0.11070130368506892,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Jóia",
+      "uf": "RS",
+      "total_internacoes": 6747,
+      "internacoes_com_uti": 746,
+      "taxa_uso_uti": 0.11056765970060768,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Catuípe",
+      "uf": "RS",
+      "total_internacoes": 8367,
+      "internacoes_com_uti": 918,
+      "taxa_uso_uti": 0.10971674435281463,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Pelotas",
+      "uf": "RS",
+      "total_internacoes": 341191,
+      "internacoes_com_uti": 37403,
+      "taxa_uso_uti": 0.10962481425359989,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Imigrante",
+      "uf": "RS",
+      "total_internacoes": 4783,
+      "internacoes_com_uti": 522,
+      "taxa_uso_uti": 0.10913652519339327,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Bento Gonçalves",
+      "uf": "RS",
+      "total_internacoes": 119709,
+      "internacoes_com_uti": 12926,
+      "taxa_uso_uti": 0.10797851456448554,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Independência",
+      "uf": "RS",
+      "total_internacoes": 8066,
+      "internacoes_com_uti": 869,
+      "taxa_uso_uti": 0.107736176543516,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Canguçu",
+      "uf": "RS",
+      "total_internacoes": 61216,
+      "internacoes_com_uti": 6523,
+      "taxa_uso_uti": 0.10655710925248302,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Mariana Pimentel",
+      "uf": "RS",
+      "total_internacoes": 4323,
+      "internacoes_com_uti": 457,
+      "taxa_uso_uti": 0.10571362479759426,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Arroio do Sal",
+      "uf": "RS",
+      "total_internacoes": 10334,
+      "internacoes_com_uti": 1092,
+      "taxa_uso_uti": 0.10567060189665183,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "São Gabriel",
+      "uf": "RS",
+      "total_internacoes": 87503,
+      "internacoes_com_uti": 9075,
+      "taxa_uso_uti": 0.10371072991783138,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Canoas",
+      "uf": "RS",
+      "total_internacoes": 473876,
+      "internacoes_com_uti": 49139,
+      "taxa_uso_uti": 0.10369590356971022,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Passo do Sobrado",
+      "uf": "RS",
+      "total_internacoes": 6479,
+      "internacoes_com_uti": 671,
+      "taxa_uso_uti": 0.1035653650254669,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Porto Alegre",
+      "uf": "RS",
+      "total_internacoes": 1786945,
+      "internacoes_com_uti": 184844,
+      "taxa_uso_uti": 0.10344134822280485,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Eldorado do Sul",
+      "uf": "RS",
+      "total_internacoes": 40246,
+      "internacoes_com_uti": 4161,
+      "taxa_uso_uti": 0.10338915668637877,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Coronel Barros",
+      "uf": "RS",
+      "total_internacoes": 2873,
+      "internacoes_com_uti": 297,
+      "taxa_uso_uti": 0.10337626174730247,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Santa Tereza",
+      "uf": "RS",
+      "total_internacoes": 2484,
+      "internacoes_com_uti": 255,
+      "taxa_uso_uti": 0.10265700483091787,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Santa Rosa",
+      "uf": "RS",
+      "total_internacoes": 96374,
+      "internacoes_com_uti": 9869,
+      "taxa_uso_uti": 0.10240313777574865,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Três Passos",
+      "uf": "RS",
+      "total_internacoes": 38692,
+      "internacoes_com_uti": 3954,
+      "taxa_uso_uti": 0.1021916675281712,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Nova Roma do Sul",
+      "uf": "RS",
+      "total_internacoes": 2082,
+      "internacoes_com_uti": 212,
+      "taxa_uso_uti": 0.10182516810758886,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Ijuí",
+      "uf": "RS",
+      "total_internacoes": 92025,
+      "internacoes_com_uti": 9343,
+      "taxa_uso_uti": 0.1015267590328715,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Manoel Viana",
+      "uf": "RS",
+      "total_internacoes": 4911,
+      "internacoes_com_uti": 497,
+      "taxa_uso_uti": 0.10120138464671147,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Viamão",
+      "uf": "RS",
+      "total_internacoes": 270638,
+      "internacoes_com_uti": 27039,
+      "taxa_uso_uti": 0.09990836467901773,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Alegria",
+      "uf": "RS",
+      "total_internacoes": 4550,
+      "internacoes_com_uti": 450,
+      "taxa_uso_uti": 0.0989010989010989,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Esperança do Sul",
+      "uf": "RS",
+      "total_internacoes": 6221,
+      "internacoes_com_uti": 613,
+      "taxa_uso_uti": 0.09853721266677383,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Minas do Leão",
+      "uf": "RS",
+      "total_internacoes": 10063,
+      "internacoes_com_uti": 990,
+      "taxa_uso_uti": 0.09838020471032495,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Tiradentes do Sul",
+      "uf": "RS",
+      "total_internacoes": 9091,
+      "internacoes_com_uti": 877,
+      "taxa_uso_uti": 0.0964690353096469,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Sertão Santana",
+      "uf": "RS",
+      "total_internacoes": 6544,
+      "internacoes_com_uti": 629,
+      "taxa_uso_uti": 0.09611858190709047,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Garruchos",
+      "uf": "RS",
+      "total_internacoes": 3255,
+      "internacoes_com_uti": 312,
+      "taxa_uso_uti": 0.09585253456221199,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Estrela",
+      "uf": "RS",
+      "total_internacoes": 40837,
+      "internacoes_com_uti": 3893,
+      "taxa_uso_uti": 0.09533021524597791,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Pareci Novo",
+      "uf": "RS",
+      "total_internacoes": 3739,
+      "internacoes_com_uti": 355,
+      "taxa_uso_uti": 0.09494517250601765,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Três Forquilhas",
+      "uf": "RS",
+      "total_internacoes": 3526,
+      "internacoes_com_uti": 334,
+      "taxa_uso_uti": 0.09472490073737946,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Lajeado",
+      "uf": "RS",
+      "total_internacoes": 77087,
+      "internacoes_com_uti": 7298,
+      "taxa_uso_uti": 0.09467225342794505,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Santa Margarida do Sul",
+      "uf": "RS",
+      "total_internacoes": 2852,
+      "internacoes_com_uti": 270,
+      "taxa_uso_uti": 0.09467040673211781,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Colinas",
+      "uf": "RS",
+      "total_internacoes": 4241,
+      "internacoes_com_uti": 400,
+      "taxa_uso_uti": 0.09431737797689224,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Cachoeirinha",
+      "uf": "RS",
+      "total_internacoes": 136229,
+      "internacoes_com_uti": 12794,
+      "taxa_uso_uti": 0.09391539246415961,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Gravataí",
+      "uf": "RS",
+      "total_internacoes": 246109,
+      "internacoes_com_uti": 23071,
+      "taxa_uso_uti": 0.09374301630578322,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Monte Belo do Sul",
+      "uf": "RS",
+      "total_internacoes": 3147,
+      "internacoes_com_uti": 294,
+      "taxa_uso_uti": 0.09342230695900858,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Alvorada",
+      "uf": "RS",
+      "total_internacoes": 271243,
+      "internacoes_com_uti": 25215,
+      "taxa_uso_uti": 0.09296092433721792,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Sant'Ana do Livramento",
+      "uf": "RS",
+      "total_internacoes": 95877,
+      "internacoes_com_uti": 8907,
+      "taxa_uso_uti": 0.09290027848180481,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Brochier",
+      "uf": "RS",
+      "total_internacoes": 4980,
+      "internacoes_com_uti": 460,
+      "taxa_uso_uti": 0.09236947791164658,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Montenegro",
+      "uf": "RS",
+      "total_internacoes": 64836,
+      "internacoes_com_uti": 5985,
+      "taxa_uso_uti": 0.09230982787340367,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Terra de Areia",
+      "uf": "RS",
+      "total_internacoes": 10516,
+      "internacoes_com_uti": 969,
+      "taxa_uso_uti": 0.09214530239634842,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Glorinha",
+      "uf": "RS",
+      "total_internacoes": 7050,
+      "internacoes_com_uti": 648,
+      "taxa_uso_uti": 0.09191489361702128,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Dom Pedro de Alcântara",
+      "uf": "RS",
+      "total_internacoes": 3436,
+      "internacoes_com_uti": 315,
+      "taxa_uso_uti": 0.09167636786961583,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Fazenda Vilanova",
+      "uf": "RS",
+      "total_internacoes": 6341,
+      "internacoes_com_uti": 580,
+      "taxa_uso_uti": 0.09146822267781107,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Harmonia",
+      "uf": "RS",
+      "total_internacoes": 4163,
+      "internacoes_com_uti": 379,
+      "taxa_uso_uti": 0.09104011530146529,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Ajuricaba",
+      "uf": "RS",
+      "total_internacoes": 8811,
+      "internacoes_com_uti": 802,
+      "taxa_uso_uti": 0.09102258540460788,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Caxias do Sul",
+      "uf": "RS",
+      "total_internacoes": 370322,
+      "internacoes_com_uti": 33534,
+      "taxa_uso_uti": 0.09055362630359524,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Cachoeira do Sul",
+      "uf": "RS",
+      "total_internacoes": 108787,
+      "internacoes_com_uti": 9805,
+      "taxa_uso_uti": 0.09013025453408956,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Farroupilha",
+      "uf": "RS",
+      "total_internacoes": 76970,
+      "internacoes_com_uti": 6937,
+      "taxa_uso_uti": 0.09012602312589321,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Arambaré",
+      "uf": "RS",
+      "total_internacoes": 4897,
+      "internacoes_com_uti": 441,
+      "taxa_uso_uti": 0.090055135797427,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "São Valentim",
+      "uf": "RS",
+      "total_internacoes": 4745,
+      "internacoes_com_uti": 419,
+      "taxa_uso_uti": 0.08830347734457324,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Tavares",
+      "uf": "RS",
+      "total_internacoes": 4679,
+      "internacoes_com_uti": 413,
+      "taxa_uso_uti": 0.08826672365890148,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Torres",
+      "uf": "RS",
+      "total_internacoes": 49933,
+      "internacoes_com_uti": 4381,
+      "taxa_uso_uti": 0.08773756834157771,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Capela de Santana",
+      "uf": "RS",
+      "total_internacoes": 11365,
+      "internacoes_com_uti": 997,
+      "taxa_uso_uti": 0.08772547294324681,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Sapucaia do Sul",
+      "uf": "RS",
+      "total_internacoes": 173281,
+      "internacoes_com_uti": 15198,
+      "taxa_uso_uti": 0.0877072500735799,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Capão da Canoa",
+      "uf": "RS",
+      "total_internacoes": 65694,
+      "internacoes_com_uti": 5759,
+      "taxa_uso_uti": 0.08766401802295491,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Áurea",
+      "uf": "RS",
+      "total_internacoes": 5288,
+      "internacoes_com_uti": 463,
+      "taxa_uso_uti": 0.08755673222390317,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Pinto Bandeira",
+      "uf": "RS",
+      "total_internacoes": 1132,
+      "internacoes_com_uti": 99,
+      "taxa_uso_uti": 0.08745583038869258,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Barra do Quaraí",
+      "uf": "RS",
+      "total_internacoes": 2784,
+      "internacoes_com_uti": 242,
+      "taxa_uso_uti": 0.08692528735632184,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Carlos Gomes",
+      "uf": "RS",
+      "total_internacoes": 2069,
+      "internacoes_com_uti": 179,
+      "taxa_uso_uti": 0.08651522474625423,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Vacaria",
+      "uf": "RS",
+      "total_internacoes": 87000,
+      "internacoes_com_uti": 7515,
+      "taxa_uso_uti": 0.08637931034482758,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Uruguaiana",
+      "uf": "RS",
+      "total_internacoes": 118716,
+      "internacoes_com_uti": 10236,
+      "taxa_uso_uti": 0.08622258162337006,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Bom Progresso",
+      "uf": "RS",
+      "total_internacoes": 3772,
+      "internacoes_com_uti": 325,
+      "taxa_uso_uti": 0.0861611876988335,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Eugênio de Castro",
+      "uf": "RS",
+      "total_internacoes": 2986,
+      "internacoes_com_uti": 257,
+      "taxa_uso_uti": 0.08606831882116543,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Sapiranga",
+      "uf": "RS",
+      "total_internacoes": 98683,
+      "internacoes_com_uti": 8481,
+      "taxa_uso_uti": 0.08594185422007844,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Vale Verde",
+      "uf": "RS",
+      "total_internacoes": 4128,
+      "internacoes_com_uti": 353,
+      "taxa_uso_uti": 0.08551356589147287,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Esmeralda",
+      "uf": "RS",
+      "total_internacoes": 3925,
+      "internacoes_com_uti": 335,
+      "taxa_uso_uti": 0.08535031847133757,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Entre-Ijuís",
+      "uf": "RS",
+      "total_internacoes": 11474,
+      "internacoes_com_uti": 978,
+      "taxa_uso_uti": 0.08523618616001394,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Santa Clara do Sul",
+      "uf": "RS",
+      "total_internacoes": 7370,
+      "internacoes_com_uti": 627,
+      "taxa_uso_uti": 0.08507462686567165,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Santo Ângelo",
+      "uf": "RS",
+      "total_internacoes": 92879,
+      "internacoes_com_uti": 7887,
+      "taxa_uso_uti": 0.08491693493685333,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Nova Hartz",
+      "uf": "RS",
+      "total_internacoes": 22470,
+      "internacoes_com_uti": 1905,
+      "taxa_uso_uti": 0.08477970627503338,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Itati",
+      "uf": "RS",
+      "total_internacoes": 3244,
+      "internacoes_com_uti": 275,
+      "taxa_uso_uti": 0.08477188655980271,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Pinhal da Serra",
+      "uf": "RS",
+      "total_internacoes": 2364,
+      "internacoes_com_uti": 200,
+      "taxa_uso_uti": 0.08460236886632826,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Tapes",
+      "uf": "RS",
+      "total_internacoes": 20010,
+      "internacoes_com_uti": 1689,
+      "taxa_uso_uti": 0.08440779610194903,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Santo Antônio do Planalto",
+      "uf": "RS",
+      "total_internacoes": 2971,
+      "internacoes_com_uti": 250,
+      "taxa_uso_uti": 0.0841467519353753,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Xangri-lá",
+      "uf": "RS",
+      "total_internacoes": 18317,
+      "internacoes_com_uti": 1539,
+      "taxa_uso_uti": 0.08402030900256592,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "São José do Inhacorá",
+      "uf": "RS",
+      "total_internacoes": 2495,
+      "internacoes_com_uti": 209,
+      "taxa_uso_uti": 0.08376753507014029,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Carazinho",
+      "uf": "RS",
+      "total_internacoes": 89590,
+      "internacoes_com_uti": 7503,
+      "taxa_uso_uti": 0.08374818618149348,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Taquara",
+      "uf": "RS",
+      "total_internacoes": 64160,
+      "internacoes_com_uti": 5353,
+      "taxa_uso_uti": 0.08343204488778055,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Herval",
+      "uf": "RS",
+      "total_internacoes": 5694,
+      "internacoes_com_uti": 470,
+      "taxa_uso_uti": 0.0825430277485072,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Três Cachoeiras",
+      "uf": "RS",
+      "total_internacoes": 12053,
+      "internacoes_com_uti": 989,
+      "taxa_uso_uti": 0.0820542603501203,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Sério",
+      "uf": "RS",
+      "total_internacoes": 2584,
+      "internacoes_com_uti": 212,
+      "taxa_uso_uti": 0.08204334365325078,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Esteio",
+      "uf": "RS",
+      "total_internacoes": 116091,
+      "internacoes_com_uti": 9515,
+      "taxa_uso_uti": 0.08196156463464006,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Cerro Grande do Sul",
+      "uf": "RS",
+      "total_internacoes": 10445,
+      "internacoes_com_uti": 855,
+      "taxa_uso_uti": 0.08185734801340354,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Itatiba do Sul",
+      "uf": "RS",
+      "total_internacoes": 4833,
+      "internacoes_com_uti": 394,
+      "taxa_uso_uti": 0.08152286364576868,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Gentil",
+      "uf": "RS",
+      "total_internacoes": 2155,
+      "internacoes_com_uti": 175,
+      "taxa_uso_uti": 0.08120649651972157,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Cruzeiro do Sul",
+      "uf": "RS",
+      "total_internacoes": 14671,
+      "internacoes_com_uti": 1191,
+      "taxa_uso_uti": 0.08118056028900553,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Rio Grande",
+      "uf": "RS",
+      "total_internacoes": 241710,
+      "internacoes_com_uti": 19543,
+      "taxa_uso_uti": 0.08085308841173307,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Gramado",
+      "uf": "RS",
+      "total_internacoes": 51801,
+      "internacoes_com_uti": 4187,
+      "taxa_uso_uti": 0.08082855543329279,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Hulha Negra",
+      "uf": "RS",
+      "total_internacoes": 7025,
+      "internacoes_com_uti": 567,
+      "taxa_uso_uti": 0.080711743772242,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Tabaí",
+      "uf": "RS",
+      "total_internacoes": 4981,
+      "internacoes_com_uti": 402,
+      "taxa_uso_uti": 0.08070668540453724,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "São Leopoldo",
+      "uf": "RS",
+      "total_internacoes": 208175,
+      "internacoes_com_uti": 16744,
+      "taxa_uso_uti": 0.08043232856971298,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Novo Cabrais",
+      "uf": "RS",
+      "total_internacoes": 5063,
+      "internacoes_com_uti": 404,
+      "taxa_uso_uti": 0.07979458818882086,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Almirante Tamandaré do Sul",
+      "uf": "RS",
+      "total_internacoes": 2860,
+      "internacoes_com_uti": 228,
+      "taxa_uso_uti": 0.07972027972027972,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Muitos Capões",
+      "uf": "RS",
+      "total_internacoes": 3610,
+      "internacoes_com_uti": 286,
+      "taxa_uso_uti": 0.07922437673130193,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    },
+    {
+      "municipio": "Paulo Bento",
+      "uf": "RS",
+      "total_internacoes": 3223,
+      "internacoes_com_uti": 254,
+      "taxa_uso_uti": 0.07880856345020168,
+      "taxa_uso_uti_estadual": 0.07855780481979682
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.3923819065093994,
+  "executed": true,
+  "kind": "answered",
+  "latency": 9.340364625037182,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8687,
+        "completion_tokens": 488,
+        "total_tokens": 9175,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 42,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 9390,
+        "completion_tokens": 545,
+        "total_tokens": 9935,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 745,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 88,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 1958,
+        "completion_tokens": 96,
+        "total_tokens": 2054,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1955,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 10.341543541988358,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT205",
+  "question": "Quais municípios do RS de residência dos pacientes têm taxa de uso de UTI acima da média estadual, considerando apenas municípios com mais de 1.000 internações de residentes?"
+}

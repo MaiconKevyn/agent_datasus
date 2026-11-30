@@ -1,0 +1,49 @@
+{
+  "state": "respondido",
+  "answer": "Total de serviços profissionais (R$): 54.555.954.758,73.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025."
+  ],
+  "sql": "SELECT cast(sum(cast(i.VAL_SP as decimal(18,2))) as double) AS profissional_total, count(*) AS _base, count(i.VAL_SP) AS _validos_profissional_total\nFROM internacao i\nLIMIT 51",
+  "params": [],
+  "rows": [
+    [
+      54555954758.73
+    ]
+  ],
+  "columns": [
+    "profissional_total"
+  ],
+  "sql_seconds": 0.51106,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.764179709018208,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 4455,
+        "input_tokens_details": {
+          "cache_write_tokens": 26,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 26
+          },
+          "cached_tokens": 4426
+        },
+        "output_tokens": 82,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 4537
+      }
+    }
+  ],
+  "wall_seconds": 4.05528808303643,
+  "system": "agent_datasus",
+  "id": "GT110",
+  "question": "Qual o total gasto em serviços profissionais nas internações?"
+}

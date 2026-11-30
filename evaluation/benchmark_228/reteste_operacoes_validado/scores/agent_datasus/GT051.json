@@ -1,0 +1,92 @@
+{
+  "id": "GT051",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio_res",
+      "uf_res",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "São Paulo",
+        "SP",
+        10422020,
+        10422020
+      ],
+      [
+        "Rio de Janeiro",
+        "RJ",
+        3969784,
+        3969784
+      ],
+      [
+        "Brasília",
+        "DF",
+        2910843,
+        2910843
+      ],
+      [
+        "Salvador",
+        "BA",
+        2576301,
+        2576301
+      ],
+      [
+        "Fortaleza",
+        "CE",
+        2529412,
+        2529412
+      ],
+      [
+        "Belo Horizonte",
+        "MG",
+        2456799,
+        2456799
+      ],
+      [
+        "Curitiba",
+        "PR",
+        2034729,
+        2034729
+      ],
+      [
+        "Manaus",
+        "AM",
+        1941940,
+        1941940
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Incorrect",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "escopo",
+  "reason": "A resposta reproduz fielmente o resultado da execução, mas o SQL amplia a regra de Brasília para códigos MUNIC_RES de 530000 a 539999; a referência limita a conversão a 530000–530099. Com isso, Brasília aparece com 2.910.843 internações e em 3º lugar, enquanto o resultado esperado é 2.134.824 e 6º lugar. O erro altera valor e ranking, portanto a lista não responde corretamente ao pedido.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez municípios, UFs e contagens apresentados correspondem às linhas retornadas pela execução SQL. O agrupamento também incorpora os códigos de regiões administrativas do DF a Brasília, conforme solicitado. A prévia de replay está truncada, mas a execução completa e os valores fornecidos para as dez linhas sustentam o ranking apresentado."
+  }
+}

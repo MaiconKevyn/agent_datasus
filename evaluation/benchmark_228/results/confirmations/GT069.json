@@ -1,0 +1,109 @@
+{
+  "id": "GT069",
+  "original": {
+    "id": "GT069",
+    "difficulty": "medium",
+    "question": "Quais são os 10 principais CIDs de entrada nas internações?",
+    "query": "SELECT c.\"DESCRICAO\", COUNT(*) AS total_internacoes FROM internacoes i JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" GROUP BY c.\"DESCRICAO\" ORDER BY total_internacoes DESC LIMIT 10;",
+    "tables": [
+      "internacoes",
+      "cid"
+    ],
+    "notes": "cid10 renamed to cid. JOIN on DIAG_PRINC. LIMIT 10 (explicit top-10 in question). Description only (no CID code requested). Top: Parto espontaneo cefalico ~982k",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT c.\"DESCRICAO\", COUNT(*) AS total_internacoes FROM internacoes i JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" GROUP...\n                                                                 ^",
+    "seconds": 0.0005720420158468187,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais são os 10 diagnósticos principais mais frequentes?",
+    "sql": "SELECT c.DESCRICAO AS diagnostico, COUNT(*) AS internacoes\nFROM internacao i\nLEFT JOIN cid c ON i.DIAG_PRINC = c.CID\nGROUP BY 1\nORDER BY internacoes DESC\nLIMIT 10",
+    "category": "join_dimensao",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais são os 10 códigos CID-10 de diagnóstico principal mais frequentes nas internações?",
+    "sql": "SELECT i.DIAG_PRINC AS cid, c.DESCRICAO AS diagnostico, COUNT(*) AS total_internacoes\nFROM internacao i\nLEFT JOIN cid c ON i.DIAG_PRINC = c.CID\nGROUP BY i.DIAG_PRINC, c.DESCRICAO\nORDER BY total_internacoes DESC\nLIMIT 10;",
+    "reason": "A consulta candidata conta as internações e seleciona corretamente os diagnósticos principais mais frequentes. O LEFT JOIN preserva códigos sem correspondência em cid, e o agrupamento pelo código evita fundir CIDs que compartilham descrição. Ajustei a pergunta para explicitar que se trata dos códigos CID-10; não alterei o SQL."
+  },
+  "status": "Corrected",
+  "question": "Quais são os 10 códigos CID-10 de diagnóstico principal mais frequentes nas internações?",
+  "sql": "SELECT i.DIAG_PRINC AS cid, c.DESCRICAO AS diagnostico, COUNT(*) AS total_internacoes\nFROM internacao i\nLEFT JOIN cid c ON i.DIAG_PRINC = c.CID\nGROUP BY i.DIAG_PRINC, c.DESCRICAO\nORDER BY total_internacoes DESC\nLIMIT 10;",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "cid",
+      "diagnostico",
+      "total_internacoes"
+    ],
+    "rows": [
+      [
+        "O800",
+        "Parto espontaneo cefalico",
+        13546739
+      ],
+      [
+        "J189",
+        "Pneumonia NE",
+        4719124
+      ],
+      [
+        "O809",
+        "Parto unico espontaneo NE",
+        3433207
+      ],
+      [
+        "N390",
+        "Infecc do trato urinario de localiz NE",
+        2827145
+      ],
+      [
+        "I64",
+        "Acid vasc cerebr NE como hemorrag isquemico",
+        2703251
+      ],
+      [
+        "A09",
+        "Diarreia e gastroenterite orig infecc presum",
+        2516535
+      ],
+      [
+        "I500",
+        "Insuf cardiaca congestiva",
+        2135024
+      ],
+      [
+        "Z302",
+        "Esterilizacao",
+        2104129
+      ],
+      [
+        "B342",
+        "Infecc p/coronavirus NE",
+        1869780
+      ],
+      [
+        "K409",
+        "Hernia inguinal unilat NE s/obstr gangrena",
+        1765872
+      ]
+    ],
+    "truncated": false,
+    "seconds": 1.8967345419805497
+  },
+  "difficulty": "medium",
+  "category": "join_dimensao",
+  "resource_retry": {
+    "initial_error": "out of memory error: failed to pin block of size 256.0 kib (2.7 gib/2.7 gib used)\n\npossible solutions:\n* reducing the number of threads (set threads=x)\n* disabling insertion-order preservation (set preserve_insertion_order=false)\n* increasing the memory limit (set memory_limit='...gb')\n\nsee also https://duckdb.org/docs/stable/guides/performance/how_to_tune_workloads",
+    "successful": true
+  },
+  "confirmation": {
+    "ok": true,
+    "reason": "A interpretação de “CIDs de entrada” como códigos de diagnóstico principal é razoável e está explicitada na pergunta final. O SQL conta linhas de `internacao`, cuja unidade é uma AIH/internação, agrupa pelo código e pela descrição e usa `LEFT JOIN` para preservar internações mesmo se faltar rótulo na dimensão. Ordenar pela contagem e limitar a 10 responde ao pedido, sem filtros ou recortes temporais não solicitados. O resultado representa internações, não pessoas únicas."
+  }
+}

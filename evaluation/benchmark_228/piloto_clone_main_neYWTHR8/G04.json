@@ -1,0 +1,117 @@
+[
+  {
+    "question": "No cadastro de hospitais, conte os estabelecimentos com endereço no município de Juiz de Fora (MG). Quero o número de códigos CNES distintos.",
+    "state": "respondido",
+    "answer": "Hospitais cadastrados em Juiz de Fora (MG): 19.",
+    "result": {
+      "linhas": [
+        [
+          19
+        ]
+      ],
+      "colunas": [
+        "codigos_cnes_distintos"
+      ],
+      "rotulos": [
+        "codigos_cnes_distintos"
+      ],
+      "sql": "SELECT COUNT(DISTINCT h.CNES) AS codigos_cnes_distintos\nFROM hospital h\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE strip_accents(m.NO_MUNICIPIO) = strip_accents('Juiz de Fora')\n  AND m.SG_UF = 'MG';",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 2.4737097499892116,
+    "metrics": {
+      "modelo_ms": 2394.5,
+      "chamadas": 1,
+      "sql_ms": 19.14,
+      "total_ms": 2413.84,
+      "app_ms": 0.2
+    },
+    "context": []
+  },
+  {
+    "question": "Repita a contagem do cadastro, mudando a cidade para Uberaba, também em Minas.",
+    "state": "respondido",
+    "answer": "Estabelecimentos hospitalares cadastrados em Uberaba (MG): 12. “Repita” mantém o critério da pergunta anterior: contar códigos CNES distintos no cadastro de hospitais. A cidade é interpretada como local do estabelecimento, conforme o endereço municipal do hospital.",
+    "result": {
+      "linhas": [
+        [
+          12
+        ]
+      ],
+      "colunas": [
+        "codigos_cnes_distintos"
+      ],
+      "rotulos": [
+        "codigos_cnes_distintos"
+      ],
+      "sql": "SELECT COUNT(DISTINCT h.CNES) AS codigos_cnes_distintos\nFROM hospital h\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE strip_accents(m.NO_MUNICIPIO) = strip_accents('Uberaba')\n  AND m.SG_UF = 'MG';",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 3.9312831250717863,
+    "metrics": {
+      "modelo_ms": 3918.31,
+      "chamadas": 1,
+      "sql_ms": 6.08,
+      "total_ms": 3924.57,
+      "app_ms": 0.18
+    },
+    "context": [
+      "“Repita” mantém o critério da pergunta anterior: contar códigos CNES distintos no cadastro de hospitais.",
+      "A cidade é interpretada como local do estabelecimento, conforme o endereço municipal do hospital."
+    ]
+  },
+  {
+    "question": "Agora, entre os hospitais dessa última cidade, quantos CNES diferentes registraram ao menos uma saída hospitalar em setembro de 2017?",
+    "state": "respondido",
+    "answer": "CNES distintos com alta em hospitais de Uberaba (MG), setembro de 2017: 8. “Última cidade” refere-se a Uberaba (MG), a cidade da pergunta anterior. “Saída hospitalar” significa alta registrada em DT_SAIDA; a geografia é o município do hospital (atendimento).",
+    "result": {
+      "linhas": [
+        [
+          8
+        ]
+      ],
+      "colunas": [
+        "cnes_distintos"
+      ],
+      "rotulos": [
+        "cnes_distintos"
+      ],
+      "sql": "SELECT COUNT(DISTINCT h.CNES) AS cnes_distintos\nFROM hospital h\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE strip_accents(m.NO_MUNICIPIO) = strip_accents('Uberaba')\n  AND m.SG_UF = 'MG'\n  AND EXISTS (\n      SELECT 1\n      FROM internacao i\n      WHERE i.CNES = h.CNES\n        AND i.DT_SAIDA >= DATE '2017-09-01'\n        AND i.DT_SAIDA < DATE '2017-10-01'\n  );",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 4.728670625016093,
+    "metrics": {
+      "modelo_ms": 4545.65,
+      "chamadas": 1,
+      "sql_ms": 172.06,
+      "total_ms": 4717.89,
+      "app_ms": 0.18
+    },
+    "context": [
+      "“Última cidade” refere-se a Uberaba (MG), a cidade da pergunta anterior.",
+      "“Saída hospitalar” significa alta registrada em DT_SAIDA; a geografia é o município do hospital (atendimento)."
+    ]
+  },
+  {
+    "question": "Quantos médicos estavam de plantão nesses estabelecimentos às oito da manhã do último domingo daquele mês?",
+    "state": "fora",
+    "answer": "A base não contém dados de escalas ou de médicos de plantão às 8h. Seria necessário consultar uma fonte de pessoal ou escala de plantões dos estabelecimentos.",
+    "result": null,
+    "options": [],
+    "seconds": 4.524825667031109,
+    "metrics": {
+      "modelo_ms": 4502.81,
+      "chamadas": 1,
+      "sql_ms": 9.9,
+      "total_ms": 4512.96,
+      "app_ms": 0.26
+    },
+    "context": []
+  }
+]

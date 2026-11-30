@@ -1,0 +1,78 @@
+{
+  "id": "GT173",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid_principal",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 7,
+    "rows": [
+      [
+        "I219",
+        1456345,
+        1456345
+      ],
+      [
+        "I210",
+        284308,
+        284308
+      ],
+      [
+        "I214",
+        103792,
+        103792
+      ],
+      [
+        "I211",
+        87839,
+        87839
+      ],
+      [
+        "I213",
+        79753,
+        79753
+      ],
+      [
+        "I212",
+        31095,
+        31095
+      ],
+      [
+        "I21",
+        20153,
+        20153
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": null,
+  "hallucination": null,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta lista os sete CIDs encontrados, todos com contagens correspondentes ao resultado: I219 (1.456.345), I210 (284.308), I214 (103.792), I211 (87.839), I213 (79.753), I212 (31.095) e I21 (20.153). Embora o pedido mencione 10, a execução retornou somente sete grupos. O SQL calcula e ordena as internações por CID principal dentro da categoria I21; as descrições não são necessárias para identificar os CIDs solicitados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": null,
+    "hallucination": null,
+    "material_contradiction": false,
+    "reason": "Os sete códigos e suas contagens correspondem exatamente ao resultado da execução. A resposta lista menos de dez itens, mas a falta de cobertura não é alucinação. Não há, porém, dados de catálogo com as descrições individuais dos CIDs para verificar os rótulos apresentados; por isso, não é possível avaliar a fidelidade factual desses rótulos."
+  }
+}

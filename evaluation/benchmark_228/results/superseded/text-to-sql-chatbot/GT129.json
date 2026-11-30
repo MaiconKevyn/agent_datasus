@@ -1,0 +1,116 @@
+{
+  "state": "answered",
+  "answer": "Os códigos CID mais frequentes como diagnóstico principal nas internações com óbito foram **A419 — Septicemia NE** (680.939 internações), **J189 — Pneumonia NE** (449.206) e **I64 — Acidente vascular cerebral não especificado como hemorrágico ou isquêmico** (419.416). Em seguida aparecem **B342 — Infecção por coronavírus não especificada** (394.001) e **J960 — Insuficiência respiratória aguda** (260.604).\n\nO resultado apresenta o diagnóstico principal dessas internações, não necessariamente a causa do óbito.",
+  "sql": "SELECT i.DIAG_PRINC AS codigo_cid,\n       COALESCE(c.DESCRICAO, cm.DESCRICAO) AS diagnostico,\n       COUNT(*) AS internacoes_com_obito\nFROM internacao i\nLEFT JOIN cid c ON i.DIAG_PRINC = c.CID\nLEFT JOIN cid_manuais cm ON i.DIAG_PRINC = cm.CID\nWHERE i.MORTE = TRUE\nGROUP BY i.DIAG_PRINC, COALESCE(c.DESCRICAO, cm.DESCRICAO)\nORDER BY internacoes_com_obito DESC\nLIMIT 10",
+  "rows": [
+    [
+      "A419",
+      "Septicemia NE",
+      680939
+    ],
+    [
+      "J189",
+      "Pneumonia NE",
+      449206
+    ],
+    [
+      "I64",
+      "Acid vasc cerebr NE como hemorrag isquemico",
+      419416
+    ],
+    [
+      "B342",
+      "Infecc p/coronavirus NE",
+      394001
+    ],
+    [
+      "J960",
+      "Insuf respirat aguda",
+      260604
+    ],
+    [
+      "I500",
+      "Insuf cardiaca congestiva",
+      229732
+    ],
+    [
+      "I509",
+      "Insuf cardiaca NE",
+      178232
+    ],
+    [
+      "A499",
+      "Infecc bacter NE",
+      160991
+    ],
+    [
+      "I219",
+      "Infarto agudo do miocardio NE",
+      153559
+    ],
+    [
+      "A418",
+      "Outr septicemias espec",
+      144695
+    ]
+  ],
+  "columns": [
+    "codigo_cid",
+    "diagnostico",
+    "internacoes_com_obito"
+  ],
+  "sql_seconds": 0.3544167500222102,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.853592999977991,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12454,
+        "completion_tokens": 383,
+        "total_tokens": 12837,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 162,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 93,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 735,
+        "completion_tokens": 132,
+        "total_tokens": 867,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 6.4934134999639355,
+  "system": "text-to-sql-chatbot",
+  "id": "GT129",
+  "question": "Quais são os 10 códigos CID mais frequentes como diagnóstico principal nas internações que terminaram em óbito?"
+}

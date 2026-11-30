@@ -1,0 +1,47 @@
+{
+  "id": "GT029",
+  "system": "agent-txt2sql-langgraph",
+  "category": "filtro",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "valor_medio_faturado_uti"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        4356.359335935769
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 4356.359335927652,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa a média solicitada, arredondada para R$ 4.356,36. O SQL calcula a média de VAL_UTI para homens com valor positivo. O resultado obtido (4356,359335935769) e o esperado (4356,359335927652) diferem apenas em casas decimais além do arredondamento apresentado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O SQL calcula a média de VAL_UTI para registros classificados como masculinos e com VAL_UTI > 0. O resultado, 4356,359..., arredondado para R$ 4.356,36, sustenta a afirmação. O catálogo confirma que VAL_UTI é um valor em reais."
+  }
+}

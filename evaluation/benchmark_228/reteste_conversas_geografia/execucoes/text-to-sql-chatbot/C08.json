@@ -1,0 +1,80 @@
+[
+  {
+    "state": "refused",
+    "answer": "Faltam dados de produção ambulatorial. Seria necessária uma base ambulatorial, como o SIA/SUS, para contar essas consultas; os procedimentos sugeridos não permitem recuperá-las do SIH.",
+    "history_used": 0,
+    "history_turns": [],
+    "question": "Quero o total de consultas ambulatoriais feitas no Brasil em março de 2013, inclusive as que nunca geraram internação.",
+    "seconds": 3.400370917050168
+  },
+  {
+    "state": "answered",
+    "answer": "Internações iniciadas no país em março de 2013: 952.786. “Começaram em março de 2013” significa que a internação teve entrada (DT_INTER) nesse mês.",
+    "history_used": 0,
+    "history_turns": [],
+    "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao\nWHERE DT_INTER >= DATE '2013-03-01'\n  AND DT_INTER < DATE '2013-04-01';",
+    "assumptions": [
+      "“Começaram em março de 2013” significa que a internação teve entrada (DT_INTER) nesse mês."
+    ],
+    "result": {
+      "columns": [
+        "internacoes"
+      ],
+      "rows": [
+        [
+          952786
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.1,
+      "truncated": false
+    },
+    "question": "Vamos ficar com as internações: quantas começaram no país em março de 2013?",
+    "seconds": 3.2615386670222506
+  },
+  {
+    "state": "answered",
+    "answer": "Internações eletivas iniciadas no país em março de 2013: 176.693. “Nesse conjunto” refere-se às internações iniciadas no país em março de 2013, como na pergunta anterior.",
+    "history_used": 1,
+    "history_turns": [
+      "Vamos ficar com as internações: quantas começaram no país em março de 2013?"
+    ],
+    "sql": "SELECT COUNT(*) AS internacoes_eletivas\nFROM internacao\nWHERE DT_INTER >= DATE '2013-03-01'\n  AND DT_INTER < DATE '2013-04-01'\n  AND CAR_INT = 1;",
+    "continuity": {
+      "kind": "acompanhamento",
+      "kept": [
+        "data de início em março de 2013: DT_INTER de 2013-03-01 até antes de 2013-04-01"
+      ],
+      "dropped": []
+    },
+    "assumptions": [
+      "“Nesse conjunto” refere-se às internações iniciadas no país em março de 2013, como na pergunta anterior."
+    ],
+    "result": {
+      "columns": [
+        "internacoes_eletivas"
+      ],
+      "rows": [
+        [
+          176693
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.21,
+      "truncated": false
+    },
+    "question": "Nesse conjunto, conte apenas as internações eletivas.",
+    "seconds": 3.866596208070405
+  },
+  {
+    "state": "refused",
+    "answer": "A base registra internações faturadas, mas não os horários de recepção e triagem. Portanto, não é possível calcular essa mediana com as tabelas disponíveis.",
+    "history_used": 2,
+    "history_turns": [
+      "Vamos ficar com as internações: quantas começaram no país em março de 2013?",
+      "Nesse conjunto, conte apenas as internações eletivas."
+    ],
+    "question": "E qual foi a mediana da espera dessas pessoas, em minutos, entre chegar à recepção e entrar na sala de triagem?",
+    "seconds": 4.260700040962547
+  }
+]

@@ -1,0 +1,92 @@
+{
+  "id": "GT127",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid_principal",
+      "inicial",
+      "final",
+      "diferenca"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "A09",
+        1023825,
+        425235,
+        598590
+      ],
+      [
+        "O800",
+        4100669,
+        3573748,
+        526921
+      ],
+      [
+        "J459",
+        764752,
+        295966,
+        468786
+      ],
+      [
+        "O808",
+        552701,
+        214717,
+        337984
+      ],
+      [
+        "O809",
+        1130350,
+        794469,
+        335881
+      ],
+      [
+        "A049",
+        463823,
+        129206,
+        334617
+      ],
+      [
+        "J188",
+        436925,
+        136288,
+        300637
+      ],
+      [
+        "O821",
+        622829,
+        338103,
+        284726
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 10 diagnósticos com as maiores quedas absolutas e informa corretamente os valores dos dois períodos e da queda. O SQL aplica os períodos pela data de entrada, exige pelo menos 1.001 internações no período inicial (equivalente a mais de 1.000), trata ausência no segundo período como zero e ordena pela queda. Embora retorne códigos CID em vez das descrições, os códigos identificam os diagnósticos listados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": false,
+    "reason": "Os códigos, contagens e quedas absolutas correspondem às linhas retornadas pela execução; as subtrações também estão corretas. Porém, as descrições textuais dos diagnósticos não aparecem no resultado da consulta nem são fornecidas no catálogo ou nos metadados apresentados, então não é possível fundamentá-las com os dados disponíveis. Não há contradição central com o resultado."
+  }
+}

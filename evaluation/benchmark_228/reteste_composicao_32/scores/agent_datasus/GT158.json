@@ -1,0 +1,51 @@
+{
+  "id": "GT158",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "obitos",
+      "_base",
+      "_validos_obitos"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        307112,
+        8934410,
+        8934410
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 307112,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 307.112 AIHs com óbito, igual ao resultado esperado para internações com idade zero que resultaram em morte. O SQL filtra IDADE = 0 e conta os registros com MORTE verdadeira; as demais colunas são auxiliares.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O SQL filtra internacoes com IDADE = 0 e conta as linhas com MORTE verdadeira; o resultado é 307.112. A unidade declarada é AIH, equivalente a uma linha da tabela internacao. Portanto, a resposta está sustentada pela execução."
+  }
+}

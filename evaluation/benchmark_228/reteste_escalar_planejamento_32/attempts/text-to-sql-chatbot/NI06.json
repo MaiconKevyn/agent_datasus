@@ -1,0 +1,46 @@
+{
+  "state": "answered",
+  "answer": "Percentual de internações com uso de UTI, idade ≥ 75, entrada em 2022: 14,93%. «Começaram em 2022» significa data de entrada (DT_INTER) em 2022, não data de alta. O percentual usa como denominador todas as internações elegíveis (idade ≥ 75 e entrada em 2022). Uso de UTI é identificado por MARCA_UTI > 0, independentemente de valor faturado.",
+  "sql": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE MARCA_UTI > 0) / COUNT(*), 2) AS percentual_com_uso_uti\nFROM internacao\nWHERE IDADE >= 75\n  AND year(DT_INTER) = 2022",
+  "rows": [
+    [
+      14.93
+    ]
+  ],
+  "columns": [
+    "percentual_com_uso_uti"
+  ],
+  "sql_seconds": 0.19916745903901756,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.1935236669378355,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 13029,
+        "completion_tokens": 422,
+        "total_tokens": 13451,
+        "prompt_tokens_details": {
+          "cached_tokens": 12508,
+          "cache_write_tokens": 518,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 78,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 4.803926625056192,
+  "system": "text-to-sql-chatbot",
+  "id": "NI06",
+  "question": "Entre as internações de pessoas com pelo menos 75 anos que começaram em 2022, qual percentual teve uso de UTI, independentemente de haver cobrança de UTI?"
+}

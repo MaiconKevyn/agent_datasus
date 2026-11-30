@@ -1,0 +1,76 @@
+{
+  "state": "answered",
+  "answer": "Do total de internações registradas, 123.759.548 (58,43%) foram classificadas como sexo 3 e 88.064.947 (41,57%) como sexo 1. A consulta retornou os códigos de sexo, sem suas descrições; portanto, não é possível identificar a quais categorias correspondem. Supõe-se que a distribuição considere todo o período disponível na base.",
+  "sql": "WITH por_sexo AS (\n  SELECT i.SEXO, s.DESCRICAO AS sexo, COUNT(*) AS internacoes\n  FROM internacao i\n  JOIN sexo s ON i.SEXO = s.SEXO\n  GROUP BY i.SEXO, s.DESCRICAO\n)\nSELECT sexo,\n       internacoes,\n       ROUND(100.0 * internacoes / SUM(internacoes) OVER (), 2) AS percentual_total\nFROM por_sexo\nORDER BY internacoes DESC\nLIMIT 10000",
+  "rows": [
+    [
+      3,
+      123759548,
+      58.43
+    ],
+    [
+      1,
+      88064947,
+      41.57
+    ]
+  ],
+  "columns": [
+    "SEXO",
+    "internacoes",
+    "percentual_total"
+  ],
+  "sql_seconds": 0.4604160410235636,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 11.40543849999085,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12315,
+        "completion_tokens": 382,
+        "total_tokens": 12697,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 23,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 95,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 559,
+        "completion_tokens": 86,
+        "total_tokens": 645,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 11.997310374979861,
+  "system": "text-to-sql-chatbot",
+  "id": "GT168",
+  "question": "Qual a distribuição de internações por sexo, em número e percentual do total?"
+}

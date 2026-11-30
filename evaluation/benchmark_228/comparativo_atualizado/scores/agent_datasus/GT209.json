@@ -1,0 +1,112 @@
+{
+  "id": "GT209",
+  "system": "agent_datasus",
+  "category": "outros",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "especialidade",
+      "hospital",
+      "cnes",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 15,
+    "rows": [
+      [
+        "Cirúrgico",
+        "HOSPITAL SAO JOSE DE DOENCAS INFECCIOSAS",
+        "2561417",
+        29.59309494451295,
+        1622,
+        1622
+      ],
+      [
+        "Clínico",
+        "HOSPITAL DE APOIO DE BRASILIA HAB",
+        "2649527",
+        68.82911392405063,
+        1264,
+        1264
+      ],
+      [
+        "Crônicos",
+        "HOSPITAL DE CANCER DE PERNAMBUCO",
+        "0000582",
+        70.94868147499726,
+        9139,
+        9139
+      ],
+      [
+        "Leito dia / AIDS",
+        "CENTRO DE REFERENCIA EM MOLESTIAS INFECCIOSAS",
+        "0009695",
+        0.7469244288224957,
+        2276,
+        2276
+      ],
+      [
+        "Leito dia / cirúrgico",
+        "HOSPITAL DAS CLINICAS FAEPA RIBEIRAO PRETO",
+        "2082187",
+        4.008202512450242,
+        58031,
+        58031
+      ],
+      [
+        "Leito dia / geriatria",
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        "2078015",
+        0.011852554225435581,
+        8437,
+        8437
+      ],
+      [
+        "Leito dia / intercorrência pós-transplante",
+        "IMIP",
+        "0000434",
+        2.5869647117920382,
+        7963,
+        7963
+      ],
+      [
+        "Leito dia / saúde mental",
+        "HOSPITAL DAS CLINICAS DA FACULDADE DE MEDICINA DE BOTUCATU",
+        "2748223",
+        0.13026487190620928,
+        2303,
+        2303
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": true,
+  "cause": "agregacao",
+  "reason": "A resposta apresenta as 15 especialidades e os hospitais com as maiores taxas, com nomes e percentuais compatíveis com os resultados esperados. O SQL executado, porém, calcula a taxa usando count(i.MORTE) como denominador, excluindo AIHs com MORTE nulo; a referência divide pelo total de internações. Embora nas 15 linhas retornadas _validos_mortalidade seja igual a _base e os resultados exibidos coincidam com os esperados, o SQL não implementa necessariamente a agregação pedida para todos os grupos candidatos. As linhas efetivamente exibidas correspondem às entidades e valores solicitados.",
+  "projection_match": null,
+  "representation_only": true,
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os 15 hospitais, CNES, rótulos de especialidade e taxas apresentados correspondem às linhas do resultado SQL. As taxas foram arredondadas a duas casas e são calculadas como óbitos divididos pelas AIHs com MORTE informado; no resultado, o número de valores informados coincide com a contagem total de cada grupo. O filtro aplicado foi de pelo menos 1.001 AIHs, conforme os parâmetros. Não há afirmação factual sem sustentação."
+  }
+}

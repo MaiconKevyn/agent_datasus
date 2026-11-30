@@ -1,0 +1,83 @@
+{
+  "id": "GT129",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid_principal",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 51,
+    "rows": [
+      [
+        "A00",
+        13,
+        13
+      ],
+      [
+        "A000",
+        312,
+        312
+      ],
+      [
+        "A001",
+        14,
+        14
+      ],
+      [
+        "A009",
+        189,
+        189
+      ],
+      [
+        "A01",
+        1,
+        1
+      ],
+      [
+        "A010",
+        46,
+        46
+      ],
+      [
+        "A011",
+        12,
+        12
+      ],
+      [
+        "A012",
+        5,
+        5
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "truncamento",
+  "reason": "A resposta lista corretamente 50 códigos iniciais e seus respectivos números de AIHs, mas a pergunta pede os códigos distintos sem limitar a quantidade; o resultado de referência contém 8.571 códigos. A observação de que a exibição foi limitada a 50 grupos deixa a omissão explícita, mas não torna a resposta completa. O SQL executado também não aplica os filtros da referência para excluir valores nulos, vazios ou códigos '0'/'0000', e limita o resultado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os códigos, rótulos e contagens apresentados correspondem às 50 linhas exibidas pelo resultado da consulta, que filtrou MORTE = true, agrupou por DIAG_PRINC e ordenou os códigos. A observação de que a exibição está limitada a 50 grupos após agregação e ordenação também é compatível com a consulta e a amostra fornecida."
+  }
+}

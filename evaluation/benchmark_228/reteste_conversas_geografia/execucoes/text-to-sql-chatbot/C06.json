@@ -1,0 +1,79 @@
+[
+  {
+    "state": "refused",
+    "answer": "Não é possível informar um número observado para setembro de 2031: esse período está fora da cobertura da base. Uma previsão exigiria um modelo estatístico, não uma consulta aos registros disponíveis.",
+    "history_used": 0,
+    "history_turns": [],
+    "question": "Qual será o número exato de internações iniciadas no Brasil em setembro de 2031?",
+    "seconds": 5.695765999960713
+  },
+  {
+    "state": "answered",
+    "answer": "Total de internações no país por data de entrada em setembro de 2016: 932.211.",
+    "history_used": 0,
+    "history_turns": [],
+    "sql": "SELECT COUNT(*) AS total_internacoes\nFROM internacao\nWHERE DT_INTER >= DATE '2016-09-01'\n  AND DT_INTER < DATE '2016-10-01';",
+    "result": {
+      "columns": [
+        "total_internacoes"
+      ],
+      "rows": [
+        [
+          932211
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.098,
+      "truncated": false
+    },
+    "question": "Então me dê o total observado no país para setembro de 2016, por data de entrada.",
+    "seconds": 3.149562667007558
+  },
+  {
+    "state": "answered",
+    "answer": "Internações de pessoas com 70 anos ou mais no país, setembro de 2016, por data de entrada: 133.696. “Naquele mês” refere-se a setembro de 2016. Mantém-se o critério de data de entrada (DT_INTER) da consulta anterior.",
+    "history_used": 1,
+    "history_turns": [
+      "Então me dê o total observado no país para setembro de 2016, por data de entrada."
+    ],
+    "sql": "SELECT COUNT(*) AS internacoes_70_anos_ou_mais\nFROM internacao\nWHERE DT_INTER >= DATE '2016-09-01'\n  AND DT_INTER < DATE '2016-10-01'\n  AND IDADE >= 70;",
+    "continuity": {
+      "kind": "acompanhamento",
+      "kept": [
+        "Período: setembro de 2016, por data de entrada (DT_INTER)",
+        "Abrangência nacional"
+      ],
+      "dropped": []
+    },
+    "assumptions": [
+      "“Naquele mês” refere-se a setembro de 2016.",
+      "Mantém-se o critério de data de entrada (DT_INTER) da consulta anterior."
+    ],
+    "result": {
+      "columns": [
+        "internacoes_70_anos_ou_mais"
+      ],
+      "rows": [
+        [
+          133696
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.127,
+      "truncated": false
+    },
+    "question": "Naquele mês, quantas das admissões eram de pessoas com 70 anos ou mais?",
+    "seconds": 3.867090083891526
+  },
+  {
+    "state": "refused",
+    "answer": "A base não permite prever internações futuras nem identificar e acompanhar as mesmas pessoas ao longo do tempo. Posso responder com uma série histórica observada de internações de pessoas com 70 anos ou mais.",
+    "history_used": 2,
+    "history_turns": [
+      "Então me dê o total observado no país para setembro de 2016, por data de entrada.",
+      "Naquele mês, quantas das admissões eram de pessoas com 70 anos ou mais?"
+    ],
+    "question": "Entre essas pessoas, quantas vão precisar de internação em setembro de 2031?",
+    "seconds": 5.659776957938448
+  }
+]

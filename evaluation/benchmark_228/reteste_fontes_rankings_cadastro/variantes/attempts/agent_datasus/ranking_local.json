@@ -1,0 +1,80 @@
+{
+  "state": "respondido",
+  "answer": "UF do hospital: BA · Estabelecimento (nome): HOSPITAL GERAL ROBERTO SANTOS · CNES do estabelecimento: 0003859 — Internações (AIHs): 347.722.\nUF do hospital: BA · Estabelecimento (nome): HOSPITAL SANTO ANTONIO · CNES do estabelecimento: 2802104 — Internações (AIHs): 338.938.\nUF do hospital: SE · Estabelecimento (nome): HOSPITAL SANTA ISABEL · CNES do estabelecimento: 0002232 — Internações (AIHs): 306.789.\nUF do hospital: SE · Estabelecimento (nome): HOSPITAL GOVERNADOR JOAO ALVES FILHO · CNES do estabelecimento: 2816210 — Internações (AIHs): 264.709.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "UF do hospital em BA / SE",
+    "Ranking solicitado: 2 grupos por Internações (AIHs).",
+    "Ranking separado por UF do hospital."
+  ],
+  "sql": "SELECT * FROM (\nSELECT mh.SG_UF AS uf_hosp, h.NO_HOSPITAL AS hospital, i.CNES AS cnes, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN hospital h ON h.CNES = i.CNES\nLEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = h.MUNIC_MOV\nWHERE lower(strip_accents(mh.SG_UF)) IN (lower(strip_accents(?)), lower(strip_accents(?)))\nGROUP BY 1, 2, 3\n) AS grupos\nQUALIFY row_number() OVER (PARTITION BY uf_hosp ORDER BY aihs DESC NULLS LAST, uf_hosp ASC NULLS LAST, hospital ASC NULLS LAST, cnes ASC NULLS LAST) <= ?\nORDER BY uf_hosp, aihs DESC NULLS LAST, uf_hosp ASC NULLS LAST, hospital ASC NULLS LAST, cnes ASC NULLS LAST\nLIMIT 30001",
+  "params": [
+    "BA",
+    "SE",
+    2
+  ],
+  "rows": [
+    [
+      "BA",
+      "HOSPITAL GERAL ROBERTO SANTOS",
+      "0003859",
+      347722
+    ],
+    [
+      "BA",
+      "HOSPITAL SANTO ANTONIO",
+      "2802104",
+      338938
+    ],
+    [
+      "SE",
+      "HOSPITAL SANTA ISABEL",
+      "0002232",
+      306789
+    ],
+    [
+      "SE",
+      "HOSPITAL GOVERNADOR JOAO ALVES FILHO",
+      "2816210",
+      264709
+    ]
+  ],
+  "columns": [
+    "uf_hosp",
+    "hospital",
+    "cnes",
+    "aihs"
+  ],
+  "sql_seconds": 1.24851,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.1112818329711445,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5691,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5688
+        },
+        "output_tokens": 123,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 5814
+      }
+    }
+  ],
+  "wall_seconds": 4.728293374995701,
+  "system": "agent_datasus",
+  "id": "ranking_local",
+  "question": "Quais foram os dois hospitais com mais internações em cada estado, Bahia e Sergipe? Use a UF do estabelecimento em toda a base."
+}

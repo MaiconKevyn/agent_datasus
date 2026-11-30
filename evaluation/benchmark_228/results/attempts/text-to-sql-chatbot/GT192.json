@@ -1,0 +1,103 @@
+{
+  "state": "answered",
+  "answer": "Entre as internações com vínculo previdenciário informado, predominam os **autônomos**, com 15.839 internações (71,45%). Em seguida aparecem **não segurados** (3.142; 14,17%), **empregados** (2.017; 9,10%), **desempregados** (552; 2,49%), **aposentados** (487; 2,20%) e **empregadores** (131; 0,59%). Os percentuais consideram apenas internações com código de vínculo diferente de zero.",
+  "sql": "SELECT i.VINCPREV AS codigo_vinculo,\n       COALESCE(v.DESCRICAO, 'Código sem descrição') AS vinculo_previdenciario,\n       COUNT(*) AS internacoes,\n       ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 2) AS percentual\nFROM internacao i\nLEFT JOIN vincprev v ON i.VINCPREV = v.VINCPREV\nWHERE i.VINCPREV <> 0\nGROUP BY i.VINCPREV, v.DESCRICAO\nORDER BY internacoes DESC\nLIMIT 10000",
+  "rows": [
+    [
+      1,
+      "Autônomo",
+      15839,
+      71.45
+    ],
+    [
+      4,
+      "Não segurado",
+      3142,
+      14.17
+    ],
+    [
+      5,
+      "Empregado",
+      2017,
+      9.1
+    ],
+    [
+      2,
+      "Desempregado",
+      552,
+      2.49
+    ],
+    [
+      3,
+      "Aposentado",
+      487,
+      2.2
+    ],
+    [
+      6,
+      "Empregador",
+      131,
+      0.59
+    ]
+  ],
+  "columns": [
+    "codigo_vinculo",
+    "vinculo_previdenciario",
+    "internacoes",
+    "percentual"
+  ],
+  "sql_seconds": 0.11155808402691036,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 6.295862875005696,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12312,
+        "completion_tokens": 468,
+        "total_tokens": 12780,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 20,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 215,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 641,
+        "completion_tokens": 124,
+        "total_tokens": 765,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 6.907273875025567,
+  "system": "text-to-sql-chatbot",
+  "id": "GT192",
+  "question": "Qual a distribuição das internações por vínculo previdenciário informado?"
+}

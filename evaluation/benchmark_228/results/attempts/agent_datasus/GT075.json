@@ -1,0 +1,63 @@
+{
+  "state": "respondido",
+  "answer": "UF de residência: MA — AIHs com óbito: 190.961.\nUF de residência: RS — AIHs com óbito: 700.133.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (saida): 2008–2025.",
+    "UF de residência em MA / RS",
+    "Ano de saída ≥ 2008",
+    "Ano de saída ≤ 2025"
+  ],
+  "sql": "SELECT mr.SG_UF AS uf_res, CASE WHEN count(i.MORTE) > 0 THEN count(*) FILTER (WHERE i.MORTE) END AS obitos, count(*) AS _base, count(i.MORTE) AS _validos_obitos\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = i.MUNIC_RES\nWHERE lower(strip_accents(mr.SG_UF)) IN (lower(strip_accents(?)), lower(strip_accents(?))) AND year(i.DT_SAIDA) >= ? AND year(i.DT_SAIDA) <= ?\nGROUP BY 1\nORDER BY uf_res ASC NULLS LAST\nLIMIT 51",
+  "params": [
+    "MA",
+    "RS",
+    2008,
+    2025
+  ],
+  "rows": [
+    [
+      "MA",
+      190961
+    ],
+    [
+      "RS",
+      700133
+    ]
+  ],
+  "columns": [
+    "uf_res",
+    "obitos"
+  ],
+  "sql_seconds": 0.29708999999999997,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.98194337496534,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 2388,
+        "input_tokens_details": {
+          "cache_write_tokens": 65,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 65
+          },
+          "cached_tokens": 2320
+        },
+        "output_tokens": 172,
+        "output_tokens_details": {
+          "reasoning_tokens": 58
+        },
+        "total_tokens": 2560
+      }
+    }
+  ],
+  "wall_seconds": 4.1683380419854075,
+  "system": "agent_datasus",
+  "id": "GT075",
+  "question": "Quantas internações com óbito foram registradas entre pacientes residentes no Maranhão (MA) e no Rio Grande do Sul (RS), separadas por estado de residência, no período disponível (altas de 2008 a 2025)?"
+}

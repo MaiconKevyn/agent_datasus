@@ -1,0 +1,54 @@
+{
+  "id": "GT152",
+  "original": {
+    "id": "GT152",
+    "difficulty": "easy",
+    "question": "Qual a mediana do valor total das internacoes com valor informado?",
+    "query": "SELECT MEDIAN(\"VAL_TOT\") AS mediana_valor_total FROM internacoes WHERE \"VAL_TOT\" IS NOT NULL;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Tema: custos. Metrica: median. Denominador/escopo: internacoes com VAL_TOT nao nulo. Calcula mediana de VAL_TOT excluindo nulos.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT MEDIAN(\"VAL_TOT\") AS mediana_valor_total FROM internacoes WHERE \"VAL_TOT\" IS NOT NULL;\n                                                             ^",
+    "seconds": 0.0006118330056779087,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual a mediana do valor total das internacoes com valor informado?",
+    "sql": "SELECT MEDIAN(\"VAL_TOT\") AS mediana_valor_total FROM internacao WHERE \"VAL_TOT\" IS NOT NULL",
+    "category": "filtro",
+    "prior_reason": "'Valor informado' aceita VAL_TOT não nulo ou VAL_TOT > 0."
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Qual a mediana do valor total das internações com valor informado?",
+    "reason": "A consulta calcula a mediana de VAL_TOT para internações em que o campo não é nulo, conforme o escopo da pergunta. A tabela internacao é a tabela correta do catálogo."
+  },
+  "status": "Corrected",
+  "question": "Qual a mediana do valor total das internações com valor informado?",
+  "sql": "SELECT MEDIAN(\"VAL_TOT\") AS mediana_valor_total FROM internacao WHERE \"VAL_TOT\" IS NOT NULL",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "mediana_valor_total"
+    ],
+    "rows": [
+      [
+        572.1400000000001
+      ]
+    ],
+    "truncated": false,
+    "seconds": 9.358377124997787
+  },
+  "difficulty": "easy",
+  "category": "filtro",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta pede a mediana do valor total das internações com valor informado. A consulta calcula MEDIAN(VAL_TOT) na tabela internacao, cuja unidade é uma internação (AIH), e exclui valores NULL, correspondendo à interpretação razoável de “informado”. Não há joins que possam duplicar internações nem filtros adicionais; o resultado abrange o período disponível na base, de 2008 a 2025."
+  }
+}

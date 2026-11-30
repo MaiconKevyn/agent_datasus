@@ -1,0 +1,86 @@
+{
+  "id": "GT169",
+  "original": {
+    "id": "GT169",
+    "difficulty": "medium",
+    "question": "Qual a distribuicao das internacoes por carater de atendimento?",
+    "query": "SELECT c.\"DESCRICAO\" AS carater_atendimento, COUNT(*) AS total_internacoes FROM internacoes i JOIN car_int c ON i.\"CAR_INT\" = c.\"CAR_INT\" GROUP BY c.\"DESCRICAO\" ORDER BY total_internacoes DESC;",
+    "tables": [
+      "internacoes",
+      "car_int"
+    ],
+    "notes": "Tema: carga assistencial. Metrica: distribution. Denominador/escopo: internacoes por carater. Agrupa internacoes pela dimensao car_int.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...\" AS carater_atendimento, COUNT(*) AS total_internacoes FROM internacoes i JOIN car_int c ON i.\"CAR_INT\" = c.\"CAR_INT...\n                                                                        ^",
+    "seconds": 0.000665250001475215,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Como se distribuem as internações por caráter (eletivo, urgência e demais categorias)?",
+    "sql": "SELECT ci.DESCRICAO AS carater, COUNT(*) AS internacoes\nFROM internacao i\nJOIN car_int ci ON i.CAR_INT = ci.CAR_INT\nGROUP BY 1\nORDER BY internacoes DESC",
+    "category": "join_dimensao",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual é a distribuição das internações do SUS por caráter de atendimento, incluindo categorias sem descrição disponível na dimensão?",
+    "sql": "SELECT i.CAR_INT AS codigo_carater, ci.DESCRICAO AS carater, COUNT(*) AS total_internacoes\nFROM internacao i\nLEFT JOIN car_int ci ON i.CAR_INT = ci.CAR_INT\nGROUP BY i.CAR_INT, ci.DESCRICAO\nORDER BY total_internacoes DESC",
+    "reason": "A consulta candidata usa INNER JOIN, que pode excluir internações sem correspondência na dimensão e, portanto, não garantir a distribuição da população completa. O LEFT JOIN preserva todas as internações; agrupar também pelo código mantém distintas categorias que eventualmente não tenham descrição. A redação foi ajustada para explicitar esse escopo.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Qual é a distribuição das internações do SUS por caráter de atendimento, incluindo categorias sem descrição disponível na dimensão?",
+      "reason": "A consulta conta internações por código de caráter e usa LEFT JOIN, preservando categorias mesmo que não tenham descrição na dimensão. A junção não multiplica as linhas, e a contagem corresponde à distribuição de internações."
+    }
+  },
+  "status": "Corrected",
+  "question": "Qual é a distribuição das internações do SUS por caráter de atendimento, incluindo categorias sem descrição disponível na dimensão?",
+  "sql": "SELECT i.CAR_INT AS codigo_carater, ci.DESCRICAO AS carater, COUNT(*) AS total_internacoes\nFROM internacao i\nLEFT JOIN car_int ci ON i.CAR_INT = ci.CAR_INT\nGROUP BY i.CAR_INT, ci.DESCRICAO\nORDER BY total_internacoes DESC",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "codigo_carater",
+      "carater",
+      "total_internacoes"
+    ],
+    "rows": [
+      [
+        2,
+        "Urgência",
+        165741036
+      ],
+      [
+        1,
+        "Eletivo",
+        44155133
+      ],
+      [
+        6,
+        "Out tp lesões e envenen por agent quím físicos",
+        1221403
+      ],
+      [
+        5,
+        "Outros tipo de acidente de trânsito",
+        705580
+      ],
+      [
+        3,
+        "Acidente no local trabalho ou a serv da empresa",
+        1108
+      ],
+      [
+        4,
+        "Acidente no trajeto para o trabalho",
+        235
+      ]
+    ],
+    "truncated": false,
+    "seconds": 9.142199957976118
+  },
+  "difficulty": "medium",
+  "category": "join_dimensao"
+}

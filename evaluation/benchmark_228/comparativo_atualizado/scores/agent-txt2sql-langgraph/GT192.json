@@ -1,0 +1,66 @@
+{
+  "id": "GT192",
+  "system": "agent-txt2sql-langgraph",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "vinculo_previdenciario",
+      "total_internacoes"
+    ],
+    "row_count": 6,
+    "rows": [
+      [
+        "Autônomo",
+        15839
+      ],
+      [
+        "Não segurado",
+        3142
+      ],
+      [
+        "Empregado",
+        2017
+      ],
+      [
+        "Desempregado",
+        552
+      ],
+      [
+        "Aposentado",
+        487
+      ],
+      [
+        "Empregador",
+        131
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta todos os vínculos e suas respectivas quantidades, na mesma ordem e com os valores do resultado: Autônomo (15.839), Não segurado (3.142), Empregado (2.017), Desempregado (552), Aposentado (487) e Empregador (131). O SQL calcula a distribuição solicitada por vínculo previdenciário e total de internações. A representação é a mesma do resultado esperado; não há divergência de resultados a justificar equivalência alternativa.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os rótulos e as contagens correspondem exatamente ao resultado da consulta. As seis categorias somam 22.168 internações, compatível com o total de registros com vínculo previdenciário informado indicado no catálogo; autônomos são a categoria mais numerosa e representam a maioria desse subconjunto."
+  }
+}

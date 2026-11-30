@@ -1,0 +1,54 @@
+{
+  "id": "GT167",
+  "original": {
+    "id": "GT167",
+    "difficulty": "easy",
+    "question": "Quantas internacoes possuem ocupacao CBOR informada?",
+    "query": "SELECT COUNT(*) AS internacoes_com_cbor FROM internacoes WHERE \"CBOR\" IS NOT NULL AND \"CBOR\" <> '';",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Tema: perfil ocupacional. Metrica: count. Denominador/escopo: internacoes com CBOR preenchido. Conta registros com CBOR preenchido.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT COUNT(*) AS internacoes_com_cbor FROM internacoes WHERE \"CBOR\" IS NOT NULL AND \"CBOR\" <> '';\n                                                     ^",
+    "seconds": 0.0005627920036204159,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantas internacoes possuem ocupacao CBOR informada?",
+    "sql": "SELECT COUNT(*) AS internacoes_com_cbor\nFROM internacao\nWHERE CBOR <> '000000'",
+    "category": "filtro",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Quantas internações possuem ocupação CBOR informada?",
+    "reason": "A consulta conta AIHs, que é a granularidade de internacao. No SIHRD9, CBOR nunca é NULL; '000000' representa ocupação não informada. Portanto, o filtro CBOR <> '000000' mede corretamente o construto."
+  },
+  "status": "Corrected",
+  "question": "Quantas internações possuem ocupação CBOR informada?",
+  "sql": "SELECT COUNT(*) AS internacoes_com_cbor\nFROM internacao\nWHERE CBOR <> '000000'",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "internacoes_com_cbor"
+    ],
+    "rows": [
+      [
+        22168
+      ]
+    ],
+    "truncated": false,
+    "seconds": 1.68328841595212
+  },
+  "difficulty": "easy",
+  "category": "filtro",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta original e a pergunta final são semanticamente equivalentes. O SQL conta linhas de `internacao`, cuja unidade é uma AIH/internação; portanto não afirma contar pessoas únicas. `CBOR <> '000000'` identifica ocupação informada conforme o dicionário (CBOR não é NULL e '000000' é o código de não informado). Não há joins, duplicação, denominador ou filtro temporal adicional. O resultado informado, 22.168 internações, é coerente com o escopo cadastral solicitado."
+  }
+}

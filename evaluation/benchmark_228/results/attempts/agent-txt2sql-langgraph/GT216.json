@@ -1,0 +1,193 @@
+{
+  "state": "answerable",
+  "answer": "A média móvel simples de até três anos da proporção de internações encerradas por óbito foi:\n\n| Ano da alta | Média móvel |\n|---|---:|\n| 2008 | 4,28% |\n| 2009 | 4,38% |\n| 2010 | 4,46% |\n| 2011 | 4,57% |\n| 2012 | 4,61% |\n| 2013 | 4,67% |\n| 2014 | 4,70% |\n| 2015 | 4,77% |\n| 2016 | 4,88% |\n| 2017 | 5,00% |\n| 2018 | 5,14% |\n| 2019 | 5,15% |\n| 2020 | 5,58% |\n| 2021 | 6,46% |\n| 2022 | 6,71% |\n| 2023 | 6,35% |",
+  "sql": "WITH anos AS ( SELECT ano::INTEGER AS ano_alta FROM generate_series(2008, 2023) AS g(ano) ), anual AS ( SELECT EXTRACT(YEAR FROM i.DT_SAIDA)::INTEGER AS ano_alta, COUNT(*) AS total_internacoes, COUNT(*) FILTER (WHERE i.MORTE = TRUE) AS internacoes_com_obito, COUNT(*) FILTER (WHERE i.MORTE = TRUE)::DOUBLE / NULLIF(COUNT(*), 0) AS proporcao_obitos FROM internacao AS i JOIN municipios AS m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D WHERE m.SG_UF = 'RS' AND i.DT_SAIDA >= DATE '2008-01-01' AND i.DT_SAIDA < DATE '2024-01-01' GROUP BY EXTRACT(YEAR FROM i.DT_SAIDA) ), serie AS ( SELECT a.ano_alta, COALESCE(n.total_internacoes, 0) AS total_internacoes, COALESCE(n.internacoes_com_obito, 0) AS internacoes_com_obito, n.proporcao_obitos FROM anos AS a LEFT JOIN anual AS n USING (ano_alta) ) SELECT ano_alta, total_internacoes, internacoes_com_obito, proporcao_obitos, AVG(proporcao_obitos) OVER ( ORDER BY ano_alta ROWS BETWEEN 2 PRECEDING AND CURRENT ROW ) AS media_movel_simples_ate_3_anos FROM serie ORDER BY ano_alta;",
+  "rows": [
+    {
+      "ano_alta": 2008,
+      "total_internacoes": 711836,
+      "internacoes_com_obito": 30499,
+      "proporcao_obitos": 0.042845543074528404,
+      "media_movel_simples_ate_3_anos": 0.042845543074528404
+    },
+    {
+      "ano_alta": 2009,
+      "total_internacoes": 728436,
+      "internacoes_com_obito": 32664,
+      "proporcao_obitos": 0.044841276378432694,
+      "media_movel_simples_ate_3_anos": 0.04384340972648055
+    },
+    {
+      "ano_alta": 2010,
+      "total_internacoes": 723492,
+      "internacoes_com_obito": 33256,
+      "proporcao_obitos": 0.04596595401193102,
+      "media_movel_simples_ate_3_anos": 0.04455092448829737
+    },
+    {
+      "ano_alta": 2011,
+      "total_internacoes": 710785,
+      "internacoes_com_obito": 32850,
+      "proporcao_obitos": 0.04621650710130349,
+      "media_movel_simples_ate_3_anos": 0.04567457916388907
+    },
+    {
+      "ano_alta": 2012,
+      "total_internacoes": 723182,
+      "internacoes_com_obito": 33298,
+      "proporcao_obitos": 0.04604373449560415,
+      "media_movel_simples_ate_3_anos": 0.04607539853627956
+    },
+    {
+      "ano_alta": 2013,
+      "total_internacoes": 737332,
+      "internacoes_com_obito": 35296,
+      "proporcao_obitos": 0.04786988764898309,
+      "media_movel_simples_ate_3_anos": 0.04671004308196358
+    },
+    {
+      "ano_alta": 2014,
+      "total_internacoes": 764379,
+      "internacoes_com_obito": 36054,
+      "proporcao_obitos": 0.04716770083950501,
+      "media_movel_simples_ate_3_anos": 0.04702710766136408
+    },
+    {
+      "ano_alta": 2015,
+      "total_internacoes": 759718,
+      "internacoes_com_obito": 36480,
+      "proporcao_obitos": 0.04801781713741151,
+      "media_movel_simples_ate_3_anos": 0.047685135208633204
+    },
+    {
+      "ano_alta": 2016,
+      "total_internacoes": 750665,
+      "internacoes_com_obito": 38515,
+      "proporcao_obitos": 0.05130784038152838,
+      "media_movel_simples_ate_3_anos": 0.048831119452814965
+    },
+    {
+      "ano_alta": 2017,
+      "total_internacoes": 753132,
+      "internacoes_com_obito": 38102,
+      "proporcao_obitos": 0.05059139699282463,
+      "media_movel_simples_ate_3_anos": 0.04997235150392151
+    },
+    {
+      "ano_alta": 2018,
+      "total_internacoes": 747298,
+      "internacoes_com_obito": 39000,
+      "proporcao_obitos": 0.05218801602573538,
+      "media_movel_simples_ate_3_anos": 0.05136241780002946
+    },
+    {
+      "ano_alta": 2019,
+      "total_internacoes": 769050,
+      "internacoes_com_obito": 39776,
+      "proporcao_obitos": 0.05172095442428971,
+      "media_movel_simples_ate_3_anos": 0.05150012248094991
+    },
+    {
+      "ano_alta": 2020,
+      "total_internacoes": 664772,
+      "internacoes_com_obito": 42174,
+      "proporcao_obitos": 0.06344130017509762,
+      "media_movel_simples_ate_3_anos": 0.055783423541707566
+    },
+    {
+      "ano_alta": 2021,
+      "total_internacoes": 719803,
+      "internacoes_com_obito": 56692,
+      "proporcao_obitos": 0.07876043862001131,
+      "media_movel_simples_ate_3_anos": 0.06464089773979954
+    },
+    {
+      "ano_alta": 2022,
+      "total_internacoes": 771900,
+      "internacoes_com_obito": 45674,
+      "proporcao_obitos": 0.05917087705661355,
+      "media_movel_simples_ate_3_anos": 0.0671242052839075
+    },
+    {
+      "ano_alta": 2023,
+      "total_internacoes": 798982,
+      "internacoes_com_obito": 42028,
+      "proporcao_obitos": 0.05260193596351357,
+      "media_movel_simples_ate_3_anos": 0.06351108388004614
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.24920105934143066,
+  "executed": true,
+  "kind": "answered",
+  "latency": 11.90216804103693,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8702,
+        "completion_tokens": 535,
+        "total_tokens": 9237,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 57,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 143,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 9251,
+        "completion_tokens": 710,
+        "total_tokens": 9961,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 606,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 194,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 1624,
+        "completion_tokens": 214,
+        "total_tokens": 1838,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1621,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 13.121618999983184,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT216",
+  "question": "Qual é, de 2008 a 2023, a média móvel simples de até três anos da proporção anual de internações encerradas por óbito entre as internações de residentes no Rio Grande do Sul, agrupadas pelo ano da alta?"
+}

@@ -1,0 +1,21 @@
+{
+  "state": "answered",
+  "answer": "Foram 24.791 AIHs com idade original codificada em dias e 19.866 em meses.",
+  "context": [],
+  "sql": "SELECT\n  COUNT(*) FILTER (WHERE COD_IDADE = 2) AS codificada_em_dias,\n  COUNT(*) FILTER (WHERE COD_IDADE = 3) AS codificada_em_meses\nFROM internacao\nWHERE DT_INTER >= DATE '2013-04-01'\n  AND DT_INTER < DATE '2013-05-01'\n  AND IDADE = 0;",
+  "rows": [
+    [
+      24791,
+      19866
+    ]
+  ],
+  "columns": [
+    "codificada_em_dias",
+    "codificada_em_meses"
+  ],
+  "truncated": false,
+  "error": null,
+  "id": "V16",
+  "pergunta": "Das AIHs iniciadas em abril de 2013 com idade em anos completos igual a zero, quantas traziam a idade original codificada em dias, e quantas em meses? Informe os dois totais, nessa ordem.",
+  "segundos": 4.497782457969151
+}

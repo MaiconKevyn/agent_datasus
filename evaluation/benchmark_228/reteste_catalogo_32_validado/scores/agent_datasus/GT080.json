@@ -1,0 +1,51 @@
+{
+  "id": "GT080",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "obitos",
+      "_base",
+      "_validos_obitos"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        700133,
+        13478037,
+        13478037
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 700133,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 700.133 óbitos, igual ao resultado esperado de 700133. O SQL calcula a contagem de óbitos entre residentes do RS; as colunas adicionais são auxiliares.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A resposta informa 700.133 AIHs com óbito, valor sustentado diretamente pela execução da consulta. A consulta seleciona residentes no RS e conta as linhas em que MORTE é verdadeira; a unidade de análise como AIH também está respaldada pelo contexto."
+  }
+}

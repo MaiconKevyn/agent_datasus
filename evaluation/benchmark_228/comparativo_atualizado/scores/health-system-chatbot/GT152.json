@@ -1,0 +1,47 @@
+{
+  "id": "GT152",
+  "system": "health-system-chatbot",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "mediana_valor_total"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        572.1400000000001
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 572.1400000000001,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A mediana informada, R$ 572,14, corresponde ao resultado esperado de 572,1400000000001, e a consulta calcula a mediana dos valores não nulos. A observação de que os valores são nominais não é sustentada pelos dados disponíveis.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A execução retorna mediana de 572,1400000000001, que sustenta o valor arredondado de R$ 572,14. O filtro considera VAL_TOT não nulo, e a observação de que inclui zeros é compatível com esse filtro. O catálogo confirma que VAL_TOT é expresso em reais e que os valores são nominais."
+  }
+}

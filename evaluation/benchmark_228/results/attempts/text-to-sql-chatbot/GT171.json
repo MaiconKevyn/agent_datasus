@@ -1,0 +1,85 @@
+{
+  "state": "answered",
+  "answer": "A taxa de mortalidade hospitalar foi de **4,36%** nas internações de média complexidade (197.160.052 internações) e **3,62%** nas de alta complexidade (14.664.431 internações). Para os 12 registros com complexidade não informada, a taxa foi **0,00%**. A complexidade corresponde à registrada na AIH, e a taxa considera internações com óbito sobre o total de internações em cada grupo.",
+  "sql": "SELECT i.COMPLEX AS codigo_complexidade,\n       COALESCE(c.DESCRICAO, 'Não informado') AS complexidade,\n       COUNT(*) AS internacoes,\n       ROUND(100.0 * AVG(i.MORTE::INT), 2) AS taxa_mortalidade_pct\nFROM internacao i\nLEFT JOIN complexidade c ON i.COMPLEX = c.COMPLEX\nGROUP BY i.COMPLEX, COALESCE(c.DESCRICAO, 'Não informado')\nORDER BY i.COMPLEX\nLIMIT 10000",
+  "rows": [
+    [
+      0,
+      "Não informado",
+      12,
+      0.0
+    ],
+    [
+      2,
+      "Média complexidade",
+      197160052,
+      4.36
+    ],
+    [
+      3,
+      "Alta complexidade",
+      14664431,
+      3.62
+    ]
+  ],
+  "columns": [
+    "codigo_complexidade",
+    "complexidade",
+    "internacoes",
+    "taxa_mortalidade_pct"
+  ],
+  "sql_seconds": 0.9841911249677651,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 6.289422583009582,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12322,
+        "completion_tokens": 408,
+        "total_tokens": 12730,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 30,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 84,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 626,
+        "completion_tokens": 106,
+        "total_tokens": 732,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 6.9076952079776675,
+  "system": "text-to-sql-chatbot",
+  "id": "GT171",
+  "question": "Qual foi a taxa de mortalidade hospitalar entre as internações do SUS, por complexidade assistencial registrada?"
+}

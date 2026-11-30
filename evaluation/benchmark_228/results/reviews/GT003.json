@@ -1,0 +1,57 @@
+{
+  "id": "GT003",
+  "original": {
+    "id": "GT003",
+    "difficulty": "easy",
+    "question": "Quantos procedimentos diferentes existem cadastrados?",
+    "query": "SELECT COUNT(*) AS total_procedimentos FROM procedimentos;",
+    "tables": [
+      "procedimentos"
+    ],
+    "notes": "CRITICAL: Use procedimentos table, not cid - 5.4k records",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": true,
+    "columns": [
+      "total_procedimentos"
+    ],
+    "rows": [
+      [
+        5394
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.0007104999967850745
+  },
+  "candidate": {
+    "question": "Quantos procedimentos diferentes existem cadastrados?",
+    "sql": "SELECT COUNT(*) AS total_procedimentos FROM procedimentos",
+    "category": "agregacao_simples",
+    "prior_reason": "'Cadastrados' aceita incluir procedimentos_manuais."
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Quantos procedimentos diferentes existem cadastrados?",
+    "reason": "A consulta conta as 5.394 linhas da dimensão `procedimentos`, e cada linha corresponde a um código distinto. Isso atende à intenção original, que especifica essa tabela; incluir `procedimentos_manuais` ampliaria o escopo sem justificativa."
+  },
+  "status": "Valid",
+  "question": "Quantos procedimentos diferentes existem cadastrados?",
+  "sql": "SELECT COUNT(*) AS total_procedimentos FROM procedimentos",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "total_procedimentos"
+    ],
+    "rows": [
+      [
+        5394
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.0006310000317171216
+  },
+  "difficulty": "easy",
+  "category": "agregacao_simples"
+}

@@ -1,0 +1,21 @@
+{
+  "state": "answered",
+  "answer": "Diferença entre as latitudes extremas cadastradas dos municípios do Acre: 3,2660000324249268. Interpreto “cadastro municipal do Acre” como os municípios da UF AC na dimensão municipios.",
+  "context": [
+    "Interpreto “cadastro municipal do Acre” como os municípios da UF AC na dimensão municipios."
+  ],
+  "sql": "SELECT ROUND(MAX(latitude) - MIN(latitude), 4) AS diferenca_latitude_graus\nFROM municipios\nWHERE SG_UF = 'AC';",
+  "rows": [
+    [
+      3.2660000324249268
+    ]
+  ],
+  "columns": [
+    "diferenca_latitude_graus"
+  ],
+  "truncated": false,
+  "error": null,
+  "id": "V38",
+  "pergunta": "Para o cadastro municipal do Acre, qual a diferença em graus entre a maior e a menor latitude cadastradas? Use as latitudes como registradas e arredonde a quatro casas.",
+  "segundos": 3.5693422500044107
+}

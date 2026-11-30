@@ -1,0 +1,92 @@
+{
+  "id": "GT106",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "especialidade",
+      "valor_medio",
+      "_base",
+      "_validos_valor_medio"
+    ],
+    "row_count": 16,
+    "rows": [
+      [
+        "BUCO MAXILO FACIAL",
+        2168.901969197004,
+        67953885,
+        67953885
+      ],
+      [
+        "CARDIOLOGIA",
+        609.9760208834152,
+        37822440,
+        37822440
+      ],
+      [
+        "CIRURGIA GERAL",
+        1499.2464226837942,
+        76642691,
+        76642691
+      ],
+      [
+        "CIRURGICO/DIAGNOSTICO/TERAPEUTICO",
+        1876.6941099676599,
+        22636907,
+        22636907
+      ],
+      [
+        "ENDOCRINOLOGIA",
+        7351.4802143482075,
+        404202,
+        404202
+      ],
+      [
+        "GASTROENTEROLOGIA",
+        2047.7345844683023,
+        3121276,
+        3121276
+      ],
+      [
+        "GINECOLOGIA",
+        2948.3100806754,
+        120359,
+        120359
+      ],
+      [
+        "NEFROLOGIAUROLOGIA",
+        629.403546876721,
+        287498,
+        287498
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Incorrect",
+  "complete": false,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "escopo",
+  "reason": "A resposta apresenta especialidades médicas, como BUCO MAXILO FACIAL e CARDIOLOGIA, em vez das especialidades do leito registradas na AIH. Embora os valores citados apareçam na execução para esses rótulos, eles não respondem à classificação pedida; por exemplo, R$ 2.168,90 deveria estar associado a Cirúrgico, não a BUCO MAXILO FACIAL. Além disso, os demais grupos não são listados no texto.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": true,
+    "reason": "Os valores apresentados correspondem às linhas da consulta, mas os rótulos foram obtidos juntando `internacao.ESPEC` à dimensão `especialidade`. O catálogo afirma explicitamente que essas codificações são diferentes e que essa junção troca os rótulos; portanto, apresentá-los como especialidades do leito registradas na AIH é contradito pelos metadados. A afirmação de que os demais grupos estão nos detalhes é compatível com as linhas restantes do resultado."
+  }
+}

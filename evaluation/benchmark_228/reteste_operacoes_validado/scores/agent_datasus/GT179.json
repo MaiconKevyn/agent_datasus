@@ -1,0 +1,92 @@
+{
+  "id": "GT179",
+  "system": "agent_datasus",
+  "category": "taxa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "raca",
+      "mortalidade",
+      "aihs",
+      "obitos",
+      "_base",
+      "_validos_mortalidade",
+      "_validos_obitos"
+    ],
+    "row_count": 5,
+    "rows": [
+      [
+        "Amarela",
+        4.299999664199528,
+        2680163,
+        115247,
+        2680163,
+        2680163,
+        2680163
+      ],
+      [
+        "Branca",
+        4.937022998030736,
+        70083044,
+        3460016,
+        70083044,
+        70083044,
+        70083044
+      ],
+      [
+        "Indígena",
+        2.057139554334596,
+        588244,
+        12101,
+        588244,
+        588244,
+        588244
+      ],
+      [
+        "Parda",
+        3.7037222228516473,
+        81997213,
+        3036949,
+        81997213,
+        81997213,
+        81997213
+      ],
+      [
+        "Preta",
+        5.20383538017073,
+        7966355,
+        414556,
+        7966355,
+        7966355,
+        7966355
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa as taxas para as cinco categorias, com valores que arredondam para os resultados esperados: Preta 5,20%; Branca 4,94%; Amarela 4,30%; Parda 3,70%; Indígena 2,06%. Os números de internações e óbitos adicionais também correspondem à execução. A consulta calcula as taxas sobre AIHs com desfecho informado; suas diferenças de precisão e colunas auxiliares não alteram as entidades nem os valores solicitados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Todos os percentuais, totais de AIHs e óbitos apresentados correspondem às linhas retornadas pela consulta, com arredondamento a duas casas decimais. O filtro inclui apenas as categorias de raça/cor 1 a 5; a resposta não afirma cobrir a categoria «Sem informação». «AIHs com desfecho informado» é compatível com a execução, que encontrou valores de MORTE não nulos para todas as AIHs desses grupos."
+  }
+}

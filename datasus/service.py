@@ -7,9 +7,10 @@ import duckdb
 from openai import APIError, APITimeoutError, AuthenticationError, NotFoundError, RateLimitError
 from pydantic import ValidationError
 
-from .clarification import CHOICES, PlaceChoice, keep_confirmed_scope, resolve_reply, scope_from
+from .clarification import CHOICES, PlaceChoice, clarify_recorded_amount, detail_state_count, keep_confirmed_scope, reconcile_cid_categories, reconcile_group_request, recurring_period_clarification, resolve_reply, scope_from
 from .database import ScopeIssue
-from .plan import InvalidPlan
+from .plan import InvalidPlan, missing_group_identities
+from .planner import matching_measures
 from .render import render
 
 
@@ -72,11 +73,18 @@ class Agent:
         context = []
         status, answer = "erro", "O plano de consulta não pôde ser validado."
         try:
+            cid_matches = self.db.diagnoses.mentions(question)
+            city_matches = self.db.coordinate_places(question)
             for attempt in range(2):
                 t = perf_counter()
                 calls += 1
                 try:
-                    plan = self.planner.plan(question, history, correction)
+                    context_for_plan = correction
+                    if cid_matches:
+                        context_for_plan = {**(correction or {}), "dicionario_cid": cid_matches}
+                    if city_matches:
+                        context_for_plan = {**(context_for_plan or {}), "municipios_cadastro": city_matches}
+                    plan = self.planner.plan(question, history, context_for_plan)
                 finally:
                     model_ms += (perf_counter() - t) * 1000
                 t = perf_counter()
@@ -85,8 +93,25 @@ class Agent:
                         if choice:
                             raise InvalidPlan("A escolha geográfica já foi confirmada. Use-a no filtro.")
                         new_choice = PlaceChoice.from_plan(plan.mensagem, question, history)
+                        stated = new_choice.stated_perspective(question)
+                        if stated and not attempt:
+                            choice, pending, new_choice = stated, new_choice, None
+                            correction = {"motivo": f"O pedido já liga {pending.place} a {choice}. Use esse recorte."}
+                            continue
                         status, answer = "esclarecer", new_choice.message()
                         break
+                    if (not attempt and plan.acao == "esclarecer"
+                            and recurring_period_clarification(question, plan.mensagem)):
+                        correction = {"motivo": "Reveja a consulta usando o calendário: um mês ou trimestre civil "
+                                      "se aplica a todos os anos do recorte. Preserve um ano explícito ou já confirmado. "
+                                      "Peça esclarecimento apenas se outro aspecto essencial continuar ambíguo."}
+                        continue
+                    if attempt == 0 and plan.acao in {"fora", "insuficiente"}:
+                        if evidence := matching_measures(question):
+                            correction = {"motivo": "Reavalie o requisito ausente com as capacidades da fonte: filtros individuais, medidas, grupos, "
+                                          "contrastes e desempates. Use só combinações válidas; se faltar um requisito, explicite-o.",
+                                          "capacidades_compativeis": evidence, "justificativa_anterior": plan.mensagem}
+                            continue
                     if plan.acao != "consultar":
                         if not plan.mensagem.strip():
                             raise InvalidPlan("Resposta de esclarecimento vazia.")
@@ -97,6 +122,12 @@ class Agent:
                         next_scope = scope_from(plan)
                     else:
                         plan, next_scope = keep_confirmed_scope(confirmed, question, plan)
+                    plan = reconcile_cid_categories(plan, question, cid_matches)
+                    plan = clarify_recorded_amount(plan, question)
+                    plan = reconcile_group_request(plan, question)
+                    plan = detail_state_count(plan, question, self.db.settings.display_rows)
+                    if identities := missing_group_identities(plan):
+                        plan = plan.model_copy(update={"grupos": [*plan.grupos, *identities]})
                     result = self.db.execute(plan)
                 except InvalidPlan as exc:
                     if attempt:
@@ -105,7 +136,7 @@ class Agent:
                     continue
                 finally:
                     sql_ms += (perf_counter() - t) * 1000
-                status, answer, context, details = render(plan, result, self.db.periods, self.db.diagnoses)
+                status, answer, context, details = render(plan, result, self.db.periods, self.db.diagnoses, question)
                 break
         except ScopeIssue as exc:
             status, answer = exc.status, exc.message
@@ -121,9 +152,13 @@ class Agent:
             answer = f"Falha na API da OpenAI (HTTP {getattr(exc, 'status_code', None) or 'sem conexão'})."
         except duckdb.InterruptException:
             answer = "A consulta excedeu o limite de tempo. Tente um recorte menor."
+        except duckdb.OutOfMemoryException:
+            answer = "A consulta excedeu a memória disponível para o DuckDB."
         except duckdb.Error:
             answer = "Falha ao consultar o DuckDB. Verifique a disponibilidade, o esquema e os recursos do banco."
-        except (InvalidPlan, ValidationError, ValueError):
+        except InvalidPlan as exc:
+            answer = f"Não foi possível validar o plano analítico. {exc}"
+        except (ValidationError, ValueError):
             answer = "Não foi possível validar o plano analítico retornado pelo modelo."
         token = parent
         if status != "erro":

@@ -1,0 +1,127 @@
+{
+  "id": "GT206",
+  "original": {
+    "id": "GT206",
+    "difficulty": "hard",
+    "question": "Qual a razao anual entre uso de UTI em pacientes com 65 anos ou mais e pacientes com menos de 65 anos?",
+    "query": "WITH agg AS (SELECT EXTRACT(YEAR FROM \"DT_INTER\") AS ano, CASE WHEN \"IDADE\" >= 65 THEN '65_mais' ELSE 'menor_65' END AS grupo_idade, COUNT(*) AS total_internacoes, SUM(CASE WHEN \"MARCA_UTI\" <> 0 THEN 1 ELSE 0 END) AS internacoes_uti FROM internacoes WHERE \"IDADE\" IS NOT NULL AND \"DT_INTER\" IS NOT NULL GROUP BY ano, grupo_idade), taxas AS (SELECT ano, grupo_idade, internacoes_uti * 1.0 / NULLIF(total_internacoes, 0) AS taxa_uti FROM agg) SELECT ano, ROUND(MAX(CASE WHEN grupo_idade = '65_mais' THEN taxa_uti END) / NULLIF(MAX(CASE WHEN grupo_idade = 'menor_65' THEN taxa_uti END), 0), 2) AS razao_uti_65_mais_vs_menor_65 FROM taxas GROUP BY ano ORDER BY ano;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Tema: UTI. Metrica: rate_ratio_time_series. Denominador/escopo: internacoes por ano e grupo etario. Calcula taxa de UTI em 65+ e <65 e retorna a razao anual.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... \"MARCA_UTI\" <> 0 THEN 1 ELSE 0 END) AS internacoes_uti FROM internacoes WHERE \"IDADE\" IS NOT NULL AND \"DT_INTER\" IS...\n                                                                        ^",
+    "seconds": 0.0008245829958468676,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual a razao anual entre uso de UTI em pacientes com 65 anos ou mais e pacientes com menos de 65 anos?",
+    "sql": "WITH agg AS (SELECT year(DT_SAIDA) AS ano, CASE WHEN \"IDADE\" >= 65 THEN '65_mais' ELSE 'menor_65' END AS grupo_idade, COUNT(*) AS total_internacoes, SUM(CASE WHEN \"MARCA_UTI\" <> 0 THEN 1 ELSE 0 END) AS internacoes_uti FROM internacao WHERE \"IDADE\" IS NOT NULL AND DT_SAIDA IS NOT NULL GROUP BY ano, grupo_idade), taxas AS (SELECT ano, grupo_idade, internacoes_uti * 1.0 / NULLIF(total_internacoes, 0) AS taxa_uti FROM agg) SELECT ano, ROUND(MAX(CASE WHEN grupo_idade = '65_mais' THEN taxa_uti END) / NULLIF(MAX(CASE WHEN grupo_idade = 'menor_65' THEN taxa_uti END), 0), 2) AS razao_uti_65_mais_vs_menor_65 FROM taxas GROUP BY ano ORDER BY ano",
+    "category": "agregacao_complexa",
+    "prior_reason": "'Razão entre uso de UTI' aceita razão de taxas ou razão de contagens."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Para cada ano de alta, qual foi a razão entre a proporção de internações com uso de UTI entre pacientes com 65 anos ou mais e essa proporção entre pacientes com menos de 65 anos?",
+    "sql": "WITH agg AS (SELECT year(DT_SAIDA) AS ano, CASE WHEN IDADE >= 65 THEN '65_mais' ELSE 'menor_65' END AS grupo_idade, COUNT(*) AS total_internacoes, COUNT(*) FILTER (WHERE MARCA_UTI > 0) AS internacoes_uti FROM internacao WHERE IDADE IS NOT NULL GROUP BY ano, grupo_idade), taxas AS (SELECT ano, grupo_idade, internacoes_uti * 1.0 / NULLIF(total_internacoes, 0) AS taxa_uti FROM agg) SELECT ano, ROUND(MAX(CASE WHEN grupo_idade = '65_mais' THEN taxa_uti END) / NULLIF(MAX(CASE WHEN grupo_idade = 'menor_65' THEN taxa_uti END), 0), 2) AS razao_uti_65_mais_vs_menor_65 FROM taxas GROUP BY ano ORDER BY ano",
+    "reason": "A consulta calcula uma razão entre proporções de internações com UTI, não uma razão entre contagens; a pergunta foi explicitada para evitar essa ambiguidade e também especifica o ano de alta, convenção temporal usada pela consulta. IDADE está em anos completos, e MARCA_UTI > 0 identifica uso de UTI.",
+    "second_review": {
+      "status": "Corrected",
+      "question": "Para cada ano de internação, qual foi a razão entre a proporção de internações com uso de UTI entre pacientes com 65 anos ou mais e essa proporção entre pacientes com menos de 65 anos? Considere o ano da data de entrada na internação.",
+      "sql": "WITH agg AS (SELECT year(DT_INTER) AS ano, CASE WHEN IDADE >= 65 THEN '65_mais' ELSE 'menor_65' END AS grupo_idade, COUNT(*) AS total_internacoes, COUNT(*) FILTER (WHERE MARCA_UTI > 0) AS internacoes_uti FROM internacao WHERE IDADE IS NOT NULL GROUP BY ano, grupo_idade), taxas AS (SELECT ano, grupo_idade, internacoes_uti * 1.0 / NULLIF(total_internacoes, 0) AS taxa_uti FROM agg) SELECT ano, ROUND(MAX(CASE WHEN grupo_idade = '65_mais' THEN taxa_uti END) / NULLIF(MAX(CASE WHEN grupo_idade = 'menor_65' THEN taxa_uti END), 0), 2) AS razao_uti_65_mais_vs_menor_65 FROM taxas GROUP BY ano ORDER BY ano",
+      "reason": "A redação candidata mudou o recorte anual para o ano da alta, enquanto a intenção original usa o ano da entrada (DT_INTER). O SQL foi ajustado para preservar essa intenção e a pergunta explicita a convenção temporal. IDADE é documentada em anos completos; MARCA_UTI > 0 identifica uso de UTI."
+    }
+  },
+  "status": "Unverifiable",
+  "question": "Para cada ano de alta, qual foi a razão entre a proporção de internações com uso de UTI entre pacientes com 65 anos ou mais e essa proporção entre pacientes com menos de 65 anos?",
+  "sql": "WITH agg AS (SELECT year(DT_SAIDA) AS ano, CASE WHEN IDADE >= 65 THEN '65_mais' ELSE 'menor_65' END AS grupo_idade, COUNT(*) AS total_internacoes, COUNT(*) FILTER (WHERE MARCA_UTI > 0) AS internacoes_uti FROM internacao WHERE IDADE IS NOT NULL GROUP BY ano, grupo_idade), taxas AS (SELECT ano, grupo_idade, internacoes_uti * 1.0 / NULLIF(total_internacoes, 0) AS taxa_uti FROM agg) SELECT ano, ROUND(MAX(CASE WHEN grupo_idade = '65_mais' THEN taxa_uti END) / NULLIF(MAX(CASE WHEN grupo_idade = 'menor_65' THEN taxa_uti END), 0), 2) AS razao_uti_65_mais_vs_menor_65 FROM taxas GROUP BY ano ORDER BY ano",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "ano",
+      "razao_uti_65_mais_vs_menor_65"
+    ],
+    "rows": [
+      [
+        2008,
+        2.25
+      ],
+      [
+        2009,
+        2.17
+      ],
+      [
+        2010,
+        2.12
+      ],
+      [
+        2011,
+        2.06
+      ],
+      [
+        2012,
+        2.11
+      ],
+      [
+        2013,
+        2.11
+      ],
+      [
+        2014,
+        2.17
+      ],
+      [
+        2015,
+        2.13
+      ],
+      [
+        2016,
+        2.09
+      ],
+      [
+        2017,
+        2.07
+      ],
+      [
+        2018,
+        2.09
+      ],
+      [
+        2019,
+        2.08
+      ],
+      [
+        2020,
+        2.14
+      ],
+      [
+        2021,
+        1.92
+      ],
+      [
+        2022,
+        2.14
+      ],
+      [
+        2023,
+        2.13
+      ],
+      [
+        2024,
+        2.05
+      ],
+      [
+        2025,
+        2.04
+      ]
+    ],
+    "truncated": false,
+    "seconds": 1.0095278329681605
+  },
+  "difficulty": "hard",
+  "category": "agregacao_complexa"
+}

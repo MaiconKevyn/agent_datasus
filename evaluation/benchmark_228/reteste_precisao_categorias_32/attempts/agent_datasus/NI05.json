@@ -1,0 +1,54 @@
+{
+  "state": "respondido",
+  "answer": "Saídas hospitalares registradas (AIHs com data de saída): 2.336.293.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (saida): 2008–2025.",
+    "Ano de saída = 2014",
+    "Diárias de acompanhante por AIH > 2"
+  ],
+  "sql": "SELECT count(i.DT_SAIDA) AS altas, count(*) AS _base\nFROM internacao i\nWHERE year(i.DT_SAIDA) = ? AND i.DIAR_ACOM > ?\nLIMIT 30001",
+  "params": [
+    2014,
+    2
+  ],
+  "rows": [
+    [
+      2336293
+    ]
+  ],
+  "columns": [
+    "altas"
+  ],
+  "sql_seconds": 0.15256,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.207947416929528,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8384,
+        "input_tokens_details": {
+          "cache_write_tokens": 37,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 37
+          },
+          "cached_tokens": 8344
+        },
+        "output_tokens": 133,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 8517
+      }
+    }
+  ],
+  "wall_seconds": 3.4900822920026258,
+  "system": "agent_datasus",
+  "id": "NI05",
+  "question": "Em quantas AIHs com alta em 2014 foram registradas pelo menos três diárias de acompanhante?"
+}

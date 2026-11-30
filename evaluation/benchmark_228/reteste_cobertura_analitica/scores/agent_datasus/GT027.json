@@ -1,0 +1,63 @@
+{
+  "id": "GT027",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        0,
+        0
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": {
+    "expected": 168889,
+    "literal_found": false
+  },
+  "label": "Incorrect",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta informa 0 internações, mas o resultado esperado é 168889. O SQL compara o rótulo textual “Obstétrico” com o parâmetro “2”, em vez de filtrar diretamente ESPEC = 2; por isso, a consulta não calcula o pedido. A resposta relata corretamente o resultado da consulta executada, mas esse resultado vem do filtro incorreto.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta retornou 0 AIHs, e a resposta relata esse resultado como ausência de registros correspondentes aos filtros utilizados. Não afirma que não existam internações obstétricas com UTI em geral."
+  },
+  "answer_reconciliation": {
+    "first_label": "Incorrect",
+    "first_reason": "A resposta fornece um número para o total solicitado, mas informa 0, enquanto o resultado esperado para internações obstétricas com uso de UTI é 168889. O SQL executado filtrou a especialidade comparando o rótulo textual com \"2\", em vez de selecionar corretamente o código de especialidade obstétrica; portanto, o zero retornado não responde à pergunta.",
+    "review": {
+      "label": "Incorrect",
+      "complete": true,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": false,
+      "sql_equivalent_representation": false,
+      "cause": "filtro",
+      "reason": "A resposta informa 0 internações, mas o resultado esperado é 168889. O SQL compara o rótulo textual “Obstétrico” com o parâmetro “2”, em vez de filtrar diretamente ESPEC = 2; por isso, a consulta não calcula o pedido. A resposta relata corretamente o resultado da consulta executada, mas esse resultado vem do filtro incorreto."
+    }
+  }
+}

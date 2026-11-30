@@ -1,0 +1,86 @@
+{
+  "id": "NB11",
+  "system": "agent_datasus",
+  "category": "Assistência",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "dias",
+      "percentual_aihs",
+      "_base"
+    ],
+    "row_count": 287,
+    "rows": [
+      [
+        0,
+        2.8271618411222015,
+        252585
+      ],
+      [
+        1,
+        14.460426058219936,
+        1291927
+      ],
+      [
+        2,
+        26.408434978971314,
+        2359389
+      ],
+      [
+        3,
+        16.84856828656095,
+        1505289
+      ],
+      [
+        4,
+        8.873382973900926,
+        792768
+      ],
+      [
+        5,
+        5.440830066401954,
+        486096
+      ],
+      [
+        6,
+        4.054901236537025,
+        362274
+      ],
+      [
+        7,
+        3.440376753439722,
+        307371
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": {
+    "expected": 2.83,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta informa que 2,83% das AIHs tiveram zero dias de permanência; o resultado da execução para dias = 0 é 2,827...%, arredondado para 2,83%. O SQL calcula percentuais por dias de permanência no recorte de urgência com saída em 2014, incluindo o valor solicitado. A consulta retorna uma distribuição agrupada, não a única linha pedida na referência, portanto não é representação equivalente no comparador.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A tabela informa que zero dias de permanência corresponde a 2,83% das AIHs do recorte, com 252.585 internações; ambos os valores são sustentados pela execução. O SQL aplica os filtros de urgência e ano de saída de 2014 indicados no contexto."
+  }
+}

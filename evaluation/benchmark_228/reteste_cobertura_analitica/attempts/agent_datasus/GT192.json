@@ -1,0 +1,72 @@
+{
+  "state": "respondido",
+  "answer": "Vínculo previdenciário informado no dicionário: Aposentado — Internações (AIHs): 487.\nVínculo previdenciário informado no dicionário: Autônomo — Internações (AIHs): 15.839.\nVínculo previdenciário informado no dicionário: Desempregado — Internações (AIHs): 552.\nVínculo previdenciário informado no dicionário: Empregado — Internações (AIHs): 2.017.\nVínculo previdenciário informado no dicionário: Empregador — Internações (AIHs): 131.\nVínculo previdenciário informado no dicionário: Não segurado — Internações (AIHs): 3.142.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Vínculo previdenciário informado no dicionário com informação"
+  ],
+  "sql": "SELECT vp.DESCRICAO AS vinculo_previdenciario, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN vincprev vp ON vp.VINCPREV = i.VINCPREV\nWHERE vp.DESCRICAO IS NOT NULL\nGROUP BY 1\nORDER BY vinculo_previdenciario ASC NULLS LAST\nLIMIT 51",
+  "params": [],
+  "rows": [
+    [
+      "Aposentado",
+      487
+    ],
+    [
+      "Autônomo",
+      15839
+    ],
+    [
+      "Desempregado",
+      552
+    ],
+    [
+      "Empregado",
+      2017
+    ],
+    [
+      "Empregador",
+      131
+    ],
+    [
+      "Não segurado",
+      3142
+    ]
+  ],
+  "columns": [
+    "vinculo_previdenciario",
+    "aihs"
+  ],
+  "sql_seconds": 0.12824000000000002,
+  "executed": true,
+  "kind": "answered",
+  "latency": 1.9758562910137698,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 4457,
+        "input_tokens_details": {
+          "cache_write_tokens": 28,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 28
+          },
+          "cached_tokens": 4426
+        },
+        "output_tokens": 109,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 4566
+      }
+    }
+  ],
+  "wall_seconds": 3.521033915982116,
+  "system": "agent_datasus",
+  "id": "GT192",
+  "question": "Qual a distribuição das internações por vínculo previdenciário informado?"
+}

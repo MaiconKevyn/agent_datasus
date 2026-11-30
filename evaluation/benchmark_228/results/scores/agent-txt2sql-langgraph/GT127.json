@@ -1,0 +1,101 @@
+{
+  "id": "GT127",
+  "system": "agent-txt2sql-langgraph",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid",
+      "diagnostico",
+      "internacoes_2008_2012",
+      "internacoes_2019_2023",
+      "queda_absoluta"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "A09",
+        "Diarreia e gastroenterite orig infecc presum",
+        1023825,
+        425235,
+        598590
+      ],
+      [
+        "O800",
+        "Parto espontaneo cefalico",
+        4100669,
+        3573748,
+        526921
+      ],
+      [
+        "J459",
+        "Asma NE",
+        764752,
+        295966,
+        468786
+      ],
+      [
+        "O808",
+        "Outr tipos de parto unico espontaneo",
+        552701,
+        214717,
+        337984
+      ],
+      [
+        "O809",
+        "Parto unico espontaneo NE",
+        1130350,
+        794469,
+        335881
+      ],
+      [
+        "A049",
+        "Infecc intestinal bacter NE",
+        463823,
+        129206,
+        334617
+      ],
+      [
+        "J188",
+        "Outr pneumonias dev microorg NE",
+        436925,
+        136288,
+        300637
+      ],
+      [
+        "O821",
+        "Parto p/cesariana de emergencia",
+        622829,
+        338103,
+        284726
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 10 diagnósticos corretos, com as contagens de internações nos dois períodos e a queda absoluta correspondente. Os valores e a ordenação coincidem com os resultados esperados; os nomes foram expandidos em linguagem natural e os códigos CID são compatíveis com os diagnósticos exibidos. O SQL conta pela data de entrada, aplica o limite de mais de 1.000 internações no primeiro período e calcula as quedas para selecionar as maiores.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os códigos CID e as contagens da tabela correspondem às linhas retornadas pela execução; as quedas são as diferenças aritméticas entre os períodos. A execução usa DT_INTER, conforme pedido, aplica o limite de mais de 1.000 internações no primeiro período e inclui somente diagnósticos cuja contagem caiu. Os rótulos apresentados são expansões compatíveis com as descrições abreviadas retornadas. A prévia de replay mostra apenas oito linhas, mas a execução completa e native_rows fornecem as dez."
+  }
+}

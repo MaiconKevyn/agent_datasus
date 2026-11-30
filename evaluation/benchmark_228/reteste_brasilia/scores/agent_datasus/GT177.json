@@ -1,0 +1,56 @@
+{
+  "id": "GT177",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "valor_medio",
+      "_base",
+      "_validos_valor_medio"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "Feminino",
+        1336.0413861586353,
+        123759548,
+        123759548
+      ],
+      [
+        "Masculino",
+        1974.740830717004,
+        88064947,
+        88064947
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta o custo médio de internação por AIH para ambos os sexos, com rótulos e valores corretos: Feminino, R$ 1.336,04, e Masculino, R$ 1.974,74. Os valores correspondem às médias executadas (1.336,0414 e 1.974,7408), arredondadas a duas casas. A consulta agrupa por sexo e calcula a média do valor da internação; a diferença de ordenação em relação à referência não altera o resultado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores médios por AIH e os rótulos de sexo correspondem ao resultado da consulta. A unidade AIH é compatível com o grão da tabela, e ambos os códigos existentes no fato são corretamente agregados como Feminino e Masculino pela dimensão sexo."
+  }
+}

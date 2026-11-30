@@ -1,0 +1,62 @@
+{
+  "id": "GT108",
+  "system": "agent-txt2sql-langgraph",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "raca_cor",
+      "total_internacoes"
+    ],
+    "row_count": 5,
+    "rows": [
+      [
+        "Parda",
+        81997213
+      ],
+      [
+        "Branca",
+        70083044
+      ],
+      [
+        "Preta",
+        7966355
+      ],
+      [
+        "Amarela",
+        2680163
+      ],
+      [
+        "Indígena",
+        588244
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "escopo",
+  "reason": "A resposta informa corretamente as contagens das cinco categorias exibidas, mas omite “Sem informação” (48.509.476 internações), portanto não cobre todas as categorias pedidas. O SQL usa INNER JOIN e exclui registros sem correspondência em raça/cor, ao contrário da referência, que os inclui com COALESCE.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os rótulos e valores apresentados correspondem exatamente às linhas retornadas pela execução SQL. A consulta excluiu a categoria “Sem informação” por usar INNER JOIN, mas essa falta de cobertura não torna inventadas as afirmações incluídas."
+  }
+}

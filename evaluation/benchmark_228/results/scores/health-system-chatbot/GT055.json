@@ -1,0 +1,47 @@
+{
+  "id": "GT055",
+  "system": "health-system-chatbot",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "internacoes_com_raca_cor_identificada"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        163315019
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 163315019,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta informa 163.315.019 internações, valor retornado pela execução, e afirma excluir os registros classificados como “sem informação”. Porém, o SQL usado filtra RACA_COR <> 99, enquanto a referência inclui apenas os códigos 1 a 5. A coincidência do total não comprova que os filtros selecionem as mesmas internações.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A resposta reproduz corretamente o resultado da consulta: 163.315.019 internações com RACA_COR diferente de 99. O catálogo identifica 99 como “Sem informação”, e a tabela internacao tem uma linha por AIH."
+  }
+}

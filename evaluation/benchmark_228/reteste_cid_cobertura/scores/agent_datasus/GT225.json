@@ -1,0 +1,101 @@
+{
+  "id": "GT225",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "faixa_idade",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 8,
+    "rows": [
+      [
+        "Feminino",
+        "0–39",
+        7.063037059594582,
+        151054,
+        151054
+      ],
+      [
+        "Feminino",
+        "40–59",
+        15.38480962429883,
+        277215,
+        277215
+      ],
+      [
+        "Feminino",
+        "60–79",
+        25.87472079989039,
+        313843,
+        313843
+      ],
+      [
+        "Feminino",
+        "80+",
+        35.15179440812352,
+        115024,
+        115024
+      ],
+      [
+        "Masculino",
+        "0–39",
+        8.098922354241504,
+        180950,
+        180950
+      ],
+      [
+        "Masculino",
+        "40–59",
+        16.274804023454777,
+        368539,
+        368539
+      ],
+      [
+        "Masculino",
+        "60–79",
+        28.863205664574362,
+        358297,
+        358297
+      ],
+      [
+        "Masculino",
+        "80+",
+        38.631557277337976,
+        106866,
+        106866
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta as oito taxas pedidas por sexo e faixa etária, e todos os valores correspondem aos resultados executados, arredondados a duas casas decimais. A unidade é expressa como óbitos por 100 AIHs; no resultado, todas as internações têm desfecho informado. O SQL calcula a taxa de óbito para os códigos B342 e B972 nas faixas solicitadas. As faixas usam rótulos equivalentes aos da referência e os valores e grupos correspondem integralmente.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As oito taxas e os rótulos de sexo e faixa etária correspondem ao resultado da consulta, com arredondamento para duas casas decimais. A consulta filtrou os códigos B342 e B972, e a dimensão sexo sustenta os rótulos Feminino e Masculino. A expressão usada calcula óbitos por 100 AIHs com MORTE não nulo; os dados de execução indicam que o denominador válido coincide com a contagem de AIHs em cada grupo. O resultado é fiel ao filtro aplicado, ainda que a formulação do pedido mencione B34.2 e B97.2."
+  }
+}

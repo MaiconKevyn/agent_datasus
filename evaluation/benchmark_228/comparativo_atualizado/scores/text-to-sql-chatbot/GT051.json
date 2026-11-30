@@ -1,0 +1,83 @@
+{
+  "id": "GT051",
+  "system": "text-to-sql-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio",
+      "uf",
+      "internacoes"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "São Paulo",
+        "SP",
+        10422020
+      ],
+      [
+        "Rio de Janeiro",
+        "RJ",
+        3969784
+      ],
+      [
+        "Brasília",
+        "DF",
+        2910843
+      ],
+      [
+        "Salvador",
+        "BA",
+        2576301
+      ],
+      [
+        "Fortaleza",
+        "CE",
+        2529412
+      ],
+      [
+        "Belo Horizonte",
+        "MG",
+        2456799
+      ],
+      [
+        "Curitiba",
+        "PR",
+        2034729
+      ],
+      [
+        "Manaus",
+        "AM",
+        1941940
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta lista os dez municípios na ordem e com as contagens do resultado: São Paulo (10.422.020), Rio de Janeiro (3.969.784), Brasília (2.910.843), Salvador (2.576.301), Fortaleza (2.529.412), Belo Horizonte (2.456.799), Curitiba (2.034.729), Manaus (1.941.940), Recife (1.875.925) e Porto Alegre (1.786.945). O SQL agrupa os códigos de residência do DF como Brasília, e as linhas exibidas correspondem integralmente às entidades e valores esperados; a diferença na ordem das colunas é apenas de representação.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez municípios, as UFs e as contagens correspondem exatamente às linhas retornadas pela execução SQL. A consulta agrupa os códigos de residência entre 530000 e 539999 como Brasília (DF), conforme solicitado, e conta AIHs sem filtro temporal. A observação de que a base contém AIHs e não pessoas únicas é compatível com os metadados."
+  }
+}

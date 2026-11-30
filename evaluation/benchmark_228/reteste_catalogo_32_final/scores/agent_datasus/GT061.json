@@ -1,0 +1,83 @@
+{
+  "id": "GT061",
+  "system": "agent_datasus",
+  "category": "agregacao_simples",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "idade",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 130,
+    "rows": [
+      [
+        0,
+        8934410,
+        8934410
+      ],
+      [
+        1,
+        5373762,
+        5373762
+      ],
+      [
+        2,
+        2463297,
+        2463297
+      ],
+      [
+        3,
+        2028575,
+        2028575
+      ],
+      [
+        4,
+        1790000,
+        1790000
+      ],
+      [
+        5,
+        1608075,
+        1608075
+      ],
+      [
+        6,
+        1437955,
+        1437955
+      ],
+      [
+        7,
+        1300432,
+        1300432
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "truncamento",
+  "reason": "A resposta apresenta a distribuição por idade e o total de 130 grupos. Os valores exibidos até a idade 64 coincidem com os resultados disponíveis, e os valores até 75 também coincidem com a parte disponível do resultado esperado. Porém, a execução efetivamente exibida está truncada na idade 64; por isso, não é possível confirmar nela os valores apresentados para as idades seguintes. Não há contradição demonstrada para esses valores, então isso não basta para classificá-los como alucinação. O SQL agrupa por idade e conta as internações, como solicitado, embora a saída disponível para comparação esteja truncada.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta retorna 130 grupos de idade, e o total informado corresponde a esse número. As contagens exibidas são compatíveis com a saída; a prévia omite algumas linhas intermediárias, o que não basta para considerá-las inventadas. O rótulo de idade em anos completos e a unidade de análise por AIH também são respaldados pelo catálogo."
+  }
+}

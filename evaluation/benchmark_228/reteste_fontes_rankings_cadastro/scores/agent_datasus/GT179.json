@@ -1,0 +1,74 @@
+{
+  "id": "GT179",
+  "system": "agent_datasus",
+  "category": "taxa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "raca",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 5,
+    "rows": [
+      [
+        "Amarela",
+        4.299999664199528,
+        2680163,
+        2680163
+      ],
+      [
+        "Branca",
+        4.937022998030736,
+        70083044,
+        70083044
+      ],
+      [
+        "Indígena",
+        2.057139554334596,
+        588244,
+        588244
+      ],
+      [
+        "Parda",
+        3.7037222228516473,
+        81997213,
+        81997213
+      ],
+      [
+        "Preta",
+        5.20383538017073,
+        7966355,
+        7966355
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta informa as cinco raças/cor e suas taxas, arredondadas a duas casas, em concordância com os resultados: Amarela 4,30%; Branca 4,94%; Indígena 2,06%; Parda 3,70%; Preta 5,20%. O SQL calcula a taxa de óbitos por AIH com desfecho informado para cada raça/cor. A representação do SQL não é equivalente segundo a checagem fornecida: as taxas são retornadas sem o arredondamento da referência.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As taxas e os rótulos correspondem ao resultado da execução, arredondados a duas casas decimais. O filtro selecionou as categorias de raça/cor codificadas de 1 a 5, excluindo «Sem informação»; portanto, os valores são fiéis a esse subconjunto. «Por 100 AIHs» é compatível com o cálculo da taxa. «Com desfecho informado» não é uma afirmação de cobertura distinta sustentada pelo resultado, mas a execução mostra que o denominador usado coincide com a contagem de AIHs em cada categoria."
+  }
+}

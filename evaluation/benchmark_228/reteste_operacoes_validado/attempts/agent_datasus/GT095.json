@@ -1,0 +1,48 @@
+{
+  "state": "respondido",
+  "answer": "Total no cadastro de categorias de raça/cor: 5.",
+  "context": [
+    "Unidade de análise: registros do cadastro de categorias de raça/cor."
+  ],
+  "sql": "SELECT count(*) AS cadastrados, count(*) AS _base\nFROM raca_cor d\nLIMIT 30001",
+  "params": [],
+  "rows": [
+    [
+      5
+    ]
+  ],
+  "columns": [
+    "cadastrados"
+  ],
+  "sql_seconds": 0.00093,
+  "executed": true,
+  "kind": "answered",
+  "latency": 1.8736657080007717,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5630,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5627
+        },
+        "output_tokens": 94,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 5724
+      }
+    }
+  ],
+  "wall_seconds": 3.762614666018635,
+  "system": "agent_datasus",
+  "id": "GT095",
+  "question": "Quantas categorias de raça/cor estão cadastradas na tabela de referência?"
+}

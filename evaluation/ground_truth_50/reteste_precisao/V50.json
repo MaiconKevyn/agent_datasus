@@ -1,0 +1,48 @@
+{
+  "pergunta": "Segundo os indicadores municipais de 2021, quais os três municípios do Tocantins com maior soma de médicos e enfermeiros em números absolutos? Informe o nome e a soma, exclua registros se uma das duas quantidades faltar e desempate pelo menor código municipal.",
+  "segundos": 5.428678833995946,
+  "estado": "respondido",
+  "resposta": "Os três municípios do Tocantins com maior soma de médicos e enfermeiros em 2021 foram: **Palmas**, com 2.327; **Araguaína**, com 1.240; e **Gurupi**, com 523.",
+  "turno": "7689b17ffc624cd291acf8a9167b5014",
+  "contexto": [],
+  "consulta": {
+    "linhas": [
+      [
+        172100,
+        "Palmas",
+        2327
+      ],
+      [
+        170210,
+        "Araguaína",
+        1240
+      ],
+      [
+        170950,
+        "Gurupi",
+        523
+      ]
+    ],
+    "colunas": [
+      "codigo_municipal",
+      "municipio",
+      "soma_medicos_e_enfermeiros"
+    ],
+    "rotulos": [
+      "codigo_municipal",
+      "municipio",
+      "soma_medicos_e_enfermeiros"
+    ],
+    "sql": "SELECT m.CO_MUNICIPIO_6D AS codigo_municipal,\n       m.NO_MUNICIPIO AS municipio,\n       s.QT_MEDICOS + s.QT_ENFERMEIROS AS soma_medicos_e_enfermeiros\nFROM socioeconomico s\nJOIN municipios m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D\nWHERE s.NU_ANO = 2021\n  AND m.SG_UF = 'TO'\n  AND s.QT_MEDICOS IS NOT NULL\n  AND s.QT_ENFERMEIROS IS NOT NULL\nORDER BY soma_medicos_e_enfermeiros DESC, m.CO_MUNICIPIO_6D ASC\nLIMIT 3;",
+    "parametros": [],
+    "truncado": false
+  },
+  "opcoes": [],
+  "metricas": {
+    "modelo_ms": 5413.57,
+    "chamadas": 2,
+    "sql_ms": 11.4,
+    "total_ms": 5425.34,
+    "app_ms": 0.37
+  }
+}

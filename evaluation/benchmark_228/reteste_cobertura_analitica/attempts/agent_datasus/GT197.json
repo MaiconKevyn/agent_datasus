@@ -1,0 +1,49 @@
+{
+  "state": "sem_registros",
+  "answer": "Nenhum registro corresponde aos filtros utilizados.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Capítulo do diagnóstico principal = O"
+  ],
+  "sql": "SELECT CASE WHEN i.IDADE IS NULL THEN NULL WHEN i.IDADE < 15 THEN '0–14' WHEN i.IDADE < 20 THEN '15–19' WHEN i.IDADE < 35 THEN '20–34' WHEN i.IDADE < 50 THEN '35–49' ELSE '50+' END AS faixa_idade, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN cid cd ON cd.CID = i.DIAG_PRINC\nWHERE lower(strip_accents(cd.DS_CAPITULO)) = lower(strip_accents(?))\nGROUP BY 1\nORDER BY faixa_idade ASC NULLS LAST\nLIMIT 51",
+  "params": [
+    "O"
+  ],
+  "rows": [],
+  "columns": [
+    "faixa_idade",
+    "aihs"
+  ],
+  "sql_seconds": 0.67487,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.4343344580265693,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 4492,
+        "input_tokens_details": {
+          "cache_write_tokens": 63,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 63
+          },
+          "cached_tokens": 4426
+        },
+        "output_tokens": 208,
+        "output_tokens_details": {
+          "reasoning_tokens": 90
+        },
+        "total_tokens": 4700
+      }
+    }
+  ],
+  "wall_seconds": 5.267682541976683,
+  "system": "agent_datasus",
+  "id": "GT197",
+  "question": "Como as internações com diagnóstico principal do capítulo O da CID-10 se distribuem por faixa etária: menores de 15, 15–19, 20–34, 35–49 e 50 anos ou mais?"
+}

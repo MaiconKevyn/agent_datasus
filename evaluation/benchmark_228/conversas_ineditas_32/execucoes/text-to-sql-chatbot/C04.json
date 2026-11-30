@@ -1,0 +1,109 @@
+[
+  {
+    "state": "answered",
+    "answer": "AIHs com saída hospitalar em fevereiro de 2018, Brasil: 873.642.",
+    "history_used": 0,
+    "history_turns": [],
+    "sql": "SELECT COUNT(*) AS aihs\nFROM internacao\nWHERE year(DT_SAIDA) = 2018\n  AND month(DT_SAIDA) = 2;",
+    "result": {
+      "columns": [
+        "aihs"
+      ],
+      "rows": [
+        [
+          873642
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.127,
+      "truncated": false
+    },
+    "question": "Considerando o país inteiro, quantas AIHs tiveram saída hospitalar em fevereiro de 2018?",
+    "seconds": 4.210105583071709
+  },
+  {
+    "state": "answered",
+    "answer": "AIHs com óbito na internação — fevereiro de 2018, Brasil: 36.017. “Dessas” refere-se às AIHs com saída hospitalar em fevereiro de 2018, em todo o país. “Terminaram em óbito na própria internação” corresponde a MORTE = TRUE.",
+    "history_used": 1,
+    "history_turns": [
+      "Considerando o país inteiro, quantas AIHs tiveram saída hospitalar em fevereiro de 2018?"
+    ],
+    "sql": "SELECT COUNT(*) AS aihs_com_obito\nFROM internacao\nWHERE year(DT_SAIDA) = 2018\n  AND month(DT_SAIDA) = 2\n  AND MORTE = TRUE;",
+    "continuity": {
+      "kind": "acompanhamento",
+      "kept": [
+        "Saída hospitalar em fevereiro de 2018: year(DT_SAIDA) = 2018 e month(DT_SAIDA) = 2",
+        "País inteiro, sem filtro geográfico"
+      ],
+      "dropped": []
+    },
+    "assumptions": [
+      "“Dessas” refere-se às AIHs com saída hospitalar em fevereiro de 2018, em todo o país.",
+      "“Terminaram em óbito na própria internação” corresponde a MORTE = TRUE."
+    ],
+    "result": {
+      "columns": [
+        "aihs_com_obito"
+      ],
+      "rows": [
+        [
+          36017
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.135,
+      "truncated": false
+    },
+    "question": "E quantas dessas terminaram em óbito na própria internação?",
+    "seconds": 3.8347222909796983
+  },
+  {
+    "state": "refused",
+    "answer": "As tabelas disponíveis não permitem saber quantas pessoas morreram em casa nos 15 dias após a alta. Seria necessário vincular as internações a registros de óbitos com data e local da morte e identificação individual.",
+    "history_used": 2,
+    "history_turns": [
+      "Considerando o país inteiro, quantas AIHs tiveram saída hospitalar em fevereiro de 2018?",
+      "E quantas dessas terminaram em óbito na própria internação?"
+    ],
+    "question": "Para as que tiveram alta com vida nesse mesmo mês, quantas pessoas morreram em casa nos 15 dias seguintes?",
+    "seconds": 4.145180957973935
+  },
+  {
+    "state": "answered",
+    "answer": "AIHs com paciente vivo na alta, fevereiro de 2018, Brasil: 837.625. Interpretei “terminaram com o paciente vivo” como internações sem óbito registrado (MORTE = FALSE).",
+    "history_used": 2,
+    "history_turns": [
+      "Considerando o país inteiro, quantas AIHs tiveram saída hospitalar em fevereiro de 2018?",
+      "E quantas dessas terminaram em óbito na própria internação?"
+    ],
+    "sql": "SELECT COUNT(*) AS aihs_com_paciente_vivo\nFROM internacao\nWHERE year(DT_SAIDA) = 2018\n  AND month(DT_SAIDA) = 2\n  AND MORTE = FALSE;",
+    "continuity": {
+      "kind": "acompanhamento",
+      "kept": [
+        "Alta em fevereiro de 2018: year(DT_SAIDA) = 2018 e month(DT_SAIDA) = 2",
+        "Recorte nacional, sem filtro geográfico"
+      ],
+      "dropped": [
+        "Filtro anterior de óbito (MORTE = TRUE), substituído por MORTE = FALSE para contar as AIHs que terminaram sem óbito."
+      ]
+    },
+    "assumptions": [
+      "Interpretei “terminaram com o paciente vivo” como internações sem óbito registrado (MORTE = FALSE)."
+    ],
+    "result": {
+      "columns": [
+        "aihs_com_paciente_vivo"
+      ],
+      "rows": [
+        [
+          837625
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.157,
+      "truncated": false
+    },
+    "question": "Então volte às saídas daquele fevereiro: quantas AIHs terminaram com o paciente vivo?",
+    "seconds": 4.335476082982495
+  }
+]

@@ -1,0 +1,199 @@
+{
+  "state": "answered",
+  "answer": "Há um procedimento na primeira posição de cada um dos 22 capítulos CID apresentados. O maior total foi **PARTO NORMAL**, no capítulo XV — Gravidez, parto e puerpério, com **12.497.684 linhas**; em seguida, **TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)**, no capítulo X, com **4.532.509**, e **TRATAMENTO DE ACIDENTE VASCULAR CEREBRAL — AVC**, no capítulo IX, com **2.499.992**. Não houve empates na primeira posição nos resultados.\n\nOs demais procedimentos líderes foram: capítulo I, tratamento de doenças infecciosas intestinais (**2.399.042**); II, histerectomia total (**417.719**); III, tratamento de anemia aplástica e outras anemias (**318.023**); IV, tratamento de distúrbios metabólicos (**484.868**); V, tratamento em psiquiatria (por dia) (**860.616**); VI, tratamento de crises epilépticas não controladas (**435.925**); VII, facoemulsificação com implante de lente intraocular dobrável (**164.901**); VIII, tratamento de doença do ouvido externo, médio e da mastoide (**31.704**); XI, hernioplastia inguinal/crural unilateral (**1.620.940**); XII, extirpação ou supressão de lesão de pele e tecido celular subcutâneo (**651.559**); XIII, reparo de rotura do manguito rotador (**87.158**); XIV, tratamento de outras doenças do aparelho urinário (**1.806.999**); XVI, tratamento de transtornos hemorrágicos e hematológicos do feto e recém-nascido (**606.419**); XVII, orquidopexia unilateral (**74.778**); XVIII, debridamento de úlcera ou tecidos desvitalizados (**338.732**); XIX, tratamento cirúrgico de fratura distal dos ossos do antebraço (**531.075**); XX, atendimento sob cuidados prolongados devido a causas externas (**1.727**); XXI, laqueadura tubária (**882.228**); e XXII, tratamento de infecção por coronavírus — COVID-19 (**1.262**).\n\nOs totais contam linhas de procedimentos, não AIHs distintas, e abrangem os anos disponíveis de 2008 a 2025.",
+  "sql": "WITH contagens AS (\n    SELECT COALESCE(c.DS_CAPITULO, cm.DS_CAPITULO) AS capitulo_cid,\n           i.DIAG_PRINC AS codigo_diagnostico,\n           ip.PROC_REA AS codigo_procedimento,\n           COALESCE(p.NOME_PROC, pm.NOME_PROC) AS procedimento,\n           COUNT(*) AS linhas_procedimento\n    FROM internacao i\n    JOIN internacao_procedimento ip ON ip.N_AIH = i.N_AIH\n    LEFT JOIN cid c ON c.CID = i.DIAG_PRINC\n    LEFT JOIN cid_manuais cm ON cm.CID = i.DIAG_PRINC\n    LEFT JOIN procedimentos p ON p.PROC_REA = ip.PROC_REA\n    LEFT JOIN procedimentos_manuais pm ON pm.PROC_REA = ip.PROC_REA\n    WHERE COALESCE(c.DS_CAPITULO, cm.DS_CAPITULO) IS NOT NULL\n    GROUP BY 1, 2, 3, 4\n), classificados AS (\n    SELECT capitulo_cid,\n           codigo_diagnostico,\n           codigo_procedimento,\n           procedimento,\n           linhas_procedimento,\n           RANK() OVER (\n               PARTITION BY capitulo_cid\n               ORDER BY linhas_procedimento DESC\n           ) AS posicao\n    FROM contagens\n)\nSELECT capitulo_cid AS capitulo_cid,\n       codigo_procedimento AS codigo_procedimento,\n       procedimento AS procedimento,\n       linhas_procedimento AS linhas_procedimento\nFROM classificados\nWHERE posicao = 1\nORDER BY capitulo_cid, codigo_procedimento\nLIMIT 10000",
+  "rows": [
+    [
+      "I. Algumas doenças infecciosas e parasitárias",
+      "0303010061",
+      "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+      2399042
+    ],
+    [
+      "II. Neoplasias [tumores]",
+      "0409060135",
+      "HISTERECTOMIA TOTAL",
+      417719
+    ],
+    [
+      "III. Doenças do sangue e dos órgãos hematopoéticos",
+      "0303020032",
+      "TRATAMENTO DE ANEMIA APLASTICA E OUTRAS ANEMIAS",
+      318023
+    ],
+    [
+      "IV. Doenças endócrinas, nutricionais e metabólicas",
+      "0303030046",
+      "TRATAMENTO DE DISTURBIOS METABOLICOS",
+      484868
+    ],
+    [
+      "IX. Doenças do aparelho circulatório",
+      "0303040149",
+      "TRATAMENTO DE ACIDENTE VASCULAR CEREBRAL - AVC (ISQUEMICO OU HEMORRAGICO AGUDO)",
+      2499992
+    ],
+    [
+      "V. Transtornos mentais e comportamentais",
+      "0303170093",
+      "TRATAMENTO EM PSIQUIATRIA (POR DIA)",
+      860616
+    ],
+    [
+      "VI. Doenças do sistema nervoso",
+      "0303040165",
+      "TRATAMENTO DE CRISES EPILETICAS NAO CONTROLADAS",
+      435925
+    ],
+    [
+      "VII. Doenças do olho e anexos",
+      "0405050372",
+      "FACOEMULSIFICACAO C/ IMPLANTE DE LENTE INTRA-OCULAR DOBRAVEL",
+      164901
+    ],
+    [
+      "VIII. Doenças do ouvido e da apófise mastóide",
+      "0303140070",
+      "TRATAMENTO DE DOENCA DO OUVIDO EXTERNO MEDIO E DA MASTOIDE",
+      31704
+    ],
+    [
+      "X. Doenças do aparelho respiratório",
+      "0303140151",
+      "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+      4532509
+    ],
+    [
+      "XI. Doenças do aparelho digestivo",
+      "0407040102",
+      "HERNIOPLASTIA INGUINAL / CRURAL (UNILATERAL)",
+      1620940
+    ],
+    [
+      "XII. Doenças da pele e do tecido subcutâneo",
+      "0401020100",
+      "EXTIRPACAO E SUPRESSAO DE LESAO DE PELE E DE TECIDO CELULAR SUBCUTANEO",
+      651559
+    ],
+    [
+      "XIII. Doenças do sistema osteomuscular e do tecido conjuntivo",
+      "0408010142",
+      "REPARO DE ROTURA DO MANGUITO ROTADOR (INCLUI PROCEDIMENTOS DESCOMPRESSIVOS)",
+      87158
+    ],
+    [
+      "XIV. Doenças do aparelho geniturinário",
+      "0303150050",
+      "TRATAMENTO DE OUTRAS DOENCAS DO APARELHO URINARIO",
+      1806999
+    ],
+    [
+      "XIX. Lesões, envenenamento e outras consequências de causas externas",
+      "0408020407",
+      "TRATAMENTO CIRURGICO DE FRATURA DA EXTREMIDADE / METAFISE DISTAL DOS OSSOS DO ANTEBRACO",
+      531075
+    ],
+    [
+      "XV. Gravidez, parto e puerpério",
+      "0310010039",
+      "PARTO NORMAL",
+      12497684
+    ],
+    [
+      "XVI. Algumas afecções originadas no período perinatal",
+      "0303160047",
+      "TRATAMENTO DE TRANSTORNOS HEMORRAGICOS E HEMATOLOGICOS DO FETO E DO RECEM-NASCIDO",
+      606419
+    ],
+    [
+      "XVII. Malformações congênitas, deformidades e anomalias cromossômicas",
+      "0409040134",
+      "ORQUIDOPEXIA UNILATERAL",
+      74778
+    ],
+    [
+      "XVIII. Sintomas, sinais e achados anormais",
+      "0415040035",
+      "DEBRIDAMENTO DE ULCERA / DE TECIDOS DESVITALIZADOS",
+      338732
+    ],
+    [
+      "XX. Causas externas de morbidade e de mortalidade",
+      "0303130016",
+      "ATENDIMENTO A PACIENTE SOB CUIDADOS PROLONGADOS DEVIDO A CAUSAS EXTERNAS",
+      1727
+    ],
+    [
+      "XXI. Fatores que influenciam o estado de saúde",
+      "0409060186",
+      "LAQUEADURA TUBARIA",
+      882228
+    ],
+    [
+      "XXII. Códigos para propósitos especiais",
+      "0303010223",
+      "TRATAMENTO DE INFECCAO PELO CORONAVIRUS ? COVID 19",
+      1262
+    ]
+  ],
+  "columns": [
+    "capitulo_cid",
+    "codigo_procedimento",
+    "procedimento",
+    "linhas_procedimento"
+  ],
+  "sql_seconds": 26.5637469170033,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 36.76416224997956,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12736,
+        "completion_tokens": 818,
+        "total_tokens": 13554,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 444,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 274,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 1776,
+        "completion_tokens": 522,
+        "total_tokens": 2298,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1773,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 37.678925042040646,
+  "system": "text-to-sql-chatbot",
+  "id": "GT210",
+  "question": "Para cada capítulo CID do diagnóstico principal com internações e procedimentos registrados, qual procedimento realizado aparece mais vezes nas linhas de procedimentos? Inclua todos os procedimentos empatados na primeira posição de cada capítulo."
+}

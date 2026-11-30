@@ -1,0 +1,50 @@
+{
+  "state": "respondido",
+  "answer": "Maior PIB per capita municipal observado (R$): 828.980.747,00.",
+  "context": [
+    "Unidade de análise: registros município-ano.",
+    "Anos disponíveis (indicador): 2008, 2009, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2024.",
+    "Maior PIB per capita municipal observado (R$): há registros sem valor informado. O cálculo usa os valores disponíveis."
+  ],
+  "sql": "SELECT max(s.VL_PIB_PERCAPITA) AS maior_pib_per_capita, count(*) AS _base, count(s.VL_PIB_PERCAPITA) AS _validos_maior_pib_per_capita\nFROM socioeconomico s\nLIMIT 51",
+  "params": [],
+  "rows": [
+    [
+      828980747.0
+    ]
+  ],
+  "columns": [
+    "maior_pib_per_capita"
+  ],
+  "sql_seconds": 0.00184,
+  "executed": true,
+  "kind": "answered",
+  "latency": 1.705093415977899,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 4457,
+        "input_tokens_details": {
+          "cache_write_tokens": 28,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 28
+          },
+          "cached_tokens": 4426
+        },
+        "output_tokens": 86,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 4543
+      }
+    }
+  ],
+  "wall_seconds": 3.052530208020471,
+  "system": "agent_datasus",
+  "id": "GT165",
+  "question": "Qual o maior PIB per capita registrado na tabela socioeconomica?"
+}

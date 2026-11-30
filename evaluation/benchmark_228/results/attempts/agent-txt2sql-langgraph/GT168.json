@@ -1,0 +1,59 @@
+{
+  "state": "technical_error",
+  "answer": "Nao foi possivel executar a consulta SQL: (_duckdb.CatalogException) Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... WITH total AS ( SELECT COUNT(*) AS total_internacoes FROM main.internacoes ) SELECT s.DESCRICAO AS sexo, COUNT(*)...\n                                                                      ^\n[SQL: EXPLAIN WITH total AS ( SELECT COUNT(*) AS total_internacoes FROM main.internacoes ) SELECT s.DESCRICAO AS sexo, COUNT(*) AS numero_internacoes, 100.0 * COUNT(*) / NULLIF(t.total_internacoes, 0) AS percentual_total FROM main.internacoes AS i JOIN main.sexo AS s ON i.SEXO = s.SEXO CROSS JOIN total AS t GROUP BY s.DESCRICAO, t.total_internacoes ORDER BY numero_internacoes DESC;]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+  "sql": "WITH total AS ( SELECT COUNT(*) AS total_internacoes FROM main.internacoes ) SELECT s.DESCRICAO AS sexo, COUNT(*) AS numero_internacoes, 100.0 * COUNT(*) / NULLIF(t.total_internacoes, 0) AS percentual_total FROM main.internacoes AS i JOIN main.sexo AS s ON i.SEXO = s.SEXO CROSS JOIN total AS t GROUP BY s.DESCRICAO, t.total_internacoes ORDER BY numero_internacoes DESC;",
+  "rows": [],
+  "error": "(_duckdb.CatalogException) Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... WITH total AS ( SELECT COUNT(*) AS total_internacoes FROM main.internacoes ) SELECT s.DESCRICAO AS sexo, COUNT(*)...\n                                                                      ^\n[SQL: EXPLAIN WITH total AS ( SELECT COUNT(*) AS total_internacoes FROM main.internacoes ) SELECT s.DESCRICAO AS sexo, COUNT(*) AS numero_internacoes, 100.0 * COUNT(*) / NULLIF(t.total_internacoes, 0) AS percentual_total FROM main.internacoes AS i JOIN main.sexo AS s ON i.SEXO = s.SEXO CROSS JOIN total AS t GROUP BY s.DESCRICAO, t.total_internacoes ORDER BY numero_internacoes DESC;]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+  "sql_seconds": 0.005661964416503906,
+  "executed": false,
+  "kind": "error",
+  "latency": 4.758208708022721,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8667,
+        "completion_tokens": 204,
+        "total_tokens": 8871,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 22,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8958,
+        "completion_tokens": 354,
+        "total_tokens": 9312,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 313,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 135,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 5.7106729579973035,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT168",
+  "question": "Qual a distribuição de internações por sexo, em número e percentual do total?"
+}

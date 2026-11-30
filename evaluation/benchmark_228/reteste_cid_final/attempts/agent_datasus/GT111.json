@@ -1,0 +1,52 @@
+{
+  "state": "respondido",
+  "answer": "Estabelecimentos distintos com AIH: 7.068.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Óbito na AIH = false"
+  ],
+  "sql": "SELECT count(distinct i.CNES) AS hospitais, count(*) AS _base\nFROM internacao i\nWHERE i.MORTE = ?\nLIMIT 51",
+  "params": [
+    false
+  ],
+  "rows": [
+    [
+      7068
+    ]
+  ],
+  "columns": [
+    "hospitais"
+  ],
+  "sql_seconds": 0.18631,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.2185756670078263,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 4897,
+        "input_tokens_details": {
+          "cache_write_tokens": 30,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 30
+          },
+          "cached_tokens": 4864
+        },
+        "output_tokens": 106,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 5003
+      }
+    }
+  ],
+  "wall_seconds": 4.609176874975674,
+  "system": "agent_datasus",
+  "id": "GT111",
+  "question": "Quantos hospitais registraram internações mas nunca tiveram nenhum óbito registrado?"
+}

@@ -1,0 +1,92 @@
+{
+  "id": "GT063",
+  "system": "agent_datasus",
+  "category": "agregacao_simples",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "idade",
+      "media_dias",
+      "_base",
+      "_validos_media_dias"
+    ],
+    "row_count": 130,
+    "rows": [
+      [
+        0,
+        8.374347494686274,
+        8934410,
+        8934410
+      ],
+      [
+        1,
+        4.511565082338965,
+        5373762,
+        5373762
+      ],
+      [
+        2,
+        3.923093317614563,
+        2463297,
+        2463297
+      ],
+      [
+        3,
+        3.659732570893361,
+        2028575,
+        2028575
+      ],
+      [
+        4,
+        3.4909893854748604,
+        1790000,
+        1790000
+      ],
+      [
+        5,
+        3.367943659344247,
+        1608075,
+        1608075
+      ],
+      [
+        6,
+        3.3569242431091375,
+        1437955,
+        1437955
+      ],
+      [
+        7,
+        3.4064749252556075,
+        1300432,
+        1300432
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": null,
+  "hallucination": null,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta a média de dias internados para as 130 idades, com valores arredondados a duas casas decimais. Os valores exibidos conferem com os resultados disponíveis; por exemplo, idade 0: 8,37 dias, e idade 55: 5,83 dias. O SQL agrupa por idade e calcula a média de DIAS_PERM, como solicitado; a ordenação ascendente e as colunas auxiliares não alteram o resultado pedido.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": null,
+    "hallucination": null,
+    "material_contradiction": false,
+    "reason": "Os valores das idades 0–99 e 126–129 conferem com os dados de execução, e o total de 130 grupos também é sustentado. Porém, os valores apresentados para as idades 100–125 não aparecem na prévia nem nas linhas de evidência disponíveis, então não é possível verificar sua fidelidade; a ausência na prévia, por si só, não indica invenção."
+  }
+}

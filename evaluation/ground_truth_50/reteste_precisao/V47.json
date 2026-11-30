@@ -1,0 +1,35 @@
+{
+  "pergunta": "Entre os municípios do Paraná com número de técnicos de enfermagem informado em 2014 e 2019, quantos registraram queda de pelo menos dez técnicos entre esses dois anos?",
+  "segundos": 3.873251667013392,
+  "estado": "respondido",
+  "resposta": "Municípios do Paraná com queda de pelo menos 10 técnicos de enfermagem entre 2014 e 2019: 6. Interpretei “número de técnicos de enfermagem informado” como QT_TECNICOS_ENFERMAGEM na tabela socioeconomico. A comparação considera apenas municípios com registro nos dois anos; 2014 e 2019 estão disponíveis na tabela.",
+  "turno": "c91f04a794ac46518fe470b1981a0cac",
+  "contexto": [
+    "Interpretei “número de técnicos de enfermagem informado” como QT_TECNICOS_ENFERMAGEM na tabela socioeconomico.",
+    "A comparação considera apenas municípios com registro nos dois anos; 2014 e 2019 estão disponíveis na tabela."
+  ],
+  "consulta": {
+    "linhas": [
+      [
+        6
+      ]
+    ],
+    "colunas": [
+      "municipios_com_queda_de_pelo_menos_10_tecnicos"
+    ],
+    "rotulos": [
+      "municipios_com_queda_de_pelo_menos_10_tecnicos"
+    ],
+    "sql": "WITH tecnicos AS (\n    SELECT s14.CO_MUNICIPIO_6D,\n           s14.QT_TECNICOS_ENFERMAGEM AS tecnicos_2014,\n           s19.QT_TECNICOS_ENFERMAGEM AS tecnicos_2019\n    FROM socioeconomico s14\n    JOIN socioeconomico s19\n      ON s14.CO_MUNICIPIO_6D = s19.CO_MUNICIPIO_6D\n     AND s14.NU_ANO = 2014\n     AND s19.NU_ANO = 2019\n    JOIN municipios m\n      ON m.CO_MUNICIPIO_6D = s14.CO_MUNICIPIO_6D\n    WHERE m.SG_UF = 'PR'\n)\nSELECT COUNT(*) AS municipios_com_queda_de_pelo_menos_10_tecnicos\nFROM tecnicos\nWHERE tecnicos_2014 - tecnicos_2019 >= 10;",
+    "parametros": [],
+    "truncado": false
+  },
+  "opcoes": [],
+  "metricas": {
+    "modelo_ms": 3862.38,
+    "chamadas": 1,
+    "sql_ms": 9.35,
+    "total_ms": 3871.92,
+    "app_ms": 0.19
+  }
+}

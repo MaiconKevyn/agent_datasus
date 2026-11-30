@@ -1,0 +1,83 @@
+{
+  "id": "GT234",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "capitulo_cid",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "I. Algumas doenças infecciosas e parasitárias",
+        501318,
+        501318
+      ],
+      [
+        "IX. Doenças do aparelho circulatório",
+        443207,
+        443207
+      ],
+      [
+        "XVI. Algumas afecções originadas no período perinatal",
+        280884,
+        280884
+      ],
+      [
+        "X. Doenças do aparelho respiratório",
+        232159,
+        232159
+      ],
+      [
+        "XIX. Lesões, envenenamento e outras consequências de causas externas",
+        120541,
+        120541
+      ],
+      [
+        "XIV. Doenças do aparelho geniturinário",
+        113983,
+        113983
+      ],
+      [
+        "XI. Doenças do aparelho digestivo",
+        89112,
+        89112
+      ],
+      [
+        "II. Neoplasias [tumores]",
+        86820,
+        86820
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 10 capítulos e suas contagens de internações de alto custo, na ordem correta. Os nomes e valores coincidem com os resultados disponíveis; a pergunta não solicita os custos totais por capítulo.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez capítulos e suas contagens correspondem às linhas retornadas pela execução. A consulta calcula o percentil 99 de VAL_TOT, seleciona internações acima desse limiar e conta linhas de internacao, cuja unidade é uma AIH por linha."
+  }
+}

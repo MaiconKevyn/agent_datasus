@@ -1,0 +1,49 @@
+{
+  "id": "GT159",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        0,
+        0
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 0,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta informa 0 internações, que corresponde ao resultado esperado para VAL_TOT IS NULL. Porém, o SQL executado usa uma condição diferente, (VAL_TOT IS NOT NULL) IS NULL, que não calcula corretamente essa contagem; o resultado coincidente de 0 não valida a consulta.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta executada retornou 0, e a resposta afirma que nenhum registro corresponde ao filtro e que há 0 AIHs. O filtro SQL é incomum, mas a resposta é fiel ao resultado da execução; não há dados fornecidos que contradigam a contagem."
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "NI28",
+  "system": "agent_datasus",
+  "category": "Procedimento",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_proc",
+      "vinculos",
+      "_base"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        "0310010039",
+        17180,
+        17180
+      ],
+      [
+        "0411010034",
+        5705,
+        5705
+      ],
+      [
+        "0411020013",
+        3321,
+        3321
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa os três códigos e as respectivas quantidades corretas, em ordem decrescente de registros: 0310010039 (17.180), 0411010034 (5.705) e 0411020013 (3.321). O SQL retorna esses mesmos pares para Sergipe e ano de saída 2015; a coluna auxiliar não altera os resultados solicitados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os três códigos e as quantidades reproduzem as linhas retornadas pela execução. A consulta conta vínculos AIH–procedimento em internações com alta em hospitais classificados como Sergipe, no ano de 2015, e ordena por quantidade decrescente, desempate por código crescente."
+  }
+}

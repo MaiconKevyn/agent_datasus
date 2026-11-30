@@ -1,0 +1,66 @@
+{
+  "id": "GT168",
+  "original": {
+    "id": "GT168",
+    "difficulty": "medium",
+    "question": "Qual a distribuicao de internacoes por sexo?",
+    "query": "SELECT s.\"DESCRICAO\" AS sexo, COUNT(*) AS total_internacoes, ROUND(COUNT(*) * 100.0 / SUM(COUNT(*)) OVER (), 2) AS percentual FROM internacoes i JOIN sexo s ON i.\"SEXO\" = s.\"SEXO\" GROUP BY s.\"DESCRICAO\" ORDER BY total_internacoes DESC;",
+    "tables": [
+      "internacoes",
+      "sexo"
+    ],
+    "notes": "Tema: perfil demografico. Metrica: distribution_pct. Denominador/escopo: total de internacoes. Agrupa por descricao de sexo e calcula percentual sobre o total.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...(*) * 100.0 / SUM(COUNT(*)) OVER (), 2) AS percentual FROM internacoes i JOIN sexo s ON i.\"SEXO\" = s.\"SEXO\" GROUP BY...\n                                                                      ^",
+    "seconds": 0.001152499986346811,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual a distribuição de internações por sexo?",
+    "sql": "SELECT s.DESCRICAO AS sexo, COUNT(*) AS internacoes\nFROM internacao i\nJOIN sexo s ON i.SEXO = s.SEXO\nGROUP BY 1\nORDER BY internacoes DESC",
+    "category": "armadilha",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual a distribuição de internações por sexo, em número e percentual do total?",
+    "sql": "SELECT s.DESCRICAO AS sexo, COUNT(*) AS total_internacoes, ROUND(COUNT(*) * 100.0 / SUM(COUNT(*)) OVER (), 2) AS percentual FROM internacao i JOIN sexo s ON i.SEXO = s.SEXO GROUP BY s.DESCRICAO ORDER BY total_internacoes DESC;",
+    "reason": "A consulta candidata conta corretamente as internações por sexo: os códigos presentes no fato (1 e 3) correspondem a uma linha cada na dimensão, sem multiplicar internações. Porém, omite o percentual da distribuição, parte da intenção original; a consulta foi ajustada para incluí-lo.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Qual a distribuição de internações por sexo, em número e percentual do total?",
+      "reason": "A consulta conta internações por rótulo de sexo e calcula o percentual sobre o total. A junção preserva os valores presentes no fato: sexo 1 é masculino e sexo 3 é feminino."
+    }
+  },
+  "status": "Corrected",
+  "question": "Qual a distribuição de internações por sexo, em número e percentual do total?",
+  "sql": "SELECT s.DESCRICAO AS sexo, COUNT(*) AS total_internacoes, ROUND(COUNT(*) * 100.0 / SUM(COUNT(*)) OVER (), 2) AS percentual FROM internacao i JOIN sexo s ON i.SEXO = s.SEXO GROUP BY s.DESCRICAO ORDER BY total_internacoes DESC;",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "sexo",
+      "total_internacoes",
+      "percentual"
+    ],
+    "rows": [
+      [
+        "Feminino",
+        123759548,
+        58.43
+      ],
+      [
+        "Masculino",
+        88064947,
+        41.57
+      ]
+    ],
+    "truncated": false,
+    "seconds": 13.411385915998835
+  },
+  "difficulty": "medium",
+  "category": "armadilha"
+}

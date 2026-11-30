@@ -1,0 +1,83 @@
+{
+  "id": "GT066",
+  "system": "agent_datasus",
+  "category": "temporal",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano_entrada",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 18,
+    "rows": [
+      [
+        2008,
+        10847124,
+        10847124
+      ],
+      [
+        2009,
+        11114932,
+        11114932
+      ],
+      [
+        2010,
+        11348269,
+        11348269
+      ],
+      [
+        2011,
+        11267107,
+        11267107
+      ],
+      [
+        2012,
+        11103230,
+        11103230
+      ],
+      [
+        2013,
+        11179448,
+        11179448
+      ],
+      [
+        2014,
+        11353704,
+        11353704
+      ],
+      [
+        2015,
+        11325421,
+        11325421
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os totais de internações por ano de entrada para todos os anos disponíveis, de 2008 a 2025, e os valores correspondem aos resultados obtidos. A ordem crescente, em vez de decrescente, não altera os dados solicitados. O SQL calcula os totais por ano corretamente; a coluna auxiliar _base é redundante.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Todos os totais anuais apresentados correspondem aos resultados da execução para year(DT_INTER), e a unidade AIHs está indicada no contexto. A observação sobre a incompletude de 2025 poderia ser útil, mas sua ausência não torna o texto infiel."
+  }
+}

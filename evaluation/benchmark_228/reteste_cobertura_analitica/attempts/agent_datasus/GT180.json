@@ -1,0 +1,98 @@
+{
+  "state": "respondido",
+  "answer": "Mês de entrada (AAAA-MM): 2023-01 — Internações (AIHs): 1.059.726.\nMês de entrada (AAAA-MM): 2023-02 — Internações (AIHs): 978.941.\nMês de entrada (AAAA-MM): 2023-03 — Internações (AIHs): 1.172.498.\nMês de entrada (AAAA-MM): 2023-04 — Internações (AIHs): 1.082.939.\nMês de entrada (AAAA-MM): 2023-05 — Internações (AIHs): 1.185.252.\nMês de entrada (AAAA-MM): 2023-06 — Internações (AIHs): 1.117.054.\nMês de entrada (AAAA-MM): 2023-07 — Internações (AIHs): 1.120.308.\nMês de entrada (AAAA-MM): 2023-08 — Internações (AIHs): 1.167.290.\nMês de entrada (AAAA-MM): 2023-09 — Internações (AIHs): 1.089.849.\nMês de entrada (AAAA-MM): 2023-10 — Internações (AIHs): 1.125.844.\nMês de entrada (AAAA-MM): 2023-11 — Internações (AIHs): 1.089.637.\nMês de entrada (AAAA-MM): 2023-12 — Internações (AIHs): 1.042.184.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Ano de entrada = 2023"
+  ],
+  "sql": "SELECT strftime(i.DT_INTER, '%Y-%m') AS mes_entrada, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE year(i.DT_INTER) = ?\nGROUP BY 1\nORDER BY mes_entrada ASC NULLS LAST\nLIMIT 51",
+  "params": [
+    2023
+  ],
+  "rows": [
+    [
+      "2023-01",
+      1059726
+    ],
+    [
+      "2023-02",
+      978941
+    ],
+    [
+      "2023-03",
+      1172498
+    ],
+    [
+      "2023-04",
+      1082939
+    ],
+    [
+      "2023-05",
+      1185252
+    ],
+    [
+      "2023-06",
+      1117054
+    ],
+    [
+      "2023-07",
+      1120308
+    ],
+    [
+      "2023-08",
+      1167290
+    ],
+    [
+      "2023-09",
+      1089849
+    ],
+    [
+      "2023-10",
+      1125844
+    ],
+    [
+      "2023-11",
+      1089637
+    ],
+    [
+      "2023-12",
+      1042184
+    ]
+  ],
+  "columns": [
+    "mes_entrada",
+    "aihs"
+  ],
+  "sql_seconds": 0.22791999999999998,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.8393060410162434,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 4468,
+        "input_tokens_details": {
+          "cache_write_tokens": 39,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 39
+          },
+          "cached_tokens": 4426
+        },
+        "output_tokens": 201,
+        "output_tokens_details": {
+          "reasoning_tokens": 92
+        },
+        "total_tokens": 4669
+      }
+    }
+  ],
+  "wall_seconds": 4.150285749987233,
+  "system": "agent_datasus",
+  "id": "GT180",
+  "question": "Qual o total de internações por mês em 2023? Considere a data de internação (entrada)."
+}

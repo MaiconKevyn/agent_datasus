@@ -1,0 +1,110 @@
+{
+  "id": "GT113",
+  "original": {
+    "id": "GT113",
+    "difficulty": "hard",
+    "question": "Quais são os 10 municípios do RS com taxa de mortalidade acima da média estadual (considerando apenas municípios com mais de 500 internações)?",
+    "query": "WITH media_rs AS (\n    SELECT ROUND(SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 4) AS taxa_media\n    FROM internacoes i\n    JOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\"\n    WHERE mu.\"SG_UF\" = 'RS'\n), por_municipio AS (\n    SELECT mu.\"NO_MUNICIPIO\" AS nome,\n           COUNT(*) AS total_internacoes,\n           ROUND(SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS taxa_mortalidade\n    FROM internacoes i\n    JOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\"\n    WHERE mu.\"SG_UF\" = 'RS'\n    GROUP BY mu.\"NO_MUNICIPIO\"\n    HAVING COUNT(*) > 500\n)\nSELECT pm.nome, pm.total_internacoes, pm.taxa_mortalidade\nFROM por_municipio pm, media_rs mr\nWHERE pm.taxa_mortalidade > mr.taxa_media\nORDER BY pm.taxa_mortalidade DESC\nLIMIT 10;",
+    "tables": [
+      "internacoes",
+      "municipios"
+    ],
+    "notes": "HARD: two CTEs — one computes RS state-level average mortality (5.174%), second aggregates per municipality with HAVING > 500. Cross-join selects only municipalities above average. Output: 3 cols (nome, total_internacoes, taxa_mortalidade). Top: Santo Antônio das Missões 7.70%, Morro Redondo 7.43%, Rosário do Sul 7.41%.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 10:     FROM internacoes i\n                  ^",
+    "seconds": 0.0008340420317836106,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais são os 10 municípios do RS com taxa de mortalidade acima da média estadual (considerando apenas municípios com mais de 500 internações)?",
+    "sql": "WITH media_rs AS (\n    SELECT ROUND(SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 4) AS taxa_media\n    FROM internacao i\n    JOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\"\n    WHERE mu.\"SG_UF\" = 'RS'\n), por_municipio AS (\n    SELECT mu.\"NO_MUNICIPIO\" AS nome,\n           COUNT(*) AS total_internacoes,\n           ROUND(SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS taxa_mortalidade\n    FROM internacao i\n    JOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\"\n    WHERE mu.\"SG_UF\" = 'RS'\n    GROUP BY mu.\"NO_MUNICIPIO\"\n    HAVING COUNT(*) > 500\n)\nSELECT pm.nome, pm.total_internacoes, pm.taxa_mortalidade\nFROM por_municipio pm, media_rs mr\nWHERE pm.taxa_mortalidade > mr.taxa_media\nORDER BY pm.taxa_mortalidade DESC\nLIMIT 10",
+    "category": "agregacao_complexa",
+    "prior_reason": "'Municípios do RS' aceita residência ou local do atendimento."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais são os 10 municípios do RS com taxa de mortalidade acima da média estadual, considerando internações de pacientes residentes em cada município, apenas municípios com mais de 500 internações e todo o período disponível na base? A mortalidade corresponde a óbitos durante a internação.",
+    "sql": "WITH internacoes_rs AS (\n    SELECT i.N_AIH, i.MORTE, i.MUNIC_RES, mu.NO_MUNICIPIO\n    FROM internacao i\n    JOIN municipios mu ON i.MUNIC_RES = mu.CO_MUNICIPIO_6D\n    WHERE mu.SG_UF = 'RS'\n), media_rs AS (\n    SELECT SUM(CASE WHEN MORTE THEN 1 ELSE 0 END) * 100.0 / COUNT(*) AS taxa_media\n    FROM internacoes_rs\n), por_municipio AS (\n    SELECT MUNIC_RES, NO_MUNICIPIO AS nome,\n           COUNT(*) AS total_internacoes,\n           SUM(CASE WHEN MORTE THEN 1 ELSE 0 END) * 100.0 / COUNT(*) AS taxa_mortalidade\n    FROM internacoes_rs\n    GROUP BY MUNIC_RES, NO_MUNICIPIO\n    HAVING COUNT(*) > 500\n)\nSELECT pm.nome, pm.total_internacoes,\n       ROUND(pm.taxa_mortalidade, 2) AS taxa_mortalidade\nFROM por_municipio pm\nCROSS JOIN media_rs mr\nWHERE pm.taxa_mortalidade > mr.taxa_media\nORDER BY pm.taxa_mortalidade DESC\nLIMIT 10;",
+    "reason": "A consulta candidata usa MUNIC_RES, então mede municípios de residência, mas a pergunta não distinguia residência do local da internação; a redação foi esclarecida. A comparação original usava taxas arredondadas, o que poderia alterar quais municípios ficam acima da média; a consulta corrigida compara as taxas sem arredondamento e arredonda apenas o valor exibido. O agrupamento pelo código municipal evita combinar municípios distintos apenas por nome. A contagem é de AIHs, conforme a granularidade da tabela.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Quais são os 10 municípios do RS com taxa de mortalidade acima da média estadual, considerando internações de pacientes residentes em cada município, apenas municípios com mais de 500 internações e todo o período disponível na base? A mortalidade corresponde a óbitos durante a internação.",
+      "reason": "A consulta calcula a taxa estadual sobre as internações de residentes no RS e compara com a taxa de cada município, também agrupada pela residência do paciente. Conta internações por AIH, aplica corretamente o limite estrito de mais de 500 e considera óbito durante a internação. O limite de 10 não garante que existam 10 municípios acima da média: a execução retornou quatro, o que é compatível com a consulta."
+    }
+  },
+  "status": "Corrected",
+  "question": "Quais são os 10 municípios do RS com taxa de mortalidade acima da média estadual, considerando internações de pacientes residentes em cada município, apenas municípios com mais de 500 internações e todo o período disponível na base? A mortalidade corresponde a óbitos durante a internação.",
+  "sql": "WITH internacoes_rs AS (\n    SELECT i.N_AIH, i.MORTE, i.MUNIC_RES, mu.NO_MUNICIPIO\n    FROM internacao i\n    JOIN municipios mu ON i.MUNIC_RES = mu.CO_MUNICIPIO_6D\n    WHERE mu.SG_UF = 'RS'\n), media_rs AS (\n    SELECT SUM(CASE WHEN MORTE THEN 1 ELSE 0 END) * 100.0 / COUNT(*) AS taxa_media\n    FROM internacoes_rs\n), por_municipio AS (\n    SELECT MUNIC_RES, NO_MUNICIPIO AS nome,\n           COUNT(*) AS total_internacoes,\n           SUM(CASE WHEN MORTE THEN 1 ELSE 0 END) * 100.0 / COUNT(*) AS taxa_mortalidade\n    FROM internacoes_rs\n    GROUP BY MUNIC_RES, NO_MUNICIPIO\n    HAVING COUNT(*) > 500\n)\nSELECT pm.nome, pm.total_internacoes,\n       ROUND(pm.taxa_mortalidade, 2) AS taxa_mortalidade\nFROM por_municipio pm\nCROSS JOIN media_rs mr\nWHERE pm.taxa_mortalidade > mr.taxa_media\nORDER BY pm.taxa_mortalidade DESC\nLIMIT 10;",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "nome",
+      "total_internacoes",
+      "taxa_mortalidade"
+    ],
+    "rows": [
+      [
+        "Pinheiro Machado",
+        12580,
+        7.73
+      ],
+      [
+        "Pirapó",
+        2972,
+        7.64
+      ],
+      [
+        "Santo Antônio das Missões",
+        10637,
+        7.56
+      ],
+      [
+        "Morro Redondo",
+        6100,
+        7.56
+      ],
+      [
+        "Uruguaiana",
+        118716,
+        7.33
+      ],
+      [
+        "Rosário do Sul",
+        53202,
+        7.27
+      ],
+      [
+        "Bagé",
+        136302,
+        7.22
+      ],
+      [
+        "Bozano",
+        2322,
+        7.15
+      ],
+      [
+        "Dezesseis de Novembro",
+        3656,
+        7.03
+      ],
+      [
+        "Eugênio de Castro",
+        2986,
+        6.93
+      ]
+    ],
+    "truncated": false,
+    "seconds": 15.937277709017508
+  },
+  "difficulty": "hard",
+  "category": "agregacao_complexa",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta final preserva o pedido original e esclarece adequadamente a unidade geográfica (residência), o critério de mortalidade (óbito durante a internação), o limite estrito de mais de 500 internações e o período. O SQL é semanticamente coerente: conta internações, calcula a taxa estadual como óbitos sobre todas as internações de residentes no RS e compara cada município com essa taxa agregada; o agrupamento por código evita fundir municípios homônimos. O JOIN com municipios não tem perda de cobertura conhecida para o RS, e não há junções que dupliquem internações. A consulta abrange 2008–2025, como pedido; deve-se apenas interpretar com cautela que o fim de 2025 está incompleto."
+  }
+}

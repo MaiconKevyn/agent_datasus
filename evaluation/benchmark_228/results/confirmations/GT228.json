@@ -1,0 +1,133 @@
+{
+  "id": "GT228",
+  "original": {
+    "id": "GT228",
+    "difficulty": "hard",
+    "question": "Quantas internacoes ocorreram com estado de residencia diferente do estado do hospital por ano?",
+    "query": "WITH base AS (SELECT EXTRACT(YEAR FROM i.\"DT_INTER\") AS ano, mr.\"SG_UF\" AS uf_residencia, mh.\"SG_UF\" AS uf_hospital FROM internacoes i LEFT JOIN municipios mr ON i.\"MUNIC_RES\" = mr.\"CO_MUNICIPIO_6D\" JOIN hospital h ON i.\"CNES\" = h.\"CNES\" JOIN municipios mh ON h.\"MUNIC_MOV\" = mh.\"CO_MUNICIPIO_6D\" WHERE i.\"DT_INTER\" IS NOT NULL AND regexp_full_match(mr.\"SG_UF\", '^[A-Z]{2}$') AND regexp_full_match(mh.\"SG_UF\", '^[A-Z]{2}$')) SELECT ano, COUNT(*) AS internacoes_estado_diferente FROM base WHERE uf_residencia <> uf_hospital GROUP BY ano ORDER BY ano;",
+    "tables": [
+      "internacoes",
+      "municipios",
+      "hospital"
+    ],
+    "notes": "Tema: territorio. Metrica: cross_state_flow_time_series. Denominador/escopo: internacoes com UF residencia e UF hospital validas. Compara UF de residencia com UF do hospital por ano.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ..., mr.\"SG_UF\" AS uf_residencia, mh.\"SG_UF\" AS uf_hospital FROM internacoes i LEFT JOIN municipios mr ON i.\"MUNIC_RES\" ...\n                                                                         ^",
+    "seconds": 0.0007201670086942613,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantas internacoes ocorreram com estado de residencia diferente do estado do hospital por ano?",
+    "sql": "SELECT year(i.DT_SAIDA) AS ano, COUNT(*) AS internacoes FROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nJOIN municipios mh ON mh.CO_MUNICIPIO_6D = CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END\nWHERE mr.SG_UF <> mh.SG_UF GROUP BY 1 ORDER BY 1",
+    "category": "hospital",
+    "prior_reason": "hospital dá a UF do atendimento. DF corrigido nos dois lados."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quantas internações tiveram a UF de residência do paciente diferente da UF do hospital, agrupadas pelo ano de internação?",
+    "sql": "SELECT year(i.DT_INTER) AS ano, COUNT(*) AS internacoes\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nJOIN municipios mh ON mh.CO_MUNICIPIO_6D = CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END\nWHERE mr.SG_UF <> mh.SG_UF\nGROUP BY 1\nORDER BY 1",
+    "reason": "A consulta candidata conta por ano de alta (DT_SAIDA), mas a consulta original define o ano pela data de internação (DT_INTER); a pergunta foi esclarecida para preservar essa intenção. O tratamento dos códigos 5300xx do DF como Brasília permite comparar as UFs sem perder esses registros nas junções.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Quantas internações tiveram a UF de residência do paciente diferente da UF do hospital, agrupadas pelo ano de internação?",
+      "reason": "A consulta conta internações por ano de entrada e compara a UF de residência com a UF do estabelecimento hospitalar. O vínculo com CNES é completo, e o tratamento dos códigos de regiões administrativas do DF os associa ao município de Brasília, preservando a comparação no nível da UF."
+    }
+  },
+  "status": "Ambiguous",
+  "question": "Quantas internações tiveram a UF de residência do paciente diferente da UF do hospital, agrupadas pelo ano de internação?",
+  "sql": "SELECT year(i.DT_INTER) AS ano, COUNT(*) AS internacoes\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nJOIN municipios mh ON mh.CO_MUNICIPIO_6D = CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END\nWHERE mr.SG_UF <> mh.SG_UF\nGROUP BY 1\nORDER BY 1",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "ano",
+      "internacoes"
+    ],
+    "rows": [
+      [
+        2008,
+        129207
+      ],
+      [
+        2009,
+        125258
+      ],
+      [
+        2010,
+        118910
+      ],
+      [
+        2011,
+        117232
+      ],
+      [
+        2012,
+        126054
+      ],
+      [
+        2013,
+        135053
+      ],
+      [
+        2014,
+        136588
+      ],
+      [
+        2015,
+        135368
+      ],
+      [
+        2016,
+        155101
+      ],
+      [
+        2017,
+        165272
+      ],
+      [
+        2018,
+        175350
+      ],
+      [
+        2019,
+        181913
+      ],
+      [
+        2020,
+        158890
+      ],
+      [
+        2021,
+        158108
+      ],
+      [
+        2022,
+        156622
+      ],
+      [
+        2023,
+        164779
+      ],
+      [
+        2024,
+        177437
+      ],
+      [
+        2025,
+        173507
+      ]
+    ],
+    "truncated": false,
+    "seconds": 76.77379925001878
+  },
+  "difficulty": "hard",
+  "category": "hospital",
+  "confirmation": {
+    "ok": false,
+    "status": "Ambiguous",
+    "reason": "A comparação das UFs é adequada: o join por CNES identifica o hospital, e o mapeamento das regiões administrativas do DF para Brasília evita perder esses registros na junção municipal. Porém, a pergunta original não especifica se o ano deve ser o da entrada (DT_INTER) ou o da alta (DT_SAIDA); o SIHRD9 recomenda DT_SAIDA como competência, salvo pedido explícito pela data de entrada. A reformulação como “ano de internação” não esclarece isso de modo inequívoco, e os totais anuais podem mudar conforme o critério. Além disso, o ano de 2025 está incompleto, o que deve ser sinalizado se seus resultados forem apresentados."
+  }
+}

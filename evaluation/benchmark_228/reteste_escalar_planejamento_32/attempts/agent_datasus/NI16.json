@@ -1,0 +1,160 @@
+{
+  "state": "respondido",
+  "answer": "UF do hospital: AC — Percentual do total de AIHs no recorte (%): 0,01 (26 AIHs).\nUF do hospital: AL — Percentual do total de AIHs no recorte (%): 0,01 (32 AIHs).\nUF do hospital: AM — Percentual do total de AIHs no recorte (%): 0,00 (16 AIHs).\nUF do hospital: AP — Percentual do total de AIHs no recorte (%): 0,00 (2 AIHs).\nUF do hospital: BA — Percentual do total de AIHs no recorte (%): 0,05 (172 AIHs).\nUF do hospital: CE — Percentual do total de AIHs no recorte (%): 0,01 (49 AIHs).\nUF do hospital: DF — Percentual do total de AIHs no recorte (%): 12,14 (42.377 AIHs).\nUF do hospital: ES — Percentual do total de AIHs no recorte (%): 0,00 (12 AIHs).\nUF do hospital: GO — Percentual do total de AIHs no recorte (%): 86,53 (302.052 AIHs).\nUF do hospital: MA — Percentual do total de AIHs no recorte (%): 0,17 (604 AIHs).\nUF do hospital: MG — Percentual do total de AIHs no recorte (%): 0,11 (397 AIHs).\nUF do hospital: MS — Percentual do total de AIHs no recorte (%): 0,02 (78 AIHs).\nUF do hospital: MT — Percentual do total de AIHs no recorte (%): 0,12 (419 AIHs).\nUF do hospital: PA — Percentual do total de AIHs no recorte (%): 0,04 (153 AIHs).\nUF do hospital: PB — Percentual do total de AIHs no recorte (%): 0,00 (13 AIHs).\nUF do hospital: PE — Percentual do total de AIHs no recorte (%): 0,02 (62 AIHs).\nUF do hospital: PI — Percentual do total de AIHs no recorte (%): 0,04 (130 AIHs).\nUF do hospital: PR — Percentual do total de AIHs no recorte (%): 0,02 (61 AIHs).\nUF do hospital: RJ — Percentual do total de AIHs no recorte (%): 0,01 (52 AIHs).\nUF do hospital: RN — Percentual do total de AIHs no recorte (%): 0,01 (32 AIHs).\nUF do hospital: RO — Percentual do total de AIHs no recorte (%): 0,01 (36 AIHs).\nUF do hospital: RR — Percentual do total de AIHs no recorte (%): 0,00 (2 AIHs).\nUF do hospital: RS — Percentual do total de AIHs no recorte (%): 0,00 (11 AIHs).\nUF do hospital: SC — Percentual do total de AIHs no recorte (%): 0,00 (12 AIHs).\nUF do hospital: SE — Percentual do total de AIHs no recorte (%): 0,00 (5 AIHs).\nUF do hospital: SP — Percentual do total de AIHs no recorte (%): 0,56 (1.971 AIHs).\nUF do hospital: TO — Percentual do total de AIHs no recorte (%): 0,09 (311 AIHs).",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (saida): 2008–2025.",
+    "UF de residência = GO",
+    "Ano de saída = 2020"
+  ],
+  "sql": "SELECT mh.SG_UF AS uf_hosp, 100.0 * count(*) / nullif(sum(count(*)) over (), 0) AS percentual_aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nLEFT JOIN hospital h ON h.CNES = i.CNES\nLEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END\nWHERE lower(strip_accents(mr.SG_UF)) = lower(strip_accents(?)) AND year(i.DT_SAIDA) = ?\nGROUP BY 1\nORDER BY uf_hosp ASC NULLS LAST\nLIMIT 30001",
+  "params": [
+    "GO",
+    2020
+  ],
+  "rows": [
+    [
+      "AC",
+      0.00744800006875077
+    ],
+    [
+      "AL",
+      0.009166769315385563
+    ],
+    [
+      "AM",
+      0.0045833846576927816
+    ],
+    [
+      "AP",
+      0.0005729230822115977
+    ],
+    [
+      "BA",
+      0.0492713850701974
+    ],
+    [
+      "CE",
+      0.014036615514184144
+    ],
+    [
+      "DF",
+      12.139380727440438
+    ],
+    [
+      "ES",
+      0.003437538493269586
+    ],
+    [
+      "GO",
+      86.52628141408876
+    ],
+    [
+      "MA",
+      0.1730227708279025
+    ],
+    [
+      "MG",
+      0.11372523181900214
+    ],
+    [
+      "MS",
+      0.02234400020625231
+    ],
+    [
+      "MT",
+      0.12002738572332972
+    ],
+    [
+      "PA",
+      0.043828615789187224
+    ],
+    [
+      "PB",
+      0.003724000034375385
+    ],
+    [
+      "PE",
+      0.017760615548559528
+    ],
+    [
+      "PI",
+      0.03724000034375385
+    ],
+    [
+      "PR",
+      0.01747415400745373
+    ],
+    [
+      "RJ",
+      0.01489600013750154
+    ],
+    [
+      "RN",
+      0.009166769315385563
+    ],
+    [
+      "RO",
+      0.010312615479808758
+    ],
+    [
+      "RR",
+      0.0005729230822115977
+    ],
+    [
+      "RS",
+      0.003151076952163787
+    ],
+    [
+      "SC",
+      0.003437538493269586
+    ],
+    [
+      "SE",
+      0.0014323077055289942
+    ],
+    [
+      "SP",
+      0.5646156975195296
+    ],
+    [
+      "TO",
+      0.08908953928390344
+    ]
+  ],
+  "columns": [
+    "uf_hosp",
+    "percentual_aihs"
+  ],
+  "sql_seconds": 0.16335,
+  "executed": true,
+  "kind": "answered",
+  "latency": 9.343396374955773,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8227,
+        "input_tokens_details": {
+          "cache_write_tokens": 47,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 47
+          },
+          "cached_tokens": 8177
+        },
+        "output_tokens": 602,
+        "output_tokens_details": {
+          "reasoning_tokens": 466
+        },
+        "total_tokens": 8829
+      }
+    }
+  ],
+  "wall_seconds": 10.593974458053708,
+  "system": "agent_datasus",
+  "id": "NI16",
+  "question": "Entre as altas de 2020 de residentes de Goiás, qual percentual foi atendido em hospital do Distrito Federal? Considere todas as regiões administrativas do DF."
+}

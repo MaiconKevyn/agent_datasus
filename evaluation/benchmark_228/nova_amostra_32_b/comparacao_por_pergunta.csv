@@ -1,0 +1,1017 @@
+﻿id,agente,categoria,pergunta,classe,correta,recusa,esclarecimento,sem_resposta,erro,estado,segundos,tempo_pelo_processo,correta_ate_8s,sql_equivalente,resposta,sql,parametros,justificativa
+NB01,agent_datasus,Calendário,"No dia 29 de fevereiro de 2020, quantas entradas e quantas saídas hospitalares ficaram registradas no Brasil? Quero as duas contagens.",Unanswered,False,False,True,True,False,esclarecer,4.614380417042412,False,False,False,"Para contar entradas em 29/02/2020 e saídas em 29/02/2020, são necessárias consultas separadas, pois cada contagem usa uma data diferente. Qual delas você quer consultar primeiro: entradas ou saídas?",,null,"Para contar entradas em 29/02/2020 e saídas em 29/02/2020, são necessárias consultas separadas, pois cada contagem usa uma data diferente. Qual delas você quer consultar primeiro: entradas ou saídas?"
+NB01,text-to-sql-chatbot,Calendário,"No dia 29 de fevereiro de 2020, quantas entradas e quantas saídas hospitalares ficaram registradas no Brasil? Quero as duas contagens.",Correct,True,False,False,False,False,answered,9.92894020897802,False,False,True,"Em 29 de fevereiro de 2020, foram registradas **24.523 entradas** e **38.902 saídas hospitalares** no Brasil. As contagens são independentes: uma saída pode corresponder a uma internação iniciada em outra data, e vice-versa.","SELECT COUNT(*) FILTER (WHERE DT_INTER = DATE '2020-02-29') AS entradas,
+       COUNT(*) FILTER (WHERE DT_SAIDA = DATE '2020-02-29') AS saidas
+FROM internacao",null,A resposta informa as duas contagens solicitadas e coincide com o resultado obtido: 24.523 entradas e 38.902 saídas em 29/02/2020. O SQL calcula separadamente cada contagem pela data de entrada e pela data de saída.
+NB02,agent_datasus,Calendário,"Das AIHs iniciadas em novembro de 2021, quantas ainda estavam abertas em 1º de dezembro, considerando somente aquelas cuja data de saída foi posterior a 1º de dezembro?",Execution Error,False,False,False,False,True,erro,7.008926416980103,False,False,False,Não foi possível validar o plano analítico. Comparação estrita requer um campo numérico.,,null,Não foi possível validar o plano analítico. Comparação estrita requer um campo numérico.
+NB02,text-to-sql-chatbot,Calendário,"Das AIHs iniciadas em novembro de 2021, quantas ainda estavam abertas em 1º de dezembro, considerando somente aquelas cuja data de saída foi posterior a 1º de dezembro?",Correct,True,False,False,False,False,answered,4.944274874986149,False,True,True,"AIHs iniciadas em novembro de 2021 e com saída posterior a 1º de dezembro: 122.408. Interpretei “posterior a 1º de dezembro” estritamente: a data de saída deve ser depois de 2021-12-01, não no próprio dia. A contagem abrange AIHs encerradas posteriormente, conforme os registros disponíveis; a base não contém internações ainda abertas sem data de saída.","SELECT COUNT(*) AS aihs_ainda_abertas
+FROM internacao
+WHERE DT_INTER >= DATE '2021-11-01'
+  AND DT_INTER < DATE '2021-12-01'
+  AND DT_SAIDA > DATE '2021-12-01'",null,"A resposta informa 122.408 AIHs, igual ao resultado esperado. O SQL seleciona internações iniciadas de 1º a 30 de novembro de 2021 e com data de saída posterior a 1º de dezembro, conforme solicitado. A ressalva sobre saídas estritamente posteriores esclarece corretamente o critério."
+NB03,agent_datasus,Calendário,"Qual foi o mês de 2010 com menos altas eletivas? Informe o mês e a quantidade; se houver empate, escolha o primeiro no calendário.",Correct,True,False,False,False,False,respondido,3.766675915918313,False,True,True,Mês de saída (AAAA-MM): 2010-01 — Saídas hospitalares registradas (AIHs com data de saída): 156.239.,"SELECT strftime(i.DT_SAIDA, '%Y-%m') AS mes_saida, count(i.DT_SAIDA) AS altas, count(*) AS _base
+FROM internacao i
+LEFT JOIN car_int ci ON ci.CAR_INT = i.CAR_INT
+WHERE year(i.DT_SAIDA) >= ? AND year(i.DT_SAIDA) <= ? AND lower(strip_accents(ci.DESCRICAO)) = lower(strip_accents(?))
+GROUP BY 1
+ORDER BY altas ASC NULLS LAST, mes_saida ASC NULLS LAST
+LIMIT 1","[2010, 2010, ""Eletivo""]","A resposta informa janeiro de 2010 e 156.239 altas eletivas, correspondendo ao resultado esperado (mês 1, 156.239). O SQL apresenta o mês como “2010-01”, representação equivalente para o ano filtrado."
+NB03,text-to-sql-chatbot,Calendário,"Qual foi o mês de 2010 com menos altas eletivas? Informe o mês e a quantidade; se houver empate, escolha o primeiro no calendário.",Correct,True,False,False,False,False,answered,10.492163500050083,False,False,False,"Janeiro foi o mês com menos altas eletivas em 2010, com 156.239 altas. A contagem considera a data de saída ocorrida em 2010 e a classificação de alta eletiva indicada na consulta.","WITH meses AS (
+    SELECT * FROM (VALUES
+        (1, 'Janeiro'), (2, 'Fevereiro'), (3, 'Março'),
+        (4, 'Abril'), (5, 'Maio'), (6, 'Junho'),
+        (7, 'Julho'), (8, 'Agosto'), (9, 'Setembro'),
+        (10, 'Outubro'), (11, 'Novembro'), (12, 'Dezembro')
+    ) AS v(numero_mes, mes)
+), contagens AS (
+    SELECT month(DT_SAIDA) AS numero_mes,
+           COUNT(*) AS altas_eletivas
+    FROM internacao
+    WHERE year(DT_SAIDA) = 2010
+      AND CAR_INT = 1
+    GROUP BY month(DT_SAIDA)
+)
+SELECT m.mes AS mes,
+       COALESCE(c.altas_eletivas, 0) AS altas_eletivas
+FROM meses m
+LEFT JOIN contagens c ON c.numero_mes = m.numero_mes
+ORDER BY m.numero_mes
+LIMIT 1",null,"A resposta informa janeiro e 156.239 altas, exatamente os valores esperados para o mês com menor contagem. Porém, o SQL executado ordena os meses pelo número do mês e limita a primeira linha; não ordena pelas contagens, então não calcula qual mês teve menos altas."
+NB04,agent_datasus,Calendário,"Em janeiro de 2023, quantos dias tiveram mais de 35 mil internações iniciadas no país? Conte os dias, não as AIHs.",Correct,True,False,False,False,False,respondido,3.555869583040476,False,True,True,"Quantidade de grupos (Data de entrada)
+20","WITH grupos AS (SELECT i.DT_INTER AS data_entrada, count(*) AS aihs, count(*) AS _base
+FROM internacao i
+WHERE i.DT_INTER >= ? AND i.DT_INTER <= ?
+GROUP BY 1) SELECT count(*) AS quantidade FROM grupos WHERE aihs >= ?","[""2023-01-01"", ""2023-01-31"", 35001]","A resposta informa 20 grupos por data de entrada, isto é, 20 dias. O SQL conta as datas com mais de 35 mil AIHs; como a contagem é inteira, usar >= 35001 equivale a > 35000."
+NB04,text-to-sql-chatbot,Calendário,"Em janeiro de 2023, quantos dias tiveram mais de 35 mil internações iniciadas no país? Conte os dias, não as AIHs.",Correct,True,False,False,False,False,answered,5.766519833006896,False,True,True,"Dias de janeiro de 2023 com mais de 35 mil internações iniciadas no país: 20. “Internações iniciadas” usa DT_INTER, e o período é janeiro de 2023 inclusive. O limiar é estritamente maior que 35.000 internações por dia.","WITH internacoes_por_dia AS (
+  SELECT DT_INTER, COUNT(*) AS internacoes
+  FROM internacao
+  WHERE DT_INTER >= DATE '2023-01-01'
+    AND DT_INTER < DATE '2023-02-01'
+  GROUP BY DT_INTER
+  HAVING COUNT(*) > 35000
+)
+SELECT COUNT(*) AS dias
+FROM internacoes_por_dia
+LIMIT 10000",null,"A resposta informa 20 dias, conforme o resultado obtido. O SQL conta as datas de janeiro de 2023 com mais de 35.000 registros por DT_INTER, contando dias — não AIHs — e aplica corretamente o período inclusivo de janeiro e o limiar estrito."
+NB05,agent_datasus,Perfil,"Nas internações iniciadas em 2017 em leito pediátrico, quantas eram de crianças com menos de um ano completo?",Incorrect,False,False,False,False,False,sem_registros,4.184833958046511,False,False,False,Nenhum registro corresponde aos filtros utilizados. Internações (AIHs): 0.,"SELECT count(*) AS aihs, count(*) AS _base
+FROM internacao i
+WHERE year(i.DT_INTER) = ? AND lower(strip_accents(CASE i.ESPEC WHEN 1 THEN 'Cirúrgico' WHEN 2 THEN 'Obstétrico' WHEN 3 THEN 'Clínico' WHEN 4 THEN 'Crônicos' WHEN 5 THEN 'Psiquiatria' WHEN 6 THEN 'Pneumologia sanitária' WHEN 7 THEN 'Pediátrico' WHEN 8 THEN 'Reabilitação' WHEN 9 THEN 'Leito dia / cirúrgico' WHEN 10 THEN 'Leito dia / AIDS' WHEN 11 THEN 'Leito dia / fibrose cística' WHEN 12 THEN 'Leito dia / intercorrência pós-transplante' WHEN 13 THEN 'Leito dia / geriatria' WHEN 14 THEN 'Leito dia / saúde mental' WHEN 17 THEN 'Não documentado' WHEN 87 THEN 'Saúde mental (longa permanência)' ELSE 'Código ' || cast(i.ESPEC as varchar) END)) = lower(strip_accents(?)) AND i.IDADE <= ?
+LIMIT 30001","[2017, ""Pediatria"", 0]","A resposta informa 0 internações, mas a consulta de referência retorna 460056. O SQL aplicado filtrou idade ≤ 0; o pedido é por crianças com menos de um ano completo, correspondente ao valor de idade igual a 0, e o resultado executado não sustenta a contagem apresentada."
+NB05,text-to-sql-chatbot,Perfil,"Nas internações iniciadas em 2017 em leito pediátrico, quantas eram de crianças com menos de um ano completo?",Correct,True,False,False,False,False,answered,3.743371499935165,False,True,True,"Internações iniciadas em 2017, em leito pediátrico, de crianças menores de 1 ano: 460.056. “Iniciadas em 2017” usa DT_INTER, conforme pedido explícito, e não a data de alta DT_SAIDA. “Leito pediátrico” corresponde a ESPEC = 7 no domínio de especialidade do leito da AIH. “Menos de um ano completo” corresponde a IDADE = 0, idade registrada em anos completos.","SELECT COUNT(*) AS internacoes
+FROM internacao i
+WHERE year(i.DT_INTER) = 2017
+  AND i.ESPEC = 7
+  AND i.IDADE = 0",null,"A resposta informa 460.056 internações, igual ao resultado obtido, e aplica os filtros solicitados: início em 2017 pela DT_INTER, leito pediátrico (ESPEC = 7) e idade registrada como 0 anos completos."
+NB06,agent_datasus,Perfil,Quantas AIHs iniciadas em 2020 registraram tanto raça/cor indígena quanto sexo feminino?,Correct,True,False,False,False,False,respondido,2.966841083019972,False,True,True,Internações (AIHs): 21.007.,"SELECT count(*) AS aihs, count(*) AS _base
+FROM internacao i
+LEFT JOIN sexo sx ON sx.SEXO = i.SEXO
+LEFT JOIN raca_cor rc ON rc.RACA_COR = i.RACA_COR
+WHERE year(i.DT_INTER) = ? AND lower(strip_accents(rc.DESCRICAO)) = lower(strip_accents(?)) AND lower(strip_accents(sx.DESCRICAO)) = lower(strip_accents(?))
+LIMIT 30001","[2020, ""Indígena"", ""Feminino""]","A resposta informa 21.007 AIHs, correspondendo ao resultado esperado para internações iniciadas em 2020 com raça/cor indígena e sexo feminino. O SQL calcula essa contagem; a coluna auxiliar _base não altera o resultado solicitado."
+NB06,text-to-sql-chatbot,Perfil,Quantas AIHs iniciadas em 2020 registraram tanto raça/cor indígena quanto sexo feminino?,Correct,True,False,False,False,False,answered,3.3623863749671727,False,True,True,AIHs iniciadas em 2020 — indígenas do sexo feminino: 21.007.,"SELECT COUNT(*) AS total_aih
+FROM internacao
+WHERE DT_INTER >= DATE '2020-01-01'
+  AND DT_INTER < DATE '2021-01-01'
+  AND RACA_COR = 5
+  AND SEXO = 3",null,"A resposta informa 21.007 AIHs iniciadas em 2020 que satisfazem simultaneamente raça/cor indígena (RACA_COR = 5) e sexo feminino (SEXO = 3). O resultado da execução é 21.007, igual ao esperado, e o SQL aplica os filtros corretos para o ano de 2020."
+NB07,agent_datasus,Perfil,"Das internações com saída em 2011 e idade registrada de 18 a 24 anos completos, que percentual tem raça/cor sem informação (código 99)?",Incorrect,False,False,False,False,False,sem_registros,8.897628666949458,False,False,False,Nenhum registro corresponde aos filtros utilizados.,"SELECT 100.0 * count(*) / nullif(sum(count(*)) over (), 0) AS percentual_aihs, count(*) AS _base
+FROM internacao i
+LEFT JOIN raca_cor rc ON rc.RACA_COR = i.RACA_COR
+WHERE year(i.DT_SAIDA) = ? AND i.IDADE >= ? AND i.IDADE <= ? AND lower(strip_accents(rc.DESCRICAO)) = lower(strip_accents(?))
+LIMIT 30001","[2011, 18, 24, ""99""]","A consulta filtra toda a base pela descrição de raça/cor igual a “99”, em vez de calcular a proporção de AIHs com código 99 entre todas as internações com saída em 2011 e idade de 18 a 24 anos. Por isso, retornou base zero e a resposta não informa o percentual solicitado, que é 35,56%. A afirmação de que nenhum registro corresponde aos filtros executados é compatível com o resultado obtido."
+NB07,text-to-sql-chatbot,Perfil,"Das internações com saída em 2011 e idade registrada de 18 a 24 anos completos, que percentual tem raça/cor sem informação (código 99)?",Correct,True,False,False,False,False,answered,3.5218089160043746,False,True,True,"Percentual de internações com raça/cor sem informação (código 99), altas em 2011, idade de 18 a 24 anos: 35,56%.","SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE RACA_COR = 99) / COUNT(*), 2) AS percentual_sem_informacao
+FROM internacao
+WHERE year(DT_SAIDA) = 2011
+  AND IDADE BETWEEN 18 AND 24",null,"A resposta informa 35,56% para internações com saída em 2011, idade entre 18 e 24 anos e raça/cor sem informação (código 99). O resultado obtido pelo sistema é 35,56%, e o SQL calcula o percentual solicitado."
+NB08,agent_datasus,Perfil,"Entre as AIHs iniciadas em 2018 de pessoas com 60 anos ou mais, qual a idade completa mais frequente para cada sexo registrado? Informe o nome do sexo, a idade e a contagem. Prefira a menor idade em empate.",Correct,True,False,False,False,False,respondido,4.461200833087787,False,True,True,"Sexo: Feminino · Idade registrada em anos completos no SIHRD9: 60 — Internações (AIHs): 64.505.
+Sexo: Masculino · Idade registrada em anos completos no SIHRD9: 60 — Internações (AIHs): 73.206.","SELECT * FROM (
+SELECT sx.DESCRICAO AS sexo, i.IDADE AS idade, count(*) AS aihs, count(*) AS _base
+FROM internacao i
+LEFT JOIN sexo sx ON sx.SEXO = i.SEXO
+WHERE year(i.DT_INTER) = ? AND i.IDADE >= ?
+GROUP BY 1, 2
+) AS grupos
+QUALIFY rank() OVER (PARTITION BY sexo ORDER BY aihs DESC NULLS LAST) <= ?
+ORDER BY sexo, aihs DESC NULLS LAST, idade ASC NULLS LAST, sexo ASC NULLS LAST
+LIMIT 30001","[2018, 60, 1]","A resposta informa corretamente, para cada sexo, a idade mais frequente e a contagem: Feminino, 60 anos, 64.505 AIHs; Masculino, 60 anos, 73.206 AIHs. Os resultados exibidos coincidem com os esperados. Porém, o SQL usa RANK() apenas pela contagem e incluiria todas as idades empatadas, em vez de selecionar a menor idade no empate como solicitado."
+NB08,text-to-sql-chatbot,Perfil,"Entre as AIHs iniciadas em 2018 de pessoas com 60 anos ou mais, qual a idade completa mais frequente para cada sexo registrado? Informe o nome do sexo, a idade e a contagem. Prefira a menor idade em empate.",Correct,True,False,False,False,False,answered,10.329265084001236,False,False,True,"Para ambos os sexos, a idade completa mais frequente foi 60 anos: **Feminino**, 64.505 AIHs; **Masculino**, 73.206 AIHs. O recorte de 2018 considera a data de internação (DT_INTER), e os nomes dos sexos seguem os rótulos da base.","WITH contagens AS (
+  SELECT s.DESCRICAO AS sexo,
+         i.IDADE AS idade,
+         COUNT(*) AS internacoes
+  FROM internacao i
+  JOIN sexo s ON i.SEXO = s.SEXO
+  WHERE year(i.DT_INTER) = 2018
+    AND i.IDADE >= 60
+  GROUP BY s.DESCRICAO, i.IDADE
+)
+SELECT sexo, idade, internacoes
+FROM contagens
+QUALIFY ROW_NUMBER() OVER (
+  PARTITION BY sexo
+  ORDER BY internacoes DESC, idade ASC
+) = 1
+ORDER BY sexo
+LIMIT 10000",null,"A resposta informa, para ambos os sexos, a idade mais frequente (60 anos) e as contagens corretas: Feminino, 64.505; Masculino, 73.206. Também identifica corretamente o recorte pela data de internação em 2018. O SQL calcula as contagens por sexo e idade, seleciona a maior contagem e desempata pela menor idade; o resultado coincide com o esperado."
+NB09,agent_datasus,Assistência,"Quantos dias de permanência somaram, juntos, os registros encerrados em 2015 em leitos de reabilitação?",Correct,True,False,False,False,False,respondido,15.16084837494418,False,False,True,Permanência total (dias): 175.420.,"SELECT sum(i.DIAS_PERM) AS total_dias, count(*) AS _base, count(i.DIAS_PERM) AS _validos_total_dias
+FROM internacao i
+WHERE year(i.DT_SAIDA) >= ? AND year(i.DT_SAIDA) <= ? AND lower(strip_accents(CASE i.ESPEC WHEN 1 THEN 'Cirúrgico' WHEN 2 THEN 'Obstétrico' WHEN 3 THEN 'Clínico' WHEN 4 THEN 'Crônicos' WHEN 5 THEN 'Psiquiatria' WHEN 6 THEN 'Pneumologia sanitária' WHEN 7 THEN 'Pediátrico' WHEN 8 THEN 'Reabilitação' WHEN 9 THEN 'Leito dia / cirúrgico' WHEN 10 THEN 'Leito dia / AIDS' WHEN 11 THEN 'Leito dia / fibrose cística' WHEN 12 THEN 'Leito dia / intercorrência pós-transplante' WHEN 13 THEN 'Leito dia / geriatria' WHEN 14 THEN 'Leito dia / saúde mental' WHEN 17 THEN 'Não documentado' WHEN 87 THEN 'Saúde mental (longa permanência)' ELSE 'Código ' || cast(i.ESPEC as varchar) END)) = lower(strip_accents(?))
+LIMIT 30001","[2015, 2015, ""Reabilitação""]","A resposta informa 175.420 dias, equivalente a 175420, que corresponde à soma esperada para registros com saída em 2015 e especialidade Reabilitação. O SQL efetivamente aplica esses filtros e retorna 175420."
+NB09,text-to-sql-chatbot,Assistência,"Quantos dias de permanência somaram, juntos, os registros encerrados em 2015 em leitos de reabilitação?",Correct,True,False,False,False,False,answered,3.3597283749841154,False,True,True,"Soma dos dias de permanência em leitos de reabilitação, altas de 2015: 175.420 dias. Interpretei “registros encerrados em 2015” como internações com DT_SAIDA em 2015. Interpretei “leitos de reabilitação” como ESPEC = 8, conforme o domínio da especialidade do leito na AIH.","SELECT SUM(DIAS_PERM) AS dias_permanencia
+FROM internacao
+WHERE year(DT_SAIDA) = 2015
+  AND ESPEC = 8",null,"A resposta informa 175.420 dias, correspondente ao resultado obtido (175420), filtrando internações com DT_SAIDA em 2015 e ESPEC = 8. Responde integralmente à pergunta."
+NB10,agent_datasus,Assistência,"Entre as saídas de 2021 em leitos obstétricos, quantas AIHs registraram a realização do exame VDRL?",Incorrect,False,False,False,False,False,sem_registros,8.654045999981463,False,False,False,Nenhum registro corresponde aos filtros utilizados. AIHs distintas com procedimento: 0.,"SELECT sum(aihs_distintas) AS aihs_distintas, sum(_base) AS _base FROM (
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE (N_AIH IS NULL OR N_AIH < 1316434012903)) p
+LEFT JOIN (SELECT * FROM internacao WHERE (N_AIH IS NULL OR N_AIH < 1316434012903)) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 1316434012903 AND N_AIH < 1489052072205) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 1316434012903 AND N_AIH < 1489052072205) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 1489052072205 AND N_AIH < 1528455323648) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 1489052072205 AND N_AIH < 1528455323648) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 1528455323648 AND N_AIH < 1737982316956) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 1528455323648 AND N_AIH < 1737982316956) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 1737982316956 AND N_AIH < 2116023636024) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 1737982316956 AND N_AIH < 2116023636024) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 2116023636024 AND N_AIH < 2141124672645) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 2116023636024 AND N_AIH < 2141124672645) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 2141124672645 AND N_AIH < 2214562247527) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 2141124672645 AND N_AIH < 2214562247527) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 2214562247527 AND N_AIH < 2259258308916) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 2214562247527 AND N_AIH < 2259258308916) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 2259258308916 AND N_AIH < 2314543018791) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 2259258308916 AND N_AIH < 2314543018791) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 2314543018791 AND N_AIH < 2346061848404) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 2314543018791 AND N_AIH < 2346061848404) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 2346061848404 AND N_AIH < 2437754092246) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 2346061848404 AND N_AIH < 2437754092246) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 2437754092246 AND N_AIH < 2598751126686) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 2437754092246 AND N_AIH < 2598751126686) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 2598751126686 AND N_AIH < 2619515434798) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 2598751126686 AND N_AIH < 2619515434798) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 2619515434798 AND N_AIH < 2641404902831) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 2619515434798 AND N_AIH < 2641404902831) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 2641404902831 AND N_AIH < 2805299662486) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 2641404902831 AND N_AIH < 2805299662486) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 2805299662486 AND N_AIH < 2908522312737) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 2805299662486 AND N_AIH < 2908522312737) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 2908522312737 AND N_AIH < 2917183727201) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 2908522312737 AND N_AIH < 2917183727201) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 2917183727201 AND N_AIH < 2922404158971) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 2917183727201 AND N_AIH < 2922404158971) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 2922404158971 AND N_AIH < 3017636277408) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 2922404158971 AND N_AIH < 3017636277408) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3017636277408 AND N_AIH < 3110473932367) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3017636277408 AND N_AIH < 3110473932367) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3110473932367 AND N_AIH < 3116196930505) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3110473932367 AND N_AIH < 3116196930505) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3116196930505 AND N_AIH < 3120405601435) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3116196930505 AND N_AIH < 3120405601435) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3120405601435 AND N_AIH < 3148455212271) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3120405601435 AND N_AIH < 3148455212271) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3148455212271 AND N_AIH < 3278925286260) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3148455212271 AND N_AIH < 3278925286260) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3278925286260 AND N_AIH < 3314174786889) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3278925286260 AND N_AIH < 3314174786889) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3314174786889 AND N_AIH < 3319675735768) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3314174786889 AND N_AIH < 3319675735768) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3319675735768 AND N_AIH < 3345321898544) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3319675735768 AND N_AIH < 3345321898544) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3345321898544 AND N_AIH < 3470827282639) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3345321898544 AND N_AIH < 3470827282639) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3470827282639 AND N_AIH < 3509861896590) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3470827282639 AND N_AIH < 3509861896590) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3509861896590 AND N_AIH < 3511088173194) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3509861896590 AND N_AIH < 3511088173194) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3511088173194 AND N_AIH < 3512759995440) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3511088173194 AND N_AIH < 3512759995440) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3512759995440 AND N_AIH < 3514456079531) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3512759995440 AND N_AIH < 3514456079531) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3514456079531 AND N_AIH < 3516505063783) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3514456079531 AND N_AIH < 3516505063783) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3516505063783 AND N_AIH < 3518251280360) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3516505063783 AND N_AIH < 3518251280360) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3518251280360 AND N_AIH < 3519909652550) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3518251280360 AND N_AIH < 3519909652550) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3519909652550 AND N_AIH < 3521836217382) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3519909652550 AND N_AIH < 3521836217382) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3521836217382 AND N_AIH < 3523522504658) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3521836217382 AND N_AIH < 3523522504658) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3523522504658 AND N_AIH < 3524688489625) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3523522504658 AND N_AIH < 3524688489625) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3524688489625 AND N_AIH < 3850428120170) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3524688489625 AND N_AIH < 3850428120170) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3850428120170 AND N_AIH < 4105327828396) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3850428120170 AND N_AIH < 4105327828396) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 4105327828396 AND N_AIH < 4116355147245) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 4105327828396 AND N_AIH < 4116355147245) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 4116355147245 AND N_AIH < 4119685950260) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 4116355147245 AND N_AIH < 4119685950260) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 4119685950260 AND N_AIH < 4122644642075) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 4119685950260 AND N_AIH < 4122644642075) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 4122644642075 AND N_AIH < 4143662484129) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 4122644642075 AND N_AIH < 4143662484129) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 4143662484129 AND N_AIH < 4214150034873) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 4143662484129 AND N_AIH < 4214150034873) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 4214150034873 AND N_AIH < 4232063035797) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 4214150034873 AND N_AIH < 4232063035797) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 4232063035797 AND N_AIH < 4305354307433) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 4232063035797 AND N_AIH < 4305354307433) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 4305354307433 AND N_AIH < 4313379498340) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 4305354307433 AND N_AIH < 4313379498340) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 4313379498340 AND N_AIH < 4316830482058) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 4313379498340 AND N_AIH < 4316830482058) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 4316830482058 AND N_AIH < 4320905240960) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 4316830482058 AND N_AIH < 4320905240960) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 4320905240960 AND N_AIH < 4324463751919) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 4320905240960 AND N_AIH < 4324463751919) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 4324463751919 AND N_AIH < 5056563249109) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 4324463751919 AND N_AIH < 5056563249109) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 5056563249109 AND N_AIH < 5188191142511) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 5056563249109 AND N_AIH < 5188191142511) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 5188191142511 AND N_AIH < 5241523366080) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 5188191142511 AND N_AIH < 5241523366080) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 5241523366080) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 5241523366080) i ON i.N_AIH = p.N_AIH
+LEFT JOIN (SELECT PROC_REA, NOME_PROC FROM procedimentos UNION ALL SELECT m.PROC_REA, m.NOME_PROC FROM procedimentos_manuais m ANTI JOIN procedimentos USING (PROC_REA)) pr ON pr.PROC_REA = p.PROC_REA
+WHERE year(i.DT_SAIDA) = ? AND i.ESPEC = ? AND lower(strip_accents(pr.NOME_PROC)) = lower(strip_accents(?))
+) partes
+LIMIT 30001","[2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL"", 2021, 2, ""VDRL""]","A resposta informa zero registros, mas o resultado esperado é 1.304.832 AIHs. O SQL executado filtra procedimentos pelo nome “VDRL” na tabela de vínculos AIH–procedimento, em vez de contar as AIHs marcadas pelo indicador `ind_vdrl` na tabela de internações; por isso não calcula o que a pergunta pede e retorna 0."
+NB10,text-to-sql-chatbot,Assistência,"Entre as saídas de 2021 em leitos obstétricos, quantas AIHs registraram a realização do exame VDRL?",Correct,True,False,False,False,False,answered,3.8929937079083174,False,True,True,"AIHs com VDRL registrado em leitos obstétricos, saídas em 2021: 1.304.832. “Saídas de 2021” refere-se à data de alta, DT_SAIDA. “Leitos obstétricos” corresponde a ESPEC = 2 no domínio da AIH. VDRL registrado não significa resultado positivo.","SELECT COUNT(*) AS aihs_com_vdrl_registrado
+FROM internacao
+WHERE year(DT_SAIDA) = 2021
+  AND ESPEC = 2
+  AND IND_VDRL = TRUE",null,"A resposta informa 1.304.832 AIHs, correspondendo ao resultado da consulta para saídas em 2021, ESPEC = 2 e IND_VDRL = TRUE. Também esclarece corretamente que VDRL registrado não implica resultado positivo."
+NB11,agent_datasus,Assistência,"Nas internações de urgência encerradas em 2014, que proporção percentual teve zero dias de permanência registrados?",Correct,True,False,False,False,False,respondido,11.682099041994661,False,False,False,"Dias de permanência	Percentual do total de AIHs no recorte (%)	Internações (AIHs)
+0	2,83	252.585
+1	14,46	1.291.927
+2	26,41	2.359.389
+3	16,85	1.505.289
+4	8,87	792.768
+5	5,44	486.096
+6	4,05	362.274
+7	3,44	307.371
+8	2,56	228.988
+9	1,91	170.994
+10	1,60	143.299
+11	1,31	116.893
+12	1,06	94.757
+13	0,92	82.328
+14	0,87	77.375
+15	0,73	65.153
+16	0,59	52.519
+17	0,51	45.199
+18	0,45	39.906
+19	0,40	35.402
+20	0,38	34.205
+21	0,36	32.343
+22	0,30	26.995
+23	0,26	23.024
+24	0,23	20.770
+25	0,22	19.381
+26	0,20	17.462
+27	0,20	17.802
+28	0,21	19.187
+29	0,26	23.247
+30	0,40	35.881
+31	0,26	23.224
+32	0,12	11.145
+33	0,11	9.593
+34	0,10	8.573
+35	0,09	8.035
+36	0,07	6.626
+37	0,06	5.782
+38	0,06	5.263
+39	0,05	4.848
+40	0,05	4.445
+41	0,05	4.461
+42	0,05	4.500
+43	0,05	4.217
+44	0,06	4.956
+45	0,04	4.004
+46	0,03	2.464
+47	0,02	2.163
+48	0,02	2.194
+49	0,02	2.011
+50	0,02	1.877
+51	0,02	1.648
+52	0,02	1.554
+53	0,02	1.392
+54	0,01	1.329
+55	0,01	1.305
+56	0,01	1.311
+57	0,01	1.124
+58	0,01	1.270
+59	0,02	1.567
+60	0,02	1.486
+61	0,01	1.158
+62	0,01	1.014
+63	0,01	971
+64	0,01	900
+65	0,01	719
+66	0,01	657
+67	0,01	642
+68	0,01	537
+69	0,01	505
+70	0,01	575
+71	0,01	496
+72	0,00	421
+73	0,00	410
+74	0,00	369
+75	0,00	360
+76	0,00	348
+77	0,00	356
+78	0,00	319
+79	0,00	315
+80	0,00	311
+81	0,00	266
+82	0,00	259
+83	0,00	249
+84	0,00	258
+85	0,00	228
+86	0,00	222
+87	0,00	200
+88	0,00	198
+89	0,00	290
+90	0,00	396
+91	0,00	294
+92	0,00	308
+93	0,00	255
+94	0,00	240
+95	0,00	202
+96	0,00	170
+97	0,00	171
+98	0,00	275
+99	0,00	427
+100	0,00	136
+101	0,00	124
+102	0,00	84
+103	0,00	87
+104	0,00	78
+105	0,00	97
+106	0,00	113
+107	0,00	141
+108	0,00	58
+109	0,00	91
+110	0,00	74
+111	0,00	81
+112	0,00	67
+113	0,00	63
+114	0,00	50
+115	0,00	38
+116	0,00	31
+117	0,00	35
+118	0,00	32
+119	0,00	46
+120	0,00	37
+121	0,00	46
+122	0,00	42
+123	0,00	31
+124	0,00	47
+125	0,00	46
+126	0,00	35
+127	0,00	29
+128	0,00	24
+129	0,00	24
+130	0,00	11
+131	0,00	12
+132	0,00	15
+133	0,00	14
+134	0,00	14
+135	0,00	16
+136	0,00	9
+137	0,00	10
+138	0,00	11
+139	0,00	11
+140	0,00	13
+141	0,00	11
+142	0,00	6
+143	0,00	6
+144	0,00	4
+145	0,00	8
+146	0,00	6
+147	0,00	6
+148	0,00	10
+149	0,00	15
+150	0,00	7
+151	0,00	9
+152	0,00	31
+153	0,00	13
+154	0,00	28
+155	0,00	33
+156	0,00	22
+157	0,00	16
+158	0,00	13
+159	0,00	8
+160	0,00	10
+161	0,00	10
+162	0,00	9
+163	0,00	5
+164	0,00	7
+165	0,00	4
+166	0,00	6
+167	0,00	2
+168	0,00	3
+170	0,00	5
+172	0,00	6
+173	0,00	2
+174	0,00	4
+175	0,00	4
+176	0,00	3
+177	0,00	4
+178	0,00	6
+179	0,00	2
+180	0,00	4
+181	0,00	2
+182	0,00	9
+183	0,00	18
+184	0,00	14
+185	0,00	10
+186	0,00	13
+187	0,00	9
+188	0,00	1
+189	0,00	7
+190	0,00	2
+191	0,00	4
+192	0,00	3
+193	0,00	1
+194	0,00	3
+195	0,00	1
+196	0,00	1
+197	0,00	1
+199	0,00	1
+200	0,00	2
+201	0,00	1
+202	0,00	2
+203	0,00	1
+204	0,00	2
+205	0,00	4
+207	0,00	2
+208	0,00	2
+209	0,00	2
+210	0,00	1
+211	0,00	1
+213	0,00	9
+214	0,00	10
+215	0,00	4
+216	0,00	5
+217	0,00	5
+218	0,00	7
+219	0,00	1
+221	0,00	2
+223	0,00	1
+227	0,00	2
+228	0,00	3
+230	0,00	3
+231	0,00	1
+233	0,00	1
+234	0,00	1
+236	0,00	1
+243	0,00	4
+244	0,00	4
+245	0,00	7
+246	0,00	2
+247	0,00	4
+249	0,00	1
+250	0,00	1
+251	0,00	1
+253	0,00	1
+255	0,00	1
+260	0,00	1
+261	0,00	2
+262	0,00	1
+263	0,00	1
+268	0,00	1
+270	0,00	1
+272	0,00	1
+273	0,00	3
+274	0,00	5
+275	0,00	16
+276	0,00	7
+277	0,00	5
+278	0,00	2
+279	0,00	4
+280	0,00	1
+281	0,00	3
+282	0,00	1
+284	0,00	1
+285	0,00	1
+286	0,00	2
+288	0,00	1
+289	0,00	1
+290	0,00	1
+292	0,00	1
+300	0,00	1
+303	0,00	1
+304	0,00	8
+305	0,00	25
+306	0,00	18
+307	0,00	10
+308	0,00	7
+309	0,00	3
+310	0,00	1
+312	0,00	2
+314	0,00	2
+315	0,00	1
+316	0,00	1
+317	0,00	2
+320	0,00	1
+327	0,00	1
+329	0,00	1
+332	0,00	1
+335	0,00	6
+336	0,00	12
+337	0,00	5
+339	0,00	5
+340	0,00	2
+342	0,00	1
+344	0,00	1
+355	0,00	1
+357	0,00	1
+363	0,00	1
+364	0,00	1
+Total de grupos apresentados: 287.","SELECT i.DIAS_PERM AS dias, 100.0 * count(*) / nullif(sum(count(*)) over (), 0) AS percentual_aihs, count(*) AS _base
+FROM internacao i
+LEFT JOIN car_int ci ON ci.CAR_INT = i.CAR_INT
+WHERE lower(strip_accents(ci.DESCRICAO)) = lower(strip_accents(?)) AND year(i.DT_SAIDA) = ?
+GROUP BY 1
+ORDER BY dias ASC NULLS LAST
+LIMIT 30001","[""Urgência"", 2014]","A resposta informa que 2,83% das AIHs tiveram zero dias de permanência; o resultado da execução para dias = 0 é 2,827...%, arredondado para 2,83%. O SQL calcula percentuais por dias de permanência no recorte de urgência com saída em 2014, incluindo o valor solicitado. A consulta retorna uma distribuição agrupada, não a única linha pedida na referência, portanto não é representação equivalente no comparador."
+NB11,text-to-sql-chatbot,Assistência,"Nas internações de urgência encerradas em 2014, que proporção percentual teve zero dias de permanência registrados?",Correct,True,False,False,False,False,answered,3.9096648750128224,False,True,True,"Percentual de internações de urgência encerradas em 2014 com zero dias de permanência: 2,83%. “Encerradas em 2014” é definido pelo ano de DT_SAIDA. “Proporção percentual” significa internações de urgência com zero dias divididas por todas as internações de urgência encerradas em 2014, multiplicado por 100.","SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE DIAS_PERM = 0) / COUNT(*), 2) AS proporcao_pct
+FROM internacao
+WHERE year(DT_SAIDA) = 2014
+  AND CAR_INT = 2",null,"A resposta informa 2,83%, calculado como a proporção de internações de urgência (CAR_INT = 2) encerradas em 2014, segundo DT_SAIDA, com DIAS_PERM igual a zero. O resultado obtido coincide com o esperado."
+NB12,agent_datasus,Assistência,"Dos hospitais com pelo menos 500 internações encerradas em 2022, quantos não tiveram nenhum óbito nessas internações daquele ano?",Unanswered,False,True,False,True,False,fora,8.715911332983524,False,False,False,"O catálogo não permite contar hospitais que tenham pelo menos 500 AIHs encerradas em 2022 e, simultaneamente, zero óbitos nessas AIHs. O indicador disponível de hospitais sem óbito considera a base inteira, não apenas 2022.",,null,"O catálogo não permite contar hospitais que tenham pelo menos 500 AIHs encerradas em 2022 e, simultaneamente, zero óbitos nessas AIHs. O indicador disponível de hospitais sem óbito considera a base inteira, não apenas 2022."
+NB12,text-to-sql-chatbot,Assistência,"Dos hospitais com pelo menos 500 internações encerradas em 2022, quantos não tiveram nenhum óbito nessas internações daquele ano?",Correct,True,False,False,False,False,answered,5.198435041005723,False,True,True,Hospitais com pelo menos 500 internações e nenhum óbito em 2022: 313. Hospital é identificado pelo código CNES; são considerados os hospitais com internações observadas na base em 2022. “Encerradas em 2022” usa o ano da data de saída (DT_SAIDA).,"WITH hospitais_2022 AS (
+  SELECT
+    CNES,
+    COUNT(*) AS internacoes,
+    COUNT(*) FILTER (WHERE MORTE) AS obitos
+  FROM internacao
+  WHERE year(DT_SAIDA) = 2022
+  GROUP BY CNES
+  HAVING COUNT(*) >= 500
+)
+SELECT COUNT(*) AS hospitais_sem_obitos
+FROM hospitais_2022
+WHERE obitos = 0
+LIMIT 10000",null,"A resposta informa que 313 hospitais tiveram pelo menos 500 internações encerradas em 2022 e nenhum óbito. Esse total corresponde ao resultado esperado e ao resultado efetivamente obtido. A resposta também esclarece que hospitais são identificados pelo CNES e que o encerramento em 2022 é definido pelo ano da data de saída, em conformidade com a consulta."
+NB13,agent_datasus,Financeiro,Qual o maior valor nominal registrado só para serviços hospitalares em uma AIH com alta em junho de 2018?,Correct,True,False,False,False,False,respondido,7.653632416971959,False,True,True,"Valor de serviços hospitalares por AIH (R$; VAL_SH): 225.424,66 — Internações (AIHs): 1.","SELECT i.VAL_SH AS valor_servico_hospitalar, count(*) AS aihs, count(*) AS _base
+FROM internacao i
+WHERE (i.DT_SAIDA BETWEEN ? AND ?)
+GROUP BY 1
+ORDER BY valor_servico_hospitalar DESC NULLS LAST
+LIMIT 1","[""2018-06-01"", ""2018-06-30""]","A resposta informa R$ 225.424,66, correspondente ao máximo de VAL_SH registrado para alta em junho de 2018 (225424.65999999997), e indica 1 AIH. O SQL executado retorna esse mesmo valor máximo; a contagem é uma informação adicional correta."
+NB13,text-to-sql-chatbot,Financeiro,Qual o maior valor nominal registrado só para serviços hospitalares em uma AIH com alta em junho de 2018?,Correct,True,False,False,False,False,answered,3.9503075000829995,False,True,True,"Maior valor nominal de serviços hospitalares por AIH com alta em junho de 2018: R$ 225.424,66 (valor nominal). “Alta em junho de 2018” usa DT_SAIDA como critério temporal. “Valor nominal registrado só para serviços hospitalares” corresponde à coluna VAL_SH, em reais nominais.","SELECT MAX(VAL_SH) AS maior_valor_servicos_hospitalares
+FROM internacao
+WHERE year(DT_SAIDA) = 2018
+  AND month(DT_SAIDA) = 6",null,"A resposta informa o máximo de VAL_SH para AIHs com DT_SAIDA em junho de 2018: R$ 225.424,66. Esse valor corresponde ao resultado da execução (225424.65999999997), e o filtro por ano e mês representa o período solicitado."
+NB14,agent_datasus,Financeiro,"Quantas AIHs encerradas em 2020 tiveram valor total de pelo menos R$ 5 mil, mas valor de serviços profissionais inferior a R$ 100?",Correct,True,False,False,False,False,respondido,3.8505481659667566,False,True,True,Internações (AIHs): 962.,"SELECT count(*) AS aihs, count(*) AS _base
+FROM internacao i
+WHERE year(i.DT_SAIDA) >= ? AND year(i.DT_SAIDA) <= ? AND i.VAL_TOT >= ? AND i.VAL_SP < ?
+LIMIT 30001","[2020, 2020, 5000.0, 100.0]","A resposta informa 962 AIHs, exatamente o total esperado e obtido pela consulta, para o ano de saída de 2020, valor total de pelo menos R$ 5.000 e serviços profissionais inferiores a R$ 100."
+NB14,text-to-sql-chatbot,Financeiro,"Quantas AIHs encerradas em 2020 tiveram valor total de pelo menos R$ 5 mil, mas valor de serviços profissionais inferior a R$ 100?",Correct,True,False,False,False,False,answered,4.386781458044425,False,True,True,AIHs encerradas em 2020: valor total ≥ R$ 5.000 e serviços profissionais < R$ 100: 962.,"SELECT COUNT(*) AS total_aih
+FROM internacao
+WHERE year(DT_SAIDA) = 2020
+  AND VAL_TOT >= 5000
+  AND VAL_SP < 100",null,"A resposta informa 962 AIHs e atende aos critérios de encerramento em 2020, valor total de pelo menos R$ 5.000 e serviços profissionais inferiores a R$ 100. O resultado da execução confirma a contagem."
+NB15,agent_datasus,Financeiro,"Para as internações de alta complexidade com saída em 2024, qual foi o valor nominal de UTI somado apenas nas AIHs que registraram óbito?",Unanswered,False,True,False,True,False,fora,5.868437374942005,False,False,False,"O catálogo não oferece uma medida para somar o valor de UTI (VAL_UTI); as medidas disponíveis para esse componente são médias. Portanto, não é possível obter o total solicitado.",,null,"O catálogo não oferece uma medida para somar o valor de UTI (VAL_UTI); as medidas disponíveis para esse componente são médias. Portanto, não é possível obter o total solicitado."
+NB15,text-to-sql-chatbot,Financeiro,"Para as internações de alta complexidade com saída em 2024, qual foi o valor nominal de UTI somado apenas nas AIHs que registraram óbito?",Correct,True,False,False,False,False,answered,5.086072959005833,False,True,True,"Valor nominal total de UTI nas internações de alta complexidade com óbito e saída em 2024: R$ 118.340.508,00 (valor nominal). “Com saída em 2024” usa o ano de DT_SAIDA, conforme a competência da base. “Valor nominal de UTI” corresponde à soma de VAL_UTI, sem correção inflacionária. Os procedimentos sugeridos não foram usados como filtros, pois não correspondem ao recorte solicitado.","SELECT ROUND(SUM(VAL_UTI), 2) AS valor_uti_total
+FROM internacao
+WHERE COMPLEX = 3
+  AND year(DT_SAIDA) = 2024
+  AND MORTE = TRUE",null,"A resposta informa R$ 118.340.508,00, igual ao resultado esperado para a soma de VAL_UTI nas internações de alta complexidade (COMPLEX = 3), com óbito e saída em 2024. O SQL aplica esses mesmos filtros e calcula a soma solicitada."
+NB16,agent_datasus,Financeiro,"Entre os hospitais com pelo menos mil altas em 2019, qual o maior valor médio por AIH? Informe o CNES e a média nominal do valor total em reais. Em empate na média integral, escolha o menor CNES.",Unanswered,False,True,False,True,False,fora,66.51769075007178,False,False,False,"O catálogo permite limitar cada hospital pelo número de AIHs, mas não aplicar o mínimo de 1.000 altas por hospital. Por isso, não é possível representar fielmente esse critério junto ao ranking pela média e ao desempate pelo menor CNES.",,null,"O catálogo permite limitar cada hospital pelo número de AIHs, mas não aplicar o mínimo de 1.000 altas por hospital. Por isso, não é possível representar fielmente esse critério junto ao ranking pela média e ao desempate pelo menor CNES."
+NB16,text-to-sql-chatbot,Financeiro,"Entre os hospitais com pelo menos mil altas em 2019, qual o maior valor médio por AIH? Informe o CNES e a média nominal do valor total em reais. Em empate na média integral, escolha o menor CNES.",Correct,True,False,False,False,False,answered,10.541620249976404,False,False,True,"Entre os hospitais com pelo menos 1.000 altas em 2019, o maior valor médio por AIH foi **R$ 13.557,42**, no CNES **2077507**. Os valores são nominais, sem correção inflacionária. A contagem de altas considera a data de saída, e o desempate foi feito pela média integral antes do arredondamento.","SELECT i.CNES AS cnes,
+       ROUND(AVG(i.VAL_TOT), 2) AS media_valor_total_reais
+FROM internacao i
+WHERE year(i.DT_SAIDA) = 2019
+GROUP BY i.CNES
+HAVING COUNT(*) >= 1000
+ORDER BY AVG(i.VAL_TOT) DESC, i.CNES ASC
+LIMIT 1",null,"A resposta informa o CNES 2077507 e a média de R$ 13.557,42, em concordância com o resultado esperado. O SQL considera altas com data de saída em 2019, exige pelo menos 1.000 registros por CNES e desempata pela média integral e, depois, pelo menor CNES."
+NB17,agent_datasus,Território,"Quantos CNES diferentes receberam, em 2012, internações iniciadas por residentes de Rio Branco (AC)? Inclua hospitais de qualquer UF.",Correct,True,False,False,False,False,respondido,4.476167540997267,False,True,True,Estabelecimentos distintos com AIH: 74.,"SELECT count(distinct i.CNES) AS hospitais, count(*) AS _base
+FROM internacao i
+LEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END
+WHERE year(i.DT_INTER) = ? AND lower(strip_accents(mr.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(mr.SG_UF)) = lower(strip_accents(?))
+LIMIT 30001","[2012, ""Rio Branco"", ""AC""]","A resposta informa 74 estabelecimentos distintos. A execução e o resultado esperado confirmam 74 CNES para internações iniciadas em 2012 por residentes de Rio Branco (AC), sem restringir a UF do estabelecimento."
+NB17,text-to-sql-chatbot,Território,"Quantos CNES diferentes receberam, em 2012, internações iniciadas por residentes de Rio Branco (AC)? Inclua hospitais de qualquer UF.",Correct,True,False,False,False,False,answered,5.518733875011094,False,True,True,"CNES distintos que atenderam residentes de Rio Branco em 2012, por data de entrada: 74. “Internações iniciadas em 2012” foi interpretado como DT_INTER em 2012; esse recorte pode diferir do critério usual por data de alta (DT_SAIDA). Rio Branco foi identificado pelo código municipal 120040 e a residência é a geografia do paciente. “Receberam” refere-se aos estabelecimentos identificados pelo CNES, sem restrição de UF.","SELECT COUNT(DISTINCT CNES) AS cnes_diferentes
+FROM internacao
+WHERE MUNIC_RES = 120040
+  AND year(DT_INTER) = 2012",null,"A resposta informa 74 CNES distintos, correspondendo ao resultado obtido e ao esperado. O SQL conta CNES distintos para internações com MUNIC_RES = 120040 e DT_INTER no ano de 2012, sem restringir a UF. A ressalva sobre usar a data de entrada esclarece a interpretação de “iniciadas” e é compatível com a consulta."
+NB18,agent_datasus,Território,"Em quais UFs estavam os hospitais que encerraram internações de residentes de Palmas (TO) em 2016? Liste só as siglas distintas, incluindo o DF se houver ocorrência.",Correct,True,False,False,False,False,respondido,4.591351500013843,False,True,True,"UF do hospital
+BA
+CE
+DF
+GO
+MA
+MG
+MS
+MT
+PA
+PB
+PE
+PI
+PR
+RJ
+RS
+SC
+SP
+TO","SELECT mh.SG_UF AS uf_hosp, count(*) AS _base
+FROM internacao i
+LEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END
+LEFT JOIN hospital h ON h.CNES = i.CNES
+LEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END
+WHERE (mh.SG_UF) IS NOT NULL AND lower(strip_accents(mr.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(mr.SG_UF)) = lower(strip_accents(?)) AND year(i.DT_SAIDA) = ?
+GROUP BY 1
+ORDER BY uf_hosp ASC NULLS LAST
+LIMIT 30001","[""Palmas"", ""TO"", 2016]","A resposta lista as 18 siglas distintas esperadas, incluindo DF: BA, CE, DF, GO, MA, MG, MS, MT, PA, PB, PE, PI, PR, RJ, RS, SC, SP e TO. O SQL agrupa por UF do hospital e retorna essas mesmas siglas; a contagem é apenas uma coluna auxiliar."
+NB18,text-to-sql-chatbot,Território,"Em quais UFs estavam os hospitais que encerraram internações de residentes de Palmas (TO) em 2016? Liste só as siglas distintas, incluindo o DF se houver ocorrência.",Correct,True,False,False,False,False,answered,12.028375958907418,False,False,True,"As internações de residentes de Palmas encerradas em 2016 ocorreram em hospitais nas UFs BA, CE, DF, GO, MA, MG, MS, MT, PA, PB, PE, PI, PR, RJ, RS, SC, SP e TO. A UF é a do local de atendimento, e o ano foi definido pela data de saída.","SELECT DISTINCT COALESCE(m.SG_UF, CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 'DF' END) AS uf
+FROM internacao i
+JOIN hospital h ON i.CNES = h.CNES
+LEFT JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D
+WHERE i.MUNIC_RES = 172100
+  AND year(i.DT_SAIDA) = 2016
+  AND COALESCE(m.SG_UF, CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 'DF' END) IS NOT NULL
+ORDER BY uf
+LIMIT 100",null,"A resposta lista as 18 UFs distintas esperadas, incluindo o DF, e esclarece que se referem ao local do hospital e ao ano da data de saída. O resultado efetivo do SQL coincide com o esperado."
+NB19,agent_datasus,Território,"Nas internações iniciadas em 2019 em hospitais de Belo Horizonte, quantas eram simultaneamente de residentes do próprio município e de caráter eletivo?",Correct,True,False,False,False,False,respondido,3.942548624938354,False,True,True,Internações (AIHs): 26.807.,"SELECT count(*) AS aihs, count(*) AS _base
+FROM internacao i
+LEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END
+LEFT JOIN hospital h ON h.CNES = i.CNES
+LEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END
+LEFT JOIN car_int ci ON ci.CAR_INT = i.CAR_INT
+WHERE year(i.DT_INTER) = ? AND lower(strip_accents(mh.NO_MUNICIPIO)) = lower(strip_accents(?)) AND (CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END) = (CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END) AND lower(strip_accents(ci.DESCRICAO)) = lower(strip_accents(?))
+LIMIT 30001","[2019, ""Belo Horizonte"", ""Eletivo""]","A resposta informa 26.807 internações (AIHs), exatamente o total esperado para internações iniciadas em 2019 em hospitais de Belo Horizonte, de residentes do próprio município e de caráter eletivo. O SQL calcula esse total; a coluna auxiliar _base não altera o resultado solicitado."
+NB19,text-to-sql-chatbot,Território,"Nas internações iniciadas em 2019 em hospitais de Belo Horizonte, quantas eram simultaneamente de residentes do próprio município e de caráter eletivo?",Correct,True,False,False,False,False,answered,4.519312749966048,False,True,True,"Internações iniciadas em 2019, eletivas, de residentes de Belo Horizonte atendidas em hospitais do município: 26.807. “Iniciadas em 2019” usa a data de entrada, DT_INTER, e não a data de alta. “Em hospitais de Belo Horizonte” refere-se ao município do estabelecimento; “residentes do próprio município” refere-se à residência do paciente. Caráter eletivo corresponde a CAR_INT = 1.","SELECT COUNT(*) AS internacoes
+FROM internacao i
+JOIN hospital h ON i.CNES = h.CNES
+WHERE year(i.DT_INTER) = 2019
+  AND h.MUNIC_MOV = 310620
+  AND i.MUNIC_RES = 310620
+  AND i.CAR_INT = 1",null,"A resposta informa 26.807 internações e esclarece corretamente os critérios de período, município do hospital, residência do paciente e caráter eletivo. O resultado efetivamente obtido pelo sistema é 26.807, igual ao esperado."
+NB20,agent_datasus,Território,"Considerando as altas de 2018 de residentes do Pará, quais três UFs fora do Pará receberam mais dessas internações? Informe destino e volume; desempate por sigla. Inclua todas as regiões administrativas no DF.",Correct,True,False,False,False,False,respondido,2.9128145000431687,False,True,True,"UF do hospital: AP — Saídas hospitalares registradas (AIHs com data de saída): 2.256.
+UF do hospital: MA — Saídas hospitalares registradas (AIHs com data de saída): 2.152.
+UF do hospital: TO — Saídas hospitalares registradas (AIHs com data de saída): 871.","SELECT mh.SG_UF AS uf_hosp, count(i.DT_SAIDA) AS altas, count(*) AS _base
+FROM internacao i
+LEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END
+LEFT JOIN hospital h ON h.CNES = i.CNES
+LEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END
+WHERE year(i.DT_SAIDA) = ? AND lower(strip_accents(mr.SG_UF)) = lower(strip_accents(?)) AND mh.SG_UF <> mr.SG_UF
+GROUP BY 1
+ORDER BY altas DESC NULLS LAST, uf_hosp ASC NULLS LAST
+LIMIT 3","[2018, ""PA""]","A resposta informa os três destinos e volumes corretos: AP (2.256), MA (2.152) e TO (871). O SQL seleciona altas de 2018 de residentes do Pará em hospitais fora do Pará e normaliza os códigos municipais do DF para incluí-lo corretamente. Os resultados exibidos coincidem com os esperados; a coluna auxiliar _base não altera os valores solicitados."
+NB20,text-to-sql-chatbot,Território,"Considerando as altas de 2018 de residentes do Pará, quais três UFs fora do Pará receberam mais dessas internações? Informe destino e volume; desempate por sigla. Inclua todas as regiões administrativas no DF.",Correct,True,False,False,False,False,answered,14.748668874963187,False,False,True,"As três UFs fora do Pará que mais receberam internações de residentes do Pará com alta em 2018 foram **AP (2.256)**, **MA (2.152)** e **TO (871)**. O destino corresponde à UF do estabelecimento onde ocorreu a internação; as altas foram identificadas pelo ano de saída.","SELECT COALESCE(m_dest.SG_UF, CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 'DF' END) AS destino,
+       COUNT(*) AS internacoes
+FROM internacao i
+JOIN municipios m_res ON i.MUNIC_RES = m_res.CO_MUNICIPIO_6D
+JOIN hospital h ON i.CNES = h.CNES
+LEFT JOIN municipios m_dest ON h.MUNIC_MOV = m_dest.CO_MUNICIPIO_6D
+WHERE year(i.DT_SAIDA) = 2018
+  AND m_res.SG_UF = 'PA'
+  AND COALESCE(m_dest.SG_UF, CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 'DF' END) <> 'PA'
+GROUP BY 1
+ORDER BY internacoes DESC, destino ASC
+LIMIT 3",null,"A resposta informa os três destinos e volumes esperados: AP (2.256), MA (2.152) e TO (871). O SQL retorna esses mesmos resultados, considera altas de 2018 de residentes do Pará e contempla códigos de municípios do DF ao agrupar por UF."
+NB21,agent_datasus,Diagnósticos,Quantos códigos distintos de diagnóstico principal da categoria C50 aparecem nas AIHs encerradas em 2012?,Unanswered,False,True,False,True,False,fora,6.299796208972111,False,False,False,"O catálogo não oferece uma medida para contar códigos distintos de diagnóstico principal entre as AIHs. Ele permite agrupar as AIHs por CID principal, mas isso não fornece diretamente a contagem solicitada.",,null,"O catálogo não oferece uma medida para contar códigos distintos de diagnóstico principal entre as AIHs. Ele permite agrupar as AIHs por CID principal, mas isso não fornece diretamente a contagem solicitada."
+NB21,text-to-sql-chatbot,Diagnósticos,Quantos códigos distintos de diagnóstico principal da categoria C50 aparecem nas AIHs encerradas em 2012?,Correct,True,False,False,False,False,answered,3.372723125037737,False,True,True,Códigos distintos de diagnóstico principal da categoria C50 em AIHs encerradas em 2012: 9. Interpreto a categoria C50 como incluindo todos os códigos de subcategoria iniciados por C50.,"SELECT COUNT(DISTINCT DIAG_PRINC) AS codigos_distintos
+FROM internacao
+WHERE DIAG_PRINC LIKE 'C50%'
+  AND year(DT_SAIDA) = 2012",null,"A resposta informa 9 códigos distintos, conforme o resultado da consulta e o esperado. O filtro considera diagnósticos principais iniciados por C50 e AIHs encerradas em 2012, cobrindo as subcategorias da categoria."
+NB22,agent_datasus,Diagnósticos,"Das internações iniciadas em 2016 com diagnóstico principal da categoria J45, quantas foram de pessoas com idade de 5 a 14 anos e terminaram em óbito?",Correct,True,False,False,False,False,respondido,6.812100499984808,False,True,True,AIHs com óbito: 13.,"SELECT CASE WHEN count(i.MORTE) > 0 THEN count(*) FILTER (WHERE i.MORTE) END AS obitos, count(*) AS _base, count(i.MORTE) AS _validos_obitos
+FROM internacao i
+WHERE year(i.DT_INTER) = ? AND upper(left(i.DIAG_PRINC, 3)) = ? AND i.IDADE >= ? AND i.IDADE <= ?
+LIMIT 30001","[2016, ""J45"", 5, 14]","A resposta informa 13 AIHs com óbito, igual ao resultado esperado para internações de 2016, diagnóstico principal J45 e idade de 5 a 14 anos. O SQL calcula a contagem de óbitos nesse escopo; as colunas adicionais são auxiliares."
+NB22,text-to-sql-chatbot,Diagnósticos,"Das internações iniciadas em 2016 com diagnóstico principal da categoria J45, quantas foram de pessoas com idade de 5 a 14 anos e terminaram em óbito?",Correct,True,False,False,False,False,answered,4.571247082902119,False,True,True,"Internações iniciadas em 2016, J45, idade 5–14, com óbito: 13. A categoria J45 inclui todos os diagnósticos principais cujo código começa por J45, inclusive subcategorias. “Iniciadas em 2016” refere-se ao ano de entrada, DT_INTER.","SELECT COUNT(*) AS internacoes_com_obito
+FROM internacao
+WHERE year(DT_INTER) = 2016
+  AND DIAG_PRINC LIKE 'J45%'
+  AND IDADE BETWEEN 5 AND 14
+  AND MORTE = TRUE",null,"A resposta informa 13 internações, conforme o resultado da execução, e identifica corretamente o ano de entrada e o filtro J45, incluindo subcategorias. O SQL calcula os mesmos critérios da pergunta."
+NB23,agent_datasus,Diagnósticos,"Entre as AIHs encerradas em 2010 com CID_MORTE preenchido com um código válido (nem vazio nem 0000), quantas têm o mesmo código em CID_MORTE e DIAG_PRINC?",Unanswered,False,True,False,True,False,fora,5.360653457930312,False,False,False,O extrato não contém o campo CID_MORTE; não é possível filtrar por código válido nem comparar esse campo com DIAG_PRINC.,,null,O extrato não contém o campo CID_MORTE; não é possível filtrar por código válido nem comparar esse campo com DIAG_PRINC.
+NB23,text-to-sql-chatbot,Diagnósticos,"Entre as AIHs encerradas em 2010 com CID_MORTE preenchido com um código válido (nem vazio nem 0000), quantas têm o mesmo código em CID_MORTE e DIAG_PRINC?",Correct,True,False,False,False,False,answered,4.477829416980967,False,True,True,AIHs de 2010 com CID_MORTE igual ao diagnóstico principal: 229.030.,"SELECT COUNT(*) AS aihs_mesmo_cid_morte_diag_principal
+FROM internacao
+WHERE year(DT_SAIDA) = 2010
+  AND CID_MORTE NOT IN ('', '0000')
+  AND CID_MORTE = DIAG_PRINC",null,"A resposta informa 229.030, valor confirmado pelo resultado obtido e pelo esperado. Porém, o SQL não aplica TRIM(CID_MORTE), como exige a referência, então não implementa integralmente o filtro de códigos válidos, ainda que o total obtido coincida."
+NB24,agent_datasus,Diagnósticos,"Para cada ano de entrada de 2020 a 2022, qual percentual das AIHs da categoria principal N18 tinha código completo N189? Use todas as subcategorias e a própria categoria N18, quando registrada, no denominador.",Correct,True,False,False,False,False,respondido,15.861671083024703,False,False,False,"Ano de entrada: 2020 · CID principal (código): N18 (Insuficiência renal crônica) — Percentual do total de AIHs no recorte (%): 0,57 (457 AIHs).
+Ano de entrada: 2020 · CID principal (código): N180 (Doença renal em estádio final) — Percentual do total de AIHs no recorte (%): 28,30 (22.803 AIHs).
+Ano de entrada: 2020 · CID principal (código): N188 (Outra insuficiência renal crônica) — Percentual do total de AIHs no recorte (%): 11,64 (9.378 AIHs).
+Ano de entrada: 2020 · CID principal (código): N189 (Insuficiência renal crônica não especificada) — Percentual do total de AIHs no recorte (%): 59,50 (47.952 AIHs).
+Ano de entrada: 2021 · CID principal (código): N18 (Insuficiência renal crônica) — Percentual do total de AIHs no recorte (%): 0,95 (776 AIHs).
+Ano de entrada: 2021 · CID principal (código): N180 (Doença renal em estádio final) — Percentual do total de AIHs no recorte (%): 27,71 (22.592 AIHs).
+Ano de entrada: 2021 · CID principal (código): N188 (Outra insuficiência renal crônica) — Percentual do total de AIHs no recorte (%): 11,52 (9.391 AIHs).
+Ano de entrada: 2021 · CID principal (código): N189 (Insuficiência renal crônica não especificada) — Percentual do total de AIHs no recorte (%): 59,82 (48.773 AIHs).
+Ano de entrada: 2022 · CID principal (código): N18 (Insuficiência renal crônica) — Percentual do total de AIHs no recorte (%): 1,59 (1.546 AIHs).
+Ano de entrada: 2022 · CID principal (código): N180 (Doença renal em estádio final) — Percentual do total de AIHs no recorte (%): 28,00 (27.151 AIHs).
+Ano de entrada: 2022 · CID principal (código): N188 (Outra insuficiência renal crônica) — Percentual do total de AIHs no recorte (%): 10,95 (10.618 AIHs).
+Ano de entrada: 2022 · CID principal (código): N189 (Insuficiência renal crônica não especificada) — Percentual do total de AIHs no recorte (%): 59,45 (57.650 AIHs).","SELECT year(i.DT_INTER) AS ano_entrada, i.DIAG_PRINC AS cid_principal, 100.0 * count(*) / nullif(sum(count(*)) over (partition by year(i.DT_INTER)), 0) AS percentual_aihs, count(*) AS _base
+FROM internacao i
+WHERE upper(left(i.DIAG_PRINC, 3)) = ? AND year(i.DT_INTER) >= ? AND year(i.DT_INTER) <= ?
+GROUP BY 1, 2
+ORDER BY ano_entrada ASC NULLS LAST, cid_principal ASC NULLS LAST
+LIMIT 30001","[""N18"", 2020, 2022]","Os percentuais de N189 informados para 2020, 2021 e 2022 — 59,50%, 59,82% e 59,45% — correspondem aos resultados esperados. A resposta também lista as demais categorias N18, embora não tenham sido solicitadas. O SQL calcula os percentuais por categoria dentro de cada ano e inclui o resultado de N189, mas retorna categorias extras em relação ao resultado de referência."
+NB24,text-to-sql-chatbot,Diagnósticos,"Para cada ano de entrada de 2020 a 2022, qual percentual das AIHs da categoria principal N18 tinha código completo N189? Use todas as subcategorias e a própria categoria N18, quando registrada, no denominador.",Correct,True,False,False,False,False,answered,10.752647667075507,False,False,True,"Entre as AIHs com diagnóstico principal N18, o percentual com código completo N189 foi de **59,50% em 2020**, **59,82% em 2021** e **59,45% em 2022**. O maior percentual ocorreu em 2021. Considerou-se “ano de entrada” como o ano de internação e, no denominador, a categoria N18 e todas as suas subcategorias.","SELECT year(DT_INTER) AS ano,
+       ROUND(100.0 * COUNT(*) FILTER (WHERE DIAG_PRINC = 'N189') / COUNT(*), 2) AS percentual_n189
+FROM internacao
+WHERE DT_INTER >= DATE '2020-01-01'
+  AND DT_INTER < DATE '2023-01-01'
+  AND DIAG_PRINC LIKE 'N18%'
+GROUP BY 1
+ORDER BY 1
+LIMIT 10000",null,"A resposta informa os percentuais corretos para 2020 (59,50%), 2021 (59,82%) e 2022 (59,45%), identifica corretamente o maior valor e descreve o denominador solicitado. O SQL usa o ano de DT_INTER e inclui diagnósticos principais iniciados por N18, calculando a proporção com DIAG_PRINC = N189; os resultados correspondem aos esperados."
+NB25,agent_datasus,Cadastros e procedimentos,"No cadastro de municípios, qual é o código IBGE de sete dígitos de Santarém, no Pará?",Unanswered,False,True,False,True,False,fora,4.47530250006821,False,False,False,O cadastro disponível não contém o código IBGE de sete dígitos solicitado; a dimensão de código municipal disponível é de seis dígitos.,,null,O cadastro disponível não contém o código IBGE de sete dígitos solicitado; a dimensão de código municipal disponível é de seis dígitos.
+NB25,text-to-sql-chatbot,Cadastros e procedimentos,"No cadastro de municípios, qual é o código IBGE de sete dígitos de Santarém, no Pará?",Correct,True,False,False,False,False,answered,3.5197327500209212,False,True,True,Código IBGE de sete dígitos de Santarém (PA): 1.506.807.,"SELECT CO_MUNICIPIO_7D AS codigo_ibge_7d
+FROM municipios
+WHERE strip_accents(NO_MUNICIPIO) = strip_accents('Santarém')
+  AND SG_UF = 'PA'
+LIMIT 100",null,"A resposta informa que o código IBGE de sete dígitos de Santarém (PA) é 1.506.807, equivalente a 1506807, o valor retornado pela consulta e esperado. A consulta filtra o município e a UF solicitados."
+NB26,agent_datasus,Cadastros e procedimentos,Quantos valores distintos de código de natureza constam no cadastro de estabelecimentos hospitalares de Londrina (PR)? Desconsidere códigos nulos e vazios.,Execution Error,False,False,False,False,True,erro,9.188736584037542,False,False,False,Não foi possível validar o plano analítico. Informe medidas e grupos da agregação de origem da análise.,,null,Não foi possível validar o plano analítico. Informe medidas e grupos da agregação de origem da análise.
+NB26,text-to-sql-chatbot,Cadastros e procedimentos,Quantos valores distintos de código de natureza constam no cadastro de estabelecimentos hospitalares de Londrina (PR)? Desconsidere códigos nulos e vazios.,Correct,True,False,False,False,False,answered,4.173219583928585,False,True,True,"Códigos distintos de natureza dos estabelecimentos hospitalares localizados em Londrina (PR): 6. “Estabelecimentos de Londrina” significa estabelecimentos localizados no município, não internações de residentes de Londrina.","SELECT COUNT(DISTINCT h.NATUREZA) AS codigos_natureza_distintos
+FROM hospital h
+JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D
+WHERE strip_accents(m.NO_MUNICIPIO) = strip_accents('Londrina')
+  AND m.SG_UF = 'PR'
+  AND h.NATUREZA IS NOT NULL
+  AND h.NATUREZA <> ''",null,"A resposta informa corretamente 6 códigos distintos, conforme o resultado obtido, e cobre a pergunta. Porém, o SQL não remove espaços antes de contar; assim, poderia contar valores compostos apenas por espaços, ao contrário da referência, que aplica trim. O resultado exibido coincide com o esperado."
+NB27,agent_datasus,Cadastros e procedimentos,"Entre os registros de procedimentos ligados a AIHs iniciadas em março de 2013, quantos códigos de procedimento distintos aparecem em internações de urgência?",Correct,True,False,False,False,False,respondido,3.1632530000060797,False,True,True,Códigos de procedimento distintos: 1.488.,"SELECT count(distinct p.PROC_REA) AS codigos_distintos, count(*) AS _base
+FROM internacao_procedimento p
+LEFT JOIN internacao i ON i.N_AIH = p.N_AIH
+LEFT JOIN car_int ci ON ci.CAR_INT = i.CAR_INT
+WHERE (i.DT_INTER BETWEEN ? AND ?) AND lower(strip_accents(ci.DESCRICAO)) = lower(strip_accents(?))
+LIMIT 30001","[""2013-03-01"", ""2013-03-31"", ""Urgência""]","A resposta informa 1.488 códigos distintos, exatamente o valor esperado para procedimentos vinculados a AIHs iniciadas em março de 2013 com caráter de urgência. O SQL efetivamente calcula essa contagem; a coluna auxiliar de contagem de registros não altera o resultado solicitado."
+NB27,text-to-sql-chatbot,Cadastros e procedimentos,"Entre os registros de procedimentos ligados a AIHs iniciadas em março de 2013, quantos códigos de procedimento distintos aparecem em internações de urgência?",Correct,True,False,False,False,False,answered,5.459597375011072,False,True,True,Códigos de procedimento distintos em AIHs de urgência iniciadas em março de 2013: 1.488. “AIHs iniciadas em março de 2013” refere-se à data de entrada DT_INTER. A contagem é de códigos de procedimento distintos entre todas as AIHs de urgência desse período; não é uma contagem de linhas de procedimento.,"SELECT COUNT(DISTINCT ip.PROC_REA) AS codigos_procedimento_distintos
+FROM internacao i
+JOIN internacao_procedimento ip ON ip.N_AIH = i.N_AIH
+WHERE i.CAR_INT = 2
+  AND i.DT_INTER >= DATE '2013-03-01'
+  AND i.DT_INTER < DATE '2013-04-01'",null,"A resposta informa 1.488 códigos distintos de procedimento em internações de urgência (CAR_INT=2) com data de entrada entre 1 e 31 de março de 2013. O resultado obtido pelo sistema é 1.488, e o SQL calcula essa contagem distinta no escopo solicitado."
+NB28,agent_datasus,Cadastros e procedimentos,"Entre as internações iniciadas em 2021, quantas AIHs tiveram pelo menos dois códigos de procedimento distintos? Linhas repetidas do mesmo código devem contar uma única vez para essa decisão.",Correct,True,False,False,False,False,respondido,4.883873041952029,False,True,True,"Quantidade de grupos (Chave de AIH para contar grupos de registros (uso agregado))
+0","WITH grupos AS (SELECT p.N_AIH AS aih, count(distinct p.PROC_REA) AS codigos_distintos, count(*) AS _base
+FROM internacao_procedimento p
+LEFT JOIN internacao i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_INTER) = ?
+GROUP BY 1) SELECT count(*) AS quantidade FROM grupos WHERE codigos_distintos >= ?","[2021, 2]","A resposta informa 0, igual ao resultado esperado. O SQL filtra internações iniciadas em 2021, conta códigos de procedimento distintos por AIH e conta as AIHs com pelo menos dois códigos."
+NB28,text-to-sql-chatbot,Cadastros e procedimentos,"Entre as internações iniciadas em 2021, quantas AIHs tiveram pelo menos dois códigos de procedimento distintos? Linhas repetidas do mesmo código devem contar uma única vez para essa decisão.",Correct,True,False,False,False,False,answered,18.947929625050165,False,False,True,"AIHs iniciadas em 2021 com pelo menos dois códigos de procedimento distintos: 0. “Iniciadas em 2021” é interpretado pela data de entrada, DT_INTER, conforme pedido explícito; não pela competência baseada em DT_SAIDA. Cada código PROC_REA distinto conta uma vez por AIH, independentemente de quantas linhas repetidas existam. Os candidatos sugeridos não são aplicáveis como filtros.","WITH procedimentos_distintos_por_aih AS (
+    SELECT N_AIH
+    FROM internacao_procedimento
+    GROUP BY N_AIH
+    HAVING COUNT(DISTINCT PROC_REA) >= 2
+)
+SELECT COUNT(*) AS aihs_com_dois_ou_mais_procedimentos_distintos
+FROM internacao i
+JOIN procedimentos_distintos_por_aih p ON p.N_AIH = i.N_AIH
+WHERE year(i.DT_INTER) = 2021
+LIMIT 10000",null,"A resposta informa que foram 0 AIHs iniciadas em 2021 com pelo menos dois códigos PROC_REA distintos, correspondendo ao resultado obtido e ao escopo solicitado. A consulta conta códigos distintos por AIH e filtra pela data de entrada (DT_INTER)."
+NB29,agent_datasus,Indicadores,Quantos médicos foram registrados no indicador municipal de Niterói (RJ) de 2014?,Correct,True,False,False,False,False,respondido,3.594888042076491,False,True,True,Médicos informados: 3.982.,"SELECT sum(s.QT_MEDICOS) AS medicos, count(*) AS _base, count(s.QT_MEDICOS) AS _validos_medicos
+FROM socioeconomico s
+LEFT JOIN municipios ms ON ms.CO_MUNICIPIO_6D = s.CO_MUNICIPIO_6D
+WHERE lower(strip_accents(ms.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(ms.SG_UF)) = lower(strip_accents(?)) AND s.NU_ANO = ?
+LIMIT 30001","[""Niterói"", ""RJ"", 2014]","A resposta informa 3.982 médicos, igual ao valor esperado para Niterói (RJ) em 2014. A consulta retornou 3982 em uma única linha correspondente ao município e ano solicitados."
+NB29,text-to-sql-chatbot,Indicadores,Quantos médicos foram registrados no indicador municipal de Niterói (RJ) de 2014?,Correct,True,False,False,False,False,answered,4.863256375072524,False,True,True,"Médicos registrados no indicador municipal de Niterói (RJ), 2014: 3.982.","SELECT QT_MEDICOS AS medicos_registrados
+FROM socioeconomico
+WHERE CO_MUNICIPIO_6D = 330330
+  AND NU_ANO = 2014
+LIMIT 100",null,"A resposta informa 3.982 médicos para Niterói (RJ) em 2014, correspondendo ao resultado obtido e ao esperado (3982)."
+NB30,agent_datasus,Indicadores,"No cadastro de indicadores de Sergipe, quantos municípios informaram mais enfermeiros do que médicos em 2021? Exclua comparações com dado ausente.",Unanswered,False,True,False,True,False,fora,5.262399917002767,False,False,False,A fonte de indicadores não possui dado de enfermeiros; não é possível comparar com médicos nem contar os municípios em 2021.,,null,A fonte de indicadores não possui dado de enfermeiros; não é possível comparar com médicos nem contar os municípios em 2021.
+NB30,text-to-sql-chatbot,Indicadores,"No cadastro de indicadores de Sergipe, quantos municípios informaram mais enfermeiros do que médicos em 2021? Exclua comparações com dado ausente.",Correct,True,False,False,False,False,answered,3.596964417025447,False,True,True,Municípios de Sergipe com mais enfermeiros que médicos em 2021: 22.,"SELECT COUNT(*) AS municipios
+FROM socioeconomico s
+JOIN municipios m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D
+WHERE s.NU_ANO = 2021
+  AND m.SG_UF = 'SE'
+  AND s.QT_ENFERMEIROS IS NOT NULL
+  AND s.QT_MEDICOS IS NOT NULL
+  AND s.QT_ENFERMEIROS > s.QT_MEDICOS",null,"A resposta informa 22 municípios, igual ao resultado esperado. A consulta exclui valores ausentes antes da comparação e retorna 22; o resultado atende ao pedido."
+NB31,agent_datasus,Indicadores,"Qual foi a variação absoluta da população registrada de Florianópolis (SC) entre os indicadores de 2015 e 2021? Calcule a população de 2021 menos a de 2015, em habitantes.",Execution Error,False,False,False,False,True,erro,8.702728874981403,False,False,False,Não foi possível validar o plano analítico. Informe medidas e grupos da agregação de origem da análise.,,null,Não foi possível validar o plano analítico. Informe medidas e grupos da agregação de origem da análise.
+NB31,text-to-sql-chatbot,Indicadores,"Qual foi a variação absoluta da população registrada de Florianópolis (SC) entre os indicadores de 2015 e 2021? Calcule a população de 2021 menos a de 2015, em habitantes.",Correct,True,False,False,False,False,answered,4.260151708032936,False,True,True,"Variação absoluta da população registrada de Florianópolis (SC), 2021 menos 2015: 46.834.","SELECT
+  MAX(se.QT_POPULACAO) FILTER (WHERE se.NU_ANO = 2021)
+    - MAX(se.QT_POPULACAO) FILTER (WHERE se.NU_ANO = 2015) AS variacao_populacao_habitantes
+FROM municipios m
+JOIN socioeconomico se
+  ON se.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D
+WHERE m.CO_MUNICIPIO_6D = 420540
+  AND m.SG_UF = 'SC'
+  AND se.NU_ANO IN (2015, 2021)",null,"A resposta informa a variação de 46.834 habitantes, igual ao resultado esperado para 2021 menos 2015. O SQL calcula essa diferença para Florianópolis (código 420540) nos dois anos solicitados."
+NB32,agent_datasus,Indicadores,"Para o conjunto dos municípios de Mato Grosso do Sul em 2019 com população positiva e número de leitos SUS informado, calcule os leitos SUS por 10 mil habitantes. Use a soma de leitos dividida pela soma da população dos municípios elegíveis.",Unanswered,False,True,False,True,False,fora,7.089974332950078,False,False,False,O catálogo não oferece o cálculo da razão entre a soma dos leitos SUS e a soma da população escalada por 10 mil habitantes.,,null,O catálogo não oferece o cálculo da razão entre a soma dos leitos SUS e a soma da população escalada por 10 mil habitantes.
+NB32,text-to-sql-chatbot,Indicadores,"Para o conjunto dos municípios de Mato Grosso do Sul em 2019 com população positiva e número de leitos SUS informado, calcule os leitos SUS por 10 mil habitantes. Use a soma de leitos dividida pela soma da população dos municípios elegíveis.",Correct,True,False,False,False,False,answered,5.0410579580347985,False,True,True,"Leitos SUS por 10 mil habitantes em MS, 2019: 11,82. “Leitos SUS informado” significa que QT_LEITOS_SUS não é NULL; valores iguais a zero permanecem elegíveis. O cálculo considera apenas municípios de Mato Grosso do Sul presentes nas dimensões e indicadores para 2019.","SELECT ROUND(10000.0 * SUM(s.QT_LEITOS_SUS) / SUM(s.QT_POPULACAO), 2) AS leitos_sus_por_10_mil_habitantes
+FROM socioeconomico s
+JOIN municipios m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D
+WHERE m.SG_UF = 'MS'
+  AND s.NU_ANO = 2019
+  AND s.QT_POPULACAO > 0
+  AND s.QT_LEITOS_SUS IS NOT NULL",null,"A resposta informa 11,82 leitos SUS por 10 mil habitantes para MS em 2019. O SQL calcula a razão entre a soma dos leitos SUS e a soma da população dos municípios elegíveis, com população positiva e leitos não nulos, e o resultado obtido coincide com o esperado."

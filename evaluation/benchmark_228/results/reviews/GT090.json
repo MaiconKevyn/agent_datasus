@@ -1,0 +1,118 @@
+{
+  "id": "GT090",
+  "original": {
+    "id": "GT090",
+    "difficulty": "hard",
+    "question": "Quais são os 10 diagnósticos com maior média de dias de internação (com mais de 10000 casos)?",
+    "query": "SELECT c.\"DESCRICAO\" AS diagnostico, COUNT(*) AS total_internacoes, ROUND(AVG(i.\"DIAS_PERM\"), 2) AS media_dias FROM internacoes i JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" GROUP BY c.\"DESCRICAO\" HAVING COUNT(*) > 10000 ORDER BY AVG(i.\"DIAS_PERM\") DESC LIMIT 10;",
+    "tables": [
+      "internacoes",
+      "cid"
+    ],
+    "notes": "HARD: JOIN cid for descriptions + GROUP BY + HAVING volume threshold + ORDER BY raw AVG (not ROUND, to avoid tie-breaking at rank 10). Top: Doenc p/HIV result em outr afeccoes espec ~26.27 days.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...ternacoes, ROUND(AVG(i.\"DIAS_PERM\"), 2) AS media_dias FROM internacoes i JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" GROUP...\n                                                                      ^",
+    "seconds": 0.0007668749894946814,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais são os 10 diagnósticos com maior média de dias de internação (com mais de 10000 casos)?",
+    "sql": "SELECT i.DIAG_PRINC AS cid, c.DESCRICAO AS diagnostico, COUNT(*) AS total_internacoes, ROUND(AVG(i.DIAS_PERM), 2) AS media_dias\nFROM internacao i LEFT JOIN cid c ON i.DIAG_PRINC = c.CID\nGROUP BY 1, 2 HAVING COUNT(*) > 10000 ORDER BY AVG(i.DIAS_PERM) DESC LIMIT 10",
+    "category": "join_dimensao",
+    "prior_reason": "Gold agrupava pela descrição e fundia 6 códigos F7x1 (F721 sumia do top 10, B220 entrava). Agrupa pelo código."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais são os 10 diagnósticos principais, agrupados por código CID-10, com maior média de dias de internação entre os códigos com mais de 10.000 internações?",
+    "sql": "SELECT i.DIAG_PRINC AS cid, COALESCE(c.DESCRICAO, cm.DESCRICAO) AS diagnostico, COUNT(*) AS total_internacoes, ROUND(AVG(i.DIAS_PERM), 2) AS media_dias\nFROM internacao i\nLEFT JOIN cid c ON i.DIAG_PRINC = c.CID\nLEFT JOIN cid_manuais cm ON i.DIAG_PRINC = cm.CID\nGROUP BY i.DIAG_PRINC, COALESCE(c.DESCRICAO, cm.DESCRICAO)\nHAVING COUNT(*) > 10000\nORDER BY AVG(i.DIAS_PERM) DESC\nLIMIT 10",
+    "reason": "Agrupar apenas pela descrição pode fundir códigos CID-10 distintos com o mesmo rótulo, alterando as contagens e o ranking. A pergunta foi explicitada como agrupamento por código, mantendo a intenção de comparar diagnósticos principais. A dimensão cid não contém todos os códigos do fato; cid_manuais complementa as descrições, e os LEFT JOINs preservam as internações.",
+    "second_review": {
+      "status": "Corrected",
+      "question": "Quais são os 10 diagnósticos principais, agrupados por descrição, com maior média de dias de internação entre aqueles com mais de 10.000 internações?",
+      "sql": "SELECT COALESCE(c.DESCRICAO, cm.DESCRICAO) AS diagnostico, COUNT(*) AS total_internacoes, ROUND(AVG(i.DIAS_PERM), 2) AS media_dias\nFROM internacao i\nLEFT JOIN cid c ON i.DIAG_PRINC = c.CID\nLEFT JOIN cid_manuais cm ON i.DIAG_PRINC = cm.CID\nGROUP BY COALESCE(c.DESCRICAO, cm.DESCRICAO)\nHAVING COUNT(*) > 10000\nORDER BY AVG(i.DIAS_PERM) DESC\nLIMIT 10",
+      "reason": "A redação candidata altera o agrupamento da intenção original: agrupa por código CID-10, enquanto a consulta original agrupa por descrição. Códigos diferentes com a mesma descrição passariam a ser resultados separados, podendo mudar a classificação. A consulta ajustada mantém o agrupamento original e usa LEFT JOIN às dimensões CID principal e manual para não excluir diagnósticos ausentes da tabela cid. Cada linha de internacao representa uma AIH."
+    }
+  },
+  "status": "Unverifiable",
+  "question": "Quais são os 10 diagnósticos principais, agrupados por código CID-10, com maior média de dias de internação entre os códigos com mais de 10.000 internações?",
+  "sql": "SELECT i.DIAG_PRINC AS cid, COALESCE(c.DESCRICAO, cm.DESCRICAO) AS diagnostico, COUNT(*) AS total_internacoes, ROUND(AVG(i.DIAS_PERM), 2) AS media_dias\nFROM internacao i\nLEFT JOIN cid c ON i.DIAG_PRINC = c.CID\nLEFT JOIN cid_manuais cm ON i.DIAG_PRINC = cm.CID\nGROUP BY i.DIAG_PRINC, COALESCE(c.DESCRICAO, cm.DESCRICAO)\nHAVING COUNT(*) > 10000\nORDER BY AVG(i.DIAS_PERM) DESC\nLIMIT 10",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "cid",
+      "diagnostico",
+      "total_internacoes",
+      "media_dias"
+    ],
+    "rows": [
+      [
+        "F205",
+        "Esquizofrenia residual",
+        61923,
+        24.08
+      ],
+      [
+        "B207",
+        "Doenc p/HIV result em infecc mult",
+        45236,
+        23.9
+      ],
+      [
+        "F206",
+        "Esquizofrenia simples",
+        28374,
+        22.9
+      ],
+      [
+        "F721",
+        "Compr signif comport req vigilancia ou trat",
+        11840,
+        22.56
+      ],
+      [
+        "F302",
+        "Mania c/sint psicoticos",
+        11953,
+        22.25
+      ],
+      [
+        "P220",
+        "Sindr da angustia respirat do recem-nascido",
+        167197,
+        21.83
+      ],
+      [
+        "F068",
+        "Out trans ment esp dev les disf cer doen fis",
+        41157,
+        21.65
+      ],
+      [
+        "F203",
+        "Esquizofrenia indiferenciada",
+        27342,
+        21.53
+      ],
+      [
+        "F201",
+        "Esquizofrenia hebefrenica",
+        45496,
+        21.38
+      ],
+      [
+        "I330",
+        "Endocardite infecc aguda e subaguda",
+        15046,
+        20.94
+      ]
+    ],
+    "truncated": false,
+    "seconds": 3.0518317919922993
+  },
+  "difficulty": "hard",
+  "category": "join_dimensao"
+}

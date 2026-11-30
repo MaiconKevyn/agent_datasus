@@ -1,0 +1,83 @@
+{
+  "id": "GT069",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid_principal",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "O800",
+        13546739,
+        13546739
+      ],
+      [
+        "J189",
+        4719124,
+        4719124
+      ],
+      [
+        "O809",
+        3433207,
+        3433207
+      ],
+      [
+        "N390",
+        2827145,
+        2827145
+      ],
+      [
+        "I64",
+        2703251,
+        2703251
+      ],
+      [
+        "A09",
+        2516535,
+        2516535
+      ],
+      [
+        "I500",
+        2135024,
+        2135024
+      ],
+      [
+        "Z302",
+        2104129,
+        2104129
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta apresenta corretamente os cinco primeiros códigos e suas contagens, mas omite os outros cinco solicitados, apesar de dizer que aparecem nos detalhes da consulta. O SQL calcula o ranking dos 10 códigos por número de internações, e os resultados exibidos correspondem aos 10 códigos e valores esperados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": false,
+    "reason": "Os cinco códigos, descrições e contagens apresentados correspondem às linhas retornadas pela consulta. Porém, a resposta afirma que os demais grupos estão nos detalhes da consulta; essa informação não é sustentada pelo material fornecido, que não inclui tais detalhes. A consulta retornou 10 códigos, mas a prévia de replay é truncada após oito; isso não permite concluir que as linhas restantes foram inventadas."
+  }
+}

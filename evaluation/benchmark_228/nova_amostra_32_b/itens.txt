@@ -1,0 +1,127 @@
+Calendário | fácil | No dia 29 de fevereiro de 2020, quantas entradas e quantas saídas hospitalares ficaram registradas no Brasil? Quero as duas contagens.
+select count(*) filter(where dt_inter=date '2020-02-29') entradas,count(*) filter(where dt_saida=date '2020-02-29') saidas from internacao
+select (select count(*) from internacao where dt_inter=date '2020-02-29'),(select count(*) from internacao where dt_saida=date '2020-02-29')
+
+Calendário | média | Das AIHs iniciadas em novembro de 2021, quantas ainda estavam abertas em 1º de dezembro, considerando somente aquelas cuja data de saída foi posterior a 1º de dezembro?
+select count(*) aihs from internacao where dt_inter between date '2021-11-01' and date '2021-11-30' and dt_saida>date '2021-12-01'
+select sum((dt_saida>=date '2021-12-02')::int) from internacao where year(dt_inter)=2021 and month(dt_inter)=11
+
+Calendário | média | Qual foi o mês de 2010 com menos altas eletivas? Informe o mês e a quantidade; se houver empate, escolha o primeiro no calendário.
+select month(dt_saida) mes,count(*) altas from internacao where year(dt_saida)=2010 and car_int=1 group by 1 order by altas,mes limit 1
+with m as (select month(dt_saida) mes,count(n_aih) n from internacao where car_int=1 and dt_saida between date '2010-01-01' and date '2010-12-31' group by 1) select mes,n from m qualify row_number() over(order by n,mes)=1
+
+Calendário | difícil | Em janeiro de 2023, quantos dias tiveram mais de 35 mil internações iniciadas no país? Conte os dias, não as AIHs.
+select count(*) dias from (select dt_inter from internacao where dt_inter between date '2023-01-01' and date '2023-01-31' group by 1 having count(*)>35000)
+with t as (select dt_inter,count(n_aih) n from internacao where year(dt_inter)=2023 and month(dt_inter)=1 group by 1) select sum((n>35000)::int) from t
+
+Perfil | fácil | Nas internações iniciadas em 2017 em leito pediátrico, quantas eram de crianças com menos de um ano completo?
+select count(*) aihs from internacao where year(dt_inter)=2017 and espec=7 and idade=0
+select sum((idade<1)::int) from internacao where espec=7 and dt_inter between date '2017-01-01' and date '2017-12-31'
+
+Perfil | fácil | Quantas AIHs iniciadas em 2020 registraram tanto raça/cor indígena quanto sexo feminino?
+select count(*) aihs from internacao where year(dt_inter)=2020 and raca_cor=5 and sexo=3
+select sum((raca_cor=5 and sexo=3)::int) from internacao where dt_inter between date '2020-01-01' and date '2020-12-31'
+
+Perfil | média | Das internações com saída em 2011 e idade registrada de 18 a 24 anos completos, que percentual tem raça/cor sem informação (código 99)?
+select round(100.0*count(*) filter(where raca_cor=99)/count(*),2) percentual from internacao where year(dt_saida)=2011 and idade between 18 and 24
+select round(100*avg(case when raca_cor=99 then 1 else 0 end),2) from internacao where dt_saida between date '2011-01-01' and date '2011-12-31' and idade>=18 and idade<25
+
+Perfil | difícil | Entre as AIHs iniciadas em 2018 de pessoas com 60 anos ou mais, qual a idade completa mais frequente para cada sexo registrado? Informe o nome do sexo, a idade e a contagem. Prefira a menor idade em empate.
+with c as (select sexo,idade,count(*) n from internacao where year(dt_inter)=2018 and idade>=60 group by 1,2) select case when sexo=1 then 'Masculino' else 'Feminino' end sexo,idade,n from c qualify row_number() over(partition by c.sexo order by n desc,idade)=1 order by 1
+with c as (select sexo,idade,count(n_aih) n from internacao where dt_inter between date '2018-01-01' and date '2018-12-31' and idade>=60 group by 1,2), t as (select sexo,first(idade order by n desc,idade) idade,max(n) n from c group by 1) select case sexo when 3 then 'Feminino' else 'Masculino' end,idade,n from t order by 1
+
+Assistência | fácil | Quantos dias de permanência somaram, juntos, os registros encerrados em 2015 em leitos de reabilitação?
+select sum(dias_perm)::bigint dias from internacao where year(dt_saida)=2015 and espec=8
+select sum(d) from (select dt_saida,sum(dias_perm) d from internacao where espec=8 and dt_saida between date '2015-01-01' and date '2015-12-31' group by 1)
+
+Assistência | média | Entre as saídas de 2021 em leitos obstétricos, quantas AIHs registraram a realização do exame VDRL?
+select count(*) aihs from internacao where year(dt_saida)=2021 and espec=2 and ind_vdrl
+select sum(ind_vdrl::int) from internacao where espec=2 and dt_saida between date '2021-01-01' and date '2021-12-31'
+
+Assistência | média | Nas internações de urgência encerradas em 2014, que proporção percentual teve zero dias de permanência registrados?
+select round(100.0*count(*) filter(where dias_perm=0)/count(*),2) percentual from internacao where year(dt_saida)=2014 and car_int=2
+select round(100*avg(case when dias_perm=0 then 1 else 0 end),2) from internacao where car_int=2 and dt_saida between date '2014-01-01' and date '2014-12-31'
+
+Assistência | difícil | Dos hospitais com pelo menos 500 internações encerradas em 2022, quantos não tiveram nenhum óbito nessas internações daquele ano?
+select count(*) hospitais from (select cnes from internacao where year(dt_saida)=2022 group by 1 having count(*)>=500 and count(*) filter(where morte)=0)
+with t as (select cnes,count(n_aih) n,sum(case when morte then 1 else 0 end) d from internacao where dt_saida between date '2022-01-01' and date '2022-12-31' group by 1) select sum((n>=500 and d=0)::int) from t
+
+Financeiro | fácil | Qual o maior valor nominal registrado só para serviços hospitalares em uma AIH com alta em junho de 2018?
+select max(val_sh) valor_maximo from internacao where dt_saida between date '2018-06-01' and date '2018-06-30'
+select val_sh from internacao where year(dt_saida)=2018 and month(dt_saida)=6 and val_sh is not null order by val_sh desc limit 1
+
+Financeiro | média | Quantas AIHs encerradas em 2020 tiveram valor total de pelo menos R$ 5 mil, mas valor de serviços profissionais inferior a R$ 100?
+select count(*) aihs from internacao where year(dt_saida)=2020 and val_tot>=5000 and val_sp<100
+select sum(case when val_tot>=5000 and val_sp<100 then 1 else 0 end) from internacao where dt_saida between date '2020-01-01' and date '2020-12-31'
+
+Financeiro | média | Para as internações de alta complexidade com saída em 2024, qual foi o valor nominal de UTI somado apenas nas AIHs que registraram óbito?
+select cast(sum(val_uti::decimal(18,2)) as double) valor_uti from internacao where year(dt_saida)=2024 and complex=3 and morte
+select sum(round(val_uti*100)::bigint)/100.0 from internacao where dt_saida between date '2024-01-01' and date '2024-12-31' and morte is true and complex=3
+
+Financeiro | difícil | Entre os hospitais com pelo menos mil altas em 2019, qual o maior valor médio por AIH? Informe o CNES e a média nominal do valor total em reais. Em empate na média integral, escolha o menor CNES.
+select cnes,round(avg(val_tot),2) media from internacao where year(dt_saida)=2019 group by cnes having count(*)>=1000 order by avg(val_tot) desc nulls last,cnes limit 1
+with t as (select cnes,sum(val_tot::decimal(18,2))/count(val_tot) v,count(n_aih) n from internacao where dt_saida between date '2019-01-01' and date '2019-12-31' group by 1) select cnes,round(v,2) from t where n>=1000 qualify row_number() over(order by v desc nulls last,cnes)=1
+
+Território | fácil | Quantos CNES diferentes receberam, em 2012, internações iniciadas por residentes de Rio Branco (AC)? Inclua hospitais de qualquer UF.
+select count(distinct cnes) hospitais from internacao where year(dt_inter)=2012 and munic_res=120040
+select count(*) from (select distinct cnes from internacao join municipios on munic_res=co_municipio_6d where sg_uf='AC' and no_municipio='Rio Branco' and dt_inter between date '2012-01-01' and date '2012-12-31' and cnes is not null)
+
+Território | média | Em quais UFs estavam os hospitais que encerraram internações de residentes de Palmas (TO) em 2016? Liste só as siglas distintas, incluindo o DF se houver ocorrência.
+select distinct m.sg_uf uf from internacao i join hospital h using(cnes) join municipios m on m.co_municipio_6d=case when h.munic_mov between 530000 and 539999 then 530010 else h.munic_mov end where i.munic_res=172100 and year(i.dt_saida)=2016 order by 1
+with h0 as (select cnes,case when left(munic_mov::varchar,2)='53' then 'DF' else m.sg_uf end uf from hospital h left join municipios m on h.munic_mov=m.co_municipio_6d) select uf from h0 where uf is not null and cnes in (select cnes from internacao join municipios on munic_res=co_municipio_6d where sg_uf='TO' and no_municipio='Palmas' and year(dt_saida)=2016) group by 1 order by 1
+
+Território | média | Nas internações iniciadas em 2019 em hospitais de Belo Horizonte, quantas eram simultaneamente de residentes do próprio município e de caráter eletivo?
+select count(*) aihs from internacao i join hospital h using(cnes) where year(i.dt_inter)=2019 and h.munic_mov=310620 and i.munic_res=310620 and i.car_int=1
+with cidade as (select co_municipio_6d cod from municipios where sg_uf='MG' and no_municipio='Belo Horizonte') select count(*) from internacao where car_int=1 and munic_res in (select cod from cidade) and cnes in (select cnes from hospital where munic_mov in (select cod from cidade)) and dt_inter between date '2019-01-01' and date '2019-12-31'
+
+Território | difícil | Considerando as altas de 2018 de residentes do Pará, quais três UFs fora do Pará receberam mais dessas internações? Informe destino e volume; desempate por sigla. Inclua todas as regiões administrativas no DF.
+select m.sg_uf destino,count(*) volume from internacao i join hospital h using(cnes) join municipios m on m.co_municipio_6d=case when h.munic_mov between 530000 and 539999 then 530010 else h.munic_mov end join municipios r on r.co_municipio_6d=i.munic_res where r.sg_uf='PA' and m.sg_uf<>'PA' and year(i.dt_saida)=2018 group by 1 order by volume desc,destino limit 3
+with c as (select cnes,count(n_aih) n from internacao where year(dt_saida)=2018 and munic_res in (select co_municipio_6d from municipios where sg_uf='PA') group by 1), t as (select case when left(h.munic_mov::varchar,2)='53' then 'DF' else m.sg_uf end uf,sum(n) n from c join hospital h using(cnes) left join municipios m on h.munic_mov=m.co_municipio_6d group by 1) select uf,n from t where uf<>'PA' order by n desc,uf limit 3
+
+Diagnósticos | fácil | Quantos códigos distintos de diagnóstico principal da categoria C50 aparecem nas AIHs encerradas em 2012?
+select count(distinct diag_princ) codigos from internacao where year(dt_saida)=2012 and starts_with(diag_princ,'C50')
+select count(*) from (select diag_princ from internacao where dt_saida between date '2012-01-01' and date '2012-12-31' and left(diag_princ,3)='C50' group by 1)
+
+Diagnósticos | média | Das internações iniciadas em 2016 com diagnóstico principal da categoria J45, quantas foram de pessoas com idade de 5 a 14 anos e terminaram em óbito?
+select count(*) aihs from internacao where year(dt_inter)=2016 and left(diag_princ,3)='J45' and idade between 5 and 14 and morte
+select sum(morte::int) from internacao where dt_inter between date '2016-01-01' and date '2016-12-31' and starts_with(diag_princ,'J45') and idade>=5 and idade<15
+
+Diagnósticos | média | Entre as AIHs encerradas em 2010 com CID_MORTE preenchido com um código válido (nem vazio nem 0000), quantas têm o mesmo código em CID_MORTE e DIAG_PRINC?
+select count(*) aihs from internacao where year(dt_saida)=2010 and trim(cid_morte) not in ('','0000') and cid_morte=diag_princ
+select sum(case when cid_morte=diag_princ and length(trim(cid_morte))>0 and cid_morte<>'0000' then 1 else 0 end) from internacao where dt_saida between date '2010-01-01' and date '2010-12-31'
+
+Diagnósticos | difícil | Para cada ano de entrada de 2020 a 2022, qual percentual das AIHs da categoria principal N18 tinha código completo N189? Use todas as subcategorias e a própria categoria N18, quando registrada, no denominador.
+select year(dt_inter) ano,round(100.0*count(*) filter(where diag_princ='N189')/count(*),2) percentual from internacao where year(dt_inter) between 2020 and 2022 and starts_with(diag_princ,'N18') group by 1 order by 1
+with t as (select year(dt_inter) ano,diag_princ,count(n_aih) n from internacao where dt_inter between date '2020-01-01' and date '2022-12-31' and left(diag_princ,3)='N18' group by 1,2) select ano,round(100.0*sum(case when diag_princ='N189' then n else 0 end)/sum(n),2) from t group by 1 order by 1
+
+Cadastros e procedimentos | fácil | No cadastro de municípios, qual é o código IBGE de sete dígitos de Santarém, no Pará?
+select co_municipio_7d codigo from municipios where sg_uf='PA' and no_municipio='Santarém'
+select distinct co_municipio_7d from municipios where upper(strip_accents(no_municipio))='SANTAREM' and sg_uf='PA'
+
+Cadastros e procedimentos | média | Quantos valores distintos de código de natureza constam no cadastro de estabelecimentos hospitalares de Londrina (PR)? Desconsidere códigos nulos e vazios.
+select count(distinct nullif(trim(natureza),'')) naturezas from hospital where munic_mov=411370
+select count(*) from (select trim(natureza) from hospital join municipios on munic_mov=co_municipio_6d where sg_uf='PR' and no_municipio='Londrina' and length(trim(natureza))>0 group by 1)
+
+Cadastros e procedimentos | média | Entre os registros de procedimentos ligados a AIHs iniciadas em março de 2013, quantos códigos de procedimento distintos aparecem em internações de urgência?
+select count(distinct p.proc_rea) codigos from internacao_procedimento p join internacao i using(n_aih) where i.dt_inter between date '2013-03-01' and date '2013-03-31' and car_int=2
+select count(*) from (select proc_rea from internacao_procedimento where proc_rea is not null and n_aih in (select n_aih from internacao where year(dt_inter)=2013 and month(dt_inter)=3 and car_int=2) group by 1)
+
+Cadastros e procedimentos | difícil | Entre as internações iniciadas em 2021, quantas AIHs tiveram pelo menos dois códigos de procedimento distintos? Linhas repetidas do mesmo código devem contar uma única vez para essa decisão.
+select count(*) aihs from (select p.n_aih from internacao_procedimento p join internacao i using(n_aih) where year(dt_inter)=2021 group by 1 having count(distinct proc_rea)>=2)
+select count(*) from (select n_aih from internacao_procedimento where n_aih in (select n_aih from internacao where dt_inter between date '2021-01-01' and date '2021-12-31') group by 1 having min(proc_rea)<>max(proc_rea))
+
+Indicadores | fácil | Quantos médicos foram registrados no indicador municipal de Niterói (RJ) de 2014?
+select qt_medicos medicos from socioeconomico where co_municipio_6d=330330 and nu_ano=2014
+select qt_medicos from socioeconomico join municipios using(co_municipio_6d) where no_municipio='Niterói' and sg_uf='RJ' and nu_ano=2014
+
+Indicadores | média | No cadastro de indicadores de Sergipe, quantos municípios informaram mais enfermeiros do que médicos em 2021? Exclua comparações com dado ausente.
+select count(distinct s.co_municipio_6d) municipios from socioeconomico s join municipios m using(co_municipio_6d) where sg_uf='SE' and nu_ano=2021 and qt_enfermeiros>qt_medicos
+select count(*) from municipios m where sg_uf='SE' and exists(select 1 from socioeconomico s where s.co_municipio_6d=m.co_municipio_6d and nu_ano=2021 and qt_enfermeiros-qt_medicos>0)
+
+Indicadores | média | Qual foi a variação absoluta da população registrada de Florianópolis (SC) entre os indicadores de 2015 e 2021? Calcule a população de 2021 menos a de 2015, em habitantes.
+select max(qt_populacao) filter(where nu_ano=2021)-max(qt_populacao) filter(where nu_ano=2015) variacao from socioeconomico where co_municipio_6d=420540 and nu_ano in (2015,2021)
+select b.qt_populacao-a.qt_populacao from socioeconomico a join socioeconomico b using(co_municipio_6d) join municipios m using(co_municipio_6d) where a.nu_ano=2015 and b.nu_ano=2021 and m.sg_uf='SC' and m.no_municipio='Florianópolis'
+
+Indicadores | difícil | Para o conjunto dos municípios de Mato Grosso do Sul em 2019 com população positiva e número de leitos SUS informado, calcule os leitos SUS por 10 mil habitantes. Use a soma de leitos dividida pela soma da população dos municípios elegíveis.
+select round(10000.0*sum(qt_leitos_sus)/sum(qt_populacao),2) taxa from socioeconomico join municipios using(co_municipio_6d) where sg_uf='MS' and nu_ano=2019 and qt_populacao>0 and qt_leitos_sus is not null
+with x as (select qt_populacao p,qt_leitos_sus l from socioeconomico where nu_ano=2019 and co_municipio_6d in (select co_municipio_6d from municipios where sg_uf='MS') and qt_populacao>0 and qt_leitos_sus is not null) select round(sum(l)*10000.0/sum(p),2) from x

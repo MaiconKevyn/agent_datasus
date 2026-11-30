@@ -1,0 +1,131 @@
+{
+  "state": "answerable",
+  "answer": "Os 10 hospitais com maior número absoluto de mortes são:\n\n1. HOSPITAL DA RESTAURACAO — 59.978\n2. HOSPITAL DE BASE DE SAO JOSE DO RIO PRETO — 42.062\n3. INSTITUTO DO CANCER DO ESTADO DE SAO PAULO — 39.888\n4. HGNI HOSPITAL GERAL DE NOVA IGUACU — 38.185\n5. HOSPITAL NOSSA SENHORA DA CONCEICAO — 38.183\n6. HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO — 37.063\n7. SANTA CASA DE BELO HORIZONTE — 36.918\n8. HOSP STA MARCELINA SAO PAULO — 36.647\n9. HGF HOSPITAL GERAL DE FORTALEZA — 36.544\n10. HOSPITAL GERAL DO ESTADO DR OSVALDO BRANDAO VILELA — 34.095",
+  "sql": "SELECT h.CNES, h.NO_HOSPITAL AS hospital, COUNT(*) AS total_mortes FROM internacao i JOIN hospital h ON i.CNES = h.CNES WHERE i.MORTE = true GROUP BY h.CNES, h.NO_HOSPITAL ORDER BY total_mortes DESC LIMIT 10;",
+  "rows": [
+    {
+      "CNES": "0000655",
+      "hospital": "HOSPITAL DA RESTAURACAO",
+      "total_mortes": 59978
+    },
+    {
+      "CNES": "2077396",
+      "hospital": "HOSPITAL DE BASE DE SAO JOSE DO RIO PRETO",
+      "total_mortes": 42062
+    },
+    {
+      "CNES": "6123740",
+      "hospital": "INSTITUTO DO CANCER DO ESTADO DE SAO PAULO",
+      "total_mortes": 39888
+    },
+    {
+      "CNES": "2798662",
+      "hospital": "HGNI HOSPITAL GERAL DE NOVA IGUACU",
+      "total_mortes": 38185
+    },
+    {
+      "CNES": "2237571",
+      "hospital": "HOSPITAL NOSSA SENHORA DA CONCEICAO",
+      "total_mortes": 38183
+    },
+    {
+      "CNES": "2078015",
+      "hospital": "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+      "total_mortes": 37063
+    },
+    {
+      "CNES": "0027014",
+      "hospital": "SANTA CASA DE BELO HORIZONTE",
+      "total_mortes": 36918
+    },
+    {
+      "CNES": "2077477",
+      "hospital": "HOSP STA MARCELINA SAO PAULO",
+      "total_mortes": 36647
+    },
+    {
+      "CNES": "2497654",
+      "hospital": "HGF HOSPITAL GERAL DE FORTALEZA",
+      "total_mortes": 36544
+    },
+    {
+      "CNES": "2006510",
+      "hospital": "HOSPITAL GERAL DO ESTADO DR OSVALDO BRANDAO VILELA",
+      "total_mortes": 34095
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.2571406364440918,
+  "executed": true,
+  "kind": "answered",
+  "latency": 7.930956582946237,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8665,
+        "completion_tokens": 152,
+        "total_tokens": 8817,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 20,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8898,
+        "completion_tokens": 283,
+        "total_tokens": 9181,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 253,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 135,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 538,
+        "completion_tokens": 225,
+        "total_tokens": 763,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 8.875683832971845,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT186",
+  "question": "Quais sao os 10 hospitais com maior numero absoluto de mortes?"
+}

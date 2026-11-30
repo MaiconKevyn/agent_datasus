@@ -1,0 +1,73 @@
+{
+  "id": "GT108",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "raca",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 6,
+    "rows": [
+      [
+        "Amarela",
+        2680163,
+        2680163
+      ],
+      [
+        "Branca",
+        70083044,
+        70083044
+      ],
+      [
+        "Indígena",
+        588244,
+        588244
+      ],
+      [
+        "Parda",
+        81997213,
+        81997213
+      ],
+      [
+        "Preta",
+        7966355,
+        7966355
+      ],
+      [
+        null,
+        48509476,
+        48509476
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta as seis categorias e suas contagens, todas correspondentes aos resultados: Parda 81.997.213; Branca 70.083.044; Sem informação 48.509.476; Preta 7.966.355; Amarela 2.680.163; Indígena 588.244. O SQL calcula as contagens por raça/cor; a categoria sem informação aparece como NULL no resultado executado, mas sua contagem coincide com a categoria correspondente da referência.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os números de cada categoria coincidem com a execução SQL. A categoria retornada como NULL corresponde a RACA_COR = 99, «Sem informação», conforme o catálogo. A unidade AIHs também está de acordo com a consulta."
+  }
+}

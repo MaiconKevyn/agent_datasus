@@ -1,0 +1,188 @@
+{
+  "state": "answered",
+  "answer": "Entre as combinações hospital-especialidade com mais de 1.000 internações, estes hospitais tiveram a maior taxa de mortalidade em cada especialidade:\n\n| Especialidade | Hospital executante | Internações | Mortalidade |\n|---|---|---:|---:|\n| Cirúrgico | HOSPITAL SAO JOSE DE DOENCAS INFECCIOSAS | 1.622 | 29,59% |\n| Obstétrico | HOSPITAL REGIONAL PUBLICO DA TRANSAMAZONICA | 1.224 | 0,82% |\n| Clínico | HOSPITAL DE APOIO DE BRASILIA HAB | 1.264 | 68,83% |\n| Crônicos | HOSPITAL DE CANCER DE PERNAMBUCO | 9.139 | 70,95% |\n| Psiquiatria | SANTA CASA DE URUGUAIANA | 3.167 | 1,67% |\n| Pneumologia sanitária | HOSPITAL ESCOLA DR HELVIO AUTO | 3.404 | 11,93% |\n| Pediátrico | HOSPITAL REGIONAL DO SUDESTE DO PARA DR GERALDO VELOSO | 2.801 | 19,10% |\n| Reabilitação | HOSPITAL CLINICO DE CORREAS H C C | 3.800 | 6,24% |\n| Leito dia / cirúrgico | HOSPITAL DAS CLINICAS FAEPA RIBEIRAO PRETO | 58.031 | 4,01% |\n| Leito dia / AIDS | CENTRO DE REFERENCIA EM MOLESTIAS INFECCIOSAS | 2.276 | 0,75% |\n| Leito dia / intercorrência pós-transplante | IMIP | 7.963 | 2,59% |\n| Leito dia / geriatria | HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO | 8.437 | 0,01% |\n| Leito dia / saúde mental | HOSPITAL DAS CLINICAS DA FACULDADE DE MEDICINA DE BOTUCATU | 2.303 | 0,13% |\n| Não documentado | HOSPITAL DE AMOR NOSSA SENHORA | 1.613 | 38,31% |\n| Saúde mental (longa permanência) | HOSPITAL MUNICIPAL DR OSWALDO PREDILIANO SANTANA | 1.553 | 1,35% |\n\nO resultado não inclui a especialidade “Leito dia / fibrose cística”, pois ela não aparece na amostra retornada. As taxas consideram todo o período disponível (2008–2025), a especialidade do leito registrada na AIH e a proporção de internações com óbito; não foram identificados empates na maior taxa.",
+  "sql": "WITH taxas AS (\n  SELECT\n    i.ESPEC AS codigo_especialidade,\n    CASE i.ESPEC\n      WHEN 1 THEN 'Cirúrgico'\n      WHEN 2 THEN 'Obstétrico'\n      WHEN 3 THEN 'Clínico'\n      WHEN 4 THEN 'Crônicos'\n      WHEN 5 THEN 'Psiquiatria'\n      WHEN 6 THEN 'Pneumologia sanitária'\n      WHEN 7 THEN 'Pediátrico'\n      WHEN 8 THEN 'Reabilitação'\n      WHEN 9 THEN 'Leito dia / cirúrgico'\n      WHEN 10 THEN 'Leito dia / AIDS'\n      WHEN 11 THEN 'Leito dia / fibrose cística'\n      WHEN 12 THEN 'Leito dia / intercorrência pós-transplante'\n      WHEN 13 THEN 'Leito dia / geriatria'\n      WHEN 14 THEN 'Leito dia / saúde mental'\n      WHEN 17 THEN 'Não documentado'\n      WHEN 87 THEN 'Saúde mental (longa permanência)'\n    END AS especialidade,\n    i.CNES AS cnes,\n    h.NO_HOSPITAL AS hospital,\n    COUNT(*) AS internacoes,\n    AVG(i.MORTE::INT) AS taxa_obito\n  FROM internacao i\n  LEFT JOIN hospital h ON i.CNES = h.CNES\n  GROUP BY i.ESPEC, i.CNES, h.NO_HOSPITAL\n  HAVING COUNT(*) > 1000\n), classificadas AS (\n  SELECT *,\n         DENSE_RANK() OVER (\n           PARTITION BY codigo_especialidade\n           ORDER BY taxa_obito DESC\n         ) AS posicao\n  FROM taxas\n)\nSELECT\n  codigo_especialidade,\n  especialidade,\n  cnes,\n  hospital,\n  internacoes,\n  ROUND(100.0 * taxa_obito, 2) AS taxa_mortalidade_pct\nFROM classificadas\nWHERE posicao = 1\nORDER BY codigo_especialidade, cnes",
+  "rows": [
+    {
+      "codigo_especialidade": 1,
+      "especialidade": "Cirúrgico",
+      "cnes": "2561417",
+      "hospital": "HOSPITAL SAO JOSE DE DOENCAS INFECCIOSAS",
+      "internacoes": 1622,
+      "taxa_mortalidade_pct": 29.59
+    },
+    {
+      "codigo_especialidade": 2,
+      "especialidade": "Obstétrico",
+      "cnes": "5597501",
+      "hospital": "HOSPITAL REGIONAL PUBLICO DA TRANSAMAZONICA",
+      "internacoes": 1224,
+      "taxa_mortalidade_pct": 0.82
+    },
+    {
+      "codigo_especialidade": 3,
+      "especialidade": "Clínico",
+      "cnes": "2649527",
+      "hospital": "HOSPITAL DE APOIO DE BRASILIA HAB",
+      "internacoes": 1264,
+      "taxa_mortalidade_pct": 68.83
+    },
+    {
+      "codigo_especialidade": 4,
+      "especialidade": "Crônicos",
+      "cnes": "0000582",
+      "hospital": "HOSPITAL DE CANCER DE PERNAMBUCO",
+      "internacoes": 9139,
+      "taxa_mortalidade_pct": 70.95
+    },
+    {
+      "codigo_especialidade": 5,
+      "especialidade": "Psiquiatria",
+      "cnes": "2248190",
+      "hospital": "SANTA CASA DE URUGUAIANA",
+      "internacoes": 3167,
+      "taxa_mortalidade_pct": 1.67
+    },
+    {
+      "codigo_especialidade": 6,
+      "especialidade": "Pneumologia sanitária",
+      "cnes": "2720035",
+      "hospital": "HOSPITAL ESCOLA DR HELVIO AUTO",
+      "internacoes": 3404,
+      "taxa_mortalidade_pct": 11.93
+    },
+    {
+      "codigo_especialidade": 7,
+      "especialidade": "Pediátrico",
+      "cnes": "5599504",
+      "hospital": "HOSPITAL REGIONAL DO SUDESTE DO PARA DR GERALDO VELOSO",
+      "internacoes": 2801,
+      "taxa_mortalidade_pct": 19.1
+    },
+    {
+      "codigo_especialidade": 8,
+      "especialidade": "Reabilitação",
+      "cnes": "2275619",
+      "hospital": "HOSPITAL CLINICO DE CORREAS H C C",
+      "internacoes": 3800,
+      "taxa_mortalidade_pct": 6.24
+    },
+    {
+      "codigo_especialidade": 9,
+      "especialidade": "Leito dia / cirúrgico",
+      "cnes": "2082187",
+      "hospital": "HOSPITAL DAS CLINICAS FAEPA RIBEIRAO PRETO",
+      "internacoes": 58031,
+      "taxa_mortalidade_pct": 4.01
+    },
+    {
+      "codigo_especialidade": 10,
+      "especialidade": "Leito dia / AIDS",
+      "cnes": "0009695",
+      "hospital": "CENTRO DE REFERENCIA EM MOLESTIAS INFECCIOSAS",
+      "internacoes": 2276,
+      "taxa_mortalidade_pct": 0.75
+    },
+    {
+      "codigo_especialidade": 12,
+      "especialidade": "Leito dia / intercorrência pós-transplante",
+      "cnes": "0000434",
+      "hospital": "IMIP",
+      "internacoes": 7963,
+      "taxa_mortalidade_pct": 2.59
+    },
+    {
+      "codigo_especialidade": 13,
+      "especialidade": "Leito dia / geriatria",
+      "cnes": "2078015",
+      "hospital": "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+      "internacoes": 8437,
+      "taxa_mortalidade_pct": 0.01
+    },
+    {
+      "codigo_especialidade": 14,
+      "especialidade": "Leito dia / saúde mental",
+      "cnes": "2748223",
+      "hospital": "HOSPITAL DAS CLINICAS DA FACULDADE DE MEDICINA DE BOTUCATU",
+      "internacoes": 2303,
+      "taxa_mortalidade_pct": 0.13
+    },
+    {
+      "codigo_especialidade": 17,
+      "especialidade": "Não documentado",
+      "cnes": "9662561",
+      "hospital": "HOSPITAL DE AMOR NOSSA SENHORA",
+      "internacoes": 1613,
+      "taxa_mortalidade_pct": 38.31
+    },
+    {
+      "codigo_especialidade": 87,
+      "especialidade": "Saúde mental (longa permanência)",
+      "cnes": "2204649",
+      "hospital": "HOSPITAL MUNICIPAL DR OSWALDO PREDILIANO SANTANA",
+      "internacoes": 1553,
+      "taxa_mortalidade_pct": 1.35
+    }
+  ],
+  "columns": [
+    "codigo_especialidade",
+    "especialidade",
+    "cnes",
+    "hospital",
+    "internacoes",
+    "taxa_mortalidade_pct"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.6758194169960916,
+  "executed": true,
+  "kind": "answered",
+  "latency": 12.463726332993247,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12351,
+        "completion_tokens": 957,
+        "total_tokens": 13308,
+        "prompt_tokens_details": {
+          "cached_tokens": 12348,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 255,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 1486,
+        "completion_tokens": 613,
+        "total_tokens": 2099,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1483,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 13.18474579200847,
+  "system": "health-system-chatbot",
+  "id": "GT209",
+  "question": "Para cada especialidade de leito registrada na AIH, qual hospital executante teve a maior taxa de mortalidade entre as combinações hospital-especialidade com mais de 1.000 internações? Inclua todos os hospitais empatados na maior taxa."
+}

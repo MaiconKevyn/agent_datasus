@@ -1,0 +1,54 @@
+{
+  "state": "respondido",
+  "answer": "Hospitais distintos com pelo menos uma internação com UTI no recorte: 1.372.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Internação com utilização de UTI = true",
+    "Ano de entrada = 2020"
+  ],
+  "sql": "SELECT count(distinct i.CNES) AS hospitais, count(*) AS _base\nFROM internacao i\nWHERE (i.MARCA_UTI > 0) = ? AND year(i.DT_INTER) = ?\nLIMIT 30001",
+  "params": [
+    true,
+    2020
+  ],
+  "rows": [
+    [
+      1372
+    ]
+  ],
+  "columns": [
+    "hospitais"
+  ],
+  "sql_seconds": 0.2016,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.3244862909195945,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 6971,
+        "input_tokens_details": {
+          "cache_write_tokens": 38,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 38
+          },
+          "cached_tokens": 6930
+        },
+        "output_tokens": 180,
+        "output_tokens_details": {
+          "reasoning_tokens": 54
+        },
+        "total_tokens": 7151
+      }
+    }
+  ],
+  "wall_seconds": 4.525203458964825,
+  "system": "agent_datasus",
+  "id": "GT041",
+  "question": "Quantos estabelecimentos hospitalares distintos atenderam internações com uso de UTI e entrada em 2020?"
+}

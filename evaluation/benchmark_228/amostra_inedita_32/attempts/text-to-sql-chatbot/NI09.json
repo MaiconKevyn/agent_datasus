@@ -1,0 +1,67 @@
+{
+  "state": "answered",
+  "answer": "O valor médio dos serviços profissionais foi de R$ 1.098,12 nas AIHs de alta complexidade encerradas em 2016. O valor é nominal.",
+  "sql": "SELECT ROUND(AVG(VAL_SP), 2) AS valor_medio_servicos_profissionais\nFROM internacao\nWHERE COMPLEX = 3\n  AND year(DT_SAIDA) = 2016",
+  "rows": [
+    [
+      1098.12
+    ]
+  ],
+  "columns": [
+    "valor_medio_servicos_profissionais"
+  ],
+  "sql_seconds": 0.20844829198904335,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 6.516012625070289,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12760,
+        "completion_tokens": 245,
+        "total_tokens": 13005,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 468,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 46,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 448,
+        "completion_tokens": 38,
+        "total_tokens": 486,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 7.101438499987125,
+  "system": "text-to-sql-chatbot",
+  "id": "NI09",
+  "question": "Nas AIHs de alta complexidade encerradas em 2016, qual foi o valor médio, em reais, dos serviços profissionais?"
+}

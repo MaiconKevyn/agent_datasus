@@ -1,0 +1,51 @@
+{
+  "id": "GT026",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "valor_medio",
+      "_base",
+      "_validos_valor_medio"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        5360.046977060918,
+        9130741,
+        9130741
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 5360.0469770629425,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta a média das internações com óbito: R$ 5.360,05, arredondamento razoável do resultado esperado (R$ 5.360,046977...). O SQL calcula a mesma média; o AVG ignora valores nulos mesmo sem filtro explícito.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta calcula a média de VAL_TOT para AIHs com MORTE = true. O resultado é R$ 5.360,0469, arredondado corretamente para R$ 5.360,05; as 9.130.741 AIHs do recorte têm valor válido. «Por AIH» é compatível com a granularidade da tabela."
+  }
+}

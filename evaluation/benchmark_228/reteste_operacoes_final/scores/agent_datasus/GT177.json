@@ -1,0 +1,56 @@
+{
+  "id": "GT177",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "valor_medio",
+      "_base",
+      "_validos_valor_medio"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "Feminino",
+        1336.0413861586471,
+        123759548,
+        123759548
+      ],
+      [
+        "Masculino",
+        1974.7408307169935,
+        88064947,
+        88064947
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta informa o custo médio de internação por sexo, em reais, com valores que correspondem às médias obtidas: Feminino, R$ 1.336,04, e Masculino, R$ 1.974,74. O SQL calcula a média por sexo; as contagens são apenas colunas auxiliares. A diferença de representação não é uma equivalência a confirmar, pois os valores exibidos arredondados correspondem aos esperados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores médios apresentados correspondem às médias de VAL_TOT retornadas pela execução, arredondadas para centavos. Os rótulos Feminino e Masculino são sustentados pela junção com a dimensão sexo; a unidade de análise por AIH também está explícita no contexto e é compatível com o grão da tabela internacao. O contexto informa o intervalo da base, sem atribuir esse intervalo a uma contagem específica do resultado."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "GT080",
+  "system": "text-to-sql-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "obitos"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        700133
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 700133,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta informa 700.133 óbitos, igual ao resultado obtido (700133), para internações de pacientes residentes no RS. A consulta aplica os filtros e a junção solicitados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O SQL conta internações com MORTE = TRUE entre pacientes cujo município de residência está associado à UF RS. A execução retornou 700.133, e a resposta descreve corretamente esse número e o recorte."
+  }
+}

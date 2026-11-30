@@ -1,0 +1,110 @@
+{
+  "id": "GT205",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio_res",
+      "taxa_uti",
+      "aihs",
+      "uso_uti",
+      "_base",
+      "referencia"
+    ],
+    "row_count": 114,
+    "rows": [
+      [
+        "Bagé",
+        13.179557159836246,
+        136302,
+        17964,
+        136302,
+        7.820530541650835
+      ],
+      [
+        "Cidreira",
+        12.501517911353977,
+        16470,
+        2059,
+        16470,
+        7.820530541650835
+      ],
+      [
+        "Imbé",
+        12.126913853532558,
+        27105,
+        3287,
+        27105,
+        7.820530541650835
+      ],
+      [
+        "Rosário do Sul",
+        12.003308146310289,
+        53202,
+        6386,
+        53202,
+        7.820530541650835
+      ],
+      [
+        "Tramandaí",
+        11.927046233869499,
+        60367,
+        7200,
+        60367,
+        7.820530541650835
+      ],
+      [
+        "São Borja",
+        11.903645278192283,
+        93820,
+        11168,
+        93820,
+        7.820530541650835
+      ],
+      [
+        "Barra do Ribeiro",
+        11.779661016949152,
+        11800,
+        1390,
+        11800,
+        7.820530541650835
+      ],
+      [
+        "Balneário Pinhal",
+        11.558232931726907,
+        12450,
+        1439,
+        12450,
+        7.820530541650835
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta municípios, contagens de internações e de usos de UTI, taxas e a referência estadual de 7,82%, coerentes com os valores exibidos e com a média calculada de 7,8205%. O SQL aplica o filtro de residência no RS, o mínimo de 1.001 AIHs e a comparação com a média estadual. A equivalência integral dos resultados não está comprovada: a execução está truncada e a checagem informa que a equivalência após soma decimal é falsa.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores apresentados correspondem às linhas e às taxas calculadas na execução, com arredondamento a duas casas. A referência estadual de 7,82% também corresponde ao resultado (7,8205%). A execução retornou 114 municípios; a resposta lista essas linhas, incluindo as últimas, sem indicar que a lista esteja truncada. Os totais por município e a unidade AIH estão sustentados pelos dados e pelo catálogo."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "state": "answered",
+  "answer": "Percentual das AIHs iniciadas em 2018 de residentes do Recife atendidas em Olinda, entre Olinda e Jaboatão dos Guararapes: 13,78%. “AIHs iniciadas em 2018” refere-se ao ano de DT_INTER, conforme pedido explícito. O percentual é a parcela das AIHs de residentes do Recife atendidas em Olinda ou Jaboatão dos Guararapes que foram atendidas em Olinda.",
+  "context": [
+    "“AIHs iniciadas em 2018” refere-se ao ano de DT_INTER, conforme pedido explícito.",
+    "O percentual é a parcela das AIHs de residentes do Recife atendidas em Olinda ou Jaboatão dos Guararapes que foram atendidas em Olinda."
+  ],
+  "sql": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE m_atend.CO_MUNICIPIO_6D = 260960) / NULLIF(COUNT(*), 0), 2) AS percentual_olinda\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios m_res ON i.MUNIC_RES = m_res.CO_MUNICIPIO_6D\nJOIN municipios m_atend ON h.MUNIC_MOV = m_atend.CO_MUNICIPIO_6D\nWHERE year(i.DT_INTER) = 2018\n  AND m_res.CO_MUNICIPIO_6D = 261160\n  AND m_atend.CO_MUNICIPIO_6D IN (260960, 260790);",
+  "rows": [
+    [
+      13.78
+    ]
+  ],
+  "columns": [
+    "percentual_olinda"
+  ],
+  "truncated": false,
+  "error": null,
+  "id": "V34",
+  "pergunta": "Das AIHs iniciadas em 2018 por residentes do Recife atendidos em Olinda ou em Jaboatão dos Guararapes (PE), que percentual correspondeu aos hospitais de Olinda? Arredonde a duas casas.",
+  "segundos": 5.65666149999015
+}

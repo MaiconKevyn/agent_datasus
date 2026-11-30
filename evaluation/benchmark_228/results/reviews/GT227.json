@@ -1,0 +1,46 @@
+{
+  "id": "GT227",
+  "original": {
+    "id": "GT227",
+    "difficulty": "hard",
+    "question": "Quais sao os 3 procedimentos mais realizados por sexo e faixa etaria?",
+    "query": "WITH base AS (SELECT s.\"DESCRICAO\" AS sexo, CASE WHEN i.\"IDADE\" < 18 THEN '<18' WHEN i.\"IDADE\" BETWEEN 18 AND 64 THEN '18-64' ELSE '65+' END AS faixa_etaria, p.\"NOME_PROC\" AS procedimento, COUNT(*) AS total_procedimentos FROM internacao_procedimento ip JOIN internacoes i ON ip.\"N_AIH\" = i.\"N_AIH\" JOIN sexo s ON i.\"SEXO\" = s.\"SEXO\" JOIN procedimentos p ON ip.\"PROC_REA\" = p.\"PROC_REA\" WHERE i.\"IDADE\" IS NOT NULL GROUP BY s.\"DESCRICAO\", faixa_etaria, p.\"NOME_PROC\"), ranked AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY sexo, faixa_etaria ORDER BY total_procedimentos DESC) AS rn FROM base) SELECT sexo, faixa_etaria, procedimento, total_procedimentos FROM ranked WHERE rn <= 3 ORDER BY sexo, faixa_etaria, rn;",
+    "tables": [
+      "internacao_procedimento",
+      "internacoes",
+      "sexo",
+      "procedimentos"
+    ],
+    "notes": "Tema: procedimentos. Metrica: top_n_per_group. Denominador/escopo: procedimentos por sexo e faixa. Usa janela por sexo/faixa etaria para top 3 procedimentos.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...*) AS total_procedimentos FROM internacao_procedimento ip JOIN internacoes i ON ip.\"N_AIH\" = i.\"N_AIH\" JOIN sexo s ON i...\n                                                                          ^",
+    "seconds": 0.0008029169985093176,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais são os 3 procedimentos mais realizados para cada combinação de sexo e faixa etária (menor de 18, 18 a 59, 60 ou mais)?",
+    "sql": "SELECT sexo, faixa_etaria, procedimento, total FROM (\n  SELECT s.DESCRICAO AS sexo,\n         CASE WHEN i.IDADE < 18 THEN '<18' WHEN i.IDADE < 60 THEN '18-59' ELSE '60+' END AS faixa_etaria,\n         p.NOME_PROC AS procedimento, COUNT(DISTINCT ip.N_AIH) AS total\n  FROM internacao_procedimento ip JOIN internacao i ON i.N_AIH = ip.N_AIH\n  JOIN sexo s ON i.SEXO = s.SEXO JOIN procedimentos p ON ip.PROC_REA = p.PROC_REA\n  GROUP BY 1, 2, 3)\nQUALIFY ROW_NUMBER() OVER (PARTITION BY sexo, faixa_etaria ORDER BY total DESC) <= 3\nORDER BY sexo, faixa_etaria, total DESC",
+    "category": "agregacao_complexa",
+    "prior_reason": "Pergunta não definia as faixas etárias que o gold usava; faixas explicitadas no enunciado. PROC_REA migrado."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais são os três procedimentos com maior número de internações para cada combinação de sexo e faixa etária (menor de 18 anos, 18 a 64 anos e 65 anos ou mais)? Conte cada AIH uma única vez por procedimento.",
+    "sql": "WITH base AS (\n  SELECT\n    s.DESCRICAO AS sexo,\n    CASE\n      WHEN i.IDADE < 18 THEN '<18'\n      WHEN i.IDADE <= 64 THEN '18-64'\n      ELSE '65+'\n    END AS faixa_etaria,\n    ip.PROC_REA,\n    COALESCE(p.NOME_PROC, pm.NOME_PROC, ip.PROC_REA) AS procedimento,\n    COUNT(DISTINCT i.N_AIH) AS total_internacoes\n  FROM internacao_procedimento ip\n  JOIN internacao i ON i.N_AIH = ip.N_AIH\n  JOIN sexo s ON i.SEXO = s.SEXO\n  LEFT JOIN procedimentos p ON ip.PROC_REA = p.PROC_REA\n  LEFT JOIN procedimentos_manuais pm ON ip.PROC_REA = pm.PROC_REA\n  GROUP BY 1, 2, 3, 4\n), ranked AS (\n  SELECT *, ROW_NUMBER() OVER (\n    PARTITION BY sexo, faixa_etaria\n    ORDER BY total_internacoes DESC, PROC_REA\n  ) AS rn\n  FROM base\n)\nSELECT sexo, faixa_etaria, procedimento, total_internacoes\nFROM ranked\nWHERE rn <= 3\nORDER BY sexo, faixa_etaria, rn;",
+    "reason": "A candidata alterou as faixas etárias da intenção original para 18–59 e 60+, por isso foram restauradas as faixas 18–64 e 65+. A contagem de linhas de procedimento pode repetir a mesma AIH e procedimento; a consulta corrigida conta cada AIH uma vez por procedimento. O LEFT JOIN às dimensões e o fallback para o código preservam procedimentos ausentes da tabela principal."
+  },
+  "status": "Unverifiable",
+  "question": "Quais são os três procedimentos com maior número de internações para cada combinação de sexo e faixa etária (menor de 18 anos, 18 a 64 anos e 65 anos ou mais)? Conte cada AIH uma única vez por procedimento.",
+  "sql": "WITH base AS (\n  SELECT\n    s.DESCRICAO AS sexo,\n    CASE\n      WHEN i.IDADE < 18 THEN '<18'\n      WHEN i.IDADE <= 64 THEN '18-64'\n      ELSE '65+'\n    END AS faixa_etaria,\n    ip.PROC_REA,\n    COALESCE(p.NOME_PROC, pm.NOME_PROC, ip.PROC_REA) AS procedimento,\n    COUNT(DISTINCT i.N_AIH) AS total_internacoes\n  FROM internacao_procedimento ip\n  JOIN internacao i ON i.N_AIH = ip.N_AIH\n  JOIN sexo s ON i.SEXO = s.SEXO\n  LEFT JOIN procedimentos p ON ip.PROC_REA = p.PROC_REA\n  LEFT JOIN procedimentos_manuais pm ON ip.PROC_REA = pm.PROC_REA\n  GROUP BY 1, 2, 3, 4\n), ranked AS (\n  SELECT *, ROW_NUMBER() OVER (\n    PARTITION BY sexo, faixa_etaria\n    ORDER BY total_internacoes DESC, PROC_REA\n  ) AS rn\n  FROM base\n)\nSELECT sexo, faixa_etaria, procedimento, total_internacoes\nFROM ranked\nWHERE rn <= 3\nORDER BY sexo, faixa_etaria, rn;",
+  "expected": {
+    "ok": false,
+    "error": "INTERRUPT Error: Interrupted!",
+    "seconds": 188.54608720802935
+  },
+  "difficulty": "hard",
+  "category": "agregacao_complexa"
+}

@@ -1,0 +1,46 @@
+{
+  "state": "answered",
+  "answer": "Valor total faturado das AIHs com alta em abril de 2021: R$ 3.156.243.536,03 (valor nominal).",
+  "sql": "SELECT SUM(VAL_TOT) AS valor_faturado_reais\nFROM internacao\nWHERE year(DT_SAIDA) = 2021\n  AND month(DT_SAIDA) = 4",
+  "rows": [
+    [
+      3156243536.0305057
+    ]
+  ],
+  "columns": [
+    "valor_faturado_reais"
+  ],
+  "sql_seconds": 0.21449958300217986,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.0499851669883355,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12544,
+        "completion_tokens": 182,
+        "total_tokens": 12726,
+        "prompt_tokens_details": {
+          "cached_tokens": 12508,
+          "cache_write_tokens": 33,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 3.6600485000526533,
+  "system": "text-to-sql-chatbot",
+  "id": "NI10",
+  "question": "Somando o valor total de todas as AIHs com alta em abril de 2021, quanto foi faturado em reais?"
+}

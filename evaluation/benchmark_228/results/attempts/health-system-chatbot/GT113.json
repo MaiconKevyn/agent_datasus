@@ -1,0 +1,159 @@
+{
+  "state": "answered",
+  "answer": "Os 10 municípios do RS com maior taxa de mortalidade acima da média estadual de **5,19%** são: Pinheiro Machado (7,73%), Pirapó (7,64%), Morro Redondo e Santo Antônio das Missões (7,56%), Uruguaiana (7,33%), Rosário do Sul (7,27%), Bagé (7,22%), Bozano (7,15%), Dezesseis de Novembro (7,03%) e Eugênio de Castro (6,93%). Todos tiveram mais de 500 internações no período analisado. As internações foram agrupadas pelo município de **residência** dos pacientes, e a mortalidade corresponde a óbitos durante a internação. A média estadual é a taxa bruta de óbitos sobre internações; o ranking considera as maiores taxas municipais.",
+  "sql": "WITH dados_rs AS (\n    SELECT i.MUNIC_RES,\n           m.NO_MUNICIPIO,\n           COUNT(*) AS internacoes,\n           COUNT(*) FILTER (WHERE i.MORTE) AS obitos\n    FROM internacao i\n    JOIN municipios m\n      ON i.MUNIC_RES = m.CO_MUNICIPIO_6D\n    WHERE m.SG_UF = 'RS'\n    GROUP BY i.MUNIC_RES, m.NO_MUNICIPIO\n), media_estadual AS (\n    SELECT SUM(obitos) * 1.0 / SUM(internacoes) AS taxa_mortalidade_estadual\n    FROM dados_rs\n)\nSELECT d.MUNIC_RES AS codigo_municipio,\n       d.NO_MUNICIPIO AS municipio,\n       'RS' AS uf,\n       d.internacoes,\n       d.obitos,\n       ROUND(100.0 * d.obitos / d.internacoes, 2) AS taxa_mortalidade_pct,\n       ROUND(100.0 * e.taxa_mortalidade_estadual, 2) AS media_estadual_pct\nFROM dados_rs d\nCROSS JOIN media_estadual e\nWHERE d.internacoes > 500\n  AND d.obitos * 1.0 / d.internacoes > e.taxa_mortalidade_estadual\nORDER BY taxa_mortalidade_pct DESC, d.NO_MUNICIPIO\nLIMIT 10",
+  "rows": [
+    {
+      "codigo_municipio": 431450,
+      "municipio": "Pinheiro Machado",
+      "uf": "RS",
+      "internacoes": 12580,
+      "obitos": 972,
+      "taxa_mortalidade_pct": 7.73,
+      "media_estadual_pct": 5.19
+    },
+    {
+      "codigo_municipio": 431455,
+      "municipio": "Pirapó",
+      "uf": "RS",
+      "internacoes": 2972,
+      "obitos": 227,
+      "taxa_mortalidade_pct": 7.64,
+      "media_estadual_pct": 5.19
+    },
+    {
+      "codigo_municipio": 431245,
+      "municipio": "Morro Redondo",
+      "uf": "RS",
+      "internacoes": 6100,
+      "obitos": 461,
+      "taxa_mortalidade_pct": 7.56,
+      "media_estadual_pct": 5.19
+    },
+    {
+      "codigo_municipio": 431770,
+      "municipio": "Santo Antônio das Missões",
+      "uf": "RS",
+      "internacoes": 10637,
+      "obitos": 804,
+      "taxa_mortalidade_pct": 7.56,
+      "media_estadual_pct": 5.19
+    },
+    {
+      "codigo_municipio": 432240,
+      "municipio": "Uruguaiana",
+      "uf": "RS",
+      "internacoes": 118716,
+      "obitos": 8701,
+      "taxa_mortalidade_pct": 7.33,
+      "media_estadual_pct": 5.19
+    },
+    {
+      "codigo_municipio": 431640,
+      "municipio": "Rosário do Sul",
+      "uf": "RS",
+      "internacoes": 53202,
+      "obitos": 3867,
+      "taxa_mortalidade_pct": 7.27,
+      "media_estadual_pct": 5.19
+    },
+    {
+      "codigo_municipio": 430160,
+      "municipio": "Bagé",
+      "uf": "RS",
+      "internacoes": 136302,
+      "obitos": 9841,
+      "taxa_mortalidade_pct": 7.22,
+      "media_estadual_pct": 5.19
+    },
+    {
+      "codigo_municipio": 430258,
+      "municipio": "Bozano",
+      "uf": "RS",
+      "internacoes": 2322,
+      "obitos": 166,
+      "taxa_mortalidade_pct": 7.15,
+      "media_estadual_pct": 5.19
+    },
+    {
+      "codigo_municipio": 430635,
+      "municipio": "Dezesseis de Novembro",
+      "uf": "RS",
+      "internacoes": 3656,
+      "obitos": 257,
+      "taxa_mortalidade_pct": 7.03,
+      "media_estadual_pct": 5.19
+    },
+    {
+      "codigo_municipio": 430783,
+      "municipio": "Eugênio de Castro",
+      "uf": "RS",
+      "internacoes": 2986,
+      "obitos": 207,
+      "taxa_mortalidade_pct": 6.93,
+      "media_estadual_pct": 5.19
+    }
+  ],
+  "columns": [
+    "codigo_municipio",
+    "municipio",
+    "uf",
+    "internacoes",
+    "obitos",
+    "taxa_mortalidade_pct",
+    "media_estadual_pct"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.23948787502013147,
+  "executed": true,
+  "kind": "answered",
+  "latency": 9.827894625021145,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12507,
+        "completion_tokens": 813,
+        "total_tokens": 13320,
+        "prompt_tokens_details": {
+          "cached_tokens": 12504,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 278,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 1109,
+        "completion_tokens": 177,
+        "total_tokens": 1286,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1106,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 10.512218041985761,
+  "system": "health-system-chatbot",
+  "id": "GT113",
+  "question": "Quais são os 10 municípios do RS com taxa de mortalidade acima da média estadual, considerando internações de pacientes residentes em cada município, apenas municípios com mais de 500 internações e todo o período disponível na base? A mortalidade corresponde a óbitos durante a internação."
+}

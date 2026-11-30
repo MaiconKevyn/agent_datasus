@@ -1,0 +1,80 @@
+{
+  "state": "respondido",
+  "answer": "CID principal (código): I219 (Infarto agudo do miocárdio não especificado) — Internações (AIHs): 1.456.345.\nCID principal (código): I210 (Infarto agudo transmural da parede anterior do miocárdio) — Internações (AIHs): 284.308.\nCID principal (código): I214 (Infarto agudo subendocárdico do miocárdio) — Internações (AIHs): 103.792.\nCID principal (código): I211 (Infarto agudo transmural da parede inferior do miocárdio) — Internações (AIHs): 87.839.\nCID principal (código): I213 (Infarto agudo transmural do miocárdio, de localização não especificada) — Internações (AIHs): 79.753.\nCID principal (código): I212 (Infarto agudo transmural do miocárdio de outras localizações) — Internações (AIHs): 31.095.\nCID principal (código): I21 (Infarto agudo do miocárdio) — Internações (AIHs): 20.153.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Categoria do CID principal (uma letra e dois dígitos) = I21",
+    "Ranking solicitado: 10 grupos por Internações (AIHs).",
+    "Descrições dos diagnósticos: DATASUS CID-10 V2008."
+  ],
+  "sql": "SELECT i.DIAG_PRINC AS cid_principal, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE upper(left(i.DIAG_PRINC, 3)) = ?\nGROUP BY 1\nORDER BY aihs DESC NULLS LAST, cid_principal ASC NULLS LAST\nLIMIT 10",
+  "params": [
+    "I21"
+  ],
+  "rows": [
+    [
+      "I219",
+      1456345
+    ],
+    [
+      "I210",
+      284308
+    ],
+    [
+      "I214",
+      103792
+    ],
+    [
+      "I211",
+      87839
+    ],
+    [
+      "I213",
+      79753
+    ],
+    [
+      "I212",
+      31095
+    ],
+    [
+      "I21",
+      20153
+    ]
+  ],
+  "columns": [
+    "cid_principal",
+    "aihs"
+  ],
+  "sql_seconds": 0.35469,
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.2372024999931455,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 7059,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 7056
+        },
+        "output_tokens": 167,
+        "output_tokens_details": {
+          "reasoning_tokens": 49
+        },
+        "total_tokens": 7226
+      }
+    }
+  ],
+  "wall_seconds": 6.533368290984072,
+  "system": "agent_datasus",
+  "id": "GT173",
+  "question": "Quais são os 10 CIDs de infarto agudo do miocárdio mais frequentes nas internações?"
+}

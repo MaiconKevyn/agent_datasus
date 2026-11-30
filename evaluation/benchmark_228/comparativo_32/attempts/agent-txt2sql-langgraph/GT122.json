@@ -1,0 +1,844 @@
+{
+  "state": "answerable",
+  "answer": "O resultado retorna 112 procedimentos, ordenados por volume decrescente. Juntos, eles representam até 80% dos registros, conforme o critério da consulta.\n\nA amostra fornecida mostra apenas os 20 primeiros. O maior volume é **PARTO NORMAL** (código `0310010039`), com **17.714.531 registros**, equivalente a **8,20%** do total. Os demais procedimentos até o limite de 80% não aparecem na amostra.",
+  "sql": "WITH volumes AS ( SELECT p.PROC_REA, p.NOME_PROC, COUNT(*) AS registros_realizados FROM internacao_procedimento ip JOIN procedimentos p ON ip.PROC_REA = p.PROC_REA GROUP BY p.PROC_REA, p.NOME_PROC ), acumulados AS ( SELECT PROC_REA, NOME_PROC, registros_realizados, SUM(registros_realizados) OVER ( ORDER BY registros_realizados DESC, PROC_REA ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW ) AS registros_acumulados, SUM(registros_realizados) OVER () AS total_registros FROM volumes ) SELECT PROC_REA, NOME_PROC, registros_realizados, registros_acumulados, registros_acumulados::DOUBLE / total_registros AS percentual_acumulado FROM acumulados WHERE registros_acumulados - registros_realizados < 0.80 * total_registros ORDER BY registros_realizados DESC, PROC_REA;",
+  "rows": [
+    {
+      "PROC_REA": "0310010039",
+      "NOME_PROC": "PARTO NORMAL",
+      "registros_realizados": 17714531,
+      "registros_acumulados": 17714531,
+      "percentual_acumulado": 0.08197068519275101
+    },
+    {
+      "PROC_REA": "0303140151",
+      "NOME_PROC": "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+      "registros_realizados": 11962505,
+      "registros_acumulados": 29677036,
+      "percentual_acumulado": 0.1373249438785559
+    },
+    {
+      "PROC_REA": "0411010034",
+      "NOME_PROC": "PARTO CESARIANO",
+      "registros_realizados": 11426854,
+      "registros_acumulados": 41103890,
+      "percentual_acumulado": 0.19020057755903708
+    },
+    {
+      "PROC_REA": "0303010061",
+      "NOME_PROC": "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+      "registros_realizados": 4765150,
+      "registros_acumulados": 45869040,
+      "percentual_acumulado": 0.21225041960939886
+    },
+    {
+      "PROC_REA": "0303010037",
+      "NOME_PROC": "TRATAMENTO DE OUTRAS DOENCAS BACTERIANAS",
+      "registros_realizados": 4592711,
+      "registros_acumulados": 50461751,
+      "percentual_acumulado": 0.23350233237876794
+    },
+    {
+      "PROC_REA": "0415010012",
+      "NOME_PROC": "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+      "registros_realizados": 4393964,
+      "registros_acumulados": 54855715,
+      "percentual_acumulado": 0.25383458050841257
+    },
+    {
+      "PROC_REA": "0303170093",
+      "NOME_PROC": "TRATAMENTO EM PSIQUIATRIA (POR DIA)",
+      "registros_realizados": 4282808,
+      "registros_acumulados": 59138523,
+      "percentual_acumulado": 0.2736524749990426
+    },
+    {
+      "PROC_REA": "0303140046",
+      "NOME_PROC": "TRATAMENTO DAS DOENCAS CRONICAS DAS VIAS AEREAS INFERIORES",
+      "registros_realizados": 4058453,
+      "registros_acumulados": 63196976,
+      "percentual_acumulado": 0.2924322086105379
+    },
+    {
+      "PROC_REA": "0303060212",
+      "NOME_PROC": "TRATAMENTO DE INSUFICIENCIA CARDIACA",
+      "registros_realizados": 4041532,
+      "registros_acumulados": 67238508,
+      "percentual_acumulado": 0.3111336434534039
+    },
+    {
+      "PROC_REA": "0301060088",
+      "NOME_PROC": "DIAGNOSTICO E/OU ATENDIMENTO DE URGENCIA EM CLINICA MEDICA",
+      "registros_realizados": 3735057,
+      "registros_acumulados": 70973565,
+      "percentual_acumulado": 0.32841692244758
+    },
+    {
+      "PROC_REA": "0303100044",
+      "NOME_PROC": "TRATAMENTO DE INTERCORRENCIAS CLINICAS NA GRAVIDEZ",
+      "registros_realizados": 3642515,
+      "registros_acumulados": 74616080,
+      "percentual_acumulado": 0.34527198061281583
+    },
+    {
+      "PROC_REA": "0303040149",
+      "NOME_PROC": "TRATAMENTO DE ACIDENTE VASCULAR CEREBRAL - AVC (ISQUEMICO OU HEMORRAGICO AGUDO)",
+      "registros_realizados": 3481380,
+      "registros_acumulados": 78097460,
+      "percentual_acumulado": 0.36138141664678924
+    },
+    {
+      "PROC_REA": "0411020013",
+      "NOME_PROC": "CURETAGEM POS-ABORTAMENTO / PUERPERAL",
+      "registros_realizados": 3096709,
+      "registros_acumulados": 81194169,
+      "percentual_acumulado": 0.3757108594399718
+    },
+    {
+      "PROC_REA": "0303150050",
+      "NOME_PROC": "TRATAMENTO DE OUTRAS DOENCAS DO APARELHO URINARIO",
+      "registros_realizados": 2794208,
+      "registros_acumulados": 83988377,
+      "percentual_acumulado": 0.38864053532758447
+    },
+    {
+      "PROC_REA": "0411010026",
+      "NOME_PROC": "PARTO CESARIANO EM GESTACAO DE ALTO RISCO",
+      "registros_realizados": 2409371,
+      "registros_acumulados": 86397748,
+      "percentual_acumulado": 0.39978944984039566
+    },
+    {
+      "PROC_REA": "0407030026",
+      "NOME_PROC": "COLECISTECTOMIA",
+      "registros_realizados": 2239384,
+      "registros_acumulados": 88637132,
+      "percentual_acumulado": 0.41015178124446633
+    },
+    {
+      "PROC_REA": "0304100021",
+      "NOME_PROC": "TRATAMENTO CLINICO DE PACIENTE ONCOLOGICO",
+      "registros_realizados": 2222783,
+      "registros_acumulados": 90859915,
+      "percentual_acumulado": 0.42043729462016893
+    },
+    {
+      "PROC_REA": "0407040102",
+      "NOME_PROC": "HERNIOPLASTIA INGUINAL / CRURAL (UNILATERAL)",
+      "registros_realizados": 2192076,
+      "registros_acumulados": 93051991,
+      "percentual_acumulado": 0.4305807170858602
+    },
+    {
+      "PROC_REA": "0308010019",
+      "NOME_PROC": "TRATAMENTO DE TRAUMATISMOS DE LOCALIZACAO ESPECIFICADA / NAO ESPECIFICADA",
+      "registros_realizados": 2070015,
+      "registros_acumulados": 95122006,
+      "percentual_acumulado": 0.44015932506082
+    },
+    {
+      "PROC_REA": "0304100013",
+      "NOME_PROC": "TRATAMENTO DE INTERCORRENCIAS CLINICAS DE PACIENTE ONCOLOGICO",
+      "registros_realizados": 1946262,
+      "registros_acumulados": 97068268,
+      "percentual_acumulado": 0.4491652891309167
+    },
+    {
+      "PROC_REA": "0305020013",
+      "NOME_PROC": "TRATAMENTO DA PIELONEFRITE",
+      "registros_realizados": 1931776,
+      "registros_acumulados": 99000044,
+      "percentual_acumulado": 0.45810422194030986
+    },
+    {
+      "PROC_REA": "0303070102",
+      "NOME_PROC": "TRATAMENTO DE OUTRAS DOENCAS DO APARELHO DIGESTIVO",
+      "registros_realizados": 1898545,
+      "registros_acumulados": 100898589,
+      "percentual_acumulado": 0.4668893845008807
+    },
+    {
+      "PROC_REA": "0407020039",
+      "NOME_PROC": "APENDICECTOMIA",
+      "registros_realizados": 1829923,
+      "registros_acumulados": 102728512,
+      "percentual_acumulado": 0.4753570115670432
+    },
+    {
+      "PROC_REA": "0303030038",
+      "NOME_PROC": "TRATAMENTO DE DIABETES MELLITUS",
+      "registros_realizados": 1824621,
+      "registros_acumulados": 104553133,
+      "percentual_acumulado": 0.4838001046180013
+    },
+    {
+      "PROC_REA": "0303010223",
+      "NOME_PROC": "TRATAMENTO DE INFECCAO PELO CORONAVIRUS ? COVID 19",
+      "registros_realizados": 1792677,
+      "registros_acumulados": 106345810,
+      "percentual_acumulado": 0.4920953827723756
+    },
+    {
+      "PROC_REA": "0303070129",
+      "NOME_PROC": "TRATAMENTO DE TRANSTORNOS DAS VIAS BILIARES E PANCREAS",
+      "registros_realizados": 1673930,
+      "registros_acumulados": 108019740,
+      "percentual_acumulado": 0.49984118135234934
+    },
+    {
+      "PROC_REA": "0415040035",
+      "NOME_PROC": "DEBRIDAMENTO DE ULCERA / DE TECIDOS DESVITALIZADOS",
+      "registros_realizados": 1553741,
+      "registros_acumulados": 109573481,
+      "percentual_acumulado": 0.5070308277721203
+    },
+    {
+      "PROC_REA": "0301060070",
+      "NOME_PROC": "DIAGNOSTICO E/OU ATENDIMENTO DE URGENCIA EM CLINICA CIRURGICA",
+      "registros_realizados": 1521711,
+      "registros_acumulados": 111095192,
+      "percentual_acumulado": 0.514072261346362
+    },
+    {
+      "PROC_REA": "0310010047",
+      "NOME_PROC": "PARTO NORMAL EM GESTACAO DE ALTO RISCO",
+      "registros_realizados": 1512945,
+      "registros_acumulados": 112608137,
+      "percentual_acumulado": 0.5210731318920708
+    },
+    {
+      "PROC_REA": "0407030034",
+      "NOME_PROC": "COLECISTECTOMIA VIDEOLAPAROSCOPICA",
+      "registros_realizados": 1457396,
+      "registros_acumulados": 114065533,
+      "percentual_acumulado": 0.5278169598103586
+    },
+    {
+      "PROC_REA": "0303160039",
+      "NOME_PROC": "TRATAMENTO DE OUTROS TRANSTORNOS ORIGINADOS NO PERIODO PERINATAL",
+      "registros_realizados": 1436098,
+      "registros_acumulados": 115501631,
+      "percentual_acumulado": 0.5344622352096305
+    },
+    {
+      "PROC_REA": "0303060107",
+      "NOME_PROC": "TRATAMENTO DE CRISE HIPERTENSIVA",
+      "registros_realizados": 1402856,
+      "registros_acumulados": 116904487,
+      "percentual_acumulado": 0.5409536894596336
+    },
+    {
+      "PROC_REA": "0303080078",
+      "NOME_PROC": "TRATAMENTO DE ESTREPTOCOCCIAS",
+      "registros_realizados": 1398823,
+      "registros_acumulados": 118303310,
+      "percentual_acumulado": 0.5474264817550311
+    },
+    {
+      "PROC_REA": "0301060010",
+      "NOME_PROC": "DIAGNOSTICO E/OU ATENDIMENTO DE URGENCIA EM CLINICA PEDIATRICA",
+      "registros_realizados": 1393566,
+      "registros_acumulados": 119696876,
+      "percentual_acumulado": 0.5538749482643235
+    },
+    {
+      "PROC_REA": "0303080060",
+      "NOME_PROC": "TRATAMENTO DE ESTAFILOCOCCIAS",
+      "registros_realizados": 1386623,
+      "registros_acumulados": 121083499,
+      "percentual_acumulado": 0.560291287337259
+    },
+    {
+      "PROC_REA": "0303060190",
+      "NOME_PROC": "TRATAMENTO DE INFARTO AGUDO DO MIOCARDIO",
+      "registros_realizados": 1296589,
+      "registros_acumulados": 122380088,
+      "percentual_acumulado": 0.5662910108830522
+    },
+    {
+      "PROC_REA": "0303060280",
+      "NOME_PROC": "TRATAMENTO DE SINDROME CORONARIANA AGUDA",
+      "registros_realizados": 1213511,
+      "registros_acumulados": 123593599,
+      "percentual_acumulado": 0.571906306493133
+    },
+    {
+      "PROC_REA": "0407040129",
+      "NOME_PROC": "HERNIOPLASTIA UMBILICAL",
+      "registros_realizados": 1199858,
+      "registros_acumulados": 124793457,
+      "percentual_acumulado": 0.577458425394503
+    },
+    {
+      "PROC_REA": "0303070064",
+      "NOME_PROC": "TRATAMENTO DE DOENCAS DO ESOFAGO ESTOMAGO E DUODENO",
+      "registros_realizados": 1177302,
+      "registros_acumulados": 125970759,
+      "percentual_acumulado": 0.5829061706167048
+    },
+    {
+      "PROC_REA": "0303140135",
+      "NOME_PROC": "TRATAMENTO DE OUTRAS DOENCAS DO APARELHO RESPIRATORIO",
+      "registros_realizados": 1172357,
+      "registros_acumulados": 127143116,
+      "percentual_acumulado": 0.5883310337745563
+    },
+    {
+      "PROC_REA": "0415030013",
+      "NOME_PROC": "TRATAMENTO CIRURGICO EM POLITRAUMATIZADO",
+      "registros_realizados": 1134641,
+      "registros_acumulados": 128277757,
+      "percentual_acumulado": 0.5935813731833608
+    },
+    {
+      "PROC_REA": "0303140143",
+      "NOME_PROC": "TRATAMENTO DE OUTRAS INFECCOES AGUDAS DAS VIAS AEREAS INFERIORES",
+      "registros_realizados": 1083147,
+      "registros_acumulados": 129360904,
+      "percentual_acumulado": 0.5985934337202428
+    },
+    {
+      "PROC_REA": "0415020034",
+      "NOME_PROC": "OUTROS PROCEDIMENTOS COM CIRURGIAS SEQUENCIAIS",
+      "registros_realizados": 1073048,
+      "registros_acumulados": 130433952,
+      "percentual_acumulado": 0.6035587630199409
+    },
+    {
+      "PROC_REA": "0409060135",
+      "NOME_PROC": "HISTERECTOMIA TOTAL",
+      "registros_realizados": 1017558,
+      "registros_acumulados": 131451510,
+      "percentual_acumulado": 0.6082673227037037
+    },
+    {
+      "PROC_REA": "0305020056",
+      "NOME_PROC": "TRATAMENTO DE INSUFICIENCIA RENAL CRONICA",
+      "registros_realizados": 1004838,
+      "registros_acumulados": 132456348,
+      "percentual_acumulado": 0.6129170229620798
+    },
+    {
+      "PROC_REA": "0303030046",
+      "NOME_PROC": "TRATAMENTO DE DISTURBIOS METABOLICOS",
+      "registros_realizados": 1003190,
+      "registros_acumulados": 133459538,
+      "percentual_acumulado": 0.6175590974081104
+    },
+    {
+      "PROC_REA": "0304080020",
+      "NOME_PROC": "INTERNACAO P/ QUIMIOTERAPIA DE ADMINISTRACAO CONTINUA",
+      "registros_realizados": 992057,
+      "registros_acumulados": 134451595,
+      "percentual_acumulado": 0.6221496559749877
+    },
+    {
+      "PROC_REA": "0303010010",
+      "NOME_PROC": "TRATAMENTO DE DENGUE CLASSICA",
+      "registros_realizados": 990900,
+      "registros_acumulados": 135442495,
+      "percentual_acumulado": 0.6267348607403579
+    },
+    {
+      "PROC_REA": "0303070072",
+      "NOME_PROC": "TRATAMENTO DE DOENCAS DO FIGADO",
+      "registros_realizados": 964560,
+      "registros_acumulados": 136407055,
+      "percentual_acumulado": 0.6311981820729701
+    },
+    {
+      "PROC_REA": "0303160063",
+      "NOME_PROC": "TRATAMENTO DE TRANSTORNOS RESPIRATORIOS E CARDIOVASCULARES ESPECIFICOS DO PERIODO NEONATAL",
+      "registros_realizados": 908258,
+      "registros_acumulados": 137315313,
+      "percentual_acumulado": 0.6354009764112338
+    },
+    {
+      "PROC_REA": "0303160055",
+      "NOME_PROC": "TRATAMENTO DE TRANSTORNOS RELACIONADOS C/ A DURACAO DA GESTACAO E C/ O CRESCIMENTO FETAL",
+      "registros_realizados": 890658,
+      "registros_acumulados": 138205971,
+      "percentual_acumulado": 0.6395223300351263
+    },
+    {
+      "PROC_REA": "0409060186",
+      "NOME_PROC": "LAQUEADURA TUBARIA",
+      "registros_realizados": 886803,
+      "registros_acumulados": 139092774,
+      "percentual_acumulado": 0.6436258453661835
+    },
+    {
+      "PROC_REA": "0303160047",
+      "NOME_PROC": "TRATAMENTO DE TRANSTORNOS HEMORRAGICOS E HEMATOLOGICOS DO FETO E DO RECEM-NASCIDO",
+      "registros_realizados": 875143,
+      "registros_acumulados": 139967917,
+      "percentual_acumulado": 0.6476754062239696
+    },
+    {
+      "PROC_REA": "0409050083",
+      "NOME_PROC": "POSTECTOMIA",
+      "registros_realizados": 871633,
+      "registros_acumulados": 140839550,
+      "percentual_acumulado": 0.6517087252120147
+    },
+    {
+      "PROC_REA": "0411010042",
+      "NOME_PROC": "PARTO CESARIANO C/ LAQUEADURA TUBARIA",
+      "registros_realizados": 870997,
+      "registros_acumulados": 141710547,
+      "percentual_acumulado": 0.6557391012287904
+    },
+    {
+      "PROC_REA": "0303070110",
+      "NOME_PROC": "TRATAMENTO DE OUTRAS DOENCAS DO INTESTINO",
+      "registros_realizados": 869494,
+      "registros_acumulados": 142580041,
+      "percentual_acumulado": 0.6597625223936514
+    },
+    {
+      "PROC_REA": "0308040015",
+      "NOME_PROC": "TRATAMENTO DE COMPLICACOES DE PROCEDIMENTOS CIRURGICOS OU CLINICOS",
+      "registros_realizados": 824203,
+      "registros_acumulados": 143404244,
+      "percentual_acumulado": 0.6635763679110925
+    },
+    {
+      "PROC_REA": "0303130059",
+      "NOME_PROC": "TRATAMENTO DE PACIENTE SOB CUIDADOS PROLONGADOS POR ENFERMIDADES NEUROLOGICAS",
+      "registros_realizados": 819594,
+      "registros_acumulados": 144223838,
+      "percentual_acumulado": 0.6673688861414576
+    },
+    {
+      "PROC_REA": "0303170190",
+      "NOME_PROC": "TRATAMENTO EM PSIQUIATRIA DE CURTA PERMANENCIA POR DIA (PERMANENCIA ATE 90 DIAS)",
+      "registros_realizados": 813194,
+      "registros_acumulados": 145037032,
+      "percentual_acumulado": 0.6711317895665968
+    },
+    {
+      "PROC_REA": "0415020050",
+      "NOME_PROC": "PROCEDIMENTOS SEQUENCIAIS EM ONCOLOGIA",
+      "registros_realizados": 797627,
+      "registros_acumulados": 145834659,
+      "percentual_acumulado": 0.6748226596053372
+    },
+    {
+      "PROC_REA": "0303040165",
+      "NOME_PROC": "TRATAMENTO DE CRISES EPILETICAS NAO CONTROLADAS",
+      "registros_realizados": 788996,
+      "registros_acumulados": 146623655,
+      "percentual_acumulado": 0.6784735913028425
+    },
+    {
+      "PROC_REA": "0303040084",
+      "NOME_PROC": "TRATAMENTO CONSERVADOR DE TRAUMATISMO CRANIOENCEFALICO (GRAU LEVE)",
+      "registros_realizados": 778930,
+      "registros_acumulados": 147402585,
+      "percentual_acumulado": 0.6820779444645033
+    },
+    {
+      "PROC_REA": "0406030030",
+      "NOME_PROC": "ANGIOPLASTIA CORONARIANA COM IMPLANTE DE STENT",
+      "registros_realizados": 765005,
+      "registros_acumulados": 148167590,
+      "percentual_acumulado": 0.6856178622882312
+    },
+    {
+      "PROC_REA": "0406020566",
+      "NOME_PROC": "TRATAMENTO CIRURGICO DE VARIZES (BILATERAL)",
+      "registros_realizados": 736548,
+      "registros_acumulados": 148904138,
+      "percentual_acumulado": 0.6890261006569101
+    },
+    {
+      "PROC_REA": "0408020407",
+      "NOME_PROC": "TRATAMENTO CIRURGICO DE FRATURA DA EXTREMIDADE / METAFISE DISTAL DOS OSSOS DO ANTEBRACO",
+      "registros_realizados": 728418,
+      "registros_acumulados": 149632556,
+      "percentual_acumulado": 0.6923967189683253
+    },
+    {
+      "PROC_REA": "0412040166",
+      "NOME_PROC": "TORACOSTOMIA COM DRENAGEM PLEURAL FECHADA",
+      "registros_realizados": 727289,
+      "registros_acumulados": 150359845,
+      "percentual_acumulado": 0.6957621130430062
+    },
+    {
+      "PROC_REA": "0401020100",
+      "NOME_PROC": "EXTIRPACAO E SUPRESSAO DE LESAO DE PELE E DE TECIDO CELULAR SUBCUTANEO",
+      "registros_realizados": 713523,
+      "registros_acumulados": 151073368,
+      "percentual_acumulado": 0.6990638075225715
+    },
+    {
+      "PROC_REA": "0407040161",
+      "NOME_PROC": "LAPAROTOMIA EXPLORADORA",
+      "registros_realizados": 706139,
+      "registros_acumulados": 151779507,
+      "percentual_acumulado": 0.7023313339206073
+    },
+    {
+      "PROC_REA": "0408060352",
+      "NOME_PROC": "RETIRADA DE FIO OU PINO INTRA-OSSEO",
+      "registros_realizados": 701059,
+      "registros_acumulados": 152480566,
+      "percentual_acumulado": 0.705575353566995
+    },
+    {
+      "PROC_REA": "0409040240",
+      "NOME_PROC": "VASECTOMIA",
+      "registros_realizados": 678810,
+      "registros_acumulados": 153159376,
+      "percentual_acumulado": 0.7087164201194028
+    },
+    {
+      "PROC_REA": "0303030020",
+      "NOME_PROC": "TRATAMENTO DE DESNUTRICAO",
+      "registros_realizados": 676680,
+      "registros_acumulados": 153836056,
+      "percentual_acumulado": 0.7118476304944464
+    },
+    {
+      "PROC_REA": "0303140100",
+      "NOME_PROC": "TRATAMENTO DE INFECCOES AGUDAS DAS VIAS AEREAS SUPERIORES",
+      "registros_realizados": 645117,
+      "registros_acumulados": 154481173,
+      "percentual_acumulado": 0.7148327889792796
+    },
+    {
+      "PROC_REA": "0305020021",
+      "NOME_PROC": "TRATAMENTO DE CALCULOSE RENAL",
+      "registros_realizados": 643131,
+      "registros_acumulados": 155124304,
+      "percentual_acumulado": 0.7178087576198663
+    },
+    {
+      "PROC_REA": "0303170140",
+      "NOME_PROC": "TRATAMENTO CLINICO PARA CONTENCAO DE COMPORTAMENTO DESORGANIZADO E/OU DISRUPTIVO",
+      "registros_realizados": 639660,
+      "registros_acumulados": 155763964,
+      "percentual_acumulado": 0.720768664855931
+    },
+    {
+      "PROC_REA": "0408050500",
+      "NOME_PROC": "TRATAMENTO CIRURGICO DE FRATURA DA DIAFISE DA TIBIA",
+      "registros_realizados": 627838,
+      "registros_acumulados": 156391802,
+      "percentual_acumulado": 0.7236738679939677
+    },
+    {
+      "PROC_REA": "0405050372",
+      "NOME_PROC": "FACOEMULSIFICACAO C/ IMPLANTE DE LENTE INTRA-OCULAR DOBRAVEL",
+      "registros_realizados": 622645,
+      "registros_acumulados": 157014447,
+      "percentual_acumulado": 0.7265550414939514
+    },
+    {
+      "PROC_REA": "0303060298",
+      "NOME_PROC": "TRATAMENTO DE TROMBOSE VENOSA PROFUNDA",
+      "registros_realizados": 616002,
+      "registros_acumulados": 157630449,
+      "percentual_acumulado": 0.7294054757515733
+    },
+    {
+      "PROC_REA": "0401020053",
+      "NOME_PROC": "EXCISAO E SUTURA DE LESAO NA PELE C/ PLASTICA EM Z OU ROTACAO DE RETALHO",
+      "registros_realizados": 587685,
+      "registros_acumulados": 158218134,
+      "percentual_acumulado": 0.7321248783780104
+    },
+    {
+      "PROC_REA": "0404010032",
+      "NOME_PROC": "AMIGDALECTOMIA C/ ADENOIDECTOMIA",
+      "registros_realizados": 560588,
+      "registros_acumulados": 158778722,
+      "percentual_acumulado": 0.734718894695509
+    },
+    {
+      "PROC_REA": "0303060026",
+      "NOME_PROC": "TRATAMENTO DE ARRITMIAS",
+      "registros_realizados": 560531,
+      "registros_acumulados": 159339253,
+      "percentual_acumulado": 0.7373126472561485
+    },
+    {
+      "PROC_REA": "0303020032",
+      "NOME_PROC": "TRATAMENTO DE ANEMIA APLASTICA E OUTRAS ANEMIAS",
+      "registros_realizados": 549947,
+      "registros_acumulados": 159889200,
+      "percentual_acumulado": 0.7398574243326457
+    },
+    {
+      "PROC_REA": "0409060119",
+      "NOME_PROC": "HISTERECTOMIA C/ ANEXECTOMIA (UNI / BILATERAL)",
+      "registros_realizados": 533178,
+      "registros_acumulados": 160422378,
+      "percentual_acumulado": 0.7423246059921376
+    },
+    {
+      "PROC_REA": "0409070050",
+      "NOME_PROC": "COLPOPERINEOPLASTIA ANTERIOR E POSTERIOR",
+      "registros_realizados": 522005,
+      "registros_acumulados": 160944383,
+      "percentual_acumulado": 0.7447400866799436
+    },
+    {
+      "PROC_REA": "0303040092",
+      "NOME_PROC": "TRATAMENTO CONSERVADOR DE TRAUMATISMO CRANIOENCEFALICO (GRAU MEDIO)",
+      "registros_realizados": 516703,
+      "registros_acumulados": 161461086,
+      "percentual_acumulado": 0.7471310333525453
+    },
+    {
+      "PROC_REA": "0303020059",
+      "NOME_PROC": "TRATAMENTO DE ANEMIAS NUTRICIONAIS",
+      "registros_realizados": 513809,
+      "registros_acumulados": 161974895,
+      "percentual_acumulado": 0.7495085885804089
+    },
+    {
+      "PROC_REA": "0308020030",
+      "NOME_PROC": "TRATAMENTO DE INTOXICACAO OU ENVENENAMENTO POR EXPOSICAO A MEDICAMENTO E SUBSTANCIAS DE USO NAO MEDI",
+      "registros_realizados": 510049,
+      "registros_acumulados": 162484944,
+      "percentual_acumulado": 0.7518687451102023
+    },
+    {
+      "PROC_REA": "0305020048",
+      "NOME_PROC": "TRATAMENTO DE INSUFICIENCIA RENAL AGUDA",
+      "registros_realizados": 503399,
+      "registros_acumulados": 162988343,
+      "percentual_acumulado": 0.7541981300064406
+    },
+    {
+      "PROC_REA": "0407020284",
+      "NOME_PROC": "HEMORROIDECTOMIA",
+      "registros_realizados": 501387,
+      "registros_acumulados": 163489730,
+      "percentual_acumulado": 0.7565182047482861
+    },
+    {
+      "PROC_REA": "0413040178",
+      "NOME_PROC": "TRATAMENTO CIRURGICO DE LESOES EXTENSAS C/ PERDA DE SUBSTANCIA CUTANEA",
+      "registros_realizados": 496867,
+      "registros_acumulados": 163986597,
+      "percentual_acumulado": 0.7588173640339407
+    },
+    {
+      "PROC_REA": "0406020574",
+      "NOME_PROC": "TRATAMENTO CIRURGICO DE VARIZES (UNILATERAL)",
+      "registros_realizados": 485069,
+      "registros_acumulados": 164471666,
+      "percentual_acumulado": 0.7610619302770867
+    },
+    {
+      "PROC_REA": "0406030022",
+      "NOME_PROC": "ANGIOPLASTIA CORONARIANA C/ IMPLANTE DE DOIS STENTS",
+      "registros_realizados": 455545,
+      "registros_acumulados": 164927211,
+      "percentual_acumulado": 0.7631698797218748
+    },
+    {
+      "PROC_REA": "0303080094",
+      "NOME_PROC": "TRATAMENTO DE OUTRAS AFECCOES DA PELE E DO TECIDO SUBCUTANEO",
+      "registros_realizados": 447037,
+      "registros_acumulados": 165374248,
+      "percentual_acumulado": 0.7652384599849656
+    },
+    {
+      "PROC_REA": "0409060046",
+      "NOME_PROC": "CURETAGEM SEMIOTICA C/ OU S/ DILATACAO DO COLO DO UTERO",
+      "registros_realizados": 441418,
+      "registros_acumulados": 165815666,
+      "percentual_acumulado": 0.7672810393745308
+    },
+    {
+      "PROC_REA": "0408050012",
+      "NOME_PROC": "AMPUTACAO / DESARTICULACAO DE MEMBROS INFERIORES",
+      "registros_realizados": 434692,
+      "registros_acumulados": 166250358,
+      "percentual_acumulado": 0.769292495454729
+    },
+    {
+      "PROC_REA": "0408050497",
+      "NOME_PROC": "TRATAMENTO CIRURGICO DE FRATURA BIMALEOLAR / TRIMALEOLAR / DA FRATURA-LUXACAO DO TORNOZELO",
+      "registros_realizados": 434298,
+      "registros_acumulados": 166684656,
+      "percentual_acumulado": 0.7713021283734803
+    },
+    {
+      "PROC_REA": "0303150033",
+      "NOME_PROC": "TRATAMENTO DE DOENCAS INFLAMATORIAS DOS ORGAOS PELVICOS FEMININOS",
+      "registros_realizados": 433003,
+      "registros_acumulados": 167117659,
+      "percentual_acumulado": 0.7733057689214867
+    },
+    {
+      "PROC_REA": "0408060042",
+      "NOME_PROC": "AMPUTACAO / DESARTICULACAO DE DEDO",
+      "registros_realizados": 432546,
+      "registros_acumulados": 167550205,
+      "percentual_acumulado": 0.7753072947873075
+    },
+    {
+      "PROC_REA": "0408050632",
+      "NOME_PROC": "TRATAMENTO CIRURGICO DE FRATURA TRANSTROCANTERIANA",
+      "registros_realizados": 418239,
+      "registros_acumulados": 167968444,
+      "percentual_acumulado": 0.7772426176815084
+    },
+    {
+      "PROC_REA": "0408060379",
+      "NOME_PROC": "RETIRADA DE PLACA E/OU PARAFUSOS",
+      "registros_realizados": 408343,
+      "registros_acumulados": 168376787,
+      "percentual_acumulado": 0.7791321486831286
+    },
+    {
+      "PROC_REA": "0407040080",
+      "NOME_PROC": "HERNIOPLASTIA INCISIONAL",
+      "registros_realizados": 402623,
+      "registros_acumulados": 168779410,
+      "percentual_acumulado": 0.7809952114525782
+    },
+    {
+      "PROC_REA": "0303090316",
+      "NOME_PROC": "TRATAMENTO DAS POLIARTROPATIAS INFLAMATORIAS",
+      "registros_realizados": 398030,
+      "registros_acumulados": 169177440,
+      "percentual_acumulado": 0.782837020971965
+    },
+    {
+      "PROC_REA": "0415040027",
+      "NOME_PROC": "DEBRIDAMENTO DE FASCEITE NECROTIZANTE",
+      "registros_realizados": 386212,
+      "registros_acumulados": 169563652,
+      "percentual_acumulado": 0.7846241449025766
+    },
+    {
+      "PROC_REA": "0303160020",
+      "NOME_PROC": "TRATAMENTO DE INFECCOES ESPECIFICAS DO PERIODO PERINATAL",
+      "registros_realizados": 383481,
+      "registros_acumulados": 169947133,
+      "percentual_acumulado": 0.7863986316405208
+    },
+    {
+      "PROC_REA": "0506020045",
+      "NOME_PROC": "TRATAMENTO DE INTERCORRENCIA POS-TRANSPLANTE DE ORGAOS / CELULAS-TRONCO HEMATOPOETICAS",
+      "registros_realizados": 379626,
+      "registros_acumulados": 170326759,
+      "percentual_acumulado": 0.7881552800856297
+    },
+    {
+      "PROC_REA": "0408020431",
+      "NOME_PROC": "TRATAMENTO CIRURGICO DE FRATURA DIAFISARIA UNICA DO RADIO / DA ULNA",
+      "registros_realizados": 377311,
+      "registros_acumulados": 170704070,
+      "percentual_acumulado": 0.7899012163004108
+    },
+    {
+      "PROC_REA": "0409060216",
+      "NOME_PROC": "OOFORECTOMIA / OOFOROPLASTIA",
+      "registros_realizados": 376409,
+      "registros_acumulados": 171080479,
+      "percentual_acumulado": 0.7916429786785804
+    },
+    {
+      "PROC_REA": "0408050519",
+      "NOME_PROC": "TRATAMENTO CIRURGICO DE FRATURA DA DIAFISE DO FEMUR",
+      "registros_realizados": 365048,
+      "registros_acumulados": 171445527,
+      "percentual_acumulado": 0.7933321701501606
+    },
+    {
+      "PROC_REA": "0408050578",
+      "NOME_PROC": "TRATAMENTO CIRURGICO DE FRATURA DO TORNOZELO UNIMALEOLAR",
+      "registros_realizados": 361920,
+      "registros_acumulados": 171807447,
+      "percentual_acumulado": 0.7950068873856866
+    },
+    {
+      "PROC_REA": "0408020423",
+      "NOME_PROC": "TRATAMENTO CIRURGICO DE FRATURA DIAFISARIA DE AMBOS OS OSSOS DO ANTEBRACO (C/ SINTESE)",
+      "registros_realizados": 352278,
+      "registros_acumulados": 172159725,
+      "percentual_acumulado": 0.7966369880662145
+    },
+    {
+      "PROC_REA": "0303060204",
+      "NOME_PROC": "TRATAMENTO DE INSUFICIENCIA ARTERIAL C/ ISQUEMIA CRITICA",
+      "registros_realizados": 349862,
+      "registros_acumulados": 172509587,
+      "percentual_acumulado": 0.7982559091577696
+    },
+    {
+      "PROC_REA": "0407040064",
+      "NOME_PROC": "HERNIOPLASTIA EPIGASTRICA",
+      "registros_realizados": 342810,
+      "registros_acumulados": 172852397,
+      "percentual_acumulado": 0.7998421984358163
+    },
+    {
+      "PROC_REA": "0303100010",
+      "NOME_PROC": "TRATAMENTO DE COMPLICACOES RELACIONADAS PREDOMINANTEMENTE AO PUERPERIO",
+      "registros_realizados": 341529,
+      "registros_acumulados": 173193926,
+      "percentual_acumulado": 0.8014225601255046
+    }
+  ],
+  "error": null,
+  "sql_seconds": 1.7567081451416016,
+  "executed": true,
+  "kind": "answered",
+  "latency": 7.833404207951389,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8679,
+        "completion_tokens": 512,
+        "total_tokens": 9191,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 34,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 166,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 1802,
+        "completion_tokens": 104,
+        "total_tokens": 1906,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1799,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 8.869171040947549,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT122",
+  "question": "Quais procedimentos, ordenados por volume decrescente de registros de procedimentos realizados, somam até 80% do total desses registros?"
+}

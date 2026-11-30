@@ -1,0 +1,68 @@
+{
+  "id": "GT121",
+  "original": {
+    "id": "GT121",
+    "difficulty": "hard",
+    "question": "Quais municípios com mais de 500 internações aparecem simultaneamente no top-20 de volume e no top-20 de taxa de mortalidade nos estados MA e RS?",
+    "query": "WITH top_volume AS (\n    SELECT mu.\"NO_MUNICIPIO\" AS nome\n    FROM internacoes i\n    JOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\"\n    WHERE mu.\"SG_UF\" IN ('MA', 'RS')\n    GROUP BY mu.\"NO_MUNICIPIO\"\n    HAVING COUNT(*) > 500\n    ORDER BY COUNT(*) DESC\n    LIMIT 20\n), top_mortalidade AS (\n    SELECT mu.\"NO_MUNICIPIO\" AS nome\n    FROM internacoes i\n    JOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\"\n    WHERE mu.\"SG_UF\" IN ('MA', 'RS')\n    GROUP BY mu.\"NO_MUNICIPIO\"\n    HAVING COUNT(*) > 500\n    ORDER BY SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 1.0 / COUNT(*) DESC\n    LIMIT 20\n)\nSELECT tv.nome\nFROM top_volume tv\nWHERE tv.nome IN (SELECT nome FROM top_mortalidade)\nORDER BY tv.nome;",
+    "tables": [
+      "internacoes",
+      "hospital",
+      "municipios"
+    ],
+    "notes": "HARD: two CTEs each computing a different top-20 ranking, combined with IN subquery (intersection). Result: 2 municipalities — Bagé and São Leopoldo (RS cities that are both high-volume and high-mortality).",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 3:     FROM internacoes i\n                 ^",
+    "seconds": 0.0006944580236449838,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais municípios com mais de 500 internações aparecem simultaneamente no top-20 de volume e no top-20 de taxa de mortalidade nos estados MA e RS?",
+    "sql": "WITH top_volume AS (\n    SELECT mu.\"NO_MUNICIPIO\" AS nome\n    FROM internacao i\n    JOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\"\n    WHERE mu.\"SG_UF\" IN ('MA', 'RS')\n    GROUP BY mu.\"NO_MUNICIPIO\"\n    HAVING COUNT(*) > 500\n    ORDER BY COUNT(*) DESC\n    LIMIT 20\n), top_mortalidade AS (\n    SELECT mu.\"NO_MUNICIPIO\" AS nome\n    FROM internacao i\n    JOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\"\n    WHERE mu.\"SG_UF\" IN ('MA', 'RS')\n    GROUP BY mu.\"NO_MUNICIPIO\"\n    HAVING COUNT(*) > 500\n    ORDER BY SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 1.0 / COUNT(*) DESC\n    LIMIT 20\n)\nSELECT tv.nome\nFROM top_volume tv\nWHERE tv.nome IN (SELECT nome FROM top_mortalidade)\nORDER BY tv.nome;",
+    "category": "outros",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Considerando as internações SUS por município de residência, quais municípios dos estados do MA e RS, cada um com mais de 500 internações, aparecem simultaneamente entre os 20 primeiros no volume de internações e na taxa de óbitos durante a internação? Faça as classificações em conjunto para os dois estados; em caso de empate, desempate pelo nome do município e, depois, pela sigla da UF.",
+    "sql": "WITH municipio AS (\n    SELECT\n        mu.CO_MUNICIPIO_6D AS codigo,\n        mu.NO_MUNICIPIO AS nome,\n        mu.SG_UF AS uf,\n        COUNT(*) AS internacoes,\n        SUM(CASE WHEN i.MORTE THEN 1 ELSE 0 END) * 1.0 / COUNT(*) AS taxa_obitos\n    FROM internacao i\n    JOIN municipios mu ON i.MUNIC_RES = mu.CO_MUNICIPIO_6D\n    WHERE mu.SG_UF IN ('MA', 'RS')\n    GROUP BY mu.CO_MUNICIPIO_6D, mu.NO_MUNICIPIO, mu.SG_UF\n    HAVING COUNT(*) > 500\n), top_volume AS (\n    SELECT codigo, nome, uf\n    FROM municipio\n    ORDER BY internacoes DESC, nome, uf\n    LIMIT 20\n), top_mortalidade AS (\n    SELECT codigo, nome, uf\n    FROM municipio\n    ORDER BY taxa_obitos DESC, nome, uf\n    LIMIT 20\n)\nSELECT tv.nome, tv.uf\nFROM top_volume tv\nJOIN top_mortalidade tm ON tv.codigo = tm.codigo\nORDER BY tv.nome, tv.uf;",
+    "reason": "O SQL candidato agrupa apenas pelo nome do município, podendo combinar localidades homônimas, e não define como resolver empates nos cortes do top-20. A revisão agrupa pela chave municipal, aplica um desempate explícito e retorna também a UF. A pergunta esclarece que o ranking é conjunto para MA e RS, que a localização é por residência e que a taxa mede óbitos entre internações SUS, não mortalidade populacional.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Considerando as internações SUS por município de residência, quais municípios dos estados do MA e RS, cada um com mais de 500 internações, aparecem simultaneamente entre os 20 primeiros no volume de internações e na taxa de óbitos durante a internação? Faça as classificações em conjunto para os dois estados; em caso de empate, desempate pelo nome do município e, depois, pela sigla da UF.",
+      "reason": "A consulta conta internações por município de residência, restringe corretamente aos estados MA e RS e aplica o limite de mais de 500 internações antes das classificações. A taxa é calculada como proporção de internações com óbito, e a interseção dos dois top-20 usa o código municipal. A redação explicita residência, classificação conjunta e desempate, resolvendo convenções que estavam indefinidas na pergunta original."
+    }
+  },
+  "status": "Corrected",
+  "question": "Considerando as internações SUS por município de residência, quais municípios dos estados do MA e RS, cada um com mais de 500 internações, aparecem simultaneamente entre os 20 primeiros no volume de internações e na taxa de óbitos durante a internação? Faça as classificações em conjunto para os dois estados; em caso de empate, desempate pelo nome do município e, depois, pela sigla da UF.",
+  "sql": "WITH municipio AS (\n    SELECT\n        mu.CO_MUNICIPIO_6D AS codigo,\n        mu.NO_MUNICIPIO AS nome,\n        mu.SG_UF AS uf,\n        COUNT(*) AS internacoes,\n        SUM(CASE WHEN i.MORTE THEN 1 ELSE 0 END) * 1.0 / COUNT(*) AS taxa_obitos\n    FROM internacao i\n    JOIN municipios mu ON i.MUNIC_RES = mu.CO_MUNICIPIO_6D\n    WHERE mu.SG_UF IN ('MA', 'RS')\n    GROUP BY mu.CO_MUNICIPIO_6D, mu.NO_MUNICIPIO, mu.SG_UF\n    HAVING COUNT(*) > 500\n), top_volume AS (\n    SELECT codigo, nome, uf\n    FROM municipio\n    ORDER BY internacoes DESC, nome, uf\n    LIMIT 20\n), top_mortalidade AS (\n    SELECT codigo, nome, uf\n    FROM municipio\n    ORDER BY taxa_obitos DESC, nome, uf\n    LIMIT 20\n)\nSELECT tv.nome, tv.uf\nFROM top_volume tv\nJOIN top_mortalidade tm ON tv.codigo = tm.codigo\nORDER BY tv.nome, tv.uf;",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "nome",
+      "uf"
+    ],
+    "rows": [
+      [
+        "Bagé",
+        "RS"
+      ],
+      [
+        "Rio Grande",
+        "RS"
+      ],
+      [
+        "São Leopoldo",
+        "RS"
+      ]
+    ],
+    "truncated": false,
+    "seconds": 15.92194837500574
+  },
+  "difficulty": "hard",
+  "category": "outros"
+}

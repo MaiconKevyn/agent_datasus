@@ -1,0 +1,47 @@
+{
+  "id": "NI32",
+  "system": "health-system-chatbot",
+  "category": "Indicadores",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipios"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        2
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 2,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta informa 2 municípios, igual ao resultado obtido, e explicita a exclusão dos registros sem informação de leitos. O SQL aplica os filtros solicitados para 2021, Bahia, população positiva e zero leitos SUS.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta retorna 2 municípios, e o texto informa esse resultado para o recorte de 2021 na Bahia com população positiva e zero leitos SUS. A condição `QT_LEITOS_SUS = 0` exclui registros sem informação de leitos; a afirmação sobre essa exclusão é compatível com a consulta."
+  }
+}

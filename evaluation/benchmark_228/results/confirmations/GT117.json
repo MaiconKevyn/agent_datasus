@@ -1,0 +1,169 @@
+{
+  "id": "GT117",
+  "original": {
+    "id": "GT117",
+    "difficulty": "hard",
+    "question": "Qual a razão entre internações masculinas e femininas em UTI por ano, considerando apenas internações cirúrgicas (ESPEC = 1)?",
+    "query": "SELECT EXTRACT(YEAR FROM \"DT_INTER\") AS ano, COUNT(CASE WHEN \"SEXO\" = 1 THEN 1 END) AS homens_uti, COUNT(CASE WHEN \"SEXO\" = 3 THEN 1 END) AS mulheres_uti, ROUND(COUNT(CASE WHEN \"SEXO\" = 1 THEN 1 END) * 100.0 / NULLIF(COUNT(CASE WHEN \"SEXO\" = 3 THEN 1 END), 0), 2) AS razao_h_m_pct FROM internacoes WHERE \"VAL_UTI\" > 0 AND \"ESPEC\" = 1 AND \"DT_INTER\" IS NOT NULL GROUP BY ano ORDER BY ano;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "HARD: dual conditional aggregation (COUNT CASE WHEN) + NULLIF to avoid division by zero + EXTRACT temporal. 3 simultaneous conditions (VAL_UTI > 0, ESPEC = 1, SEXO filter). Result: 16 rows. 2008: homens 11,689 / mulheres 8,181 → razao 142.88%; consistently ~145% across years.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... WHEN \"SEXO\" = 3 THEN 1 END), 0), 2) AS razao_h_m_pct FROM internacoes WHERE \"VAL_UTI\" > 0 AND \"ESPEC\" = 1 AND \"DT_INTER...\n                                                                      ^",
+    "seconds": 0.0006322080153040588,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual a razão entre internações masculinas e femininas em UTI por ano, considerando apenas internações cirúrgicas (ESPEC = 1)?",
+    "sql": "SELECT year(DT_SAIDA) AS ano,\n       COUNT(*) FILTER (WHERE SEXO = 1) AS homens_uti,\n       COUNT(*) FILTER (WHERE SEXO IN (2, 3)) AS mulheres_uti,\n       ROUND(COUNT(*) FILTER (WHERE SEXO = 1) * 1.0\n             / NULLIF(COUNT(*) FILTER (WHERE SEXO IN (2, 3)), 0), 3) AS razao_h_m\nFROM internacao\nWHERE MARCA_UTI > 0 AND ESPEC = 1\nGROUP BY 1\nORDER BY 1",
+    "category": "taxa",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual a razão entre internações masculinas e femininas que utilizaram UTI, por ano de entrada (data de internação), considerando apenas internações cirúrgicas (ESPEC = 1)?",
+    "sql": "SELECT year(DT_INTER) AS ano,\n       COUNT(*) FILTER (WHERE SEXO = 1) AS homens_uti,\n       COUNT(*) FILTER (WHERE SEXO = 3) AS mulheres_uti,\n       ROUND(COUNT(*) FILTER (WHERE SEXO = 1) * 1.0\n             / NULLIF(COUNT(*) FILTER (WHERE SEXO = 3), 0), 3) AS razao_h_m\nFROM internacao\nWHERE MARCA_UTI > 0\n  AND ESPEC = 1\nGROUP BY 1\nORDER BY 1",
+    "reason": "A consulta candidata usa o ano de alta (DT_SAIDA), mas a consulta original agrupava pelo ano de entrada (DT_INTER); a pergunta foi esclarecida para preservar essa intenção. O catálogo define MARCA_UTI > 0 como indicador de utilização de UTI, enquanto VAL_UTI > 0 indica valor de UTI faturado e não é equivalente. O fato contém apenas SEXO 1 e 3, e ESPEC = 1 corresponde a leito cirúrgico.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Qual a razão entre internações masculinas e femininas que utilizaram UTI, por ano de entrada (data de internação), considerando apenas internações cirúrgicas (ESPEC = 1)?",
+      "reason": "A consulta conta internações por sexo sem multiplicação de linhas, usa SEXO = 1 e 3 conforme os valores presentes no fato, filtra corretamente internações que utilizaram UTI com MARCA_UTI > 0 e limita a leitos cirúrgicos com ESPEC = 1. O agrupamento por DT_INTER corresponde ao ano de entrada especificado. A razão é apresentada como valor decimal, sem percentual, mas isso não altera o construto solicitado."
+    }
+  },
+  "status": "Invalid",
+  "question": "Qual a razão entre internações masculinas e femininas que utilizaram UTI, por ano de entrada (data de internação), considerando apenas internações cirúrgicas (ESPEC = 1)?",
+  "sql": "SELECT year(DT_INTER) AS ano,\n       COUNT(*) FILTER (WHERE SEXO = 1) AS homens_uti,\n       COUNT(*) FILTER (WHERE SEXO = 3) AS mulheres_uti,\n       ROUND(COUNT(*) FILTER (WHERE SEXO = 1) * 1.0\n             / NULLIF(COUNT(*) FILTER (WHERE SEXO = 3), 0), 3) AS razao_h_m\nFROM internacao\nWHERE MARCA_UTI > 0\n  AND ESPEC = 1\nGROUP BY 1\nORDER BY 1",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "ano",
+      "homens_uti",
+      "mulheres_uti",
+      "razao_h_m"
+    ],
+    "rows": [
+      [
+        2008,
+        117635,
+        84574,
+        1.391
+      ],
+      [
+        2009,
+        131634,
+        93468,
+        1.408
+      ],
+      [
+        2010,
+        142066,
+        101468,
+        1.4
+      ],
+      [
+        2011,
+        151541,
+        108974,
+        1.391
+      ],
+      [
+        2012,
+        159863,
+        115771,
+        1.381
+      ],
+      [
+        2013,
+        166600,
+        121837,
+        1.367
+      ],
+      [
+        2014,
+        174918,
+        129249,
+        1.353
+      ],
+      [
+        2015,
+        178880,
+        132301,
+        1.352
+      ],
+      [
+        2016,
+        183414,
+        137614,
+        1.333
+      ],
+      [
+        2017,
+        192685,
+        146643,
+        1.314
+      ],
+      [
+        2018,
+        200433,
+        155304,
+        1.291
+      ],
+      [
+        2019,
+        214205,
+        166581,
+        1.286
+      ],
+      [
+        2020,
+        200232,
+        146874,
+        1.363
+      ],
+      [
+        2021,
+        207187,
+        154842,
+        1.338
+      ],
+      [
+        2022,
+        237621,
+        181872,
+        1.307
+      ],
+      [
+        2023,
+        270743,
+        209935,
+        1.29
+      ],
+      [
+        2024,
+        297256,
+        230431,
+        1.29
+      ],
+      [
+        2025,
+        285055,
+        223789,
+        1.274
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.46667574997991323
+  },
+  "difficulty": "hard",
+  "category": "taxa",
+  "confirmation": {
+    "ok": false,
+    "status": "Invalid",
+    "reason": "A pergunta e o SQL coincidem quanto ao recorte: contam internações (uma AIH por linha), usam MARCA_UTI > 0 para identificar uso de UTI, SEXO = 1/3 para masculino/feminino, ESPEC = 1 para cirúrgicas e agrupam pelo ano de entrada solicitado. A razão é homens divididos por mulheres; não conta pessoas únicas. Porém, o resultado inclui 2025 sem avisar que o fim desse ano está incompleto na base, o que pode tornar a comparação anual enganosa. Também não há perda por joins ou filtros adicionais."
+  }
+}

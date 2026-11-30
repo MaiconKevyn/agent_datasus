@@ -1,0 +1,53 @@
+{
+  "id": "GT072",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf_res",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "MA",
+        7794187,
+        7794187
+      ],
+      [
+        "RS",
+        13478037,
+        13478037
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa os dois totais pedidos por estado de residência: MA, 7.794.187, e RS, 13.478.037. A soma apresentada, 21.272.224, está correta. O SQL executado retorna os mesmos estados e valores; a coluna auxiliar não altera a resposta.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os totais de MA (7.794.187) e RS (13.478.037) correspondem às linhas retornadas pela execução, que filtra a UF de residência. A soma é 21.272.224, aritmeticamente correta. A unidade AIH é sustentada pelo contexto e pelo catálogo."
+  }
+}

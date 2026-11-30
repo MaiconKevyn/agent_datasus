@@ -1,0 +1,61 @@
+{
+  "id": "GT053",
+  "system": "text-to-sql-chatbot",
+  "category": "agregacao_simples",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "valor_total_gasto"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        339253324671.71704
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": true,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 339253324658.65,
+    "literal_found": false
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta informa um total de R$ 339.253.324.671,72, compatível com a soma retornada pela execução (R$ 339.253.324.671,7235, arredondada para centavos). O resultado de referência é R$ 339.253.324.658,65; a diferença de R$ 13,07 é imaterial diante do total de cerca de R$ 339,3 bilhões, embora os valores não sejam idênticos. A resposta cobre o total solicitado e o período informado é respaldado pelo catálogo.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A soma retornada pela consulta é aproximadamente R$ 339.253.324.671,72, compatível com o valor informado após arredondamento. A consulta abrange todas as linhas de `internacao`; o catálogo respalda que a base cobre altas de 2008 a 2025 e que `VAL_TOT` está em reais nominais, sem correção inflacionária."
+  },
+  "answer_reconciliation": {
+    "first_label": "Incorrect",
+    "first_reason": "A resposta informa R$ 339.253.324.671,72, mas o total esperado com soma decimal é R$ 339.253.324.658,65 — diferença de R$ 13,07. O valor informado corresponde ao resultado da execução sem conversão decimal, mas não ao total de referência. O pedido de informar o total foi coberto.",
+    "review": {
+      "label": "Correct",
+      "complete": true,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": true,
+      "sql_equivalent_representation": false,
+      "cause": "nenhum",
+      "reason": "A resposta informa um total de R$ 339.253.324.671,72, compatível com a soma retornada pela execução (R$ 339.253.324.671,7235, arredondada para centavos). O resultado de referência é R$ 339.253.324.658,65; a diferença de R$ 13,07 é imaterial diante do total de cerca de R$ 339,3 bilhões, embora os valores não sejam idênticos. A resposta cobre o total solicitado e o período informado é respaldado pelo catálogo."
+    }
+  }
+}

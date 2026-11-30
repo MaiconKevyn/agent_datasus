@@ -1,0 +1,55 @@
+{
+  "id": "GT160",
+  "original": {
+    "id": "GT160",
+    "difficulty": "easy",
+    "question": "Quantas internacoes tem data de entrada fora do periodo de 2007 a 2023?",
+    "query": "SELECT COUNT(*) AS internacoes_fora_periodo_2007_2023 FROM internacoes WHERE \"DT_INTER\" < DATE '2007-01-01' OR \"DT_INTER\" > DATE '2023-12-31';",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Tema: qualidade de dados. Metrica: count. Denominador/escopo: internacoes fora do periodo esperado. Conta entradas fora de 2007-2023 conforme data quality check DQ002.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT COUNT(*) AS internacoes_fora_periodo_2007_2023 FROM internacoes WHERE \"DT_INTER\" < DATE '2007-01-01' OR \"DT_INTER...\n                                                                   ^",
+    "seconds": 0.000645750027615577,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantas internacoes tem data de entrada fora do periodo de 2007 a 2023?",
+    "sql": "SELECT COUNT(*) AS internacoes_fora_periodo_2007_2023 FROM internacao WHERE \"DT_INTER\" < DATE '2007-01-01' OR \"DT_INTER\" > DATE '2023-12-31'",
+    "category": "filtro",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Quantas internações têm data de entrada fora do período de 2007 a 2023?",
+    "sql": null,
+    "reason": "A consulta conta AIHs cuja data de entrada é anterior a 2007 ou posterior a 2023, sem alterar a intenção original. A base cobre entradas de 2008 a 2025, portanto o resultado corresponde às internações de 2024 e 2025."
+  },
+  "status": "Corrected",
+  "question": "Quantas internações têm data de entrada fora do período de 2007 a 2023?",
+  "sql": "SELECT COUNT(*) AS internacoes_fora_periodo_2007_2023 FROM internacao WHERE \"DT_INTER\" < DATE '2007-01-01' OR \"DT_INTER\" > DATE '2023-12-31'",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "internacoes_fora_periodo_2007_2023"
+    ],
+    "rows": [
+      [
+        27769321
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.7103328749653883
+  },
+  "difficulty": "easy",
+  "category": "filtro",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta pede internações cuja data de entrada está fora do intervalo de 2007 a 2023; o SQL usa corretamente DT_INTER e considera fora as datas anteriores a 2007-01-01 ou posteriores a 2023-12-31, tratando os anos-limite como inclusivos. COUNT(*) conta internações porque cada linha de internacao corresponde a uma AIH única. O escopo temporal disponível começa em 2008, então não há registros anteriores a 2007 na base; isso não invalida a contagem das internações fora do intervalo observado."
+  }
+}

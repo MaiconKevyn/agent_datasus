@@ -1,0 +1,50 @@
+{
+  "id": "GT029",
+  "original": {
+    "id": "GT029",
+    "difficulty": "medium",
+    "question": "Qual é o valor médio de UTI para homens?",
+    "query": "SELECT AVG(\"VAL_UTI\") AS valor_medio_uti_homens FROM internacoes WHERE \"SEXO\" = 1 AND \"VAL_UTI\" > 0;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "CRITICAL: uti_detalhes absorbed into internacoes. Filter VAL_UTI > 0 for UTI records only. Result: ~R$ 8,386.01",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT AVG(\"VAL_UTI\") AS valor_medio_uti_homens FROM internacoes WHERE \"SEXO\" = 1 AND \"VAL_UTI\" > 0;\n                                                             ^",
+    "seconds": 0.000678999989759177,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual é o valor médio de UTI para homens?",
+    "sql": "SELECT AVG(\"VAL_UTI\") AS valor_medio_uti_homens FROM internacao WHERE \"SEXO\" = 1 AND \"VAL_UTI\" > 0",
+    "category": "filtro",
+    "prior_reason": "Base de UTI aceita VAL_UTI > 0 ou MARCA_UTI > 0."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual é o valor médio faturado de UTI entre as internações de homens com valor de UTI positivo?",
+    "reason": "O SQL candidato corresponde à intenção registrada: calcula a média de VAL_UTI para internações masculinas e considera apenas valores positivos. A redação foi esclarecida para explicitar esse recorte; valor positivo faturado não é necessariamente equivalente a todo uso de UTI indicado por MARCA_UTI. O resultado executado diverge da estimativa nas notas, mas isso, por si só, não justifica alterar a consulta."
+  },
+  "status": "Corrected",
+  "question": "Qual é o valor médio faturado de UTI entre as internações de homens com valor de UTI positivo?",
+  "sql": "SELECT AVG(\"VAL_UTI\") AS valor_medio_uti_homens FROM internacao WHERE \"SEXO\" = 1 AND \"VAL_UTI\" > 0",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "valor_medio_uti_homens"
+    ],
+    "rows": [
+      [
+        4356.359335927652
+      ]
+    ],
+    "truncated": false,
+    "seconds": 2.4022293749731034
+  },
+  "difficulty": "medium",
+  "category": "filtro"
+}

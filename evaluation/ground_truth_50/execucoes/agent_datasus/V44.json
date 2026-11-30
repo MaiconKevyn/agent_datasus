@@ -1,0 +1,27 @@
+{
+  "state": "respondido",
+  "answer": "Os dois prefixos com mais linhas vinculadas são **03**, com **19.230 linhas**, e **04**, com **10.642 linhas**. A contagem considera todas as linhas da tabela de procedimentos, inclusive eventuais repetições na mesma AIH.",
+  "context": [
+    "“Linhas vinculadas” significa contar linhas da tabela internacao_procedimento, inclusive eventuais linhas repetidas do mesmo procedimento na AIH.",
+    "A data indicada é a data de alta (DT_SAIDA), conforme o critério de competência da base."
+  ],
+  "sql": "SELECT SUBSTR(ip.PROC_REA, 1, 2) AS prefixo,\n       COUNT(*) AS numero_de_linhas\nFROM internacao_procedimento ip\nJOIN internacao i ON i.N_AIH = ip.N_AIH\nWHERE i.DT_SAIDA = DATE '2020-02-10'\nGROUP BY SUBSTR(ip.PROC_REA, 1, 2)\nORDER BY numero_de_linhas DESC, prefixo ASC\nLIMIT 2;",
+  "rows": [
+    [
+      "03",
+      19230
+    ],
+    [
+      "04",
+      10642
+    ]
+  ],
+  "columns": [
+    "prefixo",
+    "numero_de_linhas"
+  ],
+  "truncated": false,
+  "id": "V44",
+  "pergunta": "Para as AIHs com alta em 10 de fevereiro de 2020, quais os dois prefixos de dois dígitos de procedimento com mais linhas vinculadas? Informe prefixo e número de linhas; desempate pelo prefixo crescente.",
+  "segundos": 6.172584332991391
+}

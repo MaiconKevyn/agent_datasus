@@ -1,0 +1,74 @@
+{
+  "id": "GT179",
+  "system": "text-to-sql-chatbot",
+  "category": "taxa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_raca_cor",
+      "raca_cor",
+      "internacoes",
+      "taxa_mortalidade_pct"
+    ],
+    "row_count": 5,
+    "rows": [
+      [
+        1,
+        "Branca",
+        70083044,
+        4.94
+      ],
+      [
+        2,
+        "Preta",
+        7966355,
+        5.2
+      ],
+      [
+        3,
+        "Parda",
+        81997213,
+        3.7
+      ],
+      [
+        4,
+        "Amarela",
+        2680163,
+        4.3
+      ],
+      [
+        5,
+        "Indígena",
+        588244,
+        2.06
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta apresenta corretamente as taxas e a ordenação: Preta 5,20%, Branca 4,94%, Amarela 4,30%, Parda 3,70% e Indígena 2,06%. O SQL calcula essas taxas para as cinco categorias identificadas; a ordem diferente e a coluna auxiliar de contagem não alteram os valores pedidos. Porém, a afirmação de que o período disponível vai de 2008 a 2025 não é sustentada pelos resultados exibidos.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As taxas e a ordenação correspondem ao resultado da execução. O filtro inclui apenas códigos de raça/cor identificados (1 a 5), excluindo 99, “Sem informação”. O catálogo confirma que a base cobre altas de 2008 a 2025; o recorte de todo esse período é compatível com a consulta, que não aplica filtro temporal."
+  }
+}

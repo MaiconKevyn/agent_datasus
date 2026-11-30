@@ -1,0 +1,106 @@
+{
+  "id": "GT085",
+  "system": "text-to-sql-chatbot",
+  "category": "taxa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_especialidade",
+      "especialidade_leito",
+      "internacoes",
+      "taxa_mortalidade_pct"
+    ],
+    "row_count": 16,
+    "rows": [
+      [
+        17,
+        "Não documentado",
+        2818,
+        44.64
+      ],
+      [
+        4,
+        "Crônicos",
+        404202,
+        23.65
+      ],
+      [
+        3,
+        "Clínico",
+        76642691,
+        9.45
+      ],
+      [
+        6,
+        "Pneumologia sanitária",
+        120359,
+        6.43
+      ],
+      [
+        11,
+        "Leito dia / fibrose cística",
+        107,
+        2.8
+      ],
+      [
+        1,
+        "Cirúrgico",
+        67953885,
+        2.07
+      ],
+      [
+        7,
+        "Pediátrico",
+        22636907,
+        1.56
+      ],
+      [
+        12,
+        "Leito dia / intercorrência pós-transplante",
+        110301,
+        0.33
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta apresenta corretamente as taxas de Não documentado (44,64%), Crônicos (23,65%) e Clínico (9,45%), além dos extremos entre as demais especialidades (6,43% e 0,01%). As contagens citadas e o período de 2008 a 2025 também são sustentados pelos dados disponíveis. Porém, a pergunta pede a taxa por especialidade, e o texto omite as taxas individuais das demais especialidades; portanto, não cobre todos os componentes solicitados.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As taxas e contagens destacadas correspondem às linhas da execução: Não documentado, Crônicos e Clínico; os extremos entre as demais especialidades também são 6,43% para Pneumologia sanitária e 0,01% para Leito dia / geriatria. A fórmula da consulta calcula a proporção de internações com MORTE registrada em cada especialidade. O intervalo de 2008 a 2025 é sustentado pelo catálogo para a base."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta informa corretamente as três maiores taxas (Não documentado: 44,64%; Crônicos: 23,65%; Clínico: 9,45%) e os extremos entre as demais especialidades (6,43% e 0,01%). Porém, a pergunta pede a taxa por especialidade, e o texto não apresenta os valores das outras 13 especialidades. As contagens citadas coincidem com o resultado da execução. O período de 2008 a 2025 não é comprovado pelo resultado exibido. O SQL calcula as taxas por especialidade e seus resultados correspondem às entidades e valores pedidos.",
+    "review": {
+      "label": "Partially Correct",
+      "complete": false,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": true,
+      "sql_equivalent_representation": true,
+      "cause": "redacao",
+      "reason": "A resposta apresenta corretamente as taxas de Não documentado (44,64%), Crônicos (23,65%) e Clínico (9,45%), além dos extremos entre as demais especialidades (6,43% e 0,01%). As contagens citadas e o período de 2008 a 2025 também são sustentados pelos dados disponíveis. Porém, a pergunta pede a taxa por especialidade, e o texto omite as taxas individuais das demais especialidades; portanto, não cobre todos os componentes solicitados."
+    }
+  }
+}

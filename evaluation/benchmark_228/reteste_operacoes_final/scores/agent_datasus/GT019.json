@@ -1,0 +1,74 @@
+{
+  "id": "GT019",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio_res",
+      "uf_res",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 5,
+    "rows": [
+      [
+        "São Paulo",
+        "SP",
+        1854412,
+        1854412
+      ],
+      [
+        "Rio de Janeiro",
+        "RJ",
+        932469,
+        932469
+      ],
+      [
+        "Brasília",
+        "DF",
+        617964,
+        617964
+      ],
+      [
+        "Manaus",
+        "AM",
+        560836,
+        560836
+      ],
+      [
+        "Salvador",
+        "BA",
+        511551,
+        511551
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os cinco municípios de residência com mais internações classificadas como leito obstétrico, com UF e totais corretos: São Paulo (SP), 1.854.412; Rio de Janeiro (RJ), 932.469; Brasília (DF), 617.964; Manaus (AM), 560.836; e Salvador (BA), 511.551. O SQL aplica ESPEC = 2, conta as AIHs por município e UF de residência e retorna os cinco primeiros. A coluna auxiliar _base não altera os resultados solicitados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os cinco municípios, UFs e totais correspondem exatamente às linhas retornadas pela execução. O filtro ESPEC = 2 representa leito obstétrico conforme o catálogo, e a unidade informada é AIH."
+  }
+}

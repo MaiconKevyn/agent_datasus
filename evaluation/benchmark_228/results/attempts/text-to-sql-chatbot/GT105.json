@@ -1,0 +1,67 @@
+{
+  "state": "answered",
+  "answer": "Houve 42.568.836 internações com entrada em fins de semana (sábado ou domingo).",
+  "sql": "SELECT COUNT(*) AS internacoes_fim_de_semana\nFROM internacao\nWHERE dayofweek(DT_INTER) IN (0, 6)",
+  "rows": [
+    [
+      42568836
+    ]
+  ],
+  "columns": [
+    "internacoes_fim_de_semana"
+  ],
+  "sql_seconds": 0.467234667041339,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.744361666962504,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12728,
+        "completion_tokens": 205,
+        "total_tokens": 12933,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 436,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 48,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 458,
+        "completion_tokens": 24,
+        "total_tokens": 482,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 5.359390166995581,
+  "system": "text-to-sql-chatbot",
+  "id": "GT105",
+  "question": "Quantas internações tiveram entrada em fins de semana (sábado e domingo)?"
+}

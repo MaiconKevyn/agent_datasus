@@ -1,0 +1,83 @@
+{
+  "id": "GT180",
+  "system": "agent_datasus",
+  "category": "temporal",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "mes_entrada",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 12,
+    "rows": [
+      [
+        "2023-01",
+        1059726,
+        1059726
+      ],
+      [
+        "2023-02",
+        978941,
+        978941
+      ],
+      [
+        "2023-03",
+        1172498,
+        1172498
+      ],
+      [
+        "2023-04",
+        1082939,
+        1082939
+      ],
+      [
+        "2023-05",
+        1185252,
+        1185252
+      ],
+      [
+        "2023-06",
+        1117054,
+        1117054
+      ],
+      [
+        "2023-07",
+        1120308,
+        1120308
+      ],
+      [
+        "2023-08",
+        1167290,
+        1167290
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente os totais de janeiro a maio de 2023, mas omite os valores de junho a dezembro, portanto não cobre todos os meses solicitados. O SQL efetivamente calcula os totais mensais por data de entrada e retorna os 12 meses, com valores coincidentes com os esperados; usar mês no formato AAAA-MM em vez do número do mês é apenas uma representação diferente.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os cinco meses e valores apresentados correspondem exatamente às linhas da execução. A frase sobre os demais grupos nos detalhes da consulta é compatível com a existência dos outros meses no resultado, embora não os apresente."
+  }
+}

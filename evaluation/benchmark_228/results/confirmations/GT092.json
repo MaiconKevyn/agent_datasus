@@ -1,0 +1,93 @@
+{
+  "id": "GT092",
+  "original": {
+    "id": "GT092",
+    "difficulty": "hard",
+    "question": "Quais são as 5 combinações mais frequentes de diagnóstico e especialidade entre homens com mais de 60 anos?",
+    "query": "SELECT c.\"DESCRICAO\" AS diagnostico, e.DESCRICAO AS especialidade, COUNT(*) AS total FROM internacoes i JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" JOIN especialidade e ON i.\"ESPEC\" = e.\"ESPEC\" WHERE i.\"SEXO\" = 1 AND i.\"IDADE\" > 60 GROUP BY c.\"DESCRICAO\", e.DESCRICAO ORDER BY total DESC LIMIT 5;",
+    "tables": [
+      "internacoes",
+      "cid",
+      "especialidade"
+    ],
+    "notes": "HARD: 2 JOINs (cid + especialidade) + 2 filters (SEXO=1, IDADE>60) + GROUP BY 2 dimensions. Cross-tabulation of diagnosis x specialty. Top: Pneumonia NE x CLINICOS ~79962.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...tico, e.DESCRICAO AS especialidade, COUNT(*) AS total FROM internacoes i JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" JOIN...\n                                                                      ^",
+    "seconds": 0.0006342080305330455,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais são as 5 combinações mais frequentes de diagnóstico e especialidade entre homens com mais de 60 anos?",
+    "sql": "SELECT i.DIAG_PRINC AS cid, c.DESCRICAO AS diagnostico, i.ESPEC AS espec, CASE i.ESPEC WHEN 1 THEN 'Cirúrgico' WHEN 2 THEN 'Obstétrico' WHEN 3 THEN 'Clínico' WHEN 4 THEN 'Crônicos' WHEN 5 THEN 'Psiquiatria' WHEN 6 THEN 'Pneumologia sanitária' WHEN 7 THEN 'Pediátrico' WHEN 8 THEN 'Reabilitação' WHEN 9 THEN 'Leito dia / cirúrgico' WHEN 10 THEN 'Leito dia / AIDS' WHEN 11 THEN 'Leito dia / fibrose cística' WHEN 12 THEN 'Leito dia / intercorrência pós-transplante' WHEN 13 THEN 'Leito dia / geriatria' WHEN 14 THEN 'Leito dia / saúde mental' WHEN 17 THEN 'Não documentado' WHEN 87 THEN 'Saúde mental (longa permanência)' END AS especialidade, COUNT(*) AS total\nFROM internacao i LEFT JOIN cid c ON i.DIAG_PRINC = c.CID\nWHERE i.SEXO = 1 AND i.IDADE > 60 GROUP BY 1, 2, 3, 4 ORDER BY total DESC LIMIT 5",
+    "category": "join_dimensao",
+    "prior_reason": "Mesmo problema do join ESPEC x especialidade; agrupa diagnóstico pelo código."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais são as 5 combinações mais frequentes de diagnóstico principal e especialidade do leito registrada na AIH entre pacientes do sexo masculino com mais de 60 anos?",
+    "reason": "A consulta candidata respeita o domínio de ESPEC da AIH e não o junta à dimensão especialidade, cujos códigos têm outro significado. Ela também agrupa por código de diagnóstico e usa junção à esquerda com CID, evitando excluir diagnósticos sem correspondência nessa dimensão. Especifiquei a especialidade do leito registrada na AIH para eliminar a ambiguidade de “especialidade”; a consulta candidata já implementa esse construto e usa IDADE, definida em anos completos."
+  },
+  "status": "Ambiguous",
+  "question": "Quais são as 5 combinações mais frequentes de diagnóstico principal e especialidade do leito registrada na AIH entre pacientes do sexo masculino com mais de 60 anos?",
+  "sql": "SELECT i.DIAG_PRINC AS cid, c.DESCRICAO AS diagnostico, i.ESPEC AS espec, CASE i.ESPEC WHEN 1 THEN 'Cirúrgico' WHEN 2 THEN 'Obstétrico' WHEN 3 THEN 'Clínico' WHEN 4 THEN 'Crônicos' WHEN 5 THEN 'Psiquiatria' WHEN 6 THEN 'Pneumologia sanitária' WHEN 7 THEN 'Pediátrico' WHEN 8 THEN 'Reabilitação' WHEN 9 THEN 'Leito dia / cirúrgico' WHEN 10 THEN 'Leito dia / AIDS' WHEN 11 THEN 'Leito dia / fibrose cística' WHEN 12 THEN 'Leito dia / intercorrência pós-transplante' WHEN 13 THEN 'Leito dia / geriatria' WHEN 14 THEN 'Leito dia / saúde mental' WHEN 17 THEN 'Não documentado' WHEN 87 THEN 'Saúde mental (longa permanência)' END AS especialidade, COUNT(*) AS total\nFROM internacao i LEFT JOIN cid c ON i.DIAG_PRINC = c.CID\nWHERE i.SEXO = 1 AND i.IDADE > 60 GROUP BY 1, 2, 3, 4 ORDER BY total DESC LIMIT 5",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "cid",
+      "diagnostico",
+      "espec",
+      "especialidade",
+      "total"
+    ],
+    "rows": [
+      [
+        "I64",
+        "Acid vasc cerebr NE como hemorrag isquemico",
+        3,
+        "Clínico",
+        961065
+      ],
+      [
+        "J189",
+        "Pneumonia NE",
+        3,
+        "Clínico",
+        928970
+      ],
+      [
+        "I500",
+        "Insuf cardiaca congestiva",
+        3,
+        "Clínico",
+        727810
+      ],
+      [
+        "I509",
+        "Insuf cardiaca NE",
+        3,
+        "Clínico",
+        609767
+      ],
+      [
+        "N390",
+        "Infecc do trato urinario de localiz NE",
+        3,
+        "Clínico",
+        497677
+      ]
+    ],
+    "truncated": false,
+    "seconds": 9.408666667004582
+  },
+  "difficulty": "hard",
+  "category": "join_dimensao",
+  "confirmation": {
+    "ok": false,
+    "status": "Ambiguous",
+    "reason": "O SQL é adequado para contar combinações por internação (uma AIH por linha): usa sexo masculino (SEXO = 1), idade em anos completos maior que 60, diagnóstico principal e o domínio correto de especialidade do leito em ESPEC. Porém, a pergunta fala em combinações entre pacientes, o que pode significar pessoas únicas. O SIHRD9 não identifica pessoas únicas; COUNT(*) conta internações, podendo contar a mesma pessoa mais de uma vez. Portanto, o resultado só responde sem ambiguidade se a unidade pretendida for internação/AIH."
+  }
+}

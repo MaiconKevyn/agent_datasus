@@ -1,0 +1,93 @@
+{
+  "state": "respondido",
+  "answer": "Sexo: Feminino · Faixas contíguas de idade definidas por cortes_idade: 0–39 — Óbitos por 100 AIHs com desfecho informado (%): 7,06.\nSexo: Feminino · Faixas contíguas de idade definidas por cortes_idade: 40–59 — Óbitos por 100 AIHs com desfecho informado (%): 15,38.\nSexo: Feminino · Faixas contíguas de idade definidas por cortes_idade: 60–79 — Óbitos por 100 AIHs com desfecho informado (%): 25,87.\nSexo: Feminino · Faixas contíguas de idade definidas por cortes_idade: 80+ — Óbitos por 100 AIHs com desfecho informado (%): 35,15.\nSexo: Masculino · Faixas contíguas de idade definidas por cortes_idade: 0–39 — Óbitos por 100 AIHs com desfecho informado (%): 8,10.\nSexo: Masculino · Faixas contíguas de idade definidas por cortes_idade: 40–59 — Óbitos por 100 AIHs com desfecho informado (%): 16,27.\nSexo: Masculino · Faixas contíguas de idade definidas por cortes_idade: 60–79 — Óbitos por 100 AIHs com desfecho informado (%): 28,86.\nSexo: Masculino · Faixas contíguas de idade definidas por cortes_idade: 80+ — Óbitos por 100 AIHs com desfecho informado (%): 38,63.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "CID principal (código) em B34.2 (Infecção por coronavírus de localização não especificada) / B97.2 (Coronavírus, como causa de doenças classificadas em outros capítulos)",
+    "Descrições dos diagnósticos: DATASUS CID-10 V2008."
+  ],
+  "sql": "SELECT sx.DESCRICAO AS sexo, CASE WHEN i.IDADE IS NULL THEN NULL WHEN i.IDADE < 40 THEN '0–39' WHEN i.IDADE < 60 THEN '40–59' WHEN i.IDADE < 80 THEN '60–79' ELSE '80+' END AS faixa_idade, 100.0 * count(*) FILTER (WHERE i.MORTE) / nullif(count(i.MORTE), 0) AS mortalidade, count(*) AS _base, count(i.MORTE) AS _validos_mortalidade\nFROM internacao i\nLEFT JOIN sexo sx ON sx.SEXO = i.SEXO\nWHERE lower(strip_accents(i.DIAG_PRINC)) IN (lower(strip_accents(?)), lower(strip_accents(?)))\nGROUP BY 1, 2\nORDER BY sexo ASC NULLS LAST, faixa_idade ASC NULLS LAST\nLIMIT 30001",
+  "params": [
+    "B342",
+    "B972"
+  ],
+  "rows": [
+    [
+      "Feminino",
+      "0–39",
+      7.063037059594582
+    ],
+    [
+      "Feminino",
+      "40–59",
+      15.38480962429883
+    ],
+    [
+      "Feminino",
+      "60–79",
+      25.87472079989039
+    ],
+    [
+      "Feminino",
+      "80+",
+      35.15179440812352
+    ],
+    [
+      "Masculino",
+      "0–39",
+      8.098922354241504
+    ],
+    [
+      "Masculino",
+      "40–59",
+      16.274804023454777
+    ],
+    [
+      "Masculino",
+      "60–79",
+      28.863205664574362
+    ],
+    [
+      "Masculino",
+      "80+",
+      38.631557277337976
+    ]
+  ],
+  "columns": [
+    "sexo",
+    "faixa_idade",
+    "mortalidade"
+  ],
+  "sql_seconds": 2.2038800000000003,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.689578708028421,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5721,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5718
+        },
+        "output_tokens": 206,
+        "output_tokens_details": {
+          "reasoning_tokens": 75
+        },
+        "total_tokens": 5927
+      }
+    }
+  ],
+  "wall_seconds": 6.2249670419842005,
+  "system": "agent_datasus",
+  "id": "GT225",
+  "question": "Qual a taxa de óbito durante a internação, por sexo e faixa etária (0–39, 40–59, 60–79 e 80 anos ou mais), entre as internações cujo diagnóstico principal esteja codificado como B34.2 ou B97.2?"
+}

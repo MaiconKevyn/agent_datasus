@@ -1,0 +1,47 @@
+{
+  "id": "NI07",
+  "system": "agent-txt2sql-langgraph",
+  "category": "Assistência",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "mediana_dias_permanencia"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        9.0
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 9.0,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa a mediana de 9 dias, igual ao resultado esperado (9,0), para internações de urgência com alta em 2018 e uso de UTI. O SQL aplica os filtros correspondentes e calcula a mediana de dias de permanência.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A mediana de 9 dias corresponde ao resultado da execução. O filtro usa urgência (CAR_INT = 2), alta em 2018 e VAL_UTI > 0; esse último critério representa valor de UTI faturado, não necessariamente o indicador de uso de UTI MARCA_UTI > 0. A resposta apenas informa a mediana do subconjunto consultado, sem afirmar que os dois critérios de UTI são equivalentes."
+  }
+}

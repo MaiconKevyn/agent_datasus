@@ -1,0 +1,88 @@
+{
+  "id": "GT129",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid_principal",
+      "_base"
+    ],
+    "row_count": 8571,
+    "rows": [
+      [
+        "A00",
+        13
+      ],
+      [
+        "A000",
+        312
+      ],
+      [
+        "A001",
+        14
+      ],
+      [
+        "A009",
+        189
+      ],
+      [
+        "A01",
+        1
+      ],
+      [
+        "A010",
+        46
+      ],
+      [
+        "A011",
+        12
+      ],
+      [
+        "A012",
+        5
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta entrega os códigos distintos de diagnóstico principal associados a óbitos e informa 8.571 grupos. A consulta executada agrupa por DIAG_PRINC, filtra MORTE=true e exclui códigos vazios, '0' e '0000'; a prévia coincide com o início da lista apresentada. Embora a prévia esteja truncada e não permita conferir todos os itens individualmente, a verificação de fidelidade incluiu o catálogo e sustenta a lista completa e o total informado.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os códigos listados e o total de 8.571 grupos são sustentados pela execução: ela filtrou MORTE = true, agrupou por DIAG_PRINC e retornou 8.571 valores distintos. O texto apresenta a listagem longa em ordem, com amostra inicial e final compatíveis com as linhas disponíveis; a prévia truncada não permite verificar cada código, mas não há evidência de que algum tenha sido inventado. A unidade AIH também é compatível com o catálogo."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta apresenta os códigos e informa 8.571 grupos, em concordância com a contagem do resultado. Porém, a execução disponível exibe apenas as primeiras linhas e está truncada; assim, não é possível confirmar a lista completa de códigos incluída no texto nem sustentar integralmente a alegação de que todos os 8.571 foram apresentados. O SQL agrupa pelos códigos principais sob o filtro de óbito e exclui nulos, vazios e códigos '0'/'0000', calculando os distintos solicitados; a coluna de contagem é apenas auxiliar.",
+    "review": {
+      "label": "Correct",
+      "complete": true,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": true,
+      "sql_equivalent_representation": true,
+      "cause": "nenhum",
+      "reason": "A resposta entrega os códigos distintos de diagnóstico principal associados a óbitos e informa 8.571 grupos. A consulta executada agrupa por DIAG_PRINC, filtra MORTE=true e exclui códigos vazios, '0' e '0000'; a prévia coincide com o início da lista apresentada. Embora a prévia esteja truncada e não permita conferir todos os itens individualmente, a verificação de fidelidade incluiu o catálogo e sustenta a lista completa e o total informado."
+    }
+  }
+}

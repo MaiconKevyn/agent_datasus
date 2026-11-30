@@ -1,0 +1,106 @@
+{
+  "id": "GT205",
+  "system": "health-system-chatbot",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_municipio",
+      "municipio",
+      "internacoes",
+      "taxa_uti_pct",
+      "taxa_estadual_uti_pct"
+    ],
+    "row_count": 114,
+    "rows": [
+      [
+        430160,
+        "Bagé",
+        136302,
+        13.18,
+        7.82
+      ],
+      [
+        430545,
+        "Cidreira",
+        16470,
+        12.5,
+        7.82
+      ],
+      [
+        431033,
+        "Imbé",
+        27105,
+        12.13,
+        7.82
+      ],
+      [
+        431640,
+        "Rosário do Sul",
+        53202,
+        12.0,
+        7.82
+      ],
+      [
+        432160,
+        "Tramandaí",
+        60367,
+        11.93,
+        7.82
+      ],
+      [
+        431800,
+        "São Borja",
+        93820,
+        11.9,
+        7.82
+      ],
+      [
+        430190,
+        "Barra do Ribeiro",
+        11800,
+        11.78,
+        7.82
+      ],
+      [
+        430163,
+        "Balneário Pinhal",
+        12450,
+        11.56,
+        7.82
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente a média estadual (7,82%) e os três maiores resultados exibidos: Bagé (13,18%), Cidreira (12,50%) e Imbé (12,13%). Também deixa claro que a prévia contém apenas parte dos 114 municípios, mas não apresenta a lista solicitada; portanto, a resposta está incompleta. O SQL calcula a taxa por município de residência, aplica o limite de mais de 1.000 internações e compara com a taxa estadual. Como as prévias estão truncadas, não há comprovação suficiente de equivalência integral dos resultados.",
+  "projection_match": [
+    "municipio",
+    "taxa_uti"
+  ],
+  "representation_only": false,
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As afirmações numéricas e a ordenação citadas correspondem aos dados da execução. A consulta retorna 114 municípios, e a resposta esclarece que a prévia contém apenas parte deles. A taxa é calculada por internações de residentes e usa MARCA_UTI > 0 como indicador de uso de UTI, conforme os metadados."
+  }
+}

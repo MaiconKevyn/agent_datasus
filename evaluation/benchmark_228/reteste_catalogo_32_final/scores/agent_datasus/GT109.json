@@ -1,0 +1,49 @@
+{
+  "id": "GT109",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        8934410,
+        8934410
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 8934410,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 8.934.410 internações, igual ao resultado esperado. Como a idade é registrada em anos completos e o contexto esclarece que bebês com menos de 1 ano correspondem a idade ≤ 0, o filtro usado calcula a população solicitada.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O resultado da execução sustenta 8.934.410 AIHs. O catálogo informa que a idade está em anos completos e que menores de 1 ano têm IDADE = 0; como a idade varia de 0 a 129, o filtro IDADE <= 0 corresponde a esse grupo. AIHs também é a unidade de análise da tabela."
+  }
+}

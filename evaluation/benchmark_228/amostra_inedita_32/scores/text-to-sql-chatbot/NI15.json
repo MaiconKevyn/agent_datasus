@@ -1,0 +1,54 @@
+{
+  "id": "NI15",
+  "system": "text-to-sql-chatbot",
+  "category": "Território",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio",
+      "internacoes"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        "Recife",
+        108805
+      ],
+      [
+        "Jaboatão dos Guararapes",
+        42335
+      ],
+      [
+        "Olinda",
+        27514
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa os três municípios e suas quantidades, correspondentes aos resultados: Recife (108.805), Jaboatão dos Guararapes (42.335) e Olinda (27.514). Também identifica corretamente que os números se referem ao município de residência e que o ano é definido pela data de admissão. O SQL calcula o mesmo recorte e apresenta as mesmas entidades e valores; o alias diferente para a quantidade não altera o significado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os três municípios e as quantidades correspondem às linhas retornadas pela consulta. A consulta filtra residência em Pernambuco e internações com DT_INTER em 2022; a resposta descreve corretamente esse critério como data de admissão."
+  }
+}

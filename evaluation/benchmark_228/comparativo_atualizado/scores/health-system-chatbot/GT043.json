@@ -1,0 +1,47 @@
+{
+  "id": "GT043",
+  "system": "health-system-chatbot",
+  "category": "filtro",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "internacoes_com_diagnostico_secundario"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        38440576
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": {
+    "expected": 38552374,
+    "literal_found": false
+  },
+  "label": "Incorrect",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "escopo",
+  "reason": "A resposta informa 38.440.576, valor obtido pela consulta executada, mas a referência retorna 38.552.374. A consulta executada restringe quais campos secundários considera conforme o ano de saída, enquanto a referência verifica os campos secundários sem essa restrição temporal; portanto, não calcula o mesmo escopo. A resposta fornece o número solicitado, mas ele não responde corretamente à contagem de referência.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O total de 38.440.576 corresponde ao resultado da consulta. A explicação sobre usar DIAG_SECUN até 2014 e os campos DIAGSEC1–DIAGSEC9 a partir de 2015 é compatível com a cobertura descrita no catálogo e com os filtros da consulta."
+  }
+}

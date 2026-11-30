@@ -1,0 +1,18 @@
+{
+  "state": "respondido",
+  "answer": "AIHs encerradas em novembro de 2017 com serviços profissionais acima dos hospitalares: 38.825.",
+  "context": [],
+  "sql": "SELECT COUNT(*) AS quantidade_aih\nFROM internacao\nWHERE year(DT_SAIDA) = 2017\n  AND month(DT_SAIDA) = 11\n  AND VAL_SP > 0\n  AND VAL_SH > 0\n  AND VAL_SP > VAL_SH;",
+  "rows": [
+    [
+      38825
+    ]
+  ],
+  "columns": [
+    "quantidade_aih"
+  ],
+  "truncated": false,
+  "id": "V12",
+  "pergunta": "Em novembro de 2017, quantas AIHs encerradas tiveram valor de serviços profissionais maior que o de serviços hospitalares e ambos positivos?",
+  "segundos": 3.6437597079202533
+}

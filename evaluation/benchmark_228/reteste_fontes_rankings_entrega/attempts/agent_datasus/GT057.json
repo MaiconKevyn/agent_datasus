@@ -1,0 +1,49 @@
+{
+  "state": "respondido",
+  "answer": "Menor idade registrada (anos): 0.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025."
+  ],
+  "sql": "SELECT min(i.IDADE) AS idade_minima, count(*) AS _base, count(i.IDADE) AS _validos_idade_minima\nFROM internacao i\nLIMIT 30001",
+  "params": [],
+  "rows": [
+    [
+      0
+    ]
+  ],
+  "columns": [
+    "idade_minima"
+  ],
+  "sql_seconds": 0.35192,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.2137003330281004,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5624,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5621
+        },
+        "output_tokens": 92,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 5716
+      }
+    }
+  ],
+  "wall_seconds": 3.8580589999910444,
+  "system": "agent_datasus",
+  "id": "GT057",
+  "question": "Qual a menor idade registrada nas internações?"
+}

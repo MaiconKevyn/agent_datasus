@@ -1,0 +1,84 @@
+{
+  "state": "answerable",
+  "answer": "Das internações encerradas em 2017, **107.650** começaram antes de 2017.",
+  "sql": "SELECT COUNT(*) AS total_internacoes FROM internacao WHERE EXTRACT(YEAR FROM DT_SAIDA) = 2017 AND DT_INTER < DATE '2017-01-01';",
+  "rows": [
+    {
+      "total_internacoes": 107650
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.17098689079284668,
+  "executed": true,
+  "kind": "answered",
+  "latency": 9.954726499971002,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8673,
+        "completion_tokens": 200,
+        "total_tokens": 8873,
+        "prompt_tokens_details": {
+          "cached_tokens": 8670,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 53,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8860,
+        "completion_tokens": 223,
+        "total_tokens": 9083,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 215,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 92,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 167,
+        "completion_tokens": 25,
+        "total_tokens": 192,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 10.964757250039838,
+  "system": "agent-txt2sql-langgraph",
+  "id": "NI03",
+  "question": "Das internações encerradas em 2017, quantas começaram em um ano anterior a 2017?"
+}

@@ -1,0 +1,91 @@
+{
+  "select COD_IDADE, count(*) n, min(IDADE), max(IDADE), median(IDADE), median(date_diff('day',NASC,DT_INTER)/365.25) from internacao group by 1": {
+    "ok": true,
+    "columns": [
+      "COD_IDADE",
+      "n",
+      "min(IDADE)",
+      "max(IDADE)",
+      "median(IDADE)",
+      "median((date_diff('day', NASC, DT_INTER) / 365.25))"
+    ],
+    "rows": [
+      [
+        0,
+        15,
+        0,
+        0,
+        0.0,
+        130.16290212183435
+      ],
+      [
+        2,
+        5847498,
+        0,
+        0,
+        0.0,
+        0.0
+      ],
+      [
+        3,
+        4987713,
+        0,
+        1,
+        0.0,
+        0.46269678302532513
+      ],
+      [
+        4,
+        200847638,
+        1,
+        99,
+        39.0,
+        39.42505133470226
+      ],
+      [
+        5,
+        141631,
+        100,
+        129,
+        102.0,
+        102.06981519507187
+      ]
+    ],
+    "truncated": false,
+    "seconds": 7.822248000011314
+  },
+  "select count(*) total,count(MORTE) desfechos,count(*) filter(where MARCA_UTI>0) uti,count(*) filter(where VAL_UTI>0) faturadas from internacao": {
+    "ok": true,
+    "columns": [
+      "total",
+      "desfechos",
+      "uti",
+      "faturadas"
+    ],
+    "rows": [
+      [
+        211824495,
+        211824495,
+        14795490,
+        14890642
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.543703083996661
+  },
+  "select count(*) n,count(distinct PROC_REA) distintos from procedimentos": {
+    "ok": true,
+    "columns": [
+      "n",
+      "distintos"
+    ],
+    "rows": [
+      [
+        5394,
+        5394
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.0009180000051856041
+  }
+}

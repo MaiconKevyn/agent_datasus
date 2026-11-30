@@ -1,0 +1,118 @@
+{
+  "state": "answered",
+  "answer": "As internações de residentes de Palmas encerradas em 2016 ocorreram em hospitais nas UFs BA, CE, DF, GO, MA, MG, MS, MT, PA, PB, PE, PI, PR, RJ, RS, SC, SP e TO. A UF é a do local de atendimento, e o ano foi definido pela data de saída.",
+  "sql": "SELECT DISTINCT COALESCE(m.SG_UF, CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 'DF' END) AS uf\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nLEFT JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE i.MUNIC_RES = 172100\n  AND year(i.DT_SAIDA) = 2016\n  AND COALESCE(m.SG_UF, CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 'DF' END) IS NOT NULL\nORDER BY uf\nLIMIT 100",
+  "rows": [
+    [
+      "BA"
+    ],
+    [
+      "CE"
+    ],
+    [
+      "DF"
+    ],
+    [
+      "GO"
+    ],
+    [
+      "MA"
+    ],
+    [
+      "MG"
+    ],
+    [
+      "MS"
+    ],
+    [
+      "MT"
+    ],
+    [
+      "PA"
+    ],
+    [
+      "PB"
+    ],
+    [
+      "PE"
+    ],
+    [
+      "PI"
+    ],
+    [
+      "PR"
+    ],
+    [
+      "RJ"
+    ],
+    [
+      "RS"
+    ],
+    [
+      "SC"
+    ],
+    [
+      "SP"
+    ],
+    [
+      "TO"
+    ]
+  ],
+  "columns": [
+    "uf"
+  ],
+  "sql_seconds": 0.32217029202729464,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 12.028375958907418,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 13019,
+        "completion_tokens": 465,
+        "total_tokens": 13484,
+        "prompt_tokens_details": {
+          "cached_tokens": 12574,
+          "cache_write_tokens": 442,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 115,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 635,
+        "completion_tokens": 78,
+        "total_tokens": 713,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 12.725633666967042,
+  "system": "text-to-sql-chatbot",
+  "id": "NB18",
+  "question": "Em quais UFs estavam os hospitais que encerraram internações de residentes de Palmas (TO) em 2016? Liste só as siglas distintas, incluindo o DF se houver ocorrência."
+}

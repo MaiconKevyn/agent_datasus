@@ -1,0 +1,48 @@
+{
+  "id": "GT173",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid_principal",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        "I21",
+        20153,
+        20153
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Incorrect",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "escopo",
+  "reason": "A pergunta solicita os 10 CIDs mais frequentes, mas a resposta informa apenas I21, com 20.153 internações. Esse valor é sustentado pela execução, porém I21 aparece em último lugar entre os 7 códigos retornados pela consulta de referência; os mais frequentes incluem I219, com 1.456.345, e I210, com 284.308. O SQL filtra por igualdade com I21, em vez de incluir os códigos I21% e classificá-los por frequência.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O resultado da execução sustenta que o código I21 aparece em 20.153 AIHs. A resposta informa esse valor corretamente. Embora não apresente dez códigos, a falta de cobertura do pedido não é alucinação."
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "NI08",
+  "system": "agent_datasus",
+  "category": "Assistência",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano_saida",
+      "uti",
+      "mortalidade",
+      "aihs",
+      "obitos",
+      "_base",
+      "_validos_mortalidade",
+      "_validos_obitos",
+      "referencia"
+    ],
+    "row_count": 4,
+    "rows": [
+      [
+        2016,
+        true,
+        22.396460044954004,
+        723851,
+        162117,
+        723851,
+        723851,
+        723851,
+        4.364162483790996
+      ],
+      [
+        2017,
+        true,
+        21.54029397520975,
+        764010,
+        164570,
+        764010,
+        764010,
+        764010,
+        4.274966132813544
+      ],
+      [
+        2018,
+        true,
+        21.20188892243966,
+        798127,
+        169218,
+        798127,
+        798127,
+        798127,
+        4.2526020868666645
+      ],
+      [
+        2019,
+        true,
+        20.58602475310116,
+        854196,
+        175845,
+        854196,
+        854196,
+        854196,
+        4.301022132425486
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Incorrect",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "agregacao",
+  "reason": "A resposta mostra a mortalidade das AIHs com UTI e a mortalidade do conjunto como referência, não a diferença entre as taxas com e sem UTI. Por exemplo, em 2016 apresenta 22,40% e uma referência de 4,36%, mas a diferença solicitada era 19,27 pontos percentuais. Os valores exibidos correspondem à execução; porém, o SQL calcula a taxa do conjunto como referência e filtra os resultados para manter apenas os grupos com UTI, em vez de calcular a diferença entre os dois grupos em cada ano.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores exibidos correspondem às linhas retornadas pela execução: taxas, contagens e referência agregada estão sustentadas pelos resultados. A resposta não calcula a diferença solicitada entre AIHs com e sem UTI, mas essa falta de cobertura não é, por si só, uma alucinação."
+  }
+}

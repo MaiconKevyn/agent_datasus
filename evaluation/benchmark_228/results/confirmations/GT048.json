@@ -1,0 +1,112 @@
+{
+  "id": "GT048",
+  "original": {
+    "id": "GT048",
+    "difficulty": "medium",
+    "question": "Quais são as 10 principais causas de morte (com descrição)?",
+    "query": "SELECT c.\"DESCRICAO\", COUNT(*) AS total_mortes FROM internacoes i JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" WHERE i.\"MORTE\" = true GROUP BY c.\"DESCRICAO\" ORDER BY total_mortes DESC LIMIT 10;",
+    "tables": [
+      "internacoes",
+      "cid"
+    ],
+    "notes": "Policy update: analytical death-cause questions use internacoes.DIAG_PRINC joined to cid with MORTE = true; CID_MORTE is audit-only and is not the default death-cause dimension.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT c.\"DESCRICAO\", COUNT(*) AS total_mortes FROM internacoes i JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" WHERE...\n                                                            ^",
+    "seconds": 0.0007278330158442259,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais são as 10 principais causas de morte (com descrição)?",
+    "sql": "SELECT i.CID_MORTE AS cid, c.DESCRICAO AS causa_morte, COUNT(*) AS total_mortes\nFROM internacao i LEFT JOIN cid c ON i.CID_MORTE = c.CID\nWHERE i.MORTE AND i.CID_MORTE NOT IN ('', '0000')\nGROUP BY 1, 2 ORDER BY total_mortes DESC LIMIT 10",
+    "category": "join_dimensao",
+    "prior_reason": "Gold antigo (`CID_MORTE <> '0'`) colocava o placeholder '0000' como causa nº 1. Aceita CID_MORTE real (só 2008-2014) ou DIAG_PRINC dos óbitos."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais são as 10 principais causas de morte, considerando o diagnóstico principal das internações com óbito, com a descrição de cada causa?",
+    "sql": "WITH cid_completo AS (\n  SELECT CID, DESCRICAO FROM cid\n  UNION ALL\n  SELECT CID, DESCRICAO FROM cid_manuais\n)\nSELECT i.DIAG_PRINC AS cid, c.DESCRICAO AS causa, COUNT(*) AS total_mortes\nFROM internacao i\nLEFT JOIN cid_completo c ON i.DIAG_PRINC = c.CID\nWHERE i.MORTE = TRUE\nGROUP BY i.DIAG_PRINC, c.DESCRICAO\nORDER BY total_mortes DESC, cid\nLIMIT 10",
+    "reason": "A candidata usa CID_MORTE, que só contém dados reais de 2008 a 2014 e não corresponde à convenção definida para esta análise. A intenção original é contar o diagnóstico principal (DIAG_PRINC) entre as internações com óbito. A junção inclui cid_manuais para não perder diagnósticos ausentes da dimensão principal; o desempate por código torna a seleção dos dez resultados determinística.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Quais são as 10 principais causas de morte, considerando o diagnóstico principal das internações com óbito, com a descrição de cada causa?",
+      "reason": "A pergunta mantém o construto definido na intenção: causas representadas pelo diagnóstico principal das internações com óbito. A consulta conta internações, agrupa por código e descrição e inclui os códigos complementares de CID sem excluir registros sem correspondência na dimensão principal."
+    }
+  },
+  "status": "Ambiguous",
+  "question": "Quais são as dez causas de óbito registradas mais frequentes, com descrição, entre as internações com causa informada?",
+  "sql": "SELECT i.CID_MORTE AS cid, coalesce(c.DESCRICAO,m.DESCRICAO) AS causa, count(*) AS total FROM internacao i LEFT JOIN cid c ON i.CID_MORTE=c.CID LEFT JOIN cid_manuais m ON i.CID_MORTE=m.CID WHERE i.MORTE AND i.CID_MORTE NOT IN ('','0','0000') GROUP BY 1,2 ORDER BY total DESC,cid LIMIT 10",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "cid",
+      "causa",
+      "total"
+    ],
+    "rows": [
+      [
+        "J960",
+        "Insuf respirat aguda",
+        258397
+      ],
+      [
+        "A419",
+        "Septicemia NE",
+        221461
+      ],
+      [
+        "I469",
+        "Parada cardiaca NE",
+        164392
+      ],
+      [
+        "R092",
+        "Parada respirat",
+        117467
+      ],
+      [
+        "I64",
+        "Acid vasc cerebr NE como hemorrag isquemico",
+        110163
+      ],
+      [
+        "J189",
+        "Pneumonia NE",
+        93158
+      ],
+      [
+        "R570",
+        "Choque cardiogenico",
+        62204
+      ],
+      [
+        "I509",
+        "Insuf cardiaca NE",
+        61446
+      ],
+      [
+        "I500",
+        "Insuf cardiaca congestiva",
+        59682
+      ],
+      [
+        "J969",
+        "Insuf respirat NE",
+        48197
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.6138500419910997
+  },
+  "difficulty": "medium",
+  "category": "join_dimensao",
+  "manual_reason": "Limitado aos óbitos com causa registrada.",
+  "confirmation": {
+    "ok": false,
+    "status": "Ambiguous",
+    "reason": "A consulta usa a variável clínica correta (CID_MORTE), filtra internações com óbito e causa preenchida, e conta internações por código sem multiplicação nos joins. Porém, CID_MORTE só contém causas reais de 2008 a 2014; sem explicitar esse recorte, o resultado parece representar todo o período do SIHRD9, embora cubra apenas a parcela histórica com causa registrada. A pergunta final restringe a internações com causa informada, mas não deixa claro esse limite temporal."
+  }
+}

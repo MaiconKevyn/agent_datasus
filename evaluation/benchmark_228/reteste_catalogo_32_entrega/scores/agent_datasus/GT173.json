@@ -1,0 +1,78 @@
+{
+  "id": "GT173",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid_principal",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 7,
+    "rows": [
+      [
+        "I219",
+        1456345,
+        1456345
+      ],
+      [
+        "I210",
+        284308,
+        284308
+      ],
+      [
+        "I214",
+        103792,
+        103792
+      ],
+      [
+        "I211",
+        87839,
+        87839
+      ],
+      [
+        "I213",
+        79753,
+        79753
+      ],
+      [
+        "I212",
+        31095,
+        31095
+      ],
+      [
+        "I21",
+        20153,
+        20153
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta lista os sete CIDs encontrados, embora o pedido seja por até 10, e informa corretamente suas frequências: I219 (1.456.345), I210 (284.308), I214 (103.792), I211 (87.839), I213 (79.753), I212 (31.095) e I21 (20.153). Os códigos e valores coincidem com os resultados obtidos; as descrições são compatíveis com os diagnósticos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": false,
+    "reason": "Os códigos e as contagens listados correspondem às sete linhas retornadas pela execução, e os rótulos são compatíveis com as descrições CID-10 indicadas. Porém, a resposta não apresenta 10 CIDs: a consulta retornou apenas 7 grupos, e o texto os apresenta como resposta ao pedido pelos 10 mais frequentes. Isso é falta de cobertura, não uma afirmação factual inventada ou contradita pelos dados; por isso, material_contradiction é false."
+  }
+}

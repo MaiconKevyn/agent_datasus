@@ -1,0 +1,58 @@
+{
+  "id": "GT170",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "complexidade",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        "Alta complexidade",
+        14664431,
+        14664431
+      ],
+      [
+        "Média complexidade",
+        197160052,
+        197160052
+      ],
+      [
+        null,
+        12,
+        12
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta as três categorias e suas quantidades: Alta complexidade, 14.664.431; Média complexidade, 197.160.052; e Sem informação, 12. “Sem informação” corresponde aos registros sem classificação. O SQL contabiliza as três categorias, inclusive os 12 registros sem valor de complexidade.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os três totais e os rótulos de alta e média complexidade correspondem à execução SQL. O catálogo confirma que há 12 registros com COMPLEX = 0, ausente da dimensão; portanto, o rótulo «Sem informação» é compatível com esses registros sem correspondência. A unidade AIHs também está respaldada pelo contexto e pelo grão da tabela."
+  }
+}

@@ -1,0 +1,116 @@
+[
+  {
+    "state": "respondido",
+    "answer": "Saídas hospitalares registradas (AIHs com data de saída): 204.120.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "altas"
+      ],
+      "rotulos": [
+        "Saídas hospitalares registradas (AIHs com data de saída)"
+      ],
+      "linhas": [
+        [
+          204120
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(i.DT_SAIDA) AS altas, count(*) AS _base\nFROM internacao i\nWHERE (i.DT_SAIDA BETWEEN ? AND ?) AND i.DIAS_PERM = ?\nLIMIT 30001",
+      "parametros": [
+        "2020-11-01",
+        "2020-11-30",
+        2
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (saida): 2008–2025.",
+      "Mês de saída (AAAA-MM) = 2020-11",
+      "Dias de permanência = 2"
+    ],
+    "history_used": false,
+    "question": "No Brasil, conte as internações encerradas em novembro de 2020 que registraram exatamente dois dias de permanência.",
+    "seconds": 2.4065970829688013
+  },
+  {
+    "state": "respondido",
+    "answer": "Saídas hospitalares registradas (AIHs com data de saída): 208.025.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "altas"
+      ],
+      "rotulos": [
+        "Saídas hospitalares registradas (AIHs com data de saída)"
+      ],
+      "linhas": [
+        [
+          208025
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(i.DT_SAIDA) AS altas, count(*) AS _base\nFROM internacao i\nWHERE (i.DT_INTER BETWEEN ? AND ?) AND i.DIAS_PERM = ?\nLIMIT 30001",
+      "parametros": [
+        "2020-11-01",
+        "2020-11-30",
+        2
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (entrada): 2008–2025.",
+      "Mês de entrada (AAAA-MM) = 2020-11",
+      "Dias de permanência = 2"
+    ],
+    "history_used": true,
+    "question": "Mantenha mês e duração, mas use agora a data de entrada.",
+    "seconds": 2.865214042016305
+  },
+  {
+    "state": "respondido",
+    "answer": "Internações (AIHs): 173.374.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "aihs"
+      ],
+      "rotulos": [
+        "Internações (AIHs)"
+      ],
+      "linhas": [
+        [
+          173374
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN car_int ci ON ci.CAR_INT = i.CAR_INT\nWHERE (i.DT_INTER BETWEEN ? AND ?) AND i.DIAS_PERM = ? AND lower(strip_accents(ci.DESCRICAO)) = lower(strip_accents(?))\nLIMIT 30001",
+      "parametros": [
+        "2020-11-01",
+        "2020-11-30",
+        2,
+        "Urgência"
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (entrada): 2008–2025.",
+      "Mês de entrada (AAAA-MM) = 2020-11",
+      "Dias de permanência = 2",
+      "Caráter da internação = Urgência"
+    ],
+    "history_used": true,
+    "question": "E dessas entradas, quantas foram em caráter de urgência?",
+    "seconds": 2.4567265840014443
+  },
+  {
+    "state": "insuficiente",
+    "answer": "Não é possível determinar quantas internações poderiam ter sido evitadas com atendimento um dia antes. Isso exige inferência causal contrafactual, que não pode ser obtida apenas com os registros de internação.",
+    "choices": [],
+    "result": null,
+    "context": [],
+    "history_used": true,
+    "question": "Quantas dessas internações poderiam ter sido evitadas se o atendimento inicial tivesse ocorrido um dia antes?",
+    "seconds": 1.9412406249903142
+  }
+]

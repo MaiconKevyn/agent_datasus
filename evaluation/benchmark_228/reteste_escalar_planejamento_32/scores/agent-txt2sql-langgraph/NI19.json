@@ -1,0 +1,47 @@
+{
+  "id": "NI19",
+  "system": "agent-txt2sql-langgraph",
+  "category": "Diagnóstico",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "total_aih"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1633079
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1633079,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta informa 1.633.079, valor que coincide com o resultado executado e com o esperado. Porém, o SQL também exclui o marcador '0', que a pergunta não manda desconsiderar; a coincidência da contagem não comprova que esse filtro extra seja equivalente.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A contagem de 1.633.079 corresponde ao resultado da consulta executada, que filtra altas em 2013 e exclui valores vazios, marcadores e diagnósticos secundários iguais ao principal. O catálogo confirma que DIAG_SECUN contém dados reais em 2013."
+  }
+}

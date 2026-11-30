@@ -1,0 +1,58 @@
+{
+  "id": "GT170",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "complexidade",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        "Alta complexidade",
+        14664431,
+        14664431
+      ],
+      [
+        "Média complexidade",
+        197160052,
+        197160052
+      ],
+      [
+        null,
+        12,
+        12
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa as três quantidades verificadas: 197.160.052 para média complexidade, 14.664.431 para alta complexidade e 12 sem classificação. “Sem informação” identifica corretamente os registros sem classificação. O SQL inclui esses registros e os agrupa como nulos; a diferença em relação ao rótulo “Sem classificação” é apenas de representação.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As três quantidades e os rótulos de alta e média complexidade correspondem ao resultado da execução. A categoria sem classificação aparece como NULL na junção, e as 12 linhas sem rótulo são sustentadas pelo catálogo, que informa 12 registros com COMPLEX = 0, ausente da dimensão. A unidade AIHs também é compatível com a granularidade da tabela."
+  }
+}

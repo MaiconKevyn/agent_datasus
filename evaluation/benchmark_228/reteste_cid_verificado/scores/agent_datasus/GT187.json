@@ -1,0 +1,56 @@
+{
+  "id": "GT187",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf_res",
+      "valor_total",
+      "_base",
+      "_validos_valor_total"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "MA",
+        7780473718.55,
+        7794187,
+        7794187
+      ],
+      [
+        "RS",
+        23982815639.2,
+        13478037,
+        13478037
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa os totais solicitados por UF: MA — R$ 7.780.473.718,55 e RS — R$ 23.982.815.639,20. Ambos correspondem aos resultados da execução. O SQL calcula a soma por estado de residência; as colunas auxiliares de contagem não alteram os valores pedidos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores informados para MA e RS correspondem aos resultados da execução SQL. A consulta agrupa as AIHs pela UF de residência e soma VAL_TOT; o catálogo confirma que VAL_TOT é o valor total da AIH em reais. A nota sobre anos disponíveis também é compatível com os dados fornecidos."
+  }
+}

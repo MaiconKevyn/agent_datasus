@@ -1,0 +1,283 @@
+{
+  "state": "answered",
+  "answer": "De 2008 a 2025, a taxa de mortalidade foi maior no RS do que no MA em todos os anos. No MA, subiu de 1,36% em 2008 para 2,93% em 2025, com pico de 3,88% em 2021; no RS, passou de 4,33% para 5,14%, atingindo o máximo de 7,84% também em 2021. A UF corresponde à residência do paciente, e o ano considerado é o da entrada na internação.",
+  "sql": "SELECT year(i.DT_INTER) AS ano,\n       m.SG_UF AS uf,\n       COUNT(*) AS internacoes,\n       ROUND(100.0 * COUNT(*) FILTER (WHERE i.MORTE) / COUNT(*), 2) AS taxa_obito_pct\nFROM internacao i\nJOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D\nWHERE m.SG_UF IN ('MA', 'RS')\nGROUP BY year(i.DT_INTER), m.SG_UF\nORDER BY ano, uf\nLIMIT 10000",
+  "rows": [
+    [
+      2008,
+      "MA",
+      341139,
+      1.36
+    ],
+    [
+      2008,
+      "RS",
+      719196,
+      4.33
+    ],
+    [
+      2009,
+      "MA",
+      377322,
+      1.44
+    ],
+    [
+      2009,
+      "RS",
+      729539,
+      4.49
+    ],
+    [
+      2010,
+      "MA",
+      404975,
+      1.42
+    ],
+    [
+      2010,
+      "RS",
+      722677,
+      4.6
+    ],
+    [
+      2011,
+      "MA",
+      412163,
+      1.58
+    ],
+    [
+      2011,
+      "RS",
+      710975,
+      4.62
+    ],
+    [
+      2012,
+      "MA",
+      396930,
+      1.9
+    ],
+    [
+      2012,
+      "RS",
+      723531,
+      4.62
+    ],
+    [
+      2013,
+      "MA",
+      419699,
+      2.11
+    ],
+    [
+      2013,
+      "RS",
+      738183,
+      4.8
+    ],
+    [
+      2014,
+      "MA",
+      423596,
+      2.2
+    ],
+    [
+      2014,
+      "RS",
+      764249,
+      4.71
+    ],
+    [
+      2015,
+      "MA",
+      426330,
+      2.35
+    ],
+    [
+      2015,
+      "RS",
+      759829,
+      4.81
+    ],
+    [
+      2016,
+      "MA",
+      409604,
+      2.5
+    ],
+    [
+      2016,
+      "RS",
+      750360,
+      5.12
+    ],
+    [
+      2017,
+      "MA",
+      438308,
+      2.42
+    ],
+    [
+      2017,
+      "RS",
+      753112,
+      5.06
+    ],
+    [
+      2018,
+      "MA",
+      471053,
+      2.34
+    ],
+    [
+      2018,
+      "RS",
+      747394,
+      5.22
+    ],
+    [
+      2019,
+      "MA",
+      463173,
+      2.45
+    ],
+    [
+      2019,
+      "RS",
+      769415,
+      5.17
+    ],
+    [
+      2020,
+      "MA",
+      395167,
+      3.74
+    ],
+    [
+      2020,
+      "RS",
+      664747,
+      6.41
+    ],
+    [
+      2021,
+      "MA",
+      456436,
+      3.88
+    ],
+    [
+      2021,
+      "RS",
+      719533,
+      7.84
+    ],
+    [
+      2022,
+      "MA",
+      482349,
+      2.91
+    ],
+    [
+      2022,
+      "RS",
+      772181,
+      5.9
+    ],
+    [
+      2023,
+      "MA",
+      486435,
+      2.91
+    ],
+    [
+      2023,
+      "RS",
+      799640,
+      5.26
+    ],
+    [
+      2024,
+      "MA",
+      501652,
+      2.94
+    ],
+    [
+      2024,
+      "RS",
+      829228,
+      5.48
+    ],
+    [
+      2025,
+      "MA",
+      487856,
+      2.93
+    ],
+    [
+      2025,
+      "RS",
+      804248,
+      5.14
+    ]
+  ],
+  "columns": [
+    "ano",
+    "uf",
+    "internacoes",
+    "taxa_obito_pct"
+  ],
+  "sql_seconds": 0.3447295419755392,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 6.225925792008638,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12326,
+        "completion_tokens": 511,
+        "total_tokens": 12837,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 34,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 168,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 1082,
+        "completion_tokens": 121,
+        "total_tokens": 1203,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1079,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 6.871939791017212,
+  "system": "text-to-sql-chatbot",
+  "id": "GT087",
+  "question": "Qual a evolução anual da taxa de mortalidade por UF de residência do paciente (MA e RS), considerando o ano de internação?"
+}

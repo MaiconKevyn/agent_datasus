@@ -1,0 +1,50 @@
+{
+  "id": "GT055",
+  "original": {
+    "id": "GT055",
+    "difficulty": "easy",
+    "question": "Quantas internações possuem raça/cor identificada, excluindo sem informação?",
+    "query": "SELECT COUNT(*) FROM internacoes WHERE \"RACA_COR\" IN (1, 2, 3, 4, 5);",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Counts hospitalizations with an identified race/color category. Codes 1=BRANCA, 2=PRETA, 3=PARDA, 4=AMARELA, 5=INDIGENA are identified categories; code 99 means SEM INFORMACAO and is intentionally excluded. IS NOT NULL would include 99 and answer a different question about the field being populated.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT COUNT(*) FROM internacoes WHERE \"RACA_COR\" IN (1, 2, 3, 4, 5);\n                             ^",
+    "seconds": 0.0008747919928282499,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantas internações possuem raça/cor identificada, excluindo sem informação?",
+    "sql": "SELECT COUNT(*) FROM internacao WHERE \"RACA_COR\" IN (1, 2, 3, 4, 5)",
+    "category": "filtro",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Quantas internações possuem raça/cor identificada, excluindo sem informação?",
+    "reason": "A consulta conta linhas de internacao, cuja granularidade é uma AIH, e inclui apenas os códigos 1 a 5 de RACA_COR. O código 99, que significa sem informação e não consta na dimensão de raça/cor, fica corretamente excluído."
+  },
+  "status": "Corrected",
+  "question": "Quantas internações possuem raça/cor identificada, excluindo sem informação?",
+  "sql": "SELECT COUNT(*) FROM internacao WHERE \"RACA_COR\" IN (1, 2, 3, 4, 5)",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "count_star()"
+    ],
+    "rows": [
+      [
+        163315019
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.12537745799636468
+  },
+  "difficulty": "easy",
+  "category": "filtro"
+}

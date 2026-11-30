@@ -1,0 +1,47 @@
+{
+  "id": "GT109",
+  "system": "agent-txt2sql-langgraph",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "total_internacoes"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        8934410
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 8934410,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 8.934.410 internações de bebês com menos de 1 ano, exatamente o total obtido pela consulta com o filtro IDADE < 1. O SQL calcula corretamente a contagem solicitada.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A afirmação de 8.934.410 internações corresponde ao resultado da consulta, que contou linhas com IDADE < 1. O catálogo confirma que IDADE está expressa em anos completos e que menores de 1 ano têm IDADE = 0. A base tem uma linha por AIH, portanto o número representa internações, não pessoas únicas."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "NI27",
+  "system": "text-to-sql-chatbot",
+  "category": "Procedimento",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs_com_mais_de_uma_linha_de_procedimento"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        52935
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 52935,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 52.935 AIHs, igual ao resultado da consulta. O agrupamento por AIH e o critério de mais de uma linha contam linhas de procedimento mesmo quando o código se repete; o ano é filtrado pela data de internação.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta conta AIHs cuja data de entrada foi em 2019 e que têm mais de uma linha em internacao_procedimento; COUNT(*) inclui linhas com código repetido, como esclarece a resposta. O resultado da execução é 52.935. A explicação sobre o critério de entrada corresponde ao filtro year(DT_INTER) = 2019."
+  }
+}

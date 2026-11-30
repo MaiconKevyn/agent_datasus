@@ -1,0 +1,144 @@
+[
+  {
+    "state": "answered",
+    "answer": "Internações iniciadas no Brasil em novembro de 2015: 913.472. “Nacional” significa considerar todas as internações da base, sem filtro geográfico. O período é definido pela data de entrada (DT_INTER), não pela data de alta usada como competência padrão.",
+    "history_used": 0,
+    "history_turns": [],
+    "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao\nWHERE DT_INTER >= DATE '2015-11-01'\n  AND DT_INTER < DATE '2015-12-01';",
+    "assumptions": [
+      "“Nacional” significa considerar todas as internações da base, sem filtro geográfico.",
+      "O período é definido pela data de entrada (DT_INTER), não pela data de alta usada como competência padrão."
+    ],
+    "result": {
+      "columns": [
+        "internacoes"
+      ],
+      "rows": [
+        [
+          913472
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.098,
+      "truncated": false
+    },
+    "question": "Qual é a contagem nacional de internações iniciadas em novembro de 2015?",
+    "seconds": 3.4935312080197036
+  },
+  {
+    "state": "answered",
+    "answer": "Internações atendidas em Pelotas (RS), iniciadas em novembro de 2015: 2.137. “Em Pelotas” se refere ao local do atendimento (município do hospital), não ao município de residência do paciente.",
+    "history_used": 1,
+    "history_turns": [
+      "Qual é a contagem nacional de internações iniciadas em novembro de 2015?"
+    ],
+    "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE i.DT_INTER >= DATE '2015-11-01'\n  AND i.DT_INTER < DATE '2015-12-01'\n  AND strip_accents(m.NO_MUNICIPIO) = strip_accents('Pelotas')\n  AND m.SG_UF = 'RS';",
+    "continuity": {
+      "kind": "acompanhamento",
+      "kept": [
+        "Métrica de contagem de internações: COUNT(*)",
+        "Período de entrada: DT_INTER entre 2015-11-01 (inclusive) e 2015-12-01 (exclusive)"
+      ],
+      "dropped": [
+        "Abrangência nacional: substituída pelo recorte de atendimentos em Pelotas, Rio Grande do Sul."
+      ]
+    },
+    "assumptions": [
+      "“Em Pelotas” se refere ao local do atendimento (município do hospital), não ao município de residência do paciente."
+    ],
+    "result": {
+      "columns": [
+        "internacoes"
+      ],
+      "rows": [
+        [
+          2137
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.141,
+      "truncated": false
+    },
+    "question": "E se eu olhar apenas Pelotas, no Rio Grande do Sul?",
+    "seconds": 6.191132417065091
+  },
+  {
+    "state": "answered",
+    "answer": "Internações iniciadas em novembro de 2015 de moradores de Pelotas: 1.755. “Moradores de lá” refere-se a moradores de Pelotas, no Rio Grande do Sul. Mantive o recorte de internações iniciadas em novembro de 2015.",
+    "history_used": 2,
+    "history_turns": [
+      "Qual é a contagem nacional de internações iniciadas em novembro de 2015?",
+      "E se eu olhar apenas Pelotas, no Rio Grande do Sul?"
+    ],
+    "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao i\nJOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D\nWHERE i.DT_INTER >= DATE '2015-11-01'\n  AND i.DT_INTER < DATE '2015-12-01'\n  AND strip_accents(m.NO_MUNICIPIO) = strip_accents('Pelotas')\n  AND m.SG_UF = 'RS';",
+    "continuity": {
+      "kind": "acompanhamento",
+      "kept": [
+        "Período de início: DT_INTER de 2015-11-01 até antes de 2015-12-01",
+        "Município de Pelotas, RS"
+      ],
+      "dropped": [
+        "Local do atendimento em Pelotas: substituído por residência em Pelotas, conforme pedido; não restrinjo onde a internação ocorreu."
+      ]
+    },
+    "assumptions": [
+      "“Moradores de lá” refere-se a moradores de Pelotas, no Rio Grande do Sul.",
+      "Mantive o recorte de internações iniciadas em novembro de 2015."
+    ],
+    "result": {
+      "columns": [
+        "internacoes"
+      ],
+      "rows": [
+        [
+          1755
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.526,
+      "truncated": false
+    },
+    "question": "Considere os moradores de lá, onde quer que tenham se internado.",
+    "seconds": 5.534014125005342
+  },
+  {
+    "state": "answered",
+    "answer": "AIHs de residentes de Pelotas com 60 anos ou mais, iniciadas em novembro de 2015: 499. “Nesse grupo” mantém o recorte anterior: residentes de Pelotas (RS) com internação iniciada em novembro de 2015. “Pelo menos 60 anos completos” corresponde a IDADE >= 60.",
+    "history_used": 3,
+    "history_turns": [
+      "Qual é a contagem nacional de internações iniciadas em novembro de 2015?",
+      "E se eu olhar apenas Pelotas, no Rio Grande do Sul?",
+      "Considere os moradores de lá, onde quer que tenham se internado."
+    ],
+    "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao i\nJOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D\nWHERE i.DT_INTER >= DATE '2015-11-01'\n  AND i.DT_INTER < DATE '2015-12-01'\n  AND strip_accents(m.NO_MUNICIPIO) = strip_accents('Pelotas')\n  AND m.SG_UF = 'RS'\n  AND i.IDADE >= 60;",
+    "continuity": {
+      "kind": "acompanhamento",
+      "kept": [
+        "Período de início: DT_INTER de 2015-11-01 até antes de 2015-12-01.",
+        "Residência em Pelotas, RS: MUNIC_RES ligado a municipios, com município e UF filtrados."
+      ],
+      "dropped": [
+        "Local do atendimento em Pelotas: descartado porque a pergunta anterior estabeleceu que o grupo é de moradores de Pelotas, independentemente de onde se internaram."
+      ]
+    },
+    "assumptions": [
+      "“Nesse grupo” mantém o recorte anterior: residentes de Pelotas (RS) com internação iniciada em novembro de 2015.",
+      "“Pelo menos 60 anos completos” corresponde a IDADE >= 60."
+    ],
+    "result": {
+      "columns": [
+        "internacoes"
+      ],
+      "rows": [
+        [
+          499
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.089,
+      "truncated": false
+    },
+    "question": "Nesse grupo, quantas AIHs eram de pessoas com pelo menos 60 anos completos?",
+    "seconds": 4.654494208050892
+  }
+]

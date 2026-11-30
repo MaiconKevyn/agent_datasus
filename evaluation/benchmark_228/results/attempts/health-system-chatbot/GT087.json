@@ -1,0 +1,282 @@
+{
+  "state": "answered",
+  "answer": "De 2008 a 2025, a taxa de mortalidade foi maior no RS do que no MA em todos os anos. No MA, passou de 1,36% para 2,93%, com pico de 3,88% em 2021; no RS, subiu de 4,33% para 5,14%, atingindo o máximo de 7,84% também em 2021. Em ambas as UFs, a taxa caiu após esse pico, embora tenha oscilado nos anos seguintes.\n\nAs UFs se referem à residência do paciente; o ano considerado é o de entrada na internação. O dado de 2025 está incompleto na base e deve ser interpretado com cautela.",
+  "sql": "SELECT year(i.DT_INTER) AS ano,\n       COALESCE(m.SG_UF,\n                CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 'DF' END) AS uf,\n       COUNT(*) AS internacoes,\n       ROUND(100.0 * AVG(i.MORTE::INT), 2) AS taxa_mortalidade_pct\nFROM internacao i\nLEFT JOIN municipios m\n  ON i.MUNIC_RES = m.CO_MUNICIPIO_6D\nWHERE COALESCE(m.SG_UF,\n               CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 'DF' END)\n      IN ('MA', 'RS')\nGROUP BY ano, uf\nORDER BY ano, uf",
+  "rows": [
+    {
+      "ano": 2008,
+      "uf": "MA",
+      "internacoes": 341139,
+      "taxa_mortalidade_pct": 1.36
+    },
+    {
+      "ano": 2008,
+      "uf": "RS",
+      "internacoes": 719196,
+      "taxa_mortalidade_pct": 4.33
+    },
+    {
+      "ano": 2009,
+      "uf": "MA",
+      "internacoes": 377322,
+      "taxa_mortalidade_pct": 1.44
+    },
+    {
+      "ano": 2009,
+      "uf": "RS",
+      "internacoes": 729539,
+      "taxa_mortalidade_pct": 4.49
+    },
+    {
+      "ano": 2010,
+      "uf": "MA",
+      "internacoes": 404975,
+      "taxa_mortalidade_pct": 1.42
+    },
+    {
+      "ano": 2010,
+      "uf": "RS",
+      "internacoes": 722677,
+      "taxa_mortalidade_pct": 4.6
+    },
+    {
+      "ano": 2011,
+      "uf": "MA",
+      "internacoes": 412163,
+      "taxa_mortalidade_pct": 1.58
+    },
+    {
+      "ano": 2011,
+      "uf": "RS",
+      "internacoes": 710975,
+      "taxa_mortalidade_pct": 4.62
+    },
+    {
+      "ano": 2012,
+      "uf": "MA",
+      "internacoes": 396930,
+      "taxa_mortalidade_pct": 1.9
+    },
+    {
+      "ano": 2012,
+      "uf": "RS",
+      "internacoes": 723531,
+      "taxa_mortalidade_pct": 4.62
+    },
+    {
+      "ano": 2013,
+      "uf": "MA",
+      "internacoes": 419699,
+      "taxa_mortalidade_pct": 2.11
+    },
+    {
+      "ano": 2013,
+      "uf": "RS",
+      "internacoes": 738183,
+      "taxa_mortalidade_pct": 4.8
+    },
+    {
+      "ano": 2014,
+      "uf": "MA",
+      "internacoes": 423596,
+      "taxa_mortalidade_pct": 2.2
+    },
+    {
+      "ano": 2014,
+      "uf": "RS",
+      "internacoes": 764249,
+      "taxa_mortalidade_pct": 4.71
+    },
+    {
+      "ano": 2015,
+      "uf": "MA",
+      "internacoes": 426330,
+      "taxa_mortalidade_pct": 2.35
+    },
+    {
+      "ano": 2015,
+      "uf": "RS",
+      "internacoes": 759829,
+      "taxa_mortalidade_pct": 4.81
+    },
+    {
+      "ano": 2016,
+      "uf": "MA",
+      "internacoes": 409604,
+      "taxa_mortalidade_pct": 2.5
+    },
+    {
+      "ano": 2016,
+      "uf": "RS",
+      "internacoes": 750360,
+      "taxa_mortalidade_pct": 5.12
+    },
+    {
+      "ano": 2017,
+      "uf": "MA",
+      "internacoes": 438308,
+      "taxa_mortalidade_pct": 2.42
+    },
+    {
+      "ano": 2017,
+      "uf": "RS",
+      "internacoes": 753112,
+      "taxa_mortalidade_pct": 5.06
+    },
+    {
+      "ano": 2018,
+      "uf": "MA",
+      "internacoes": 471053,
+      "taxa_mortalidade_pct": 2.34
+    },
+    {
+      "ano": 2018,
+      "uf": "RS",
+      "internacoes": 747394,
+      "taxa_mortalidade_pct": 5.22
+    },
+    {
+      "ano": 2019,
+      "uf": "MA",
+      "internacoes": 463173,
+      "taxa_mortalidade_pct": 2.45
+    },
+    {
+      "ano": 2019,
+      "uf": "RS",
+      "internacoes": 769415,
+      "taxa_mortalidade_pct": 5.17
+    },
+    {
+      "ano": 2020,
+      "uf": "MA",
+      "internacoes": 395167,
+      "taxa_mortalidade_pct": 3.74
+    },
+    {
+      "ano": 2020,
+      "uf": "RS",
+      "internacoes": 664747,
+      "taxa_mortalidade_pct": 6.41
+    },
+    {
+      "ano": 2021,
+      "uf": "MA",
+      "internacoes": 456436,
+      "taxa_mortalidade_pct": 3.88
+    },
+    {
+      "ano": 2021,
+      "uf": "RS",
+      "internacoes": 719533,
+      "taxa_mortalidade_pct": 7.84
+    },
+    {
+      "ano": 2022,
+      "uf": "MA",
+      "internacoes": 482349,
+      "taxa_mortalidade_pct": 2.91
+    },
+    {
+      "ano": 2022,
+      "uf": "RS",
+      "internacoes": 772181,
+      "taxa_mortalidade_pct": 5.9
+    },
+    {
+      "ano": 2023,
+      "uf": "MA",
+      "internacoes": 486435,
+      "taxa_mortalidade_pct": 2.91
+    },
+    {
+      "ano": 2023,
+      "uf": "RS",
+      "internacoes": 799640,
+      "taxa_mortalidade_pct": 5.26
+    },
+    {
+      "ano": 2024,
+      "uf": "MA",
+      "internacoes": 501652,
+      "taxa_mortalidade_pct": 2.94
+    },
+    {
+      "ano": 2024,
+      "uf": "RS",
+      "internacoes": 829228,
+      "taxa_mortalidade_pct": 5.48
+    },
+    {
+      "ano": 2025,
+      "uf": "MA",
+      "internacoes": 487856,
+      "taxa_mortalidade_pct": 2.93
+    },
+    {
+      "ano": 2025,
+      "uf": "RS",
+      "internacoes": 804248,
+      "taxa_mortalidade_pct": 5.14
+    }
+  ],
+  "columns": [
+    "ano",
+    "uf",
+    "internacoes",
+    "taxa_mortalidade_pct"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.9128556670038961,
+  "executed": true,
+  "kind": "answered",
+  "latency": 7.504490000021178,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12326,
+        "completion_tokens": 527,
+        "total_tokens": 12853,
+        "prompt_tokens_details": {
+          "cached_tokens": 12323,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 158,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 1143,
+        "completion_tokens": 156,
+        "total_tokens": 1299,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1140,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 8.174686499987729,
+  "system": "health-system-chatbot",
+  "id": "GT087",
+  "question": "Qual a evolução anual da taxa de mortalidade por UF de residência do paciente (MA e RS), considerando o ano de internação?"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "GT022",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "hospitais",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        6019,
+        208763454
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 6019,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 6.019 hospitais distintos com pelo menos uma morte, conforme o resultado esperado e a execução. O SQL conta os CNES que aparecem entre os registros com MORTE, e o resultado corresponde a 6.019; a contagem de AIHs é apenas uma coluna auxiliar.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A execução retorna 6.019 hospitais distintos no filtro aplicado, correspondente aos estabelecimentos com pelo menos um óbito registrado. A afirmação está sustentada pelos dados."
+  }
+}

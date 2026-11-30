@@ -1,0 +1,54 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 2.878.559.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (saida): 2008–2025.",
+    "Ano de saída = 2016",
+    "Trimestre civil da saída (1–4) = 3"
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE year(i.DT_SAIDA) = ? AND quarter(i.DT_SAIDA) = ?\nLIMIT 30001",
+  "params": [
+    2016,
+    3
+  ],
+  "rows": [
+    [
+      2878559
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.10527,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.084840291994624,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 6476,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 6473
+        },
+        "output_tokens": 243,
+        "output_tokens_details": {
+          "reasoning_tokens": 115
+        },
+        "total_tokens": 6719
+      }
+    }
+  ],
+  "wall_seconds": 5.398098542005755,
+  "system": "agent_datasus",
+  "id": "periodo_alta",
+  "question": "Quantas AIHs tiveram alta no terceiro trimestre de 2016?"
+}

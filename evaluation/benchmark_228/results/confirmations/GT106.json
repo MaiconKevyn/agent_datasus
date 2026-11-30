@@ -1,0 +1,134 @@
+{
+  "id": "GT106",
+  "original": {
+    "id": "GT106",
+    "difficulty": "medium",
+    "question": "Qual o custo médio de internação por especialidade médica?",
+    "query": "SELECT e.\"DESCRICAO\" AS especialidade, ROUND(AVG(i.\"VAL_TOT\"), 2) AS custo_medio FROM internacoes i JOIN especialidade e ON i.\"ESPEC\" = e.\"ESPEC\" WHERE i.\"VAL_TOT\" IS NOT NULL GROUP BY e.\"DESCRICAO\" ORDER BY custo_medio DESC;",
+    "tables": [
+      "internacoes",
+      "especialidade"
+    ],
+    "notes": "JOIN especialidade for descriptions + GROUP BY + AVG(VAL_TOT). Returns 14 specialty groups ordered by average cost. No LIMIT — question asks for all specialties.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... especialidade, ROUND(AVG(i.\"VAL_TOT\"), 2) AS custo_medio FROM internacoes i JOIN especialidade e ON i.\"ESPEC\" = e.\"ESPEC...\n                                                                          ^",
+    "seconds": 0.0006802499992772937,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual o custo médio de internação por especialidade médica?",
+    "sql": "SELECT i.ESPEC AS espec, CASE i.ESPEC WHEN 1 THEN 'Cirúrgico' WHEN 2 THEN 'Obstétrico' WHEN 3 THEN 'Clínico' WHEN 4 THEN 'Crônicos' WHEN 5 THEN 'Psiquiatria' WHEN 6 THEN 'Pneumologia sanitária' WHEN 7 THEN 'Pediátrico' WHEN 8 THEN 'Reabilitação' WHEN 9 THEN 'Leito dia / cirúrgico' WHEN 10 THEN 'Leito dia / AIDS' WHEN 11 THEN 'Leito dia / fibrose cística' WHEN 12 THEN 'Leito dia / intercorrência pós-transplante' WHEN 13 THEN 'Leito dia / geriatria' WHEN 14 THEN 'Leito dia / saúde mental' WHEN 17 THEN 'Não documentado' WHEN 87 THEN 'Saúde mental (longa permanência)' END AS especialidade, ROUND(AVG(i.VAL_TOT), 2) AS custo_medio\nFROM internacao i GROUP BY 1, 2 ORDER BY custo_medio DESC",
+    "category": "join_dimensao",
+    "prior_reason": "Mesmo problema do join ESPEC x especialidade."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual é o custo médio das internações por especialidade do leito registrada na AIH?",
+    "reason": "A consulta candidata usa os códigos e rótulos do domínio de internacao.ESPEC, apropriado para agrupar por especialidade do leito. A dimensão especialidade não deve ser usada: sua codificação é diferente e produziria rótulos incorretos. A redação foi ajustada para explicitar o que o dado mede; ela não representa necessariamente a especialidade médica do profissional."
+  },
+  "status": "Corrected",
+  "question": "Qual é o custo médio das internações por especialidade do leito registrada na AIH?",
+  "sql": "SELECT i.ESPEC AS espec, CASE i.ESPEC WHEN 1 THEN 'Cirúrgico' WHEN 2 THEN 'Obstétrico' WHEN 3 THEN 'Clínico' WHEN 4 THEN 'Crônicos' WHEN 5 THEN 'Psiquiatria' WHEN 6 THEN 'Pneumologia sanitária' WHEN 7 THEN 'Pediátrico' WHEN 8 THEN 'Reabilitação' WHEN 9 THEN 'Leito dia / cirúrgico' WHEN 10 THEN 'Leito dia / AIDS' WHEN 11 THEN 'Leito dia / fibrose cística' WHEN 12 THEN 'Leito dia / intercorrência pós-transplante' WHEN 13 THEN 'Leito dia / geriatria' WHEN 14 THEN 'Leito dia / saúde mental' WHEN 17 THEN 'Não documentado' WHEN 87 THEN 'Saúde mental (longa permanência)' END AS especialidade, ROUND(AVG(i.VAL_TOT), 2) AS custo_medio\nFROM internacao i GROUP BY 1, 2 ORDER BY custo_medio DESC",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "espec",
+      "especialidade",
+      "custo_medio"
+    ],
+    "rows": [
+      [
+        17,
+        "Não documentado",
+        28701.56
+      ],
+      [
+        4,
+        "Crônicos",
+        7351.48
+      ],
+      [
+        6,
+        "Pneumologia sanitária",
+        2948.31
+      ],
+      [
+        1,
+        "Cirúrgico",
+        2168.9
+      ],
+      [
+        5,
+        "Psiquiatria",
+        2047.73
+      ],
+      [
+        7,
+        "Pediátrico",
+        1876.69
+      ],
+      [
+        3,
+        "Clínico",
+        1499.25
+      ],
+      [
+        11,
+        "Leito dia / fibrose cística",
+        1282.12
+      ],
+      [
+        12,
+        "Leito dia / intercorrência pós-transplante",
+        1012.18
+      ],
+      [
+        14,
+        "Leito dia / saúde mental",
+        690.89
+      ],
+      [
+        8,
+        "Reabilitação",
+        629.4
+      ],
+      [
+        2,
+        "Obstétrico",
+        609.98
+      ],
+      [
+        9,
+        "Leito dia / cirúrgico",
+        556.18
+      ],
+      [
+        10,
+        "Leito dia / AIDS",
+        152.98
+      ],
+      [
+        13,
+        "Leito dia / geriatria",
+        63.74
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        0.0
+      ]
+    ],
+    "truncated": false,
+    "seconds": 6.005527333996724
+  },
+  "difficulty": "medium",
+  "category": "join_dimensao",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta final esclarece razoavelmente que a especialidade é a do leito registrada na AIH, correspondente a internacao.ESPEC; o CASE usa os rótulos corretos, sem juntar à dimensão incompatível `especialidade`. AVG(VAL_TOT) calcula o valor médio total faturado por internação, e o agrupamento permanece na granularidade de uma AIH, sem joins que dupliquem registros. Não há denominador adicional nem filtros não pedidos. O resultado abrange todo o período disponível (2008–2025); os valores são nominais, não ajustados pela inflação, e 2025 está incompleto, ressalvas relevantes para interpretar a média agregada."
+  }
+}

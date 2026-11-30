@@ -1,0 +1,113 @@
+{
+  "id": "GT204",
+  "original": {
+    "id": "GT204",
+    "difficulty": "hard",
+    "question": "Quais sao os 3 CIDs com maior taxa de mortalidade em cada estado MA e RS, considerando CIDs com mais de 1000 internacoes?",
+    "query": "WITH agg AS (SELECT m.\"SG_UF\" AS uf, c.\"DESCRICAO\" AS diagnostico, COUNT(*) AS total_internacoes, SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM internacoes i LEFT JOIN municipios m ON i.\"MUNIC_RES\" = m.\"CO_MUNICIPIO_6D\" JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" WHERE m.\"SG_UF\" IN ('MA', 'RS') GROUP BY m.\"SG_UF\", c.\"DESCRICAO\" HAVING COUNT(*) > 1000), ranked AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY uf ORDER BY taxa_mortalidade DESC, total_internacoes DESC) AS rn FROM agg) SELECT uf, diagnostico, total_internacoes, total_mortes, taxa_mortalidade FROM ranked WHERE rn <= 3 ORDER BY uf, rn;",
+    "tables": [
+      "internacoes",
+      "municipios",
+      "cid"
+    ],
+    "notes": "Tema: mortalidade hospitalar. Metrica: top_n_per_group_mortality. Denominador/escopo: CIDs com mais de 1000 internacoes por UF. Usa ROW_NUMBER por UF e HAVING para evitar CIDs raros.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM internacoes i LEFT JOIN municipios m ON i.\"MUNIC_RES\" =...\n                                                                        ^",
+    "seconds": 0.0008147910120896995,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais sao os 3 CIDs com maior taxa de mortalidade em cada estado MA e RS, considerando CIDs com mais de 1000 internacoes?",
+    "sql": "WITH agg AS (SELECT m.\"SG_UF\" AS uf, c.\"DESCRICAO\" AS diagnostico, COUNT(*) AS total_internacoes, SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM internacao i LEFT JOIN municipios m ON i.\"MUNIC_RES\" = m.\"CO_MUNICIPIO_6D\" LEFT JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" WHERE m.\"SG_UF\" IN ('MA', 'RS') GROUP BY m.\"SG_UF\", c.\"DESCRICAO\" HAVING COUNT(*) > 1000), ranked AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY uf ORDER BY taxa_mortalidade DESC, total_internacoes DESC) AS rn FROM agg) SELECT uf, diagnostico, total_internacoes, total_mortes, taxa_mortalidade FROM ranked WHERE rn <= 3 ORDER BY uf, rn",
+    "category": "agregacao_complexa",
+    "prior_reason": "MA/RS aceita residência ou local do atendimento."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais são os 3 CIDs principais com maior taxa de mortalidade hospitalar entre as internações de pacientes residentes no Maranhão (MA) e no Rio Grande do Sul (RS), considerando apenas CIDs com mais de 1.000 internações em cada estado? Em caso de empate na taxa e no número de internações, ordenar pelo código CID.",
+    "sql": "WITH agg AS (SELECT m.SG_UF AS uf, i.DIAG_PRINC AS cid, COALESCE(c.DESCRICAO, cm.DESCRICAO) AS diagnostico, COUNT(*) AS total_internacoes, COUNT(*) FILTER (WHERE i.MORTE = TRUE) AS total_mortes, COUNT(*) FILTER (WHERE i.MORTE = TRUE) * 100.0 / COUNT(*) AS taxa_mortalidade FROM internacao i JOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D LEFT JOIN cid c ON i.DIAG_PRINC = c.CID LEFT JOIN cid_manuais cm ON i.DIAG_PRINC = cm.CID WHERE m.SG_UF IN ('MA', 'RS') GROUP BY m.SG_UF, i.DIAG_PRINC, COALESCE(c.DESCRICAO, cm.DESCRICAO) HAVING COUNT(*) > 1000), ranked AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY uf ORDER BY taxa_mortalidade DESC, total_internacoes DESC, cid) AS rn FROM agg) SELECT uf, cid, diagnostico, total_internacoes, total_mortes, ROUND(taxa_mortalidade, 2) AS taxa_mortalidade FROM ranked WHERE rn <= 3 ORDER BY uf, rn",
+    "reason": "A pergunta não esclarecia se o estado era o de residência ou o do hospital; explicitei residência, correspondente ao campo usado na consulta candidata. A candidata agrupava pela descrição, que pode não identificar univocamente um CID, e não incluía os códigos ausentes da dimensão cid. A consulta revisada agrupa pelo código do diagnóstico principal, busca descrições também em cid_manuais e define um desempate determinístico. A taxa é de óbitos por AIH entre as internações residentes no estado, não uma taxa de mortalidade populacional.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Quais são os 3 CIDs principais com maior taxa de mortalidade hospitalar entre as internações de pacientes residentes no Maranhão (MA) e no Rio Grande do Sul (RS), considerando apenas CIDs com mais de 1.000 internações em cada estado? Em caso de empate na taxa e no número de internações, ordenar pelo código CID.",
+      "reason": "A consulta candidata agrupa por código CID e estado de residência, conta internações e óbitos durante a internação e aplica o limite de mais de 1.000 internações por CID em cada estado. O desempate pelo código CID torna a seleção determinística. O LEFT JOIN com cid_manuais preserva diagnósticos principais ausentes da dimensão cid."
+    }
+  },
+  "status": "Invalid",
+  "question": "Quais são os 3 CIDs principais com maior taxa de mortalidade hospitalar entre as internações de pacientes residentes no Maranhão (MA) e no Rio Grande do Sul (RS), considerando apenas CIDs com mais de 1.000 internações em cada estado? Em caso de empate na taxa e no número de internações, ordenar pelo código CID.",
+  "sql": "WITH agg AS (SELECT m.SG_UF AS uf, i.DIAG_PRINC AS cid, COALESCE(c.DESCRICAO, cm.DESCRICAO) AS diagnostico, COUNT(*) AS total_internacoes, COUNT(*) FILTER (WHERE i.MORTE = TRUE) AS total_mortes, COUNT(*) FILTER (WHERE i.MORTE = TRUE) * 100.0 / COUNT(*) AS taxa_mortalidade FROM internacao i JOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D LEFT JOIN cid c ON i.DIAG_PRINC = c.CID LEFT JOIN cid_manuais cm ON i.DIAG_PRINC = cm.CID WHERE m.SG_UF IN ('MA', 'RS') GROUP BY m.SG_UF, i.DIAG_PRINC, COALESCE(c.DESCRICAO, cm.DESCRICAO) HAVING COUNT(*) > 1000), ranked AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY uf ORDER BY taxa_mortalidade DESC, total_internacoes DESC, cid) AS rn FROM agg) SELECT uf, cid, diagnostico, total_internacoes, total_mortes, ROUND(taxa_mortalidade, 2) AS taxa_mortalidade FROM ranked WHERE rn <= 3 ORDER BY uf, rn",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "uf",
+      "cid",
+      "diagnostico",
+      "total_internacoes",
+      "total_mortes",
+      "taxa_mortalidade"
+    ],
+    "rows": [
+      [
+        "MA",
+        "R570",
+        "Choque cardiogenico",
+        1631,
+        1098,
+        67.32
+      ],
+      [
+        "MA",
+        "A408",
+        "Outr septicemias estreptococicas",
+        1707,
+        1119,
+        65.55
+      ],
+      [
+        "MA",
+        "A418",
+        "Outr septicemias espec",
+        3342,
+        1506,
+        45.06
+      ],
+      [
+        "RS",
+        "I469",
+        "Parada cardiaca NE",
+        4743,
+        4031,
+        84.99
+      ],
+      [
+        "RS",
+        "R570",
+        "Choque cardiogenico",
+        5028,
+        3255,
+        64.74
+      ],
+      [
+        "RS",
+        "R579",
+        "Choque NE",
+        1672,
+        1021,
+        61.06
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.6090454999939539
+  },
+  "difficulty": "hard",
+  "category": "agregacao_complexa",
+  "confirmation": {
+    "ok": false,
+    "status": "Invalid",
+    "reason": "A consulta usa uma definição coerente com a pergunta esclarecida: conta internações por diagnóstico principal e UF de residência, calcula óbitos hospitalares sobre internações e aplica o limite estrito de mais de 1.000 internações por CID e estado. Os joins não duplicam as internações; a junção interna com municípios não afeta MA ou RS, e o CID de causa do óbito não é necessário para essa taxa. Porém, o resultado fornecido contém apenas dois CIDs para RS, embora a pergunta peça três. `rn <= 3` retorna até três, não garante três; assim, a resposta apresentada não satisfaz integralmente o pedido. A unidade é internação, não pessoa única."
+  }
+}

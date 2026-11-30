@@ -1,0 +1,273 @@
+{
+  "state": "respondido",
+  "answer": "CID principal (código): A00 (Cólera) — Internações (AIHs): 13.\nCID principal (código): A000 (Cólera devida a Vibrio cholerae 01, biótipo cholerae) — Internações (AIHs): 312.\nCID principal (código): A001 (Cólera devida a Vibrio cholerae 01, biótipo El Tor) — Internações (AIHs): 14.\nCID principal (código): A009 (Cólera não especificada) — Internações (AIHs): 189.\nCID principal (código): A01 (Febres tifóide e paratifóide) — Internações (AIHs): 1.\nOs demais grupos exibidos estão nos detalhes da consulta.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Óbito na AIH = true",
+    "Descrições dos diagnósticos: DATASUS CID-10 V2008.",
+    "Exibição limitada a 50 grupos após agregação e ordenação."
+  ],
+  "sql": "SELECT i.DIAG_PRINC AS cid_principal, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE i.MORTE = ?\nGROUP BY 1\nORDER BY cid_principal ASC NULLS LAST\nLIMIT 51",
+  "params": [
+    true
+  ],
+  "rows": [
+    [
+      "A00",
+      13
+    ],
+    [
+      "A000",
+      312
+    ],
+    [
+      "A001",
+      14
+    ],
+    [
+      "A009",
+      189
+    ],
+    [
+      "A01",
+      1
+    ],
+    [
+      "A010",
+      46
+    ],
+    [
+      "A011",
+      12
+    ],
+    [
+      "A012",
+      5
+    ],
+    [
+      "A013",
+      3
+    ],
+    [
+      "A014",
+      23
+    ],
+    [
+      "A02",
+      2
+    ],
+    [
+      "A020",
+      155
+    ],
+    [
+      "A021",
+      127
+    ],
+    [
+      "A022",
+      35
+    ],
+    [
+      "A028",
+      102
+    ],
+    [
+      "A029",
+      65
+    ],
+    [
+      "A03",
+      1
+    ],
+    [
+      "A030",
+      2
+    ],
+    [
+      "A031",
+      1
+    ],
+    [
+      "A032",
+      1
+    ],
+    [
+      "A033",
+      1
+    ],
+    [
+      "A038",
+      14
+    ],
+    [
+      "A039",
+      33
+    ],
+    [
+      "A04",
+      37
+    ],
+    [
+      "A040",
+      63
+    ],
+    [
+      "A041",
+      51
+    ],
+    [
+      "A042",
+      18
+    ],
+    [
+      "A043",
+      7
+    ],
+    [
+      "A044",
+      99
+    ],
+    [
+      "A045",
+      10
+    ],
+    [
+      "A046",
+      25
+    ],
+    [
+      "A047",
+      136
+    ],
+    [
+      "A048",
+      938
+    ],
+    [
+      "A049",
+      5597
+    ],
+    [
+      "A05",
+      1
+    ],
+    [
+      "A050",
+      44
+    ],
+    [
+      "A051",
+      5
+    ],
+    [
+      "A052",
+      4
+    ],
+    [
+      "A053",
+      4
+    ],
+    [
+      "A054",
+      3
+    ],
+    [
+      "A058",
+      57
+    ],
+    [
+      "A059",
+      210
+    ],
+    [
+      "A06",
+      1
+    ],
+    [
+      "A060",
+      99
+    ],
+    [
+      "A061",
+      13
+    ],
+    [
+      "A062",
+      18
+    ],
+    [
+      "A063",
+      12
+    ],
+    [
+      "A064",
+      20
+    ],
+    [
+      "A065",
+      14
+    ],
+    [
+      "A066",
+      29
+    ]
+  ],
+  "columns": [
+    "cid_principal",
+    "aihs"
+  ],
+  "sql_seconds": 0.29108999999999996,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.556137042003684,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 3189,
+        "input_tokens_details": {
+          "cache_write_tokens": 31,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 31
+          },
+          "cached_tokens": 3155
+        },
+        "output_tokens": 80,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 3269
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 3328,
+        "input_tokens_details": {
+          "cache_write_tokens": 170,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 170
+          },
+          "cached_tokens": 3155
+        },
+        "output_tokens": 203,
+        "output_tokens_details": {
+          "reasoning_tokens": 119
+        },
+        "total_tokens": 3531
+      }
+    }
+  ],
+  "wall_seconds": 5.9301159589667805,
+  "system": "agent_datasus",
+  "id": "GT129",
+  "question": "Quais códigos distintos de diagnóstico principal aparecem nas internações com óbito registrado?"
+}

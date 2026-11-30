@@ -1,0 +1,56 @@
+{
+  "id": "GT175",
+  "system": "agent_datasus",
+  "category": "taxa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "Feminino",
+        3.412303994516851,
+        123759548,
+        123759548
+      ],
+      [
+        "Masculino",
+        5.572806397078738,
+        88064947,
+        88064947
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa as taxas para ambos os sexos: 3,41% para Feminino e 5,57% para Masculino. O SQL calcula a taxa sobre os desfechos informados; os resultados mostram que, em ambos os grupos, count(MORTE) é igual a count(*), então o denominador coincide com o da referência. Os valores calculados (3,4123% e 5,5728%) arredondam para os valores apresentados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores apresentados correspondem ao resultado da execução, arredondados para duas casas: 3,41% para Feminino e 5,57% para Masculino. O catálogo confirma que a análise é por AIH e que o sexo feminino no fato está codificado como 3; a junção com a dimensão rotula os grupos como mostrado. A expressão “com desfecho informado” é compatível com o denominador usado: count(i.MORTE), que inclui as AIHs com MORTE preenchido."
+  }
+}

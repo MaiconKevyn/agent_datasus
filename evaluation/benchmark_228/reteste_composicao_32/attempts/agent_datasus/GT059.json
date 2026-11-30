@@ -1,0 +1,70 @@
+{
+  "state": "respondido",
+  "answer": "Maior idade registrada (anos): 129.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025."
+  ],
+  "sql": "SELECT max(i.IDADE) AS idade_maxima, count(*) AS _base, count(i.IDADE) AS _validos_idade_maxima\nFROM internacao i\nLIMIT 30001",
+  "params": [],
+  "rows": [
+    [
+      129
+    ]
+  ],
+  "columns": [
+    "idade_maxima"
+  ],
+  "sql_seconds": 0.23196,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.893581584095955,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 6957,
+        "input_tokens_details": {
+          "cache_write_tokens": 24,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 24
+          },
+          "cached_tokens": 6930
+        },
+        "output_tokens": 168,
+        "output_tokens_details": {
+          "reasoning_tokens": 31
+        },
+        "total_tokens": 7125
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 7144,
+        "input_tokens_details": {
+          "cache_write_tokens": 211,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 211
+          },
+          "cached_tokens": 6930
+        },
+        "output_tokens": 111,
+        "output_tokens_details": {
+          "reasoning_tokens": 17
+        },
+        "total_tokens": 7255
+      }
+    }
+  ],
+  "wall_seconds": 6.1302287090802565,
+  "system": "agent_datasus",
+  "id": "GT059",
+  "question": "Qual a maior idade registrada nas internações?"
+}

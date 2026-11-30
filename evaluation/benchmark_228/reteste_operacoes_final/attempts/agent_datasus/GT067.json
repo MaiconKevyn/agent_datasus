@@ -1,0 +1,111 @@
+{
+  "state": "respondido",
+  "answer": "Especialidade do leito da AIH: Cirúrgico — Internações (AIHs): 67.953.885.\nEspecialidade do leito da AIH: Clínico — Internações (AIHs): 76.642.691.\nEspecialidade do leito da AIH: Crônicos — Internações (AIHs): 404.202.\nEspecialidade do leito da AIH: Leito dia / AIDS — Internações (AIHs): 125.842.\nEspecialidade do leito da AIH: Leito dia / cirúrgico — Internações (AIHs): 2.022.913.\nEspecialidade do leito da AIH: Leito dia / fibrose cística — Internações (AIHs): 107.\nEspecialidade do leito da AIH: Leito dia / geriatria — Internações (AIHs): 8.476.\nEspecialidade do leito da AIH: Leito dia / intercorrência pós-transplante — Internações (AIHs): 110.301.\nEspecialidade do leito da AIH: Leito dia / saúde mental — Internações (AIHs): 248.975.\nEspecialidade do leito da AIH: Não documentado — Internações (AIHs): 2.818.\nEspecialidade do leito da AIH: Obstétrico — Internações (AIHs): 37.822.440.\nEspecialidade do leito da AIH: Pediátrico — Internações (AIHs): 22.636.907.\nEspecialidade do leito da AIH: Pneumologia sanitária — Internações (AIHs): 120.359.\nEspecialidade do leito da AIH: Psiquiatria — Internações (AIHs): 3.121.276.\nEspecialidade do leito da AIH: Reabilitação — Internações (AIHs): 287.498.\nEspecialidade do leito da AIH: Saúde mental (longa permanência) — Internações (AIHs): 315.805.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025."
+  ],
+  "sql": "SELECT CASE i.ESPEC WHEN 1 THEN 'Cirúrgico' WHEN 2 THEN 'Obstétrico' WHEN 3 THEN 'Clínico' WHEN 4 THEN 'Crônicos' WHEN 5 THEN 'Psiquiatria' WHEN 6 THEN 'Pneumologia sanitária' WHEN 7 THEN 'Pediátrico' WHEN 8 THEN 'Reabilitação' WHEN 9 THEN 'Leito dia / cirúrgico' WHEN 10 THEN 'Leito dia / AIDS' WHEN 11 THEN 'Leito dia / fibrose cística' WHEN 12 THEN 'Leito dia / intercorrência pós-transplante' WHEN 13 THEN 'Leito dia / geriatria' WHEN 14 THEN 'Leito dia / saúde mental' WHEN 17 THEN 'Não documentado' WHEN 87 THEN 'Saúde mental (longa permanência)' ELSE 'Código ' || cast(i.ESPEC as varchar) END AS especialidade, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nGROUP BY 1\nORDER BY especialidade ASC NULLS LAST\nLIMIT 30001",
+  "params": [],
+  "rows": [
+    [
+      "Cirúrgico",
+      67953885
+    ],
+    [
+      "Clínico",
+      76642691
+    ],
+    [
+      "Crônicos",
+      404202
+    ],
+    [
+      "Leito dia / AIDS",
+      125842
+    ],
+    [
+      "Leito dia / cirúrgico",
+      2022913
+    ],
+    [
+      "Leito dia / fibrose cística",
+      107
+    ],
+    [
+      "Leito dia / geriatria",
+      8476
+    ],
+    [
+      "Leito dia / intercorrência pós-transplante",
+      110301
+    ],
+    [
+      "Leito dia / saúde mental",
+      248975
+    ],
+    [
+      "Não documentado",
+      2818
+    ],
+    [
+      "Obstétrico",
+      37822440
+    ],
+    [
+      "Pediátrico",
+      22636907
+    ],
+    [
+      "Pneumologia sanitária",
+      120359
+    ],
+    [
+      "Psiquiatria",
+      3121276
+    ],
+    [
+      "Reabilitação",
+      287498
+    ],
+    [
+      "Saúde mental (longa permanência)",
+      315805
+    ]
+  ],
+  "columns": [
+    "especialidade",
+    "aihs"
+  ],
+  "sql_seconds": 1.2406400000000002,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.945635083015077,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5625,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5622
+        },
+        "output_tokens": 94,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 5719
+      }
+    }
+  ],
+  "wall_seconds": 4.233793999999762,
+  "system": "agent_datasus",
+  "id": "GT067",
+  "question": "Qual a quantidade de internações por especialidade?"
+}

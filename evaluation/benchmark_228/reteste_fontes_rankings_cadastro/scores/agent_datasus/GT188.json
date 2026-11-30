@@ -1,0 +1,83 @@
+{
+  "id": "GT188",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "regiao_saude_res",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "Região 10 - Capital e Vale do Gravataí",
+        2718214,
+        2718214
+      ],
+      [
+        "Região 08 - Vale do Caí e Metropolitana",
+        971380,
+        971380
+      ],
+      [
+        "Região 21 - Sul",
+        938095,
+        938095
+      ],
+      [
+        "Região 07 - Vale dos Sinos",
+        866291,
+        866291
+      ],
+      [
+        "Região 17 - Planalto",
+        577772,
+        577772
+      ],
+      [
+        "Região 03 - Fronteira Oeste",
+        556795,
+        556795
+      ],
+      [
+        "Região 23 - Caxias e Hortênsias",
+        509976,
+        509976
+      ],
+      [
+        "Região 01 - Verdes Campos",
+        463791,
+        463791
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta as 10 regiões solicitadas e seus totais, na ordem correta. Os nomes e valores coincidem com os resultados esperados; a unidade AIHs está de acordo com o contexto. O SQL retorna os mesmos pares região-total, e a coluna auxiliar de contagem não altera os dados pedidos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez nomes das regiões e suas contagens correspondem exatamente às linhas retornadas pela execução SQL. A consulta filtra residentes no RS e conta AIHs, coerente com a resposta. O resultado representa o recorte da consulta; não há afirmação adicional de que as internações ocorreram nessas regiões."
+  }
+}

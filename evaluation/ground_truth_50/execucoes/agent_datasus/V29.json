@@ -1,0 +1,28 @@
+{
+  "state": "respondido",
+  "answer": "As categorias com mais CNES distintos foram S82, presente em 302 hospitais, e S52, em 258. Interpretei as altas como saídas em 3 de junho de 2021 e “leitos cirúrgicos” como ESPEC = 1.",
+  "context": [
+    "Interpretei “nas altas de 3 de junho de 2021” como a data de saída (DT_SAIDA).",
+    "Interpretei “leitos cirúrgicos” como ESPEC = 1, segundo o domínio da AIH.",
+    "As categorias são obtidas pelos três primeiros caracteres do diagnóstico principal e validadas na dimensão CID como nível CAT."
+  ],
+  "sql": "SELECT c.CID AS codigo_cid,\n       COUNT(DISTINCT i.CNES) AS cnes_distintos\nFROM internacao i\nJOIN cid c\n  ON c.CID = LEFT(i.DIAG_PRINC, 3)\n AND c.TP_NIVEL = 'CAT'\nWHERE i.DT_SAIDA = DATE '2021-06-03'\n  AND i.ESPEC = 1\nGROUP BY c.CID\nORDER BY cnes_distintos DESC, codigo_cid ASC\nLIMIT 2;",
+  "rows": [
+    [
+      "S82",
+      302
+    ],
+    [
+      "S52",
+      258
+    ]
+  ],
+  "columns": [
+    "codigo_cid",
+    "cnes_distintos"
+  ],
+  "truncated": false,
+  "id": "V29",
+  "pergunta": "Das categorias de três caracteres do diagnóstico principal nas altas de leitos cirúrgicos em 3 de junho de 2021, quais duas apareceram em mais hospitais diferentes? Informe código e quantidade de CNES distintos. Desempate pelo código crescente.",
+  "segundos": 6.568481250084005
+}

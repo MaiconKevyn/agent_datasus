@@ -1,0 +1,110 @@
+{
+  "id": "GT230",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "especialidade",
+      "obito_registrado",
+      "custo_dia_calendario",
+      "aihs",
+      "_base",
+      "_validos_custo_dia_calendario"
+    ],
+    "row_count": 32,
+    "rows": [
+      [
+        "Cirúrgico",
+        false,
+        493.78533411880227,
+        66544303,
+        66544303,
+        66544303
+      ],
+      [
+        "Cirúrgico",
+        true,
+        1330.0213469615628,
+        1409582,
+        1409582,
+        1409582
+      ],
+      [
+        "Clínico",
+        false,
+        151.41806597347187,
+        69401186,
+        69401186,
+        69401186
+      ],
+      [
+        "Clínico",
+        true,
+        487.2370728991026,
+        7241505,
+        7241505,
+        7241505
+      ],
+      [
+        "Crônicos",
+        false,
+        189.94513739848114,
+        308622,
+        308622,
+        308622
+      ],
+      [
+        "Crônicos",
+        true,
+        85.20706652842546,
+        95580,
+        95580,
+        95580
+      ],
+      [
+        "Leito dia / AIDS",
+        false,
+        12.76811237797455,
+        125769,
+        125769,
+        125769
+      ],
+      [
+        "Leito dia / AIDS",
+        true,
+        58.06442932992799,
+        73,
+        73,
+        73
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 32 grupos por especialidade e desfecho, com a média do custo diário e a quantidade de AIHs; os valores correspondem aos resultados esperados, com arredondamento a duas casas. O SQL calcula a média por dia-calendário e, nos dados executados, as contagens totais coincidem com as contagens válidas para esse cálculo.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os rótulos das especialidades, os desfechos, as médias arredondadas e as quantidades de AIHs correspondem aos resultados da execução. A fórmula usada divide VAL_TOT pelo número de dias-calendário entre entrada e saída, contando ambos os dias; todas as AIHs dos grupos foram válidas para esse cálculo. O intervalo de anos indicado no contexto é compatível com os metadados da base."
+  }
+}

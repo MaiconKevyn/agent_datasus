@@ -1,0 +1,46 @@
+{
+  "id": "GT210",
+  "original": {
+    "id": "GT210",
+    "difficulty": "hard",
+    "question": "Qual procedimento mais frequente em cada capitulo CID?",
+    "query": "WITH agg AS (SELECT c.\"DS_CAPITULO\" AS capitulo_cid, p.\"NOME_PROC\" AS procedimento, COUNT(*) AS total_procedimentos FROM internacao_procedimento ip JOIN internacoes i ON ip.\"N_AIH\" = i.\"N_AIH\" JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" JOIN procedimentos p ON ip.\"PROC_REA\" = p.\"PROC_REA\" GROUP BY c.\"DS_CAPITULO\", p.\"NOME_PROC\"), ranked AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY capitulo_cid ORDER BY total_procedimentos DESC) AS rn FROM agg) SELECT capitulo_cid, procedimento, total_procedimentos FROM ranked WHERE rn = 1 ORDER BY total_procedimentos DESC LIMIT 20;",
+    "tables": [
+      "internacao_procedimento",
+      "internacoes",
+      "cid",
+      "procedimentos"
+    ],
+    "notes": "Tema: procedimentos. Metrica: top_per_group. Denominador/escopo: procedimentos por capitulo CID. Usa janela por capitulo CID para selecionar procedimento mais frequente.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...*) AS total_procedimentos FROM internacao_procedimento ip JOIN internacoes i ON ip.\"N_AIH\" = i.\"N_AIH\" JOIN cid c ON i...\n                                                                          ^",
+    "seconds": 0.0009673329768702388,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual procedimento mais frequente em cada capitulo CID?",
+    "sql": "SELECT capitulo, procedimento, total FROM (\n  SELECT c.DS_CAPITULO AS capitulo, p.NOME_PROC AS procedimento, COUNT(DISTINCT ip.N_AIH) AS total\n  FROM internacao_procedimento ip JOIN internacao i ON i.N_AIH = ip.N_AIH\n  JOIN cid c ON i.DIAG_PRINC = c.CID JOIN procedimentos p ON ip.PROC_REA = p.PROC_REA\n  GROUP BY 1, 2)\nQUALIFY ROW_NUMBER() OVER (PARTITION BY capitulo ORDER BY total DESC) = 1\nORDER BY total DESC",
+    "category": "agregacao_complexa",
+    "prior_reason": "PROC_REA migrado. Exclui diagnósticos sem capítulo (códigos só em cid_manuais); variantes com LEFT JOIN e contagem por linha aceitas."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Para cada capítulo CID do diagnóstico principal, qual procedimento realizado aparece mais vezes nas linhas de procedimentos das internações? Inclua todos os capítulos e, em caso de empate, todos os procedimentos empatados.",
+    "sql": "WITH procedimentos_completos AS (\n  SELECT PROC_REA, NOME_PROC FROM procedimentos\n  UNION ALL\n  SELECT PROC_REA, NOME_PROC FROM procedimentos_manuais\n),\ncids_completos AS (\n  SELECT CID, DS_CAPITULO FROM cid\n  UNION ALL\n  SELECT CID, DS_CAPITULO FROM cid_manuais\n),\nagg AS (\n  SELECT c.DS_CAPITULO AS capitulo_cid,\n         p.NOME_PROC AS procedimento,\n         COUNT(*) AS total_procedimentos\n  FROM internacao_procedimento ip\n  JOIN internacao i ON ip.N_AIH = i.N_AIH\n  JOIN cids_completos c ON i.DIAG_PRINC = c.CID\n  JOIN procedimentos_completos p ON ip.PROC_REA = p.PROC_REA\n  GROUP BY c.DS_CAPITULO, p.NOME_PROC\n),\nranked AS (\n  SELECT *, RANK() OVER (PARTITION BY capitulo_cid ORDER BY total_procedimentos DESC) AS posicao\n  FROM agg\n)\nSELECT capitulo_cid, procedimento, total_procedimentos\nFROM ranked\nWHERE posicao = 1\nORDER BY total_procedimentos DESC, capitulo_cid, procedimento",
+    "reason": "A candidata conta AIHs distintas por procedimento, alterando a métrica da consulta original, que conta linhas de procedimentos; como algumas AIHs têm linhas repetidas do mesmo procedimento, essa diferença é material. A consulta também omitia procedimentos e diagnósticos presentes apenas nas dimensões complementares, e não retornava capítulos além dos primeiros 20 por causa do limite arbitrário da original. A versão corrigida conta linhas, inclui os códigos complementares, usa o diagnóstico principal para definir o capítulo e retorna todos os empates."
+  },
+  "status": "Unverifiable",
+  "question": "Para cada capítulo CID do diagnóstico principal, qual procedimento realizado aparece mais vezes nas linhas de procedimentos das internações? Inclua todos os capítulos e, em caso de empate, todos os procedimentos empatados.",
+  "sql": "WITH procedimentos_completos AS (\n  SELECT PROC_REA, NOME_PROC FROM procedimentos\n  UNION ALL\n  SELECT PROC_REA, NOME_PROC FROM procedimentos_manuais\n),\ncids_completos AS (\n  SELECT CID, DS_CAPITULO FROM cid\n  UNION ALL\n  SELECT CID, DS_CAPITULO FROM cid_manuais\n),\nagg AS (\n  SELECT c.DS_CAPITULO AS capitulo_cid,\n         p.NOME_PROC AS procedimento,\n         COUNT(*) AS total_procedimentos\n  FROM internacao_procedimento ip\n  JOIN internacao i ON ip.N_AIH = i.N_AIH\n  JOIN cids_completos c ON i.DIAG_PRINC = c.CID\n  JOIN procedimentos_completos p ON ip.PROC_REA = p.PROC_REA\n  GROUP BY c.DS_CAPITULO, p.NOME_PROC\n),\nranked AS (\n  SELECT *, RANK() OVER (PARTITION BY capitulo_cid ORDER BY total_procedimentos DESC) AS posicao\n  FROM agg\n)\nSELECT capitulo_cid, procedimento, total_procedimentos\nFROM ranked\nWHERE posicao = 1\nORDER BY total_procedimentos DESC, capitulo_cid, procedimento",
+  "expected": {
+    "ok": false,
+    "error": "INTERRUPT Error: Interrupted!",
+    "seconds": 183.45480258302996
+  },
+  "difficulty": "hard",
+  "category": "agregacao_complexa"
+}

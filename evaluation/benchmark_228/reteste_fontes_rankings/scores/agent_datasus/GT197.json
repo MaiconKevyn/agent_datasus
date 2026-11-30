@@ -1,0 +1,74 @@
+{
+  "id": "GT197",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "faixa_idade",
+      "aihs",
+      "percentual_aihs",
+      "_base"
+    ],
+    "row_count": 5,
+    "rows": [
+      [
+        "0–14",
+        454693,
+        1.0870562055201407,
+        454693
+      ],
+      [
+        "15–19",
+        8065587,
+        19.282782887602348,
+        8065587
+      ],
+      [
+        "20–34",
+        28348816,
+        67.77486425335039,
+        28348816
+      ],
+      [
+        "35–49",
+        4940962,
+        11.812593119619622,
+        4940962
+      ],
+      [
+        "50+",
+        17862,
+        0.04270353390749528,
+        17862
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa todas as cinco faixas etárias e seus totais de internações, que coincidem com os resultados obtidos: 454.693; 8.065.587; 28.348.816; 4.940.962; e 17.862. Os percentuais também são compatíveis com os valores calculados. A consulta aplica os cortes etários solicitados e filtra o capítulo O; a diferença entre os rótulos “0–14” e “<15” representa a mesma faixa.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As faixas, contagens e percentuais correspondem ao resultado da execução. Os percentuais arredondados somam 100,00%, e a unidade AIH é compatível com a granularidade da tabela. O filtro executado usa o rótulo do capítulo XV, correspondente ao recorte indicado como capítulo O."
+  }
+}

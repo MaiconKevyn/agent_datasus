@@ -1,0 +1,116 @@
+{
+  "id": "GT115",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "especialidade",
+      "hospital",
+      "cnes",
+      "valor_total",
+      "_base",
+      "_validos_valor_total"
+    ],
+    "row_count": 183,
+    "rows": [
+      [
+        "Cirúrgico",
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        "2078015",
+        1830467859.02,
+        402874,
+        402874
+      ],
+      [
+        "Clínico",
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        "2078015",
+        1186730005.36,
+        347061,
+        347061
+      ],
+      [
+        "Crônicos",
+        "CASAS ANDRE LUIZ GUARULHOS",
+        "2082276",
+        262814507.23,
+        1177,
+        1177
+      ],
+      [
+        "Leito dia / AIDS",
+        "HOSPITAL NOSSA SENHORA DA CONCEICAO",
+        "2237571",
+        3184775.2,
+        5771,
+        5771
+      ],
+      [
+        "Leito dia / cirúrgico",
+        "HOSPITAL DAS CLINICAS FAEPA RIBEIRAO PRETO",
+        "2082187",
+        44320505.68,
+        58031,
+        58031
+      ],
+      [
+        "Leito dia / geriatria",
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        "2078015",
+        537190.79,
+        8437,
+        8437
+      ],
+      [
+        "Leito dia / intercorrência pós-transplante",
+        "HOSPITAL AMARAL CARVALHO JAU",
+        "2083086",
+        23122426.22,
+        26558,
+        26558
+      ],
+      [
+        "Leito dia / saúde mental",
+        "CLINICA DR HELIO ROTENBERG",
+        "0016292",
+        21371721.24,
+        32916,
+        32916
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os hospitais e valores das especialidades com receita positiva, além dos empates de Saúde mental (longa permanência), todos com valor zero, e informa 183 grupos. Os valores e hospitais das linhas verificáveis correspondem à execução; a consulta também agrega por especialidade e hospital, exige pelo menos 501 internações e inclui empates no maior valor. Como as prévias dos resultados estão truncadas, não há comprovação suficiente para afirmar equivalência integral de todas as linhas.",
+  "projection_match": [
+    "especialidade",
+    "CNES",
+    "receita_total"
+  ],
+  "representation_only": false,
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os rótulos das especialidades, nomes e códigos dos hospitais e valores apresentados correspondem ao resultado da consulta. A execução agrupa por especialidade e hospital, soma VAL_TOT, exige ao menos 501 AIHs e inclui todos os empates no primeiro lugar; o total informado de 183 grupos coincide com a contagem do resultado. A consulta não restringe o período, e a base cobre internações de 2008 a 2025. Os empates com receita zero em Saúde mental (longa permanência) são compatíveis com o ranking."
+  }
+}

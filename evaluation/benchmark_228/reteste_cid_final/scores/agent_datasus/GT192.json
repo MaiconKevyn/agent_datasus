@@ -1,0 +1,73 @@
+{
+  "id": "GT192",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "vinculo_previdenciario",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 6,
+    "rows": [
+      [
+        "Aposentado",
+        487,
+        487
+      ],
+      [
+        "Autônomo",
+        15839,
+        15839
+      ],
+      [
+        "Desempregado",
+        552,
+        552
+      ],
+      [
+        "Empregado",
+        2017,
+        2017
+      ],
+      [
+        "Empregador",
+        131,
+        131
+      ],
+      [
+        "Não segurado",
+        3142,
+        3142
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os seis vínculos e suas contagens, todos iguais aos resultados obtidos: Autônomo 15.839; Não segurado 3.142; Empregado 2.017; Desempregado 552; Aposentado 487; Empregador 131. A consulta calcula a contagem por vínculo com informação, e o resultado exibido corresponde às entidades e valores pedidos; a coluna auxiliar não altera a distribuição.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os seis rótulos e suas contagens correspondem exatamente às linhas retornadas pela execução. As contagens somam 22.168, valor também compatível com o catálogo para registros com vínculo previdenciário informado. A resposta não afirma uma cobertura maior do que a exibida."
+  }
+}

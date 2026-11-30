@@ -1,0 +1,66 @@
+{
+  "state": "respondido",
+  "answer": "UF de residência: MA · Ano de saída: 2021 — AIHs com óbito: 17.671.\nUF de residência: RS · Ano de saída: 2021 — AIHs com óbito: 56.692.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (saida): 2008–2025.",
+    "UF de residência em MA / RS",
+    "Ranking solicitado: 1 grupos por AIHs com óbito.",
+    "Ranking separado por UF de residência.",
+    "Empates no limite do ranking estão incluídos."
+  ],
+  "sql": "SELECT * FROM (\nSELECT mr.SG_UF AS uf_res, year(i.DT_SAIDA) AS ano_saida, CASE WHEN count(i.MORTE) > 0 THEN count(*) FILTER (WHERE i.MORTE) END AS obitos, count(*) AS _base, count(i.MORTE) AS _validos_obitos\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nWHERE lower(strip_accents(mr.SG_UF)) IN (lower(strip_accents(?)), lower(strip_accents(?)))\nGROUP BY 1, 2\n) AS grupos\nQUALIFY rank() OVER (PARTITION BY uf_res ORDER BY obitos DESC NULLS LAST) <= ?\nORDER BY uf_res, obitos DESC NULLS LAST, uf_res ASC NULLS LAST, ano_saida ASC NULLS LAST\nLIMIT 30001",
+  "params": [
+    "MA",
+    "RS",
+    1
+  ],
+  "rows": [
+    [
+      "MA",
+      2021,
+      17671
+    ],
+    [
+      "RS",
+      2021,
+      56692
+    ]
+  ],
+  "columns": [
+    "uf_res",
+    "ano_saida",
+    "obitos"
+  ],
+  "sql_seconds": 0.27878,
+  "executed": true,
+  "kind": "answered",
+  "latency": 6.320235040970147,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 6989,
+        "input_tokens_details": {
+          "cache_write_tokens": 56,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 56
+          },
+          "cached_tokens": 6930
+        },
+        "output_tokens": 541,
+        "output_tokens_details": {
+          "reasoning_tokens": 418
+        },
+        "total_tokens": 7530
+      }
+    }
+  ],
+  "wall_seconds": 7.568490375066176,
+  "system": "agent_datasus",
+  "id": "GT093",
+  "question": "Em qual ano de internação ocorreu o maior número de óbitos de pacientes residentes no Maranhão (MA) e no Rio Grande do Sul (RS)? Retorne todos os anos empatados, se houver."
+}

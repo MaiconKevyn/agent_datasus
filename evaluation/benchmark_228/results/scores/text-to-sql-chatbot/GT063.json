@@ -1,0 +1,88 @@
+{
+  "id": "GT063",
+  "system": "text-to-sql-chatbot",
+  "category": "agregacao_simples",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "idade",
+      "media_dias_internacao"
+    ],
+    "row_count": 130,
+    "rows": [
+      [
+        0,
+        8.37
+      ],
+      [
+        1,
+        4.51
+      ],
+      [
+        2,
+        3.92
+      ],
+      [
+        3,
+        3.66
+      ],
+      [
+        4,
+        3.49
+      ],
+      [
+        5,
+        3.37
+      ],
+      [
+        6,
+        3.36
+      ],
+      [
+        7,
+        3.41
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente que a média é 8,37 dias na idade 0 e que chega a 3,23 aos 18 e 5,56 aos 49, mas não apresenta a média para cada idade, como pede a pergunta. Também afirma que só 50 idades estão exibidas, embora o resultado próprio mostre 65 linhas (idades 0 a 64), e que não é possível identificar a maior média geral; a saída de referência ordenada pela média mostra idade 0 com 8,3743 dias como o maior valor. O SQL calcula a média de DIAS_PERM agrupada por idade; ordenar por idade e arredondar para duas casas não altera as entidades nem os valores pedidos de forma material.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores citados correspondem ao resultado: a idade 0 tem média de 8,37 dias, a média cai até 3,23 aos 18 anos e chega a 5,56 aos 49. O resultado tem 130 faixas, mas a resposta limita a descrição às idades exibidas e ressalva que não dá para determinar a maior média geral a partir do trecho mostrado."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta informa corretamente alguns valores: a média é 8,37 dias para idade 0, chega a 3,23 aos 18 e é 5,56 aos 49. Porém, não apresenta a média para cada idade, como pede a pergunta. Também diz que só as primeiras 50 idades estão exibidas, embora a prévia mostre 65 linhas (idades 0 a 64); e os resultados esperados indicam que a maior média geral é 8,37 para idade 0, logo não procede dizer que ela não pode ser identificada. O SQL calcula a média de dias internados por idade, mas sua saída não foi comprovada como equivalente à representação esperada.",
+    "review": {
+      "label": "Partially Correct",
+      "complete": false,
+      "faithful": false,
+      "hallucination": true,
+      "sql_semantic": true,
+      "sql_equivalent_representation": true,
+      "cause": "redacao",
+      "reason": "A resposta informa corretamente que a média é 8,37 dias na idade 0 e que chega a 3,23 aos 18 e 5,56 aos 49, mas não apresenta a média para cada idade, como pede a pergunta. Também afirma que só 50 idades estão exibidas, embora o resultado próprio mostre 65 linhas (idades 0 a 64), e que não é possível identificar a maior média geral; a saída de referência ordenada pela média mostra idade 0 com 8,3743 dias como o maior valor. O SQL calcula a média de DIAS_PERM agrupada por idade; ordenar por idade e arredondar para duas casas não altera as entidades nem os valores pedidos de forma material."
+    }
+  }
+}

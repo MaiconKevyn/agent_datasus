@@ -1,0 +1,73 @@
+{
+  "state": "respondido",
+  "answer": "Trimestre civil da entrada (1–4): 1 — Internações (AIHs): 561.083.\nTrimestre civil da entrada (1–4): 2 — Internações (AIHs): 249.036.\nTrimestre civil da entrada (1–4): 3 — Internações (AIHs): 371.275.\nTrimestre civil da entrada (1–4): 4 — Internações (AIHs): 471.383.\nTotal dos grupos selecionados: 1.652.777 internações.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Caráter da internação = Eletivo",
+    "Ano de entrada = 2020",
+    "Trimestre civil da entrada (1–4) em 1 / 2 / 3 / 4"
+  ],
+  "sql": "SELECT quarter(i.DT_INTER) AS trimestre_civil_entrada, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN car_int ci ON ci.CAR_INT = i.CAR_INT\nWHERE lower(strip_accents(ci.DESCRICAO)) = lower(strip_accents(?)) AND year(i.DT_INTER) = ? AND quarter(i.DT_INTER) IN (?, ?, ?, ?)\nGROUP BY 1\nORDER BY trimestre_civil_entrada ASC NULLS LAST\nLIMIT 30001",
+  "params": [
+    "Eletivo",
+    2020,
+    1,
+    2,
+    3,
+    4
+  ],
+  "rows": [
+    [
+      1,
+      561083
+    ],
+    [
+      2,
+      249036
+    ],
+    [
+      3,
+      371275
+    ],
+    [
+      4,
+      471383
+    ]
+  ],
+  "columns": [
+    "trimestre_civil_entrada",
+    "aihs"
+  ],
+  "sql_seconds": 0.40322,
+  "executed": true,
+  "kind": "answered",
+  "latency": 9.127371708047576,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8273,
+        "input_tokens_details": {
+          "cache_write_tokens": 8270,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 8270
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 244,
+        "output_tokens_details": {
+          "reasoning_tokens": 72
+        },
+        "total_tokens": 8517
+      }
+    }
+  ],
+  "wall_seconds": 10.290311541059054,
+  "system": "agent_datasus",
+  "id": "NI04",
+  "question": "Nas internações eletivas iniciadas em 2020, quantas AIHs houve em cada trimestre de entrada? Mostre os quatro trimestres."
+}

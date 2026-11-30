@@ -1,0 +1,78 @@
+{
+  "id": "GT173",
+  "system": "text-to-sql-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid",
+      "diagnostico",
+      "internacoes"
+    ],
+    "row_count": 7,
+    "rows": [
+      [
+        "I219",
+        "Infarto agudo do miocardio NE",
+        1456345
+      ],
+      [
+        "I210",
+        "Infarto agudo transmural parede ant miocard",
+        284308
+      ],
+      [
+        "I214",
+        "Infarto agudo subendocardico do miocardio",
+        103792
+      ],
+      [
+        "I211",
+        "Infarto agudo transmural parede inf miocard",
+        87839
+      ],
+      [
+        "I213",
+        "Infarto agudo transmural miocardio loc NE",
+        79753
+      ],
+      [
+        "I212",
+        "Infarto agudo transmural miocardio outr loc",
+        31095
+      ],
+      [
+        "I21",
+        "Infarto agudo do miocardio",
+        20153
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente os sete CIDs retornados, com seus respectivos números de internações, e esclarece que o resultado contém sete, não dez. O SQL calcula a frequência dos diagnósticos principais iniciados por I21 e os resultados coincidem com os esperados. Porém, a afirmação de que foram considerados os anos de 2008 a 2025 não é sustentada pela consulta nem pelos resultados disponíveis; por isso, a resposta não é totalmente fiel.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os sete códigos e suas contagens correspondem exatamente ao resultado da consulta, que filtrou diagnósticos principais iniciados por I21 e retornou sete linhas. A afirmação de que foram considerados diagnósticos principais e de que o recorte inclui I21 e subcategorias, mas não I22, é compatível com o filtro SQL. A base cobre altas de 2008 a 2025, conforme o catálogo."
+  }
+}

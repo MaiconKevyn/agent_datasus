@@ -1,0 +1,92 @@
+{
+  "id": "GT024",
+  "system": "agent_datasus",
+  "category": "hospital",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "hospital",
+      "cnes",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 5788,
+    "rows": [
+      [
+        "2 DRS HOSP REGIONAL LEONIDAS MELO",
+        "2323915",
+        42350,
+        42350
+      ],
+      [
+        "2010887 UMS ELPIDIO CAVALCANTE DE ALBURQUERQUE",
+        "2010887",
+        2346,
+        2346
+      ],
+      [
+        "A B A",
+        "2376598",
+        6997,
+        6997
+      ],
+      [
+        "A C CAMARGO CANCER CENTER",
+        "2077531",
+        70872,
+        70872
+      ],
+      [
+        "AAHTS",
+        "2557185",
+        5619,
+        5619
+      ],
+      [
+        "ABEMP",
+        "2372150",
+        109196,
+        109196
+      ],
+      [
+        "ABESSS",
+        "4051165",
+        35035,
+        35035
+      ],
+      [
+        "ABRAM MS",
+        "2695138",
+        25110,
+        25110
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "agregacao",
+  "reason": "A resposta apresenta hospitais, CNES e contagem de AIHs, e informa 5.788 grupos; os exemplos visíveis correspondem aos dados da execução. O limite de 1.001 equivale a exigir mais de 1.000. Porém, a execução não foi comprovada como integralmente equivalente à referência: ela conta todas as linhas (COUNT(*)) após LEFT JOIN, enquanto a referência usa COUNT(i.N_AIH) e JOIN, e o indicador disponível registra resultado_equivalente_apos_soma_decimal como false.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dados da execução sustentam a lista: os hospitais estão agrupados por nome e CNES, e cada contagem exibida atende ao mínimo de 1001 AIHs. O total de 5.788 grupos também é informado nos dados. A tabela é apresentada por amostra; portanto, a ausência de muitas linhas na prévia não é evidência de invenção."
+  }
+}

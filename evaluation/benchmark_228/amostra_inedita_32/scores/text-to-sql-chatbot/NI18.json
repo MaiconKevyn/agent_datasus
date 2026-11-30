@@ -1,0 +1,47 @@
+{
+  "id": "NI18",
+  "system": "text-to-sql-chatbot",
+  "category": "Diagnóstico",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "permanencia_media_dias"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        3.6
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 3.6,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa a permanência média de 3,60 dias para as internações iniciadas em 2015 com diagnóstico principal K35 e subcategorias. O resultado da execução é 3,6, equivalente ao valor esperado de 3,6; o SQL aplica o filtro de ano e o prefixo K35 e calcula a média arredondada a duas casas.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A execução retornou 3,6, correspondente a 3,60 dias após arredondamento, para DT_INTER em 2015 e DIAG_PRINC começando com K35. O catálogo confirma que a categoria pode ser selecionada incluindo subcategorias com LIKE 'K35%'."
+  }
+}

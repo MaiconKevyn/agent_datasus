@@ -1,0 +1,58 @@
+{
+  "id": "NI08",
+  "system": "text-to-sql-chatbot",
+  "category": "Assistência",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano",
+      "diferenca_mortalidade_pontos_percentuais"
+    ],
+    "row_count": 4,
+    "rows": [
+      [
+        2016,
+        19.27
+      ],
+      [
+        2017,
+        18.49
+      ],
+      [
+        2018,
+        18.17
+      ],
+      [
+        2019,
+        17.51
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa as diferenças para todos os anos solicitados, de 2016 a 2019, com valores que coincidem com os resultados: 19,27; 18,49; 18,17; e 17,51 pontos percentuais. Também descreve corretamente o ano de referência e os critérios de classificação de AIHs com e sem UTI. O SQL retorna os mesmos valores; a diferença no nome da coluna é apenas de alias.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores de 2016 a 2019 coincidem com o resultado da execução SQL, e a afirmação de que diminuíram é sustentada pela sequência apresentada. O método usa o ano de alta e define corretamente com UTI como MARCA_UTI > 0 e sem UTI como MARCA_UTI = 0, conforme o catálogo."
+  }
+}

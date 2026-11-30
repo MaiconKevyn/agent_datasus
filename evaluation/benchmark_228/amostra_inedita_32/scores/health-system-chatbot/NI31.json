@@ -1,0 +1,54 @@
+{
+  "id": "NI31",
+  "system": "health-system-chatbot",
+  "category": "Indicadores",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio",
+      "nascidos_vivos"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        "Fortaleza",
+        36718
+      ],
+      [
+        "Caucaia",
+        5428
+      ],
+      [
+        "Maracanaú",
+        4420
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": true,
+  "cause": "filtro",
+  "reason": "A resposta informa os três municípios e seus números corretamente: Fortaleza (36.718), Caucaia (5.428) e Maracanaú (4.420). Os valores são distintos, então não foi necessário desempatar. O SQL executado retorna essas mesmas linhas, mas omite o filtro que exclui valores nulos presente na referência; por isso, não calcula exatamente o critério solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os três nomes e valores informados correspondem às linhas retornadas pela consulta. O SQL ordena por nascidos vivos em ordem decrescente e, em caso de empate, pelo menor código municipal; os valores exibidos não têm empate."
+  }
+}

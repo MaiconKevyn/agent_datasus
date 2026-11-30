@@ -1,0 +1,115 @@
+{
+  "state": "answered",
+  "answer": "Os 10 hospitais com mais de 1.000 internações e nenhum registro de internação em UTI são os listados, com volumes entre 113.056 e 197.493 internações. O maior número foi do HRPL, com 197.493, seguido pela PS e Maternidade Nair Fonseca Leitão Arantes, com 171.611.\n\n“Nunca registraram” considera todo o período disponível na base (2008–2025), e o limite de internações é estritamente superior a 1.000.",
+  "sql": "SELECT i.CNES AS cnes,\n       h.NO_HOSPITAL AS hospital,\n       COUNT(*) AS internacoes\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nGROUP BY i.CNES, h.NO_HOSPITAL\nHAVING COUNT(*) > 1000\n   AND COUNT(*) FILTER (WHERE i.MARCA_UTI > 0) = 0\nORDER BY internacoes DESC, hospital\nLIMIT 10",
+  "rows": [
+    {
+      "cnes": "0010529",
+      "hospital": "HRPL",
+      "internacoes": 197493
+    },
+    {
+      "cnes": "2082209",
+      "hospital": "PS E MATERNIDADE NAIR FONSECA LEITAO ARANTES",
+      "internacoes": 171611
+    },
+    {
+      "cnes": "2338114",
+      "hospital": "HOSPITAL SANTA LUCIA",
+      "internacoes": 140128
+    },
+    {
+      "cnes": "2351994",
+      "hospital": "HOSPITAL DE CARUARU JESUS NAZARENO",
+      "internacoes": 128663
+    },
+    {
+      "cnes": "2772299",
+      "hospital": "HOSPITAL MUNICIPAL SANTA INES",
+      "internacoes": 125309
+    },
+    {
+      "cnes": "6303153",
+      "hospital": "HOSPITAL NOSSA SENHORA DA GUIA",
+      "internacoes": 122035
+    },
+    {
+      "cnes": "2006340",
+      "hospital": "CASA DE SAUDE SANTO ANTONIO",
+      "internacoes": 117395
+    },
+    {
+      "cnes": "2328003",
+      "hospital": "HOSPITAL E CASA DE SAUDE DE RUSSAS",
+      "internacoes": 115356
+    },
+    {
+      "cnes": "0004170",
+      "hospital": "MATERNIDADE TSYLLA BALBINO",
+      "internacoes": 113215
+    },
+    {
+      "cnes": "2577763",
+      "hospital": "HOSPITAL DOUTOR EULALINO IGNACIO DE ANDRADE HZS",
+      "internacoes": 113056
+    }
+  ],
+  "columns": [
+    "cnes",
+    "hospital",
+    "internacoes"
+  ],
+  "attempts": 1,
+  "sql_seconds": 1.1171084590023383,
+  "executed": true,
+  "kind": "answered",
+  "latency": 7.371907708002254,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12325,
+        "completion_tokens": 416,
+        "total_tokens": 12741,
+        "prompt_tokens_details": {
+          "cached_tokens": 12322,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 139,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 753,
+        "completion_tokens": 116,
+        "total_tokens": 869,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 8.032946959021501,
+  "system": "health-system-chatbot",
+  "id": "GT118",
+  "question": "Quais são os 10 hospitais com mais de 1000 internações que nunca registraram nenhuma internação em UTI?"
+}

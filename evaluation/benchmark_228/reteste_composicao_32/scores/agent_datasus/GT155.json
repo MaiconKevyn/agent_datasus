@@ -1,0 +1,51 @@
+{
+  "id": "GT155",
+  "system": "agent_datasus",
+  "category": "temporal",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "trimestre_civil_entrada",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1,
+        52237009,
+        52237009
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 52237009,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 52.237.009 internações (AIHs) no primeiro trimestre pela data de entrada, valor igual ao esperado. O SQL filtra o trimestre 1 e conta as internações; a linha exibida confirma o mesmo total.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta filtra as internações pela entrada (DT_INTER) no primeiro trimestre civil e retorna 52.237.009 AIHs. A resposta reproduz esse resultado e identifica corretamente a unidade como AIHs."
+  }
+}

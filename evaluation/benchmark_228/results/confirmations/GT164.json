@@ -1,0 +1,61 @@
+{
+  "id": "GT164",
+  "original": {
+    "id": "GT164",
+    "difficulty": "easy",
+    "question": "Qual a populacao total registrada nos indicadores socioeconomicos de 2021?",
+    "query": "SELECT SUM(\"QT_POPULACAO\") AS populacao_total_2021 FROM socioeconomico WHERE \"NU_ANO\" = 2021;",
+    "tables": [
+      "socioeconomico"
+    ],
+    "notes": "Tema: socioeconomico. Metrica: sum. Denominador/escopo: registros socioeconomicos de 2021. Soma QT_POPULACAO no ano de 2021.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": true,
+    "columns": [
+      "populacao_total_2021"
+    ],
+    "rows": [
+      [
+        213317639
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.010492125002201647
+  },
+  "candidate": {
+    "question": "Qual a populacao total registrada nos indicadores socioeconomicos de 2021?",
+    "sql": "SELECT SUM(QT_POPULACAO) AS populacao FROM socioeconomico WHERE NU_ANO = 2021",
+    "category": "socioeconomico",
+    "prior_reason": "socioeconomico tem dados."
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Qual a população total registrada nos indicadores socioeconômicos de 2021?",
+    "reason": "A tabela socioeconomico tem uma linha por município e ano, e QT_POPULACAO é o indicador de população. Somar esse campo para NU_ANO = 2021 corresponde à intenção original; a consulta candidata está correta."
+  },
+  "status": "Corrected",
+  "question": "Qual a população total registrada nos indicadores socioeconômicos de 2021?",
+  "sql": "SELECT SUM(QT_POPULACAO) AS populacao FROM socioeconomico WHERE NU_ANO = 2021",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "populacao"
+    ],
+    "rows": [
+      [
+        213317639
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.0006767080049030483
+  },
+  "difficulty": "easy",
+  "category": "socioeconomico",
+  "confirmation": {
+    "ok": true,
+    "reason": "A consulta corresponde à população total registrada nos indicadores socioeconômicos de 2021: soma QT_POPULACAO na tabela socioeconomico, filtrada por NU_ANO = 2021. A tabela tem uma linha por município e ano, portanto a soma não duplica municípios por junção."
+  }
+}

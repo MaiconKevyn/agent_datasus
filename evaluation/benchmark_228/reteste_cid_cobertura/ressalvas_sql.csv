@@ -1,0 +1,156 @@
+﻿id,pergunta,resposta,semantica,equivalencia,motivo,sql,referencia
+GT115,"Para cada especialidade do leito registrada na AIH, qual hospital teve a maior receita total nominal de internações, considerando apenas hospitais com mais de 500 internações nessa especialidade? Considere todas as internações disponíveis na base.","Especialidade do leito da AIH: Cirúrgico · Estabelecimento (nome): HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO · CNES do estabelecimento: 2078015 — Valor total das AIHs (R$): 1.830.467.859,02.
+Especialidade do leito da AIH: Clínico · Estabelecimento (nome): HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO · CNES do estabelecimento: 2078015 — Valor total das AIHs (R$): 1.186.730.005,36.
+Especialidade do leito da AIH: Crônicos · Estabelecimento (nome): CASAS ANDRE LUIZ GUARULHOS · CNES do estabelecimento: 2082276 — Valor total das AIHs (R$): 262.814.507,23.
+Especialidade do leito da AIH: Leito dia / AIDS · Estabelecimento (nome): HOSPITAL NOSSA SENHORA DA CONCEICAO · CNES do estabelecimento: 2237571 — Valor total das AIHs (R$): 3.184.775,20.
+Especialidade do leito da AIH: Leito dia / cirúrgico · Estabelecimento (nome): HOSPITAL DAS CLINICAS FAEPA RIBEIRAO PRETO · CNES do estabelecimento: 2082187 — Valor total das AIHs (R$): 44.320.505,68.
+Especialidade do leito da AIH: Leito dia / geriatria · Estabelecimento (nome): HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO · CNES do estabelecimento: 2078015 — Valor total das AIHs (R$): 537.190,79.
+Especialidade do leito da AIH: Leito dia / intercorrência pós-transplante · Estabelecimento (nome): HOSPITAL AMARAL CARVALHO JAU · CNES do estabelecimento: 2083086 — Valor total das AIHs (R$): 23.122.426,22.
+Especialidade do leito da AIH: Leito dia / saúde mental · Estabelecimento (nome): CLINICA DR HELIO ROTENBERG · CNES do estabelecimento: 0016292 — Valor total das AIHs (R$): 21.371.721,24.
+Especialidade do leito da AIH: Não documentado · Estabelecimento (nome): HOSPITAL DE AMOR NOSSA SENHORA · CNES do estabelecimento: 9662561 — Valor total das AIHs (R$): 44.552.797,67.
+Especialidade do leito da AIH: Obstétrico · Estabelecimento (nome): MATERNIDADE DONA EVANGELINA ROSA · CNES do estabelecimento: 2323397 — Valor total das AIHs (R$): 158.162.596,62.
+Especialidade do leito da AIH: Pediátrico · Estabelecimento (nome): IMIP · CNES do estabelecimento: 0000434 — Valor total das AIHs (R$): 452.379.934,68.
+Especialidade do leito da AIH: Pneumologia sanitária · Estabelecimento (nome): HOSPITAL LEONOR MENDES DE BARROS · CNES do estabelecimento: 3753433 — Valor total das AIHs (R$): 50.899.716,85.
+Especialidade do leito da AIH: Psiquiatria · Estabelecimento (nome): INSTITUTO AMERICO BAIRRAL DE PSIQUIATRIA · CNES do estabelecimento: 2085143 — Valor total das AIHs (R$): 119.991.061,90.
+Especialidade do leito da AIH: Reabilitação · Estabelecimento (nome): SARAH BRASILIA · CNES do estabelecimento: 2673916 — Valor total das AIHs (R$): 36.854.290,40.
+Especialidade do leito da AIH: Saúde mental (longa permanência) · Estabelecimento (nome): ABEMP · CNES do estabelecimento: 2372150 — Valor total das AIHs (R$): 0,00.",True,False,"A resposta apresenta um hospital e a receita máxima para cada especialidade com pelo menos 501 internações. Os valores e os hospitais das especialidades verificáveis coincidem com o resultado da execução; para saúde mental de longa permanência, informa receita de R$ 0,00, também sustentada pela execução. O SQL calcula um vencedor por especialidade, como pede a pergunta. Porém, não é equivalente ao resultado de referência: ela usa RANK e retorna 183 linhas, incluindo vários hospitais empatados com receita zero, enquanto a consulta executada com ROW_NUMBER retorna apenas 15.","SELECT * FROM (
+SELECT CASE i.ESPEC WHEN 1 THEN 'Cirúrgico' WHEN 2 THEN 'Obstétrico' WHEN 3 THEN 'Clínico' WHEN 4 THEN 'Crônicos' WHEN 5 THEN 'Psiquiatria' WHEN 6 THEN 'Pneumologia sanitária' WHEN 7 THEN 'Pediátrico' WHEN 8 THEN 'Reabilitação' WHEN 9 THEN 'Leito dia / cirúrgico' WHEN 10 THEN 'Leito dia / AIDS' WHEN 11 THEN 'Leito dia / fibrose cística' WHEN 12 THEN 'Leito dia / intercorrência pós-transplante' WHEN 13 THEN 'Leito dia / geriatria' WHEN 14 THEN 'Leito dia / saúde mental' WHEN 17 THEN 'Não documentado' WHEN 87 THEN 'Saúde mental (longa permanência)' ELSE 'Código ' || cast(i.ESPEC as varchar) END AS especialidade, h.NO_HOSPITAL AS hospital, i.CNES AS cnes, cast(sum(cast(i.VAL_TOT as decimal(18,2))) as double) AS valor_total, count(*) AS _base, count(i.VAL_TOT) AS _validos_valor_total
+FROM internacao i
+LEFT JOIN hospital h ON h.CNES = i.CNES
+GROUP BY 1, 2, 3
+HAVING count(*) >= ?
+) AS grupos
+QUALIFY row_number() OVER (PARTITION BY especialidade ORDER BY valor_total DESC NULLS LAST, especialidade ASC NULLS LAST, hospital ASC NULLS LAST, cnes ASC NULLS LAST) <= ?
+ORDER BY especialidade, valor_total DESC NULLS LAST, especialidade ASC NULLS LAST, hospital ASC NULLS LAST, cnes ASC NULLS LAST
+LIMIT 51","WITH receitas AS (
+  SELECT
+    i.ESPEC AS espec,
+    CASE i.ESPEC
+      WHEN 1 THEN 'Cirúrgico'
+      WHEN 2 THEN 'Obstétrico'
+      WHEN 3 THEN 'Clínico'
+      WHEN 4 THEN 'Crônicos'
+      WHEN 5 THEN 'Psiquiatria'
+      WHEN 6 THEN 'Pneumologia sanitária'
+      WHEN 7 THEN 'Pediátrico'
+      WHEN 8 THEN 'Reabilitação'
+      WHEN 9 THEN 'Leito dia / cirúrgico'
+      WHEN 10 THEN 'Leito dia / AIDS'
+      WHEN 11 THEN 'Leito dia / fibrose cística'
+      WHEN 12 THEN 'Leito dia / intercorrência pós-transplante'
+      WHEN 13 THEN 'Leito dia / geriatria'
+      WHEN 14 THEN 'Leito dia / saúde mental'
+      WHEN 17 THEN 'Não documentado'
+      WHEN 87 THEN 'Saúde mental (longa permanência)'
+    END AS especialidade,
+    i.CNES,
+    SUM(CAST(i.VAL_TOT AS DECIMAL(18,2))) AS receita_total,
+    COUNT(*) AS internacoes
+  FROM internacao i
+  GROUP BY i.ESPEC, i.CNES
+  HAVING COUNT(*) > 500
+), ranqueadas AS (
+  SELECT *, RANK() OVER (PARTITION BY espec ORDER BY receita_total DESC) AS posicao
+  FROM receitas
+)
+SELECT espec, especialidade, CNES, ROUND(receita_total, 2) AS receita_total
+FROM ranqueadas
+WHERE posicao = 1
+ORDER BY receita_total DESC"
+GT185,Quais são os 10 hospitais com maior volume de internações em UTI?,"Estabelecimento (nome): HOSPITAL DO ROCIO · CNES do estabelecimento: 0013846 — Internações (AIHs): 150.919.
+Estabelecimento (nome): SANTA CASA DE BELO HORIZONTE · CNES do estabelecimento: 0027014 — Internações (AIHs): 148.080.
+Estabelecimento (nome): HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO · CNES do estabelecimento: 2078015 — Internações (AIHs): 140.982.
+Estabelecimento (nome): HOSPITAL DE BASE DE SAO JOSE DO RIO PRETO · CNES do estabelecimento: 2077396 — Internações (AIHs): 110.335.
+Estabelecimento (nome): HOSPITAL ANGELINA CARON · CNES do estabelecimento: 0013633 — Internações (AIHs): 110.198.
+Estabelecimento (nome): IMIP · CNES do estabelecimento: 0000434 — Internações (AIHs): 90.156.
+Estabelecimento (nome): HC DA FMUSP INSTITUTO DO CORACAO INCOR SAO PAULO · CNES do estabelecimento: 2071568 — Internações (AIHs): 83.320.
+Estabelecimento (nome): HOSPITAL DAS CLINICAS FAEPA RIBEIRAO PRETO · CNES do estabelecimento: 2082187 — Internações (AIHs): 81.403.
+Estabelecimento (nome): HOSPITAL BP · CNES do estabelecimento: 2080575 — Internações (AIHs): 79.462.
+Estabelecimento (nome): HOSPITAL DE CLINICAS · CNES do estabelecimento: 2237601 — Internações (AIHs): 78.902.",False,True,"A resposta lista os 10 hospitais e os volumes corretos de internações em UTI, na mesma ordem dos resultados esperados. O SQL, porém, usa LEFT JOIN, que pode incluir registros sem hospital correspondente; a consulta de referência usa JOIN interno. Nas linhas exibidas, os nomes e volumes pedidos coincidem integralmente. As colunas CNES e _base são auxiliares e não alteram essa equivalência dos resultados apresentados.","SELECT h.NO_HOSPITAL AS hospital, i.CNES AS cnes, count(*) AS aihs, count(*) AS _base
+FROM internacao i
+LEFT JOIN hospital h ON h.CNES = i.CNES
+WHERE (i.MARCA_UTI > 0) = ?
+GROUP BY 1, 2
+ORDER BY aihs DESC NULLS LAST, hospital ASC NULLS LAST, cnes ASC NULLS LAST
+LIMIT 10","SELECT h.NO_HOSPITAL AS hospital, COUNT(*) AS internacoes_uti FROM internacao i JOIN hospital h ON i.CNES = h.CNES
+WHERE i.MARCA_UTI > 0 GROUP BY h.CNES, 1 ORDER BY internacoes_uti DESC LIMIT 10"
+GT213,"Como a taxa de mortalidade compara internações de urgência e eletivas por faixa etária (menores de 18, 18-39, 40-59, 60-79, 80 ou mais)?","Caráter da internação: Acidente no local trabalho ou a serv da empresa · Faixas contíguas de idade definidas por cortes_idade: 0–17 — Óbitos por 100 AIHs com desfecho informado (%): 0,00.
+Caráter da internação: Acidente no local trabalho ou a serv da empresa · Faixas contíguas de idade definidas por cortes_idade: 18–39 — Óbitos por 100 AIHs com desfecho informado (%): 1,62.
+Caráter da internação: Acidente no local trabalho ou a serv da empresa · Faixas contíguas de idade definidas por cortes_idade: 40–59 — Óbitos por 100 AIHs com desfecho informado (%): 1,69.
+Caráter da internação: Acidente no local trabalho ou a serv da empresa · Faixas contíguas de idade definidas por cortes_idade: 60–79 — Óbitos por 100 AIHs com desfecho informado (%): 4,26.
+Caráter da internação: Acidente no local trabalho ou a serv da empresa · Faixas contíguas de idade definidas por cortes_idade: 80+ — Óbitos por 100 AIHs com desfecho informado (%): 0,00.
+Caráter da internação: Acidente no trajeto para o trabalho · Faixas contíguas de idade definidas por cortes_idade: 0–17 — Óbitos por 100 AIHs com desfecho informado (%): 0,00.
+Caráter da internação: Acidente no trajeto para o trabalho · Faixas contíguas de idade definidas por cortes_idade: 18–39 — Óbitos por 100 AIHs com desfecho informado (%): 1,27.
+Caráter da internação: Acidente no trajeto para o trabalho · Faixas contíguas de idade definidas por cortes_idade: 40–59 — Óbitos por 100 AIHs com desfecho informado (%): 4,23.
+Caráter da internação: Acidente no trajeto para o trabalho · Faixas contíguas de idade definidas por cortes_idade: 60–79 — Óbitos por 100 AIHs com desfecho informado (%): 0,00.
+Caráter da internação: Eletivo · Faixas contíguas de idade definidas por cortes_idade: 0–17 — Óbitos por 100 AIHs com desfecho informado (%): 0,55.
+Caráter da internação: Eletivo · Faixas contíguas de idade definidas por cortes_idade: 18–39 — Óbitos por 100 AIHs com desfecho informado (%): 0,42.
+Caráter da internação: Eletivo · Faixas contíguas de idade definidas por cortes_idade: 40–59 — Óbitos por 100 AIHs com desfecho informado (%): 1,19.
+Caráter da internação: Eletivo · Faixas contíguas de idade definidas por cortes_idade: 60–79 — Óbitos por 100 AIHs com desfecho informado (%): 2,97.
+Caráter da internação: Eletivo · Faixas contíguas de idade definidas por cortes_idade: 80+ — Óbitos por 100 AIHs com desfecho informado (%): 7,92.
+Caráter da internação: Out tp lesões e envenen por agent quím físicos · Faixas contíguas de idade definidas por cortes_idade: 0–17 — Óbitos por 100 AIHs com desfecho informado (%): 0,77.
+Caráter da internação: Out tp lesões e envenen por agent quím físicos · Faixas contíguas de idade definidas por cortes_idade: 18–39 — Óbitos por 100 AIHs com desfecho informado (%): 2,08.
+Caráter da internação: Out tp lesões e envenen por agent quím físicos · Faixas contíguas de idade definidas por cortes_idade: 40–59 — Óbitos por 100 AIHs com desfecho informado (%): 2,62.
+Caráter da internação: Out tp lesões e envenen por agent quím físicos · Faixas contíguas de idade definidas por cortes_idade: 60–79 — Óbitos por 100 AIHs com desfecho informado (%): 4,30.
+Caráter da internação: Out tp lesões e envenen por agent quím físicos · Faixas contíguas de idade definidas por cortes_idade: 80+ — Óbitos por 100 AIHs com desfecho informado (%): 9,40.
+Caráter da internação: Outros tipo de acidente de trânsito · Faixas contíguas de idade definidas por cortes_idade: 0–17 — Óbitos por 100 AIHs com desfecho informado (%): 1,69.
+Caráter da internação: Outros tipo de acidente de trânsito · Faixas contíguas de idade definidas por cortes_idade: 18–39 — Óbitos por 100 AIHs com desfecho informado (%): 2,45.
+Caráter da internação: Outros tipo de acidente de trânsito · Faixas contíguas de idade definidas por cortes_idade: 40–59 — Óbitos por 100 AIHs com desfecho informado (%): 3,47.
+Caráter da internação: Outros tipo de acidente de trânsito · Faixas contíguas de idade definidas por cortes_idade: 60–79 — Óbitos por 100 AIHs com desfecho informado (%): 7,37.
+Caráter da internação: Outros tipo de acidente de trânsito · Faixas contíguas de idade definidas por cortes_idade: 80+ — Óbitos por 100 AIHs com desfecho informado (%): 11,69.
+Caráter da internação: Urgência · Faixas contíguas de idade definidas por cortes_idade: 0–17 — Óbitos por 100 AIHs com desfecho informado (%): 1,28.
+Caráter da internação: Urgência · Faixas contíguas de idade definidas por cortes_idade: 18–39 — Óbitos por 100 AIHs com desfecho informado (%): 0,95.
+Caráter da internação: Urgência · Faixas contíguas de idade definidas por cortes_idade: 40–59 — Óbitos por 100 AIHs com desfecho informado (%): 5,67.
+Caráter da internação: Urgência · Faixas contíguas de idade definidas por cortes_idade: 60–79 — Óbitos por 100 AIHs com desfecho informado (%): 11,49.
+Caráter da internação: Urgência · Faixas contíguas de idade definidas por cortes_idade: 80+ — Óbitos por 100 AIHs com desfecho informado (%): 19,33.",True,False,"A resposta informa as taxas para eletivas e urgências em todas as cinco faixas etárias. Os valores coincidem com os resultados: eletivas 0,55%, 0,42%, 1,19%, 2,97% e 7,92%; urgências 1,28%, 0,95%, 5,67%, 11,49% e 19,33%. As demais categorias exibidas são informações extras, não contradizem a comparação pedida. O SQL efetivamente calcula as taxas para essas duas categorias, embora também inclua outros caracteres de internação.","SELECT ci.DESCRICAO AS carater, CASE WHEN i.IDADE IS NULL THEN NULL WHEN i.IDADE < 18 THEN '0–17' WHEN i.IDADE < 40 THEN '18–39' WHEN i.IDADE < 60 THEN '40–59' WHEN i.IDADE < 80 THEN '60–79' ELSE '80+' END AS faixa_idade, 100.0 * count(*) FILTER (WHERE i.MORTE) / nullif(count(i.MORTE), 0) AS mortalidade, count(*) AS _base, count(i.MORTE) AS _validos_mortalidade
+FROM internacao i
+LEFT JOIN car_int ci ON ci.CAR_INT = i.CAR_INT
+GROUP BY 1, 2
+ORDER BY carater ASC NULLS LAST, faixa_idade ASC NULLS LAST
+LIMIT 51","WITH base AS (SELECT CASE WHEN ""IDADE"" < 18 THEN '<18' WHEN ""IDADE"" BETWEEN 18 AND 39 THEN '18-39' WHEN ""IDADE"" BETWEEN 40 AND 59 THEN '40-59' WHEN ""IDADE"" BETWEEN 60 AND 79 THEN '60-79' ELSE '80+' END AS faixa_etaria, CASE WHEN ""IDADE"" < 18 THEN 1 WHEN ""IDADE"" BETWEEN 18 AND 39 THEN 2 WHEN ""IDADE"" BETWEEN 40 AND 59 THEN 3 WHEN ""IDADE"" BETWEEN 60 AND 79 THEN 4 ELSE 5 END AS ordem, CASE WHEN ""CAR_INT"" = 1 THEN 'eletiva' WHEN ""CAR_INT"" = 2 THEN 'urgencia' ELSE 'outros' END AS carater, ""MORTE"" FROM internacao WHERE ""IDADE"" IS NOT NULL AND ""CAR_INT"" IN (1, 2)) SELECT faixa_etaria, carater, COUNT(*) AS total_internacoes, SUM(CASE WHEN ""MORTE"" = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN ""MORTE"" = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM base GROUP BY faixa_etaria, ordem, carater ORDER BY ordem, carater"
+GT221,"Em cada estado, Maranhão e Rio Grande do Sul, quais são os cinco hospitais com maior taxa de óbito nas internações com uso de UTI? Considere o estado do estabelecimento e apenas hospitais com mais de 500 internações com uso de UTI.","UF do hospital: MA · Estabelecimento (nome): HOSPITAL DE CUIDADOS INTENSIVOS HCI · CNES do estabelecimento: 9161449 — Óbitos por 100 AIHs com desfecho informado (%): 61,40.
+UF do hospital: MA · Estabelecimento (nome): HOSPITAL MACRORREGIONAL DRA RUTH NOLETO · CNES do estabelecimento: 9065768 — Óbitos por 100 AIHs com desfecho informado (%): 47,49.
+UF do hospital: MA · Estabelecimento (nome): HOSPITAL DA CIDADE DR JACKSON LAGO · CNES do estabelecimento: 2308800 — Óbitos por 100 AIHs com desfecho informado (%): 47,19.
+UF do hospital: MA · Estabelecimento (nome): COMPLEXO HOSPITALAR GENTIL FILHO · CNES do estabelecimento: 3388301 — Óbitos por 100 AIHs com desfecho informado (%): 46,13.
+UF do hospital: MA · Estabelecimento (nome): INCOR SANTA MONICA · CNES do estabelecimento: 2531208 — Óbitos por 100 AIHs com desfecho informado (%): 45,53.
+UF do hospital: RS · Estabelecimento (nome): ASSOCIACAO HOSPITALAR VILA NOVA · CNES do estabelecimento: 2693801 — Óbitos por 100 AIHs com desfecho informado (%): 53,71.
+UF do hospital: RS · Estabelecimento (nome): HOSPITAL SAO VICENTE DE PAULO · CNES do estabelecimento: 2257815 — Óbitos por 100 AIHs com desfecho informado (%): 46,61.
+UF do hospital: RS · Estabelecimento (nome): HOSPITAL DE CARIDADE SAO VICENTE DE PAULO · CNES do estabelecimento: 2263858 — Óbitos por 100 AIHs com desfecho informado (%): 46,43.
+UF do hospital: RS · Estabelecimento (nome): HOSPITAL REGIONAL NELSON CORNETET · CNES do estabelecimento: 0181927 — Óbitos por 100 AIHs com desfecho informado (%): 44,62.
+UF do hospital: RS · Estabelecimento (nome): HOSPITAL NOSSA SENHORA APARECIDA DE CAMAQUA · CNES do estabelecimento: 2257548 — Óbitos por 100 AIHs com desfecho informado (%): 41,98.",False,True,"A resposta apresenta os cinco hospitais de cada estado com nomes, CNES e taxas corretos, correspondentes aos resultados esperados; as taxas estão arredondadas a duas casas. O SQL efetivamente executado divide os óbitos pelo total de registros com MORTE não nulo (count(i.MORTE)), enquanto a referência divide pelo total de internações com UTI (count(*)); portanto, a consulta não calcula necessariamente a taxa solicitada. Nos dez resultados exibidos, porém, _validos_mortalidade é igual a _base, e as entidades e taxas coincidem com os resultados esperados.","SELECT * FROM (
+SELECT mh.SG_UF AS uf_hosp, h.NO_HOSPITAL AS hospital, i.CNES AS cnes, 100.0 * count(*) FILTER (WHERE i.MORTE) / nullif(count(i.MORTE), 0) AS mortalidade, count(*) AS _base, count(i.MORTE) AS _validos_mortalidade
+FROM internacao i
+LEFT JOIN hospital h ON h.CNES = i.CNES
+LEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = h.MUNIC_MOV
+WHERE lower(strip_accents(mh.SG_UF)) IN (lower(strip_accents(?)), lower(strip_accents(?))) AND (i.MARCA_UTI > 0) = ?
+GROUP BY 1, 2, 3
+HAVING count(*) >= ?
+) AS grupos
+QUALIFY row_number() OVER (PARTITION BY uf_hosp ORDER BY mortalidade DESC NULLS LAST, uf_hosp ASC NULLS LAST, hospital ASC NULLS LAST, cnes ASC NULLS LAST) <= ?
+ORDER BY uf_hosp, mortalidade DESC NULLS LAST, uf_hosp ASC NULLS LAST, hospital ASC NULLS LAST, cnes ASC NULLS LAST
+LIMIT 51","WITH agg AS (
+  SELECT
+    m.SG_UF AS uf,
+    i.CNES,
+    h.NO_HOSPITAL AS hospital,
+    COUNT(*) AS total_uti,
+    COUNT(*) FILTER (WHERE i.MORTE = TRUE) AS mortes_uti,
+    ROUND(100.0 * COUNT(*) FILTER (WHERE i.MORTE = TRUE) / COUNT(*), 2) AS taxa_mortalidade
+  FROM internacao i
+  JOIN hospital h ON i.CNES = h.CNES
+  JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D
+  WHERE m.SG_UF IN ('MA', 'RS')
+    AND i.MARCA_UTI > 0
+  GROUP BY m.SG_UF, i.CNES, h.NO_HOSPITAL
+  HAVING COUNT(*) > 500
+), ranked AS (
+  SELECT *, ROW_NUMBER() OVER (
+    PARTITION BY uf
+    ORDER BY (mortes_uti * 1.0 / total_uti) DESC, total_uti DESC, CNES
+  ) AS rn
+  FROM agg
+)
+SELECT uf, CNES, hospital, total_uti, mortes_uti, taxa_mortalidade
+FROM ranked
+WHERE rn <= 5
+ORDER BY uf, rn;"

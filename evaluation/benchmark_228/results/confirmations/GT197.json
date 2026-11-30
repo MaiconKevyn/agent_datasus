@@ -1,0 +1,72 @@
+{
+  "id": "GT197",
+  "original": {
+    "id": "GT197",
+    "difficulty": "medium",
+    "question": "Como as internacoes obstetricas se distribuem por faixa etaria?",
+    "query": "SELECT CASE WHEN \"IDADE\" < 15 THEN '<15' WHEN \"IDADE\" BETWEEN 15 AND 19 THEN '15-19' WHEN \"IDADE\" BETWEEN 20 AND 34 THEN '20-34' WHEN \"IDADE\" BETWEEN 35 AND 49 THEN '35-49' ELSE '50+' END AS faixa_etaria, COUNT(*) AS total_obstetricas FROM internacoes WHERE \"DIAG_PRINC\" LIKE 'O%' AND \"IDADE\" IS NOT NULL GROUP BY faixa_etaria ORDER BY MIN(CASE WHEN \"IDADE\" < 15 THEN 1 WHEN \"IDADE\" BETWEEN 15 AND 19 THEN 2 WHEN \"IDADE\" BETWEEN 20 AND 34 THEN 3 WHEN \"IDADE\" BETWEEN 35 AND 49 THEN 4 ELSE 5 END);",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Tema: saude materno-infantil. Metrica: distribution. Denominador/escopo: internacoes obstetricas com idade. Usa CID O% e faixas etarias obstetricas.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... '50+' END AS faixa_etaria, COUNT(*) AS total_obstetricas FROM internacoes WHERE \"DIAG_PRINC\" LIKE 'O%' AND \"IDADE\" IS...\n                                                                          ^",
+    "seconds": 0.0007131249876692891,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Como as internações obstétricas se distribuem por faixa etária (menores de 15, 15-19, 20-34, 35-49, 50 ou mais)?",
+    "sql": "SELECT CASE WHEN \"IDADE\" < 15 THEN '<15' WHEN \"IDADE\" BETWEEN 15 AND 19 THEN '15-19' WHEN \"IDADE\" BETWEEN 20 AND 34 THEN '20-34' WHEN \"IDADE\" BETWEEN 35 AND 49 THEN '35-49' ELSE '50+' END AS faixa_etaria, COUNT(*) AS total_obstetricas FROM internacao WHERE \"DIAG_PRINC\" LIKE 'O%' AND \"IDADE\" IS NOT NULL GROUP BY faixa_etaria ORDER BY MIN(CASE WHEN \"IDADE\" < 15 THEN 1 WHEN \"IDADE\" BETWEEN 15 AND 19 THEN 2 WHEN \"IDADE\" BETWEEN 20 AND 34 THEN 3 WHEN \"IDADE\" BETWEEN 35 AND 49 THEN 4 ELSE 5 END)",
+    "category": "filtro",
+    "prior_reason": "Faixas etárias não ditas na pergunta (explicitadas); 'obstétrica' aceita capítulo O ou leito obstétrico. Rótulo de faixa é CASE."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Como as internações com diagnóstico principal do capítulo O da CID-10 se distribuem por faixa etária: menores de 15, 15–19, 20–34, 35–49 e 50 anos ou mais?",
+    "reason": "A redação candidata não define o que caracteriza uma internação obstétrica, o que poderia ser interpretado como especialidade do leito. A pergunta esclarece que o construto original usa o diagnóstico principal do capítulo O. O SQL candidato implementa esse critério e as faixas etárias; IDADE está expressa em anos completos no catálogo, portanto não precisa ser substituído."
+  },
+  "status": "Corrected",
+  "question": "Como as internações com diagnóstico principal do capítulo O da CID-10 se distribuem por faixa etária: menores de 15, 15–19, 20–34, 35–49 e 50 anos ou mais?",
+  "sql": "SELECT CASE WHEN \"IDADE\" < 15 THEN '<15' WHEN \"IDADE\" BETWEEN 15 AND 19 THEN '15-19' WHEN \"IDADE\" BETWEEN 20 AND 34 THEN '20-34' WHEN \"IDADE\" BETWEEN 35 AND 49 THEN '35-49' ELSE '50+' END AS faixa_etaria, COUNT(*) AS total_obstetricas FROM internacao WHERE \"DIAG_PRINC\" LIKE 'O%' AND \"IDADE\" IS NOT NULL GROUP BY faixa_etaria ORDER BY MIN(CASE WHEN \"IDADE\" < 15 THEN 1 WHEN \"IDADE\" BETWEEN 15 AND 19 THEN 2 WHEN \"IDADE\" BETWEEN 20 AND 34 THEN 3 WHEN \"IDADE\" BETWEEN 35 AND 49 THEN 4 ELSE 5 END)",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "faixa_etaria",
+      "total_obstetricas"
+    ],
+    "rows": [
+      [
+        "<15",
+        454693
+      ],
+      [
+        "15-19",
+        8065587
+      ],
+      [
+        "20-34",
+        28348816
+      ],
+      [
+        "35-49",
+        4940962
+      ],
+      [
+        "50+",
+        17862
+      ]
+    ],
+    "truncated": false,
+    "seconds": 3.1265344999847002
+  },
+  "difficulty": "medium",
+  "category": "filtro",
+  "confirmation": {
+    "ok": true,
+    "reason": "O filtro DIAG_PRINC LIKE 'O%' identifica internações cujo diagnóstico principal pertence ao capítulo O, uma interpretação razoável de “internações obstétricas”. IDADE está armazenada em anos, as faixas do CASE correspondem às solicitadas e COUNT(*) conta internações sem duplicação por joins. O resultado cobre as altas de 2008–2025; 2025 está incompleto, portanto os totais representam o período disponível e não um ano de 2025 completo."
+  }
+}

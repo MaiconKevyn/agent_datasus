@@ -1,0 +1,105 @@
+{
+  "state": "answered",
+  "answer": "O capítulo com mais internações de alto custo foi **Algumas doenças infecciosas e parasitárias**, com **501.318**, seguido por **Doenças do aparelho circulatório** (**443.207**) e **Algumas afecções originadas no período perinatal** (**280.884**). Completam os 10 primeiros: aparelho respiratório (**232.159**); lesões e consequências de causas externas (**120.541**); aparelho geniturinário (**113.983**); aparelho digestivo (**89.112**); neoplasias (**86.820**); malformações congênitas (**78.076**); e sistema nervoso (**55.785**).\n\nConsiderou-se alto custo o valor total acima do percentil 99 de todas as internações; o capítulo foi atribuído pelo diagnóstico principal.",
+  "sql": "WITH limite AS (\n  SELECT percentile_cont(0.99) WITHIN GROUP (ORDER BY VAL_TOT) AS p99_valor\n  FROM internacao\n), contagem AS (\n  SELECT COALESCE(c.DS_CAPITULO, cm.DS_CAPITULO) AS capitulo_cid,\n         COUNT(*) AS internacoes_alto_custo\n  FROM internacao i\n  CROSS JOIN limite l\n  LEFT JOIN cid c ON i.DIAG_PRINC = c.CID\n  LEFT JOIN cid_manuais cm ON i.DIAG_PRINC = cm.CID\n  WHERE i.VAL_TOT > l.p99_valor\n  GROUP BY 1\n)\nSELECT capitulo_cid, internacoes_alto_custo\nFROM contagem\nORDER BY internacoes_alto_custo DESC\nLIMIT 10",
+  "rows": [
+    [
+      "I. Algumas doenças infecciosas e parasitárias",
+      501318
+    ],
+    [
+      "IX. Doenças do aparelho circulatório",
+      443207
+    ],
+    [
+      "XVI. Algumas afecções originadas no período perinatal",
+      280884
+    ],
+    [
+      "X. Doenças do aparelho respiratório",
+      232159
+    ],
+    [
+      "XIX. Lesões, envenenamento e outras consequências de causas externas",
+      120541
+    ],
+    [
+      "XIV. Doenças do aparelho geniturinário",
+      113983
+    ],
+    [
+      "XI. Doenças do aparelho digestivo",
+      89112
+    ],
+    [
+      "II. Neoplasias [tumores]",
+      86820
+    ],
+    [
+      "XVII. Malformações congênitas, deformidades e anomalias cromossômicas",
+      78076
+    ],
+    [
+      "VI. Doenças do sistema nervoso",
+      55785
+    ]
+  ],
+  "columns": [
+    "capitulo_cid",
+    "internacoes_alto_custo"
+  ],
+  "sql_seconds": 4.830929874908179,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 12.08250862499699,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12331,
+        "completion_tokens": 635,
+        "total_tokens": 12966,
+        "prompt_tokens_details": {
+          "cached_tokens": 12328,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 235,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 802,
+        "completion_tokens": 178,
+        "total_tokens": 980,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 12.986008041072637,
+  "system": "text-to-sql-chatbot",
+  "id": "GT234",
+  "question": "Quais são os 10 capítulos CID com mais internações de alto custo, considerando internações com valor total acima do percentil 99 do valor total?"
+}

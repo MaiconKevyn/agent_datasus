@@ -1,0 +1,131 @@
+{
+  "state": "answerable",
+  "answer": "Os dez hospitais com mais de 1.000 internações e nenhuma internação com uso de UTI, em ordem de volume, são:\n\n| CNES | Hospital | Internações |\n|---|---|---:|\n| 0010529 | HRPL | 197.493 |\n| 2082209 | PS E MATERNIDADE NAIR FONSECA LEITAO ARANTES | 171.611 |\n| 2338114 | HOSPITAL SANTA LUCIA | 140.128 |\n| 2772299 | HOSPITAL MUNICIPAL SANTA INES | 125.309 |\n| 2328003 | HOSPITAL E CASA DE SAUDE DE RUSSAS | 115.356 |\n| 0004170 | MATERNIDADE TSYLLA BALBINO | 113.215 |\n| 2577763 | HOSPITAL DOUTOR EULALINO IGNACIO DE ANDRADE HZS | 113.056 |\n| 0003840 | MATERNIDADE ALBERT SABIN | 110.860 |\n| 2372150 | ABEMP | 109.196 |\n| 0010545 | HRBZ | 109.078 |",
+  "sql": "WITH hospitais AS ( SELECT i.CNES, h.NO_HOSPITAL, COUNT(*) AS total_internacoes, COUNT(*) FILTER (WHERE i.VAL_UTI > 0) AS internacoes_com_uti FROM internacao AS i JOIN hospital AS h ON i.CNES = h.CNES GROUP BY i.CNES, h.NO_HOSPITAL ) SELECT CNES, NO_HOSPITAL, total_internacoes FROM hospitais WHERE total_internacoes > 1000 AND internacoes_com_uti = 0 ORDER BY total_internacoes DESC LIMIT 10;",
+  "rows": [
+    {
+      "CNES": "0010529",
+      "NO_HOSPITAL": "HRPL",
+      "total_internacoes": 197493
+    },
+    {
+      "CNES": "2082209",
+      "NO_HOSPITAL": "PS E MATERNIDADE NAIR FONSECA LEITAO ARANTES",
+      "total_internacoes": 171611
+    },
+    {
+      "CNES": "2338114",
+      "NO_HOSPITAL": "HOSPITAL SANTA LUCIA",
+      "total_internacoes": 140128
+    },
+    {
+      "CNES": "2772299",
+      "NO_HOSPITAL": "HOSPITAL MUNICIPAL SANTA INES",
+      "total_internacoes": 125309
+    },
+    {
+      "CNES": "2328003",
+      "NO_HOSPITAL": "HOSPITAL E CASA DE SAUDE DE RUSSAS",
+      "total_internacoes": 115356
+    },
+    {
+      "CNES": "0004170",
+      "NO_HOSPITAL": "MATERNIDADE TSYLLA BALBINO",
+      "total_internacoes": 113215
+    },
+    {
+      "CNES": "2577763",
+      "NO_HOSPITAL": "HOSPITAL DOUTOR EULALINO IGNACIO DE ANDRADE HZS",
+      "total_internacoes": 113056
+    },
+    {
+      "CNES": "0003840",
+      "NO_HOSPITAL": "MATERNIDADE ALBERT SABIN",
+      "total_internacoes": 110860
+    },
+    {
+      "CNES": "2372150",
+      "NO_HOSPITAL": "ABEMP",
+      "total_internacoes": 109196
+    },
+    {
+      "CNES": "0010545",
+      "NO_HOSPITAL": "HRBZ",
+      "total_internacoes": 109078
+    }
+  ],
+  "error": null,
+  "sql_seconds": 1.7064929008483887,
+  "executed": true,
+  "kind": "answered",
+  "latency": 10.343172750028316,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8684,
+        "completion_tokens": 267,
+        "total_tokens": 8951,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 39,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 9036,
+        "completion_tokens": 331,
+        "total_tokens": 9367,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 391,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 94,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 613,
+        "completion_tokens": 256,
+        "total_tokens": 869,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 11.431088917015586,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT118",
+  "question": "Entre os hospitais com mais de 1.000 internações e nenhuma internação com uso de UTI, quais são os dez com maior volume de internações?"
+}

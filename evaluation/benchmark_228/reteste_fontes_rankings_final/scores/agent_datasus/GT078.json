@@ -1,0 +1,92 @@
+{
+  "id": "GT078",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "faixa_idade",
+      "cid_principal",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 30,
+    "rows": [
+      [
+        "0–17",
+        "J189",
+        1722176,
+        1722176
+      ],
+      [
+        "0–17",
+        "O800",
+        1621109,
+        1621109
+      ],
+      [
+        "0–17",
+        "A09",
+        1439779,
+        1439779
+      ],
+      [
+        "0–17",
+        "J459",
+        1107577,
+        1107577
+      ],
+      [
+        "0–17",
+        "P599",
+        926702,
+        926702
+      ],
+      [
+        "0–17",
+        "J180",
+        846119,
+        846119
+      ],
+      [
+        "0–17",
+        "P073",
+        677182,
+        677182
+      ],
+      [
+        "0–17",
+        "N47",
+        672701,
+        672701
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": null,
+  "hallucination": null,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta lista os 10 motivos para cada faixa etária, com contagens que correspondem aos resultados: 0–17, 18–64 e 65+. Os códigos CID apresentados identificam os mesmos diagnósticos das descrições esperadas, e as contagens coincidem em todas as 30 linhas. O SQL agrupa por faixa etária e diagnóstico principal e calcula as contagens; embora retorne códigos em vez de descrições e inclua uma coluna auxiliar, isso não altera os grupos nem os valores pedidos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": null,
+    "hallucination": null,
+    "material_contradiction": false,
+    "reason": "As faixas etárias, os códigos CID e todas as contagens correspondem ao resultado SQL. Porém, as descrições por extenso dos diagnósticos não aparecem na execução nem nos metadados fornecidos; embora sejam plausíveis, não é possível confirmar sua fidelidade com os dados disponíveis."
+  }
+}

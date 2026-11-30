@@ -1,0 +1,46 @@
+{
+  "state": "answered",
+  "answer": "Internações com diagnóstico principal J189, alta em 2017, Brasil: 268.385. “Terminaram em 2017” refere-se ao ano de DT_SAIDA, conforme a competência da base. “Em todo o Brasil” não restringe por UF.",
+  "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao\nWHERE year(DT_SAIDA) = 2017\n  AND DIAG_PRINC = 'J189'",
+  "rows": [
+    [
+      268385
+    ]
+  ],
+  "columns": [
+    "internacoes"
+  ],
+  "sql_seconds": 0.27886220801156014,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.207734791911207,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12765,
+        "completion_tokens": 295,
+        "total_tokens": 13060,
+        "prompt_tokens_details": {
+          "cached_tokens": 12574,
+          "cache_write_tokens": 188,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 27,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 4.835348709020764,
+  "system": "text-to-sql-chatbot",
+  "id": "NI17",
+  "question": "Quantas internações terminaram em 2017 com diagnóstico principal exatamente J189, em todo o Brasil?"
+}

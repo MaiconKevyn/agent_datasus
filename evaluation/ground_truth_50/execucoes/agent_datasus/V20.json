@@ -1,0 +1,20 @@
+{
+  "state": "respondido",
+  "answer": "AIHs eletivas em que a pessoa completou 18 anos na entrada, 1º semestre de 2019: 23. Interpreto “completou exatamente 18 anos no dia da entrada” como a data de entrada coincidente com o 18º aniversário calculado pela data de nascimento registrada.",
+  "context": [
+    "Interpreto “completou exatamente 18 anos no dia da entrada” como a data de entrada coincidente com o 18º aniversário calculado pela data de nascimento registrada."
+  ],
+  "sql": "SELECT COUNT(*) AS total_aih\nFROM internacao i\nWHERE i.CAR_INT = 1\n  AND i.DT_INTER >= DATE '2019-01-01'\n  AND i.DT_INTER < DATE '2019-07-01'\n  AND i.NASC IS NOT NULL\n  AND i.DT_INTER = i.NASC + INTERVAL 18 YEAR;",
+  "rows": [
+    [
+      23
+    ]
+  ],
+  "columns": [
+    "total_aih"
+  ],
+  "truncated": false,
+  "id": "V20",
+  "pergunta": "Das AIHs eletivas com entrada no primeiro semestre de 2019, em quantas a pessoa completou exatamente 18 anos no dia da entrada? Use a data de nascimento registrada.",
+  "segundos": 5.296939250081778
+}

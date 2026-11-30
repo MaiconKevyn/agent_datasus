@@ -1,0 +1,51 @@
+{
+  "id": "GT049",
+  "system": "agent_datasus",
+  "category": "taxa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        7.839529250222019,
+        719533,
+        719533
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 7.84,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 7,84 óbitos por 100 AIHs. A execução retorna 7,839529%, que arredondado a duas casas decimais é 7,84%; os 719.533 registros válidos coincidem com a base total, sustentando a referência a desfecho informado. O SQL calcula a taxa para residentes no RS com entrada em 2021.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A taxa informada corresponde ao resultado da execução: 7,839529...%, arredondada para 7,84%. O cálculo usa óbitos divididos pelo total de AIHs, e o resultado mostra 719.533 AIHs tanto na base quanto entre os casos válidos de mortalidade. O recorte por data de entrada e residência no RS está explícito no SQL e no contexto."
+  }
+}

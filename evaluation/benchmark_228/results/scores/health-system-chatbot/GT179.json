@@ -1,0 +1,73 @@
+{
+  "id": "GT179",
+  "system": "health-system-chatbot",
+  "category": "taxa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "raca_cor",
+      "internacoes",
+      "taxa_mortalidade_pct"
+    ],
+    "row_count": 6,
+    "rows": [
+      [
+        "Branca",
+        70083044,
+        4.94
+      ],
+      [
+        "Preta",
+        7966355,
+        5.2
+      ],
+      [
+        "Parda",
+        81997213,
+        3.7
+      ],
+      [
+        "Amarela",
+        2680163,
+        4.3
+      ],
+      [
+        "Indígena",
+        588244,
+        2.06
+      ],
+      [
+        "Sem informação",
+        48509476,
+        4.31
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente as cinco taxas solicitadas: preta 5,20%, branca 4,94%, amarela 4,30%, parda 3,70% e indígena 2,06%. Também apresenta a categoria sem informação, com 4,31%, valor confirmado pela execução. Porém, afirma que a base cobre 2008 a 2025, período que não é demonstrado pelos resultados nem pela consulta. O SQL calcula as taxas para as categorias identificadas, mas também inclui uma categoria adicional de registros sem informação; por isso, os resultados não são integralmente equivalentes.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As categorias e taxas informadas correspondem às linhas retornadas pela consulta, e a ordenação da maior para a menor taxa está correta. A afirmação de que a taxa é o percentual de internações com óbito em cada categoria é compatível com AVG(MORTE::INT). O intervalo de 2008 a 2025 é respaldado pelo catálogo para a base."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "GT142",
+  "system": "text-to-sql-chatbot",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "internacoes"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1149239
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1149239,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta informa 1.149.239 internações, valor confirmado pelo resultado executado e igual ao esperado. Porém, o SQL usa DIAG_PRINC = 'I10', enquanto a referência seleciona códigos que começam com I10; portanto, o filtro efetivamente calculado não cobre necessariamente o mesmo escopo.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta retornou 1.149.239 linhas para DIAG_PRINC = 'I10', e o catálogo confirma que os códigos CID são armazenados sem ponto e que cada linha de internacao corresponde a uma AIH. A referência a todo o período disponível (2008–2025) é compatível com o intervalo da base."
+  }
+}

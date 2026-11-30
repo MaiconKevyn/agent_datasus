@@ -1,0 +1,107 @@
+{
+  "state": "respondido",
+  "answer": "UF do hospital\nBA\nCE\nDF\nGO\nMA\nMG\nMS\nMT\nPA\nPB\nPE\nPI\nPR\nRJ\nRS\nSC\nSP\nTO",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (saida): 2008–2025.",
+    "Município de residência = Palmas",
+    "UF de residência = TO",
+    "Ano de saída = 2016"
+  ],
+  "sql": "SELECT mh.SG_UF AS uf_hosp, count(*) AS _base\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nLEFT JOIN hospital h ON h.CNES = i.CNES\nLEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END\nWHERE (mh.SG_UF) IS NOT NULL AND lower(strip_accents(mr.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(mr.SG_UF)) = lower(strip_accents(?)) AND year(i.DT_SAIDA) = ?\nGROUP BY 1\nORDER BY uf_hosp ASC NULLS LAST\nLIMIT 30001",
+  "params": [
+    "Palmas",
+    "TO",
+    2016
+  ],
+  "rows": [
+    [
+      "BA"
+    ],
+    [
+      "CE"
+    ],
+    [
+      "DF"
+    ],
+    [
+      "GO"
+    ],
+    [
+      "MA"
+    ],
+    [
+      "MG"
+    ],
+    [
+      "MS"
+    ],
+    [
+      "MT"
+    ],
+    [
+      "PA"
+    ],
+    [
+      "PB"
+    ],
+    [
+      "PE"
+    ],
+    [
+      "PI"
+    ],
+    [
+      "PR"
+    ],
+    [
+      "RJ"
+    ],
+    [
+      "RS"
+    ],
+    [
+      "SC"
+    ],
+    [
+      "SP"
+    ],
+    [
+      "TO"
+    ]
+  ],
+  "columns": [
+    "uf_hosp"
+  ],
+  "sql_seconds": 0.18550999999999998,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.591351500013843,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8419,
+        "input_tokens_details": {
+          "cache_write_tokens": 8416,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 8416
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 309,
+        "output_tokens_details": {
+          "reasoning_tokens": 161
+        },
+        "total_tokens": 8728
+      }
+    }
+  ],
+  "wall_seconds": 5.8550293339649215,
+  "system": "agent_datasus",
+  "id": "NB18",
+  "question": "Em quais UFs estavam os hospitais que encerraram internações de residentes de Palmas (TO) em 2016? Liste só as siglas distintas, incluindo o DF se houver ocorrência."
+}

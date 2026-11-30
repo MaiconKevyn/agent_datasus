@@ -1,0 +1,51 @@
+{
+  "id": "GT033",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "idade_media",
+      "_base",
+      "_validos_idade_media"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        39.83804216315965,
+        211824495,
+        211824495
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 39.83804216315965,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa a idade média em anos como 39,84, arredondamento adequado do valor obtido (39,83804216315965). A consulta calcula a média de IDADE; todas as 211.824.495 internações têm idade válida.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A média calculada é 39,838 anos, arredondada corretamente para 39,84. O contexto identifica AIHs como unidade de análise; a contagem confirma 211.824.495 AIHs e nenhuma idade nula. O intervalo 2008–2025 é compatível com os metadados da base."
+  }
+}

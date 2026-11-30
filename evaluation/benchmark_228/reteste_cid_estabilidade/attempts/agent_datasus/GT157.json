@@ -1,0 +1,75 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 11.655.634.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Idade registrada em anos completos no SIHRD9 ≥ 1",
+    "Idade registrada em anos completos no SIHRD9 ≤ 4"
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE i.IDADE >= ? AND i.IDADE <= ?\nLIMIT 51",
+  "params": [
+    1,
+    4
+  ],
+  "rows": [
+    [
+      11655634
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.38433,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.817454957985319,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5015,
+        "input_tokens_details": {
+          "cache_write_tokens": 30,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 30
+          },
+          "cached_tokens": 4982
+        },
+        "output_tokens": 105,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 5120
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5164,
+        "input_tokens_details": {
+          "cache_write_tokens": 179,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 179
+          },
+          "cached_tokens": 4982
+        },
+        "output_tokens": 152,
+        "output_tokens_details": {
+          "reasoning_tokens": 35
+        },
+        "total_tokens": 5316
+      }
+    }
+  ],
+  "wall_seconds": 5.320900749997236,
+  "system": "agent_datasus",
+  "id": "GT157",
+  "question": "Quantas internações foram de crianças de 1 a 4 anos?"
+}

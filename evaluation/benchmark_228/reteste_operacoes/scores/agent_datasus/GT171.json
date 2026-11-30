@@ -1,0 +1,62 @@
+{
+  "id": "GT171",
+  "system": "agent_datasus",
+  "category": "taxa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "complexidade",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        "Alta complexidade",
+        3.6200518110794753,
+        14664431,
+        14664431
+      ],
+      [
+        "Média complexidade",
+        4.361878033994432,
+        197160052,
+        197160052
+      ],
+      [
+        null,
+        0.0,
+        12,
+        12
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta as três complexidades e suas taxas: alta, 3,62%; média, 4,36%; e sem informação, 0,00%. Os valores correspondem aos resultados esperados, e “Sem informação” representa a categoria sem classificação. A execução mostra que todas as 211.960.495 internações têm o campo de mortalidade informado, então o denominador usado no SQL coincide com o total de internações nesta consulta.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As taxas apresentadas correspondem aos resultados da execução, arredondados para duas casas decimais. «Sem informação» representa o grupo sem rótulo na dimensão de complexidade; a execução indica 12 AIHs nesse grupo e taxa de 0,00%. A referência contextual a AIHs é compatível com a unidade da tabela. «Anos disponíveis (entrada): 2008–2025» é respaldado pelo catálogo, que informa esse intervalo para DT_INTER."
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "GT168",
+  "system": "agent_datasus",
+  "category": "armadilha",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "aihs",
+      "percentual_aihs",
+      "_base"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "Feminino",
+        123759548,
+        58.425513064482935,
+        123759548
+      ],
+      [
+        "Masculino",
+        88064947,
+        41.574486935517065,
+        88064947
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta as duas categorias solicitadas e, para cada uma, o número de AIHs e o percentual do total: Feminino, 123.759.548 e 58,43%; Masculino, 88.064.947 e 41,57%. Os percentuais correspondem aos valores executados arredondados a duas casas decimais.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os números e percentuais correspondem às linhas retornadas pela consulta; os percentuais foram arredondados corretamente para duas casas. O catálogo confirma que a unidade é a AIH e que o fato contém os valores de sexo que, na dimensão, são rotulados como Feminino e Masculino. A nota de contexto informa o intervalo disponível para altas/entradas da base, sem atribuir uma cobertura específica ao subconjunto."
+  }
+}

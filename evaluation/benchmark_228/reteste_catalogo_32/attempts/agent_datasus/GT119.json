@@ -1,0 +1,209 @@
+{
+  "state": "respondido",
+  "answer": "Especialidade do leito da AIH: Cirúrgico · Sexo: Feminino — Média do valor faturado de UTI informado, incluindo zeros (R$): 217,34.\nEspecialidade do leito da AIH: Cirúrgico · Sexo: Masculino — Média do valor faturado de UTI informado, incluindo zeros (R$): 316,23.\nEspecialidade do leito da AIH: Clínico · Sexo: Feminino — Média do valor faturado de UTI informado, incluindo zeros (R$): 364,18.\nEspecialidade do leito da AIH: Clínico · Sexo: Masculino — Média do valor faturado de UTI informado, incluindo zeros (R$): 459,40.\nEspecialidade do leito da AIH: Crônicos · Sexo: Feminino — Média do valor faturado de UTI informado, incluindo zeros (R$): 0,00.\nEspecialidade do leito da AIH: Crônicos · Sexo: Masculino — Média do valor faturado de UTI informado, incluindo zeros (R$): 0,00.\nEspecialidade do leito da AIH: Leito dia / AIDS · Sexo: Feminino — Média do valor faturado de UTI informado, incluindo zeros (R$): 0,39.\nEspecialidade do leito da AIH: Leito dia / AIDS · Sexo: Masculino — Média do valor faturado de UTI informado, incluindo zeros (R$): 0,11.\nEspecialidade do leito da AIH: Leito dia / cirúrgico · Sexo: Feminino — Média do valor faturado de UTI informado, incluindo zeros (R$): 0,19.\nEspecialidade do leito da AIH: Leito dia / cirúrgico · Sexo: Masculino — Média do valor faturado de UTI informado, incluindo zeros (R$): 0,18.\nEspecialidade do leito da AIH: Leito dia / fibrose cística · Sexo: Feminino — Média do valor faturado de UTI informado, incluindo zeros (R$): 221,20.\nEspecialidade do leito da AIH: Leito dia / fibrose cística · Sexo: Masculino — Média do valor faturado de UTI informado, incluindo zeros (R$): 140,17.\nEspecialidade do leito da AIH: Leito dia / geriatria · Sexo: Feminino — Média do valor faturado de UTI informado, incluindo zeros (R$): 0,00.\nEspecialidade do leito da AIH: Leito dia / geriatria · Sexo: Masculino — Média do valor faturado de UTI informado, incluindo zeros (R$): 0,00.\nEspecialidade do leito da AIH: Leito dia / intercorrência pós-transplante · Sexo: Feminino — Média do valor faturado de UTI informado, incluindo zeros (R$): 28,53.\nEspecialidade do leito da AIH: Leito dia / intercorrência pós-transplante · Sexo: Masculino — Média do valor faturado de UTI informado, incluindo zeros (R$): 28,09.\nEspecialidade do leito da AIH: Leito dia / saúde mental · Sexo: Feminino — Média do valor faturado de UTI informado, incluindo zeros (R$): 0,00.\nEspecialidade do leito da AIH: Leito dia / saúde mental · Sexo: Masculino — Média do valor faturado de UTI informado, incluindo zeros (R$): 0,00.\nEspecialidade do leito da AIH: Não documentado · Sexo: Feminino — Média do valor faturado de UTI informado, incluindo zeros (R$): 13.588,50.\nEspecialidade do leito da AIH: Não documentado · Sexo: Masculino — Média do valor faturado de UTI informado, incluindo zeros (R$): 13.345,59.\nEspecialidade do leito da AIH: Obstétrico · Sexo: Feminino — Média do valor faturado de UTI informado, incluindo zeros (R$): 6,86.\nEspecialidade do leito da AIH: Obstétrico · Sexo: Masculino — Média do valor faturado de UTI informado, incluindo zeros (R$): 216,40.\nEspecialidade do leito da AIH: Pediátrico · Sexo: Feminino — Média do valor faturado de UTI informado, incluindo zeros (R$): 623,23.\nEspecialidade do leito da AIH: Pediátrico · Sexo: Masculino — Média do valor faturado de UTI informado, incluindo zeros (R$): 614,76.\nEspecialidade do leito da AIH: Pneumologia sanitária · Sexo: Feminino — Média do valor faturado de UTI informado, incluindo zeros (R$): 190,33.\nEspecialidade do leito da AIH: Pneumologia sanitária · Sexo: Masculino — Média do valor faturado de UTI informado, incluindo zeros (R$): 200,22.\nEspecialidade do leito da AIH: Psiquiatria · Sexo: Feminino — Média do valor faturado de UTI informado, incluindo zeros (R$): 0,00.\nEspecialidade do leito da AIH: Psiquiatria · Sexo: Masculino — Média do valor faturado de UTI informado, incluindo zeros (R$): 0,00.\nEspecialidade do leito da AIH: Reabilitação · Sexo: Feminino — Média do valor faturado de UTI informado, incluindo zeros (R$): 3,52.\nEspecialidade do leito da AIH: Reabilitação · Sexo: Masculino — Média do valor faturado de UTI informado, incluindo zeros (R$): 8,01.\nEspecialidade do leito da AIH: Saúde mental (longa permanência) · Sexo: Feminino — Média do valor faturado de UTI informado, incluindo zeros (R$): 0,00.\nEspecialidade do leito da AIH: Saúde mental (longa permanência) · Sexo: Masculino — Média do valor faturado de UTI informado, incluindo zeros (R$): 0,00.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Valor de serviços hospitalares (VAL_SH) informado com informação"
+  ],
+  "sql": "SELECT CASE i.ESPEC WHEN 1 THEN 'Cirúrgico' WHEN 2 THEN 'Obstétrico' WHEN 3 THEN 'Clínico' WHEN 4 THEN 'Crônicos' WHEN 5 THEN 'Psiquiatria' WHEN 6 THEN 'Pneumologia sanitária' WHEN 7 THEN 'Pediátrico' WHEN 8 THEN 'Reabilitação' WHEN 9 THEN 'Leito dia / cirúrgico' WHEN 10 THEN 'Leito dia / AIDS' WHEN 11 THEN 'Leito dia / fibrose cística' WHEN 12 THEN 'Leito dia / intercorrência pós-transplante' WHEN 13 THEN 'Leito dia / geriatria' WHEN 14 THEN 'Leito dia / saúde mental' WHEN 17 THEN 'Não documentado' WHEN 87 THEN 'Saúde mental (longa permanência)' ELSE 'Código ' || cast(i.ESPEC as varchar) END AS especialidade, sx.DESCRICAO AS sexo, avg(i.VAL_UTI) AS uti_valor_medio, count(*) AS _base, count(i.VAL_UTI) AS _validos_uti_valor_medio\nFROM internacao i\nLEFT JOIN sexo sx ON sx.SEXO = i.SEXO\nWHERE i.VAL_SH IS NOT NULL\nGROUP BY 1, 2\nORDER BY especialidade ASC NULLS LAST, sexo ASC NULLS LAST\nLIMIT 30001",
+  "params": [],
+  "rows": [
+    [
+      "Cirúrgico",
+      "Feminino",
+      217.33924251893694
+    ],
+    [
+      "Cirúrgico",
+      "Masculino",
+      316.23362384480316
+    ],
+    [
+      "Clínico",
+      "Feminino",
+      364.18244258315724
+    ],
+    [
+      "Clínico",
+      "Masculino",
+      459.4026163824848
+    ],
+    [
+      "Crônicos",
+      "Feminino",
+      0.0
+    ],
+    [
+      "Crônicos",
+      "Masculino",
+      0.0
+    ],
+    [
+      "Leito dia / AIDS",
+      "Feminino",
+      0.3928337528218169
+    ],
+    [
+      "Leito dia / AIDS",
+      "Masculino",
+      0.10572099469663128
+    ],
+    [
+      "Leito dia / cirúrgico",
+      "Feminino",
+      0.1868973223079287
+    ],
+    [
+      "Leito dia / cirúrgico",
+      "Masculino",
+      0.18317588711750457
+    ],
+    [
+      "Leito dia / fibrose cística",
+      "Feminino",
+      221.1985
+    ],
+    [
+      "Leito dia / fibrose cística",
+      "Masculino",
+      140.1689361702128
+    ],
+    [
+      "Leito dia / geriatria",
+      "Feminino",
+      0.0
+    ],
+    [
+      "Leito dia / geriatria",
+      "Masculino",
+      0.0
+    ],
+    [
+      "Leito dia / intercorrência pós-transplante",
+      "Feminino",
+      28.529544507953393
+    ],
+    [
+      "Leito dia / intercorrência pós-transplante",
+      "Masculino",
+      28.088518944799972
+    ],
+    [
+      "Leito dia / saúde mental",
+      "Feminino",
+      0.0
+    ],
+    [
+      "Leito dia / saúde mental",
+      "Masculino",
+      0.0
+    ],
+    [
+      "Não documentado",
+      "Feminino",
+      13588.49840255591
+    ],
+    [
+      "Não documentado",
+      "Masculino",
+      13345.593869731802
+    ],
+    [
+      "Obstétrico",
+      "Feminino",
+      6.857111316618577
+    ],
+    [
+      "Obstétrico",
+      "Masculino",
+      216.39782947751476
+    ],
+    [
+      "Pediátrico",
+      "Feminino",
+      623.2291036910938
+    ],
+    [
+      "Pediátrico",
+      "Masculino",
+      614.7641937055481
+    ],
+    [
+      "Pneumologia sanitária",
+      "Feminino",
+      190.332881906122
+    ],
+    [
+      "Pneumologia sanitária",
+      "Masculino",
+      200.21595379272608
+    ],
+    [
+      "Psiquiatria",
+      "Feminino",
+      0.0
+    ],
+    [
+      "Psiquiatria",
+      "Masculino",
+      0.0
+    ],
+    [
+      "Reabilitação",
+      "Feminino",
+      3.5217471573441763
+    ],
+    [
+      "Reabilitação",
+      "Masculino",
+      8.009599678582866
+    ],
+    [
+      "Saúde mental (longa permanência)",
+      "Feminino",
+      0.0
+    ],
+    [
+      "Saúde mental (longa permanência)",
+      "Masculino",
+      0.0
+    ]
+  ],
+  "columns": [
+    "especialidade",
+    "sexo",
+    "uti_valor_medio"
+  ],
+  "sql_seconds": 1.78877,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.7398351250449196,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 6544,
+        "input_tokens_details": {
+          "cache_write_tokens": 48,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 48
+          },
+          "cached_tokens": 6493
+        },
+        "output_tokens": 120,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 6664
+      }
+    }
+  ],
+  "wall_seconds": 5.441850624978542,
+  "system": "agent_datasus",
+  "id": "GT119",
+  "question": "Qual o custo médio de UTI por especialidade do leito registrada na AIH e sexo do paciente, considerando apenas internações com valor de UTI registrado?"
+}

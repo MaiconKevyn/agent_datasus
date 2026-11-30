@@ -1,0 +1,371 @@
+{
+  "state": "respondido",
+  "answer": "Município de residência: Abadia de Goiás · UF de residência: GO · Código municipal de residência (6 dígitos): 520005 — Permanência média (dias): 4,69.\nMunicípio de residência: Abadia dos Dourados · UF de residência: MG · Código municipal de residência (6 dígitos): 310010 — Permanência média (dias): 4,97.\nMunicípio de residência: Abadiânia · UF de residência: GO · Código municipal de residência (6 dígitos): 520010 — Permanência média (dias): 5,16.\nMunicípio de residência: Abaetetuba · UF de residência: PA · Código municipal de residência (6 dígitos): 150010 — Permanência média (dias): 3,93.\nMunicípio de residência: Abaeté · UF de residência: MG · Código municipal de residência (6 dígitos): 310020 — Permanência média (dias): 3,85.\nOs demais grupos exibidos estão nos detalhes da consulta.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Exibição limitada a 50 grupos após agregação e ordenação."
+  ],
+  "sql": "SELECT mr.NO_MUNICIPIO AS municipio_res, mr.SG_UF AS uf_res, i.MUNIC_RES AS codigo_res, avg(i.DIAS_PERM) AS media_dias, count(*) AS _base, count(i.DIAS_PERM) AS _validos_media_dias\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = i.MUNIC_RES\nGROUP BY 1, 2, 3\nORDER BY municipio_res ASC NULLS LAST, uf_res ASC NULLS LAST, codigo_res ASC NULLS LAST\nLIMIT 51",
+  "params": [],
+  "rows": [
+    [
+      "Abadia de Goiás",
+      "GO",
+      520005,
+      4.694915254237288
+    ],
+    [
+      "Abadia dos Dourados",
+      "MG",
+      310010,
+      4.965671641791045
+    ],
+    [
+      "Abadiânia",
+      "GO",
+      520010,
+      5.162489626556017
+    ],
+    [
+      "Abaetetuba",
+      "PA",
+      150010,
+      3.9316294496547712
+    ],
+    [
+      "Abaeté",
+      "MG",
+      310020,
+      3.853716606561395
+    ],
+    [
+      "Abaiara",
+      "CE",
+      230010,
+      4.708874458874459
+    ],
+    [
+      "Abaré",
+      "BA",
+      290020,
+      3.889365404935049
+    ],
+    [
+      "Abatiá",
+      "PR",
+      410010,
+      4.043208908406524
+    ],
+    [
+      "Abaíra",
+      "BA",
+      290010,
+      4.772688957572352
+    ],
+    [
+      "Abdon Batista",
+      "SC",
+      420005,
+      4.15639961698053
+    ],
+    [
+      "Abel Figueiredo",
+      "PA",
+      150013,
+      3.185566133968038
+    ],
+    [
+      "Abelardo Luz",
+      "SC",
+      420010,
+      3.344290082424887
+    ],
+    [
+      "Abre Campo",
+      "MG",
+      310030,
+      3.7554382164455276
+    ],
+    [
+      "Abreu e Lima",
+      "PE",
+      260005,
+      5.41841046277666
+    ],
+    [
+      "Abreulândia",
+      "TO",
+      170025,
+      4.724506578947368
+    ],
+    [
+      "Acaiaca",
+      "MG",
+      310040,
+      4.9482088024565
+    ],
+    [
+      "Acajutiba",
+      "BA",
+      290030,
+      4.192545345824198
+    ],
+    [
+      "Acarape",
+      "CE",
+      230015,
+      4.839438700147711
+    ],
+    [
+      "Acaraú",
+      "CE",
+      230020,
+      4.104763029975695
+    ],
+    [
+      "Acari",
+      "RN",
+      240010,
+      4.182181527505269
+    ],
+    [
+      "Acará",
+      "PA",
+      150020,
+      3.9489792375529476
+    ],
+    [
+      "Acauã",
+      "PI",
+      220005,
+      3.880952380952381
+    ],
+    [
+      "Aceguá",
+      "RS",
+      430003,
+      4.482125246548324
+    ],
+    [
+      "Acopiara",
+      "CE",
+      230030,
+      4.031186877094848
+    ],
+    [
+      "Acorizal",
+      "MT",
+      510010,
+      5.371868978805395
+    ],
+    [
+      "Acrelândia",
+      "AC",
+      120001,
+      4.573640483383686
+    ],
+    [
+      "Acreúna",
+      "GO",
+      520013,
+      3.99696814416261
+    ],
+    [
+      "Adamantina",
+      "SP",
+      350010,
+      5.753225174094058
+    ],
+    [
+      "Adelândia",
+      "GO",
+      520015,
+      4.430332922318126
+    ],
+    [
+      "Adolfo",
+      "SP",
+      350020,
+      4.3609467455621305
+    ],
+    [
+      "Adrianópolis",
+      "PR",
+      410020,
+      3.7890318970341355
+    ],
+    [
+      "Adustina",
+      "BA",
+      290035,
+      3.9139676113360324
+    ],
+    [
+      "Afogados da Ingazeira",
+      "PE",
+      260010,
+      3.713704731779743
+    ],
+    [
+      "Afonso Bezerra",
+      "RN",
+      240030,
+      4.623817863397548
+    ],
+    [
+      "Afonso Cláudio",
+      "ES",
+      320010,
+      4.320119379744372
+    ],
+    [
+      "Afonso Cunha",
+      "MA",
+      210010,
+      3.697828976517501
+    ],
+    [
+      "Afrânio",
+      "PE",
+      260020,
+      3.943374332791831
+    ],
+    [
+      "Afuá",
+      "PA",
+      150030,
+      4.2289712799836385
+    ],
+    [
+      "Agrestina",
+      "PE",
+      260030,
+      5.3091818030328275
+    ],
+    [
+      "Agricolândia",
+      "PI",
+      220010,
+      4.347141823444284
+    ],
+    [
+      "Agrolândia",
+      "SC",
+      420020,
+      4.0857770222411105
+    ],
+    [
+      "Agronômica",
+      "SC",
+      420030,
+      4.568111706445851
+    ],
+    [
+      "Aguanil",
+      "MG",
+      310080,
+      4.154417836498761
+    ],
+    [
+      "Aguaí",
+      "SP",
+      350030,
+      4.506354354993087
+    ],
+    [
+      "Agudo",
+      "RS",
+      430010,
+      5.350188430719696
+    ],
+    [
+      "Agudos",
+      "SP",
+      350070,
+      4.539594520974395
+    ],
+    [
+      "Agudos do Sul",
+      "PR",
+      410030,
+      3.817299610300298
+    ],
+    [
+      "Aguiar",
+      "PB",
+      250020,
+      4.2708867978329055
+    ],
+    [
+      "Aguiarnópolis",
+      "TO",
+      170030,
+      4.373858199217051
+    ],
+    [
+      "Aimorés",
+      "MG",
+      310110,
+      3.7427531979814574
+    ]
+  ],
+  "columns": [
+    "municipio_res",
+    "uf_res",
+    "codigo_res",
+    "media_dias"
+  ],
+  "sql_seconds": 1.6781700000000002,
+  "executed": true,
+  "kind": "answered",
+  "latency": 6.526107708981726,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 4312,
+        "input_tokens_details": {
+          "cache_write_tokens": 926,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 926
+          },
+          "cached_tokens": 3383
+        },
+        "output_tokens": 142,
+        "output_tokens_details": {
+          "reasoning_tokens": 73
+        },
+        "total_tokens": 4454
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 4416,
+        "input_tokens_details": {
+          "cache_write_tokens": 1030,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 1030
+          },
+          "cached_tokens": 3383
+        },
+        "output_tokens": 193,
+        "output_tokens_details": {
+          "reasoning_tokens": 121
+        },
+        "total_tokens": 4609
+      }
+    }
+  ],
+  "wall_seconds": 7.864432582980953,
+  "system": "agent_datasus",
+  "id": "GT077",
+  "question": "Qual é a média de dias de internação por município de residência do paciente? Apresente os municípios separadamente, sem agrupar municípios de mesmo nome."
+}

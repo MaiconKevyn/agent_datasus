@@ -1,0 +1,21 @@
+{
+  "state": "respondido",
+  "answer": "Soma de nascidos vivos nos municípios de Alagoas com óbitos de trânsito registrados em 2018: 51.378. “Registraram ao menos um óbito de trânsito” refere-se ao indicador municipal QT_OBITOS_TRANSITO do ano de 2018. A soma considera apenas municípios de Alagoas presentes no cadastro de indicadores de 2018.",
+  "context": [
+    "“Registraram ao menos um óbito de trânsito” refere-se ao indicador municipal QT_OBITOS_TRANSITO do ano de 2018.",
+    "A soma considera apenas municípios de Alagoas presentes no cadastro de indicadores de 2018."
+  ],
+  "sql": "SELECT COALESCE(SUM(s.QT_NASCIDOS_VIVOS), 0) AS soma_nascidos_vivos\nFROM socioeconomico s\nJOIN municipios m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D\nWHERE s.NU_ANO = 2018\n  AND m.SG_UF = 'AL'\n  AND s.QT_OBITOS_TRANSITO > 0;",
+  "rows": [
+    [
+      51378
+    ]
+  ],
+  "columns": [
+    "soma_nascidos_vivos"
+  ],
+  "truncated": false,
+  "id": "V48",
+  "pergunta": "No cadastro de indicadores de 2018 de Alagoas, qual a soma de nascidos vivos nos municípios que registraram ao menos um óbito de trânsito naquele ano?",
+  "segundos": 3.3585352080408484
+}

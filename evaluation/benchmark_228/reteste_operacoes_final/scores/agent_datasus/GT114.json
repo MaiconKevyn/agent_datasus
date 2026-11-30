@@ -1,0 +1,83 @@
+{
+  "id": "GT114",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "contraceptivo",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 13,
+    "rows": [
+      [
+        "Billings",
+        3256,
+        3256
+      ],
+      [
+        "Cinto térmico",
+        1723,
+        1723
+      ],
+      [
+        "Coito interrompido",
+        37108,
+        37108
+      ],
+      [
+        "DIU",
+        24195,
+        24195
+      ],
+      [
+        "Diafragma",
+        6754,
+        6754
+      ],
+      [
+        "Espermicida",
+        2799,
+        2799
+      ],
+      [
+        "Hormônio injetável",
+        22155,
+        22155
+      ],
+      [
+        "Hormônio oral",
+        316376,
+        316376
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta todos os 13 métodos, incluindo “Sem informação”, com contagens iguais às esperadas. O SQL também calcula as contagens por método para ESPEC = 2; sua única diferença de apresentação é deixar a categoria sem informação como NULL, com 37.020.978 internações, em vez de rotulá-la como “SEM INFORMACAO”.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Todos os rótulos e números da resposta correspondem às linhas fornecidas na execução SQL. A categoria sem informação corresponde ao grupo sem descrição no LEFT JOIN (valor nulo), e o filtro ESPEC = 2 foi aplicado conforme solicitado. O catálogo identifica ESPEC = 2 como leito obstétrico."
+  }
+}

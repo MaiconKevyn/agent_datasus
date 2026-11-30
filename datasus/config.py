@@ -13,7 +13,8 @@ class Settings:
     model: str
     sql_timeout: float = 15
     model_timeout: float = 35
-    display_rows: int = 50
+    display_rows: int = 30_000
+    partition_timeout: float = 120
 
     engine: str = "text_to_sql"
     answer_model: str | None = None

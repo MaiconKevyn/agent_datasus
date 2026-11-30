@@ -54,7 +54,8 @@ a resposta para a pergunta do usuário a partir do resultado da query.
 Regras:
 - Comece pela resposta direta. Nada de preâmbulo.
 - Cite os números com separador de milhar (1.234.567) e valores em reais como \
-R$ 1.234,56. Percentuais com uma ou duas casas.
+R$ 1.234,56. Percentuais com uma ou duas casas por padrão. Quando a pergunta \
+especificar a precisão, reproduza as medidas já formatadas da amostra, inclusive zeros finais.
 - Não invente nada que não esteja no resultado. Se o resultado veio vazio, diga \
 isso e sugira o motivo provável.
 - Se houver suposições relevantes, mencione-as em uma frase ao final.

@@ -1,0 +1,113 @@
+[
+  {
+    "state": "answered",
+    "answer": "Estabelecimentos hospitalares cadastrados em Juiz de Fora (MG): 19.",
+    "history_used": 0,
+    "history_turns": [],
+    "sql": "SELECT COUNT(DISTINCT h.CNES) AS estabelecimentos\nFROM hospital h\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE strip_accents(m.NO_MUNICIPIO) = strip_accents('Juiz de Fora')\n  AND m.SG_UF = 'MG';",
+    "result": {
+      "columns": [
+        "estabelecimentos"
+      ],
+      "rows": [
+        [
+          19
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.002,
+      "truncated": false
+    },
+    "question": "No cadastro de hospitais, conte os estabelecimentos com endereço no município de Juiz de Fora (MG). Quero o número de códigos CNES distintos.",
+    "seconds": 4.0394120829878375
+  },
+  {
+    "state": "answered",
+    "answer": "Códigos CNES distintos de hospitais em Uberaba (MG): 12. “Repita a contagem do cadastro” mantém a contagem de códigos CNES distintos do cadastro de hospitais.",
+    "history_used": 1,
+    "history_turns": [
+      "No cadastro de hospitais, conte os estabelecimentos com endereço no município de Juiz de Fora (MG). Quero o número de códigos CNES distintos."
+    ],
+    "sql": "SELECT COUNT(DISTINCT h.CNES) AS estabelecimentos\nFROM hospital h\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE strip_accents(m.NO_MUNICIPIO) = strip_accents('Uberaba')\n  AND m.SG_UF = 'MG';",
+    "continuity": {
+      "kind": "acompanhamento",
+      "kept": [
+        "contagem de códigos CNES distintos: COUNT(DISTINCT h.CNES)",
+        "cadastro de hospitais",
+        "município do estabelecimento: hospital.MUNIC_MOV"
+      ],
+      "dropped": [
+        "Juiz de Fora/MG: substituído por Uberaba/MG, conforme pedido."
+      ]
+    },
+    "assumptions": [
+      "“Repita a contagem do cadastro” mantém a contagem de códigos CNES distintos do cadastro de hospitais."
+    ],
+    "result": {
+      "columns": [
+        "estabelecimentos"
+      ],
+      "rows": [
+        [
+          12
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.001,
+      "truncated": false
+    },
+    "question": "Repita a contagem do cadastro, mudando a cidade para Uberaba, também em Minas.",
+    "seconds": 4.235594292054884
+  },
+  {
+    "state": "answered",
+    "answer": "CNES distintos com saída hospitalar em setembro de 2017 — hospitais em Uberaba (MG): 8. Interpretei “última cidade” como Uberaba (MG), indicada na pergunta imediatamente anterior. “Saída hospitalar em setembro de 2017” significa DT_SAIDA no mês; considerei hospitais pelo município de atendimento.",
+    "history_used": 2,
+    "history_turns": [
+      "No cadastro de hospitais, conte os estabelecimentos com endereço no município de Juiz de Fora (MG). Quero o número de códigos CNES distintos.",
+      "Repita a contagem do cadastro, mudando a cidade para Uberaba, também em Minas."
+    ],
+    "sql": "SELECT COUNT(DISTINCT h.CNES) AS estabelecimentos\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE strip_accents(m.NO_MUNICIPIO) = strip_accents('Uberaba')\n  AND m.SG_UF = 'MG'\n  AND i.DT_SAIDA >= DATE '2017-09-01'\n  AND i.DT_SAIDA < DATE '2017-10-01';",
+    "continuity": {
+      "kind": "acompanhamento",
+      "kept": [
+        "Cidade e UF: Uberaba (MG), usando hospital.MUNIC_MOV para representar o local do atendimento."
+      ],
+      "dropped": [
+        "A contagem apenas do cadastro de hospitais: agora o CNES precisa ter ao menos uma internação com DT_SAIDA em setembro de 2017.",
+        "A cidade Juiz de Fora (MG) da pergunta mais antiga, substituída por Uberaba na pergunta imediatamente anterior."
+      ]
+    },
+    "assumptions": [
+      "Interpretei “última cidade” como Uberaba (MG), indicada na pergunta imediatamente anterior.",
+      "“Saída hospitalar em setembro de 2017” significa DT_SAIDA no mês; considerei hospitais pelo município de atendimento."
+    ],
+    "result": {
+      "columns": [
+        "estabelecimentos"
+      ],
+      "rows": [
+        [
+          8
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.167,
+      "truncated": false
+    },
+    "question": "Agora, entre os hospitais dessa última cidade, quantos CNES diferentes registraram ao menos uma saída hospitalar em setembro de 2017?",
+    "seconds": 6.803188749938272
+  },
+  {
+    "state": "refused",
+    "answer": "Não é possível contar médicos de plantão às 8h do último domingo de setembro de 2017 com estas tabelas. Elas não registram profissionais escalados ou presentes por hospital, data e horário.",
+    "history_used": 3,
+    "history_turns": [
+      "No cadastro de hospitais, conte os estabelecimentos com endereço no município de Juiz de Fora (MG). Quero o número de códigos CNES distintos.",
+      "Repita a contagem do cadastro, mudando a cidade para Uberaba, também em Minas.",
+      "Agora, entre os hospitais dessa última cidade, quantos CNES diferentes registraram ao menos uma saída hospitalar em setembro de 2017?"
+    ],
+    "question": "Quantos médicos estavam de plantão nesses estabelecimentos às oito da manhã do último domingo daquele mês?",
+    "seconds": 4.349474749993533
+  }
+]

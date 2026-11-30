@@ -1,0 +1,47 @@
+{
+  "id": "GT029",
+  "system": "text-to-sql-chatbot",
+  "category": "filtro",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "valor_medio_uti"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        4356.36
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 4356.359335927652,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa a média solicitada para internações de homens com VAL_UTI positivo. O resultado executado foi R$ 4.356,36, arredondamento razoável da média de R$ 4.356,359335927652. A observação de que os valores são nominais não contradiz os dados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta retorna 4356,36 para a média de VAL_UTI entre registros com SEXO = 1 e VAL_UTI > 0. O catálogo identifica SEXO = 1 como masculino e VAL_UTI como valor de UTI em reais; também informa que os valores são nominais, sem correção inflacionária."
+  }
+}

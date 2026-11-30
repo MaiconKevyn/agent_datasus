@@ -1,0 +1,46 @@
+{
+  "state": "answered",
+  "answer": "CNES distintos que atenderam residentes de Rio Branco em 2012, por data de entrada: 74. “Internações iniciadas em 2012” foi interpretado como DT_INTER em 2012; esse recorte pode diferir do critério usual por data de alta (DT_SAIDA). Rio Branco foi identificado pelo código municipal 120040 e a residência é a geografia do paciente. “Receberam” refere-se aos estabelecimentos identificados pelo CNES, sem restrição de UF.",
+  "sql": "SELECT COUNT(DISTINCT CNES) AS cnes_diferentes\nFROM internacao\nWHERE MUNIC_RES = 120040\n  AND year(DT_INTER) = 2012",
+  "rows": [
+    [
+      74
+    ]
+  ],
+  "columns": [
+    "cnes_diferentes"
+  ],
+  "sql_seconds": 0.14251958404202014,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.518733875011094,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12828,
+        "completion_tokens": 426,
+        "total_tokens": 13254,
+        "prompt_tokens_details": {
+          "cached_tokens": 12574,
+          "cache_write_tokens": 251,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 105,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 6.362289666896686,
+  "system": "text-to-sql-chatbot",
+  "id": "NB17",
+  "question": "Quantos CNES diferentes receberam, em 2012, internações iniciadas por residentes de Rio Branco (AC)? Inclua hospitais de qualquer UF."
+}

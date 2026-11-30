@@ -1,0 +1,59 @@
+{
+  "state": "technical_error",
+  "answer": "Nao foi possivel executar a consulta SQL: (_duckdb.CatalogException) Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... SELECT COUNT(*) AS total_internacoes_fim_de_semana FROM internacoes WHERE EXTRACT(DAYOFWEEK FROM DT_INTER) IN (0...\n                                                                    ^\n[SQL: EXPLAIN SELECT COUNT(*) AS total_internacoes_fim_de_semana FROM internacoes WHERE EXTRACT(DAYOFWEEK FROM DT_INTER) IN (0, 6);]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+  "sql": "SELECT COUNT(*) AS total_internacoes_fim_de_semana FROM internacoes WHERE EXTRACT(DAYOFWEEK FROM DT_INTER) IN (0, 6);",
+  "rows": [],
+  "error": "(_duckdb.CatalogException) Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... SELECT COUNT(*) AS total_internacoes_fim_de_semana FROM internacoes WHERE EXTRACT(DAYOFWEEK FROM DT_INTER) IN (0...\n                                                                    ^\n[SQL: EXPLAIN SELECT COUNT(*) AS total_internacoes_fim_de_semana FROM internacoes WHERE EXTRACT(DAYOFWEEK FROM DT_INTER) IN (0, 6);]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+  "sql_seconds": 0.003428936004638672,
+  "executed": false,
+  "kind": "error",
+  "latency": 4.569373584003188,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8666,
+        "completion_tokens": 127,
+        "total_tokens": 8793,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 21,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8847,
+        "completion_tokens": 237,
+        "total_tokens": 9084,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 202,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 111,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 5.490286708984058,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT105",
+  "question": "Quantas internações tiveram entrada em fins de semana (sábado e domingo)?"
+}

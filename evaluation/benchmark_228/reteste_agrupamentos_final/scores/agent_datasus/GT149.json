@@ -1,0 +1,49 @@
+{
+  "id": "GT149",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        14336465,
+        14336465
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 14336465,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 14.336.465 internações (AIHs), igual ao resultado da consulta para permanência de zero dias e ao valor esperado. O SQL calcula corretamente a contagem solicitada.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A contagem de 14.336.465 AIHs corresponde ao resultado da execução. O catálogo confirma que cada linha de internacao representa uma AIH e que DIAS_PERM registra os dias de permanência; o filtro executado foi DIAS_PERM = 0. O contexto também informa corretamente que a base abrange entradas de 2008 a 2025."
+  }
+}

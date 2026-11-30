@@ -1,0 +1,100 @@
+{
+  "state": "answered",
+  "answer": "O CID mais frequente foi **I219 — infarto agudo do miocárdio não especificado**, com **1.456.345 internações**. Em seguida aparecem **I210**, com **284.308**, e **I214**, com **103.792**. O resultado contém apenas **7 CIDs**, não 10; os demais registros foram: I211 (87.839), I213 (79.753), I212 (31.095) e I21 (20.153).\n\nForam considerados apenas os diagnósticos principais classificados na categoria I21 e suas subcategorias; I22 e I23 não foram incluídos.",
+  "sql": "SELECT i.DIAG_PRINC AS cid,\n       COALESCE(c.DESCRICAO, cm.DESCRICAO) AS diagnostico,\n       COUNT(*) AS internacoes\nFROM internacao i\nLEFT JOIN cid c ON i.DIAG_PRINC = c.CID\nLEFT JOIN cid_manuais cm ON i.DIAG_PRINC = cm.CID\nWHERE i.DIAG_PRINC LIKE 'I21%'\nGROUP BY i.DIAG_PRINC, COALESCE(c.DESCRICAO, cm.DESCRICAO)\nORDER BY internacoes DESC\nLIMIT 10",
+  "rows": [
+    {
+      "cid": "I219",
+      "diagnostico": "Infarto agudo do miocardio NE",
+      "internacoes": 1456345
+    },
+    {
+      "cid": "I210",
+      "diagnostico": "Infarto agudo transmural parede ant miocard",
+      "internacoes": 284308
+    },
+    {
+      "cid": "I214",
+      "diagnostico": "Infarto agudo subendocardico do miocardio",
+      "internacoes": 103792
+    },
+    {
+      "cid": "I211",
+      "diagnostico": "Infarto agudo transmural parede inf miocard",
+      "internacoes": 87839
+    },
+    {
+      "cid": "I213",
+      "diagnostico": "Infarto agudo transmural miocardio loc NE",
+      "internacoes": 79753
+    },
+    {
+      "cid": "I212",
+      "diagnostico": "Infarto agudo transmural miocardio outr loc",
+      "internacoes": 31095
+    },
+    {
+      "cid": "I21",
+      "diagnostico": "Infarto agudo do miocardio",
+      "internacoes": 20153
+    }
+  ],
+  "columns": [
+    "cid",
+    "diagnostico",
+    "internacoes"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.3215011249994859,
+  "executed": true,
+  "kind": "answered",
+  "latency": 6.271610582945868,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12797,
+        "completion_tokens": 462,
+        "total_tokens": 13259,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 505,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 118,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 707,
+        "completion_tokens": 139,
+        "total_tokens": 846,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 6.910662125097588,
+  "system": "health-system-chatbot",
+  "id": "GT173",
+  "question": "Quais são os 10 CIDs de infarto agudo do miocárdio mais frequentes nas internações?"
+}

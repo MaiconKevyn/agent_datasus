@@ -1,0 +1,111 @@
+{
+  "id": "GT081",
+  "original": {
+    "id": "GT081",
+    "difficulty": "hard",
+    "question": "Quais são os 5 procedimentos mais realizados para cada sexo?",
+    "query": "SELECT faixa_sexo, \"NOME_PROC\", total FROM (SELECT CASE WHEN i.\"SEXO\" = 1 THEN 'Masculino' ELSE 'Feminino' END AS faixa_sexo, p.\"NOME_PROC\", COUNT(*) AS total, ROW_NUMBER() OVER (PARTITION BY i.\"SEXO\" ORDER BY COUNT(*) DESC) AS rn FROM internacao_procedimento a JOIN procedimentos p ON a.\"PROC_REA\" = p.\"PROC_REA\" JOIN internacoes i ON a.\"N_AIH\" = i.\"N_AIH\" GROUP BY i.\"SEXO\", p.\"NOME_PROC\") sub WHERE rn <= 5 ORDER BY faixa_sexo, rn;",
+    "tables": [
+      "internacao_procedimento",
+      "procedimentos",
+      "internacoes"
+    ],
+    "notes": "HARD: ROW_NUMBER() OVER (PARTITION BY SEXO) + non-obvious internacao_procedimento junction. CASE WHEN for sex labels. Top Feminino: PARTO NORMAL 3.19M; Top Masculino: TRATAMENTO DE PNEUMONIAS 1.23M.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... a JOIN procedimentos p ON a.\"PROC_REA\" = p.\"PROC_REA\" JOIN internacoes i ON a.\"N_AIH\" = i.\"N_AIH\" GROUP BY i.\"SEXO...\n                                                                       ^",
+    "seconds": 0.0007366249919869006,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais são os 5 procedimentos mais realizados para cada sexo?",
+    "sql": "SELECT sexo, procedimento, total FROM (\n  SELECT s.DESCRICAO AS sexo, p.NOME_PROC AS procedimento, COUNT(DISTINCT ip.N_AIH) AS total,\n         ROW_NUMBER() OVER (PARTITION BY s.DESCRICAO ORDER BY COUNT(DISTINCT ip.N_AIH) DESC) rn\n  FROM internacao_procedimento ip JOIN internacao i ON i.N_AIH = ip.N_AIH\n  JOIN sexo s ON i.SEXO = s.SEXO JOIN procedimentos p ON ip.PROC_REA = p.PROC_REA\n  GROUP BY 1, 2)\nWHERE rn <= 5 ORDER BY sexo, total DESC",
+    "category": "agregacao_complexa",
+    "prior_reason": "PROC_REA migrado."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais são os 5 procedimentos mais realizados para cada sexo?",
+    "sql": "WITH procedimentos_dim AS (\n  SELECT PROC_REA, NOME_PROC FROM procedimentos\n  UNION ALL\n  SELECT PROC_REA, NOME_PROC FROM procedimentos_manuais\n), contagens AS (\n  SELECT\n    CASE WHEN i.SEXO = 1 THEN 'Masculino' ELSE 'Feminino' END AS sexo,\n    ip.PROC_REA,\n    p.NOME_PROC AS procedimento,\n    COUNT(DISTINCT ip.N_AIH) AS total\n  FROM internacao_procedimento ip\n  JOIN internacao i ON i.N_AIH = ip.N_AIH\n  JOIN procedimentos_dim p ON p.PROC_REA = ip.PROC_REA\n  GROUP BY i.SEXO, ip.PROC_REA, p.NOME_PROC\n), ranqueados AS (\n  SELECT *, ROW_NUMBER() OVER (\n    PARTITION BY sexo ORDER BY total DESC, procedimento, PROC_REA\n  ) AS rn\n  FROM contagens\n)\nSELECT sexo, procedimento, total\nFROM ranqueados\nWHERE rn <= 5\nORDER BY sexo, rn;",
+    "reason": "A candidata conta AIHs distintas, evitando contar linhas repetidas de um procedimento na mesma internação, mas a junção apenas com procedimentos omite códigos presentes em procedimentos_manuais. A consulta corrigida inclui ambos os catálogos e conta cada procedimento SIGTAP por AIH. O desempate é determinístico; o código do procedimento distingue códigos que possam compartilhar nome.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Quais são os 5 procedimentos mais realizados para cada sexo?",
+      "reason": "A consulta conta cada procedimento no máximo uma vez por AIH, evitando que linhas repetidas de uma mesma internação inflem a contagem. Inclui os códigos complementares de procedimentos e particiona o ranking pelo sexo registrado. A ordenação secundária torna determinística a seleção quando há empate."
+    }
+  },
+  "status": "Corrected",
+  "question": "Quais são os 5 procedimentos mais realizados para cada sexo?",
+  "sql": "WITH procedimentos_dim AS (\n  SELECT PROC_REA, NOME_PROC FROM procedimentos\n  UNION ALL\n  SELECT PROC_REA, NOME_PROC FROM procedimentos_manuais\n), contagens AS (\n  SELECT\n    CASE WHEN i.SEXO = 1 THEN 'Masculino' ELSE 'Feminino' END AS sexo,\n    ip.PROC_REA,\n    p.NOME_PROC AS procedimento,\n    COUNT(DISTINCT ip.N_AIH) AS total\n  FROM internacao_procedimento ip\n  JOIN internacao i ON i.N_AIH = ip.N_AIH\n  JOIN procedimentos_dim p ON p.PROC_REA = ip.PROC_REA\n  GROUP BY i.SEXO, ip.PROC_REA, p.NOME_PROC\n), ranqueados AS (\n  SELECT *, ROW_NUMBER() OVER (\n    PARTITION BY sexo ORDER BY total DESC, procedimento, PROC_REA\n  ) AS rn\n  FROM contagens\n)\nSELECT sexo, procedimento, total\nFROM ranqueados\nWHERE rn <= 5\nORDER BY sexo, rn;",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "sexo",
+      "procedimento",
+      "total"
+    ],
+    "rows": [
+      [
+        "Feminino",
+        "PARTO NORMAL",
+        17712676
+      ],
+      [
+        "Feminino",
+        "PARTO CESARIANO",
+        11425181
+      ],
+      [
+        "Feminino",
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        5730851
+      ],
+      [
+        "Feminino",
+        "TRATAMENTO DE INTERCORRENCIAS CLINICAS NA GRAVIDEZ",
+        3641746
+      ],
+      [
+        "Feminino",
+        "CURETAGEM POS-ABORTAMENTO / PUERPERAL",
+        3096343
+      ],
+      [
+        "Masculino",
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        6231654
+      ],
+      [
+        "Masculino",
+        "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+        2530770
+      ],
+      [
+        "Masculino",
+        "TRATAMENTO DE OUTRAS DOENCAS BACTERIANAS",
+        2418076
+      ],
+      [
+        "Masculino",
+        "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+        2271853
+      ],
+      [
+        "Masculino",
+        "TRATAMENTO DE INSUFICIENCIA CARDIACA",
+        2091693
+      ]
+    ],
+    "truncated": false,
+    "seconds": 104.05383466696367
+  },
+  "difficulty": "hard",
+  "category": "agregacao_complexa",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta final preserva a original. O SQL conta, por sexo, internações distintas (N_AIH) associadas a cada procedimento, evitando inflar a contagem pelas linhas repetidas em internacao_procedimento; essa é uma interpretação razoável de “mais realizados”. A junção usa a chave correta e combina procedimentos com seus complementos manuais. O CASE mapeia corretamente os códigos presentes no fato (1=masculino; 3=feminino), e o ranking retorna os cinco primeiros de cada sexo, agrupando também por código do procedimento."
+  }
+}

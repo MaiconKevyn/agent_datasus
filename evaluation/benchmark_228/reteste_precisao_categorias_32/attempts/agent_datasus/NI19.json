@@ -1,0 +1,53 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 1.633.079.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (saida): 2008–2025.",
+    "Ano de saída = 2013",
+    "CID secundário informado no campo DIAG_SECUN (sem marcadores vazios) diferente do campo CID principal (código)"
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE year(i.DT_SAIDA) = ? AND CASE WHEN trim(i.DIAG_SECUN) NOT IN ('', '0', '0000') THEN trim(i.DIAG_SECUN) END <> i.DIAG_PRINC\nLIMIT 30001",
+  "params": [
+    2013
+  ],
+  "rows": [
+    [
+      1633079
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 1.2385,
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.277326749986969,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8407,
+        "input_tokens_details": {
+          "cache_write_tokens": 60,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 60
+          },
+          "cached_tokens": 8344
+        },
+        "output_tokens": 244,
+        "output_tokens_details": {
+          "reasoning_tokens": 106
+        },
+        "total_tokens": 8651
+      }
+    }
+  ],
+  "wall_seconds": 6.52250591700431,
+  "system": "agent_datasus",
+  "id": "NI19",
+  "question": "Entre as AIHs encerradas em 2013, quantas tinham diagnóstico secundário preenchido no campo DIAG_SECUN com um código diferente do diagnóstico principal? Desconsidere vazios e o marcador 0000."
+}

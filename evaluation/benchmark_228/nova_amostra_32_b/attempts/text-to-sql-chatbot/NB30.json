@@ -1,0 +1,46 @@
+{
+  "state": "answered",
+  "answer": "Municípios de Sergipe com mais enfermeiros que médicos em 2021: 22.",
+  "sql": "SELECT COUNT(*) AS municipios\nFROM socioeconomico s\nJOIN municipios m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D\nWHERE s.NU_ANO = 2021\n  AND m.SG_UF = 'SE'\n  AND s.QT_ENFERMEIROS IS NOT NULL\n  AND s.QT_MEDICOS IS NOT NULL\n  AND s.QT_ENFERMEIROS > s.QT_MEDICOS",
+  "rows": [
+    [
+      22
+    ]
+  ],
+  "columns": [
+    "municipios"
+  ],
+  "sql_seconds": 0.0028750000055879354,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.596964417025447,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12990,
+        "completion_tokens": 334,
+        "total_tokens": 13324,
+        "prompt_tokens_details": {
+          "cached_tokens": 12574,
+          "cache_write_tokens": 413,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 91,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 4.196739624952897,
+  "system": "text-to-sql-chatbot",
+  "id": "NB30",
+  "question": "No cadastro de indicadores de Sergipe, quantos municípios informaram mais enfermeiros do que médicos em 2021? Exclua comparações com dado ausente."
+}

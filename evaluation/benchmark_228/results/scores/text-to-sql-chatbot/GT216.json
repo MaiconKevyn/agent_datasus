@@ -1,0 +1,92 @@
+{
+  "id": "GT216",
+  "system": "text-to-sql-chatbot",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano",
+      "internacoes",
+      "proporcao_obitos",
+      "media_movel_simples_ate_3_anos"
+    ],
+    "row_count": 16,
+    "rows": [
+      [
+        2008,
+        711836,
+        0.042845543074528404,
+        0.042845543074528404
+      ],
+      [
+        2009,
+        728436,
+        0.044841276378432694,
+        0.04384340972648055
+      ],
+      [
+        2010,
+        723492,
+        0.04596595401193102,
+        0.04455092448829737
+      ],
+      [
+        2011,
+        710785,
+        0.04621650710130349,
+        0.04567457916388907
+      ],
+      [
+        2012,
+        723182,
+        0.04604373449560415,
+        0.04607539853627956
+      ],
+      [
+        2013,
+        737332,
+        0.04786988764898309,
+        0.04671004308196358
+      ],
+      [
+        2014,
+        764379,
+        0.04716770083950501,
+        0.04702710766136408
+      ],
+      [
+        2015,
+        759718,
+        0.04801781713741151,
+        0.047685135208633204
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa todos os anos de 2008 a 2023 e os valores da média móvel, arredondados corretamente a duas casas e expressos em porcentagem. Também identifica corretamente o ano da alta, a residência do paciente e a janela de até três anos. O SQL calcula as proporções anuais e a média móvel de três anos; seus resultados decimais equivalem aos percentuais apresentados após conversão e arredondamento. As colunas adicionais são auxiliares.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os percentuais informados correspondem aos valores da média móvel retornados pela execução, arredondados para duas casas decimais. O pico indicado é o de 2022, seguido pela queda em 2023. A descrição do recorte por residência, do ano da alta e das janelas iniciais com menos de três anos também é compatível com a consulta."
+  }
+}

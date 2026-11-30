@@ -1,0 +1,84 @@
+{
+  "state": "answerable",
+  "answer": "Foram **106.205 internações** de residentes de Manaus (AM) que começaram em 2011, independentemente do local de atendimento.",
+  "sql": "SELECT COUNT(*) AS total_internacoes FROM internacao AS i JOIN municipios AS m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D WHERE m.NO_MUNICIPIO ILIKE 'Manaus' AND m.SG_UF = 'AM' AND i.DT_INTER >= DATE '2011-01-01' AND i.DT_INTER < DATE '2012-01-01';",
+  "rows": [
+    {
+      "total_internacoes": 106205
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.13841867446899414,
+  "executed": true,
+  "kind": "answered",
+  "latency": 10.622966125025414,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8676,
+        "completion_tokens": 190,
+        "total_tokens": 8866,
+        "prompt_tokens_details": {
+          "cached_tokens": 8673,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8952,
+        "completion_tokens": 475,
+        "total_tokens": 9427,
+        "prompt_tokens_details": {
+          "cached_tokens": 8949,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 285,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 216,
+        "completion_tokens": 34,
+        "total_tokens": 250,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 12.143674249993637,
+  "system": "agent-txt2sql-langgraph",
+  "id": "NI13",
+  "question": "Quantas internações de residentes de Manaus (AM) começaram em 2011, independentemente do local de atendimento?"
+}

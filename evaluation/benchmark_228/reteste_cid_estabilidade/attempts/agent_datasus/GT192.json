@@ -1,0 +1,79 @@
+{
+  "state": "respondido",
+  "answer": "Vínculo previdenciário informado no dicionário: Aposentado — Internações (AIHs): 487, Percentual do total de AIHs no recorte (%): 2,20.\nVínculo previdenciário informado no dicionário: Autônomo — Internações (AIHs): 15.839, Percentual do total de AIHs no recorte (%): 71,45.\nVínculo previdenciário informado no dicionário: Desempregado — Internações (AIHs): 552, Percentual do total de AIHs no recorte (%): 2,49.\nVínculo previdenciário informado no dicionário: Empregado — Internações (AIHs): 2.017, Percentual do total de AIHs no recorte (%): 9,10.\nVínculo previdenciário informado no dicionário: Empregador — Internações (AIHs): 131, Percentual do total de AIHs no recorte (%): 0,59.\nVínculo previdenciário informado no dicionário: Não segurado — Internações (AIHs): 3.142, Percentual do total de AIHs no recorte (%): 14,17.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Vínculo previdenciário informado no dicionário com informação"
+  ],
+  "sql": "SELECT vp.DESCRICAO AS vinculo_previdenciario, count(*) AS aihs, 100.0 * count(*) / nullif(sum(count(*)) over (), 0) AS percentual_aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN vincprev vp ON vp.VINCPREV = i.VINCPREV\nWHERE vp.DESCRICAO IS NOT NULL\nGROUP BY 1\nORDER BY vinculo_previdenciario ASC NULLS LAST\nLIMIT 51",
+  "params": [],
+  "rows": [
+    [
+      "Aposentado",
+      487,
+      2.1968603392277157
+    ],
+    [
+      "Autônomo",
+      15839,
+      71.44983760375315
+    ],
+    [
+      "Desempregado",
+      552,
+      2.490075784915193
+    ],
+    [
+      "Empregado",
+      2017,
+      9.098700830025262
+    ],
+    [
+      "Empregador",
+      131,
+      0.5909418982316853
+    ],
+    [
+      "Não segurado",
+      3142,
+      14.173583543846986
+    ]
+  ],
+  "columns": [
+    "vinculo_previdenciario",
+    "aihs",
+    "percentual_aihs"
+  ],
+  "sql_seconds": 0.13078,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.2599578329827636,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5013,
+        "input_tokens_details": {
+          "cache_write_tokens": 28,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 28
+          },
+          "cached_tokens": 4982
+        },
+        "output_tokens": 119,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 5132
+      }
+    }
+  ],
+  "wall_seconds": 4.0255441250046715,
+  "system": "agent_datasus",
+  "id": "GT192",
+  "question": "Qual a distribuição das internações por vínculo previdenciário informado?"
+}

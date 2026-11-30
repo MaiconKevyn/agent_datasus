@@ -1,0 +1,22 @@
+{
+  "state": "answered",
+  "answer": "Municípios de residência do Paraná com internações iniciadas em março de 2017 dentro e fora do estado: 112. Interpreto “em março de 2017” pela data de início da internação (DT_INTER), como indicado na pergunta. “Municípios de residência do Paraná” significa municípios de residência cuja UF é PR; contam-se municípios com internações nos dois tipos de local de atendimento, sem vincular as internações à mesma pessoa.",
+  "context": [
+    "Interpreto “em março de 2017” pela data de início da internação (DT_INTER), como indicado na pergunta.",
+    "“Municípios de residência do Paraná” significa municípios de residência cuja UF é PR; contam-se municípios com internações nos dois tipos de local de atendimento, sem vincular as internações à mesma pessoa."
+  ],
+  "sql": "WITH por_municipio AS (\n    SELECT i.MUNIC_RES,\n           COUNT(*) FILTER (WHERE uf_atendimento = 'PR') AS no_parana,\n           COUNT(*) FILTER (WHERE uf_atendimento IS NOT NULL AND uf_atendimento <> 'PR') AS fora_do_parana\n    FROM internacao i\n    JOIN municipios mr\n      ON i.MUNIC_RES = mr.CO_MUNICIPIO_6D\n     AND mr.SG_UF = 'PR'\n    JOIN hospital h\n      ON i.CNES = h.CNES\n    LEFT JOIN municipios ma\n      ON h.MUNIC_MOV = ma.CO_MUNICIPIO_6D\n    CROSS JOIN LATERAL (\n        SELECT COALESCE(\n            ma.SG_UF,\n            CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 'DF' END\n        ) AS uf_atendimento\n    ) local_atendimento\n    WHERE year(i.DT_INTER) = 2017\n      AND month(i.DT_INTER) = 3\n    GROUP BY i.MUNIC_RES\n)\nSELECT COUNT(*) AS municipios\nFROM por_municipio\nWHERE no_parana > 0\n  AND fora_do_parana > 0;",
+  "rows": [
+    [
+      112
+    ]
+  ],
+  "columns": [
+    "municipios"
+  ],
+  "truncated": false,
+  "error": null,
+  "id": "V31",
+  "pergunta": "Em março de 2017, em quantos municípios de residência do Paraná houve pacientes com internações iniciadas tanto em hospitais do próprio Paraná quanto em hospitais de outro estado? Conte municípios, sem exigir que seja a mesma pessoa.",
+  "segundos": 8.81705687509384
+}

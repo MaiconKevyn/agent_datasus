@@ -1,0 +1,66 @@
+{
+  "state": "answered",
+  "answer": "Nenhuma AIH com alta em 2019 registrou uso de UTI e valor de UTI igual a zero na mesma internação.",
+  "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao\nWHERE year(DT_SAIDA) = 2019\n  AND MARCA_UTI > 0\n  AND VAL_UTI = 0",
+  "rows": [
+    {
+      "internacoes": 0
+    }
+  ],
+  "columns": [
+    "internacoes"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.18252287502400577,
+  "executed": true,
+  "kind": "answered",
+  "latency": 8.322383041959256,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12330,
+        "completion_tokens": 207,
+        "total_tokens": 12537,
+        "prompt_tokens_details": {
+          "cached_tokens": 12327,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 56,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 449,
+        "completion_tokens": 32,
+        "total_tokens": 481,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 9.008635875070468,
+  "system": "health-system-chatbot",
+  "id": "NI11",
+  "question": "Das AIHs com alta em 2019, quantas registraram uso de UTI e valor de UTI igual a zero na mesma internação?"
+}

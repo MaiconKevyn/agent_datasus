@@ -1,0 +1,57 @@
+{
+  "id": "GT141",
+  "original": {
+    "id": "GT141",
+    "difficulty": "easy",
+    "question": "Quantas internacoes por diabetes foram registradas?",
+    "query": "SELECT COUNT(*) AS total_diabetes FROM internacoes WHERE \"DIAG_PRINC\" LIKE 'E10%' OR \"DIAG_PRINC\" LIKE 'E11%' OR \"DIAG_PRINC\" LIKE 'E12%' OR \"DIAG_PRINC\" LIKE 'E13%' OR \"DIAG_PRINC\" LIKE 'E14%';",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Tema: doencas especificas. Metrica: count. Denominador/escopo: internacoes com CID E10-E14. Usa CID E10-E14 para diabetes mellitus como diagnostico principal.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT COUNT(*) AS total_diabetes FROM internacoes WHERE \"DIAG_PRINC\" LIKE 'E10%' OR \"DIAG_PRINC...\n                                               ^",
+    "seconds": 0.0005808750283904374,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantas internacoes por diabetes foram registradas?",
+    "sql": "SELECT COUNT(*) AS total_diabetes FROM internacao WHERE \"DIAG_PRINC\" LIKE 'E10%' OR \"DIAG_PRINC\" LIKE 'E11%' OR \"DIAG_PRINC\" LIKE 'E12%' OR \"DIAG_PRINC\" LIKE 'E13%' OR \"DIAG_PRINC\" LIKE 'E14%'",
+    "category": "filtro",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quantas internações encerradas pelo SUS tiveram diabetes mellitus (CID-10 E10 a E14) como diagnóstico principal?",
+    "sql": "SELECT COUNT(*) AS total_diabetes FROM internacao WHERE DIAG_PRINC LIKE 'E10%' OR DIAG_PRINC LIKE 'E11%' OR DIAG_PRINC LIKE 'E12%' OR DIAG_PRINC LIKE 'E13%' OR DIAG_PRINC LIKE 'E14%';",
+    "reason": "A consulta candidata filtra corretamente os códigos E10–E14 no diagnóstico principal e conta linhas de `internacao`, cada uma correspondente a uma AIH. Ajustei o texto para explicitar que se trata de internações do SUS registradas na base e que diabetes deve ser o diagnóstico principal; a consulta usa o nome real da tabela e mantém o construto pretendido.",
+    "second_review": {
+      "status": "Corrected",
+      "question": "Quantas internações encerradas pelo SUS tiveram diabetes mellitus (CID-10 E10 a E14) como diagnóstico principal?",
+      "sql": "SELECT COUNT(*) AS total_diabetes FROM internacao WHERE DIAG_PRINC LIKE 'E1%' AND DIAG_PRINC >= 'E10' AND DIAG_PRINC < 'E15';",
+      "reason": "O texto candidato preserva a intenção original: contar internações cujo diagnóstico principal está nos grupos CID-10 E10–E14. A SQL candidata também implementa esse filtro corretamente; porém, não é necessário substituí-la. Como o campo DIAG_PRINC não é nulo e cada linha representa uma AIH, COUNT(*) conta as internações. O status Corrected é inadequado aqui: a consulta candidata está correta e a saída deve ser Valid."
+    }
+  },
+  "status": "Unverifiable",
+  "question": "Quantas internações encerradas pelo SUS tiveram diabetes mellitus (CID-10 E10 a E14) como diagnóstico principal?",
+  "sql": "SELECT COUNT(*) AS total_diabetes FROM internacao WHERE DIAG_PRINC LIKE 'E10%' OR DIAG_PRINC LIKE 'E11%' OR DIAG_PRINC LIKE 'E12%' OR DIAG_PRINC LIKE 'E13%' OR DIAG_PRINC LIKE 'E14%';",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "total_diabetes"
+    ],
+    "rows": [
+      [
+        2474872
+      ]
+    ],
+    "truncated": false,
+    "seconds": 1.6574933750089258
+  },
+  "difficulty": "easy",
+  "category": "filtro"
+}

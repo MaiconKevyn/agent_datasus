@@ -1,0 +1,101 @@
+{
+  "id": "GT210",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "capitulo_cid",
+      "procedimento",
+      "codigo_proc",
+      "vinculos",
+      "_base"
+    ],
+    "row_count": 23,
+    "rows": [
+      [
+        "I. Algumas doenças infecciosas e parasitárias",
+        "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+        "0303010061",
+        4731121,
+        4731121
+      ],
+      [
+        "II. Neoplasias [tumores]",
+        "TRATAMENTO CLINICO DE PACIENTE ONCOLOGICO",
+        "0304100021",
+        2092421,
+        2092421
+      ],
+      [
+        "III. Doenças do sangue e dos órgãos hematopoéticos",
+        "TRATAMENTO DE ANEMIA APLASTICA E OUTRAS ANEMIAS",
+        "0303020032",
+        539512,
+        539512
+      ],
+      [
+        "IV. Doenças endócrinas, nutricionais e metabólicas",
+        "TRATAMENTO DE DIABETES MELLITUS",
+        "0303030038",
+        1807168,
+        1807168
+      ],
+      [
+        "IX. Doenças do aparelho circulatório",
+        "TRATAMENTO DE INSUFICIENCIA CARDIACA",
+        "0303060212",
+        4019464,
+        4019464
+      ],
+      [
+        "V. Transtornos mentais e comportamentais",
+        "TRATAMENTO EM PSIQUIATRIA (POR DIA)",
+        "0303170093",
+        4281276,
+        4281276
+      ],
+      [
+        "VI. Doenças do sistema nervoso",
+        "TRATAMENTO DE CRISES EPILETICAS NAO CONTROLADAS",
+        "0303040165",
+        765412,
+        765412
+      ],
+      [
+        "VII. Doenças do olho e anexos",
+        "FACOEMULSIFICACAO C/ IMPLANTE DE LENTE INTRA-OCULAR DOBRAVEL",
+        "0405050372",
+        622245,
+        622245
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "escopo",
+  "reason": "A resposta lista os procedimentos líderes exibidos na execução e seus valores correspondem a esses resultados. Porém, inclui uma categoria «Sem informação» que não consta no resultado esperado e há divergências em contagens: capítulo II, 2.092.421 em vez de 2.092.425; XIV, 2.541.301 em vez de 2.541.318; e XXII, 1.262 em vez de 1.413. O SQL efetivo não incorpora as tabelas manuais de CID e procedimentos usadas pela referência, portanto não cobre o mesmo escopo.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": false,
+    "reason": "Os capítulos, procedimentos, códigos e contagens listados para os capítulos identificados correspondem às linhas retornadas pela execução, que conta vínculos AIH–procedimento. Porém, a linha cujo capítulo CID veio como NULL foi rotulada como “Sem informação”. A execução não sustenta esse rótulo: um NULL no capítulo após a junção com `cid` pode indicar um código sem correspondência nessa dimensão, e não necessariamente ausência de informação. O catálogo informa que há diagnósticos fora de `cid` cobertos por `cid_manuais`, mas a consulta não fez essa junção."
+  }
+}

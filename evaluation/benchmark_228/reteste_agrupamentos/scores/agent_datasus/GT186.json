@@ -1,0 +1,101 @@
+{
+  "id": "GT186",
+  "system": "agent_datasus",
+  "category": "hospital",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "hospital",
+      "cnes",
+      "obitos",
+      "_base",
+      "_validos_obitos"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "HOSPITAL DA RESTAURACAO",
+        "0000655",
+        59978,
+        588204,
+        588204
+      ],
+      [
+        "HOSPITAL DE BASE DE SAO JOSE DO RIO PRETO",
+        "2077396",
+        42062,
+        689236,
+        689236
+      ],
+      [
+        "INSTITUTO DO CANCER DO ESTADO DE SAO PAULO",
+        "6123740",
+        39888,
+        334405,
+        334405
+      ],
+      [
+        "HGNI HOSPITAL GERAL DE NOVA IGUACU",
+        "2798662",
+        38185,
+        372315,
+        372315
+      ],
+      [
+        "HOSPITAL NOSSA SENHORA DA CONCEICAO",
+        "2237571",
+        38183,
+        667163,
+        667163
+      ],
+      [
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        "2078015",
+        37063,
+        871017,
+        871017
+      ],
+      [
+        "SANTA CASA DE BELO HORIZONTE",
+        "0027014",
+        36918,
+        730711,
+        730711
+      ],
+      [
+        "HOSP STA MARCELINA SAO PAULO",
+        "2077477",
+        36647,
+        496527,
+        496527
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente os nomes e números de óbitos dos cinco primeiros hospitais, mas não apresenta os outros cinco solicitados; dizer que estão nos detalhes da consulta não substitui listar os itens. O SQL calcula o ranking de mortes por hospital, e as dez linhas retornadas correspondem às entidades e aos valores esperados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os cinco hospitais e suas contagens de AIHs com óbito correspondem às linhas da execução. A afirmação de que os demais grupos estão nos detalhes é compatível com a consulta, que retornou dez linhas."
+  }
+}

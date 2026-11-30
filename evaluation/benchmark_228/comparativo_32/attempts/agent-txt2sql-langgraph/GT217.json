@@ -1,0 +1,59 @@
+{
+  "state": "technical_error",
+  "answer": "Nao foi possivel executar a consulta SQL: (_duckdb.CatalogException) Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...a_geral AS ( SELECT AVG(VAL_TOT) AS custo_medio_geral FROM internacoes ), capitulos AS ( SELECT c.DS_CAPITULO AS capit...\n                                                                      ^\n[SQL: EXPLAIN WITH media_geral AS ( SELECT AVG(VAL_TOT) AS custo_medio_geral FROM internacoes ), capitulos AS ( SELECT c.DS_CAPITULO AS capitulo_cid10, COUNT(*) AS total_internacoes, AVG(i.VAL_TOT) AS custo_medio_por_internacao FROM internacoes AS i JOIN cid AS c ON i.DIAG_PRINC = c.CID GROUP BY c.DS_CAPITULO ) SELECT capitulo_cid10, total_internacoes, custo_medio_por_internacao FROM capitulos CROSS JOIN media_geral WHERE total_internacoes > 100000 AND custo_medio_por_internacao > custo_medio_geral ORDER BY custo_medio_por_internacao DESC;]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+  "sql": "WITH media_geral AS ( SELECT AVG(VAL_TOT) AS custo_medio_geral FROM internacoes ), capitulos AS ( SELECT c.DS_CAPITULO AS capitulo_cid10, COUNT(*) AS total_internacoes, AVG(i.VAL_TOT) AS custo_medio_por_internacao FROM internacoes AS i JOIN cid AS c ON i.DIAG_PRINC = c.CID GROUP BY c.DS_CAPITULO ) SELECT capitulo_cid10, total_internacoes, custo_medio_por_internacao FROM capitulos CROSS JOIN media_geral WHERE total_internacoes > 100000 AND custo_medio_por_internacao > custo_medio_geral ORDER BY custo_medio_por_internacao DESC;",
+  "rows": [],
+  "error": "(_duckdb.CatalogException) Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...a_geral AS ( SELECT AVG(VAL_TOT) AS custo_medio_geral FROM internacoes ), capitulos AS ( SELECT c.DS_CAPITULO AS capit...\n                                                                      ^\n[SQL: EXPLAIN WITH media_geral AS ( SELECT AVG(VAL_TOT) AS custo_medio_geral FROM internacoes ), capitulos AS ( SELECT c.DS_CAPITULO AS capitulo_cid10, COUNT(*) AS total_internacoes, AVG(i.VAL_TOT) AS custo_medio_por_internacao FROM internacoes AS i JOIN cid AS c ON i.DIAG_PRINC = c.CID GROUP BY c.DS_CAPITULO ) SELECT capitulo_cid10, total_internacoes, custo_medio_por_internacao FROM capitulos CROSS JOIN media_geral WHERE total_internacoes > 100000 AND custo_medio_por_internacao > custo_medio_geral ORDER BY custo_medio_por_internacao DESC;]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+  "sql_seconds": 0.0025680065155029297,
+  "executed": false,
+  "kind": "error",
+  "latency": 8.134048457955942,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8678,
+        "completion_tokens": 458,
+        "total_tokens": 9136,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 33,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 145,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 9107,
+        "completion_tokens": 429,
+        "total_tokens": 9536,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 462,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 143,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 9.022600875003263,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT217",
+  "question": "Quais capítulos da CID-10 têm custo médio por internação acima da média geral e mais de 100.000 internações?"
+}

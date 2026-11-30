@@ -1,0 +1,151 @@
+{
+  "state": "answerable",
+  "answer": "A taxa de mortalidade foi maior nas internações de urgência em todas as faixas etárias:\n\n| Faixa etária | Eletivas | Urgência |\n|---|---:|---:|\n| Menores de 18 | 0,55% | 1,28% |\n| 18–39 | 0,42% | 0,95% |\n| 40–59 | 1,19% | 5,67% |\n| 60–79 | 2,97% | 11,49% |\n| 80 ou mais | 7,92% | 19,33% |\n\nAs taxas aumentam com a idade nos dois tipos de internação, e a diferença entre urgência e eletiva é mais acentuada a partir dos 40 anos.",
+  "sql": "SELECT CASE WHEN i.IDADE < 18 THEN 'Menores de 18' WHEN i.IDADE BETWEEN 18 AND 39 THEN '18-39' WHEN i.IDADE BETWEEN 40 AND 59 THEN '40-59' WHEN i.IDADE BETWEEN 60 AND 79 THEN '60-79' ELSE '80 ou mais' END AS faixa_etaria, ci.DESCRICAO AS caracter_internacao, COUNT(*) AS total_internacoes, COUNT(*) FILTER (WHERE i.MORTE = TRUE) AS obitos, COUNT(*) FILTER (WHERE i.MORTE = TRUE)::DOUBLE / COUNT(*) AS taxa_mortalidade FROM internacao i JOIN car_int ci ON i.CAR_INT = ci.CAR_INT WHERE i.CAR_INT IN (1, 2) GROUP BY faixa_etaria, ci.DESCRICAO ORDER BY CASE faixa_etaria WHEN 'Menores de 18' THEN 1 WHEN '18-39' THEN 2 WHEN '40-59' THEN 3 WHEN '60-79' THEN 4 WHEN '80 ou mais' THEN 5 END, ci.DESCRICAO;",
+  "rows": [
+    {
+      "faixa_etaria": "Menores de 18",
+      "caracter_internacao": "Eletivo",
+      "total_internacoes": 6253221,
+      "obitos": 34183,
+      "taxa_mortalidade": 0.00546646280372947
+    },
+    {
+      "faixa_etaria": "Menores de 18",
+      "caracter_internacao": "Urgência",
+      "total_internacoes": 33085473,
+      "obitos": 423080,
+      "taxa_mortalidade": 0.012787485311151514
+    },
+    {
+      "faixa_etaria": "18-39",
+      "caracter_internacao": "Eletivo",
+      "total_internacoes": 11762067,
+      "obitos": 49312,
+      "taxa_mortalidade": 0.004192460389827741
+    },
+    {
+      "faixa_etaria": "18-39",
+      "caracter_internacao": "Urgência",
+      "total_internacoes": 60450294,
+      "obitos": 572250,
+      "taxa_mortalidade": 0.009466455200366767
+    },
+    {
+      "faixa_etaria": "40-59",
+      "caracter_internacao": "Eletivo",
+      "total_internacoes": 14132750,
+      "obitos": 168681,
+      "taxa_mortalidade": 0.011935469034688931
+    },
+    {
+      "faixa_etaria": "40-59",
+      "caracter_internacao": "Urgência",
+      "total_internacoes": 30291208,
+      "obitos": 1718215,
+      "taxa_mortalidade": 0.05672322477201966
+    },
+    {
+      "faixa_etaria": "60-79",
+      "caracter_internacao": "Eletivo",
+      "total_internacoes": 10474315,
+      "obitos": 311411,
+      "taxa_mortalidade": 0.029730917964563792
+    },
+    {
+      "faixa_etaria": "60-79",
+      "caracter_internacao": "Urgência",
+      "total_internacoes": 30963315,
+      "obitos": 3558360,
+      "taxa_mortalidade": 0.11492180343093109
+    },
+    {
+      "faixa_etaria": "80 ou mais",
+      "caracter_internacao": "Eletivo",
+      "total_internacoes": 1532780,
+      "obitos": 121453,
+      "taxa_mortalidade": 0.0792370725087749
+    },
+    {
+      "faixa_etaria": "80 ou mais",
+      "caracter_internacao": "Urgência",
+      "total_internacoes": 10950746,
+      "obitos": 2117099,
+      "taxa_mortalidade": 0.1933292033255086
+    }
+  ],
+  "error": null,
+  "sql_seconds": 1.6358482837677002,
+  "executed": true,
+  "kind": "answered",
+  "latency": 9.64006754203001,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8697,
+        "completion_tokens": 403,
+        "total_tokens": 9100,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 52,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 9276,
+        "completion_tokens": 476,
+        "total_tokens": 9752,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 631,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 146,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 991,
+        "completion_tokens": 173,
+        "total_tokens": 1164,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 10.652192124980502,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT213",
+  "question": "Como a taxa de mortalidade compara internações de urgência e eletivas por faixa etária (menores de 18, 18-39, 40-59, 60-79, 80 ou mais)?"
+}

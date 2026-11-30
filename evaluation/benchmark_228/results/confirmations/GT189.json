@@ -1,0 +1,188 @@
+{
+  "id": "GT189",
+  "original": {
+    "id": "GT189",
+    "difficulty": "medium",
+    "question": "Qual a media de medicos por mil habitantes por UF em 2021?",
+    "query": "SELECT m.\"SG_UF\" AS uf, ROUND(AVG(s.\"VL_MEDICOS_1000\"), 2) AS media_medicos_1000 FROM socioeconomico s JOIN municipios m ON s.\"CO_MUNICIPIO_6D\" = m.\"CO_MUNICIPIO_6D\" WHERE s.\"NU_ANO\" = 2021 AND s.\"VL_MEDICOS_1000\" IS NOT NULL AND regexp_full_match(m.\"SG_UF\", '^[A-Z]{2}$') GROUP BY m.\"SG_UF\" ORDER BY media_medicos_1000 DESC;",
+    "tables": [
+      "socioeconomico",
+      "municipios"
+    ],
+    "notes": "Tema: socioeconomico. Metrica: avg_indicator. Denominador/escopo: municipios com indicador em 2021. Media municipal de VL_MEDICOS_1000 por UF em 2021; filtra UFs validas de duas letras.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": true,
+    "columns": [
+      "uf",
+      "media_medicos_1000"
+    ],
+    "rows": [
+      [
+        "DF",
+        3.92
+      ],
+      [
+        "RJ",
+        3.54
+      ],
+      [
+        "SP",
+        2.96
+      ],
+      [
+        "SC",
+        2.66
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.0036400420358404517
+  },
+  "candidate": {
+    "question": "Qual a media de medicos por mil habitantes por UF em 2021?",
+    "sql": "SELECT m.SG_UF AS uf, ROUND(1000.0 * SUM(s.QT_MEDICOS) / SUM(s.QT_POPULACAO), 4) AS medicos_por_mil\nFROM socioeconomico s JOIN municipios m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D\nWHERE s.NU_ANO = 2021 GROUP BY 1 ORDER BY 1",
+    "category": "socioeconomico",
+    "prior_reason": "socioeconomico tem médicos e população. 'Média por UF' aceita razão de somas ou média simples das taxas municipais."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual a média municipal de médicos por mil habitantes, por UF, em 2021?",
+    "sql": "SELECT m.\"SG_UF\" AS uf, ROUND(AVG(s.\"VL_MEDICOS_1000\"), 2) AS media_medicos_1000 FROM socioeconomico s JOIN municipios m ON s.\"CO_MUNICIPIO_6D\" = m.\"CO_MUNICIPIO_6D\" WHERE s.\"NU_ANO\" = 2021 AND s.\"VL_MEDICOS_1000\" IS NOT NULL AND regexp_full_match(m.\"SG_UF\", '^[A-Z]{2}$') GROUP BY m.\"SG_UF\" ORDER BY media_medicos_1000 DESC;",
+    "reason": "A consulta candidata calcula uma razão entre os totais de médicos e população, ponderando os municípios pelo tamanho populacional. Isso não corresponde à média municipal de VL_MEDICOS_1000 solicitada na intenção original. A consulta substituta calcula a média simples das taxas municipais não nulas em 2021, agrupadas por UF.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Qual a média municipal de médicos por mil habitantes, por UF, em 2021?",
+      "reason": "A redação preserva a intenção de calcular a média municipal do indicador VL_MEDICOS_1000 por UF em 2021. A junção usa o código municipal correto, e a consulta restringe o ano e exclui valores nulos do indicador."
+    }
+  },
+  "status": "Corrected",
+  "question": "Qual a média municipal de médicos por mil habitantes, por UF, em 2021?",
+  "sql": "SELECT m.\"SG_UF\" AS uf, ROUND(AVG(s.\"VL_MEDICOS_1000\"), 2) AS media_medicos_1000 FROM socioeconomico s JOIN municipios m ON s.\"CO_MUNICIPIO_6D\" = m.\"CO_MUNICIPIO_6D\" WHERE s.\"NU_ANO\" = 2021 AND s.\"VL_MEDICOS_1000\" IS NOT NULL AND regexp_full_match(m.\"SG_UF\", '^[A-Z]{2}$') GROUP BY m.\"SG_UF\" ORDER BY media_medicos_1000 DESC;",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "uf",
+      "media_medicos_1000"
+    ],
+    "rows": [
+      [
+        "DF",
+        3.92
+      ],
+      [
+        "RJ",
+        3.54
+      ],
+      [
+        "SP",
+        2.96
+      ],
+      [
+        "SC",
+        2.66
+      ],
+      [
+        "RS",
+        2.61
+      ],
+      [
+        "ES",
+        2.56
+      ],
+      [
+        "MG",
+        2.06
+      ],
+      [
+        "PR",
+        2.01
+      ],
+      [
+        "GO",
+        1.83
+      ],
+      [
+        "MS",
+        1.8
+      ],
+      [
+        "AL",
+        1.57
+      ],
+      [
+        "RN",
+        1.56
+      ],
+      [
+        "RO",
+        1.39
+      ],
+      [
+        "MT",
+        1.38
+      ],
+      [
+        "PE",
+        1.37
+      ],
+      [
+        "PB",
+        1.37
+      ],
+      [
+        "BA",
+        1.35
+      ],
+      [
+        "CE",
+        1.32
+      ],
+      [
+        "SE",
+        1.25
+      ],
+      [
+        "TO",
+        0.99
+      ],
+      [
+        "RR",
+        0.88
+      ],
+      [
+        "MA",
+        0.85
+      ],
+      [
+        "PI",
+        0.84
+      ],
+      [
+        "AC",
+        0.82
+      ],
+      [
+        "PA",
+        0.8
+      ],
+      [
+        "AP",
+        0.8
+      ],
+      [
+        "AM",
+        0.77
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.0020957079832442105
+  },
+  "difficulty": "medium",
+  "category": "socioeconomico",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta final esclarece razoavelmente a intenção da original: calcular a média municipal do indicador de médicos por mil habitantes, agregada por UF, em 2021. O SQL usa VL_MEDICOS_1000 no nível município-ano, filtra NU_ANO = 2021 e calcula AVG por UF; só junta dimensões pelas chaves municipais e não introduz duplicação, pois socioeconomico tem uma linha por município e ano e municipios tem uma linha por município. O ano de 2021 está disponível e não há filtro de cobertura ou denominador conflitante: a métrica já é a taxa municipal armazenada. O filtro de sigla válida não altera o escopo esperado, e os 27 resultados são compatíveis com as 27 UFs."
+  }
+}

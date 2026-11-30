@@ -1,0 +1,120 @@
+{
+  "id": "GT194",
+  "original": {
+    "id": "GT194",
+    "difficulty": "medium",
+    "question": "Qual a evolucao anual das internacoes com gestacao de risco registrada?",
+    "query": "SELECT EXTRACT(YEAR FROM \"DT_INTER\") AS ano, COUNT(*) AS internacoes_gestacao_risco FROM internacoes WHERE \"GESTRISCO\" = true AND \"DT_INTER\" IS NOT NULL GROUP BY ano ORDER BY ano;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Tema: saude materno-infantil. Metrica: time_series. Denominador/escopo: internacoes com GESTRISCO=true. Conta GESTRISCO=true por ano.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...NTER\") AS ano, COUNT(*) AS internacoes_gestacao_risco FROM internacoes WHERE \"GESTRISCO\" = true AND \"DT_INTER\" IS NOT...\n                                                                      ^",
+    "seconds": 0.0005772080039605498,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual a evolucao anual das internacoes com gestacao de risco registrada?",
+    "sql": "SELECT EXTRACT(YEAR FROM \"DT_INTER\") AS ano, COUNT(*) AS internacoes_gestacao_risco FROM internacao WHERE \"GESTRISCO\" = true AND \"DT_INTER\" IS NOT NULL GROUP BY ano ORDER BY ano;",
+    "category": "irrespondivel",
+    "prior_reason": "Continua irrespondível: GESTRISCO é TRUE em 99,7% das linhas, inclusive em homens."
+  },
+  "review": {
+    "status": "Invalid",
+    "question": null,
+    "reason": "GESTRISCO não mede gestação de risco: está marcado como TRUE em 99,70% das internações, inclusive em grande número de internações masculinas. Portanto, a série calculada não representa o construto solicitado e não há um campo substituto verificável no catálogo. Excluir."
+  },
+  "status": "Invalid",
+  "question": "Qual a evolucao anual das internacoes com gestacao de risco registrada?",
+  "sql": "SELECT EXTRACT(YEAR FROM \"DT_INTER\") AS ano, COUNT(*) AS internacoes_gestacao_risco FROM internacao WHERE \"GESTRISCO\" = true AND \"DT_INTER\" IS NOT NULL GROUP BY ano ORDER BY ano;",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "ano",
+      "internacoes_gestacao_risco"
+    ],
+    "rows": [
+      [
+        2008,
+        10540704
+      ],
+      [
+        2009,
+        11102114
+      ],
+      [
+        2010,
+        11335318
+      ],
+      [
+        2011,
+        11254144
+      ],
+      [
+        2012,
+        11090521
+      ],
+      [
+        2013,
+        11168432
+      ],
+      [
+        2014,
+        11342148
+      ],
+      [
+        2015,
+        11313960
+      ],
+      [
+        2016,
+        11245910
+      ],
+      [
+        2017,
+        11511686
+      ],
+      [
+        2018,
+        11845554
+      ],
+      [
+        2019,
+        12171727
+      ],
+      [
+        2020,
+        10518636
+      ],
+      [
+        2021,
+        11551800
+      ],
+      [
+        2022,
+        12345006
+      ],
+      [
+        2023,
+        13193702
+      ],
+      [
+        2024,
+        13981511
+      ],
+      [
+        2025,
+        13675406
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.41935662500327453
+  },
+  "difficulty": "medium",
+  "category": "irrespondivel"
+}

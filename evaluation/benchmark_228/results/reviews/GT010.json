@@ -1,0 +1,50 @@
+{
+  "id": "GT010",
+  "original": {
+    "id": "GT010",
+    "difficulty": "easy",
+    "question": "Quantos casos obstétricos foram registrados?",
+    "query": "SELECT COUNT(*) AS total_obstetricos FROM internacoes WHERE \"ESPEC\" = 2;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "CRITICAL: obstetricos table was absorbed into internacoes. ESPEC = 2 identifies obstetric cases. Result: ~2.89M records",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT COUNT(*) AS total_obstetricos FROM internacoes WHERE \"ESPEC\" = 2;\n                                                  ^",
+    "seconds": 0.0015917500131763518,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantos casos obstétricos foram registrados?",
+    "sql": "SELECT COUNT(*) AS total_obstetricos FROM internacao WHERE \"ESPEC\" = 2",
+    "category": "filtro",
+    "prior_reason": "'Obstétrico' aceita leito obstétrico (ESPEC 2) ou capítulo O da CID."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quantas internações em leitos obstétricos foram registradas?",
+    "reason": "ESPEC = 2 identifica leito obstétrico, conforme o catálogo. A consulta candidata está correta: conta as linhas de internacao, cada uma correspondente a uma AIH. A redação foi especificada para distinguir esse critério de outras interpretações, como internações com diagnóstico do capítulo O da CID."
+  },
+  "status": "Corrected",
+  "question": "Quantas internações em leitos obstétricos foram registradas?",
+  "sql": "SELECT COUNT(*) AS total_obstetricos FROM internacao WHERE \"ESPEC\" = 2",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "total_obstetricos"
+    ],
+    "rows": [
+      [
+        37822440
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.1515027079731226
+  },
+  "difficulty": "easy",
+  "category": "filtro"
+}

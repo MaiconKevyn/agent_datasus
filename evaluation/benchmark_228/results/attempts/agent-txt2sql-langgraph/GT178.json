@@ -1,0 +1,59 @@
+{
+  "state": "technical_error",
+  "answer": "Nao foi possivel executar a consulta SQL: (_duckdb.CatalogException) Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... r.DESCRICAO AS raca_cor, COUNT(*) AS total_internacoes FROM main.internacoes AS i JOIN main.raca_cor AS r ON i.RACA_COR...\n                                                                        ^\n[SQL: EXPLAIN WITH internacoes_por_raca AS ( SELECT r.DESCRICAO AS raca_cor, COUNT(*) AS total_internacoes FROM main.internacoes AS i JOIN main.raca_cor AS r ON i.RACA_COR = r.RACA_COR GROUP BY r.DESCRICAO ) SELECT raca_cor, total_internacoes, 100.0 * total_internacoes / SUM(total_internacoes) OVER () AS percentual FROM internacoes_por_raca ORDER BY total_internacoes DESC;]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+  "sql": "WITH internacoes_por_raca AS ( SELECT r.DESCRICAO AS raca_cor, COUNT(*) AS total_internacoes FROM main.internacoes AS i JOIN main.raca_cor AS r ON i.RACA_COR = r.RACA_COR GROUP BY r.DESCRICAO ) SELECT raca_cor, total_internacoes, 100.0 * total_internacoes / SUM(total_internacoes) OVER () AS percentual FROM internacoes_por_raca ORDER BY total_internacoes DESC;",
+  "rows": [],
+  "error": "(_duckdb.CatalogException) Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... r.DESCRICAO AS raca_cor, COUNT(*) AS total_internacoes FROM main.internacoes AS i JOIN main.raca_cor AS r ON i.RACA_COR...\n                                                                        ^\n[SQL: EXPLAIN WITH internacoes_por_raca AS ( SELECT r.DESCRICAO AS raca_cor, COUNT(*) AS total_internacoes FROM main.internacoes AS i JOIN main.raca_cor AS r ON i.RACA_COR = r.RACA_COR GROUP BY r.DESCRICAO ) SELECT raca_cor, total_internacoes, 100.0 * total_internacoes / SUM(total_internacoes) OVER () AS percentual FROM internacoes_por_raca ORDER BY total_internacoes DESC;]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+  "sql_seconds": 0.003283262252807617,
+  "executed": false,
+  "kind": "error",
+  "latency": 7.130909375031479,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8669,
+        "completion_tokens": 221,
+        "total_tokens": 8890,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 24,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8979,
+        "completion_tokens": 609,
+        "total_tokens": 9588,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 334,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 390,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 8.113224499975331,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT178",
+  "question": "Qual a distribuição percentual das internações por raça/cor, excluindo as sem informação?"
+}

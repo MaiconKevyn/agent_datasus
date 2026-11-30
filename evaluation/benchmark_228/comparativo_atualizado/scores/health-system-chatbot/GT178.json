@@ -1,0 +1,74 @@
+{
+  "id": "GT178",
+  "system": "health-system-chatbot",
+  "category": "agregacao_complexa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_raca_cor",
+      "raca_cor",
+      "internacoes",
+      "percentual"
+    ],
+    "row_count": 5,
+    "rows": [
+      [
+        3,
+        "Parda",
+        81997213,
+        50.21
+      ],
+      [
+        1,
+        "Branca",
+        70083044,
+        42.91
+      ],
+      [
+        2,
+        "Preta",
+        7966355,
+        4.88
+      ],
+      [
+        4,
+        "Amarela",
+        2680163,
+        1.64
+      ],
+      [
+        5,
+        "Indígena",
+        588244,
+        0.36
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": true,
+  "cause": "filtro",
+  "reason": "A resposta apresenta corretamente os cinco percentuais, e o resultado executado coincide com os valores esperados. Porém, o SQL filtra apenas RACA_COR <> 99, em vez de restringir aos códigos 1 a 5; embora a execução tenha retornado exatamente essas cinco categorias, o filtro não garante excluir outros códigos. A afirmação de que o período disponível vai de 2008 a 2025 não é sustentada pelos dados apresentados.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os percentuais correspondem aos resultados da consulta, que exclui RACA_COR = 99 e calcula a distribuição sobre as internações restantes. Os rótulos e as contagens também coincidem com os dados fornecidos. A base cobre altas de 2008 a 2025, e a consulta não aplica outro recorte temporal."
+  }
+}

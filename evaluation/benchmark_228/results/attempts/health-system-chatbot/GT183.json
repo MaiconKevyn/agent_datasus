@@ -1,0 +1,136 @@
+{
+  "state": "answered",
+  "answer": "As internações com uso de UTI cresceram de 472.825 em 2008 para 1.262.640 em 2024. A contagem aumentou ano a ano até 2021, quando atingiu 1.183.405; caiu em 2022 e voltou a subir, alcançando o pico da série em 2024. Em 2025, foram 1.211.282 internações, mas o ano está incompleto e essa redução não indica necessariamente uma queda definitiva; considera-se uso de UTI quando `MARCA_UTI > 0`, e o ano é definido pela data de admissão (`DT_INTER`).",
+  "sql": "SELECT year(DT_INTER) AS ano_admissao,\n       COUNT(*) AS internacoes_com_uso_uti\nFROM internacao\nWHERE MARCA_UTI > 0\nGROUP BY 1\nORDER BY 1",
+  "rows": [
+    {
+      "ano_admissao": 2008,
+      "internacoes_com_uso_uti": 472825
+    },
+    {
+      "ano_admissao": 2009,
+      "internacoes_com_uso_uti": 513958
+    },
+    {
+      "ano_admissao": 2010,
+      "internacoes_com_uso_uti": 554192
+    },
+    {
+      "ano_admissao": 2011,
+      "internacoes_com_uso_uti": 587204
+    },
+    {
+      "ano_admissao": 2012,
+      "internacoes_com_uso_uti": 615975
+    },
+    {
+      "ano_admissao": 2013,
+      "internacoes_com_uso_uti": 645117
+    },
+    {
+      "ano_admissao": 2014,
+      "internacoes_com_uso_uti": 681680
+    },
+    {
+      "ano_admissao": 2015,
+      "internacoes_com_uso_uti": 702906
+    },
+    {
+      "ano_admissao": 2016,
+      "internacoes_com_uso_uti": 724642
+    },
+    {
+      "ano_admissao": 2017,
+      "internacoes_com_uso_uti": 764700
+    },
+    {
+      "ano_admissao": 2018,
+      "internacoes_com_uso_uti": 799542
+    },
+    {
+      "ano_admissao": 2019,
+      "internacoes_com_uso_uti": 854889
+    },
+    {
+      "ano_admissao": 2020,
+      "internacoes_com_uso_uti": 960622
+    },
+    {
+      "ano_admissao": 2021,
+      "internacoes_com_uso_uti": 1183405
+    },
+    {
+      "ano_admissao": 2022,
+      "internacoes_com_uso_uti": 1080112
+    },
+    {
+      "ano_admissao": 2023,
+      "internacoes_com_uso_uti": 1179799
+    },
+    {
+      "ano_admissao": 2024,
+      "internacoes_com_uso_uti": 1262640
+    },
+    {
+      "ano_admissao": 2025,
+      "internacoes_com_uso_uti": 1211282
+    }
+  ],
+  "columns": [
+    "ano_admissao",
+    "internacoes_com_uso_uti"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.19529554201290011,
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.903178084001411,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12321,
+        "completion_tokens": 356,
+        "total_tokens": 12677,
+        "prompt_tokens_details": {
+          "cached_tokens": 12318,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 97,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 648,
+        "completion_tokens": 140,
+        "total_tokens": 788,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 6.537205666012596,
+  "system": "health-system-chatbot",
+  "id": "GT183",
+  "question": "Qual foi a evolução anual das internações com uso de UTI, agrupadas pelo ano de admissão?"
+}

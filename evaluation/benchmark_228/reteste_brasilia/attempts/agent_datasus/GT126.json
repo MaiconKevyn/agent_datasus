@@ -1,0 +1,78 @@
+{
+  "state": "respondido",
+  "answer": "Quantil\tNúmero de grupos\tMínimo\tMáximo\tMédia\n1\t1.768\t1\t1.905\t641,60\n2\t1.768\t1.905\t9.091\t4.936,91\n3\t1.768\t9.092\t30.096\t17.346,90\n4\t1.767\t30.116\t871.017\t96.939,66",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025."
+  ],
+  "sql": "WITH grupos AS (SELECT i.CNES AS cnes, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nGROUP BY 1),\ndistribuicao AS (SELECT aihs, ntile(4) OVER (ORDER BY aihs, cnes) AS quantil FROM grupos WHERE aihs IS NOT NULL)\nSELECT quantil, count(*) AS grupos, min(aihs) AS minimo, max(aihs) AS maximo, avg(aihs) AS media FROM distribuicao GROUP BY quantil ORDER BY quantil LIMIT 30001",
+  "params": [],
+  "rows": [
+    [
+      1,
+      1768,
+      1,
+      1905,
+      641.5972850678733
+    ],
+    [
+      2,
+      1768,
+      1905,
+      9091,
+      4936.907239819005
+    ],
+    [
+      3,
+      1768,
+      9092,
+      30096,
+      17346.903280542985
+    ],
+    [
+      4,
+      1767,
+      30116,
+      871017,
+      96939.6570458404
+    ]
+  ],
+  "columns": [
+    "quantil",
+    "grupos",
+    "minimo",
+    "maximo",
+    "media"
+  ],
+  "sql_seconds": 0.15815,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.8979022499988787,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5646,
+        "input_tokens_details": {
+          "cache_write_tokens": 46,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 46
+          },
+          "cached_tokens": 5597
+        },
+        "output_tokens": 232,
+        "output_tokens_details": {
+          "reasoning_tokens": 108
+        },
+        "total_tokens": 5878
+      }
+    }
+  ],
+  "wall_seconds": 5.224254166998435,
+  "system": "agent_datasus",
+  "id": "GT126",
+  "question": "Como se distribuem os hospitais em quartis de volume de internações? Mostre o número de hospitais e o intervalo de internações por quartil."
+}

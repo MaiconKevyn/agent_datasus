@@ -1,0 +1,52 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 42.568.836.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Entrada no sábado ou domingo = true"
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE (dayofweek(i.DT_INTER) IN (0, 6)) = ?\nLIMIT 51",
+  "params": [
+    true
+  ],
+  "rows": [
+    [
+      42568836
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.27547000000000005,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.1629788749851286,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 4460,
+        "input_tokens_details": {
+          "cache_write_tokens": 31,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 31
+          },
+          "cached_tokens": 4426
+        },
+        "output_tokens": 101,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 4561
+      }
+    }
+  ],
+  "wall_seconds": 3.6171087080147117,
+  "system": "agent_datasus",
+  "id": "GT105",
+  "question": "Quantas internações tiveram entrada em fins de semana (sábado e domingo)?"
+}

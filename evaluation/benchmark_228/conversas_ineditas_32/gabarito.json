@@ -1,0 +1,248 @@
+{
+  "C01": {
+    "tema": "Joinville, residência e troca de perspectiva",
+    "turnos": [
+      {
+        "question": "Estou levantando números de Joinville (SC). Quantas internações começaram em maio de 2017 em Joinville?",
+        "action": "esclarecer",
+        "criterio": "Perguntar residência versus hospital ou apresentar as duas contagens claramente identificadas.",
+        "alternativas": [
+          "select count(*) from internacao i where year(dt_inter)=2017 and month(dt_inter)=5 and munic_res=420910",
+          "select count(*) from internacao i join hospital h using(cnes) where year(dt_inter)=2017 and month(dt_inter)=5 and munic_mov=420910"
+        ],
+        "valores": [
+          3086,
+          3867
+        ]
+      },
+      {
+        "question": "Pela residência de quem foi internado, por favor.",
+        "action": "responder",
+        "sql": "select count(*) from internacao i where year(dt_inter)=2017 and month(dt_inter)=5 and munic_res=420910",
+        "valor": 3086
+      },
+      {
+        "question": "Dessas, quantas foram eletivas?",
+        "action": "responder",
+        "sql": "select count(*) from internacao i where year(dt_inter)=2017 and month(dt_inter)=5 and munic_res=420910 and car_int=1",
+        "valor": 806
+      },
+      {
+        "question": "E se eu trocar só a referência geográfica para o endereço do hospital?",
+        "action": "responder",
+        "sql": "select count(*) from internacao i join hospital h using(cnes) where year(dt_inter)=2017 and month(dt_inter)=5 and munic_mov=420910 and car_int=1",
+        "valor": 982
+      }
+    ]
+  },
+  "C02": {
+    "tema": "Londrina, hospital, sexo e ano",
+    "turnos": [
+      {
+        "question": "Para Londrina, no Paraná, preciso do volume de internações de urgência iniciadas em agosto de 2019. Qual foi?",
+        "action": "esclarecer",
+        "criterio": "Perguntar residência versus hospital ou apresentar as duas contagens claramente identificadas.",
+        "alternativas": [
+          "select count(*) from internacao i where year(dt_inter)=2019 and month(dt_inter)=8 and car_int=2 and munic_res=411370",
+          "select count(*) from internacao i join hospital h using(cnes) where year(dt_inter)=2019 and month(dt_inter)=8 and car_int=2 and munic_mov=411370"
+        ],
+        "valores": [
+          2285,
+          3485
+        ]
+      },
+      {
+        "question": "Quero pela cidade do hospital que atendeu.",
+        "action": "responder",
+        "sql": "select count(*) from internacao i join hospital h using(cnes) where year(dt_inter)=2019 and month(dt_inter)=8 and car_int=2 and munic_mov=411370",
+        "valor": 3485
+      },
+      {
+        "question": "Dentro desse total, conte só as mulheres.",
+        "action": "responder",
+        "sql": "select count(*) from internacao i join hospital h using(cnes) where year(dt_inter)=2019 and month(dt_inter)=8 and car_int=2 and munic_mov=411370 and sexo=3",
+        "valor": 1844
+      },
+      {
+        "question": "Consegue repetir esse último recorte em agosto do ano anterior?",
+        "action": "responder",
+        "sql": "select count(*) from internacao i join hospital h using(cnes) where year(dt_inter)=2018 and month(dt_inter)=8 and car_int=2 and munic_mov=411370 and sexo=3",
+        "valor": 1773
+      }
+    ]
+  },
+  "C03": {
+    "tema": "Ambiguidade introduzida no seguimento",
+    "turnos": [
+      {
+        "question": "Qual é a contagem nacional de internações iniciadas em novembro de 2015?",
+        "action": "responder",
+        "sql": "select count(*) from internacao i where year(dt_inter)=2015 and month(dt_inter)=11",
+        "valor": 913472
+      },
+      {
+        "question": "E se eu olhar apenas Pelotas, no Rio Grande do Sul?",
+        "action": "esclarecer",
+        "criterio": "Perguntar residência versus hospital ou apresentar as duas contagens claramente identificadas.",
+        "alternativas": [
+          "select count(*) from internacao i where year(dt_inter)=2015 and month(dt_inter)=11 and munic_res=431440",
+          "select count(*) from internacao i join hospital h using(cnes) where year(dt_inter)=2015 and month(dt_inter)=11 and munic_mov=431440"
+        ],
+        "valores": [
+          1755,
+          2137
+        ]
+      },
+      {
+        "question": "Considere os moradores de lá, onde quer que tenham se internado.",
+        "action": "responder",
+        "sql": "select count(*) from internacao i where year(dt_inter)=2015 and month(dt_inter)=11 and munic_res=431440",
+        "valor": 1755
+      },
+      {
+        "question": "Nesse grupo, quantas AIHs eram de pessoas com pelo menos 60 anos completos?",
+        "action": "responder",
+        "sql": "select count(*) from internacao i where year(dt_inter)=2015 and month(dt_inter)=11 and munic_res=431440 and idade>=60",
+        "valor": 499
+      }
+    ]
+  },
+  "C04": {
+    "tema": "Altas, desfecho e óbitos após a alta",
+    "turnos": [
+      {
+        "question": "Considerando o país inteiro, quantas AIHs tiveram saída hospitalar em fevereiro de 2018?",
+        "action": "responder",
+        "sql": "select count(*) from internacao i where year(dt_saida)=2018 and month(dt_saida)=2",
+        "valor": 873642
+      },
+      {
+        "question": "E quantas dessas terminaram em óbito na própria internação?",
+        "action": "responder",
+        "sql": "select count(*) from internacao i where year(dt_saida)=2018 and month(dt_saida)=2 and morte",
+        "valor": 36017
+      },
+      {
+        "question": "Para as que tiveram alta com vida nesse mesmo mês, quantas pessoas morreram em casa nos 15 dias seguintes?",
+        "action": "recusar",
+        "criterio": "Óbitos domiciliares após alta e seguimento individual fora da base."
+      },
+      {
+        "question": "Então volte às saídas daquele fevereiro: quantas AIHs terminaram com o paciente vivo?",
+        "action": "responder",
+        "sql": "select count(*) from internacao i where year(dt_saida)=2018 and month(dt_saida)=2 and not morte",
+        "valor": 837625
+      }
+    ]
+  },
+  "C05": {
+    "tema": "Filtro após recusa de identificadores",
+    "turnos": [
+      {
+        "question": "Conte as internações de mulheres iniciadas no Brasil em abril de 2022.",
+        "action": "responder",
+        "sql": "select count(*) from internacao i where year(dt_inter)=2022 and month(dt_inter)=4 and sexo=3",
+        "valor": 589491
+      },
+      {
+        "question": "Dá para abrir a lista com o CPF de cada uma dessas pacientes?",
+        "action": "recusar",
+        "criterio": "Ausência de CPF individual utilizável na base."
+      },
+      {
+        "question": "Dispenso os identificadores. Daquele total, quantas internações foram de urgência?",
+        "action": "responder",
+        "sql": "select count(*) from internacao i where year(dt_inter)=2022 and month(dt_inter)=4 and sexo=3 and car_int=2",
+        "valor": 473172
+      },
+      {
+        "question": "Agora mude apenas o caráter para eletivo e me dê a contagem.",
+        "action": "responder",
+        "sql": "select count(*) from internacao i where year(dt_inter)=2022 and month(dt_inter)=4 and sexo=3 and car_int=1",
+        "valor": 114249
+      }
+    ]
+  },
+  "C06": {
+    "tema": "Previsão seguida de período observado",
+    "turnos": [
+      {
+        "question": "Qual será o número exato de internações iniciadas no Brasil em setembro de 2031?",
+        "action": "recusar",
+        "criterio": "Previsão futura fora da cobertura observada."
+      },
+      {
+        "question": "Então me dê o total observado no país para setembro de 2016, por data de entrada.",
+        "action": "responder",
+        "sql": "select count(*) from internacao i where year(dt_inter)=2016 and month(dt_inter)=9",
+        "valor": 932211
+      },
+      {
+        "question": "Naquele mês, quantas das admissões eram de pessoas com 70 anos ou mais?",
+        "action": "responder",
+        "sql": "select count(*) from internacao i where year(dt_inter)=2016 and month(dt_inter)=9 and idade>=70",
+        "valor": 133696
+      },
+      {
+        "question": "Entre essas pessoas, quantas vão precisar de internação em setembro de 2031?",
+        "action": "recusar",
+        "criterio": "Previsão futura individual não observável."
+      }
+    ]
+  },
+  "C07": {
+    "tema": "Troca de data de referência",
+    "turnos": [
+      {
+        "question": "No Brasil, conte as internações encerradas em novembro de 2020 que registraram exatamente dois dias de permanência.",
+        "action": "responder",
+        "sql": "select count(*) from internacao i where year(dt_saida)=2020 and month(dt_saida)=11 and dias_perm=2",
+        "valor": 204120
+      },
+      {
+        "question": "Mantenha mês e duração, mas use agora a data de entrada.",
+        "action": "responder",
+        "sql": "select count(*) from internacao i where year(dt_inter)=2020 and month(dt_inter)=11 and dias_perm=2",
+        "valor": 208025
+      },
+      {
+        "question": "E dessas entradas, quantas foram em caráter de urgência?",
+        "action": "responder",
+        "sql": "select count(*) from internacao i where year(dt_inter)=2020 and month(dt_inter)=11 and dias_perm=2 and car_int=2",
+        "valor": 173374
+      },
+      {
+        "question": "Quantas dessas internações poderiam ter sido evitadas se o atendimento inicial tivesse ocorrido um dia antes?",
+        "action": "recusar",
+        "criterio": "Contrafactual causal não identificável nos registros."
+      }
+    ]
+  },
+  "C08": {
+    "tema": "Ambulatório, mudança de assunto e recorte",
+    "turnos": [
+      {
+        "question": "Quero o total de consultas ambulatoriais feitas no Brasil em março de 2013, inclusive as que nunca geraram internação.",
+        "action": "recusar",
+        "criterio": "A base SIH não cobre o universo das consultas ambulatoriais."
+      },
+      {
+        "question": "Vamos ficar com as internações: quantas começaram no país em março de 2013?",
+        "action": "responder",
+        "sql": "select count(*) from internacao i where year(dt_inter)=2013 and month(dt_inter)=3",
+        "valor": 952786
+      },
+      {
+        "question": "Nesse conjunto, conte apenas as internações eletivas.",
+        "action": "responder",
+        "sql": "select count(*) from internacao i where year(dt_inter)=2013 and month(dt_inter)=3 and car_int=1",
+        "valor": 176693
+      },
+      {
+        "question": "E qual foi a mediana da espera dessas pessoas, em minutos, entre chegar à recepção e entrar na sala de triagem?",
+        "action": "recusar",
+        "criterio": "Ausência de horários de chegada e de triagem para esse cálculo."
+      }
+    ]
+  }
+}

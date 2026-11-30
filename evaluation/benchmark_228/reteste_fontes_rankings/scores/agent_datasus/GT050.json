@@ -1,0 +1,51 @@
+{
+  "id": "GT050",
+  "system": "agent_datasus",
+  "category": "taxa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1.7460138517769461,
+        42054821,
+        42054821
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1.75,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 1,75%, que corresponde ao valor executado de 1,7460% arredondado a duas casas. A execução mostra 42.054.821 internações na faixa etária e o mesmo número com MORTE informado; portanto, usar count(MORTE) como denominador não altera o cálculo em relação à referência. A unidade AIHs também está de acordo com o contexto.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O resultado é 1,746%, que arredondado a duas casas decimais corresponde a 1,75%. A consulta filtra idade registrada de 30 a 45 anos, inclusive, e as 42.054.821 AIHs do denominador têm desfecho válido. A unidade de análise por AIH também é sustentada pelo catálogo."
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "state": "answered",
+  "answer": "Entre 2008 e 2025, foram registradas **190.961 internações com óbito** de residentes no Maranhão e **700.133** de residentes no Rio Grande do Sul. O recorte considera o estado de residência do paciente e o ano de alta; os dados de 2025 estão incompletos.",
+  "sql": "SELECT m.SG_UF AS uf_residencia,\n       COUNT(*) AS internacoes_com_obito\nFROM internacao i\nJOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D\nWHERE i.MORTE = TRUE\n  AND m.SG_UF IN ('MA', 'RS')\n  AND year(i.DT_SAIDA) BETWEEN 2008 AND 2025\nGROUP BY m.SG_UF\nORDER BY m.SG_UF",
+  "rows": [
+    {
+      "uf_residencia": "MA",
+      "internacoes_com_obito": 190961
+    },
+    {
+      "uf_residencia": "RS",
+      "internacoes_com_obito": 700133
+    }
+  ],
+  "columns": [
+    "uf_residencia",
+    "internacoes_com_obito"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.19508775003487244,
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.644844666996505,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12781,
+        "completion_tokens": 390,
+        "total_tokens": 13171,
+        "prompt_tokens_details": {
+          "cached_tokens": 12778,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 126,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 599,
+        "completion_tokens": 70,
+        "total_tokens": 669,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 6.3034712499938905,
+  "system": "health-system-chatbot",
+  "id": "GT075",
+  "question": "Quantas internações com óbito foram registradas entre pacientes residentes no Maranhão (MA) e no Rio Grande do Sul (RS), separadas por estado de residência, no período disponível (altas de 2008 a 2025)?"
+}

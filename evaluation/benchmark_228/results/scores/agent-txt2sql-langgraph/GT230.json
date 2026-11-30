@@ -1,0 +1,92 @@
+{
+  "id": "GT230",
+  "system": "agent-txt2sql-langgraph",
+  "category": "join_dimensao",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "especialidade",
+      "obito_durante_internacao",
+      "quantidade_internacoes",
+      "custo_medio_por_dia_calendario"
+    ],
+    "row_count": 30,
+    "rows": [
+      [
+        "BUCO MAXILO FACIAL",
+        false,
+        66544303,
+        493.7853341187997
+      ],
+      [
+        "BUCO MAXILO FACIAL",
+        true,
+        1409582,
+        1330.021346961568
+      ],
+      [
+        "CARDIOLOGIA",
+        false,
+        37811332,
+        195.95565103562373
+      ],
+      [
+        "CARDIOLOGIA",
+        true,
+        11108,
+        512.8690352638289
+      ],
+      [
+        "CIRURGIA GERAL",
+        false,
+        69401186,
+        151.4180659734757
+      ],
+      [
+        "CIRURGIA GERAL",
+        true,
+        7241505,
+        487.2370728991065
+      ],
+      [
+        "CIRURGICO/DIAGNOSTICO/TERAPEUTICO",
+        false,
+        22282944,
+        173.70331883695408
+      ],
+      [
+        "CIRURGICO/DIAGNOSTICO/TERAPEUTICO",
+        true,
+        353963,
+        927.9360754320124
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "rotulo",
+  "reason": "A resposta apresenta valores de custo e quantidades que coincidem com grupos do resultado executado, mas usa descrições de especialidades médicas — como “Buco maxilo facial” e “Cardiologia” — em vez das categorias de especialidade do leito da classificação da AIH pedidas, como “Cirúrgico” e “Obstétrico”. Além disso, exibe 20 linhas, embora existam 30 grupos. O SQL agrupa pela descrição da tabela especialidade, não pela classificação da AIH solicitada.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": true,
+    "reason": "Os valores apresentados nas 20 linhas correspondem aos resultados da execução, com arredondamento e rótulos compatíveis com a dimensão especialidade. Porém, a afirmação de que a especialidade segue «a classificação da AIH» é contradita pela consulta: ela junta internacao.ESPEC à tabela especialidade, que o catálogo informa não corresponder à classificação ESPEC da AIH. Além disso, o rótulo «Buco maxilo facial», por exemplo, vem dessa dimensão, não da classificação de especialidade do leito da AIH. A informação de que há 30 grupos e de que a tabela mostra uma amostra está respaldada pelos resultados."
+  }
+}

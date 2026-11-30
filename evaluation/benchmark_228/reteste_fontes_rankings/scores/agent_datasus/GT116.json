@@ -1,0 +1,92 @@
+{
+  "id": "GT116",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid_principal",
+      "inicial",
+      "final",
+      "diferenca"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "O820",
+        173224,
+        560920,
+        387696
+      ],
+      [
+        "I219",
+        233888,
+        528527,
+        294639
+      ],
+      [
+        "I64",
+        570769,
+        862461,
+        291692
+      ],
+      [
+        "A419",
+        216587,
+        503673,
+        287086
+      ],
+      [
+        "A499",
+        120224,
+        400736,
+        280512
+      ],
+      [
+        "N390",
+        586235,
+        851831,
+        265596
+      ],
+      [
+        "J159",
+        205867,
+        426065,
+        220198
+      ],
+      [
+        "S525",
+        158652,
+        363046,
+        204394
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 10 diagnósticos em ordem decrescente de crescimento absoluto e informa corretamente os valores dos dois períodos e as diferenças: por exemplo, O820 passou de 173.224 para 560.920 internações, crescimento de 387.696. Os demais códigos, descrições e valores também correspondem às linhas esperadas. O SQL calcula os períodos, aplica o mínimo de 1.001 internações no primeiro período e ordena pelo crescimento; retornar códigos em vez de descrições é uma representação equivalente das mesmas entidades.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez códigos, as contagens dos dois períodos e as diferenças correspondem às linhas retornadas pela execução; as diferenças também conferem por subtração. Os rótulos são compatíveis com as descrições CID-10 indicadas no contexto. O filtro usa DT_INTER, conforme o pedido por internações iniciadas, e aplica o mínimo de 1.001 AIHs no primeiro período."
+  }
+}

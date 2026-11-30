@@ -1,0 +1,51 @@
+{
+  "id": "GT029",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uti_valor_medio_positivo",
+      "_base",
+      "_validos_uti_valor_medio_positivo"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        4356.359335935773,
+        8201282,
+        8201282
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 4356.359335927652,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa a média do valor de UTI positivo para AIHs de homens: R$ 4.356,36. O resultado obtido pelo sistema é R$ 4.356,359335935773, que arredonda para o mesmo valor; a pequena diferença em relação ao esperado (R$ 4.356,359335927652) não altera a resposta.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O valor médio de R$ 4.356,36 corresponde ao resultado da consulta (R$ 4.356,3593...), que filtra homens e VAL_UTI > 0. A unidade AIH também é compatível com o catálogo."
+  }
+}

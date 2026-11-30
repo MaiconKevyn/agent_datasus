@@ -1,0 +1,127 @@
+{
+  "state": "answered",
+  "answer": "No período disponível (2008–2025), os cinco procedimentos com mais internações foram:\n\n**Masculino:** tratamento de pneumonias ou influenza (gripe), com **6.231.654** internações; tratamento com cirurgias múltiplas (**2.530.770**); tratamento de outras doenças bacterianas (**2.418.076**); tratamento de doenças infecciosas intestinais (**2.271.853**); e tratamento de insuficiência cardíaca (**2.091.693**).\n\n**Feminino:** parto normal (**17.712.676**); parto cesariano (**11.425.181**); tratamento de pneumonias ou influenza (gripe) (**5.730.851**); tratamento de intercorrências clínicas na gravidez (**3.641.746**); e curetagem pós-abortamento/puerperal (**3.096.343**). Cada internação foi contada uma única vez por procedimento; em caso de empate, a seleção foi desempatada pelo código do procedimento.",
+  "sql": "WITH contagens AS (\n    SELECT i.SEXO AS codigo_sexo,\n           s.DESCRICAO AS sexo,\n           ip.PROC_REA AS codigo_procedimento,\n           COALESCE(p.NOME_PROC, pm.NOME_PROC) AS procedimento,\n           COUNT(DISTINCT i.N_AIH) AS internacoes\n    FROM internacao i\n    JOIN sexo s ON i.SEXO = s.SEXO\n    JOIN internacao_procedimento ip ON ip.N_AIH = i.N_AIH\n    LEFT JOIN procedimentos p ON ip.PROC_REA = p.PROC_REA\n    LEFT JOIN procedimentos_manuais pm ON ip.PROC_REA = pm.PROC_REA\n    GROUP BY i.SEXO, s.DESCRICAO, ip.PROC_REA,\n             COALESCE(p.NOME_PROC, pm.NOME_PROC)\n), ranqueados AS (\n    SELECT *,\n           ROW_NUMBER() OVER (\n               PARTITION BY codigo_sexo\n               ORDER BY internacoes DESC, codigo_procedimento\n           ) AS posicao\n    FROM contagens\n)\nSELECT sexo,\n       codigo_procedimento,\n       procedimento,\n       internacoes\nFROM ranqueados\nWHERE posicao <= 5\nORDER BY codigo_sexo, posicao\nLIMIT 10000",
+  "rows": [
+    [
+      "Masculino",
+      "0303140151",
+      "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+      6231654
+    ],
+    [
+      "Masculino",
+      "0415010012",
+      "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+      2530770
+    ],
+    [
+      "Masculino",
+      "0303010037",
+      "TRATAMENTO DE OUTRAS DOENCAS BACTERIANAS",
+      2418076
+    ],
+    [
+      "Masculino",
+      "0303010061",
+      "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+      2271853
+    ],
+    [
+      "Masculino",
+      "0303060212",
+      "TRATAMENTO DE INSUFICIENCIA CARDIACA",
+      2091693
+    ],
+    [
+      "Feminino",
+      "0310010039",
+      "PARTO NORMAL",
+      17712676
+    ],
+    [
+      "Feminino",
+      "0411010034",
+      "PARTO CESARIANO",
+      11425181
+    ],
+    [
+      "Feminino",
+      "0303140151",
+      "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+      5730851
+    ],
+    [
+      "Feminino",
+      "0303100044",
+      "TRATAMENTO DE INTERCORRENCIAS CLINICAS NA GRAVIDEZ",
+      3641746
+    ],
+    [
+      "Feminino",
+      "0411020013",
+      "CURETAGEM POS-ABORTAMENTO / PUERPERAL",
+      3096343
+    ]
+  ],
+  "columns": [
+    "sexo",
+    "codigo_procedimento",
+    "procedimento",
+    "internacoes"
+  ],
+  "sql_seconds": 113.01816070795758,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 120.72292525001103,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12694,
+        "completion_tokens": 652,
+        "total_tokens": 13346,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 402,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 216,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 1015,
+        "completion_tokens": 222,
+        "total_tokens": 1237,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 121.5672751669772,
+  "system": "text-to-sql-chatbot",
+  "id": "GT081",
+  "question": "Para cada sexo, quais são os cinco procedimentos registrados no maior número de internações? Conte cada internação uma única vez por procedimento."
+}

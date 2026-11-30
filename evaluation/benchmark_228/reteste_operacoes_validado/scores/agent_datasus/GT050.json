@@ -1,0 +1,51 @@
+{
+  "id": "GT050",
+  "system": "agent_datasus",
+  "category": "taxa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1.7460138517769461,
+        42054821,
+        42054821
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1.75,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 1,75%, correspondente a 1,746% arredondado a duas casas. A consulta considera idades de 30 a 45 anos, inclusive; os 42.054.821 registros também têm desfecho válido, então o denominador usado equivale ao total de internações nessa faixa etária.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O resultado da consulta é 1,7460138518%, que arredondado a duas casas decimais corresponde a 1,75%. O denominador inclui 42.054.821 AIHs, todas com MORTE informado. A formulação «por 100 AIHs» expressa corretamente o percentual; a unidade de análise e a faixa de idade são compatíveis com os dados apresentados."
+  }
+}

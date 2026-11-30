@@ -1,0 +1,18 @@
+{
+  "state": "respondido",
+  "answer": "Terceiro maior valor total nominal distinto das AIHs com saída em 1º de maio de 2016: R$ 96.678,81 (valor nominal).",
+  "context": [],
+  "sql": "WITH valores_distintos AS (\n  SELECT DISTINCT VAL_TOT AS valor\n  FROM internacao\n  WHERE DT_SAIDA = DATE '2016-05-01'\n)\nSELECT ROUND(valor, 2) AS terceiro_maior_valor_reais\nFROM valores_distintos\nORDER BY valor DESC\nLIMIT 1 OFFSET 2;",
+  "rows": [
+    [
+      96678.81
+    ]
+  ],
+  "columns": [
+    "terceiro_maior_valor_reais"
+  ],
+  "truncated": false,
+  "id": "V14",
+  "pergunta": "Qual foi o terceiro maior valor total nominal distinto entre as AIHs com saída em 1º de maio de 2016? Valores empatados ocupam uma única posição. Informe reais e centavos.",
+  "segundos": 3.870769792003557
+}

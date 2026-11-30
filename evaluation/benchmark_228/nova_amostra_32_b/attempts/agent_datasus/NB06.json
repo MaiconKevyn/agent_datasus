@@ -1,0 +1,56 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 21.007.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Ano de entrada = 2020",
+    "Raça/cor (dicionário) = Indígena",
+    "Sexo = Feminino"
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN sexo sx ON sx.SEXO = i.SEXO\nLEFT JOIN raca_cor rc ON rc.RACA_COR = i.RACA_COR\nWHERE year(i.DT_INTER) = ? AND lower(strip_accents(rc.DESCRICAO)) = lower(strip_accents(?)) AND lower(strip_accents(sx.DESCRICAO)) = lower(strip_accents(?))\nLIMIT 30001",
+  "params": [
+    2020,
+    "Indígena",
+    "Feminino"
+  ],
+  "rows": [
+    [
+      21007
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.14242,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.966841083019972,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8384,
+        "input_tokens_details": {
+          "cache_write_tokens": 37,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 37
+          },
+          "cached_tokens": 8344
+        },
+        "output_tokens": 245,
+        "output_tokens_details": {
+          "reasoning_tokens": 96
+        },
+        "total_tokens": 8629
+      }
+    }
+  ],
+  "wall_seconds": 4.327493500080891,
+  "system": "agent_datasus",
+  "id": "NB06",
+  "question": "Quantas AIHs iniciadas em 2020 registraram tanto raça/cor indígena quanto sexo feminino?"
+}

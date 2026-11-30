@@ -1,0 +1,97 @@
+{
+  "id": "GT024",
+  "system": "text-to-sql-chatbot",
+  "category": "hospital",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cnes",
+      "hospital",
+      "internacoes"
+    ],
+    "row_count": 5788,
+    "rows": [
+      [
+        "2078015",
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        871017
+      ],
+      [
+        "0000434",
+        "IMIP",
+        818701
+      ],
+      [
+        "0027014",
+        "SANTA CASA DE BELO HORIZONTE",
+        730711
+      ],
+      [
+        "2082187",
+        "HOSPITAL DAS CLINICAS FAEPA RIBEIRAO PRETO",
+        691857
+      ],
+      [
+        "2077396",
+        "HOSPITAL DE BASE DE SAO JOSE DO RIO PRETO",
+        689236
+      ],
+      [
+        "2237571",
+        "HOSPITAL NOSSA SENHORA DA CONCEICAO",
+        667163
+      ],
+      [
+        "0013846",
+        "HOSPITAL DO ROCIO",
+        665496
+      ],
+      [
+        "0000655",
+        "HOSPITAL DA RESTAURACAO",
+        588204
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente que são 5.788 hospitais e identifica os três maiores com seus totais — 871.017, 818.701 e 730.711 —, em concordância com os resultados. Porém, a pergunta pede quais hospitais atendem ao critério, e a resposta apresenta apenas três, omitindo os demais. O SQL efetivamente calcula hospitais com mais de 1.000 internações e a contagem coincide; como as prévias exibidas estão truncadas, não há comprovação suficiente para afirmar equivalência integral dos resultados.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os 5.788 hospitais com mais de 1.000 internações correspondem à contagem retornada pela execução. Os três maiores totais e seus rótulos também coincidem com as linhas do resultado. O SQL agrupa pelo CNES, junta com hospital e conta internações da tabela internacao, cuja granularidade é uma linha por AIH. A identificação pelo local de atendimento é respaldada pelo catálogo, e a afirmação de que foram consideradas as internações disponíveis de 2008 a 2025 é compatível com o período da base."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta informa corretamente que são 5.788 hospitais e identifica corretamente os três maiores, com os totais de 871.017, 818.701 e 730.711 internações. Porém, a pergunta solicita quais hospitais atendem ao critério, e a resposta lista apenas três, não os 5.788. Também afirma que os dados cobrem 2008 a 2025, intervalo que não é sustentado pelos resultados disponíveis. O SQL agrupa por CNES e conta internações acima de 1.000, portanto calcula o critério solicitado; embora a prévia exibida coincida nos valores apresentados, os resultados estão truncados e não comprovam que todas as entidades e valores sejam equivalentes.",
+    "review": {
+      "label": "Partially Correct",
+      "complete": false,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": true,
+      "sql_equivalent_representation": false,
+      "cause": "redacao",
+      "reason": "A resposta informa corretamente que são 5.788 hospitais e identifica os três maiores com seus totais — 871.017, 818.701 e 730.711 —, em concordância com os resultados. Porém, a pergunta pede quais hospitais atendem ao critério, e a resposta apresenta apenas três, omitindo os demais. O SQL efetivamente calcula hospitais com mais de 1.000 internações e a contagem coincide; como as prévias exibidas estão truncadas, não há comprovação suficiente para afirmar equivalência integral dos resultados."
+    }
+  }
+}

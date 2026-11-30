@@ -1,0 +1,51 @@
+{
+  "id": "GT023",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "obitos",
+      "_base",
+      "_validos_obitos"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        3298368,
+        14795490,
+        14795490
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 3298368,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 3.298.368 AIHs com óbito, correspondendo ao resultado esperado para internações com utilização de UTI. O SQL efetivamente filtra essas internações e conta os óbitos; o resultado coincide com a referência.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A execução contabilizou 3.298.368 óbitos entre 14.795.490 AIHs com utilização de UTI (MARCA_UTI > 0). A resposta informa corretamente a contagem de AIHs com óbito."
+  }
+}

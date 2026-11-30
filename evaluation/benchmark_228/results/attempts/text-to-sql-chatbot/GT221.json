@@ -1,0 +1,138 @@
+{
+  "state": "answered",
+  "answer": "No Maranhão, os cinco hospitais com maior taxa de óbito entre internações com uso de UTI foram: Hospital de Cuidados Intensivos HCI (61,40%; 2.448 internações), Hospital Macrorregional Dra. Ruth Noleto (47,49%; 3.302), Hospital da Cidade Dr. Jackson Lago (47,19%; 12.949), Complexo Hospitalar Gentil Filho (46,13%; 9.779) e Incor Santa Monica (45,53%; 984).\n\nNo Rio Grande do Sul, foram: Associação Hospitalar Vila Nova (53,71%; 21.972 internações), Hospital São Vicente de Paulo (46,61%; 1.208), Hospital de Caridade São Vicente de Paulo (46,43%; 7.669), Hospital Regional Nelson Cornetet (44,62%; 1.441) e Hospital Nossa Senhora Aparecida de Camaquã (41,98%; 1.746). As taxas se referem a óbitos entre internações com UTI, e o estado é o do estabelecimento.",
+  "sql": "WITH taxas AS (\n    SELECT\n        m.SG_UF AS uf,\n        h.CNES AS cnes,\n        h.NO_HOSPITAL AS hospital,\n        COUNT(*) AS internacoes_com_uti,\n        ROUND(100.0 * AVG(i.MORTE::INT), 2) AS taxa_obito_pct\n    FROM internacao i\n    JOIN hospital h ON i.CNES = h.CNES\n    JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\n    WHERE i.MARCA_UTI > 0\n      AND m.SG_UF IN ('MA', 'RS')\n    GROUP BY m.SG_UF, h.CNES, h.NO_HOSPITAL\n    HAVING COUNT(*) > 500\n)\nSELECT\n    uf,\n    cnes,\n    hospital,\n    internacoes_com_uti,\n    taxa_obito_pct\nFROM taxas\nQUALIFY ROW_NUMBER() OVER (\n    PARTITION BY uf\n    ORDER BY taxa_obito_pct DESC, internacoes_com_uti DESC, cnes\n) <= 5\nORDER BY uf, taxa_obito_pct DESC, internacoes_com_uti DESC, cnes\nLIMIT 10000",
+  "rows": [
+    [
+      "MA",
+      "9161449",
+      "HOSPITAL DE CUIDADOS INTENSIVOS HCI",
+      2448,
+      61.4
+    ],
+    [
+      "MA",
+      "9065768",
+      "HOSPITAL MACRORREGIONAL DRA RUTH NOLETO",
+      3302,
+      47.49
+    ],
+    [
+      "MA",
+      "2308800",
+      "HOSPITAL DA CIDADE DR JACKSON LAGO",
+      12949,
+      47.19
+    ],
+    [
+      "MA",
+      "3388301",
+      "COMPLEXO HOSPITALAR GENTIL FILHO",
+      9779,
+      46.13
+    ],
+    [
+      "MA",
+      "2531208",
+      "INCOR SANTA MONICA",
+      984,
+      45.53
+    ],
+    [
+      "RS",
+      "2693801",
+      "ASSOCIACAO HOSPITALAR VILA NOVA",
+      21972,
+      53.71
+    ],
+    [
+      "RS",
+      "2257815",
+      "HOSPITAL SAO VICENTE DE PAULO",
+      1208,
+      46.61
+    ],
+    [
+      "RS",
+      "2263858",
+      "HOSPITAL DE CARIDADE SAO VICENTE DE PAULO",
+      7669,
+      46.43
+    ],
+    [
+      "RS",
+      "0181927",
+      "HOSPITAL REGIONAL NELSON CORNETET",
+      1441,
+      44.62
+    ],
+    [
+      "RS",
+      "2257548",
+      "HOSPITAL NOSSA SENHORA APARECIDA DE CAMAQUA",
+      1746,
+      41.98
+    ]
+  ],
+  "columns": [
+    "uf",
+    "cnes",
+    "hospital",
+    "internacoes_com_uti",
+    "taxa_obito_pct"
+  ],
+  "sql_seconds": 0.15576383395818993,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 7.7561069169896655,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12821,
+        "completion_tokens": 651,
+        "total_tokens": 13472,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 529,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 143,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 1076,
+        "completion_tokens": 229,
+        "total_tokens": 1305,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1073,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 8.561337375023868,
+  "system": "text-to-sql-chatbot",
+  "id": "GT221",
+  "question": "Em cada estado, Maranhão e Rio Grande do Sul, quais são os cinco hospitais com maior taxa de óbito nas internações com uso de UTI? Considere o estado do estabelecimento e apenas hospitais com mais de 500 internações com uso de UTI."
+}

@@ -1,0 +1,18 @@
+{
+  "state": "respondido",
+  "answer": "Internações com entrada em sábado de março de 2021 e alta no domingo seguinte: 12.766.",
+  "context": [],
+  "sql": "SELECT COUNT(*) AS total_internacoes\nFROM internacao\nWHERE DT_INTER >= DATE '2021-03-01'\n  AND DT_INTER < DATE '2021-04-01'\n  AND dayofweek(DT_INTER) = 6\n  AND DT_SAIDA = DT_INTER + INTERVAL 1 DAY;",
+  "rows": [
+    [
+      12766
+    ]
+  ],
+  "columns": [
+    "total_internacoes"
+  ],
+  "truncated": false,
+  "id": "V02",
+  "pergunta": "Quantas internações com entrada em março de 2021 começaram num sábado e terminaram no domingo imediatamente seguinte?",
+  "segundos": 3.149342166027054
+}

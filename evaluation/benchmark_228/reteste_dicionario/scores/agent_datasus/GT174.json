@@ -1,0 +1,83 @@
+{
+  "id": "GT174",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "capitulo_cid",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "XV. Gravidez, parto e puerpério",
+        41827920,
+        41827920
+      ],
+      [
+        "X. Doenças do aparelho respiratório",
+        22409110,
+        22409110
+      ],
+      [
+        "XIX. Lesões, envenenamento e outras consequências de causas externas",
+        20987126,
+        20987126
+      ],
+      [
+        "IX. Doenças do aparelho circulatório",
+        20838983,
+        20838983
+      ],
+      [
+        "XI. Doenças do aparelho digestivo",
+        20304448,
+        20304448
+      ],
+      [
+        "I. Algumas doenças infecciosas e parasitárias",
+        16650558,
+        16650558
+      ],
+      [
+        "XIV. Doenças do aparelho geniturinário",
+        14817348,
+        14817348
+      ],
+      [
+        "II. Neoplasias [tumores]",
+        14187094,
+        14187094
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "juncao",
+  "reason": "A resposta informa corretamente os cinco primeiros capítulos e seus totais, mas não apresenta os outros cinco solicitados; dizer que estão nos detalhes da consulta não substitui listá-los no texto. O SQL omite a junção com cid_manuais prevista na referência e, por isso, não reproduz integralmente os resultados: por exemplo, XIV aparece com 14.817.348, em vez de 14.818.424, e II com 14.187.094, em vez de 14.187.103.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os cinco capítulos e suas contagens correspondem às linhas retornadas pela consulta. A unidade AIHs também está indicada no contexto. A resposta não apresenta os outros cinco resultados, mas a falta de cobertura não é alucinação; a afirmação de que eles aparecem nos detalhes da consulta é compatível com o resultado fornecido."
+  }
+}

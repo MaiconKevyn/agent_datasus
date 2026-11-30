@@ -1,0 +1,87 @@
+{
+  "id": "GT132",
+  "system": "text-to-sql-chatbot",
+  "category": "hospital",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf",
+      "cnes",
+      "hospital",
+      "internacoes_com_valor_informado",
+      "valor_medio_val_sh"
+    ],
+    "row_count": 6,
+    "rows": [
+      [
+        "MA",
+        "2455781",
+        "CLINICA SAO FRANCISCO",
+        18854,
+        3872.27
+      ],
+      [
+        "MA",
+        "0145602",
+        "UTI GRAJAU",
+        972,
+        3839.19
+      ],
+      [
+        "MA",
+        "2698056",
+        "CLINICA LA RAVARDIERE LTDA",
+        28954,
+        3259.43
+      ],
+      [
+        "RS",
+        "2237849",
+        "INSTITUTO DE CARDIOLOGIA",
+        109084,
+        5167.94
+      ],
+      [
+        "RS",
+        "2237121",
+        "HOSPITAL SANATORIO PARTENON",
+        3471,
+        3934.13
+      ],
+      [
+        "RS",
+        "9575936",
+        "HOSPITAL REGIONAL DE SANTA MARIA",
+        12987,
+        3030.63
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente os três hospitais por estado e seus valores médios, conforme os resultados. As contagens de internações também correspondem à execução. Porém, o período completo de 2008–2025 não é confirmado pelos dados apresentados, então essa alegação adicional não está sustentada.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os seis hospitais, seus valores médios e as contagens correspondem às linhas da execução SQL. A consulta filtra internações com VAL_SH não nulo, exige mais de 500 registros por hospital e seleciona os três maiores de cada UF. A localização estadual é obtida pelo município do estabelecimento. A nota de que VAL_SH é nominal e a cobertura geral da base de 2008 a 2025 são respaldadas pelo catálogo; não se afirma uma contagem específica para cada ano."
+  }
+}

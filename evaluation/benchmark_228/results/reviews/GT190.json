@@ -1,0 +1,132 @@
+{
+  "id": "GT190",
+  "original": {
+    "id": "GT190",
+    "difficulty": "medium",
+    "question": "Quais municipios tiveram maior taxa de mortalidade infantil em 2021?",
+    "query": "SELECT m.\"NO_MUNICIPIO\" AS municipio, m.\"SG_UF\" AS uf, s.\"VL_MORT_INFANTIL\" AS mortalidade_infantil FROM socioeconomico s JOIN municipios m ON s.\"CO_MUNICIPIO_6D\" = m.\"CO_MUNICIPIO_6D\" WHERE s.\"NU_ANO\" = 2021 AND s.\"VL_MORT_INFANTIL\" IS NOT NULL ORDER BY s.\"VL_MORT_INFANTIL\" DESC LIMIT 10;",
+    "tables": [
+      "socioeconomico",
+      "municipios"
+    ],
+    "notes": "Tema: socioeconomico. Metrica: top_n_indicator. Denominador/escopo: municipios com VL_MORT_INFANTIL em 2021. Ranqueia municipios por VL_MORT_INFANTIL em 2021.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": true,
+    "columns": [
+      "municipio",
+      "uf",
+      "mortalidade_infantil"
+    ],
+    "rows": [
+      [
+        "Rio da Conceição",
+        "TO",
+        96.77
+      ],
+      [
+        "Mirim Doce",
+        "SC",
+        95.24
+      ],
+      [
+        "Cruzália",
+        "SP",
+        90.91
+      ],
+      [
+        "Capão Alto",
+        "SC",
+        90.91
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.0018521250458434224
+  },
+  "candidate": {
+    "question": "Quais os 10 municípios com maior taxa de mortalidade infantil em 2021, entre os que tiveram pelo menos 1.000 nascidos vivos?",
+    "sql": "SELECT m.NO_MUNICIPIO AS municipio, s.VL_MORT_INFANTIL AS taxa FROM socioeconomico s\nJOIN municipios m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D\nWHERE s.NU_ANO = 2021 AND s.QT_NASCIDOS_VIVOS >= 1000 ORDER BY taxa DESC LIMIT 10",
+    "category": "socioeconomico",
+    "prior_reason": "socioeconomico tem mortalidade infantil; top-N e volume mínimo fixados (sem eles o topo é de municípios com 1 nascimento)."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais municípios tiveram as 10 maiores taxas de mortalidade infantil em 2021?",
+    "sql": "SELECT m.\"NO_MUNICIPIO\" AS municipio, m.\"SG_UF\" AS uf, s.\"VL_MORT_INFANTIL\" AS mortalidade_infantil FROM socioeconomico s JOIN municipios m ON s.\"CO_MUNICIPIO_6D\" = m.\"CO_MUNICIPIO_6D\" WHERE s.\"NU_ANO\" = 2021 AND s.\"VL_MORT_INFANTIL\" IS NOT NULL ORDER BY s.\"VL_MORT_INFANTIL\" DESC LIMIT 10;",
+    "reason": "A redação candidata acrescenta um corte de pelo menos 1.000 nascidos vivos, que não pertence à intenção original e altera os municípios considerados no ranking. O SQL substituto classifica os municípios com taxa disponível em 2021 e retorna os dez maiores valores, conforme o escopo original.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Quais municípios tiveram as 10 maiores taxas de mortalidade infantil em 2021?",
+      "reason": "A consulta corresponde à intenção original: ranqueia em ordem decrescente o indicador VL_MORT_INFANTIL dos municípios com valor disponível em 2021 e limita a lista a 10. O resultado pode conter menos de 10 municípios, como ocorreu na execução, sem que isso indique erro."
+    }
+  },
+  "status": "Corrected",
+  "question": "Quais municípios tiveram as 10 maiores taxas de mortalidade infantil em 2021?",
+  "sql": "SELECT m.\"NO_MUNICIPIO\" AS municipio, m.\"SG_UF\" AS uf, s.\"VL_MORT_INFANTIL\" AS mortalidade_infantil FROM socioeconomico s JOIN municipios m ON s.\"CO_MUNICIPIO_6D\" = m.\"CO_MUNICIPIO_6D\" WHERE s.\"NU_ANO\" = 2021 AND s.\"VL_MORT_INFANTIL\" IS NOT NULL ORDER BY s.\"VL_MORT_INFANTIL\" DESC LIMIT 10;",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "municipio",
+      "uf",
+      "mortalidade_infantil"
+    ],
+    "rows": [
+      [
+        "Rio da Conceição",
+        "TO",
+        96.77
+      ],
+      [
+        "Mirim Doce",
+        "SC",
+        95.24
+      ],
+      [
+        "Cruzália",
+        "SP",
+        90.91
+      ],
+      [
+        "Capão Alto",
+        "SC",
+        90.91
+      ],
+      [
+        "Porto Vera Cruz",
+        "RS",
+        90.91
+      ],
+      [
+        "Coronel Pilar",
+        "RS",
+        90.91
+      ],
+      [
+        "Presidente Kubitschek",
+        "MG",
+        83.33
+      ],
+      [
+        "Tio Hugo",
+        "RS",
+        83.33
+      ],
+      [
+        "Maurilândia do Tocantins",
+        "TO",
+        83.33
+      ],
+      [
+        "Cachoeira Grande",
+        "MA",
+        81.97
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.0016887079691514373
+  },
+  "difficulty": "medium",
+  "category": "socioeconomico"
+}

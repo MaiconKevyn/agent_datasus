@@ -1,0 +1,66 @@
+{
+  "state": "answered",
+  "answer": "Foram 4.134.900 AIHs distintas. “Encerradas em 2011” foi interpretado como ano da data de saída ou alta (DT_SAIDA), e o prefixo “04” como início do código PROC_REA.",
+  "sql": "SELECT COUNT(*) AS aihs_distintas\nFROM internacao i\nWHERE year(i.DT_SAIDA) = 2011\n  AND EXISTS (\n    SELECT 1\n    FROM internacao_procedimento ip\n    WHERE ip.N_AIH = i.N_AIH\n      AND ip.PROC_REA LIKE '04%'\n  )",
+  "rows": [
+    {
+      "aihs_distintas": 4134900
+    }
+  ],
+  "columns": [
+    "aihs_distintas"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.662962417001836,
+  "executed": true,
+  "kind": "answered",
+  "latency": 6.933364207972772,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12426,
+        "completion_tokens": 271,
+        "total_tokens": 12697,
+        "prompt_tokens_details": {
+          "cached_tokens": 12423,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 515,
+        "completion_tokens": 56,
+        "total_tokens": 571,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 7.584806959028356,
+  "system": "health-system-chatbot",
+  "id": "NI26",
+  "question": "Quantas AIHs distintas encerradas em 2011 tiveram pelo menos um procedimento cujo código começa por 04?"
+}

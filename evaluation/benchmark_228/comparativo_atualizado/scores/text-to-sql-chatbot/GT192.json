@@ -1,0 +1,80 @@
+{
+  "id": "GT192",
+  "system": "text-to-sql-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_vinculo",
+      "vinculo_previdenciario",
+      "internacoes",
+      "percentual"
+    ],
+    "row_count": 6,
+    "rows": [
+      [
+        1,
+        "Autônomo",
+        15839,
+        71.45
+      ],
+      [
+        4,
+        "Não segurado",
+        3142,
+        14.17
+      ],
+      [
+        5,
+        "Empregado",
+        2017,
+        9.1
+      ],
+      [
+        2,
+        "Desempregado",
+        552,
+        2.49
+      ],
+      [
+        3,
+        "Aposentado",
+        487,
+        2.2
+      ],
+      [
+        6,
+        "Empregador",
+        131,
+        0.59
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta as seis categorias e suas contagens, que correspondem aos resultados esperados: Autônomo (15.839), Não segurado (3.142), Empregado (2.017), Desempregado (552), Aposentado (487) e Empregador (131). Os percentuais também são compatíveis com a distribuição calculada sobre as 22.168 internações listadas. O SQL retorna as mesmas categorias e contagens; as colunas de código e percentual são auxiliares.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As contagens, os rótulos e os percentuais coincidem com o resultado da consulta. Os percentuais usam como denominador as internações com VINCPREV diferente de zero; as contagens somam 22.168, em concordância com o catálogo para registros com vínculo informado."
+  }
+}

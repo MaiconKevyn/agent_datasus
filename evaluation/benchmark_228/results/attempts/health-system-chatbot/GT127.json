@@ -1,0 +1,137 @@
+{
+  "state": "answered",
+  "answer": "Os 10 diagnósticos com maior queda absoluta foram: diarreia e gastroenterite de origem infecciosa presumida (queda de 598.590 internações), parto espontâneo cefálico (526.921) e asma não especificada (468.786). Em seguida aparecem outros tipos de parto único espontâneo (337.984), parto único espontâneo não especificado (335.881), infecção intestinal bacteriana não especificada (334.617), outras pneumonias por microrganismo não especificado (300.637), parto por cesariana de emergência (284.726), hipertensão essencial (272.001) e outras pneumonias bacterianas (269.242).\n\nAs contagens consideram internações pela data de entrada nos períodos inclusivos informados; foram incluídos apenas diagnósticos com mais de 1.000 internações no primeiro período e redução entre os períodos.",
+  "sql": "WITH contagens AS (\n    SELECT\n        DIAG_PRINC AS cid,\n        COUNT(*) FILTER (WHERE year(DT_INTER) BETWEEN 2008 AND 2012) AS internacoes_2008_2012,\n        COUNT(*) FILTER (WHERE year(DT_INTER) BETWEEN 2019 AND 2023) AS internacoes_2019_2023\n    FROM internacao\n    WHERE year(DT_INTER) BETWEEN 2008 AND 2012\n       OR year(DT_INTER) BETWEEN 2019 AND 2023\n    GROUP BY DIAG_PRINC\n), rotulos AS (\n    SELECT\n        c.cid,\n        COALESCE(d.DESCRICAO, dm.DESCRICAO, 'Descrição não disponível') AS diagnostico,\n        c.internacoes_2008_2012,\n        c.internacoes_2019_2023,\n        c.internacoes_2008_2012 - c.internacoes_2019_2023 AS queda_absoluta\n    FROM contagens c\n    LEFT JOIN cid d ON c.cid = d.CID\n    LEFT JOIN cid_manuais dm ON c.cid = dm.CID\n)\nSELECT\n    cid,\n    diagnostico,\n    internacoes_2008_2012,\n    internacoes_2019_2023,\n    queda_absoluta\nFROM rotulos\nWHERE internacoes_2008_2012 > 1000\n  AND queda_absoluta > 0\nORDER BY queda_absoluta DESC\nLIMIT 10",
+  "rows": [
+    {
+      "cid": "A09",
+      "diagnostico": "Diarreia e gastroenterite orig infecc presum",
+      "internacoes_2008_2012": 1023825,
+      "internacoes_2019_2023": 425235,
+      "queda_absoluta": 598590
+    },
+    {
+      "cid": "O800",
+      "diagnostico": "Parto espontaneo cefalico",
+      "internacoes_2008_2012": 4100669,
+      "internacoes_2019_2023": 3573748,
+      "queda_absoluta": 526921
+    },
+    {
+      "cid": "J459",
+      "diagnostico": "Asma NE",
+      "internacoes_2008_2012": 764752,
+      "internacoes_2019_2023": 295966,
+      "queda_absoluta": 468786
+    },
+    {
+      "cid": "O808",
+      "diagnostico": "Outr tipos de parto unico espontaneo",
+      "internacoes_2008_2012": 552701,
+      "internacoes_2019_2023": 214717,
+      "queda_absoluta": 337984
+    },
+    {
+      "cid": "O809",
+      "diagnostico": "Parto unico espontaneo NE",
+      "internacoes_2008_2012": 1130350,
+      "internacoes_2019_2023": 794469,
+      "queda_absoluta": 335881
+    },
+    {
+      "cid": "A049",
+      "diagnostico": "Infecc intestinal bacter NE",
+      "internacoes_2008_2012": 463823,
+      "internacoes_2019_2023": 129206,
+      "queda_absoluta": 334617
+    },
+    {
+      "cid": "J188",
+      "diagnostico": "Outr pneumonias dev microorg NE",
+      "internacoes_2008_2012": 436925,
+      "internacoes_2019_2023": 136288,
+      "queda_absoluta": 300637
+    },
+    {
+      "cid": "O821",
+      "diagnostico": "Parto p/cesariana de emergencia",
+      "internacoes_2008_2012": 622829,
+      "internacoes_2019_2023": 338103,
+      "queda_absoluta": 284726
+    },
+    {
+      "cid": "I10",
+      "diagnostico": "Hipertensao essencial",
+      "internacoes_2008_2012": 477572,
+      "internacoes_2019_2023": 205571,
+      "queda_absoluta": 272001
+    },
+    {
+      "cid": "J158",
+      "diagnostico": "Outr pneumonias bacter",
+      "internacoes_2008_2012": 496080,
+      "internacoes_2019_2023": 226838,
+      "queda_absoluta": 269242
+    }
+  ],
+  "columns": [
+    "cid",
+    "diagnostico",
+    "internacoes_2008_2012",
+    "internacoes_2019_2023",
+    "queda_absoluta"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.5871433329884894,
+  "executed": true,
+  "kind": "answered",
+  "latency": 9.022220458020456,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12595,
+        "completion_tokens": 823,
+        "total_tokens": 13418,
+        "prompt_tokens_details": {
+          "cached_tokens": 12592,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 226,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 1109,
+        "completion_tokens": 193,
+        "total_tokens": 1302,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1106,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 9.664104959054384,
+  "system": "health-system-chatbot",
+  "id": "GT127",
+  "question": "Quais são os 10 diagnósticos principais com maior queda absoluta no número de internações SUS, contando as internações pela data de entrada, entre 2008–2012 e 2019–2023? Considere apenas diagnósticos com mais de 1.000 internações no primeiro período; diagnósticos sem internações no segundo período contam como zero."
+}

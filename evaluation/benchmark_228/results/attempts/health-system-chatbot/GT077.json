@@ -1,0 +1,1266 @@
+{
+  "state": "answered",
+  "answer": "A média de dias de internação está apresentada separadamente por município de residência, identificado pelo código do município; assim, municípios homônimos não são agrupados. A prévia mostra 200 linhas e omite as demais. Por exemplo, Abadia de Goiás (GO) teve média de 4,69 dias, e Abadia dos Dourados (MG), 4,97 dias.\n\nConsideram-se todas as internações da base, com período definido pela data de alta entre 2008 e 2025.",
+  "sql": "SELECT i.MUNIC_RES AS codigo_municipio,\n       COALESCE(m.NO_MUNICIPIO, 'Região administrativa do DF (nome indisponível)') AS municipio,\n       COALESCE(m.SG_UF, CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 'DF' END) AS uf,\n       ROUND(AVG(i.DIAS_PERM), 2) AS media_dias_internacao\nFROM internacao i\nLEFT JOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D\nGROUP BY i.MUNIC_RES, m.NO_MUNICIPIO, m.SG_UF\nORDER BY municipio, uf, codigo_municipio",
+  "rows": [
+    {
+      "codigo_municipio": 520005,
+      "municipio": "Abadia de Goiás",
+      "uf": "GO",
+      "media_dias_internacao": 4.69
+    },
+    {
+      "codigo_municipio": 310010,
+      "municipio": "Abadia dos Dourados",
+      "uf": "MG",
+      "media_dias_internacao": 4.97
+    },
+    {
+      "codigo_municipio": 520010,
+      "municipio": "Abadiânia",
+      "uf": "GO",
+      "media_dias_internacao": 5.16
+    },
+    {
+      "codigo_municipio": 150010,
+      "municipio": "Abaetetuba",
+      "uf": "PA",
+      "media_dias_internacao": 3.93
+    },
+    {
+      "codigo_municipio": 310020,
+      "municipio": "Abaeté",
+      "uf": "MG",
+      "media_dias_internacao": 3.85
+    },
+    {
+      "codigo_municipio": 230010,
+      "municipio": "Abaiara",
+      "uf": "CE",
+      "media_dias_internacao": 4.71
+    },
+    {
+      "codigo_municipio": 290020,
+      "municipio": "Abaré",
+      "uf": "BA",
+      "media_dias_internacao": 3.89
+    },
+    {
+      "codigo_municipio": 410010,
+      "municipio": "Abatiá",
+      "uf": "PR",
+      "media_dias_internacao": 4.04
+    },
+    {
+      "codigo_municipio": 290010,
+      "municipio": "Abaíra",
+      "uf": "BA",
+      "media_dias_internacao": 4.77
+    },
+    {
+      "codigo_municipio": 420005,
+      "municipio": "Abdon Batista",
+      "uf": "SC",
+      "media_dias_internacao": 4.16
+    },
+    {
+      "codigo_municipio": 150013,
+      "municipio": "Abel Figueiredo",
+      "uf": "PA",
+      "media_dias_internacao": 3.19
+    },
+    {
+      "codigo_municipio": 420010,
+      "municipio": "Abelardo Luz",
+      "uf": "SC",
+      "media_dias_internacao": 3.34
+    },
+    {
+      "codigo_municipio": 310030,
+      "municipio": "Abre Campo",
+      "uf": "MG",
+      "media_dias_internacao": 3.76
+    },
+    {
+      "codigo_municipio": 260005,
+      "municipio": "Abreu e Lima",
+      "uf": "PE",
+      "media_dias_internacao": 5.42
+    },
+    {
+      "codigo_municipio": 170025,
+      "municipio": "Abreulândia",
+      "uf": "TO",
+      "media_dias_internacao": 4.72
+    },
+    {
+      "codigo_municipio": 310040,
+      "municipio": "Acaiaca",
+      "uf": "MG",
+      "media_dias_internacao": 4.95
+    },
+    {
+      "codigo_municipio": 290030,
+      "municipio": "Acajutiba",
+      "uf": "BA",
+      "media_dias_internacao": 4.19
+    },
+    {
+      "codigo_municipio": 230015,
+      "municipio": "Acarape",
+      "uf": "CE",
+      "media_dias_internacao": 4.84
+    },
+    {
+      "codigo_municipio": 230020,
+      "municipio": "Acaraú",
+      "uf": "CE",
+      "media_dias_internacao": 4.1
+    },
+    {
+      "codigo_municipio": 240010,
+      "municipio": "Acari",
+      "uf": "RN",
+      "media_dias_internacao": 4.18
+    },
+    {
+      "codigo_municipio": 150020,
+      "municipio": "Acará",
+      "uf": "PA",
+      "media_dias_internacao": 3.95
+    },
+    {
+      "codigo_municipio": 220005,
+      "municipio": "Acauã",
+      "uf": "PI",
+      "media_dias_internacao": 3.88
+    },
+    {
+      "codigo_municipio": 430003,
+      "municipio": "Aceguá",
+      "uf": "RS",
+      "media_dias_internacao": 4.48
+    },
+    {
+      "codigo_municipio": 230030,
+      "municipio": "Acopiara",
+      "uf": "CE",
+      "media_dias_internacao": 4.03
+    },
+    {
+      "codigo_municipio": 510010,
+      "municipio": "Acorizal",
+      "uf": "MT",
+      "media_dias_internacao": 5.37
+    },
+    {
+      "codigo_municipio": 120001,
+      "municipio": "Acrelândia",
+      "uf": "AC",
+      "media_dias_internacao": 4.57
+    },
+    {
+      "codigo_municipio": 520013,
+      "municipio": "Acreúna",
+      "uf": "GO",
+      "media_dias_internacao": 4.0
+    },
+    {
+      "codigo_municipio": 350010,
+      "municipio": "Adamantina",
+      "uf": "SP",
+      "media_dias_internacao": 5.75
+    },
+    {
+      "codigo_municipio": 520015,
+      "municipio": "Adelândia",
+      "uf": "GO",
+      "media_dias_internacao": 4.43
+    },
+    {
+      "codigo_municipio": 350020,
+      "municipio": "Adolfo",
+      "uf": "SP",
+      "media_dias_internacao": 4.36
+    },
+    {
+      "codigo_municipio": 410020,
+      "municipio": "Adrianópolis",
+      "uf": "PR",
+      "media_dias_internacao": 3.79
+    },
+    {
+      "codigo_municipio": 290035,
+      "municipio": "Adustina",
+      "uf": "BA",
+      "media_dias_internacao": 3.91
+    },
+    {
+      "codigo_municipio": 260010,
+      "municipio": "Afogados da Ingazeira",
+      "uf": "PE",
+      "media_dias_internacao": 3.71
+    },
+    {
+      "codigo_municipio": 240030,
+      "municipio": "Afonso Bezerra",
+      "uf": "RN",
+      "media_dias_internacao": 4.62
+    },
+    {
+      "codigo_municipio": 320010,
+      "municipio": "Afonso Cláudio",
+      "uf": "ES",
+      "media_dias_internacao": 4.32
+    },
+    {
+      "codigo_municipio": 210010,
+      "municipio": "Afonso Cunha",
+      "uf": "MA",
+      "media_dias_internacao": 3.7
+    },
+    {
+      "codigo_municipio": 260020,
+      "municipio": "Afrânio",
+      "uf": "PE",
+      "media_dias_internacao": 3.94
+    },
+    {
+      "codigo_municipio": 150030,
+      "municipio": "Afuá",
+      "uf": "PA",
+      "media_dias_internacao": 4.23
+    },
+    {
+      "codigo_municipio": 260030,
+      "municipio": "Agrestina",
+      "uf": "PE",
+      "media_dias_internacao": 5.31
+    },
+    {
+      "codigo_municipio": 220010,
+      "municipio": "Agricolândia",
+      "uf": "PI",
+      "media_dias_internacao": 4.35
+    },
+    {
+      "codigo_municipio": 420020,
+      "municipio": "Agrolândia",
+      "uf": "SC",
+      "media_dias_internacao": 4.09
+    },
+    {
+      "codigo_municipio": 420030,
+      "municipio": "Agronômica",
+      "uf": "SC",
+      "media_dias_internacao": 4.57
+    },
+    {
+      "codigo_municipio": 310080,
+      "municipio": "Aguanil",
+      "uf": "MG",
+      "media_dias_internacao": 4.15
+    },
+    {
+      "codigo_municipio": 350030,
+      "municipio": "Aguaí",
+      "uf": "SP",
+      "media_dias_internacao": 4.51
+    },
+    {
+      "codigo_municipio": 430010,
+      "municipio": "Agudo",
+      "uf": "RS",
+      "media_dias_internacao": 5.35
+    },
+    {
+      "codigo_municipio": 350070,
+      "municipio": "Agudos",
+      "uf": "SP",
+      "media_dias_internacao": 4.54
+    },
+    {
+      "codigo_municipio": 410030,
+      "municipio": "Agudos do Sul",
+      "uf": "PR",
+      "media_dias_internacao": 3.82
+    },
+    {
+      "codigo_municipio": 250020,
+      "municipio": "Aguiar",
+      "uf": "PB",
+      "media_dias_internacao": 4.27
+    },
+    {
+      "codigo_municipio": 170030,
+      "municipio": "Aguiarnópolis",
+      "uf": "TO",
+      "media_dias_internacao": 4.37
+    },
+    {
+      "codigo_municipio": 310110,
+      "municipio": "Aimorés",
+      "uf": "MG",
+      "media_dias_internacao": 3.74
+    },
+    {
+      "codigo_municipio": 290060,
+      "municipio": "Aiquara",
+      "uf": "BA",
+      "media_dias_internacao": 4.0
+    },
+    {
+      "codigo_municipio": 230040,
+      "municipio": "Aiuaba",
+      "uf": "CE",
+      "media_dias_internacao": 3.85
+    },
+    {
+      "codigo_municipio": 310120,
+      "municipio": "Aiuruoca",
+      "uf": "MG",
+      "media_dias_internacao": 3.99
+    },
+    {
+      "codigo_municipio": 430020,
+      "municipio": "Ajuricaba",
+      "uf": "RS",
+      "media_dias_internacao": 6.36
+    },
+    {
+      "codigo_municipio": 310130,
+      "municipio": "Alagoa",
+      "uf": "MG",
+      "media_dias_internacao": 4.29
+    },
+    {
+      "codigo_municipio": 250030,
+      "municipio": "Alagoa Grande",
+      "uf": "PB",
+      "media_dias_internacao": 4.73
+    },
+    {
+      "codigo_municipio": 250040,
+      "municipio": "Alagoa Nova",
+      "uf": "PB",
+      "media_dias_internacao": 4.9
+    },
+    {
+      "codigo_municipio": 250050,
+      "municipio": "Alagoinha",
+      "uf": "PB",
+      "media_dias_internacao": 4.8
+    },
+    {
+      "codigo_municipio": 260060,
+      "municipio": "Alagoinha",
+      "uf": "PE",
+      "media_dias_internacao": 4.83
+    },
+    {
+      "codigo_municipio": 220025,
+      "municipio": "Alagoinha do Piauí",
+      "uf": "PI",
+      "media_dias_internacao": 3.59
+    },
+    {
+      "codigo_municipio": 290070,
+      "municipio": "Alagoinhas",
+      "uf": "BA",
+      "media_dias_internacao": 5.02
+    },
+    {
+      "codigo_municipio": 350075,
+      "municipio": "Alambari",
+      "uf": "SP",
+      "media_dias_internacao": 4.93
+    },
+    {
+      "codigo_municipio": 310140,
+      "municipio": "Albertina",
+      "uf": "MG",
+      "media_dias_internacao": 3.87
+    },
+    {
+      "codigo_municipio": 250053,
+      "municipio": "Alcantil",
+      "uf": "PB",
+      "media_dias_internacao": 4.4
+    },
+    {
+      "codigo_municipio": 500025,
+      "municipio": "Alcinópolis",
+      "uf": "MS",
+      "media_dias_internacao": 4.65
+    },
+    {
+      "codigo_municipio": 290080,
+      "municipio": "Alcobaça",
+      "uf": "BA",
+      "media_dias_internacao": 3.04
+    },
+    {
+      "codigo_municipio": 210020,
+      "municipio": "Alcântara",
+      "uf": "MA",
+      "media_dias_internacao": 5.01
+    },
+    {
+      "codigo_municipio": 230050,
+      "municipio": "Alcântaras",
+      "uf": "CE",
+      "media_dias_internacao": 5.08
+    },
+    {
+      "codigo_municipio": 210030,
+      "municipio": "Aldeias Altas",
+      "uf": "MA",
+      "media_dias_internacao": 3.57
+    },
+    {
+      "codigo_municipio": 430030,
+      "municipio": "Alecrim",
+      "uf": "RS",
+      "media_dias_internacao": 4.42
+    },
+    {
+      "codigo_municipio": 320020,
+      "municipio": "Alegre",
+      "uf": "ES",
+      "media_dias_internacao": 4.04
+    },
+    {
+      "codigo_municipio": 430040,
+      "municipio": "Alegrete",
+      "uf": "RS",
+      "media_dias_internacao": 5.9
+    },
+    {
+      "codigo_municipio": 220027,
+      "municipio": "Alegrete do Piauí",
+      "uf": "PI",
+      "media_dias_internacao": 4.14
+    },
+    {
+      "codigo_municipio": 430045,
+      "municipio": "Alegria",
+      "uf": "RS",
+      "media_dias_internacao": 4.91
+    },
+    {
+      "codigo_municipio": 150040,
+      "municipio": "Alenquer",
+      "uf": "PA",
+      "media_dias_internacao": 3.14
+    },
+    {
+      "codigo_municipio": 240050,
+      "municipio": "Alexandria",
+      "uf": "RN",
+      "media_dias_internacao": 2.61
+    },
+    {
+      "codigo_municipio": 520030,
+      "municipio": "Alexânia",
+      "uf": "GO",
+      "media_dias_internacao": 3.71
+    },
+    {
+      "codigo_municipio": 310160,
+      "municipio": "Alfenas",
+      "uf": "MG",
+      "media_dias_internacao": 4.33
+    },
+    {
+      "codigo_municipio": 320030,
+      "municipio": "Alfredo Chaves",
+      "uf": "ES",
+      "media_dias_internacao": 4.94
+    },
+    {
+      "codigo_municipio": 350080,
+      "municipio": "Alfredo Marcondes",
+      "uf": "SP",
+      "media_dias_internacao": 5.44
+    },
+    {
+      "codigo_municipio": 310163,
+      "municipio": "Alfredo Vasconcelos",
+      "uf": "MG",
+      "media_dias_internacao": 5.84
+    },
+    {
+      "codigo_municipio": 420070,
+      "municipio": "Alfredo Wagner",
+      "uf": "SC",
+      "media_dias_internacao": 4.59
+    },
+    {
+      "codigo_municipio": 250057,
+      "municipio": "Algodão de Jandaíra",
+      "uf": "PB",
+      "media_dias_internacao": 4.45
+    },
+    {
+      "codigo_municipio": 250060,
+      "municipio": "Alhandra",
+      "uf": "PB",
+      "media_dias_internacao": 5.44
+    },
+    {
+      "codigo_municipio": 260070,
+      "municipio": "Aliança",
+      "uf": "PE",
+      "media_dias_internacao": 5.63
+    },
+    {
+      "codigo_municipio": 170035,
+      "municipio": "Aliança do Tocantins",
+      "uf": "TO",
+      "media_dias_internacao": 4.92
+    },
+    {
+      "codigo_municipio": 290090,
+      "municipio": "Almadina",
+      "uf": "BA",
+      "media_dias_internacao": 4.77
+    },
+    {
+      "codigo_municipio": 170040,
+      "municipio": "Almas",
+      "uf": "TO",
+      "media_dias_internacao": 4.54
+    },
+    {
+      "codigo_municipio": 150050,
+      "municipio": "Almeirim",
+      "uf": "PA",
+      "media_dias_internacao": 2.93
+    },
+    {
+      "codigo_municipio": 310170,
+      "municipio": "Almenara",
+      "uf": "MG",
+      "media_dias_internacao": 4.0
+    },
+    {
+      "codigo_municipio": 240060,
+      "municipio": "Almino Afonso",
+      "uf": "RN",
+      "media_dias_internacao": 2.89
+    },
+    {
+      "codigo_municipio": 410040,
+      "municipio": "Almirante Tamandaré",
+      "uf": "PR",
+      "media_dias_internacao": 4.18
+    },
+    {
+      "codigo_municipio": 430047,
+      "municipio": "Almirante Tamandaré do Sul",
+      "uf": "RS",
+      "media_dias_internacao": 5.0
+    },
+    {
+      "codigo_municipio": 520050,
+      "municipio": "Aloândia",
+      "uf": "GO",
+      "media_dias_internacao": 4.18
+    },
+    {
+      "codigo_municipio": 310180,
+      "municipio": "Alpercata",
+      "uf": "MG",
+      "media_dias_internacao": 4.49
+    },
+    {
+      "codigo_municipio": 430050,
+      "municipio": "Alpestre",
+      "uf": "RS",
+      "media_dias_internacao": 3.75
+    },
+    {
+      "codigo_municipio": 310190,
+      "municipio": "Alpinópolis",
+      "uf": "MG",
+      "media_dias_internacao": 4.15
+    },
+    {
+      "codigo_municipio": 510025,
+      "municipio": "Alta Floresta",
+      "uf": "MT",
+      "media_dias_internacao": 3.89
+    },
+    {
+      "codigo_municipio": 110001,
+      "municipio": "Alta Floresta D'Oeste",
+      "uf": "RO",
+      "media_dias_internacao": 3.25
+    },
+    {
+      "codigo_municipio": 350090,
+      "municipio": "Altair",
+      "uf": "SP",
+      "media_dias_internacao": 3.79
+    },
+    {
+      "codigo_municipio": 150060,
+      "municipio": "Altamira",
+      "uf": "PA",
+      "media_dias_internacao": 4.47
+    },
+    {
+      "codigo_municipio": 210040,
+      "municipio": "Altamira do Maranhão",
+      "uf": "MA",
+      "media_dias_internacao": 5.21
+    },
+    {
+      "codigo_municipio": 410045,
+      "municipio": "Altamira do Paraná",
+      "uf": "PR",
+      "media_dias_internacao": 3.48
+    },
+    {
+      "codigo_municipio": 230060,
+      "municipio": "Altaneira",
+      "uf": "CE",
+      "media_dias_internacao": 4.74
+    },
+    {
+      "codigo_municipio": 310200,
+      "municipio": "Alterosa",
+      "uf": "MG",
+      "media_dias_internacao": 4.39
+    },
+    {
+      "codigo_municipio": 260080,
+      "municipio": "Altinho",
+      "uf": "PE",
+      "media_dias_internacao": 5.34
+    },
+    {
+      "codigo_municipio": 350100,
+      "municipio": "Altinópolis",
+      "uf": "SP",
+      "media_dias_internacao": 3.55
+    },
+    {
+      "codigo_municipio": 140005,
+      "municipio": "Alto Alegre",
+      "uf": "RR",
+      "media_dias_internacao": 5.99
+    },
+    {
+      "codigo_municipio": 430055,
+      "municipio": "Alto Alegre",
+      "uf": "RS",
+      "media_dias_internacao": 5.5
+    },
+    {
+      "codigo_municipio": 350110,
+      "municipio": "Alto Alegre",
+      "uf": "SP",
+      "media_dias_internacao": 4.28
+    },
+    {
+      "codigo_municipio": 210043,
+      "municipio": "Alto Alegre do Maranhão",
+      "uf": "MA",
+      "media_dias_internacao": 4.93
+    },
+    {
+      "codigo_municipio": 210047,
+      "municipio": "Alto Alegre do Pindaré",
+      "uf": "MA",
+      "media_dias_internacao": 3.16
+    },
+    {
+      "codigo_municipio": 110037,
+      "municipio": "Alto Alegre dos Parecis",
+      "uf": "RO",
+      "media_dias_internacao": 3.47
+    },
+    {
+      "codigo_municipio": 510030,
+      "municipio": "Alto Araguaia",
+      "uf": "MT",
+      "media_dias_internacao": 3.76
+    },
+    {
+      "codigo_municipio": 420075,
+      "municipio": "Alto Bela Vista",
+      "uf": "SC",
+      "media_dias_internacao": 4.16
+    },
+    {
+      "codigo_municipio": 510035,
+      "municipio": "Alto Boa Vista",
+      "uf": "MT",
+      "media_dias_internacao": 3.15
+    },
+    {
+      "codigo_municipio": 310205,
+      "municipio": "Alto Caparaó",
+      "uf": "MG",
+      "media_dias_internacao": 4.58
+    },
+    {
+      "codigo_municipio": 430057,
+      "municipio": "Alto Feliz",
+      "uf": "RS",
+      "media_dias_internacao": 4.51
+    },
+    {
+      "codigo_municipio": 510040,
+      "municipio": "Alto Garças",
+      "uf": "MT",
+      "media_dias_internacao": 4.77
+    },
+    {
+      "codigo_municipio": 520055,
+      "municipio": "Alto Horizonte",
+      "uf": "GO",
+      "media_dias_internacao": 4.47
+    },
+    {
+      "codigo_municipio": 315350,
+      "municipio": "Alto Jequitibá",
+      "uf": "MG",
+      "media_dias_internacao": 4.57
+    },
+    {
+      "codigo_municipio": 220030,
+      "municipio": "Alto Longá",
+      "uf": "PI",
+      "media_dias_internacao": 4.57
+    },
+    {
+      "codigo_municipio": 510050,
+      "municipio": "Alto Paraguai",
+      "uf": "MT",
+      "media_dias_internacao": 4.42
+    },
+    {
+      "codigo_municipio": 410060,
+      "municipio": "Alto Paraná",
+      "uf": "PR",
+      "media_dias_internacao": 4.13
+    },
+    {
+      "codigo_municipio": 412862,
+      "municipio": "Alto Paraíso",
+      "uf": "PR",
+      "media_dias_internacao": 4.01
+    },
+    {
+      "codigo_municipio": 110040,
+      "municipio": "Alto Paraíso",
+      "uf": "RO",
+      "media_dias_internacao": 4.3
+    },
+    {
+      "codigo_municipio": 520060,
+      "municipio": "Alto Paraíso de Goiás",
+      "uf": "GO",
+      "media_dias_internacao": 4.71
+    },
+    {
+      "codigo_municipio": 210050,
+      "municipio": "Alto Parnaíba",
+      "uf": "MA",
+      "media_dias_internacao": 3.79
+    },
+    {
+      "codigo_municipio": 410070,
+      "municipio": "Alto Piquiri",
+      "uf": "PR",
+      "media_dias_internacao": 4.66
+    },
+    {
+      "codigo_municipio": 310210,
+      "municipio": "Alto Rio Doce",
+      "uf": "MG",
+      "media_dias_internacao": 5.42
+    },
+    {
+      "codigo_municipio": 320035,
+      "municipio": "Alto Rio Novo",
+      "uf": "ES",
+      "media_dias_internacao": 4.05
+    },
+    {
+      "codigo_municipio": 230070,
+      "municipio": "Alto Santo",
+      "uf": "CE",
+      "media_dias_internacao": 4.73
+    },
+    {
+      "codigo_municipio": 510060,
+      "municipio": "Alto Taquari",
+      "uf": "MT",
+      "media_dias_internacao": 3.93
+    },
+    {
+      "codigo_municipio": 240070,
+      "municipio": "Alto do Rodrigues",
+      "uf": "RN",
+      "media_dias_internacao": 4.62
+    },
+    {
+      "codigo_municipio": 220040,
+      "municipio": "Altos",
+      "uf": "PI",
+      "media_dias_internacao": 4.4
+    },
+    {
+      "codigo_municipio": 410050,
+      "municipio": "Altônia",
+      "uf": "PR",
+      "media_dias_internacao": 3.99
+    },
+    {
+      "codigo_municipio": 350115,
+      "municipio": "Alumínio",
+      "uf": "SP",
+      "media_dias_internacao": 5.35
+    },
+    {
+      "codigo_municipio": 310220,
+      "municipio": "Alvarenga",
+      "uf": "MG",
+      "media_dias_internacao": 4.37
+    },
+    {
+      "codigo_municipio": 130002,
+      "municipio": "Alvarães",
+      "uf": "AM",
+      "media_dias_internacao": 3.21
+    },
+    {
+      "codigo_municipio": 350150,
+      "municipio": "Alvinlândia",
+      "uf": "SP",
+      "media_dias_internacao": 5.43
+    },
+    {
+      "codigo_municipio": 310230,
+      "municipio": "Alvinópolis",
+      "uf": "MG",
+      "media_dias_internacao": 4.06
+    },
+    {
+      "codigo_municipio": 430060,
+      "municipio": "Alvorada",
+      "uf": "RS",
+      "media_dias_internacao": 7.06
+    },
+    {
+      "codigo_municipio": 170070,
+      "municipio": "Alvorada",
+      "uf": "TO",
+      "media_dias_internacao": 3.47
+    },
+    {
+      "codigo_municipio": 110034,
+      "municipio": "Alvorada D'Oeste",
+      "uf": "RO",
+      "media_dias_internacao": 3.82
+    },
+    {
+      "codigo_municipio": 310240,
+      "municipio": "Alvorada de Minas",
+      "uf": "MG",
+      "media_dias_internacao": 4.1
+    },
+    {
+      "codigo_municipio": 220045,
+      "municipio": "Alvorada do Gurguéia",
+      "uf": "PI",
+      "media_dias_internacao": 4.08
+    },
+    {
+      "codigo_municipio": 520080,
+      "municipio": "Alvorada do Norte",
+      "uf": "GO",
+      "media_dias_internacao": 3.24
+    },
+    {
+      "codigo_municipio": 410080,
+      "municipio": "Alvorada do Sul",
+      "uf": "PR",
+      "media_dias_internacao": 4.95
+    },
+    {
+      "codigo_municipio": 310150,
+      "municipio": "Além Paraíba",
+      "uf": "MG",
+      "media_dias_internacao": 4.83
+    },
+    {
+      "codigo_municipio": 140002,
+      "municipio": "Amajari",
+      "uf": "RR",
+      "media_dias_internacao": 7.07
+    },
+    {
+      "codigo_municipio": 500060,
+      "municipio": "Amambai",
+      "uf": "MS",
+      "media_dias_internacao": 3.48
+    },
+    {
+      "codigo_municipio": 410090,
+      "municipio": "Amaporã",
+      "uf": "PR",
+      "media_dias_internacao": 4.27
+    },
+    {
+      "codigo_municipio": 160010,
+      "municipio": "Amapá",
+      "uf": "AP",
+      "media_dias_internacao": 4.45
+    },
+    {
+      "codigo_municipio": 210055,
+      "municipio": "Amapá do Maranhão",
+      "uf": "MA",
+      "media_dias_internacao": 3.64
+    },
+    {
+      "codigo_municipio": 260090,
+      "municipio": "Amaraji",
+      "uf": "PE",
+      "media_dias_internacao": 5.08
+    },
+    {
+      "codigo_municipio": 430063,
+      "municipio": "Amaral Ferrador",
+      "uf": "RS",
+      "media_dias_internacao": 6.57
+    },
+    {
+      "codigo_municipio": 520082,
+      "municipio": "Amaralina",
+      "uf": "GO",
+      "media_dias_internacao": 4.12
+    },
+    {
+      "codigo_municipio": 220050,
+      "municipio": "Amarante",
+      "uf": "PI",
+      "media_dias_internacao": 3.44
+    },
+    {
+      "codigo_municipio": 210060,
+      "municipio": "Amarante do Maranhão",
+      "uf": "MA",
+      "media_dias_internacao": 3.47
+    },
+    {
+      "codigo_municipio": 290100,
+      "municipio": "Amargosa",
+      "uf": "BA",
+      "media_dias_internacao": 4.15
+    },
+    {
+      "codigo_municipio": 130006,
+      "municipio": "Amaturá",
+      "uf": "AM",
+      "media_dias_internacao": 3.45
+    },
+    {
+      "codigo_municipio": 350160,
+      "municipio": "Americana",
+      "uf": "SP",
+      "media_dias_internacao": 5.96
+    },
+    {
+      "codigo_municipio": 520085,
+      "municipio": "Americano do Brasil",
+      "uf": "GO",
+      "media_dias_internacao": 3.85
+    },
+    {
+      "codigo_municipio": 430064,
+      "municipio": "Ametista do Sul",
+      "uf": "RS",
+      "media_dias_internacao": 4.34
+    },
+    {
+      "codigo_municipio": 230075,
+      "municipio": "Amontada",
+      "uf": "CE",
+      "media_dias_internacao": 4.61
+    },
+    {
+      "codigo_municipio": 520090,
+      "municipio": "Amorinópolis",
+      "uf": "GO",
+      "media_dias_internacao": 3.21
+    },
+    {
+      "codigo_municipio": 250073,
+      "municipio": "Amparo",
+      "uf": "PB",
+      "media_dias_internacao": 4.07
+    },
+    {
+      "codigo_municipio": 350190,
+      "municipio": "Amparo",
+      "uf": "SP",
+      "media_dias_internacao": 4.55
+    },
+    {
+      "codigo_municipio": 310250,
+      "municipio": "Amparo do Serra",
+      "uf": "MG",
+      "media_dias_internacao": 4.9
+    },
+    {
+      "codigo_municipio": 280010,
+      "municipio": "Amparo do São Francisco",
+      "uf": "SE",
+      "media_dias_internacao": 5.38
+    },
+    {
+      "codigo_municipio": 410100,
+      "municipio": "Ampére",
+      "uf": "PR",
+      "media_dias_internacao": 3.17
+    },
+    {
+      "codigo_municipio": 290110,
+      "municipio": "Amélia Rodrigues",
+      "uf": "BA",
+      "media_dias_internacao": 4.54
+    },
+    {
+      "codigo_municipio": 290115,
+      "municipio": "América Dourada",
+      "uf": "BA",
+      "media_dias_internacao": 3.47
+    },
+    {
+      "codigo_municipio": 350170,
+      "municipio": "Américo Brasiliense",
+      "uf": "SP",
+      "media_dias_internacao": 4.38
+    },
+    {
+      "codigo_municipio": 350180,
+      "municipio": "Américo de Campos",
+      "uf": "SP",
+      "media_dias_internacao": 4.54
+    },
+    {
+      "codigo_municipio": 270020,
+      "municipio": "Anadia",
+      "uf": "AL",
+      "media_dias_internacao": 4.24
+    },
+    {
+      "codigo_municipio": 290120,
+      "municipio": "Anagé",
+      "uf": "BA",
+      "media_dias_internacao": 4.03
+    },
+    {
+      "codigo_municipio": 410105,
+      "municipio": "Anahy",
+      "uf": "PR",
+      "media_dias_internacao": 3.57
+    },
+    {
+      "codigo_municipio": 210070,
+      "municipio": "Anajatuba",
+      "uf": "MA",
+      "media_dias_internacao": 4.26
+    },
+    {
+      "codigo_municipio": 150070,
+      "municipio": "Anajás",
+      "uf": "PA",
+      "media_dias_internacao": 3.17
+    },
+    {
+      "codigo_municipio": 350200,
+      "municipio": "Analândia",
+      "uf": "SP",
+      "media_dias_internacao": 3.76
+    },
+    {
+      "codigo_municipio": 130008,
+      "municipio": "Anamã",
+      "uf": "AM",
+      "media_dias_internacao": 3.14
+    },
+    {
+      "codigo_municipio": 150080,
+      "municipio": "Ananindeua",
+      "uf": "PA",
+      "media_dias_internacao": 4.28
+    },
+    {
+      "codigo_municipio": 170100,
+      "municipio": "Ananás",
+      "uf": "TO",
+      "media_dias_internacao": 4.86
+    },
+    {
+      "codigo_municipio": 150085,
+      "municipio": "Anapu",
+      "uf": "PA",
+      "media_dias_internacao": 3.91
+    },
+    {
+      "codigo_municipio": 210080,
+      "municipio": "Anapurus",
+      "uf": "MA",
+      "media_dias_internacao": 3.33
+    },
+    {
+      "codigo_municipio": 500070,
+      "municipio": "Anastácio",
+      "uf": "MS",
+      "media_dias_internacao": 4.12
+    },
+    {
+      "codigo_municipio": 500080,
+      "municipio": "Anaurilândia",
+      "uf": "MS",
+      "media_dias_internacao": 3.17
+    },
+    {
+      "codigo_municipio": 320040,
+      "municipio": "Anchieta",
+      "uf": "ES",
+      "media_dias_internacao": 4.59
+    },
+    {
+      "codigo_municipio": 420080,
+      "municipio": "Anchieta",
+      "uf": "SC",
+      "media_dias_internacao": 4.17
+    },
+    {
+      "codigo_municipio": 290130,
+      "municipio": "Andaraí",
+      "uf": "BA",
+      "media_dias_internacao": 3.58
+    },
+    {
+      "codigo_municipio": 410110,
+      "municipio": "Andirá",
+      "uf": "PR",
+      "media_dias_internacao": 4.32
+    },
+    {
+      "codigo_municipio": 290135,
+      "municipio": "Andorinha",
+      "uf": "BA",
+      "media_dias_internacao": 3.69
+    },
+    {
+      "codigo_municipio": 310260,
+      "municipio": "Andradas",
+      "uf": "MG",
+      "media_dias_internacao": 3.79
+    },
+    {
+      "codigo_municipio": 350210,
+      "municipio": "Andradina",
+      "uf": "SP",
+      "media_dias_internacao": 4.24
+    },
+    {
+      "codigo_municipio": 310280,
+      "municipio": "Andrelândia",
+      "uf": "MG",
+      "media_dias_internacao": 5.74
+    },
+    {
+      "codigo_municipio": 430066,
+      "municipio": "André da Rocha",
+      "uf": "RS",
+      "media_dias_internacao": 4.37
+    },
+    {
+      "codigo_municipio": 350220,
+      "municipio": "Angatuba",
+      "uf": "SP",
+      "media_dias_internacao": 4.03
+    },
+    {
+      "codigo_municipio": 260100,
+      "municipio": "Angelim",
+      "uf": "PE",
+      "media_dias_internacao": 4.66
+    },
+    {
+      "codigo_municipio": 420090,
+      "municipio": "Angelina",
+      "uf": "SC",
+      "media_dias_internacao": 5.99
+    }
+  ],
+  "columns": [
+    "codigo_municipio",
+    "municipio",
+    "uf",
+    "media_dias_internacao"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.4227601250167936,
+  "executed": true,
+  "kind": "answered",
+  "latency": 8.46454791596625,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12449,
+        "completion_tokens": 539,
+        "total_tokens": 12988,
+        "prompt_tokens_details": {
+          "cached_tokens": 12446,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 203,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 1348,
+        "completion_tokens": 233,
+        "total_tokens": 1581,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1345,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 117,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 9.105250041000545,
+  "system": "health-system-chatbot",
+  "id": "GT077",
+  "question": "Qual é a média de dias de internação por município de residência do paciente? Apresente os municípios separadamente, sem agrupar municípios de mesmo nome."
+}

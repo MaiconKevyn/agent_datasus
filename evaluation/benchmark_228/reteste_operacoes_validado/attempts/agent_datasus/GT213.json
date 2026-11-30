@@ -1,0 +1,193 @@
+{
+  "state": "respondido",
+  "answer": "Caráter da internação: Acidente no local trabalho ou a serv da empresa · Faixas contíguas de idade definidas por cortes_idade: 0–17 — Óbitos por 100 AIHs com desfecho informado (%): 0,00.\nCaráter da internação: Acidente no local trabalho ou a serv da empresa · Faixas contíguas de idade definidas por cortes_idade: 18–39 — Óbitos por 100 AIHs com desfecho informado (%): 1,62.\nCaráter da internação: Acidente no local trabalho ou a serv da empresa · Faixas contíguas de idade definidas por cortes_idade: 40–59 — Óbitos por 100 AIHs com desfecho informado (%): 1,69.\nCaráter da internação: Acidente no local trabalho ou a serv da empresa · Faixas contíguas de idade definidas por cortes_idade: 60–79 — Óbitos por 100 AIHs com desfecho informado (%): 4,26.\nCaráter da internação: Acidente no local trabalho ou a serv da empresa · Faixas contíguas de idade definidas por cortes_idade: 80+ — Óbitos por 100 AIHs com desfecho informado (%): 0,00.\nCaráter da internação: Acidente no trajeto para o trabalho · Faixas contíguas de idade definidas por cortes_idade: 0–17 — Óbitos por 100 AIHs com desfecho informado (%): 0,00.\nCaráter da internação: Acidente no trajeto para o trabalho · Faixas contíguas de idade definidas por cortes_idade: 18–39 — Óbitos por 100 AIHs com desfecho informado (%): 1,27.\nCaráter da internação: Acidente no trajeto para o trabalho · Faixas contíguas de idade definidas por cortes_idade: 40–59 — Óbitos por 100 AIHs com desfecho informado (%): 4,23.\nCaráter da internação: Acidente no trajeto para o trabalho · Faixas contíguas de idade definidas por cortes_idade: 60–79 — Óbitos por 100 AIHs com desfecho informado (%): 0,00.\nCaráter da internação: Eletivo · Faixas contíguas de idade definidas por cortes_idade: 0–17 — Óbitos por 100 AIHs com desfecho informado (%): 0,55.\nCaráter da internação: Eletivo · Faixas contíguas de idade definidas por cortes_idade: 18–39 — Óbitos por 100 AIHs com desfecho informado (%): 0,42.\nCaráter da internação: Eletivo · Faixas contíguas de idade definidas por cortes_idade: 40–59 — Óbitos por 100 AIHs com desfecho informado (%): 1,19.\nCaráter da internação: Eletivo · Faixas contíguas de idade definidas por cortes_idade: 60–79 — Óbitos por 100 AIHs com desfecho informado (%): 2,97.\nCaráter da internação: Eletivo · Faixas contíguas de idade definidas por cortes_idade: 80+ — Óbitos por 100 AIHs com desfecho informado (%): 7,92.\nCaráter da internação: Out tp lesões e envenen por agent quím físicos · Faixas contíguas de idade definidas por cortes_idade: 0–17 — Óbitos por 100 AIHs com desfecho informado (%): 0,77.\nCaráter da internação: Out tp lesões e envenen por agent quím físicos · Faixas contíguas de idade definidas por cortes_idade: 18–39 — Óbitos por 100 AIHs com desfecho informado (%): 2,08.\nCaráter da internação: Out tp lesões e envenen por agent quím físicos · Faixas contíguas de idade definidas por cortes_idade: 40–59 — Óbitos por 100 AIHs com desfecho informado (%): 2,62.\nCaráter da internação: Out tp lesões e envenen por agent quím físicos · Faixas contíguas de idade definidas por cortes_idade: 60–79 — Óbitos por 100 AIHs com desfecho informado (%): 4,30.\nCaráter da internação: Out tp lesões e envenen por agent quím físicos · Faixas contíguas de idade definidas por cortes_idade: 80+ — Óbitos por 100 AIHs com desfecho informado (%): 9,40.\nCaráter da internação: Outros tipo de acidente de trânsito · Faixas contíguas de idade definidas por cortes_idade: 0–17 — Óbitos por 100 AIHs com desfecho informado (%): 1,69.\nCaráter da internação: Outros tipo de acidente de trânsito · Faixas contíguas de idade definidas por cortes_idade: 18–39 — Óbitos por 100 AIHs com desfecho informado (%): 2,45.\nCaráter da internação: Outros tipo de acidente de trânsito · Faixas contíguas de idade definidas por cortes_idade: 40–59 — Óbitos por 100 AIHs com desfecho informado (%): 3,47.\nCaráter da internação: Outros tipo de acidente de trânsito · Faixas contíguas de idade definidas por cortes_idade: 60–79 — Óbitos por 100 AIHs com desfecho informado (%): 7,37.\nCaráter da internação: Outros tipo de acidente de trânsito · Faixas contíguas de idade definidas por cortes_idade: 80+ — Óbitos por 100 AIHs com desfecho informado (%): 11,69.\nCaráter da internação: Urgência · Faixas contíguas de idade definidas por cortes_idade: 0–17 — Óbitos por 100 AIHs com desfecho informado (%): 1,28.\nCaráter da internação: Urgência · Faixas contíguas de idade definidas por cortes_idade: 18–39 — Óbitos por 100 AIHs com desfecho informado (%): 0,95.\nCaráter da internação: Urgência · Faixas contíguas de idade definidas por cortes_idade: 40–59 — Óbitos por 100 AIHs com desfecho informado (%): 5,67.\nCaráter da internação: Urgência · Faixas contíguas de idade definidas por cortes_idade: 60–79 — Óbitos por 100 AIHs com desfecho informado (%): 11,49.\nCaráter da internação: Urgência · Faixas contíguas de idade definidas por cortes_idade: 80+ — Óbitos por 100 AIHs com desfecho informado (%): 19,33.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025."
+  ],
+  "sql": "SELECT ci.DESCRICAO AS carater, CASE WHEN i.IDADE IS NULL THEN NULL WHEN i.IDADE < 18 THEN '0–17' WHEN i.IDADE < 40 THEN '18–39' WHEN i.IDADE < 60 THEN '40–59' WHEN i.IDADE < 80 THEN '60–79' ELSE '80+' END AS faixa_idade, 100.0 * count(*) FILTER (WHERE i.MORTE) / nullif(count(i.MORTE), 0) AS mortalidade, count(*) AS _base, count(i.MORTE) AS _validos_mortalidade\nFROM internacao i\nLEFT JOIN car_int ci ON ci.CAR_INT = i.CAR_INT\nGROUP BY 1, 2\nORDER BY carater ASC NULLS LAST, faixa_idade ASC NULLS LAST\nLIMIT 30001",
+  "params": [],
+  "rows": [
+    [
+      "Acidente no local trabalho ou a serv da empresa",
+      "0–17",
+      0.0
+    ],
+    [
+      "Acidente no local trabalho ou a serv da empresa",
+      "18–39",
+      1.6176470588235294
+    ],
+    [
+      "Acidente no local trabalho ou a serv da empresa",
+      "40–59",
+      1.6901408450704225
+    ],
+    [
+      "Acidente no local trabalho ou a serv da empresa",
+      "60–79",
+      4.25531914893617
+    ],
+    [
+      "Acidente no local trabalho ou a serv da empresa",
+      "80+",
+      0.0
+    ],
+    [
+      "Acidente no trajeto para o trabalho",
+      "0–17",
+      0.0
+    ],
+    [
+      "Acidente no trajeto para o trabalho",
+      "18–39",
+      1.2738853503184713
+    ],
+    [
+      "Acidente no trajeto para o trabalho",
+      "40–59",
+      4.225352112676056
+    ],
+    [
+      "Acidente no trajeto para o trabalho",
+      "60–79",
+      0.0
+    ],
+    [
+      "Eletivo",
+      "0–17",
+      0.546646280372947
+    ],
+    [
+      "Eletivo",
+      "18–39",
+      0.419246038982774
+    ],
+    [
+      "Eletivo",
+      "40–59",
+      1.1935469034688932
+    ],
+    [
+      "Eletivo",
+      "60–79",
+      2.973091796456379
+    ],
+    [
+      "Eletivo",
+      "80+",
+      7.923707250877491
+    ],
+    [
+      "Out tp lesões e envenen por agent quím físicos",
+      "0–17",
+      0.7721126156771013
+    ],
+    [
+      "Out tp lesões e envenen por agent quím físicos",
+      "18–39",
+      2.0820786986234525
+    ],
+    [
+      "Out tp lesões e envenen por agent quím físicos",
+      "40–59",
+      2.621006062592168
+    ],
+    [
+      "Out tp lesões e envenen por agent quím físicos",
+      "60–79",
+      4.295862103223883
+    ],
+    [
+      "Out tp lesões e envenen por agent quím físicos",
+      "80+",
+      9.401954429874857
+    ],
+    [
+      "Outros tipo de acidente de trânsito",
+      "0–17",
+      1.6923637246570353
+    ],
+    [
+      "Outros tipo de acidente de trânsito",
+      "18–39",
+      2.4524593220646236
+    ],
+    [
+      "Outros tipo de acidente de trânsito",
+      "40–59",
+      3.4686527500961573
+    ],
+    [
+      "Outros tipo de acidente de trânsito",
+      "60–79",
+      7.366535810554119
+    ],
+    [
+      "Outros tipo de acidente de trânsito",
+      "80+",
+      11.69085916045508
+    ],
+    [
+      "Urgência",
+      "0–17",
+      1.2787485311151514
+    ],
+    [
+      "Urgência",
+      "18–39",
+      0.9466455200366768
+    ],
+    [
+      "Urgência",
+      "40–59",
+      5.672322477201965
+    ],
+    [
+      "Urgência",
+      "60–79",
+      11.492180343093109
+    ],
+    [
+      "Urgência",
+      "80+",
+      19.33292033255086
+    ]
+  ],
+  "columns": [
+    "carater",
+    "faixa_idade",
+    "mortalidade"
+  ],
+  "sql_seconds": 2.72548,
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.345437665993813,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5662,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5659
+        },
+        "output_tokens": 187,
+        "output_tokens_details": {
+          "reasoning_tokens": 78
+        },
+        "total_tokens": 5849
+      }
+    }
+  ],
+  "wall_seconds": 7.070334916003048,
+  "system": "agent_datasus",
+  "id": "GT213",
+  "question": "Como a taxa de mortalidade compara internações de urgência e eletivas por faixa etária (menores de 18, 18-39, 40-59, 60-79, 80 ou mais)?"
+}

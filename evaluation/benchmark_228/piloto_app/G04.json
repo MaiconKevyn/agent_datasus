@@ -1,0 +1,119 @@
+[
+  {
+    "question": "No cadastro de hospitais, conte os estabelecimentos com endereço no município de Juiz de Fora (MG). Quero o número de códigos CNES distintos.",
+    "state": "respondido",
+    "answer": "Hospitais cadastrados em Juiz de Fora (MG): 19. “Endereço no município” significa o município do estabelecimento registrado no cadastro (hospital.MUNIC_MOV), não a residência dos pacientes.",
+    "result": {
+      "linhas": [
+        [
+          19
+        ]
+      ],
+      "colunas": [
+        "codigos_cnes_distintos"
+      ],
+      "rotulos": [
+        "codigos_cnes_distintos"
+      ],
+      "sql": "SELECT COUNT(DISTINCT h.CNES) AS codigos_cnes_distintos\nFROM hospital h\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE strip_accents(m.NO_MUNICIPIO) = strip_accents('Juiz de Fora')\n  AND m.SG_UF = 'MG';",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 2.97887562494725,
+    "metrics": {
+      "modelo_ms": 2944.84,
+      "chamadas": 1,
+      "sql_ms": 8.41,
+      "total_ms": 2953.52,
+      "app_ms": 0.27
+    },
+    "context": [
+      "“Endereço no município” significa o município do estabelecimento registrado no cadastro (hospital.MUNIC_MOV), não a residência dos pacientes."
+    ]
+  },
+  {
+    "question": "Repita a contagem do cadastro, mudando a cidade para Uberaba, também em Minas.",
+    "state": "respondido",
+    "answer": "Estabelecimentos do cadastro de hospitais em Uberaba (MG): 12. “Repita” mantém a métrica e os filtros da pergunta anterior, inclusive a contagem de códigos CNES distintos. “Também em Minas” corresponde à UF MG.",
+    "result": {
+      "linhas": [
+        [
+          12
+        ]
+      ],
+      "colunas": [
+        "codigos_cnes_distintos"
+      ],
+      "rotulos": [
+        "codigos_cnes_distintos"
+      ],
+      "sql": "SELECT COUNT(DISTINCT h.CNES) AS codigos_cnes_distintos\nFROM hospital h\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE strip_accents(m.NO_MUNICIPIO) = strip_accents('Uberaba')\n  AND m.SG_UF = 'MG';",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 3.5803834999678656,
+    "metrics": {
+      "modelo_ms": 3561.36,
+      "chamadas": 1,
+      "sql_ms": 9.9,
+      "total_ms": 3571.52,
+      "app_ms": 0.26
+    },
+    "context": [
+      "“Repita” mantém a métrica e os filtros da pergunta anterior, inclusive a contagem de códigos CNES distintos.",
+      "“Também em Minas” corresponde à UF MG."
+    ]
+  },
+  {
+    "question": "Agora, entre os hospitais dessa última cidade, quantos CNES diferentes registraram ao menos uma saída hospitalar em setembro de 2017?",
+    "state": "respondido",
+    "answer": "CNES distintos com saída hospitalar em Uberaba (MG), setembro de 2017: 8. “Última cidade” refere-se a Uberaba (MG), a cidade da pergunta anterior. “Entre os hospitais dessa cidade” significa estabelecimentos localizados em Uberaba, ou seja, geografia do atendimento.",
+    "result": {
+      "linhas": [
+        [
+          8
+        ]
+      ],
+      "colunas": [
+        "codigos_cnes_distintos"
+      ],
+      "rotulos": [
+        "codigos_cnes_distintos"
+      ],
+      "sql": "SELECT COUNT(DISTINCT h.CNES) AS codigos_cnes_distintos\nFROM hospital h\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE strip_accents(m.NO_MUNICIPIO) = strip_accents('Uberaba')\n  AND m.SG_UF = 'MG'\n  AND EXISTS (\n    SELECT 1\n    FROM internacao i\n    WHERE i.CNES = h.CNES\n      AND year(i.DT_SAIDA) = 2017\n      AND month(i.DT_SAIDA) = 9\n  );",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 5.443220124929212,
+    "metrics": {
+      "modelo_ms": 5267.72,
+      "chamadas": 1,
+      "sql_ms": 168.03,
+      "total_ms": 5436.03,
+      "app_ms": 0.28
+    },
+    "context": [
+      "“Última cidade” refere-se a Uberaba (MG), a cidade da pergunta anterior.",
+      "“Entre os hospitais dessa cidade” significa estabelecimentos localizados em Uberaba, ou seja, geografia do atendimento."
+    ]
+  },
+  {
+    "question": "Quantos médicos estavam de plantão nesses estabelecimentos às oito da manhã do último domingo daquele mês?",
+    "state": "fora",
+    "answer": "O SIH/SUS contém registros de internações faturadas, não escalas de plantão ou contagens de médicos presentes em hospitais em horários específicos. Seria necessária uma fonte de dados de pessoal ou de escalas dos estabelecimentos.",
+    "result": null,
+    "options": [],
+    "seconds": 4.807359874946997,
+    "metrics": {
+      "modelo_ms": 4790.55,
+      "chamadas": 1,
+      "sql_ms": 4.39,
+      "total_ms": 4795.07,
+      "app_ms": 0.13
+    },
+    "context": []
+  }
+]

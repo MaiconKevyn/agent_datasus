@@ -1,0 +1,110 @@
+{
+  "id": "GT221",
+  "system": "agent_datasus",
+  "category": "hospital",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf_hosp",
+      "hospital",
+      "cnes",
+      "mortalidade",
+      "aihs",
+      "obitos",
+      "_base",
+      "_validos_mortalidade",
+      "_validos_obitos",
+      "referencia"
+    ],
+    "row_count": 5,
+    "rows": [
+      [
+        "MA",
+        "HOSPITAL DE CUIDADOS INTENSIVOS HCI",
+        "9161449",
+        61.39705882352941,
+        2448,
+        1503,
+        2448,
+        2448,
+        2448,
+        26.81110436846593
+      ],
+      [
+        "RS",
+        "ASSOCIACAO HOSPITALAR VILA NOVA",
+        "2693801",
+        53.71381758601857,
+        21972,
+        11802,
+        21972,
+        21972,
+        21972,
+        22.77027155246029
+      ],
+      [
+        "MA",
+        "HOSPITAL MACRORREGIONAL DRA RUTH NOLETO",
+        "9065768",
+        47.48637189582072,
+        3302,
+        1568,
+        3302,
+        3302,
+        3302,
+        26.81110436846593
+      ],
+      [
+        "MA",
+        "HOSPITAL DA CIDADE DR JACKSON LAGO",
+        "2308800",
+        47.19283342343038,
+        12949,
+        6111,
+        12949,
+        12949,
+        12949,
+        26.81110436846593
+      ],
+      [
+        "RS",
+        "HOSPITAL SAO VICENTE DE PAULO",
+        "2257815",
+        46.60596026490066,
+        1208,
+        563,
+        1208,
+        1208,
+        1208,
+        22.77027155246029
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "escopo",
+  "reason": "A resposta apresenta cinco hospitais, mas o pedido exige os cinco primeiros de cada estado, dez no total. Os cinco listados e seus valores correspondem à execução: três do MA e dois do RS. O SQL, porém, seleciona hospitais acima da taxa média estadual e aplica um limite global de cinco, em vez de ranquear e retornar cinco por estado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os nomes, CNES, taxas, volumes e óbitos reproduzem os resultados da execução, com taxas arredondadas corretamente. A execução filtrou hospitais dos estados MA e RS, internações com MARCA_UTI > 0 e pelo menos 501 AIHs, e ordenou os resultados por taxa decrescente, retornando cinco linhas. A coluna de referência também corresponde aos valores calculados para cada estado. A consulta não retornou cinco hospitais por estado, mas essa falta de cobertura do pedido não é alucinação."
+  }
+}

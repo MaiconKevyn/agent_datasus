@@ -1,0 +1,106 @@
+{
+  "id": "GT087",
+  "system": "health-system-chatbot",
+  "category": "taxa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano",
+      "uf",
+      "internacoes",
+      "taxa_mortalidade_pct"
+    ],
+    "row_count": 36,
+    "rows": [
+      [
+        2008,
+        "MA",
+        341139,
+        1.36
+      ],
+      [
+        2008,
+        "RS",
+        719196,
+        4.33
+      ],
+      [
+        2009,
+        "MA",
+        377322,
+        1.44
+      ],
+      [
+        2009,
+        "RS",
+        729539,
+        4.49
+      ],
+      [
+        2010,
+        "MA",
+        404975,
+        1.42
+      ],
+      [
+        2010,
+        "RS",
+        722677,
+        4.6
+      ],
+      [
+        2011,
+        "MA",
+        412163,
+        1.58
+      ],
+      [
+        2011,
+        "RS",
+        710975,
+        4.62
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta descreve corretamente a comparação entre MA e RS, os valores inicial e final e os picos de 2021; também identifica corretamente a UF de residência e o ano de internação. Porém, não apresenta a evolução anual completa solicitada: faltam as taxas dos demais anos para cada UF. O SQL calcula as taxas anuais por UF e os resultados exibidos correspondem aos valores esperados. A ressalva sobre 2025 é considerada compatível com a informação verificada no catálogo.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As taxas, os valores de início e fim e os picos de 2021 correspondem às linhas do resultado. O RS tem taxa maior que o MA em todos os anos apresentados, e após 2021 as taxas caem em ambas as UFs, com oscilações nos anos seguintes. A resposta identifica corretamente residência do paciente e ano de entrada (DT_INTER); a ressalva sobre a incompletude de 2025 é compatível com o metadado da base."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta resume corretamente que o RS teve taxas maiores que o MA em todos os anos, informa os valores de 2008 e 2025 e identifica corretamente o pico de ambas as UFs em 2021 (MA: 3,88%; RS: 7,84%). Porém, não apresenta a evolução anual completa solicitada. Também afirma que os dados de 2025 estão incompletos, ressalva não sustentada pelos resultados disponíveis. O SQL calcula as taxas por UF de residência e ano de internação, e suas 36 combinações de UF e ano e os valores correspondem aos esperados.",
+    "review": {
+      "label": "Partially Correct",
+      "complete": false,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": true,
+      "sql_equivalent_representation": true,
+      "cause": "redacao",
+      "reason": "A resposta descreve corretamente a comparação entre MA e RS, os valores inicial e final e os picos de 2021; também identifica corretamente a UF de residência e o ano de internação. Porém, não apresenta a evolução anual completa solicitada: faltam as taxas dos demais anos para cada UF. O SQL calcula as taxas anuais por UF e os resultados exibidos correspondem aos valores esperados. A ressalva sobre 2025 é considerada compatível com a informação verificada no catálogo."
+    }
+  }
+}

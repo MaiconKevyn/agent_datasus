@@ -1,0 +1,47 @@
+{
+  "id": "GT110",
+  "system": "health-system-chatbot",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "total_gasto_servicos_profissionais"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        54555954757.588776
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": true,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 54555954758.73,
+    "literal_found": false
+  },
+  "label": "Partially Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "agregacao",
+  "reason": "A resposta informa R$ 54.555.954.757,58, valor compatível com o resultado da consulta executada (54.555.954.757,588776, arredondado a centavos). Porém, a referência e o resultado esperado são R$ 54.555.954.758,73, uma diferença de R$ 1,15. A consulta soma os valores de VAL_SP e, como SUM ignora valores nulos, seu escopo é adequado; a divergência está no valor agregado. A alegação de que os valores são nominais não é contradita pelos dados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O total informado corresponde ao resultado da soma de VAL_SP (R$ 54.555.954.757,58 após arredondamento para centavos). O catálogo identifica VAL_SP como valor de serviços profissionais em reais e os valores da base como nominais."
+  }
+}

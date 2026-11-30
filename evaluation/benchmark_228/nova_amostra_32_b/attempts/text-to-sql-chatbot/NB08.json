@@ -1,0 +1,76 @@
+{
+  "state": "answered",
+  "answer": "Para ambos os sexos, a idade completa mais frequente foi 60 anos: **Feminino**, 64.505 AIHs; **Masculino**, 73.206 AIHs. O recorte de 2018 considera a data de internação (DT_INTER), e os nomes dos sexos seguem os rótulos da base.",
+  "sql": "WITH contagens AS (\n  SELECT s.DESCRICAO AS sexo,\n         i.IDADE AS idade,\n         COUNT(*) AS internacoes\n  FROM internacao i\n  JOIN sexo s ON i.SEXO = s.SEXO\n  WHERE year(i.DT_INTER) = 2018\n    AND i.IDADE >= 60\n  GROUP BY s.DESCRICAO, i.IDADE\n)\nSELECT sexo, idade, internacoes\nFROM contagens\nQUALIFY ROW_NUMBER() OVER (\n  PARTITION BY sexo\n  ORDER BY internacoes DESC, idade ASC\n) = 1\nORDER BY sexo\nLIMIT 10000",
+  "rows": [
+    [
+      "Feminino",
+      60,
+      64505
+    ],
+    [
+      "Masculino",
+      60,
+      73206
+    ]
+  ],
+  "columns": [
+    "sexo",
+    "idade",
+    "internacoes"
+  ],
+  "sql_seconds": 0.2840599160408601,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 10.329265084001236,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 13119,
+        "completion_tokens": 472,
+        "total_tokens": 13591,
+        "prompt_tokens_details": {
+          "cached_tokens": 12574,
+          "cache_write_tokens": 542,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 103,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 655,
+        "completion_tokens": 75,
+        "total_tokens": 730,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 11.082098874961957,
+  "system": "text-to-sql-chatbot",
+  "id": "NB08",
+  "question": "Entre as AIHs iniciadas em 2018 de pessoas com 60 anos ou mais, qual a idade completa mais frequente para cada sexo registrado? Informe o nome do sexo, a idade e a contagem. Prefira a menor idade em empate."
+}

@@ -1,0 +1,92 @@
+{
+  "id": "GT116",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid_principal",
+      "inicial",
+      "final",
+      "diferenca"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "O820",
+        173224,
+        560920,
+        387696
+      ],
+      [
+        "I219",
+        233888,
+        528527,
+        294639
+      ],
+      [
+        "I64",
+        570769,
+        862461,
+        291692
+      ],
+      [
+        "A419",
+        216587,
+        503673,
+        287086
+      ],
+      [
+        "A499",
+        120224,
+        400736,
+        280512
+      ],
+      [
+        "N390",
+        586235,
+        851831,
+        265596
+      ],
+      [
+        "J159",
+        205867,
+        426065,
+        220198
+      ],
+      [
+        "S525",
+        158652,
+        363046,
+        204394
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 10 diagnósticos com maior crescimento absoluto, com códigos, descrições e contagens corretas para ambos os períodos. Os valores coincidem com os resultados esperados, incluindo os crescimentos de 387.696 para O820 e 294.639 para I219. O SQL retorna os mesmos 10 códigos e valores; embora não inclua as descrições, os códigos identificam os diagnósticos e representam as mesmas entidades.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os códigos, contagens e crescimentos apresentados correspondem às linhas retornadas pela execução; os crescimentos também conferem por subtração. O SQL usa DT_INTER, portanto os períodos se referem às internações iniciadas, como pede a pergunta. As descrições dos diagnósticos são afirmações fornecidas no texto, mas não há evidência no resultado ou no catálogo para verificá-las; por isso, não é possível avaliá-las independentemente. Ainda assim, não há base para classificá-las como inventadas ou contraditas."
+  }
+}

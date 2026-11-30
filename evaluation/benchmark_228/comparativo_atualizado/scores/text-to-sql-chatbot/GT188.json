@@ -1,0 +1,88 @@
+{
+  "id": "GT188",
+  "system": "text-to-sql-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "regiao_de_saude",
+      "internacoes"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "Região 10 - Capital e Vale do Gravataí",
+        2718214
+      ],
+      [
+        "Região 08 - Vale do Caí e Metropolitana",
+        971380
+      ],
+      [
+        "Região 21 - Sul",
+        938095
+      ],
+      [
+        "Região 07 - Vale dos Sinos",
+        866291
+      ],
+      [
+        "Região 17 - Planalto",
+        577772
+      ],
+      [
+        "Região 03 - Fronteira Oeste",
+        556795
+      ],
+      [
+        "Região 23 - Caxias e Hortênsias",
+        509976
+      ],
+      [
+        "Região 01 - Verdes Campos",
+        463791
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente as três primeiras regiões e seus totais. Porém, a pergunta pede as 10 regiões, e as outras sete não são identificadas: dizer apenas que registraram entre 442.800 e 866.291 internações não apresenta a lista solicitada. A consulta calcula corretamente a contagem por região de residência no RS, e os resultados exibidos coincidem com os esperados.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os nomes e valores citados correspondem às linhas retornadas pela consulta. A afirmação de que a contagem usa a residência e não o local de atendimento é sustentada pelas junções com MUNIC_RES e municipios. O intervalo de 2008 a 2025 e o uso de altas registradas nesse período são compatíveis com os metadados da base e com a ausência de filtro temporal na consulta."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta identifica corretamente as três primeiras regiões e seus totais: Região 10 (2.718.214), Região 08 (971.380) e Região 21 (938.095). Porém, não informa os nomes e valores das outras sete regiões solicitadas; dizer apenas que ficaram entre 442.800 e 866.291 não completa a lista. A afirmação de que a base cobre 2008 a 2025 e de que as internações têm alta registrada nesse intervalo não é sustentada pelo SQL nem pelos resultados disponíveis. O SQL executado calcula corretamente as dez regiões por município de residência no RS, e as linhas exibidas coincidem com o resultado esperado.",
+    "review": {
+      "label": "Partially Correct",
+      "complete": false,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": true,
+      "sql_equivalent_representation": true,
+      "cause": "redacao",
+      "reason": "A resposta informa corretamente as três primeiras regiões e seus totais. Porém, a pergunta pede as 10 regiões, e as outras sete não são identificadas: dizer apenas que registraram entre 442.800 e 866.291 internações não apresenta a lista solicitada. A consulta calcula corretamente a contagem por região de residência no RS, e os resultados exibidos coincidem com os esperados."
+    }
+  }
+}

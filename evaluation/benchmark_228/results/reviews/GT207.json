@@ -1,0 +1,117 @@
+{
+  "id": "GT207",
+  "original": {
+    "id": "GT207",
+    "difficulty": "hard",
+    "question": "Quais diagnosticos tiveram maior custo total de UTI entre internacoes que resultaram em obito?",
+    "query": "SELECT c.\"DESCRICAO\" AS diagnostico, COUNT(*) AS total_obitos, ROUND(SUM(i.\"VAL_UTI\"), 2) AS custo_total_uti FROM internacoes i JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" WHERE i.\"MORTE\" = true AND i.\"VAL_UTI\" > 0 GROUP BY c.\"DESCRICAO\" HAVING COUNT(*) > 1000 ORDER BY custo_total_uti DESC LIMIT 10;",
+    "tables": [
+      "internacoes",
+      "cid"
+    ],
+    "notes": "Tema: custos. Metrica: sum_cost_deaths. Denominador/escopo: obitos com VAL_UTI positivo por diagnostico. Soma VAL_UTI em obitos por diagnostico com volume minimo.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...obitos, ROUND(SUM(i.\"VAL_UTI\"), 2) AS custo_total_uti FROM internacoes i JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" WHERE...\n                                                                      ^",
+    "seconds": 0.0007042920333333313,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais diagnosticos tiveram maior custo total de UTI entre internacoes que resultaram em obito? Liste os 10 primeiros.",
+    "sql": "SELECT c.\"DESCRICAO\" AS diagnostico, COUNT(*) AS total_obitos, ROUND(SUM(i.\"VAL_UTI\"), 2) AS custo_total_uti FROM internacao i LEFT JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" WHERE i.\"MORTE\" = true AND i.\"VAL_UTI\" > 0 GROUP BY c.\"DESCRICAO\" HAVING COUNT(*) > 1000 ORDER BY custo_total_uti DESC\nLIMIT 10",
+    "category": "join_dimensao",
+    "prior_reason": "Pergunta pede diagnóstico e custo; contagem é apoio."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais diagnósticos tiveram maior custo total de UTI entre internações que resultaram em óbito? Liste os 10 primeiros.",
+    "sql": "SELECT i.DIAG_PRINC AS codigo_diagnostico, COALESCE(c.DESCRICAO, cm.DESCRICAO, i.DIAG_PRINC) AS diagnostico, COUNT(*) AS total_obitos, ROUND(SUM(i.VAL_UTI), 2) AS custo_total_uti FROM internacao i LEFT JOIN cid c ON i.DIAG_PRINC = c.CID LEFT JOIN cid_manuais cm ON i.DIAG_PRINC = cm.CID WHERE i.MORTE = true AND i.VAL_UTI > 0 GROUP BY i.DIAG_PRINC, COALESCE(c.DESCRICAO, cm.DESCRICAO, i.DIAG_PRINC) HAVING COUNT(*) > 1000 ORDER BY custo_total_uti DESC LIMIT 10",
+    "reason": "A consulta candidata agrupa apenas pela descrição e, para códigos ausentes de cid, cria um único grupo NULL que mistura diagnósticos distintos. A junção com cid_manuais cobre códigos documentados fora de cid; o código do diagnóstico também é incluído na granularidade e serve de rótulo de fallback. Mantive o filtro de custo de UTI positivo, o limite mínimo de volume e a ordenação e quantidade solicitadas.",
+    "second_review": {
+      "status": "Corrected",
+      "question": "Quais diagnósticos principais tiveram o maior custo total de UTI registrado entre AIHs que resultaram em óbito e tiveram valor de UTI positivo? Considere apenas diagnósticos com mais de 1.000 dessas AIHs e liste os 10 primeiros.",
+      "reason": "A consulta corresponde ao construto e as junções não multiplicam AIHs. A redação foi ajustada para explicitar o filtro de mais de 1.000 AIHs, o escopo do custo e que o agrupamento usa o diagnóstico principal; a consulta candidata já implementa esses critérios."
+    }
+  },
+  "status": "Unverifiable",
+  "question": "Quais diagnósticos tiveram maior custo total de UTI entre internações que resultaram em óbito? Liste os 10 primeiros.",
+  "sql": "SELECT i.DIAG_PRINC AS codigo_diagnostico, COALESCE(c.DESCRICAO, cm.DESCRICAO, i.DIAG_PRINC) AS diagnostico, COUNT(*) AS total_obitos, ROUND(SUM(i.VAL_UTI), 2) AS custo_total_uti FROM internacao i LEFT JOIN cid c ON i.DIAG_PRINC = c.CID LEFT JOIN cid_manuais cm ON i.DIAG_PRINC = cm.CID WHERE i.MORTE = true AND i.VAL_UTI > 0 GROUP BY i.DIAG_PRINC, COALESCE(c.DESCRICAO, cm.DESCRICAO, i.DIAG_PRINC) HAVING COUNT(*) > 1000 ORDER BY custo_total_uti DESC LIMIT 10",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "codigo_diagnostico",
+      "diagnostico",
+      "total_obitos",
+      "custo_total_uti"
+    ],
+    "rows": [
+      [
+        "B342",
+        "Infecc p/coronavirus NE",
+        245532,
+        3624955538.86
+      ],
+      [
+        "A419",
+        "Septicemia NE",
+        296549,
+        1635187480.07
+      ],
+      [
+        "I64",
+        "Acid vasc cerebr NE como hemorrag isquemico",
+        132464,
+        610048010.33
+      ],
+      [
+        "J189",
+        "Pneumonia NE",
+        113528,
+        563639454.84
+      ],
+      [
+        "J960",
+        "Insuf respirat aguda",
+        100926,
+        499077311.81
+      ],
+      [
+        "A499",
+        "Infecc bacter NE",
+        68014,
+        402240491.06
+      ],
+      [
+        "A418",
+        "Outr septicemias espec",
+        67874,
+        386102337.39
+      ],
+      [
+        "I500",
+        "Insuf cardiaca congestiva",
+        78428,
+        373019622.62
+      ],
+      [
+        "I219",
+        "Infarto agudo do miocardio NE",
+        67068,
+        253349519.02
+      ],
+      [
+        "I509",
+        "Insuf cardiaca NE",
+        57129,
+        250798380.43
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.6106039590085857
+  },
+  "difficulty": "hard",
+  "category": "join_dimensao"
+}

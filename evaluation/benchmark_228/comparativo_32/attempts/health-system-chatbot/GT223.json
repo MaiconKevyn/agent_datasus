@@ -1,0 +1,102 @@
+{
+  "state": "answered",
+  "answer": "A taxa de AIHs por mil habitantes cresce do 1º quintil de PIB per capita (52,82) até o 4º (61,00), mas cai para 52,67 no 5º, a menor taxa entre os grupos. Cada quintil reúne 1.114 municípios; as taxas correspondem ao total de AIHs dividido pela população total de cada grupo. Consideram-se internações iniciadas em 2021 e o município de residência do paciente.",
+  "sql": "WITH internacoes_municipio AS (\n    SELECT i.MUNIC_RES AS municipio,\n           COUNT(*) AS internacoes\n    FROM internacao i\n    WHERE year(i.DT_INTER) = 2021\n    GROUP BY i.MUNIC_RES\n), municipios_com_dados AS (\n    SELECT s.CO_MUNICIPIO_6D AS municipio,\n           s.VL_PIB_PERCAPITA AS pib_per_capita,\n           s.QT_POPULACAO AS populacao,\n           COALESCE(im.internacoes, 0) AS internacoes\n    FROM socioeconomico s\n    LEFT JOIN internacoes_municipio im\n        ON im.municipio = s.CO_MUNICIPIO_6D\n    WHERE s.NU_ANO = 2021\n      AND s.VL_PIB_PERCAPITA IS NOT NULL\n      AND s.QT_POPULACAO IS NOT NULL\n      AND s.QT_POPULACAO > 0\n), municipios_com_quintil AS (\n    SELECT *,\n           NTILE(5) OVER (ORDER BY pib_per_capita, municipio) AS quintil\n    FROM municipios_com_dados\n)\nSELECT quintil,\n       COUNT(*) AS municipios,\n       SUM(internacoes) AS aihs,\n       SUM(populacao) AS habitantes,\n       ROUND(1000.0 * SUM(internacoes) / SUM(populacao), 2) AS aihs_por_mil_habitantes\nFROM municipios_com_quintil\nGROUP BY quintil\nORDER BY quintil",
+  "rows": [
+    {
+      "quintil": 1,
+      "municipios": 1114,
+      "aihs": 276564,
+      "habitantes": 5236111,
+      "aihs_por_mil_habitantes": 52.82
+    },
+    {
+      "quintil": 2,
+      "municipios": 1114,
+      "aihs": 543566,
+      "habitantes": 9664862,
+      "aihs_por_mil_habitantes": 56.24
+    },
+    {
+      "quintil": 3,
+      "municipios": 1114,
+      "aihs": 907877,
+      "habitantes": 15561823,
+      "aihs_por_mil_habitantes": 58.34
+    },
+    {
+      "quintil": 4,
+      "municipios": 1114,
+      "aihs": 1524756,
+      "habitantes": 24995075,
+      "aihs_por_mil_habitantes": 61.0
+    },
+    {
+      "quintil": 5,
+      "municipios": 1114,
+      "aihs": 8313765,
+      "habitantes": 157859768,
+      "aihs_por_mil_habitantes": 52.67
+    }
+  ],
+  "columns": [
+    "quintil",
+    "municipios",
+    "aihs",
+    "habitantes",
+    "aihs_por_mil_habitantes"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.19799066602718085,
+  "executed": true,
+  "kind": "answered",
+  "latency": 9.192816499969922,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12799,
+        "completion_tokens": 961,
+        "total_tokens": 13760,
+        "prompt_tokens_details": {
+          "cached_tokens": 12796,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 361,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 965,
+        "completion_tokens": 102,
+        "total_tokens": 1067,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 9.849894415936433,
+  "system": "health-system-chatbot",
+  "id": "GT223",
+  "question": "Como varia, por quintil de PIB per capita de 2021, a taxa de AIHs por mil habitantes entre os municípios com PIB per capita e população disponíveis nesse ano? Considere as internações iniciadas em 2021 e o município de residência do paciente."
+}

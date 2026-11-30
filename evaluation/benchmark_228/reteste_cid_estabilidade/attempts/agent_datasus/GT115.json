@@ -1,0 +1,145 @@
+{
+  "state": "respondido",
+  "answer": "Especialidade do leito da AIH: Cirúrgico · Estabelecimento (nome): HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO · CNES do estabelecimento: 2078015 — Valor total das AIHs (R$): 1.830.467.859,02.\nEspecialidade do leito da AIH: Clínico · Estabelecimento (nome): HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO · CNES do estabelecimento: 2078015 — Valor total das AIHs (R$): 1.186.730.005,36.\nEspecialidade do leito da AIH: Crônicos · Estabelecimento (nome): CASAS ANDRE LUIZ GUARULHOS · CNES do estabelecimento: 2082276 — Valor total das AIHs (R$): 262.814.507,23.\nEspecialidade do leito da AIH: Leito dia / AIDS · Estabelecimento (nome): HOSPITAL NOSSA SENHORA DA CONCEICAO · CNES do estabelecimento: 2237571 — Valor total das AIHs (R$): 3.184.775,20.\nEspecialidade do leito da AIH: Leito dia / cirúrgico · Estabelecimento (nome): HOSPITAL DAS CLINICAS FAEPA RIBEIRAO PRETO · CNES do estabelecimento: 2082187 — Valor total das AIHs (R$): 44.320.505,68.\nEspecialidade do leito da AIH: Leito dia / geriatria · Estabelecimento (nome): HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO · CNES do estabelecimento: 2078015 — Valor total das AIHs (R$): 537.190,79.\nEspecialidade do leito da AIH: Leito dia / intercorrência pós-transplante · Estabelecimento (nome): HOSPITAL AMARAL CARVALHO JAU · CNES do estabelecimento: 2083086 — Valor total das AIHs (R$): 23.122.426,22.\nEspecialidade do leito da AIH: Leito dia / saúde mental · Estabelecimento (nome): CLINICA DR HELIO ROTENBERG · CNES do estabelecimento: 0016292 — Valor total das AIHs (R$): 21.371.721,24.\nEspecialidade do leito da AIH: Não documentado · Estabelecimento (nome): HOSPITAL DE AMOR NOSSA SENHORA · CNES do estabelecimento: 9662561 — Valor total das AIHs (R$): 44.552.797,67.\nEspecialidade do leito da AIH: Obstétrico · Estabelecimento (nome): MATERNIDADE DONA EVANGELINA ROSA · CNES do estabelecimento: 2323397 — Valor total das AIHs (R$): 158.162.596,62.\nEspecialidade do leito da AIH: Pediátrico · Estabelecimento (nome): IMIP · CNES do estabelecimento: 0000434 — Valor total das AIHs (R$): 452.379.934,68.\nEspecialidade do leito da AIH: Pneumologia sanitária · Estabelecimento (nome): HOSPITAL LEONOR MENDES DE BARROS · CNES do estabelecimento: 3753433 — Valor total das AIHs (R$): 50.899.716,85.\nEspecialidade do leito da AIH: Psiquiatria · Estabelecimento (nome): INSTITUTO AMERICO BAIRRAL DE PSIQUIATRIA · CNES do estabelecimento: 2085143 — Valor total das AIHs (R$): 119.991.061,90.\nEspecialidade do leito da AIH: Reabilitação · Estabelecimento (nome): SARAH BRASILIA · CNES do estabelecimento: 2673916 — Valor total das AIHs (R$): 36.854.290,40.\nEspecialidade do leito da AIH: Saúde mental (longa permanência) · Estabelecimento (nome): ABEMP · CNES do estabelecimento: 2372150 — Valor total das AIHs (R$): 0,00.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Ranking solicitado: 1 grupos por Valor total das AIHs (R$).",
+    "Ranking separado por Especialidade do leito da AIH.",
+    "Cada grupo deve ter pelo menos 501 AIHs."
+  ],
+  "sql": "SELECT * FROM (\nSELECT CASE i.ESPEC WHEN 1 THEN 'Cirúrgico' WHEN 2 THEN 'Obstétrico' WHEN 3 THEN 'Clínico' WHEN 4 THEN 'Crônicos' WHEN 5 THEN 'Psiquiatria' WHEN 6 THEN 'Pneumologia sanitária' WHEN 7 THEN 'Pediátrico' WHEN 8 THEN 'Reabilitação' WHEN 9 THEN 'Leito dia / cirúrgico' WHEN 10 THEN 'Leito dia / AIDS' WHEN 11 THEN 'Leito dia / fibrose cística' WHEN 12 THEN 'Leito dia / intercorrência pós-transplante' WHEN 13 THEN 'Leito dia / geriatria' WHEN 14 THEN 'Leito dia / saúde mental' WHEN 17 THEN 'Não documentado' WHEN 87 THEN 'Saúde mental (longa permanência)' ELSE 'Código ' || cast(i.ESPEC as varchar) END AS especialidade, h.NO_HOSPITAL AS hospital, i.CNES AS cnes, cast(sum(cast(i.VAL_TOT as decimal(18,2))) as double) AS valor_total, count(*) AS _base, count(i.VAL_TOT) AS _validos_valor_total\nFROM internacao i\nLEFT JOIN hospital h ON h.CNES = i.CNES\nGROUP BY 1, 2, 3\nHAVING count(*) >= ?\n) AS grupos\nQUALIFY row_number() OVER (PARTITION BY especialidade ORDER BY valor_total DESC NULLS LAST, especialidade ASC NULLS LAST, hospital ASC NULLS LAST, cnes ASC NULLS LAST) <= ?\nORDER BY especialidade, valor_total DESC NULLS LAST, especialidade ASC NULLS LAST, hospital ASC NULLS LAST, cnes ASC NULLS LAST\nLIMIT 51",
+  "params": [
+    501,
+    1
+  ],
+  "rows": [
+    [
+      "Cirúrgico",
+      "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+      "2078015",
+      1830467859.02
+    ],
+    [
+      "Clínico",
+      "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+      "2078015",
+      1186730005.36
+    ],
+    [
+      "Crônicos",
+      "CASAS ANDRE LUIZ GUARULHOS",
+      "2082276",
+      262814507.23
+    ],
+    [
+      "Leito dia / AIDS",
+      "HOSPITAL NOSSA SENHORA DA CONCEICAO",
+      "2237571",
+      3184775.2
+    ],
+    [
+      "Leito dia / cirúrgico",
+      "HOSPITAL DAS CLINICAS FAEPA RIBEIRAO PRETO",
+      "2082187",
+      44320505.68
+    ],
+    [
+      "Leito dia / geriatria",
+      "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+      "2078015",
+      537190.79
+    ],
+    [
+      "Leito dia / intercorrência pós-transplante",
+      "HOSPITAL AMARAL CARVALHO JAU",
+      "2083086",
+      23122426.22
+    ],
+    [
+      "Leito dia / saúde mental",
+      "CLINICA DR HELIO ROTENBERG",
+      "0016292",
+      21371721.24
+    ],
+    [
+      "Não documentado",
+      "HOSPITAL DE AMOR NOSSA SENHORA",
+      "9662561",
+      44552797.67
+    ],
+    [
+      "Obstétrico",
+      "MATERNIDADE DONA EVANGELINA ROSA",
+      "2323397",
+      158162596.62
+    ],
+    [
+      "Pediátrico",
+      "IMIP",
+      "0000434",
+      452379934.68
+    ],
+    [
+      "Pneumologia sanitária",
+      "HOSPITAL LEONOR MENDES DE BARROS",
+      "3753433",
+      50899716.85
+    ],
+    [
+      "Psiquiatria",
+      "INSTITUTO AMERICO BAIRRAL DE PSIQUIATRIA",
+      "2085143",
+      119991061.9
+    ],
+    [
+      "Reabilitação",
+      "SARAH BRASILIA",
+      "2673916",
+      36854290.4
+    ],
+    [
+      "Saúde mental (longa permanência)",
+      "ABEMP",
+      "2372150",
+      0.0
+    ]
+  ],
+  "columns": [
+    "especialidade",
+    "hospital",
+    "cnes",
+    "valor_total"
+  ],
+  "sql_seconds": 3.97565,
+  "executed": true,
+  "kind": "answered",
+  "latency": 6.575947167002596,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5048,
+        "input_tokens_details": {
+          "cache_write_tokens": 63,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 63
+          },
+          "cached_tokens": 4982
+        },
+        "output_tokens": 234,
+        "output_tokens_details": {
+          "reasoning_tokens": 135
+        },
+        "total_tokens": 5282
+      }
+    }
+  ],
+  "wall_seconds": 7.868946958973538,
+  "system": "agent_datasus",
+  "id": "GT115",
+  "question": "Para cada especialidade do leito registrada na AIH, qual hospital teve a maior receita total nominal de internações, considerando apenas hospitais com mais de 500 internações nessa especialidade? Considere todas as internações disponíveis na base."
+}

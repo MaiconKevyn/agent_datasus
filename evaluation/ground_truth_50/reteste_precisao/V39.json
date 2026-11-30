@@ -1,0 +1,35 @@
+{
+  "pergunta": "No cadastro hospitalar, quantos municípios de Minas Gerais abrigam pelo menos um hospital com código de gestão 1 e outro com código de gestão 2?",
+  "segundos": 3.2870117500424385,
+  "estado": "respondido",
+  "resposta": "Municípios de Minas Gerais com hospitais dos dois códigos de gestão: 15. Interpreto “abrigam hospitais” como município onde o estabelecimento está localizado (MUNIC_MOV), não município de residência de pacientes. Considero os códigos de gestão '1' e '2' exatamente como registrados no cadastro hospitalar; não atribuo rótulos a esses códigos.",
+  "turno": "0c82b190eec34c4e92be0493f38ba7d0",
+  "contexto": [
+    "Interpreto “abrigam hospitais” como município onde o estabelecimento está localizado (MUNIC_MOV), não município de residência de pacientes.",
+    "Considero os códigos de gestão '1' e '2' exatamente como registrados no cadastro hospitalar; não atribuo rótulos a esses códigos."
+  ],
+  "consulta": {
+    "linhas": [
+      [
+        15
+      ]
+    ],
+    "colunas": [
+      "municipios_com_ambos_os_codigos_de_gestao"
+    ],
+    "rotulos": [
+      "municipios_com_ambos_os_codigos_de_gestao"
+    ],
+    "sql": "SELECT COUNT(*) AS municipios_com_ambos_os_codigos_de_gestao\nFROM (\n    SELECT m.CO_MUNICIPIO_6D\n    FROM hospital h\n    JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\n    WHERE m.SG_UF = 'MG'\n      AND h.GESTAO IN ('1', '2')\n    GROUP BY m.CO_MUNICIPIO_6D\n    HAVING COUNT(DISTINCT h.GESTAO) = 2\n) AS municipios",
+    "parametros": [],
+    "truncado": false
+  },
+  "opcoes": [],
+  "metricas": {
+    "modelo_ms": 3270.01,
+    "chamadas": 1,
+    "sql_ms": 13.67,
+    "total_ms": 3284.03,
+    "app_ms": 0.36
+  }
+}

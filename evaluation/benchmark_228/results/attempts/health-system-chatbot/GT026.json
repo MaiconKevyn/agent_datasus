@@ -1,0 +1,66 @@
+{
+  "state": "answered",
+  "answer": "O valor médio das internações que resultaram em óbito foi de R$ 5.360,05. O cálculo considera o valor total nominal da AIH e todo o período disponível.",
+  "sql": "SELECT ROUND(AVG(VAL_TOT), 2) AS valor_medio\nFROM internacao\nWHERE MORTE = TRUE",
+  "rows": [
+    {
+      "valor_medio": 5360.05
+    }
+  ],
+  "columns": [
+    "valor_medio"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.2353807910112664,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.543518415943254,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12701,
+        "completion_tokens": 207,
+        "total_tokens": 12908,
+        "prompt_tokens_details": {
+          "cached_tokens": 12698,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 64,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 443,
+        "completion_tokens": 42,
+        "total_tokens": 485,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 5.222175250004511,
+  "system": "health-system-chatbot",
+  "id": "GT026",
+  "question": "Qual o valor médio das internações que resultaram em óbito?"
+}

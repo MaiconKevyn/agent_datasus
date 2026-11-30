@@ -1,0 +1,101 @@
+{
+  "id": "GT186",
+  "system": "agent_datasus",
+  "category": "hospital",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "hospital",
+      "cnes",
+      "obitos",
+      "_base",
+      "_validos_obitos"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "HOSPITAL DA RESTAURACAO",
+        "0000655",
+        59978,
+        588204,
+        588204
+      ],
+      [
+        "HOSPITAL DE BASE DE SAO JOSE DO RIO PRETO",
+        "2077396",
+        42062,
+        689236,
+        689236
+      ],
+      [
+        "INSTITUTO DO CANCER DO ESTADO DE SAO PAULO",
+        "6123740",
+        39888,
+        334405,
+        334405
+      ],
+      [
+        "HGNI HOSPITAL GERAL DE NOVA IGUACU",
+        "2798662",
+        38185,
+        372315,
+        372315
+      ],
+      [
+        "HOSPITAL NOSSA SENHORA DA CONCEICAO",
+        "2237571",
+        38183,
+        667163,
+        667163
+      ],
+      [
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        "2078015",
+        37063,
+        871017,
+        871017
+      ],
+      [
+        "SANTA CASA DE BELO HORIZONTE",
+        "0027014",
+        36918,
+        730711,
+        730711
+      ],
+      [
+        "HOSP STA MARCELINA SAO PAULO",
+        "2077477",
+        36647,
+        496527,
+        496527
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente os cinco primeiros hospitais e seus números de óbitos, mas não apresenta os outros cinco solicitados; dizer que estão nos detalhes da consulta não os inclui na resposta. O SQL retorna os 10 hospitais e os valores correspondentes ao pedido; CNES e colunas auxiliares não alteram os resultados solicitados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": false,
+    "reason": "Os cinco nomes, CNES e totais de óbitos apresentados coincidem com as linhas correspondentes da execução. Porém, a resposta não informa os outros cinco hospitais do ranking de 10: diz apenas que estão nos detalhes da consulta, que não foram incluídos no texto fornecido. Isso é falta de cobertura do pedido, não uma afirmação factual inventada. Não há contradição central com os dados."
+  }
+}

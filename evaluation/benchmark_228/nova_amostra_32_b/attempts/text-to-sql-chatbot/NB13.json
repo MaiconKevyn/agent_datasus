@@ -1,0 +1,46 @@
+{
+  "state": "answered",
+  "answer": "Maior valor nominal de serviços hospitalares por AIH com alta em junho de 2018: R$ 225.424,66 (valor nominal). “Alta em junho de 2018” usa DT_SAIDA como critério temporal. “Valor nominal registrado só para serviços hospitalares” corresponde à coluna VAL_SH, em reais nominais.",
+  "sql": "SELECT MAX(VAL_SH) AS maior_valor_servicos_hospitalares\nFROM internacao\nWHERE year(DT_SAIDA) = 2018\n  AND month(DT_SAIDA) = 6",
+  "rows": [
+    [
+      225424.65999999997
+    ]
+  ],
+  "columns": [
+    "maior_valor_servicos_hospitalares"
+  ],
+  "sql_seconds": 0.31990474998019636,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.9503075000829995,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12939,
+        "completion_tokens": 335,
+        "total_tokens": 13274,
+        "prompt_tokens_details": {
+          "cached_tokens": 12574,
+          "cache_write_tokens": 362,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 46,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 4.644483124953695,
+  "system": "text-to-sql-chatbot",
+  "id": "NB13",
+  "question": "Qual o maior valor nominal registrado só para serviços hospitalares em uma AIH com alta em junho de 2018?"
+}

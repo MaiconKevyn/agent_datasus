@@ -1,0 +1,59 @@
+{
+  "id": "GT093",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf_res",
+      "ano_entrada",
+      "obitos",
+      "_base",
+      "_validos_obitos"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "MA",
+        2021,
+        17704,
+        456436,
+        456436
+      ],
+      [
+        "RS",
+        2021,
+        56408,
+        719533,
+        719533
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa corretamente que, tanto no MA quanto no RS, o maior número de óbitos ocorreu em 2021: 17.704 no MA e 56.408 no RS. Os valores correspondem aos resultados obtidos; as colunas auxiliares do resultado SQL não alteram a equivalência.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os anos e as contagens de óbitos informados correspondem exatamente às linhas retornadas pela execução: MA, 2021, 17.704; RS, 2021, 56.408. “Ano de entrada” também corresponde ao agrupamento por DT_INTER no SQL. As afirmações sobre AIHs e UF de residência são consistentes com a consulta."
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "id": "GT174",
+  "system": "health-system-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "capitulo_cid",
+      "internacoes"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "XV. Gravidez, parto e puerpério",
+        41827920
+      ],
+      [
+        "X. Doenças do aparelho respiratório",
+        22409110
+      ],
+      [
+        "XIX. Lesões, envenenamento e outras consequências de causas externas",
+        20987126
+      ],
+      [
+        "IX. Doenças do aparelho circulatório",
+        20838983
+      ],
+      [
+        "XI. Doenças do aparelho digestivo",
+        20304448
+      ],
+      [
+        "I. Algumas doenças infecciosas e parasitárias",
+        16650558
+      ],
+      [
+        "XIV. Doenças do aparelho geniturinário",
+        14818424
+      ],
+      [
+        "II. Neoplasias [tumores]",
+        14187103
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta identifica corretamente o primeiro capítulo (41.827.920), os três seguintes e o décimo lugar (4.872.336), com valores compatíveis com a execução. Porém, não informa os capítulos e valores do quinto ao nono lugares, portanto não apresenta os dez solicitados. A consulta calcula a contagem por capítulo e retorna os dez maiores; os resultados exibidos coincidem com os esperados.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os rótulos e valores citados correspondem às linhas retornadas pela execução, inclusive o primeiro, os três seguintes e o décimo lugar. A nota sobre 2008–2025 e o uso da data de saída como competência é compatível com os metadados. A resposta não enumera todos os dez capítulos, mas essa falta de cobertura não é uma alucinação."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta informa corretamente os capítulos e valores do 1º ao 4º lugar e do 10º lugar, mas omite os capítulos e valores do 5º ao 9º, portanto não apresenta os dez itens solicitados. O SQL calcula a contagem por capítulo e retorna os mesmos dez resultados da referência. A afirmação de que a base cobre 2008 a 2025 e usa a data de saída não é sustentada pelo resultado disponível.",
+    "review": {
+      "label": "Partially Correct",
+      "complete": false,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": true,
+      "sql_equivalent_representation": true,
+      "cause": "redacao",
+      "reason": "A resposta identifica corretamente o primeiro capítulo (41.827.920), os três seguintes e o décimo lugar (4.872.336), com valores compatíveis com a execução. Porém, não informa os capítulos e valores do quinto ao nono lugares, portanto não apresenta os dez solicitados. A consulta calcula a contagem por capítulo e retorna os dez maiores; os resultados exibidos coincidem com os esperados."
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "GT144",
+  "original": {
+    "id": "GT144",
+    "difficulty": "easy",
+    "question": "Quantas internacoes por infarto agudo do miocardio foram registradas?",
+    "query": "SELECT COUNT(*) AS total_infarto_agudo FROM internacoes WHERE \"DIAG_PRINC\" LIKE 'I21%';",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Tema: doencas especificas. Metrica: count. Denominador/escopo: internacoes com CID I21%. Usa CID I21 para infarto agudo do miocardio.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT COUNT(*) AS total_infarto_agudo FROM internacoes WHERE \"DIAG_PRINC\" LIKE 'I21%';\n                                                    ^",
+    "seconds": 0.0005965419695712626,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantas internacoes por infarto agudo do miocardio foram registradas?",
+    "sql": "SELECT COUNT(*) AS total_infarto_agudo FROM internacao WHERE \"DIAG_PRINC\" LIKE 'I21%'",
+    "category": "filtro",
+    "prior_reason": "IAM aceita I21 ou I21-I22."
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Quantas internações por infarto agudo do miocárdio foram registradas?",
+    "reason": "O SQL consulta o fato correto e conta AIHs, cuja granularidade é uma linha por internação. O filtro pelo prefixo I21 corresponde à categoria CID-10 de infarto agudo do miocárdio; a nota da candidata sobre incluir I22 não altera a intenção original, que especifica I21."
+  },
+  "status": "Corrected",
+  "question": "Quantas internações por infarto agudo do miocárdio foram registradas?",
+  "sql": "SELECT COUNT(*) AS total_infarto_agudo FROM internacao WHERE \"DIAG_PRINC\" LIKE 'I21%'",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "total_infarto_agudo"
+    ],
+    "rows": [
+      [
+        2063285
+      ]
+    ],
+    "truncated": false,
+    "seconds": 1.6236206670291722
+  },
+  "difficulty": "easy",
+  "category": "filtro",
+  "confirmation": {
+    "ok": true,
+    "reason": "DIAG_PRINC LIKE 'I21%' seleciona os códigos CID-10 sem ponto da categoria I21 (infarto agudo do miocárdio), incluindo suas subcategorias. COUNT(*) conta internações, pois cada linha de internacao corresponde a uma AIH única. A consulta não adiciona filtros nem joins que alterem a contagem. O total abrange os dados disponíveis de 2008 a 2025; ressalve que o fim de 2025 está incompleto."
+  }
+}

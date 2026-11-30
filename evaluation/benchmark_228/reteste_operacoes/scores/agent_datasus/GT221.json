@@ -1,0 +1,110 @@
+{
+  "id": "GT221",
+  "system": "agent_datasus",
+  "category": "hospital",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf_hosp",
+      "cnes",
+      "hospital",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "MA",
+        "9161449",
+        "HOSPITAL DE CUIDADOS INTENSIVOS HCI",
+        61.39705882352941,
+        2448,
+        2448
+      ],
+      [
+        "MA",
+        "9065768",
+        "HOSPITAL MACRORREGIONAL DRA RUTH NOLETO",
+        47.48637189582072,
+        3302,
+        3302
+      ],
+      [
+        "MA",
+        "2308800",
+        "HOSPITAL DA CIDADE DR JACKSON LAGO",
+        47.19283342343038,
+        12949,
+        12949
+      ],
+      [
+        "MA",
+        "3388301",
+        "COMPLEXO HOSPITALAR GENTIL FILHO",
+        46.12946109009101,
+        9779,
+        9779
+      ],
+      [
+        "MA",
+        "2531208",
+        "INCOR SANTA MONICA",
+        45.52845528455285,
+        984,
+        984
+      ],
+      [
+        "RS",
+        "2693801",
+        "ASSOCIACAO HOSPITALAR VILA NOVA",
+        53.71381758601857,
+        21972,
+        21972
+      ],
+      [
+        "RS",
+        "2257815",
+        "HOSPITAL SAO VICENTE DE PAULO",
+        46.60596026490066,
+        1208,
+        1208
+      ],
+      [
+        "RS",
+        "2263858",
+        "HOSPITAL DE CARIDADE SAO VICENTE DE PAULO",
+        46.4336940931021,
+        7669,
+        7669
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os cinco hospitais de cada estado, com nomes, CNES e taxas, e todos correspondem às linhas exibidas na execução. As taxas arredondadas a duas casas coincidem com os resultados esperados. A execução também mostra que, nesses grupos, a quantidade de AIHs com desfecho informado é igual à base total; portanto, a taxa exibida corresponde à taxa de óbito solicitada. As colunas auxiliares do SQL não alteram as entidades nem os valores pedidos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez hospitais, as UFs, os CNES, os nomes e as taxas informadas correspondem às linhas retornadas pela execução, com arredondamento para duas casas decimais. A consulta selecionou internações com MARCA_UTI > 0, agrupou pelo estado do estabelecimento e exigiu pelo menos 501 AIHs por hospital. As contagens de AIHs com desfecho informado coincidem com as contagens usadas no cálculo das taxas para os hospitais apresentados."
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "id": "GT113",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio_res",
+      "mortalidade",
+      "aihs",
+      "obitos",
+      "_base",
+      "_validos_mortalidade",
+      "_validos_obitos",
+      "referencia"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "Pinheiro Machado",
+        7.726550079491256,
+        12580,
+        972,
+        12580,
+        12580,
+        12580,
+        5.1946214422767945
+      ],
+      [
+        "Pirapó",
+        7.637954239569313,
+        2972,
+        227,
+        2972,
+        2972,
+        2972,
+        5.1946214422767945
+      ],
+      [
+        "Santo Antônio das Missões",
+        7.558522139701044,
+        10637,
+        804,
+        10637,
+        10637,
+        10637,
+        5.1946214422767945
+      ],
+      [
+        "Morro Redondo",
+        7.557377049180328,
+        6100,
+        461,
+        6100,
+        6100,
+        6100,
+        5.1946214422767945
+      ],
+      [
+        "Uruguaiana",
+        7.329256376562553,
+        118716,
+        8701,
+        118716,
+        118716,
+        118716,
+        5.1946214422767945
+      ],
+      [
+        "Rosário do Sul",
+        7.268523739709034,
+        53202,
+        3867,
+        53202,
+        53202,
+        53202,
+        5.1946214422767945
+      ],
+      [
+        "Bagé",
+        7.219996771874221,
+        136302,
+        9841,
+        136302,
+        136302,
+        136302,
+        5.1946214422767945
+      ],
+      [
+        "Bozano",
+        7.14900947459087,
+        2322,
+        166,
+        2322,
+        2322,
+        2322,
+        5.1946214422767945
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 10 municípios esperados, com suas taxas e totais de internações corretos, e informa a referência estadual de 5,19%. As contagens de óbitos também correspondem aos dados executados. O SQL calcula a mortalidade por município e a média estadual, aplica o corte de pelo menos 501 internações (equivalente a mais de 500) e retorna os mesmos municípios e valores solicitados; as colunas auxiliares não alteram essa correspondência.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os nomes, as contagens e as taxas da tabela correspondem às linhas da execução, com arredondamento a duas casas; a referência de 5,19% também corresponde ao resultado. A consulta filtra residência no RS, exige pelo menos 501 AIHs, calcula óbitos por AIH com desfecho informado e retorna os 10 maiores municípios acima da referência. A descrição do desfecho como óbito durante a internação é respaldada pelo catálogo."
+  }
+}

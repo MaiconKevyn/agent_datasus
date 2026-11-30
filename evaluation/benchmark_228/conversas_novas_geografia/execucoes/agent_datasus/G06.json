@@ -1,0 +1,121 @@
+[
+  {
+    "state": "respondido",
+    "answer": "Internações (AIHs): 1.059.726.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "aihs"
+      ],
+      "rotulos": [
+        "Internações (AIHs)"
+      ],
+      "linhas": [
+        [
+          1059726
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE (i.DT_INTER BETWEEN ? AND ?)\nLIMIT 30001",
+      "parametros": [
+        "2023-01-01",
+        "2023-01-31"
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (entrada): 2008–2025.",
+      "Mês de entrada (AAAA-MM) = 2023-01"
+    ],
+    "history_used": false,
+    "question": "Quero um único total para todo o Brasil: quantas internações começaram em janeiro de 2023?",
+    "seconds": 2.050093041965738
+  },
+  {
+    "state": "esclarecer",
+    "answer": "Para Mossoró, no Rio Grande do Norte, escolha o recorte da consulta: local de residência da pessoa ou local do hospital.",
+    "choices": [
+      "Local de residência",
+      "Local do hospital"
+    ],
+    "result": null,
+    "context": [],
+    "history_used": true,
+    "question": "E qual é esse número se o recorte for Mossoró, no Rio Grande do Norte?",
+    "seconds": 3.785887875012122
+  },
+  {
+    "state": "respondido",
+    "answer": "Internações (AIHs): 2.245.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "aihs"
+      ],
+      "rotulos": [
+        "Internações (AIHs)"
+      ],
+      "linhas": [
+        [
+          2245
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN hospital h ON h.CNES = i.CNES\nLEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END\nWHERE lower(strip_accents(mh.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(mh.SG_UF)) = lower(strip_accents(?)) AND (i.DT_INTER BETWEEN ? AND ?)\nLIMIT 30001",
+      "parametros": [
+        "Mossoró",
+        "RN",
+        "2023-01-01",
+        "2023-01-31"
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (entrada): 2008–2025.",
+      "Município do hospital = Mossoró",
+      "UF do hospital = RN",
+      "Mês de entrada (AAAA-MM) = 2023-01"
+    ],
+    "history_used": true,
+    "question": "Nesse caso use o município onde fica o hospital que prestou o atendimento.",
+    "seconds": 2.760170791996643
+  },
+  {
+    "state": "respondido",
+    "answer": "Internações (AIHs): 140.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "aihs"
+      ],
+      "rotulos": [
+        "Internações (AIHs)"
+      ],
+      "linhas": [
+        [
+          140
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN hospital h ON h.CNES = i.CNES\nLEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END\nWHERE lower(strip_accents(mh.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(mh.SG_UF)) = lower(strip_accents(?)) AND (i.DT_INTER BETWEEN ? AND ?) AND i.IDADE >= ?\nLIMIT 30001",
+      "parametros": [
+        "Mossoró",
+        "RN",
+        "2023-01-01",
+        "2023-01-31",
+        80
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (entrada): 2008–2025.",
+      "Município do hospital = Mossoró",
+      "UF do hospital = RN",
+      "Mês de entrada (AAAA-MM) = 2023-01",
+      "Idade registrada em anos completos no SIHRD9 ≥ 80"
+    ],
+    "history_used": true,
+    "question": "E quantas dessas admissões locais foram de pessoas com 80 anos completos ou mais?",
+    "seconds": 2.6683827500091866
+  }
+]

@@ -1,0 +1,58 @@
+{
+  "id": "NB20",
+  "system": "agent_datasus",
+  "category": "Território",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf_hosp",
+      "altas",
+      "_base"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        "AP",
+        2256,
+        2256
+      ],
+      [
+        "MA",
+        2152,
+        2152
+      ],
+      [
+        "TO",
+        871,
+        871
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa os três destinos e volumes corretos: AP (2.256), MA (2.152) e TO (871). O SQL seleciona altas de 2018 de residentes do Pará em hospitais fora do Pará e normaliza os códigos municipais do DF para incluí-lo corretamente. Os resultados exibidos coincidem com os esperados; a coluna auxiliar _base não altera os valores solicitados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os destinos e volumes informados correspondem às linhas retornadas pela execução: AP (2.256), MA (2.152) e TO (871). A consulta aplica ano de saída 2018, residência no PA e exclui a UF de residência; também normaliza códigos de municípios do DF para Brasília, incluindo regiões administrativas na classificação da UF. «Saídas hospitalares registradas» é uma descrição compatível com a contagem de AIHs com data de saída."
+  }
+}

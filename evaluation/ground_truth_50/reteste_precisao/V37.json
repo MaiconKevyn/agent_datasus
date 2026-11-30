@@ -1,0 +1,43 @@
+{
+  "pergunta": "No cadastro de municípios de Santa Catarina, quais as três regiões de saúde com mais municípios? Informe região e quantidade, exclua região ausente e desempate por nome em ordem crescente.",
+  "segundos": 3.2644187919795513,
+  "estado": "respondido",
+  "resposta": "As três regiões de saúde com mais municípios em Santa Catarina são: **Extremo Oeste**, com 30; **Alto Vale do Itajaí**, com 28; e **Oeste**, com 27 municípios.",
+  "turno": "60596275305c4022af61ed8a3c19b83b",
+  "contexto": [],
+  "consulta": {
+    "linhas": [
+      [
+        "Extremo Oeste",
+        30
+      ],
+      [
+        "Alto Vale do Itajaí",
+        28
+      ],
+      [
+        "Oeste",
+        27
+      ]
+    ],
+    "colunas": [
+      "regiao_de_saude",
+      "quantidade_municipios"
+    ],
+    "rotulos": [
+      "regiao_de_saude",
+      "quantidade_municipios"
+    ],
+    "sql": "SELECT NO_REGIAO_SAUDE AS regiao_de_saude,\n       COUNT(*) AS quantidade_municipios\nFROM municipios\nWHERE SG_UF = 'SC'\n  AND NO_REGIAO_SAUDE IS NOT NULL\nGROUP BY NO_REGIAO_SAUDE\nORDER BY quantidade_municipios DESC, regiao_de_saude ASC\nLIMIT 3;",
+    "parametros": [],
+    "truncado": false
+  },
+  "opcoes": [],
+  "metricas": {
+    "modelo_ms": 3255.74,
+    "chamadas": 2,
+    "sql_ms": 6.9,
+    "total_ms": 3262.91,
+    "app_ms": 0.28
+  }
+}

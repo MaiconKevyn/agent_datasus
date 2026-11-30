@@ -1,0 +1,69 @@
+{
+  "state": "answered",
+  "answer": "Porto Alegre (RS) está localizada na latitude **-30,1122** e longitude **-51,1634**.",
+  "sql": "SELECT latitude AS latitude,\n       longitude AS longitude\nFROM municipios\nWHERE strip_accents(NO_MUNICIPIO) = strip_accents('Porto Alegre')\n  AND SG_UF = 'RS'\nLIMIT 1",
+  "rows": [
+    [
+      -30.112199783325195,
+      -51.16339874267578
+    ]
+  ],
+  "columns": [
+    "latitude",
+    "longitude"
+  ],
+  "sql_seconds": 0.0016108339768834412,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.2271595830097795,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12534,
+        "completion_tokens": 155,
+        "total_tokens": 12689,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 242,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 464,
+        "completion_tokens": 30,
+        "total_tokens": 494,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 3.873805958952289,
+  "system": "text-to-sql-chatbot",
+  "id": "GT031",
+  "question": "Qual a latitude e longitude de Porto Alegre?"
+}

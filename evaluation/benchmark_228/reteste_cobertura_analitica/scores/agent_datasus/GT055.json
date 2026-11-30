@@ -1,0 +1,49 @@
+{
+  "id": "GT055",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        163315019,
+        163315019
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 163315019,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 163.315.019 internações, exatamente o total esperado para raça/cor identificada, excluindo sem informação. O SQL retorna esse mesmo valor; a coluna auxiliar _base não altera a resposta.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta conta AIHs com RACA_COR entre 1 e 5, excluindo o código 99 («sem informação»), e o resultado é 163.315.019. A unidade AIH também está de acordo com o contexto."
+  }
+}

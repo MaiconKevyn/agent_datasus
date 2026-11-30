@@ -1,0 +1,80 @@
+{
+  "id": "GT192",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "vinculo_previdenciario",
+      "aihs",
+      "percentual_aihs",
+      "_base"
+    ],
+    "row_count": 6,
+    "rows": [
+      [
+        "Aposentado",
+        487,
+        2.1968603392277157,
+        487
+      ],
+      [
+        "Autônomo",
+        15839,
+        71.44983760375315,
+        15839
+      ],
+      [
+        "Desempregado",
+        552,
+        2.490075784915193,
+        552
+      ],
+      [
+        "Empregado",
+        2017,
+        9.098700830025262,
+        2017
+      ],
+      [
+        "Empregador",
+        131,
+        0.5909418982316853,
+        131
+      ],
+      [
+        "Não segurado",
+        3142,
+        14.173583543846986,
+        3142
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os seis vínculos e suas contagens, correspondentes aos resultados esperados, e inclui percentuais compatíveis com o arredondamento dos valores calculados. O SQL retorna as mesmas categorias e contagens; a ordenação diferente não altera a distribuição.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os seis rótulos, as contagens e os percentuais correspondem ao resultado da consulta, arredondados a duas casas. Os percentuais usam como denominador as 22.168 AIHs com vínculo que casou com um rótulo da dimensão, conforme o filtro `vp.DESCRICAO IS NOT NULL`. A nota sobre os anos disponíveis também é compatível com o catálogo."
+  }
+}

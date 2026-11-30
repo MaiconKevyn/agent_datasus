@@ -1,0 +1,92 @@
+{
+  "id": "GT024",
+  "system": "agent_datasus",
+  "category": "hospital",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "hospital",
+      "cnes",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 5788,
+    "rows": [
+      [
+        "2 DRS HOSP REGIONAL LEONIDAS MELO",
+        "2323915",
+        42350,
+        42350
+      ],
+      [
+        "2010887 UMS ELPIDIO CAVALCANTE DE ALBURQUERQUE",
+        "2010887",
+        2346,
+        2346
+      ],
+      [
+        "A B A",
+        "2376598",
+        6997,
+        6997
+      ],
+      [
+        "A C CAMARGO CANCER CENTER",
+        "2077531",
+        70872,
+        70872
+      ],
+      [
+        "AAHTS",
+        "2557185",
+        5619,
+        5619
+      ],
+      [
+        "ABEMP",
+        "2372150",
+        109196,
+        109196
+      ],
+      [
+        "ABESSS",
+        "4051165",
+        35035,
+        35035
+      ],
+      [
+        "ABRAM MS",
+        "2695138",
+        25110,
+        25110
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "redacao",
+  "reason": "O SQL calcula corretamente a contagem de AIHs por CNES e aplica o limiar de mais de 1000 internações. A resposta, porém, apenas reproduz uma lista extensa de hospitais e contagens; não informa que há 5.788 grupos nem identifica quais deles excedem 1.000 internações. A lista de execução contém, por exemplo, hospitais com 1.004 e 1.005 AIHs, mas esse conteúdo não deve ser usado para atribuir crédito ao texto da resposta. O SQL retorna hospitais, CNES e contagens, enquanto a referência pede CNES e total de internações; os dados exibidos não comprovam equivalência integral entre os resultados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta agrupa as AIHs por estabelecimento/CNES e mantém grupos com pelo menos 1001 registros, equivalente a mais de 1000. A execução informa 5.788 grupos, consistente com o total declarado. A base define uma linha por AIH; os nomes e contagens exibidos são resultados da consulta, e a amostra não permite contestar linhas que não aparecem na prévia."
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "state": "sem_registros",
+  "answer": "Nenhum registro corresponde aos filtros utilizados.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (saida): 2008–2025.",
+    "Ano de saída = 2011",
+    "Idade registrada em anos completos no SIHRD9 ≥ 18",
+    "Idade registrada em anos completos no SIHRD9 ≤ 24",
+    "Raça/cor (dicionário) = 99"
+  ],
+  "sql": "SELECT 100.0 * count(*) / nullif(sum(count(*)) over (), 0) AS percentual_aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN raca_cor rc ON rc.RACA_COR = i.RACA_COR\nWHERE year(i.DT_SAIDA) = ? AND i.IDADE >= ? AND i.IDADE <= ? AND lower(strip_accents(rc.DESCRICAO)) = lower(strip_accents(?))\nLIMIT 30001",
+  "params": [
+    2011,
+    18,
+    24,
+    "99"
+  ],
+  "rows": [],
+  "columns": [
+    "percentual_aihs"
+  ],
+  "sql_seconds": 0.18148,
+  "executed": true,
+  "kind": "answered",
+  "latency": 8.897628666949458,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8398,
+        "input_tokens_details": {
+          "cache_write_tokens": 51,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 51
+          },
+          "cached_tokens": 8344
+        },
+        "output_tokens": 508,
+        "output_tokens_details": {
+          "reasoning_tokens": 370
+        },
+        "total_tokens": 8906
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8586,
+        "input_tokens_details": {
+          "cache_write_tokens": 239,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 239
+          },
+          "cached_tokens": 8344
+        },
+        "output_tokens": 336,
+        "output_tokens_details": {
+          "reasoning_tokens": 176
+        },
+        "total_tokens": 8922
+      }
+    }
+  ],
+  "wall_seconds": 10.08973058394622,
+  "system": "agent_datasus",
+  "id": "NB07",
+  "question": "Das internações com saída em 2011 e idade registrada de 18 a 24 anos completos, que percentual tem raça/cor sem informação (código 99)?"
+}

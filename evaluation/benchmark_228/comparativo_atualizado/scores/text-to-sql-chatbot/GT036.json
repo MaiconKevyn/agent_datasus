@@ -1,0 +1,47 @@
+{
+  "id": "GT036",
+  "system": "text-to-sql-chatbot",
+  "category": "temporal",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "internacoes"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        11325421
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 11325421,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 11.325.421 internações com entrada em 2015, conforme a contagem por DT_INTER no resultado. O SQL calcula essa contagem; a diferença no nome da coluna é apenas de alias. A observação sobre a data de saída é compatível com o critério usado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A contagem de 11.325.421 é sustentada pela execução da consulta filtrada por year(DT_INTER) = 2015. A ressalva de que o critério pode diferir de uma contagem por data de saída é compatível com o uso de duas colunas distintas para entrada e alta."
+  }
+}

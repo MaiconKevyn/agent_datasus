@@ -1,0 +1,58 @@
+{
+  "id": "GT089",
+  "system": "agent_datasus",
+  "category": "hospital",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "hospital",
+      "cnes",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Incorrect",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta afirma que não há registros, mas a consulta de referência retorna 10 hospitais, com taxas de óbitos de 0,9915% a 0,4615%. O SQL efetivamente executado compara o rótulo textual “Obstétrico” ao parâmetro “2”, por isso não seleciona os registros solicitados e retorna zero linhas. A resposta descreve fielmente esse resultado da execução, mas a conclusão contradiz os dados esperados para a pergunta.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A execução retornou zero linhas com os filtros aplicados, portanto “Nenhum registro corresponde aos filtros utilizados” descreve fielmente o resultado. Isso não afirma que não existam hospitais com internações obstétricas; apenas relata que a consulta não encontrou grupos que satisfizessem seus critérios. Embora os parâmetros usem \"2\" e o SQL compare o rótulo textual \"Obstétrico\", a avaliação considera o resultado efetivamente retornado."
+  },
+  "answer_reconciliation": {
+    "first_label": "Incorrect",
+    "first_reason": "A resposta afirma que não há registros, mas os resultados esperados incluem 10 hospitais que atendem ao pedido, com percentuais de óbitos de 0,4615% a 0,9915%. O SQL executado filtra a especialidade convertendo o código 2 em «Obstétrico» e comparando esse rótulo ao parâmetro «2»; por isso não seleciona internações obstétricas e retorna zero linhas. Assim, a conclusão não responde corretamente ao pedido, e o SQL não calcula o filtro solicitado.",
+    "review": {
+      "label": "Incorrect",
+      "complete": false,
+      "faithful": true,
+      "hallucination": true,
+      "sql_semantic": false,
+      "sql_equivalent_representation": false,
+      "cause": "filtro",
+      "reason": "A resposta afirma que não há registros, mas a consulta de referência retorna 10 hospitais, com taxas de óbitos de 0,9915% a 0,4615%. O SQL efetivamente executado compara o rótulo textual “Obstétrico” ao parâmetro “2”, por isso não seleciona os registros solicitados e retorna zero linhas. A resposta descreve fielmente esse resultado da execução, mas a conclusão contradiz os dados esperados para a pergunta."
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "state": "respondido",
+  "answer": "Quantil de Leitos SUS\tMunicípios\tInternações (AIHs)\tHabitantes\tInternações (AIHs) por 10000 habitantes\n1\t863\t612.812\t10.669.759\t574,34\n2\t863\t896.577\t14.126.147\t634,69\n3\t863\t1.578.079\t24.870.936\t634,51\n4\t863\t7.936.453\t143.562.860\t552,82",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Ano de entrada = 2018"
+  ],
+  "sql": "WITH eventos AS (SELECT i.MUNIC_RES AS codigo_res, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE year(i.DT_INTER) = ?\nGROUP BY 1), municipios_ano AS (\n        SELECT s.CO_MUNICIPIO_6D AS codigo, min(s.QT_LEITOS_SUS) AS indicador,\n               CASE WHEN count(*) = 1 THEN min(s.QT_POPULACAO)\n                    ELSE error('Mais de um indicador por município e ano') END AS habitantes\n        FROM socioeconomico s  WHERE s.NU_ANO = ? AND s.QT_LEITOS_SUS IS NOT NULL AND s.QT_POPULACAO > 0\n        GROUP BY s.CO_MUNICIPIO_6D\n    ), estratos AS (\n        SELECT codigo, habitantes, ntile(4) OVER (ORDER BY indicador, codigo) AS quantil\n        FROM municipios_ano\n    )\n    SELECT quantil, count(*) AS municipios, CASE WHEN count(*) FILTER (WHERE e.codigo_res IS NOT NULL AND e.aihs IS NULL) > 0 THEN NULL ELSE sum(coalesce(e.aihs, 0)) END AS aihs,\n           sum(habitantes) AS populacao, ? * (CASE WHEN count(*) FILTER (WHERE e.codigo_res IS NOT NULL AND e.aihs IS NULL) > 0 THEN NULL ELSE sum(coalesce(e.aihs, 0)) END)::DOUBLE / sum(habitantes) AS taxa\n    FROM estratos LEFT JOIN eventos e ON codigo = e.codigo_res\n    GROUP BY quantil ORDER BY quantil LIMIT 30001",
+  "params": [
+    2018,
+    2018,
+    10000
+  ],
+  "rows": [
+    [
+      1,
+      863,
+      612812,
+      10669759,
+      574.3447438690977
+    ],
+    [
+      2,
+      863,
+      896577,
+      14126147,
+      634.693239423319
+    ],
+    [
+      3,
+      863,
+      1578079,
+      24870936,
+      634.5072819133144
+    ],
+    [
+      4,
+      863,
+      7936453,
+      143562860,
+      552.8207643676087
+    ]
+  ],
+  "columns": [
+    "quantil",
+    "municipios",
+    "aihs",
+    "populacao",
+    "taxa"
+  ],
+  "sql_seconds": 0.16953000000000001,
+  "executed": true,
+  "kind": "answered",
+  "latency": 6.786683458951302,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8196,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 8193
+        },
+        "output_tokens": 446,
+        "output_tokens_details": {
+          "reasoning_tokens": 271
+        },
+        "total_tokens": 8642
+      }
+    }
+  ],
+  "wall_seconds": 8.30570670904126,
+  "system": "agent_datasus",
+  "id": "municipal",
+  "question": "Apresente a taxa de internações iniciadas em 2018 por 10 mil habitantes em cada quartil da quantidade de leitos SUS municipal de 2018, pela residência. Inclua quantidade de municípios, internações e população."
+}

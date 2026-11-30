@@ -1,0 +1,102 @@
+[
+  {
+    "question": "Quantas pessoas que moravam no Ceará tomaram vacina contra a gripe em março de 2020, incluindo quem nunca foi internado?",
+    "state": "fora",
+    "answer": "Não é possível obter essa contagem no SIH/SUS: ele não registra vacinações realizadas nem inclui pessoas que nunca foram internadas. Seria necessário consultar uma base de imunizações com registros de vacinação e residência, como o SI-PNI/RNDS, conforme a disponibilidade dos dados.",
+    "result": null,
+    "options": [],
+    "seconds": 6.191133833024651,
+    "metrics": {
+      "modelo_ms": 6152.29,
+      "chamadas": 1,
+      "sql_ms": 6.2,
+      "total_ms": 6158.6,
+      "app_ms": 0.12
+    },
+    "context": []
+  },
+  {
+    "question": "Mude para um dado hospitalar: quantas internações de moradores do Ceará começaram em março de 2020?",
+    "state": "respondido",
+    "answer": "Internações de residentes do Ceará iniciadas em março de 2020: 40.532. O recorte é por município de residência dos pacientes no Ceará, não pelo local do hospital. O período se refere à data de entrada da internação.",
+    "result": {
+      "linhas": [
+        [
+          40532
+        ]
+      ],
+      "colunas": [
+        "internacoes"
+      ],
+      "rotulos": [
+        "internacoes"
+      ],
+      "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao i\nJOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D\nWHERE m.SG_UF = 'CE'\n  AND i.DT_INTER >= DATE '2020-03-01'\n  AND i.DT_INTER < DATE '2020-04-01';",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 5.254147834028117,
+    "metrics": {
+      "modelo_ms": 5123.74,
+      "chamadas": 1,
+      "sql_ms": 112.83,
+      "total_ms": 5236.78,
+      "app_ms": 0.22
+    },
+    "context": [
+      "O recorte é por município de residência dos pacientes no Ceará, não pelo local do hospital.",
+      "O período se refere à data de entrada da internação."
+    ]
+  },
+  {
+    "question": "Agora conte pelo estado do hospital, ainda no Ceará e no mesmo mês de entrada.",
+    "state": "respondido",
+    "answer": "Internações em hospitais do Ceará com entrada em março de 2020: 40.501. “Estado do hospital” significa a UF do local de atendimento, não a UF de residência do paciente. O período usa a data de entrada (DT_INTER), conforme solicitado.",
+    "result": {
+      "linhas": [
+        [
+          40501
+        ]
+      ],
+      "colunas": [
+        "internacoes"
+      ],
+      "rotulos": [
+        "internacoes"
+      ],
+      "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE m.SG_UF = 'CE'\n  AND i.DT_INTER >= DATE '2020-03-01'\n  AND i.DT_INTER < DATE '2020-04-01';",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 6.286639375030063,
+    "metrics": {
+      "modelo_ms": 6126.61,
+      "chamadas": 1,
+      "sql_ms": 149.26,
+      "total_ms": 6276.09,
+      "app_ms": 0.22
+    },
+    "context": [
+      "“Estado do hospital” significa a UF do local de atendimento, não a UF de residência do paciente.",
+      "O período usa a data de entrada (DT_INTER), conforme solicitado."
+    ]
+  },
+  {
+    "question": "Qual era a cobertura do plano de saúde privado de cada pessoa desse último conjunto?",
+    "state": "fora",
+    "answer": "Não é possível determinar a cobertura de plano privado de cada pessoa com as tabelas disponíveis: falta esse campo e a base não permite identificar pessoas de forma única.",
+    "result": null,
+    "options": [],
+    "seconds": 4.247845000005327,
+    "metrics": {
+      "modelo_ms": 4231.65,
+      "chamadas": 1,
+      "sql_ms": 5.79,
+      "total_ms": 4237.92,
+      "app_ms": 0.47
+    },
+    "context": []
+  }
+]

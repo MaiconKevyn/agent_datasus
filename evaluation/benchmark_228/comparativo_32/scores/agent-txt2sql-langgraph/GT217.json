@@ -1,0 +1,28 @@
+{
+  "id": "GT217",
+  "system": "agent-txt2sql-langgraph",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": false,
+  "replay_ok": false,
+  "replay": {
+    "columns": null,
+    "row_count": 0,
+    "rows": [],
+    "truncated": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...rnacoes, AVG(i.VAL_TOT) AS custo_medio_por_internacao FROM internacoes AS i JOIN cid AS c ON i.DIAG_PRINC = c.CID GROUP...\n                                                                      ^"
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Execution Error",
+  "complete": false,
+  "faithful": null,
+  "hallucination": null,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "execucao",
+  "reason": "(_duckdb.CatalogException) Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...a_geral AS ( SELECT AVG(VAL_TOT) AS custo_medio_geral FROM internacoes ), capitulos AS ( SELECT c.DS_CAPITULO AS capit...\n                                                                      ^\n[SQL: EXPLAIN WITH media_geral AS ( SELECT AVG(VAL_TOT) AS custo_medio_geral FROM internacoes ), capitulos AS ( SELECT c.DS_CAPITULO AS capitulo_cid10, COUNT(*) AS total_internacoes, AVG(i.VAL_TOT) AS custo_medio_por_internacao FROM internacoes AS i JOIN cid AS c ON i.DIAG_PRINC = c.CID GROUP BY c.DS_CAPITULO ) SELECT capitulo_cid10, total_internacoes, custo_medio_por_internacao FROM capitulos CROSS JOIN media_geral WHERE total_internacoes > 100000 AND custo_medio_por_internacao > custo_medio_geral ORDER BY custo_medio_por_internacao DESC;]\n(Background on this error at: https://sqlalche.me/e/20/f405)"
+}

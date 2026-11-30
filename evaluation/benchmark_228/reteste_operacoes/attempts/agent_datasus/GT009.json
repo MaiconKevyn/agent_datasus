@@ -1,0 +1,48 @@
+{
+  "state": "respondido",
+  "answer": "Total no cadastro de especialidades do CNES: 70.",
+  "context": [
+    "Unidade de análise: registros do cadastro de especialidades do CNES."
+  ],
+  "sql": "SELECT count(*) AS cadastrados, count(*) AS _base\nFROM especialidade d\nLIMIT 30001",
+  "params": [],
+  "rows": [
+    [
+      70
+    ]
+  ],
+  "columns": [
+    "cadastrados"
+  ],
+  "sql_seconds": 0.00075,
+  "executed": true,
+  "kind": "answered",
+  "latency": 1.9978994160192087,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5633,
+        "input_tokens_details": {
+          "cache_write_tokens": 33,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 33
+          },
+          "cached_tokens": 5597
+        },
+        "output_tokens": 95,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 5728
+      }
+    }
+  ],
+  "wall_seconds": 3.406136791978497,
+  "system": "agent_datasus",
+  "id": "GT009",
+  "question": "Quantas especialidades constam no cadastro de especialidades do CNES disponível na base?"
+}

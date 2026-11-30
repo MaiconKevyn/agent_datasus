@@ -1,0 +1,110 @@
+{
+  "id": "GT115",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "especialidade",
+      "hospital",
+      "cnes",
+      "valor_total",
+      "_base",
+      "_validos_valor_total"
+    ],
+    "row_count": 15,
+    "rows": [
+      [
+        "Cirúrgico",
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        "2078015",
+        1830467859.02,
+        402874,
+        402874
+      ],
+      [
+        "Clínico",
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        "2078015",
+        1186730005.36,
+        347061,
+        347061
+      ],
+      [
+        "Crônicos",
+        "CASAS ANDRE LUIZ GUARULHOS",
+        "2082276",
+        262814507.23,
+        1177,
+        1177
+      ],
+      [
+        "Leito dia / AIDS",
+        "HOSPITAL NOSSA SENHORA DA CONCEICAO",
+        "2237571",
+        3184775.2,
+        5771,
+        5771
+      ],
+      [
+        "Leito dia / cirúrgico",
+        "HOSPITAL DAS CLINICAS FAEPA RIBEIRAO PRETO",
+        "2082187",
+        44320505.68,
+        58031,
+        58031
+      ],
+      [
+        "Leito dia / geriatria",
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        "2078015",
+        537190.79,
+        8437,
+        8437
+      ],
+      [
+        "Leito dia / intercorrência pós-transplante",
+        "HOSPITAL AMARAL CARVALHO JAU",
+        "2083086",
+        23122426.22,
+        26558,
+        26558
+      ],
+      [
+        "Leito dia / saúde mental",
+        "CLINICA DR HELIO ROTENBERG",
+        "0016292",
+        21371721.24,
+        32916,
+        32916
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta cobre as especialidades com grupos elegíveis e informa hospitais e receitas que correspondem ao resultado executado. Para Saúde mental (longa permanência), a receita máxima é R$ 0,00; o resultado executado mostra ABEMP (CNES 2372150) com 717 internações e essa receita. A consulta de referência retorna vários hospitais empatados nessa especialidade, enquanto a consulta executada seleciona apenas um; por isso, os resultados não representam integralmente as mesmas entidades, embora a resposta identifique um hospital que alcança o máximo.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os rótulos, hospitais, CNES e valores apresentados correspondem às 15 linhas retornadas pela consulta. A execução agrupa por especialidade da AIH e hospital, soma VAL_TOT e aplica o mínimo de 501 AIHs; os totais das linhas mostradas têm todos os valores válidos. Os rótulos de especialidade também seguem o mapeamento de internacao.ESPEC indicado no catálogo. A nota contextual de que a base cobre 2008–2025 é respaldada pelo catálogo."
+  }
+}

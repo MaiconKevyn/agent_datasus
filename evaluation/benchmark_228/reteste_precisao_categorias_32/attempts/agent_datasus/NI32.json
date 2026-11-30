@@ -1,0 +1,58 @@
+{
+  "state": "respondido",
+  "answer": "Municípios distintos com registro: 2.",
+  "context": [
+    "Unidade de análise: registros município-ano.",
+    "Anos disponíveis (indicador): 2008, 2009, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2024.",
+    "UF do município = BA",
+    "Ano do indicador = 2021",
+    "População registrada (pessoas) no município-ano > 0",
+    "Leitos SUS informados no município-ano = 0"
+  ],
+  "sql": "SELECT count(distinct s.CO_MUNICIPIO_6D) AS municipios_distintos, count(*) AS _base\nFROM socioeconomico s\nLEFT JOIN municipios ms ON ms.CO_MUNICIPIO_6D = s.CO_MUNICIPIO_6D\nWHERE lower(strip_accents(ms.SG_UF)) = lower(strip_accents(?)) AND s.NU_ANO = ? AND s.QT_POPULACAO > ? AND s.QT_LEITOS_SUS = ?\nLIMIT 30001",
+  "params": [
+    "BA",
+    2021,
+    0,
+    0
+  ],
+  "rows": [
+    [
+      2
+    ]
+  ],
+  "columns": [
+    "municipios_distintos"
+  ],
+  "sql_seconds": 0.00369,
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.236641417024657,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8602,
+        "input_tokens_details": {
+          "cache_write_tokens": 197,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 197
+          },
+          "cached_tokens": 8402
+        },
+        "output_tokens": 295,
+        "output_tokens_details": {
+          "reasoning_tokens": 127
+        },
+        "total_tokens": 8897
+      }
+    }
+  ],
+  "wall_seconds": 6.589928124914877,
+  "system": "agent_datasus",
+  "id": "NI32",
+  "question": "No indicador municipal de 2021, quantos municípios da Bahia tinham população positiva e zero leitos SUS registrados? Exclua registros sem informação de leitos."
+}

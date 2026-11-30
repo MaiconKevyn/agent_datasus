@@ -1,0 +1,153 @@
+{
+  "state": "answerable",
+  "answer": "As internações com uso de UTI aumentaram de **486.997 em 2008** para **1.211.324 em 2025**, com crescimento na maior parte do período. Houve queda em **2022** (1.080.146) após o pico de **2021** (1.183.431), seguida de alta até o maior total da série, **1.262.681 em 2024**.",
+  "sql": "SELECT EXTRACT(YEAR FROM DT_INTER) AS ano_admissao, COUNT(*) AS total_internacoes_com_uso_uti FROM internacao WHERE VAL_UTI > 0 AND DT_INTER IS NOT NULL GROUP BY ano_admissao ORDER BY ano_admissao;",
+  "rows": [
+    {
+      "ano_admissao": 2008,
+      "total_internacoes_com_uso_uti": 486997
+    },
+    {
+      "ano_admissao": 2009,
+      "total_internacoes_com_uso_uti": 530144
+    },
+    {
+      "ano_admissao": 2010,
+      "total_internacoes_com_uso_uti": 573535
+    },
+    {
+      "ano_admissao": 2011,
+      "total_internacoes_com_uso_uti": 609847
+    },
+    {
+      "ano_admissao": 2012,
+      "total_internacoes_com_uso_uti": 638477
+    },
+    {
+      "ano_admissao": 2013,
+      "total_internacoes_com_uso_uti": 645119
+    },
+    {
+      "ano_admissao": 2014,
+      "total_internacoes_com_uso_uti": 681684
+    },
+    {
+      "ano_admissao": 2015,
+      "total_internacoes_com_uso_uti": 702911
+    },
+    {
+      "ano_admissao": 2016,
+      "total_internacoes_com_uso_uti": 724651
+    },
+    {
+      "ano_admissao": 2017,
+      "total_internacoes_com_uso_uti": 764729
+    },
+    {
+      "ano_admissao": 2018,
+      "total_internacoes_com_uso_uti": 799573
+    },
+    {
+      "ano_admissao": 2019,
+      "total_internacoes_com_uso_uti": 854916
+    },
+    {
+      "ano_admissao": 2020,
+      "total_internacoes_com_uso_uti": 960641
+    },
+    {
+      "ano_admissao": 2021,
+      "total_internacoes_com_uso_uti": 1183431
+    },
+    {
+      "ano_admissao": 2022,
+      "total_internacoes_com_uso_uti": 1080146
+    },
+    {
+      "ano_admissao": 2023,
+      "total_internacoes_com_uso_uti": 1179836
+    },
+    {
+      "ano_admissao": 2024,
+      "total_internacoes_com_uso_uti": 1262681
+    },
+    {
+      "ano_admissao": 2025,
+      "total_internacoes_com_uso_uti": 1211324
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.18750882148742676,
+  "executed": true,
+  "kind": "answered",
+  "latency": 7.133625750022475,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8673,
+        "completion_tokens": 156,
+        "total_tokens": 8829,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 28,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8902,
+        "completion_tokens": 416,
+        "total_tokens": 9318,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 257,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 274,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 641,
+        "completion_tokens": 95,
+        "total_tokens": 736,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 8.084623665956315,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT183",
+  "question": "Qual foi a evolução anual das internações com uso de UTI, agrupadas pelo ano de admissão?"
+}

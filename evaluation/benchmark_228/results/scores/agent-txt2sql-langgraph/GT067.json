@@ -1,0 +1,74 @@
+{
+  "id": "GT067",
+  "system": "agent-txt2sql-langgraph",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "especialidade",
+      "quantidade_internacoes"
+    ],
+    "row_count": 15,
+    "rows": [
+      [
+        "CIRURGIA GERAL",
+        76642691
+      ],
+      [
+        "BUCO MAXILO FACIAL",
+        67953885
+      ],
+      [
+        "CARDIOLOGIA",
+        37822440
+      ],
+      [
+        "CIRURGICO/DIAGNOSTICO/TERAPEUTICO",
+        22636907
+      ],
+      [
+        "GASTROENTEROLOGIA",
+        3121276
+      ],
+      [
+        "NEUROCIRURGIA",
+        2022913
+      ],
+      [
+        "ENDOCRINOLOGIA",
+        404202
+      ],
+      [
+        "SAUDE MENTAL",
+        315805
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Incorrect",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "juncao",
+  "reason": "Os valores apresentados correspondem a contagens da execução, mas os rótulos não correspondem às categorias de especialidade pedidas: por exemplo, 76.642.691 aparece como “Cirurgia Geral”, enquanto a referência o associa a “Clínico” (e 67.953.885 a “Cirúrgico”). Além disso, a consulta retorna 15 linhas e omite a categoria “Não documentado”, com 2.818 internações. Portanto, a junção com a tabela de especialidades não preserva o mapeamento e a cobertura esperados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os rótulos e as contagens apresentados correspondem às linhas retornadas pela execução SQL. Embora a junção use uma dimensão que, segundo o catálogo, não corresponde à codificação de internacao.ESPEC, isso torna a interpretação da resposta inadequada ao significado de «especialidade» no fato, mas não inventa nem contradiz os resultados dessa execução."
+  }
+}

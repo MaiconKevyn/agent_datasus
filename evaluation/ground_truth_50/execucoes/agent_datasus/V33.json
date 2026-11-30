@@ -1,0 +1,20 @@
+{
+  "state": "respondido",
+  "answer": "Maior número de UFs de residência distintas atendidas por um hospital de São Paulo (SP), altas de fevereiro de 2018: 20. Cada CNES representa um hospital; as UFs de residência são identificadas conforme solicitado pelos dois primeiros dígitos do código municipal.",
+  "context": [
+    "Cada CNES representa um hospital; as UFs de residência são identificadas conforme solicitado pelos dois primeiros dígitos do código municipal."
+  ],
+  "sql": "WITH ufs_por_hospital AS (\n    SELECT i.CNES,\n           COUNT(DISTINCT substr(CAST(i.MUNIC_RES AS VARCHAR), 1, 2)) AS ufs_residencia\n    FROM internacao i\n    JOIN hospital h ON i.CNES = h.CNES\n    JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\n    WHERE year(i.DT_SAIDA) = 2018\n      AND month(i.DT_SAIDA) = 2\n      AND strip_accents(m.NO_MUNICIPIO) = strip_accents('São Paulo')\n      AND m.SG_UF = 'SP'\n    GROUP BY i.CNES\n)\nSELECT MAX(ufs_residencia) AS maximo_ufs_residencia\nFROM ufs_por_hospital;",
+  "rows": [
+    [
+      20
+    ]
+  ],
+  "columns": [
+    "maximo_ufs_residencia"
+  ],
+  "truncated": false,
+  "id": "V33",
+  "pergunta": "Qual foi o maior número de UFs de residência distintas atendidas por um único hospital do município de São Paulo (SP) nas altas de fevereiro de 2018? Informe somente esse máximo; use os dois primeiros dígitos do município de residência como UF.",
+  "segundos": 6.687095707980916
+}

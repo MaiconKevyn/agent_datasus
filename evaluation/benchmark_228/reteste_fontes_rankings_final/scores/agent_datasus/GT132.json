@@ -1,0 +1,101 @@
+{
+  "id": "GT132",
+  "system": "agent_datasus",
+  "category": "hospital",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf_hosp",
+      "hospital",
+      "cnes",
+      "servico_hospitalar_medio",
+      "aihs",
+      "_base",
+      "_validos_servico_hospitalar_medio"
+    ],
+    "row_count": 6,
+    "rows": [
+      [
+        "MA",
+        "CLINICA SAO FRANCISCO",
+        "2455781",
+        3872.269429298805,
+        18854,
+        18854,
+        18854
+      ],
+      [
+        "MA",
+        "UTI GRAJAU",
+        "0145602",
+        3839.190936213991,
+        972,
+        972,
+        972
+      ],
+      [
+        "MA",
+        "CLINICA LA RAVARDIERE LTDA",
+        "2698056",
+        3259.4281905780613,
+        28954,
+        28954,
+        28954
+      ],
+      [
+        "RS",
+        "INSTITUTO DE CARDIOLOGIA",
+        "2237849",
+        5167.941618569346,
+        109084,
+        109084,
+        109084
+      ],
+      [
+        "RS",
+        "HOSPITAL SANATORIO PARTENON",
+        "2237121",
+        3934.1267559781063,
+        3471,
+        3471,
+        3471
+      ],
+      [
+        "RS",
+        "HOSPITAL REGIONAL DE SANTA MARIA",
+        "9575936",
+        3030.6290313390386,
+        12987,
+        12987,
+        12987
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta lista os três hospitais de cada estado, com os nomes e valores médios corretos: MA — CLINICA SAO FRANCISCO (R$ 3.872,27), UTI GRAJAU (R$ 3.839,19) e CLINICA LA RAVARDIERE LTDA (R$ 3.259,43); RS — INSTITUTO DE CARDIOLOGIA (R$ 5.167,94), HOSPITAL SANATORIO PARTENON (R$ 3.934,13) e HOSPITAL REGIONAL DE SANTA MARIA (R$ 3.030,63). Também informa contagens de AIHs acima de 500 para todos. O SQL usa filtro de VAL_SH informado, agrupa por hospital e município/UF, aplica o limite mínimo de 501 internações e seleciona os três maiores por estado; as diferenças de representação não alteram os resultados pedidos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os seis hospitais, UFs, CNES, médias e contagens apresentados correspondem às linhas da execução. As médias foram arredondadas corretamente para duas casas decimais; todas as contagens excedem 500. O texto descreve os resultados do ranking por UF conforme a consulta, sem acrescentar afirmações factuais sem suporte."
+  }
+}

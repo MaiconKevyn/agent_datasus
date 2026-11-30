@@ -1,0 +1,49 @@
+{
+  "id": "GT139",
+  "system": "agent_datasus",
+  "category": "outros",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        11591052,
+        11591052
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 11591052,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 11.591.052 internações, igual ao resultado esperado para diagnósticos principais nas categorias J12 a J18. O SQL calcula essa contagem; a coluna auxiliar adicional não altera o valor solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A resposta informa 11.591.052 internações, exatamente o valor retornado pela execução SQL. A unidade AIH é compatível com a consulta, que conta linhas da tabela internacao, uma por AIH. O recorte CID J12–J18 é o filtro executado."
+  }
+}

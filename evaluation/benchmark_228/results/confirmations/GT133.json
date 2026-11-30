@@ -1,0 +1,135 @@
+{
+  "id": "GT133",
+  "original": {
+    "id": "GT133",
+    "difficulty": "hard",
+    "question": "Em qual mês de cada ano (2008-2023) ocorreu o maior número de internações em UTI?",
+    "query": "SELECT ano, mes, total_uti FROM (SELECT EXTRACT(YEAR FROM \"DT_INTER\") AS ano, EXTRACT(MONTH FROM \"DT_INTER\") AS mes, COUNT(*) AS total_uti, ROW_NUMBER() OVER (PARTITION BY EXTRACT(YEAR FROM \"DT_INTER\") ORDER BY COUNT(*) DESC) AS rn FROM internacoes WHERE \"VAL_UTI\" > 0 AND \"DT_INTER\" IS NOT NULL AND EXTRACT(YEAR FROM \"DT_INTER\") BETWEEN 2008 AND 2023 GROUP BY ano, mes) sub WHERE rn = 1 ORDER BY ano;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "HARD: ROW_NUMBER() OVER (PARTITION BY year ORDER BY COUNT DESC) with double EXTRACT. Returns 1 row per year (16 rows total). Results vary: 2008 peak in August (month 8), 2009 in September, 2010 in March — showing seasonal UTI variation.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...(YEAR FROM \"DT_INTER\") ORDER BY COUNT(*) DESC) AS rn FROM internacoes WHERE \"VAL_UTI\" > 0 AND \"DT_INTER\" IS NOT NULL...\n                                                                     ^",
+    "seconds": 0.0012664999812841415,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Em qual mês de cada ano (2008-2023) ocorreu o maior número de internações em UTI? Considere a data de internação (entrada).",
+    "sql": "SELECT ano, mes, total_uti FROM (SELECT EXTRACT(YEAR FROM \"DT_INTER\") AS ano, EXTRACT(MONTH FROM \"DT_INTER\") AS mes, COUNT(*) AS total_uti, ROW_NUMBER() OVER (PARTITION BY EXTRACT(YEAR FROM \"DT_INTER\") ORDER BY COUNT(*) DESC) AS rn FROM internacao WHERE MARCA_UTI > 0 AND \"DT_INTER\" IS NOT NULL AND EXTRACT(YEAR FROM \"DT_INTER\") BETWEEN 2008 AND 2023 GROUP BY ano, mes) sub WHERE rn = 1 ORDER BY ano",
+    "category": "agregacao_complexa",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Em qual(is) mês(es) de cada ano (2008-2023) ocorreu o maior número de internações que utilizaram UTI? Considere a data de internação (entrada).",
+    "sql": "SELECT ano, mes, total_uti FROM (SELECT EXTRACT(YEAR FROM DT_INTER) AS ano, EXTRACT(MONTH FROM DT_INTER) AS mes, COUNT(*) AS total_uti, RANK() OVER (PARTITION BY EXTRACT(YEAR FROM DT_INTER) ORDER BY COUNT(*) DESC) AS rn FROM internacao WHERE MARCA_UTI > 0 AND EXTRACT(YEAR FROM DT_INTER) BETWEEN 2008 AND 2023 GROUP BY ano, mes) sub WHERE rn = 1 ORDER BY ano, mes",
+    "reason": "MARCA_UTI > 0 identifica internações que utilizaram UTI; VAL_UTI > 0 mede valor faturado e não é equivalente ao construto. A contagem é por AIH, a granularidade da tabela. RANK() preserva todos os meses empatados no máximo anual, ao contrário de ROW_NUMBER(), que escolheria apenas um sem critério de desempate. A pergunta explicita a data de entrada, coerente com a candidata.",
+    "second_review": {
+      "status": "Corrected",
+      "question": "Em qual(is) mês(es) de cada ano (2008–2023) ocorreu o maior número de internações que utilizaram UTI? Considere a data de internação (entrada).",
+      "reason": "A redação explicita a data de entrada e permite retornar todos os meses empatados. O SQL candidato usa MARCA_UTI > 0, que identifica internações com utilização de UTI conforme o catálogo; VAL_UTI > 0, usado no SQL original, mede valor de UTI faturado e não é a melhor definição do construto pretendido. O SQL candidato aplica RANK(), preservando os empates, e agrupa por ano e mês de entrada."
+    }
+  },
+  "status": "Unverifiable",
+  "question": "Em qual(is) mês(es) de cada ano (2008-2023) ocorreu o maior número de internações que utilizaram UTI? Considere a data de internação (entrada).",
+  "sql": "SELECT ano, mes, total_uti FROM (SELECT EXTRACT(YEAR FROM DT_INTER) AS ano, EXTRACT(MONTH FROM DT_INTER) AS mes, COUNT(*) AS total_uti, RANK() OVER (PARTITION BY EXTRACT(YEAR FROM DT_INTER) ORDER BY COUNT(*) DESC) AS rn FROM internacao WHERE MARCA_UTI > 0 AND EXTRACT(YEAR FROM DT_INTER) BETWEEN 2008 AND 2023 GROUP BY ano, mes) sub WHERE rn = 1 ORDER BY ano, mes",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "ano",
+      "mes",
+      "total_uti"
+    ],
+    "rows": [
+      [
+        2008,
+        10,
+        41369
+      ],
+      [
+        2009,
+        7,
+        44537
+      ],
+      [
+        2010,
+        8,
+        48599
+      ],
+      [
+        2011,
+        8,
+        51749
+      ],
+      [
+        2012,
+        5,
+        54548
+      ],
+      [
+        2013,
+        10,
+        56286
+      ],
+      [
+        2014,
+        10,
+        59465
+      ],
+      [
+        2015,
+        3,
+        61559
+      ],
+      [
+        2016,
+        8,
+        62747
+      ],
+      [
+        2017,
+        5,
+        66805
+      ],
+      [
+        2018,
+        8,
+        69911
+      ],
+      [
+        2019,
+        10,
+        74706
+      ],
+      [
+        2020,
+        7,
+        90297
+      ],
+      [
+        2021,
+        5,
+        122238
+      ],
+      [
+        2022,
+        8,
+        94482
+      ],
+      [
+        2023,
+        8,
+        103804
+      ]
+    ],
+    "truncated": false,
+    "seconds": 2.943259041989222
+  },
+  "difficulty": "hard",
+  "category": "agregacao_complexa"
+}

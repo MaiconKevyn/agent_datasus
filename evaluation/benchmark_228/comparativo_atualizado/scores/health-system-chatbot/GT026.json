@@ -1,0 +1,47 @@
+{
+  "id": "GT026",
+  "system": "health-system-chatbot",
+  "category": "filtro",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "valor_medio"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        5360.05
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 5360.0469770629425,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa R$ 5.360,05, arredondamento razoável do resultado esperado de R$ 5.360,046977. O SQL calcula a média de VAL_TOT para internações com MORTE = TRUE; excluir valores nulos é equivalente ao comportamento de AVG.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta filtra as internações com MORTE = TRUE e calcula a média de VAL_TOT, retornando 5.360,05. O catálogo define VAL_TOT como valor total nominal da AIH, e a consulta não restringe o período; portanto, a descrição do cálculo é sustentada pelos dados e metadados."
+  }
+}

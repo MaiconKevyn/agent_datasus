@@ -1,0 +1,151 @@
+{
+  "state": "answerable",
+  "answer": "Entre os hospitais com mais de 500 internações com uso de UTI, os cinco com maiores taxas de óbito em cada estado são:\n\n**Maranhão (MA)**\n\n| Hospital | Internações com UTI | Óbitos | Taxa de óbito |\n|---|---:|---:|---:|\n| HOSPITAL DE CUIDADOS INTENSIVOS HCI | 2.448 | 1.503 | 61,40% |\n| HOSPITAL MACRORREGIONAL DRA RUTH NOLETO | 3.302 | 1.568 | 47,49% |\n| HOSPITAL DA CIDADE DR JACKSON LAGO | 12.949 | 6.111 | 47,19% |\n| COMPLEXO HOSPITALAR GENTIL FILHO | 9.779 | 4.511 | 46,13% |\n| INCOR SANTA MONICA | 984 | 448 | 45,53% |\n\n**Rio Grande do Sul (RS)**\n\n| Hospital | Internações com UTI | Óbitos | Taxa de óbito |\n|---|---:|---:|---:|\n| ASSOCIACAO HOSPITALAR VILA NOVA | 21.972 | 11.802 | 53,71% |\n| HOSPITAL SAO VICENTE DE PAULO | 1.208 | 563 | 46,61% |\n| HOSPITAL DE CARIDADE SAO VICENTE DE PAULO | 7.669 | 3.561 | 46,43% |\n| HOSPITAL REGIONAL NELSON CORNETET | 1.441 | 643 | 44,62% |\n| HOSPITAL NOSSA SENHORA APARECIDA DE CAMAQUA | 1.746 | 733 | 41,98% |",
+  "sql": "WITH taxas AS ( SELECT m.SG_UF AS estado, h.CNES, h.NO_HOSPITAL AS hospital, COUNT(*) AS internacoes_com_uti, COUNT(*) FILTER (WHERE i.MORTE = true) AS obitos, COUNT(*) FILTER (WHERE i.MORTE = true)::DOUBLE / COUNT(*) AS taxa_obito FROM internacao AS i JOIN hospital AS h ON i.CNES = h.CNES JOIN municipios AS m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D WHERE i.VAL_UTI > 0 AND m.SG_UF IN ('MA', 'RS') GROUP BY m.SG_UF, h.CNES, h.NO_HOSPITAL HAVING COUNT(*) > 500 ), classificados AS ( SELECT *, ROW_NUMBER() OVER ( PARTITION BY estado ORDER BY taxa_obito DESC, internacoes_com_uti DESC, hospital ) AS posicao FROM taxas ) SELECT estado, hospital, internacoes_com_uti, obitos, taxa_obito FROM classificados WHERE posicao <= 5 ORDER BY estado, posicao;",
+  "rows": [
+    {
+      "estado": "MA",
+      "hospital": "HOSPITAL DE CUIDADOS INTENSIVOS HCI",
+      "internacoes_com_uti": 2448,
+      "obitos": 1503,
+      "taxa_obito": 0.6139705882352942
+    },
+    {
+      "estado": "MA",
+      "hospital": "HOSPITAL MACRORREGIONAL DRA RUTH NOLETO",
+      "internacoes_com_uti": 3302,
+      "obitos": 1568,
+      "taxa_obito": 0.47486371895820717
+    },
+    {
+      "estado": "MA",
+      "hospital": "HOSPITAL DA CIDADE DR JACKSON LAGO",
+      "internacoes_com_uti": 12949,
+      "obitos": 6111,
+      "taxa_obito": 0.4719283342343038
+    },
+    {
+      "estado": "MA",
+      "hospital": "COMPLEXO HOSPITALAR GENTIL FILHO",
+      "internacoes_com_uti": 9779,
+      "obitos": 4511,
+      "taxa_obito": 0.4612946109009101
+    },
+    {
+      "estado": "MA",
+      "hospital": "INCOR SANTA MONICA",
+      "internacoes_com_uti": 984,
+      "obitos": 448,
+      "taxa_obito": 0.45528455284552843
+    },
+    {
+      "estado": "RS",
+      "hospital": "ASSOCIACAO HOSPITALAR VILA NOVA",
+      "internacoes_com_uti": 21972,
+      "obitos": 11802,
+      "taxa_obito": 0.5371381758601856
+    },
+    {
+      "estado": "RS",
+      "hospital": "HOSPITAL SAO VICENTE DE PAULO",
+      "internacoes_com_uti": 1208,
+      "obitos": 563,
+      "taxa_obito": 0.46605960264900664
+    },
+    {
+      "estado": "RS",
+      "hospital": "HOSPITAL DE CARIDADE SAO VICENTE DE PAULO",
+      "internacoes_com_uti": 7669,
+      "obitos": 3561,
+      "taxa_obito": 0.464336940931021
+    },
+    {
+      "estado": "RS",
+      "hospital": "HOSPITAL REGIONAL NELSON CORNETET",
+      "internacoes_com_uti": 1441,
+      "obitos": 643,
+      "taxa_obito": 0.4462179042331714
+    },
+    {
+      "estado": "RS",
+      "hospital": "HOSPITAL NOSSA SENHORA APARECIDA DE CAMAQUA",
+      "internacoes_com_uti": 1746,
+      "obitos": 733,
+      "taxa_obito": 0.4198167239404353
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.3730959892272949,
+  "executed": true,
+  "kind": "answered",
+  "latency": 13.35588695795741,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8704,
+        "completion_tokens": 575,
+        "total_tokens": 9279,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 59,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 174,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 9258,
+        "completion_tokens": 675,
+        "total_tokens": 9933,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 613,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 251,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 958,
+        "completion_tokens": 395,
+        "total_tokens": 1353,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 14.612068625050597,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT221",
+  "question": "Em cada estado, Maranhão e Rio Grande do Sul, quais são os cinco hospitais com maior taxa de óbito nas internações com uso de UTI? Considere o estado do estabelecimento e apenas hospitais com mais de 500 internações com uso de UTI."
+}

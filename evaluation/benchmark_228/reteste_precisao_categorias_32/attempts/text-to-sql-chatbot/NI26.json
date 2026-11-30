@@ -1,0 +1,46 @@
+{
+  "state": "answered",
+  "answer": "AIHs distintas com procedimento iniciado por 04, encerradas em 2011: 4.134.900. “Encerradas em 2011” significa altas com year(DT_SAIDA) = 2011. “Código começa por 04” aplica-se ao código SIGTAP PROC_REA.",
+  "sql": "SELECT COUNT(*) AS aihs_distintas\nFROM internacao i\nWHERE year(i.DT_SAIDA) = 2011\n  AND EXISTS (\n    SELECT 1\n    FROM internacao_procedimento ip\n    WHERE ip.N_AIH = i.N_AIH\n      AND ip.PROC_REA LIKE '04%'\n  )",
+  "rows": [
+    [
+      4134900
+    ]
+  ],
+  "columns": [
+    "aihs_distintas"
+  ],
+  "sql_seconds": 0.9126576670678332,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.463082958012819,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12711,
+        "completion_tokens": 307,
+        "total_tokens": 13018,
+        "prompt_tokens_details": {
+          "cached_tokens": 12574,
+          "cache_write_tokens": 134,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 6.111269999993965,
+  "system": "text-to-sql-chatbot",
+  "id": "NI26",
+  "question": "Quantas AIHs distintas encerradas em 2011 tiveram pelo menos um procedimento cujo código começa por 04?"
+}

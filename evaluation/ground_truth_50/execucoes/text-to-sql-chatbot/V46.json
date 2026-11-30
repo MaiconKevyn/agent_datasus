@@ -1,0 +1,19 @@
+{
+  "state": "answered",
+  "answer": "Municípios do Piauí com nascidos vivos positivos e zero óbitos infantis em 2019: 65.",
+  "context": [],
+  "sql": "SELECT COUNT(DISTINCT s.CO_MUNICIPIO_6D) AS municipios\nFROM socioeconomico s\nJOIN municipios m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D\nWHERE s.NU_ANO = 2019\n  AND m.SG_UF = 'PI'\n  AND s.QT_NASCIDOS_VIVOS > 0\n  AND s.QT_OBITOS_INFANTIS = 0;",
+  "rows": [
+    [
+      65
+    ]
+  ],
+  "columns": [
+    "municipios"
+  ],
+  "truncated": false,
+  "error": null,
+  "id": "V46",
+  "pergunta": "Nos indicadores municipais de 2019 do Piauí, quantos municípios tinham nascidos vivos positivos e registraram exatamente zero óbitos infantis?",
+  "segundos": 3.1122840830357745
+}

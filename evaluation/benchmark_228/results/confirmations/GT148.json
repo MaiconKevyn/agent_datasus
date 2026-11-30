@@ -1,0 +1,54 @@
+{
+  "id": "GT148",
+  "original": {
+    "id": "GT148",
+    "difficulty": "easy",
+    "question": "Quantas internacoes tiveram custo de UTI maior que zero?",
+    "query": "SELECT COUNT(*) AS internacoes_com_custo_uti FROM internacoes WHERE \"VAL_UTI\" > 0;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Tema: UTI. Metrica: count. Denominador/escopo: internacoes com VAL_UTI positivo. Conta internacoes com VAL_UTI positivo.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT COUNT(*) AS internacoes_com_custo_uti FROM internacoes WHERE \"VAL_UTI\" > 0;\n                                                          ^",
+    "seconds": 0.0006357500096783042,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantas internacoes tiveram custo de UTI maior que zero?",
+    "sql": "SELECT COUNT(*) AS internacoes_com_custo_uti FROM internacao WHERE \"VAL_UTI\" > 0;",
+    "category": "outros",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Quantas internações tiveram custo de UTI maior que zero?",
+    "reason": "A pergunta original e a candidata preservam o mesmo construto: contar AIHs com VAL_UTI positivo. A tabela internacao tem uma linha por AIH, então COUNT(*) não multiplica internações; a execução retorna 14.890.642. A troca do nome da tabela para internacao corresponde ao catálogo."
+  },
+  "status": "Corrected",
+  "question": "Quantas internações tiveram custo de UTI maior que zero?",
+  "sql": "SELECT COUNT(*) AS internacoes_com_custo_uti FROM internacao WHERE \"VAL_UTI\" > 0;",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "internacoes_com_custo_uti"
+    ],
+    "rows": [
+      [
+        14890642
+      ]
+    ],
+    "truncated": false,
+    "seconds": 2.542747709027026
+  },
+  "difficulty": "easy",
+  "category": "outros",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta pede internações com custo de UTI maior que zero, e o SQL conta linhas de internacao em que VAL_UTI > 0. Como cada linha é uma AIH/internação e N_AIH é único, COUNT(*) não duplica unidades; não há joins, filtros adicionais nem problema de denominador ou período. VAL_UTI é a variável correta para valor de UTI faturado — distinta de MARCA_UTI, que indicaria uso de UTI. O resultado de 14.890.642 corresponde à contagem descrita."
+  }
+}

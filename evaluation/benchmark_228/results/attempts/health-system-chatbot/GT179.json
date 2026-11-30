@@ -1,0 +1,95 @@
+{
+  "state": "answered",
+  "answer": "A taxa de mortalidade foi mais alta entre pessoas pretas (5,20%), seguida por pessoas brancas (4,94%), amarelas (4,30%), pardas (3,70%) e indígenas (2,06%). Entre as internações sem informação de raça/cor, a taxa foi de 4,31%.\n\nA taxa representa o percentual de internações com óbito em cada categoria, considerando toda a base disponível, de 2008 a 2025.",
+  "sql": "SELECT COALESCE(r.DESCRICAO, 'Sem informação') AS raca_cor,\n       COUNT(*) AS internacoes,\n       ROUND(100.0 * AVG(i.MORTE::INT), 2) AS taxa_mortalidade_pct\nFROM internacao i\nLEFT JOIN raca_cor r ON r.RACA_COR = i.RACA_COR\nGROUP BY i.RACA_COR, COALESCE(r.DESCRICAO, 'Sem informação')\nORDER BY i.RACA_COR",
+  "rows": [
+    {
+      "raca_cor": "Branca",
+      "internacoes": 70083044,
+      "taxa_mortalidade_pct": 4.94
+    },
+    {
+      "raca_cor": "Preta",
+      "internacoes": 7966355,
+      "taxa_mortalidade_pct": 5.2
+    },
+    {
+      "raca_cor": "Parda",
+      "internacoes": 81997213,
+      "taxa_mortalidade_pct": 3.7
+    },
+    {
+      "raca_cor": "Amarela",
+      "internacoes": 2680163,
+      "taxa_mortalidade_pct": 4.3
+    },
+    {
+      "raca_cor": "Indígena",
+      "internacoes": 588244,
+      "taxa_mortalidade_pct": 2.06
+    },
+    {
+      "raca_cor": "Sem informação",
+      "internacoes": 48509476,
+      "taxa_mortalidade_pct": 4.31
+    }
+  ],
+  "columns": [
+    "raca_cor",
+    "internacoes",
+    "taxa_mortalidade_pct"
+  ],
+  "attempts": 1,
+  "sql_seconds": 1.4397208750015125,
+  "executed": true,
+  "kind": "answered",
+  "latency": 7.514198292046785,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12312,
+        "completion_tokens": 443,
+        "total_tokens": 12755,
+        "prompt_tokens_details": {
+          "cached_tokens": 12309,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 172,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 634,
+        "completion_tokens": 101,
+        "total_tokens": 735,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 8.204586125037167,
+  "system": "health-system-chatbot",
+  "id": "GT179",
+  "question": "Qual a taxa de mortalidade por raça/cor identificada?"
+}

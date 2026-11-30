@@ -1,0 +1,49 @@
+{
+  "id": "GT022",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "hospitais",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        6019,
+        9130741
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 6019,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 6.019 estabelecimentos distintos com AIH. A consulta conta os CNES distintos entre os registros com MORTE = true, e o resultado é 6.019, conforme o esperado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta conta CNES distintos entre as AIHs com MORTE = true e retorna 6.019. A resposta descreve esse resultado como estabelecimentos distintos com AIH; a observação de que a unidade de análise é AIH também é compatível com o catálogo, que define uma linha por AIH."
+  }
+}

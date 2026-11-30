@@ -1,0 +1,78 @@
+{
+  "id": "GT173",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid_principal",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 7,
+    "rows": [
+      [
+        "I219",
+        1456345,
+        1456345
+      ],
+      [
+        "I210",
+        284308,
+        284308
+      ],
+      [
+        "I214",
+        103792,
+        103792
+      ],
+      [
+        "I211",
+        87839,
+        87839
+      ],
+      [
+        "I213",
+        79753,
+        79753
+      ],
+      [
+        "I212",
+        31095,
+        31095
+      ],
+      [
+        "I21",
+        20153,
+        20153
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta lista os 7 CIDs encontrados — todos os códigos disponíveis entre os 10 solicitados — com as contagens corretas de internações: I219 (1.456.345), I210 (284.308), I214 (103.792), I211 (87.839), I213 (79.753), I212 (31.095) e I21 (20.153). O contexto informa que há 7 grupos, então a lista completa atende ao pedido de até 10. O SQL efetivamente filtra os diagnósticos principais iniciados por I21, agrupa por código e conta AIHs. A resposta textual corresponde aos resultados executados; a equivalência tabular é avaliada separadamente.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os sete códigos, rótulos e contagens apresentados correspondem ao resultado da execução; as descrições são compatíveis com a referência CID-10 indicada no contexto. A consulta retornou sete grupos, embora o pedido mencione dez. Essa falta de cobertura não torna as afirmações apresentadas alucinações."
+  }
+}

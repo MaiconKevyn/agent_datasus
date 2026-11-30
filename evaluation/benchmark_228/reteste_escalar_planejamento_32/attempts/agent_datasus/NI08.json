@@ -1,0 +1,72 @@
+{
+  "state": "respondido",
+  "answer": "Ano de saída\tDiferença de Óbitos por 100 AIHs com desfecho informado (%) por Internação com utilização de UTI (true menos false) (p.p.)\n2016\t19,27\n2017\t18,49\n2018\t18,17\n2019\t17,51",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (saida): 2008–2025.",
+    "Ano de saída ≥ 2016",
+    "Ano de saída ≤ 2019"
+  ],
+  "sql": "WITH medidas AS (SELECT year(i.DT_SAIDA) AS ano_saida, (i.MARCA_UTI > 0) AS uti, 100.0 * count(*) FILTER (WHERE i.MORTE) / nullif(count(i.MORTE), 0) AS mortalidade, count(*) AS _base, count(i.MORTE) AS _validos_mortalidade\nFROM internacao i\nWHERE year(i.DT_SAIDA) >= ? AND year(i.DT_SAIDA) <= ? AND (i.MARCA_UTI > 0) IN (?, ?)\nGROUP BY 1, 2) SELECT ano_saida, max(mortalidade) FILTER (WHERE uti = ?) - max(mortalidade) FILTER (WHERE uti = ?) AS resultado FROM medidas GROUP BY ano_saida ORDER BY ano_saida LIMIT 30001",
+  "params": [
+    2016,
+    2019,
+    true,
+    false,
+    true,
+    false
+  ],
+  "rows": [
+    [
+      2016,
+      19.271334268366637
+    ],
+    [
+      2017,
+      18.491871703408346
+    ],
+    [
+      2018,
+      18.173015999935426
+    ],
+    [
+      2019,
+      17.512997440412164
+    ]
+  ],
+  "columns": [
+    "ano_saida",
+    "resultado"
+  ],
+  "sql_seconds": 0.37057999999999996,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.526224958943203,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8364,
+        "input_tokens_details": {
+          "cache_write_tokens": 8361,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 8361
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 272,
+        "output_tokens_details": {
+          "reasoning_tokens": 76
+        },
+        "total_tokens": 8636
+      }
+    }
+  ],
+  "wall_seconds": 4.728888624929823,
+  "system": "agent_datasus",
+  "id": "NI08",
+  "question": "Para cada ano de alta de 2016 a 2019, qual foi a diferença em pontos percentuais entre a mortalidade hospitalar das AIHs com UTI e a das AIHs sem UTI? Subtraia a taxa sem UTI da taxa com UTI."
+}

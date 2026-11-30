@@ -1,0 +1,91 @@
+{
+  "id": "GT202",
+  "original": {
+    "id": "GT202",
+    "difficulty": "hard",
+    "question": "Quais faixas etarias tiveram maior taxa de mortalidade em internacoes por COVID ou coronavirus, considerando apenas faixas com mais de 10000 internacoes?",
+    "query": "WITH base AS (SELECT CASE WHEN \"IDADE\" < 40 THEN '00-39' WHEN \"IDADE\" BETWEEN 40 AND 49 THEN '40-49' WHEN \"IDADE\" BETWEEN 50 AND 59 THEN '50-59' WHEN \"IDADE\" BETWEEN 60 AND 69 THEN '60-69' WHEN \"IDADE\" BETWEEN 70 AND 79 THEN '70-79' ELSE '80+' END AS faixa_etaria, CASE WHEN \"IDADE\" < 40 THEN 1 WHEN \"IDADE\" BETWEEN 40 AND 49 THEN 2 WHEN \"IDADE\" BETWEEN 50 AND 59 THEN 3 WHEN \"IDADE\" BETWEEN 60 AND 69 THEN 4 WHEN \"IDADE\" BETWEEN 70 AND 79 THEN 5 ELSE 6 END AS ordem, \"MORTE\" FROM internacoes WHERE \"DIAG_PRINC\" IN ('B342', 'B972') AND \"IDADE\" IS NOT NULL) SELECT faixa_etaria, COUNT(*) AS total_internacoes, SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM base GROUP BY faixa_etaria, ordem HAVING COUNT(*) > 10000 ORDER BY taxa_mortalidade DESC;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Tema: doencas especificas. Metrica: mortality_rate_by_age. Denominador/escopo: internacoes B342/B972 por faixa etaria. Usa faixas etarias e filtro HAVING para evitar grupos pequenos.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...\" BETWEEN 70 AND 79 THEN 5 ELSE 6 END AS ordem, \"MORTE\" FROM internacoes WHERE \"DIAG_PRINC\" IN ('B342', 'B972') AND ...\n                                                                        ^",
+    "seconds": 0.0008420840022154152,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais faixas etárias (0-39, 40-49, 50-59, 60-69, 70-79, 80 ou mais) tiveram maior taxa de mortalidade em internações por COVID ou coronavírus, considerando apenas faixas com mais de 10000 internações?",
+    "sql": "WITH base AS (SELECT CASE WHEN \"IDADE\" < 40 THEN '00-39' WHEN \"IDADE\" BETWEEN 40 AND 49 THEN '40-49' WHEN \"IDADE\" BETWEEN 50 AND 59 THEN '50-59' WHEN \"IDADE\" BETWEEN 60 AND 69 THEN '60-69' WHEN \"IDADE\" BETWEEN 70 AND 79 THEN '70-79' ELSE '80+' END AS faixa_etaria, CASE WHEN \"IDADE\" < 40 THEN 1 WHEN \"IDADE\" BETWEEN 40 AND 49 THEN 2 WHEN \"IDADE\" BETWEEN 50 AND 59 THEN 3 WHEN \"IDADE\" BETWEEN 60 AND 69 THEN 4 WHEN \"IDADE\" BETWEEN 70 AND 79 THEN 5 ELSE 6 END AS ordem, \"MORTE\" FROM internacao WHERE \"DIAG_PRINC\" IN ('B342', 'B972') AND \"IDADE\" IS NOT NULL) SELECT faixa_etaria, COUNT(*) AS total_internacoes, SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM base GROUP BY faixa_etaria, ordem HAVING COUNT(*) > 10000 ORDER BY taxa_mortalidade DESC",
+    "category": "agregacao_complexa",
+    "prior_reason": "Faixas não ditas (explicitadas); COVID aceita B342 só ou B342+B972. Rótulo de faixa é CASE."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Entre as internações com diagnóstico principal B34.2 ou B97.2 (códigos de infecção por coronavírus), quais faixas etárias (0–39, 40–49, 50–59, 60–69, 70–79 e 80 anos ou mais) tiveram as maiores taxas de mortalidade? Considere apenas faixas com mais de 10.000 internações.",
+    "reason": "A consulta calcula corretamente a mortalidade por faixa etária para os códigos indicados, usando IDADE em anos completos e contando AIHs. Porém, B34.2 e B97.2 não identificam especificamente COVID-19; a redação foi ajustada para declarar o escopo efetivamente medido, sem atribuir esses registros a COVID."
+  },
+  "status": "Unverifiable",
+  "question": "Entre as internações com diagnóstico principal B34.2 ou B97.2 (códigos de infecção por coronavírus), quais faixas etárias (0–39, 40–49, 50–59, 60–69, 70–79 e 80 anos ou mais) tiveram as maiores taxas de mortalidade? Considere apenas faixas com mais de 10.000 internações.",
+  "sql": "WITH base AS (SELECT CASE WHEN \"IDADE\" < 40 THEN '00-39' WHEN \"IDADE\" BETWEEN 40 AND 49 THEN '40-49' WHEN \"IDADE\" BETWEEN 50 AND 59 THEN '50-59' WHEN \"IDADE\" BETWEEN 60 AND 69 THEN '60-69' WHEN \"IDADE\" BETWEEN 70 AND 79 THEN '70-79' ELSE '80+' END AS faixa_etaria, CASE WHEN \"IDADE\" < 40 THEN 1 WHEN \"IDADE\" BETWEEN 40 AND 49 THEN 2 WHEN \"IDADE\" BETWEEN 50 AND 59 THEN 3 WHEN \"IDADE\" BETWEEN 60 AND 69 THEN 4 WHEN \"IDADE\" BETWEEN 70 AND 79 THEN 5 ELSE 6 END AS ordem, \"MORTE\" FROM internacao WHERE \"DIAG_PRINC\" IN ('B342', 'B972') AND \"IDADE\" IS NOT NULL) SELECT faixa_etaria, COUNT(*) AS total_internacoes, SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM base GROUP BY faixa_etaria, ordem HAVING COUNT(*) > 10000 ORDER BY taxa_mortalidade DESC",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "faixa_etaria",
+      "total_internacoes",
+      "total_mortes",
+      "taxa_mortalidade"
+    ],
+    "rows": [
+      [
+        "80+",
+        221890,
+        81717,
+        36.83
+      ],
+      [
+        "70-79",
+        301129,
+        92361,
+        30.67
+      ],
+      [
+        "60-69",
+        371011,
+        92261,
+        24.87
+      ],
+      [
+        "50-59",
+        366614,
+        65826,
+        17.96
+      ],
+      [
+        "40-49",
+        279140,
+        36802,
+        13.18
+      ],
+      [
+        "00-39",
+        332004,
+        25324,
+        7.63
+      ]
+    ],
+    "truncated": false,
+    "seconds": 2.741324041970074
+  },
+  "difficulty": "hard",
+  "category": "agregacao_complexa",
+  "confirmation": {
+    "ok": false,
+    "status": "Unverifiable",
+    "reason": "A pergunta e o SQL são semanticamente consistentes: usam diagnóstico principal B342/B972 como recorte de coronavírus, MORTE para óbito durante a internação, IDADE já normalizada em anos, as faixas etárias especificadas e o limite estrito de mais de 10.000 internações. A análise é por internações, não por pessoas únicas, e não confunde diagnóstico principal com causa do óbito. Porém, o resultado fornecido é internamente inconsistente: há cinco linhas em `rows`, mas `row_count` informa seis; assim, não é possível validar a lista completa das faixas e taxas retornadas."
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "state": "respondido",
+  "answer": "Capítulo do diagnóstico principal\tValor médio por AIH (R$)\tInternações (AIHs)\tReferência do conjunto\nXVI. Algumas afecções originadas no período perinatal\t4.577,35\t4.904.104\t1.601,58\nXVII. Malformações congênitas, deformidades e anomalias cromossômicas\t4.165,73\t1.479.687\t1.601,58\nIX. Doenças do aparelho circulatório\t3.115,71\t20.838.983\t1.601,58\nI. Algumas doenças infecciosas e parasitárias\t2.737,36\t16.650.558\t1.601,58\nVIII. Doenças do ouvido e da apófise mastóide\t2.555,04\t360.225\t1.601,58\nVI. Doenças do sistema nervoso\t2.221,25\t3.472.350\t1.601,58\nII. Neoplasias [tumores]\t2.180,51\t14.187.103\t1.601,58\nXIII. Doenças do sistema osteomuscular e do tecido conjuntivo\t1.843,65\t3.858.911\t1.601,58\nV. Transtornos mentais e comportamentais\t1.603,97\t4.453.750\t1.601,58",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Cada grupo deve ter pelo menos 100001 AIHs."
+  ],
+  "sql": "WITH grupos AS (SELECT cd.DS_CAPITULO AS capitulo_cid, avg(i.VAL_TOT) AS valor_medio, count(*) AS aihs, count(*) AS _base, count(i.VAL_TOT) AS _validos_valor_medio\nFROM internacao i\nLEFT JOIN (SELECT CID, DS_CAPITULO FROM cid UNION ALL SELECT m.CID, m.DS_CAPITULO FROM cid_manuais m ANTI JOIN cid USING (CID)) cd ON cd.CID = i.DIAG_PRINC\nGROUP BY 1\nHAVING count(*) >= ?),\npopulacao AS (SELECT avg(i.VAL_TOT) AS valor_medio, count(*) AS _base, count(i.VAL_TOT) AS _validos_valor_medio\nFROM internacao i)\nSELECT grupos.*, populacao.valor_medio AS referencia FROM grupos CROSS JOIN populacao WHERE grupos.valor_medio > populacao.valor_medio ORDER BY grupos.valor_medio DESC, capitulo_cid LIMIT 30001",
+  "params": [
+    100001
+  ],
+  "rows": [
+    [
+      "XVI. Algumas afecções originadas no período perinatal",
+      4577.345251098193,
+      4904104,
+      1601.5774033674404
+    ],
+    [
+      "XVII. Malformações congênitas, deformidades e anomalias cromossômicas",
+      4165.72834454357,
+      1479687,
+      1601.5774033674404
+    ],
+    [
+      "IX. Doenças do aparelho circulatório",
+      3115.7138461406616,
+      20838983,
+      1601.5774033674404
+    ],
+    [
+      "I. Algumas doenças infecciosas e parasitárias",
+      2737.361635948716,
+      16650558,
+      1601.5774033674404
+    ],
+    [
+      "VIII. Doenças do ouvido e da apófise mastóide",
+      2555.0363369564716,
+      360225,
+      1601.5774033674404
+    ],
+    [
+      "VI. Doenças do sistema nervoso",
+      2221.251564936046,
+      3472350,
+      1601.5774033674404
+    ],
+    [
+      "II. Neoplasias [tumores]",
+      2180.5096431465263,
+      14187103,
+      1601.5774033674404
+    ],
+    [
+      "XIII. Doenças do sistema osteomuscular e do tecido conjuntivo",
+      1843.649040427503,
+      3858911,
+      1601.5774033674404
+    ],
+    [
+      "V. Transtornos mentais e comportamentais",
+      1603.9693002653014,
+      4453750,
+      1601.5774033674404
+    ]
+  ],
+  "columns": [
+    "capitulo_cid",
+    "valor_medio",
+    "aihs",
+    "referencia"
+  ],
+  "sql_seconds": 1.98358,
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.815747249987908,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 6491,
+        "input_tokens_details": {
+          "cache_write_tokens": 42,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 42
+          },
+          "cached_tokens": 6446
+        },
+        "output_tokens": 336,
+        "output_tokens_details": {
+          "reasoning_tokens": 203
+        },
+        "total_tokens": 6827
+      }
+    }
+  ],
+  "wall_seconds": 6.954813749995083,
+  "system": "agent_datasus",
+  "id": "GT217",
+  "question": "Quais capítulos da CID-10 têm custo médio por internação acima da média geral e mais de 100.000 internações?"
+}

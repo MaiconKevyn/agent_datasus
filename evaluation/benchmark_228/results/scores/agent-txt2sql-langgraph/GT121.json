@@ -1,0 +1,74 @@
+{
+  "id": "GT121",
+  "system": "agent-txt2sql-langgraph",
+  "category": "outros",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio",
+      "uf",
+      "internacoes",
+      "obitos",
+      "taxa_obitos",
+      "posicao_volume",
+      "posicao_taxa_obitos"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        "Rio Grande",
+        "RS",
+        241710,
+        15837,
+        0.06552066526002234,
+        12,
+        20
+      ],
+      [
+        "São Leopoldo",
+        "RS",
+        208175,
+        14329,
+        0.0688315119490813,
+        14,
+        12
+      ],
+      [
+        "Bagé",
+        "RS",
+        136302,
+        9841,
+        0.07219996771874221,
+        20,
+        7
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta identifica os três municípios comuns às duas classificações: Rio Grande (RS), São Leopoldo (RS) e Bagé (RS). Os volumes, as taxas de óbitos arredondadas e as posições informadas conferem com o resultado obtido. O SQL calcula as classificações solicitadas e retorna os mesmos três municípios; as colunas adicionais são auxiliares.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os três municípios, volumes e posições correspondem às linhas retornadas. As taxas apresentadas são arredondamentos corretos dos valores calculados: 6,55%, 6,88% e 7,22%."
+  }
+}

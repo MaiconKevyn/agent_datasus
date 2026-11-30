@@ -1,0 +1,36 @@
+{
+  "pergunta": "Quantas AIHs encerradas em junho de 2022 em leitos obstétricos tiveram algum procedimento com prefixo 04 e pelo menos um com prefixo 03 na mesma internação?",
+  "segundos": 3.608706207945943,
+  "estado": "respondido",
+  "resposta": "AIHs encerradas em junho de 2022 em leitos obstétricos com procedimentos dos prefixos 04 e 03: 0. “Encerradas em junho de 2022” usa DT_SAIDA como data de competência. “Leitos obstétricos” corresponde a ESPEC = 2 no domínio da AIH. Prefixos 04 e 03 são aplicados ao código PROC_REA; a AIH precisa ter pelo menos um procedimento de cada prefixo.",
+  "turno": "e6b5ad3551c24eba9b75d2e49efb0543",
+  "contexto": [
+    "“Encerradas em junho de 2022” usa DT_SAIDA como data de competência.",
+    "“Leitos obstétricos” corresponde a ESPEC = 2 no domínio da AIH.",
+    "Prefixos 04 e 03 são aplicados ao código PROC_REA; a AIH precisa ter pelo menos um procedimento de cada prefixo."
+  ],
+  "consulta": {
+    "linhas": [
+      [
+        0
+      ]
+    ],
+    "colunas": [
+      "total_aih"
+    ],
+    "rotulos": [
+      "total_aih"
+    ],
+    "sql": "SELECT COUNT(*) AS total_aih\nFROM internacao i\nWHERE year(i.DT_SAIDA) = 2022\n  AND month(i.DT_SAIDA) = 6\n  AND i.ESPEC = 2\n  AND EXISTS (\n      SELECT 1\n      FROM internacao_procedimento ip04\n      WHERE ip04.N_AIH = i.N_AIH\n        AND ip04.PROC_REA LIKE '04%'\n  )\n  AND EXISTS (\n      SELECT 1\n      FROM internacao_procedimento ip03\n      WHERE ip03.N_AIH = i.N_AIH\n        AND ip03.PROC_REA LIKE '03%'\n  );",
+    "parametros": [],
+    "truncado": false
+  },
+  "opcoes": [],
+  "metricas": {
+    "modelo_ms": 2946.08,
+    "chamadas": 1,
+    "sql_ms": 660.71,
+    "total_ms": 3607.04,
+    "app_ms": 0.26
+  }
+}

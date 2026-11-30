@@ -1,0 +1,83 @@
+{
+  "id": "GT183",
+  "system": "agent_datasus",
+  "category": "temporal",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano_entrada",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 18,
+    "rows": [
+      [
+        2008,
+        472825,
+        472825
+      ],
+      [
+        2009,
+        513958,
+        513958
+      ],
+      [
+        2010,
+        554192,
+        554192
+      ],
+      [
+        2011,
+        587204,
+        587204
+      ],
+      [
+        2012,
+        615975,
+        615975
+      ],
+      [
+        2013,
+        645117,
+        645117
+      ],
+      [
+        2014,
+        681680,
+        681680
+      ],
+      [
+        2015,
+        702906,
+        702906
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta a contagem anual de internações com uso de UTI para todos os anos disponíveis, de 2008 a 2025, e todos os valores correspondem aos resultados obtidos. A unidade AIHs é compatível com a unidade de análise informada. O SQL calcula a contagem por ano de admissão, filtrada por uso de UTI; a coluna auxiliar não altera o resultado solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Todos os anos e valores apresentados correspondem exatamente às linhas retornadas pela execução. O filtro MARCA_UTI > 0 identifica internações com uso de UTI, e o agrupamento por year(DT_INTER) corresponde ao ano de admissão indicado."
+  }
+}

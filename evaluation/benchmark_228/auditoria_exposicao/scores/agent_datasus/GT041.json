@@ -1,0 +1,49 @@
+{
+  "id": "GT041",
+  "system": "agent_datasus",
+  "category": "temporal",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "hospitais",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1372,
+        960622
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1372,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 1.372 estabelecimentos hospitalares distintos. O resultado da execução é 1.372, para internações com uso de UTI e entrada em 2020, conforme solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A resposta afirma 1.372 hospitais distintos com pelo menos uma internação que usou UTI entre as internações com entrada em 2020. Isso corresponde ao filtro do SQL (`MARCA_UTI > 0` e ano de `DT_INTER` igual a 2020) e ao resultado executado de 1.372."
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "GT121",
+  "system": "agent_datasus",
+  "category": "outros",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio_res",
+      "uf_res",
+      "aihs",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        "Bagé",
+        "RS",
+        136302,
+        7.219996771874221,
+        136302,
+        136302
+      ],
+      [
+        "Rio Grande",
+        "RS",
+        241710,
+        6.552066526002234,
+        241710,
+        241710
+      ],
+      [
+        "São Leopoldo",
+        "RS",
+        208175,
+        6.88315119490813,
+        208175,
+        208175
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": true,
+  "cause": "agregacao",
+  "reason": "A resposta lista os três municípios esperados — Bagé (RS), Rio Grande (RS) e São Leopoldo (RS) — e os valores adicionais exibidos são sustentados pela execução: 136.302, 241.710 e 208.175 internações, com taxas de 7,22%, 6,55% e 6,88%, respectivamente. O SQL retorna os mesmos municípios e valores pedidos, apesar de incluir colunas auxiliares. Porém, sua taxa usa count(i.MORTE) como denominador, excluindo valores nulos, enquanto a referência divide os óbitos pelo total de internações; por isso, o cálculo não é semanticamente equivalente em geral.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os três municípios, UFs, volumes e taxas apresentados correspondem às linhas retornadas pela execução. A taxa informada é compatível com a mortalidade calculada sobre os desfechos informados; neste resultado, todos os desfechos estão informados. A consulta aplicou os critérios de residência, MA/RS, mínimo de 501 AIHs e presença simultânea nos 20 primeiros das duas classificações."
+  }
+}

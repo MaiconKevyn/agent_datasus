@@ -1,0 +1,47 @@
+{
+  "id": "NI27",
+  "system": "agent_datasus",
+  "category": "Procedimento",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "quantidade"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        52935
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 52935,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 52.935 grupos. A consulta agrupa os vínculos por AIH, considera as AIHs com entrada em 2019 e conta as que têm pelo menos duas linhas de procedimento, inclusive quando o código se repete. O resultado coincide com o esperado: 52.935.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O resultado de 52.935 é sustentado pela execução: a consulta agrupa as linhas de procedimento por AIH, filtra as internações com entrada em 2019 e conta grupos com pelo menos duas linhas. Isso corresponde a contar AIHs com mais de uma linha de procedimento, inclusive quando o código se repete. O texto identifica corretamente a unidade como grupos de registros por AIH."
+  }
+}

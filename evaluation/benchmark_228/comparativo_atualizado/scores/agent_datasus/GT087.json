@@ -1,0 +1,101 @@
+{
+  "id": "GT087",
+  "system": "agent_datasus",
+  "category": "taxa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano_entrada",
+      "uf_res",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 36,
+    "rows": [
+      [
+        2008,
+        "MA",
+        1.3610287888514652,
+        341139,
+        341139
+      ],
+      [
+        2008,
+        "RS",
+        4.32524652528657,
+        719196,
+        719196
+      ],
+      [
+        2009,
+        "MA",
+        1.4393541855497427,
+        377322,
+        377322
+      ],
+      [
+        2009,
+        "RS",
+        4.485298249990747,
+        729539,
+        729539
+      ],
+      [
+        2010,
+        "MA",
+        1.4240385208963515,
+        404975,
+        404975
+      ],
+      [
+        2010,
+        "RS",
+        4.597212862731206,
+        722677,
+        722677
+      ],
+      [
+        2011,
+        "MA",
+        1.5804426889361733,
+        412163,
+        412163
+      ],
+      [
+        2011,
+        "RS",
+        4.622384753331692,
+        710975,
+        710975
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta as 36 combinações de ano (2008–2025) e UF (MA e RS), com taxas correspondentes aos resultados esperados após arredondamento a duas casas. A execução mostra que a quantidade de registros válidos para mortalidade coincide com a base em todos os grupos, então o denominador usado equivale ao total de AIHs. A descrição da unidade e do percentual é compatível com esses resultados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os 36 valores apresentados correspondem aos resultados da consulta e estão arredondados corretamente. O rótulo «ano de entrada» corresponde ao uso de year(DT_INTER), e as taxas são óbitos por 100 AIHs. A consulta e o resultado não mostram uma contagem específica de desfechos informados; porém, como MORTE é booleano e a contagem de MORTE não nula coincide com a base em cada grupo, a descrição «com desfecho informado» é compatível com a execução."
+  }
+}

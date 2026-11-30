@@ -1,0 +1,111 @@
+{
+  "state": "respondido",
+  "answer": "Especialidade: BUCO MAXILO FACIAL — Internações (AIHs): 67.953.885.\nEspecialidade: CARDIOLOGIA — Internações (AIHs): 37.822.440.\nEspecialidade: CIRURGIA GERAL — Internações (AIHs): 76.642.691.\nEspecialidade: CIRURGICO/DIAGNOSTICO/TERAPEUTICO — Internações (AIHs): 22.636.907.\nEspecialidade: ENDOCRINOLOGIA — Internações (AIHs): 404.202.\nOs demais grupos exibidos estão nos detalhes da consulta.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025."
+  ],
+  "sql": "SELECT es.DESCRICAO AS especialidade, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN especialidade es ON es.ESPEC = i.ESPEC\nGROUP BY 1\nORDER BY especialidade ASC NULLS LAST\nLIMIT 51",
+  "params": [],
+  "rows": [
+    [
+      "BUCO MAXILO FACIAL",
+      67953885
+    ],
+    [
+      "CARDIOLOGIA",
+      37822440
+    ],
+    [
+      "CIRURGIA GERAL",
+      76642691
+    ],
+    [
+      "CIRURGICO/DIAGNOSTICO/TERAPEUTICO",
+      22636907
+    ],
+    [
+      "ENDOCRINOLOGIA",
+      404202
+    ],
+    [
+      "GASTROENTEROLOGIA",
+      3121276
+    ],
+    [
+      "GINECOLOGIA",
+      120359
+    ],
+    [
+      "NEFROLOGIAUROLOGIA",
+      287498
+    ],
+    [
+      "NEUROCIRURGIA",
+      2022913
+    ],
+    [
+      "OBSTETRICIA CIRURGICA",
+      125842
+    ],
+    [
+      "OFTALMOLOGIA",
+      107
+    ],
+    [
+      "ONCOLOGIA",
+      110301
+    ],
+    [
+      "ORTOPEDIATRAUMATOLOGIA",
+      8476
+    ],
+    [
+      "OTORRINOLARINGOLOGIA",
+      248975
+    ],
+    [
+      "SAUDE MENTAL",
+      315805
+    ],
+    [
+      null,
+      2818
+    ]
+  ],
+  "columns": [
+    "especialidade",
+    "aihs"
+  ],
+  "sql_seconds": 1.09923,
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.372695875004865,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 3346,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 3343
+        },
+        "output_tokens": 62,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 3408
+      }
+    }
+  ],
+  "wall_seconds": 6.532728250022046,
+  "system": "agent_datasus",
+  "id": "GT067",
+  "question": "Qual a quantidade de internações por especialidade?"
+}

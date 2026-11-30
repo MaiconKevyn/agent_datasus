@@ -1,0 +1,51 @@
+{
+  "id": "GT029",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uti_valor_medio_positivo",
+      "_base",
+      "_validos_uti_valor_medio_positivo"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        4356.359335933232,
+        8201282,
+        8201282
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 4356.359335927652,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta informa R$ 4.356,36, o arredondamento correto da média para homens com valor de UTI positivo. O SQL executado calcula essa média e retorna 4.356,359335933232; a referência retorna 4.356,359335927652. A diferença é muito pequena, mas não há comprovação de equivalência exata entre os resultados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O valor médio de R$ 4.356,36 é sustentado pela execução, que retornou 4.356,359... para internações masculinas com VAL_UTI > 0. A unidade AIH e o critério de valor positivo também correspondem à consulta."
+  }
+}

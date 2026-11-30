@@ -1,0 +1,28 @@
+{
+  "id": "NI08",
+  "system": "agent-txt2sql-langgraph",
+  "category": "Assistência",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": false,
+  "replay_ok": false,
+  "replay": {
+    "columns": null,
+    "row_count": 0,
+    "rows": [],
+    "truncated": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...(WHERE i.VAL_UTI = 0), 0) AS diferenca_pontos_percentuais FROM main.internacoes AS i WHERE i.DT_SAIDA >= DATE '2016-01...\n                                                                          ^"
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Execution Error",
+  "complete": false,
+  "faithful": null,
+  "hallucination": null,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "execucao",
+  "reason": "(_duckdb.CatalogException) Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...(WHERE i.VAL_UTI = 0), 0) AS diferenca_pontos_percentuais FROM main.internacoes AS i WHERE i.DT_SAIDA >= DATE '2016-01...\n                                                                          ^\n[SQL: EXPLAIN SELECT EXTRACT(YEAR FROM i.DT_SAIDA) AS ano_alta, 100.0 * COUNT(*) FILTER (WHERE i.VAL_UTI > 0 AND i.MORTE = true) / NULLIF(COUNT(*) FILTER (WHERE i.VAL_UTI > 0), 0) - 100.0 * COUNT(*) FILTER (WHERE i.VAL_UTI = 0 AND i.MORTE = true) / NULLIF(COUNT(*) FILTER (WHERE i.VAL_UTI = 0), 0) AS diferenca_pontos_percentuais FROM main.internacoes AS i WHERE i.DT_SAIDA >= DATE '2016-01-01' AND i.DT_SAIDA < DATE '2020-01-01' AND i.VAL_UTI IS NOT NULL GROUP BY EXTRACT(YEAR FROM i.DT_SAIDA) ORDER BY ano_alta;]\n(Background on this error at: https://sqlalche.me/e/20/f405)"
+}

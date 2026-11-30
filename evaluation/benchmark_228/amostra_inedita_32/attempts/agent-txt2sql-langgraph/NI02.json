@@ -1,0 +1,84 @@
+{
+  "state": "answerable",
+  "answer": "Ocorreram **71.501 altas** de pacientes com 90 anos ou mais no primeiro semestre de 2019.",
+  "sql": "SELECT COUNT(*) AS total_altas FROM internacao WHERE IDADE >= 90 AND DT_SAIDA >= DATE '2019-01-01' AND DT_SAIDA < DATE '2019-07-01';",
+  "rows": [
+    {
+      "total_altas": 71501
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.17082571983337402,
+  "executed": true,
+  "kind": "answered",
+  "latency": 12.820021292078309,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8673,
+        "completion_tokens": 249,
+        "total_tokens": 8922,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 28,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 83,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8873,
+        "completion_tokens": 274,
+        "total_tokens": 9147,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 228,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 141,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 172,
+        "completion_tokens": 28,
+        "total_tokens": 200,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 13.868494957918301,
+  "system": "agent-txt2sql-langgraph",
+  "id": "NI02",
+  "question": "Quantas altas de pacientes com 90 anos completos ou mais ocorreram no primeiro semestre de 2019?"
+}

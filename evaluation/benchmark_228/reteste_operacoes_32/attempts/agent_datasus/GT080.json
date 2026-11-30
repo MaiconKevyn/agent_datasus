@@ -1,0 +1,52 @@
+{
+  "state": "respondido",
+  "answer": "AIHs com óbito: 700.133.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "UF de residência = RS"
+  ],
+  "sql": "SELECT CASE WHEN count(i.MORTE) > 0 THEN count(*) FILTER (WHERE i.MORTE) END AS obitos, count(*) AS _base, count(i.MORTE) AS _validos_obitos\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nWHERE lower(strip_accents(mr.SG_UF)) = lower(strip_accents(?))\nLIMIT 30001",
+  "params": [
+    "RS"
+  ],
+  "rows": [
+    [
+      700133
+    ]
+  ],
+  "columns": [
+    "obitos"
+  ],
+  "sql_seconds": 0.1915,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.1834921250119805,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 6965,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 6962
+        },
+        "output_tokens": 107,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 7072
+      }
+    }
+  ],
+  "wall_seconds": 5.413793875020929,
+  "system": "agent_datasus",
+  "id": "GT080",
+  "question": "Quantos óbitos em internações de pacientes residentes no estado do RS foram registrados?"
+}

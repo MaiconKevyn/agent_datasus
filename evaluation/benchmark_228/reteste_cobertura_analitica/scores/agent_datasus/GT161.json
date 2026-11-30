@@ -1,0 +1,53 @@
+{
+  "id": "GT161",
+  "system": "agent_datasus",
+  "category": "hospital",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf",
+      "cadastrados",
+      "_base"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "MA",
+        353,
+        353
+      ],
+      [
+        "RS",
+        371,
+        371
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa os dois totais pedidos por UF: MA = 353 e RS = 371, conforme os resultados da execução.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os resultados da execução mostram 353 estabelecimentos hospitalares associados a MA e 371 a RS. A consulta usa o município do estabelecimento (hospital.MUNIC_MOV), conforme pede a pergunta. A ressalva de que códigos de regiões administrativas do DF podem não casar com municipios não afeta esses totais por UF."
+  }
+}

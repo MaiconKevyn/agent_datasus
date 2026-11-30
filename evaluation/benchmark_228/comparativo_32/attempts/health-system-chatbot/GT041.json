@@ -1,0 +1,66 @@
+{
+  "state": "answered",
+  "answer": "1.372 estabelecimentos hospitalares distintos atenderam internações com uso de UTI e entrada em 2020.",
+  "sql": "SELECT COUNT(DISTINCT CNES) AS estabelecimentos_distintos\nFROM internacao\nWHERE MARCA_UTI > 0\n  AND year(DT_INTER) = 2020",
+  "rows": [
+    {
+      "estabelecimentos_distintos": 1372
+    }
+  ],
+  "columns": [
+    "estabelecimentos_distintos"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.28214562498033047,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.272629666957073,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12659,
+        "completion_tokens": 208,
+        "total_tokens": 12867,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 367,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 71,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 440,
+        "completion_tokens": 27,
+        "total_tokens": 467,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 4.958870708011091,
+  "system": "health-system-chatbot",
+  "id": "GT041",
+  "question": "Quantos estabelecimentos hospitalares distintos atenderam internações com uso de UTI e entrada em 2020?"
+}

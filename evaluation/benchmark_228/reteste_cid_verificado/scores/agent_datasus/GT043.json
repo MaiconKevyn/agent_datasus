@@ -1,0 +1,49 @@
+{
+  "id": "GT043",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        38552374,
+        38552374
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 38552374,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": true,
+  "cause": "escopo",
+  "reason": "A resposta informa 38.552.374, valor que coincide com o resultado da execução e com o esperado. Porém, a consulta conta internações com diagnóstico secundário registrado sem verificar se há diagnóstico principal; portanto, não calcula integralmente o critério pedido. A SQL de referência também omite essa verificação.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A resposta informa 38.552.374 AIHs, exatamente o valor retornado pela consulta. O catálogo estabelece que cada linha da tabela internacao corresponde a uma AIH. A consulta considera registros secundários em qualquer dos campos pertinentes; a afirmação de que esse total conta internações com diagnóstico principal e ao menos um secundário registrado é sustentada."
+  }
+}

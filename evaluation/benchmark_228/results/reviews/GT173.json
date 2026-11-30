@@ -1,0 +1,85 @@
+{
+  "id": "GT173",
+  "original": {
+    "id": "GT173",
+    "difficulty": "medium",
+    "question": "Quais sao os 10 CIDs de infarto agudo do miocardio mais frequentes nas internacoes?",
+    "query": "SELECT c.\"CID\", c.\"DESCRICAO\", COUNT(*) AS total_internacoes FROM internacoes i JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" WHERE i.\"DIAG_PRINC\" LIKE 'I21%' GROUP BY c.\"CID\", c.\"DESCRICAO\" ORDER BY total_internacoes DESC LIMIT 10;",
+    "tables": [
+      "internacoes",
+      "cid"
+    ],
+    "notes": "Tema: doencas especificas. Metrica: top_n. Denominador/escopo: internacoes por CID I21%. Filtra CID I21 e ranqueia subcodigos de infarto agudo.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... c.\"CID\", c.\"DESCRICAO\", COUNT(*) AS total_internacoes FROM internacoes i JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" WHERE...\n                                                                       ^",
+    "seconds": 0.001315792032983154,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais sao os 10 CIDs de infarto agudo do miocardio mais frequentes nas internacoes?",
+    "sql": "SELECT c.\"CID\", c.\"DESCRICAO\", COUNT(*) AS total_internacoes FROM internacao i LEFT JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" WHERE i.\"DIAG_PRINC\" LIKE 'I21%' GROUP BY c.\"CID\", c.\"DESCRICAO\" ORDER BY total_internacoes DESC LIMIT 10",
+    "category": "join_dimensao",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Quais são os 10 CIDs de infarto agudo do miocárdio mais frequentes nas internações?",
+    "reason": "A consulta conta internações por código de diagnóstico principal iniciado por I21, sem multiplicação de linhas. Embora peça até 10, os dados retornam apenas quatro CIDs correspondentes; o limite não altera a métrica."
+  },
+  "status": "Corrected",
+  "question": "Quais são os 10 CIDs de infarto agudo do miocárdio mais frequentes nas internações?",
+  "sql": "SELECT c.\"CID\", c.\"DESCRICAO\", COUNT(*) AS total_internacoes FROM internacao i LEFT JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" WHERE i.\"DIAG_PRINC\" LIKE 'I21%' GROUP BY c.\"CID\", c.\"DESCRICAO\" ORDER BY total_internacoes DESC LIMIT 10",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "CID",
+      "DESCRICAO",
+      "total_internacoes"
+    ],
+    "rows": [
+      [
+        "I219",
+        "Infarto agudo do miocardio NE",
+        1456345
+      ],
+      [
+        "I210",
+        "Infarto agudo transmural parede ant miocard",
+        284308
+      ],
+      [
+        "I214",
+        "Infarto agudo subendocardico do miocardio",
+        103792
+      ],
+      [
+        "I211",
+        "Infarto agudo transmural parede inf miocard",
+        87839
+      ],
+      [
+        "I213",
+        "Infarto agudo transmural miocardio loc NE",
+        79753
+      ],
+      [
+        "I212",
+        "Infarto agudo transmural miocardio outr loc",
+        31095
+      ],
+      [
+        "I21",
+        "Infarto agudo do miocardio",
+        20153
+      ]
+    ],
+    "truncated": false,
+    "seconds": 1.2615984169533476
+  },
+  "difficulty": "medium",
+  "category": "join_dimensao"
+}

@@ -1,0 +1,116 @@
+{
+  "state": "answered",
+  "answer": "Em 2021, as maiores taxas foram registradas por Rio da Conceição (TO), com 96,77, e Mirim Doce (SC), com 95,24. Em seguida, Cruzália (SP), Capão Alto (SC), Porto Vera Cruz (RS) e Coronel Pilar (RS) tiveram 90,91; os demais municípios do top 10 apresentaram taxas entre 81,97 e 83,33.\n\nAs taxas correspondem ao indicador municipal informado na fonte e abrangem os municípios disponíveis nela.",
+  "sql": "SELECT m.NO_MUNICIPIO AS municipio,\n       m.SG_UF AS uf,\n       s.VL_MORT_INFANTIL AS taxa_mortalidade_infantil\nFROM socioeconomico s\nJOIN municipios m\n  ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D\nWHERE s.NU_ANO = 2021\nORDER BY s.VL_MORT_INFANTIL DESC\nLIMIT 10",
+  "rows": [
+    [
+      "Rio da Conceição",
+      "TO",
+      96.77
+    ],
+    [
+      "Mirim Doce",
+      "SC",
+      95.24
+    ],
+    [
+      "Cruzália",
+      "SP",
+      90.91
+    ],
+    [
+      "Capão Alto",
+      "SC",
+      90.91
+    ],
+    [
+      "Porto Vera Cruz",
+      "RS",
+      90.91
+    ],
+    [
+      "Coronel Pilar",
+      "RS",
+      90.91
+    ],
+    [
+      "Presidente Kubitschek",
+      "MG",
+      83.33
+    ],
+    [
+      "Tio Hugo",
+      "RS",
+      83.33
+    ],
+    [
+      "Maurilândia do Tocantins",
+      "TO",
+      83.33
+    ],
+    [
+      "Cachoeira Grande",
+      "MA",
+      81.97
+    ]
+  ],
+  "columns": [
+    "municipio",
+    "uf",
+    "taxa_mortalidade_infantil"
+  ],
+  "sql_seconds": 0.0012767500011250377,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.80609970795922,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12638,
+        "completion_tokens": 471,
+        "total_tokens": 13109,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 346,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 202,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 680,
+        "completion_tokens": 114,
+        "total_tokens": 794,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 6.423083875037264,
+  "system": "text-to-sql-chatbot",
+  "id": "GT190",
+  "question": "Quais municípios tiveram as 10 maiores taxas de mortalidade infantil em 2021?"
+}

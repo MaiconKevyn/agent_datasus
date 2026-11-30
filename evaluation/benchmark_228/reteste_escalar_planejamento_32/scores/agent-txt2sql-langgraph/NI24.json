@@ -1,0 +1,62 @@
+{
+  "id": "NI24",
+  "system": "agent-txt2sql-langgraph",
+  "category": "Cadastro",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf",
+      "cnes_distintos"
+    ],
+    "row_count": 5,
+    "rows": [
+      [
+        "SP",
+        906
+      ],
+      [
+        "MG",
+        662
+      ],
+      [
+        "BA",
+        650
+      ],
+      [
+        "PR",
+        523
+      ],
+      [
+        "GO",
+        411
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "juncao",
+  "reason": "A resposta apresenta as cinco UFs e os números de CNES distintos esperados: SP 906, MG 662, BA 650, PR 523 e GO 411. Porém, o SQL não aplica a regra solicitada de atribuir ao DF os códigos das regiões administrativas: a junção usa diretamente MUNIC_MOV. A saída obtida coincide com a referência, mas isso não torna a consulta semanticamente correta.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As cinco siglas e contagens reproduzem exatamente as linhas retornadas pela execução. O SQL não atribui os códigos das regiões administrativas ao DF, mas essa falta de cobertura é uma omissão do pedido, não uma afirmação inventada no texto."
+  }
+}

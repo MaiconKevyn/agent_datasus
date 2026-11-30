@@ -1,0 +1,194 @@
+{
+  "state": "answered",
+  "answer": "Os três procedimentos mais frequentes por sexo e faixa etária são:\n\n| Sexo | Faixa etária | Procedimento | Internações |\n|---|---|---|---:|\n| Feminino | Menor de 18 anos | Tratamento de pneumonias ou influenza (gripe) | 2.274.193 |\n| Feminino | Menor de 18 anos | Parto normal | 2.120.493 |\n| Feminino | Menor de 18 anos | Tratamento de doenças infecciosas intestinais | 1.267.067 |\n| Feminino | 18 a 64 anos | Parto normal | 15.592.060 |\n| Feminino | 18 a 64 anos | Parto cesariano | 10.441.176 |\n| Feminino | 18 a 64 anos | Tratamento de intercorrências clínicas na gravidez | 3.277.093 |\n| Feminino | 65 anos ou mais | Tratamento de pneumonias ou influenza (gripe) | 2.017.122 |\n| Feminino | 65 anos ou mais | Tratamento de insuficiência cardíaca | 1.254.740 |\n| Feminino | 65 anos ou mais | Tratamento de acidente vascular cerebral (AVC) | 1.041.721 |\n| Masculino | Menor de 18 anos | Tratamento de pneumonias ou influenza (gripe) | 2.713.024 |\n| Masculino | Menor de 18 anos | Tratamento de doenças infecciosas intestinais | 1.392.522 |\n| Masculino | Menor de 18 anos | Tratamento das doenças crônicas das vias aéreas inferiores | 868.107 |\n| Masculino | 18 a 64 anos | Tratamento de pneumonias ou influenza (gripe) | 1.631.629 |\n| Masculino | 18 a 64 anos | Tratamento com cirurgias múltiplas | 1.594.409 |\n| Masculino | 18 a 64 anos | Diagnóstico e/ou atendimento de urgência em clínica médica | 1.196.837 |\n| Masculino | 65 anos ou mais | Tratamento de pneumonias ou influenza (gripe) | 1.887.001 |\n| Masculino | 65 anos ou mais | Tratamento de insuficiência cardíaca | 1.193.766 |\n| Masculino | 65 anos ou mais | Tratamento de acidente vascular cerebral (AVC) | 1.050.630 |\n\nCada AIH foi contada uma única vez por procedimento. A consulta considera todas as internações disponíveis na base, sem filtro de período, e utiliza a idade em anos completos registrada na AIH.",
+  "sql": "WITH aih_procedimento AS (\n    SELECT DISTINCT N_AIH, PROC_REA\n    FROM internacao_procedimento\n), contagens AS (\n    SELECT\n        s.DESCRICAO AS sexo,\n        CASE\n            WHEN i.IDADE < 18 THEN 'Menor de 18 anos'\n            WHEN i.IDADE BETWEEN 18 AND 64 THEN '18 a 64 anos'\n            ELSE '65 anos ou mais'\n        END AS faixa_etaria,\n        ap.PROC_REA AS codigo_procedimento,\n        COALESCE(p.NOME_PROC, pm.NOME_PROC) AS procedimento,\n        COUNT(*) AS internacoes\n    FROM aih_procedimento ap\n    JOIN internacao i ON i.N_AIH = ap.N_AIH\n    LEFT JOIN sexo s ON s.SEXO = i.SEXO\n    LEFT JOIN procedimentos p ON p.PROC_REA = ap.PROC_REA\n    LEFT JOIN procedimentos_manuais pm ON pm.PROC_REA = ap.PROC_REA\n    GROUP BY 1, 2, 3, 4\n), classificados AS (\n    SELECT *, ROW_NUMBER() OVER (\n        PARTITION BY sexo, faixa_etaria\n        ORDER BY internacoes DESC, codigo_procedimento\n    ) AS posicao\n    FROM contagens\n)\nSELECT sexo, faixa_etaria, codigo_procedimento, procedimento, internacoes\nFROM classificados\nWHERE posicao <= 3\nORDER BY sexo, faixa_etaria, posicao\nLIMIT 10000",
+  "rows": [
+    [
+      "Feminino",
+      "18 a 64 anos",
+      "0310010039",
+      "PARTO NORMAL",
+      15592060
+    ],
+    [
+      "Feminino",
+      "18 a 64 anos",
+      "0411010034",
+      "PARTO CESARIANO",
+      10441176
+    ],
+    [
+      "Feminino",
+      "18 a 64 anos",
+      "0303100044",
+      "TRATAMENTO DE INTERCORRENCIAS CLINICAS NA GRAVIDEZ",
+      3277093
+    ],
+    [
+      "Feminino",
+      "65 anos ou mais",
+      "0303140151",
+      "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+      2017122
+    ],
+    [
+      "Feminino",
+      "65 anos ou mais",
+      "0303060212",
+      "TRATAMENTO DE INSUFICIENCIA CARDIACA",
+      1254740
+    ],
+    [
+      "Feminino",
+      "65 anos ou mais",
+      "0303040149",
+      "TRATAMENTO DE ACIDENTE VASCULAR CEREBRAL - AVC (ISQUEMICO OU HEMORRAGICO AGUDO)",
+      1041721
+    ],
+    [
+      "Feminino",
+      "Menor de 18 anos",
+      "0303140151",
+      "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+      2274193
+    ],
+    [
+      "Feminino",
+      "Menor de 18 anos",
+      "0310010039",
+      "PARTO NORMAL",
+      2120493
+    ],
+    [
+      "Feminino",
+      "Menor de 18 anos",
+      "0303010061",
+      "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+      1267067
+    ],
+    [
+      "Masculino",
+      "18 a 64 anos",
+      "0303140151",
+      "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+      1631629
+    ],
+    [
+      "Masculino",
+      "18 a 64 anos",
+      "0415010012",
+      "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+      1594409
+    ],
+    [
+      "Masculino",
+      "18 a 64 anos",
+      "0301060088",
+      "DIAGNOSTICO E/OU ATENDIMENTO DE URGENCIA EM CLINICA MEDICA",
+      1196837
+    ],
+    [
+      "Masculino",
+      "65 anos ou mais",
+      "0303140151",
+      "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+      1887001
+    ],
+    [
+      "Masculino",
+      "65 anos ou mais",
+      "0303060212",
+      "TRATAMENTO DE INSUFICIENCIA CARDIACA",
+      1193766
+    ],
+    [
+      "Masculino",
+      "65 anos ou mais",
+      "0303040149",
+      "TRATAMENTO DE ACIDENTE VASCULAR CEREBRAL - AVC (ISQUEMICO OU HEMORRAGICO AGUDO)",
+      1050630
+    ],
+    [
+      "Masculino",
+      "Menor de 18 anos",
+      "0303140151",
+      "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+      2713024
+    ],
+    [
+      "Masculino",
+      "Menor de 18 anos",
+      "0303010061",
+      "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+      1392522
+    ],
+    [
+      "Masculino",
+      "Menor de 18 anos",
+      "0303140046",
+      "TRATAMENTO DAS DOENCAS CRONICAS DAS VIAS AEREAS INFERIORES",
+      868107
+    ]
+  ],
+  "columns": [
+    "sexo",
+    "faixa_etaria",
+    "codigo_procedimento",
+    "procedimento",
+    "internacoes"
+  ],
+  "sql_seconds": 50.20348908402957,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 60.75222704204498,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12719,
+        "completion_tokens": 746,
+        "total_tokens": 13465,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 427,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 192,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 1522,
+        "completion_tokens": 665,
+        "total_tokens": 2187,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1519,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 76,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 61.51940179197118,
+  "system": "text-to-sql-chatbot",
+  "id": "GT227",
+  "question": "Quais são os três procedimentos com maior número de internações para cada combinação de sexo e faixa etária (menor de 18 anos, 18 a 64 anos e 65 anos ou mais)? Conte cada AIH uma única vez por procedimento."
+}

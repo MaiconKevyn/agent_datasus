@@ -1,0 +1,51 @@
+{
+  "id": "GT152",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "valor_mediano",
+      "_base",
+      "_validos_valor_mediano"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        572.1400000000001,
+        211824495,
+        211824495
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 572.1400000000001,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa a mediana do valor total das internações com valor informado: R$ 572,14. O resultado executado é 572,1400000000001, para 211.824.495 valores não nulos; portanto, a resposta está correta e arredondada adequadamente.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A mediana informada (R$ 572,14) corresponde ao resultado da execução, 572,1400000000001. O filtro seleciona AIHs com VAL_TOT não nulo, e a execução registra 211.824.495 valores válidos. A unidade monetária em reais e a unidade de análise por AIH também são compatíveis com o catálogo."
+  }
+}

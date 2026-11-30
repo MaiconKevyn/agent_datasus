@@ -1,0 +1,101 @@
+{
+  "id": "GT213",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "carater",
+      "faixa_idade",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 29,
+    "rows": [
+      [
+        "Acidente no local trabalho ou a serv da empresa",
+        "0–17",
+        0.0,
+        24,
+        24
+      ],
+      [
+        "Acidente no local trabalho ou a serv da empresa",
+        "18–39",
+        1.6176470588235294,
+        680,
+        680
+      ],
+      [
+        "Acidente no local trabalho ou a serv da empresa",
+        "40–59",
+        1.6901408450704225,
+        355,
+        355
+      ],
+      [
+        "Acidente no local trabalho ou a serv da empresa",
+        "60–79",
+        4.25531914893617,
+        47,
+        47
+      ],
+      [
+        "Acidente no local trabalho ou a serv da empresa",
+        "80+",
+        0.0,
+        2,
+        2
+      ],
+      [
+        "Acidente no trajeto para o trabalho",
+        "0–17",
+        0.0,
+        4,
+        4
+      ],
+      [
+        "Acidente no trajeto para o trabalho",
+        "18–39",
+        1.2738853503184713,
+        157,
+        157
+      ],
+      [
+        "Acidente no trajeto para o trabalho",
+        "40–59",
+        4.225352112676056,
+        71,
+        71
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "escopo",
+  "reason": "A resposta informa as taxas de eletivas e urgência em todas as cinco faixas etárias, conforme os resultados: eletivas 0,55%, 0,42%, 1,19%, 2,97% e 7,92%; urgência 1,28%, 0,95%, 5,67%, 11,49% e 19,33%. Os demais tipos de caráter são informação extra, não contradizem os valores solicitados. Porém, o SQL não restringe o cálculo a eletivas e urgência: também agrupa outros caracteres de internação, portanto seu escopo é mais amplo que o pedido.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os percentuais e rótulos apresentados correspondem às linhas retornadas pela execução e aos rótulos da dimensão car_int. A resposta inclui também outros caracteres de internação além de urgência e eletivo; isso amplia o escopo, mas não torna as afirmações apresentadas infundadas."
+  }
+}

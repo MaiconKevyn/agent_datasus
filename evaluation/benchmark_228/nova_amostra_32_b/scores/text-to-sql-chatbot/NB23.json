@@ -1,0 +1,47 @@
+{
+  "id": "NB23",
+  "system": "text-to-sql-chatbot",
+  "category": "Diagnósticos",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs_mesmo_cid_morte_diag_principal"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        229030
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 229030,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta informa 229.030, valor confirmado pelo resultado obtido e pelo esperado. Porém, o SQL não aplica TRIM(CID_MORTE), como exige a referência, então não implementa integralmente o filtro de códigos válidos, ainda que o total obtido coincida.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O resultado da execução é 229.030, e a resposta reproduz esse número e o recorte por altas em 2010. O filtro exclui códigos vazios e '0000' e conta AIHs em que CID_MORTE é igual a DIAG_PRINC."
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "NB17",
+  "system": "agent_datasus",
+  "category": "Território",
+  "difficulty": "fácil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "hospitais",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        74,
+        23709
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 74,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 74 estabelecimentos distintos. A execução e o resultado esperado confirmam 74 CNES para internações iniciadas em 2012 por residentes de Rio Branco (AC), sem restringir a UF do estabelecimento.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A resposta informa 74 estabelecimentos distintos, valor sustentado diretamente pela execução de COUNT(DISTINCT i.CNES), com 23.709 AIHs no subconjunto. O filtro usa o ano de entrada, a residência em Rio Branco (AC) e não restringe a UF do hospital, como pedido."
+  }
+}

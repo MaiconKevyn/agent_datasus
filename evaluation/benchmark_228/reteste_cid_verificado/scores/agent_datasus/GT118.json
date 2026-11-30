@@ -1,0 +1,101 @@
+{
+  "id": "GT118",
+  "system": "agent_datasus",
+  "category": "agregacao_simples",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "hospital_sem_uti_na_base",
+      "hospital",
+      "cnes",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        true,
+        "HRPL",
+        "0010529",
+        197493,
+        197493
+      ],
+      [
+        true,
+        "PS E MATERNIDADE NAIR FONSECA LEITAO ARANTES",
+        "2082209",
+        171611,
+        171611
+      ],
+      [
+        true,
+        "HOSPITAL SANTA LUCIA",
+        "2338114",
+        140128,
+        140128
+      ],
+      [
+        true,
+        "HOSPITAL DE CARUARU JESUS NAZARENO",
+        "2351994",
+        128663,
+        128663
+      ],
+      [
+        true,
+        "HOSPITAL MUNICIPAL SANTA INES",
+        "2772299",
+        125309,
+        125309
+      ],
+      [
+        true,
+        "HOSPITAL NOSSA SENHORA DA GUIA",
+        "6303153",
+        122035,
+        122035
+      ],
+      [
+        true,
+        "CASA DE SAUDE SANTO ANTONIO",
+        "2006340",
+        117395,
+        117395
+      ],
+      [
+        true,
+        "HOSPITAL E CASA DE SAUDE DE RUSSAS",
+        "2328003",
+        115356,
+        115356
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta lista os dez hospitais sem uso de UTI com mais de 1.000 internações, em ordem decrescente. CNES e contagens correspondem aos resultados esperados: de 0010529, com 197.493 internações, a 2577763, com 113.056.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez nomes, CNES e totais de AIHs correspondem às linhas retornadas pela execução. O filtro seleciona estabelecimentos sem registro de MARCA_UTI > 0 e com pelo menos 1.001 AIHs; a afirmação de ausência de uso de UTI no arquivo é compatível com esse critério."
+  }
+}

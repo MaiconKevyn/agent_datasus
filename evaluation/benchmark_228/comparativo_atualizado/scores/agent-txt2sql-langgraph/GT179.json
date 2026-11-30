@@ -1,0 +1,74 @@
+{
+  "id": "GT179",
+  "system": "agent-txt2sql-langgraph",
+  "category": "taxa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "raca_cor",
+      "total_internacoes",
+      "obitos",
+      "taxa_mortalidade_percentual"
+    ],
+    "row_count": 5,
+    "rows": [
+      [
+        "Amarela",
+        2680163,
+        115247,
+        4.299999664199528
+      ],
+      [
+        "Branca",
+        70083044,
+        3460016,
+        4.937022998030736
+      ],
+      [
+        "Indígena",
+        588244,
+        12101,
+        2.057139554334596
+      ],
+      [
+        "Parda",
+        81997213,
+        3036949,
+        3.7037222228516473
+      ],
+      [
+        "Preta",
+        7966355,
+        414556,
+        5.20383538017073
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa as taxas para todas as cinco categorias: Preta 5,20%, Branca 4,94%, Amarela 4,30%, Parda 3,70% e Indígena 2,06%. Esses valores correspondem às taxas calculadas na execução, com arredondamento a duas casas; também identifica corretamente a maior taxa (Preta) e a menor (Indígena). O SQL calcula a proporção de óbitos por raça/cor, ainda que use contagens e não arredonde o resultado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As cinco taxas e a ordenação correspondem aos resultados da consulta, arredondados a duas casas decimais. A consulta exclui a categoria “Sem informação” porque usa INNER JOIN com a dimensão, mas essa omissão não torna falsas as afirmações apresentadas."
+  }
+}

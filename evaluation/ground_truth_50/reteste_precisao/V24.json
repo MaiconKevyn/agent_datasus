@@ -1,0 +1,35 @@
+{
+  "pergunta": "Entre as AIHs encerradas em maio de 2012, quantas tinham um código de instrução maior que zero que não aparece no cadastro de graus de instrução?",
+  "segundos": 3.0517900419654325,
+  "estado": "respondido",
+  "resposta": "AIHs encerradas em maio de 2012 com código de instrução maior que zero ausente do cadastro: 0. “Encerradas em maio de 2012” refere-se à data de saída (DT_SAIDA). “Não aparece no cadastro de graus de instrução” significa que o código INSTRU não tem correspondência na dimensão instrucao.",
+  "turno": "30df9936107b4cde86adc6742d052467",
+  "contexto": [
+    "“Encerradas em maio de 2012” refere-se à data de saída (DT_SAIDA).",
+    "“Não aparece no cadastro de graus de instrução” significa que o código INSTRU não tem correspondência na dimensão instrucao."
+  ],
+  "consulta": {
+    "linhas": [
+      [
+        0
+      ]
+    ],
+    "colunas": [
+      "total_aih"
+    ],
+    "rotulos": [
+      "total_aih"
+    ],
+    "sql": "SELECT COUNT(*) AS total_aih\nFROM internacao i\nLEFT JOIN instrucao d ON i.INSTRU = d.INSTRU\nWHERE year(i.DT_SAIDA) = 2012\n  AND month(i.DT_SAIDA) = 5\n  AND i.INSTRU > 0\n  AND d.INSTRU IS NULL;",
+    "parametros": [],
+    "truncado": false
+  },
+  "opcoes": [],
+  "metricas": {
+    "modelo_ms": 2926.69,
+    "chamadas": 1,
+    "sql_ms": 123.78,
+    "total_ms": 3050.65,
+    "app_ms": 0.17
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "GT072",
+  "system": "health-system-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf_residencia",
+      "total_internacoes"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "MA",
+        7794187
+      ],
+      [
+        "RS",
+        13478037
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente 7.794.187 internações no Maranhão e 13.478.037 no Rio Grande do Sul, segundo o estado de residência. O SQL filtra e agrupa pelos estados de residência e retorna esses mesmos valores. Porém, a afirmação de que as competências disponíveis vão de 2008 a 2025 não é comprovada pelos resultados exibidos.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os totais informados correspondem às linhas retornadas pela execução SQL. O filtro usa MUNIC_RES, que representa o município de residência do paciente, e a consulta conta internações de residentes nos estados MA e RS. A afirmação de que o período disponível vai de 2008 a 2025 é respaldada pelos metadados da base."
+  }
+}

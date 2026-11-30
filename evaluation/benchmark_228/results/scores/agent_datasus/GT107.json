@@ -1,0 +1,51 @@
+{
+  "id": "GT107",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "obitos",
+      "_base",
+      "_validos_obitos"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        null,
+        0,
+        0
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": {
+    "expected": 5303,
+    "literal_found": false
+  },
+  "label": "Incorrect",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta diz que não há registros, mas a consulta de referência retorna 5.303 internações com óbito e ESPEC = 5 (Psiquiatria). A consulta executada filtrou pela descrição em uma junção e retornou base zero; portanto, não calculou corretamente o total pedido. A afirmação de ausência é compatível com esse resultado executado, mas não responde corretamente à pergunta.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta não encontrou linhas porque juntou internacao.ESPEC à dimensão especialidade, embora o catálogo indique que esses códigos usam codificações diferentes. Dado o resultado efetivo da consulta, «Nenhum registro corresponde aos filtros utilizados» é fiel. O rótulo contextual «Especialidade = Psiquiatria» descreve o filtro tentado, não comprova que ele identifique corretamente leitos psiquiátricos."
+  }
+}

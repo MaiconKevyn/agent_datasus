@@ -1,0 +1,32 @@
+{
+  "pergunta": "Com saída em abril de 2020, quantas AIHs tinham preenchidos os dois primeiros novos campos de diagnóstico secundário e códigos diferentes entre eles? Desconsidere nulo, branco e 0000.",
+  "segundos": 3.3885794999077916,
+  "estado": "respondido",
+  "resposta": "AIHs com alta em abril de 2020, com DIAGSEC1 e DIAGSEC2 preenchidos e diferentes: 18.664.",
+  "turno": "b29c8a97f66b45699855c045310633e2",
+  "contexto": [],
+  "consulta": {
+    "linhas": [
+      [
+        18664
+      ]
+    ],
+    "colunas": [
+      "total_aih"
+    ],
+    "rotulos": [
+      "total_aih"
+    ],
+    "sql": "SELECT COUNT(*) AS total_aih\nFROM internacao i\nWHERE year(i.DT_SAIDA) = 2020\n  AND month(i.DT_SAIDA) = 4\n  AND i.DIAGSEC1 IS NOT NULL AND i.DIAGSEC1 NOT IN ('', '0000')\n  AND i.DIAGSEC2 IS NOT NULL AND i.DIAGSEC2 NOT IN ('', '0000')\n  AND i.DIAGSEC1 <> i.DIAGSEC2;",
+    "parametros": [],
+    "truncado": false
+  },
+  "opcoes": [],
+  "metricas": {
+    "modelo_ms": 2723.93,
+    "chamadas": 1,
+    "sql_ms": 662.74,
+    "total_ms": 3386.92,
+    "app_ms": 0.26
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "GT029",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uti_valor_medio_positivo",
+      "_base",
+      "_validos_uti_valor_medio_positivo"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        4356.359335935789,
+        8201282,
+        8201282
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 4356.359335927652,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa R$ 4.356,36, arredondamento correto da média esperada de R$ 4.356,3593 para internações de homens com VAL_UTI positivo. O SQL calcula essa média para a mesma população; a diferença minúscula entre os resultados exibidos não altera o valor arredondado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O SQL filtra internações masculinas com VAL_UTI > 0. O valor médio retornado é R$ 4.356,359..., corretamente arredondado para R$ 4.356,36. A unidade de análise por AIH também é compatível com os metadados."
+  }
+}

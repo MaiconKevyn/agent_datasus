@@ -1,0 +1,50 @@
+{
+  "id": "GT031",
+  "system": "agent-txt2sql-langgraph",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "NO_MUNICIPIO",
+      "SG_UF",
+      "latitude",
+      "longitude"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        "Porto Alegre",
+        "RS",
+        -30.112199783325195,
+        -51.16339874267578
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa latitude -30,1122 e longitude -51,1634, arredondamentos compatíveis com os valores obtidos para Porto Alegre (-30,112199783325195 e -51,16339874267578). O SQL retorna a mesma linha e os valores solicitados; nome do município e UF são colunas auxiliares.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta retornou Porto Alegre, RS, com latitude -30.112199783325195 e longitude -51.16339874267578. Os valores apresentados são arredondamentos coerentes dessas coordenadas."
+  }
+}

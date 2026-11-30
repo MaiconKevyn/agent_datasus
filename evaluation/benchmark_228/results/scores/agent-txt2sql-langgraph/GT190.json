@@ -1,0 +1,83 @@
+{
+  "id": "GT190",
+  "system": "agent-txt2sql-langgraph",
+  "category": "socioeconomico",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio",
+      "uf",
+      "taxa_mortalidade_infantil"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "Rio da Conceição",
+        "TO",
+        96.77
+      ],
+      [
+        "Mirim Doce",
+        "SC",
+        95.24
+      ],
+      [
+        "Cruzália",
+        "SP",
+        90.91
+      ],
+      [
+        "Capão Alto",
+        "SC",
+        90.91
+      ],
+      [
+        "Porto Vera Cruz",
+        "RS",
+        90.91
+      ],
+      [
+        "Coronel Pilar",
+        "RS",
+        90.91
+      ],
+      [
+        "Presidente Kubitschek",
+        "MG",
+        83.33
+      ],
+      [
+        "Tio Hugo",
+        "RS",
+        83.33
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta lista os 10 municípios, UFs e taxas na ordem esperada. O SQL aplica o filtro de 2021, exclui valores nulos e ordena a taxa em ordem decrescente, retornando as mesmas linhas do resultado esperado. O alias da coluna da taxa é diferente, mas isso não altera o conteúdo solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez municípios, UFs e valores apresentados correspondem às linhas retornadas pela execução SQL. A prévia de replay está truncada, mas native_rows contém as dez linhas completas; a amostra não contradiz a resposta."
+  }
+}

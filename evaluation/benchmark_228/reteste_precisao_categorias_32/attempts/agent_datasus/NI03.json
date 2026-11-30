@@ -1,0 +1,55 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 107.650.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Anos disponíveis (saida): 2008–2025.",
+    "Ano de saída = 2017",
+    "Ano de entrada < 2017"
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE year(i.DT_SAIDA) = ? AND year(i.DT_INTER) < ?\nLIMIT 30001",
+  "params": [
+    2017,
+    2017
+  ],
+  "rows": [
+    [
+      107650
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.1384,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.8919377920683473,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8384,
+        "input_tokens_details": {
+          "cache_write_tokens": 37,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 37
+          },
+          "cached_tokens": 8344
+        },
+        "output_tokens": 219,
+        "output_tokens_details": {
+          "reasoning_tokens": 86
+        },
+        "total_tokens": 8603
+      }
+    }
+  ],
+  "wall_seconds": 4.21419954195153,
+  "system": "agent_datasus",
+  "id": "NI03",
+  "question": "Das internações encerradas em 2017, quantas começaram em um ano anterior a 2017?"
+}

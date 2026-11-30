@@ -1,0 +1,687 @@
+{
+  "id": "GT211",
+  "original": {
+    "id": "GT211",
+    "difficulty": "hard",
+    "question": "Qual percentual de internacoes de cada ano entre 2019 e 2023 foi por capitulo CID?",
+    "query": "WITH agg AS (SELECT EXTRACT(YEAR FROM i.\"DT_INTER\") AS ano, c.\"DS_CAPITULO\" AS capitulo_cid, COUNT(*) AS total_internacoes FROM internacoes i JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" WHERE EXTRACT(YEAR FROM i.\"DT_INTER\") BETWEEN 2019 AND 2023 GROUP BY ano, c.\"DS_CAPITULO\") SELECT ano, capitulo_cid, total_internacoes, ROUND(total_internacoes * 100.0 / SUM(total_internacoes) OVER (PARTITION BY ano), 2) AS percentual_no_ano FROM agg ORDER BY ano, percentual_no_ano DESC;",
+    "tables": [
+      "internacoes",
+      "cid"
+    ],
+    "notes": "Tema: doencas especificas. Metrica: yearly_share. Denominador/escopo: internacoes 2019-2023 por ano. Usa janela para percentual dentro de cada ano.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...ITULO\" AS capitulo_cid, COUNT(*) AS total_internacoes FROM internacoes i JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" WHERE...\n                                                                      ^",
+    "seconds": 0.0007831249968148768,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual percentual de internacoes de cada ano entre 2019 e 2023 foi por capitulo CID?",
+    "sql": "WITH agg AS (SELECT year(i.DT_SAIDA) AS ano, c.\"DS_CAPITULO\" AS capitulo_cid, COUNT(*) AS total_internacoes FROM internacao i LEFT JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" WHERE year(i.DT_SAIDA) BETWEEN 2019 AND 2023 GROUP BY ano, c.\"DS_CAPITULO\") SELECT ano, capitulo_cid, total_internacoes, ROUND(total_internacoes * 100.0 / SUM(total_internacoes) OVER (PARTITION BY ano), 2) AS percentual_no_ano FROM agg ORDER BY ano, percentual_no_ano DESC",
+    "category": "agregacao_complexa",
+    "prior_reason": "Capítulo NULL para códigos de cid_manuais; aceita completar por cid_manuais."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual percentual das internações ocorridas em cada ano de 2019 a 2023 corresponde a cada capítulo CID, considerando o ano da data de internação?",
+    "sql": "WITH agg AS (SELECT year(i.DT_INTER) AS ano, COALESCE(c.DS_CAPITULO, cm.DS_CAPITULO) AS capitulo_cid, COUNT(*) AS total_internacoes FROM internacao i LEFT JOIN cid c ON i.DIAG_PRINC = c.CID LEFT JOIN cid_manuais cm ON i.DIAG_PRINC = cm.CID WHERE year(i.DT_INTER) BETWEEN 2019 AND 2023 GROUP BY ano, capitulo_cid) SELECT ano, capitulo_cid, total_internacoes, ROUND(total_internacoes * 100.0 / SUM(total_internacoes) OVER (PARTITION BY ano), 2) AS percentual_no_ano FROM agg ORDER BY ano, percentual_no_ano DESC",
+    "reason": "A candidata usa o ano da alta, mas a intenção original especifica internações por ano, isto é, pelo ano de entrada. A pergunta explicita essa convenção. A junção com cid_manuais permite classificar diagnósticos principais ausentes de cid sem excluir internações do denominador.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Qual percentual das internações ocorridas em cada ano de 2019 a 2023 corresponde a cada capítulo CID, considerando o ano da data de internação?",
+      "reason": "A redação mantém a intenção original e esclarece que o recorte anual usa a data de internação. O SQL agrupa as AIHs por ano e capítulo e calcula a participação de cada capítulo no total anual; os LEFT JOINs com cid e cid_manuais preservam os diagnósticos principais, inclusive os códigos ausentes da dimensão cid."
+    }
+  },
+  "status": "Corrected",
+  "question": "Qual percentual das internações ocorridas em cada ano de 2019 a 2023 corresponde a cada capítulo CID, considerando o ano da data de internação?",
+  "sql": "WITH agg AS (SELECT year(i.DT_INTER) AS ano, COALESCE(c.DS_CAPITULO, cm.DS_CAPITULO) AS capitulo_cid, COUNT(*) AS total_internacoes FROM internacao i LEFT JOIN cid c ON i.DIAG_PRINC = c.CID LEFT JOIN cid_manuais cm ON i.DIAG_PRINC = cm.CID WHERE year(i.DT_INTER) BETWEEN 2019 AND 2023 GROUP BY ano, capitulo_cid) SELECT ano, capitulo_cid, total_internacoes, ROUND(total_internacoes * 100.0 / SUM(total_internacoes) OVER (PARTITION BY ano), 2) AS percentual_no_ano FROM agg ORDER BY ano, percentual_no_ano DESC",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "ano",
+      "capitulo_cid",
+      "total_internacoes",
+      "percentual_no_ano"
+    ],
+    "rows": [
+      [
+        2019,
+        "XV. Gravidez, parto e puerpério",
+        2446396,
+        20.08
+      ],
+      [
+        2019,
+        "XIX. Lesões, envenenamento e outras consequências de causas externas",
+        1238969,
+        10.17
+      ],
+      [
+        2019,
+        "XI. Doenças do aparelho digestivo",
+        1213057,
+        9.95
+      ],
+      [
+        2019,
+        "X. Doenças do aparelho respiratório",
+        1190791,
+        9.77
+      ],
+      [
+        2019,
+        "IX. Doenças do aparelho circulatório",
+        1180508,
+        9.69
+      ],
+      [
+        2019,
+        "II. Neoplasias [tumores]",
+        886757,
+        7.28
+      ],
+      [
+        2019,
+        "XIV. Doenças do aparelho geniturinário",
+        874684,
+        7.18
+      ],
+      [
+        2019,
+        "I. Algumas doenças infecciosas e parasitárias",
+        808752,
+        6.64
+      ],
+      [
+        2019,
+        "XVI. Algumas afecções originadas no período perinatal",
+        306230,
+        2.51
+      ],
+      [
+        2019,
+        "XII. Doenças da pele e do tecido subcutâneo",
+        283950,
+        2.33
+      ],
+      [
+        2019,
+        "XXI. Fatores que influenciam o estado de saúde",
+        271301,
+        2.23
+      ],
+      [
+        2019,
+        "IV. Doenças endócrinas, nutricionais e metabólicas",
+        247137,
+        2.03
+      ],
+      [
+        2019,
+        "V. Transtornos mentais e comportamentais",
+        237225,
+        1.95
+      ],
+      [
+        2019,
+        "XIII. Doenças do sistema osteomuscular e do tecido conjuntivo",
+        219803,
+        1.8
+      ],
+      [
+        2019,
+        "XVIII. Sintomas, sinais e achados anormais",
+        217043,
+        1.78
+      ],
+      [
+        2019,
+        "VI. Doenças do sistema nervoso",
+        203923,
+        1.67
+      ],
+      [
+        2019,
+        "VII. Doenças do olho e anexos",
+        134964,
+        1.11
+      ],
+      [
+        2019,
+        "III. Doenças do sangue e dos órgãos hematopoéticos",
+        110789,
+        0.91
+      ],
+      [
+        2019,
+        "XVII. Malformações congênitas, deformidades e anomalias cromossômicas",
+        91268,
+        0.75
+      ],
+      [
+        2019,
+        "VIII. Doenças do ouvido e da apófise mastóide",
+        21868,
+        0.18
+      ],
+      [
+        2019,
+        "XXII. Códigos para propósitos especiais",
+        22,
+        0.0
+      ],
+      [
+        2020,
+        "XV. Gravidez, parto e puerpério",
+        2324800,
+        22.07
+      ],
+      [
+        2020,
+        "XIX. Lesões, envenenamento e outras consequências de causas externas",
+        1189764,
+        11.3
+      ],
+      [
+        2020,
+        "I. Algumas doenças infecciosas e parasitárias",
+        1155078,
+        10.97
+      ],
+      [
+        2020,
+        "IX. Doenças do aparelho circulatório",
+        986437,
+        9.37
+      ],
+      [
+        2020,
+        "XI. Doenças do aparelho digestivo",
+        880913,
+        8.36
+      ],
+      [
+        2020,
+        "II. Neoplasias [tumores]",
+        751515,
+        7.14
+      ],
+      [
+        2020,
+        "X. Doenças do aparelho respiratório",
+        745729,
+        7.08
+      ],
+      [
+        2020,
+        "XIV. Doenças do aparelho geniturinário",
+        647371,
+        6.15
+      ],
+      [
+        2020,
+        "XVI. Algumas afecções originadas no período perinatal",
+        310647,
+        2.95
+      ],
+      [
+        2020,
+        "XII. Doenças da pele e do tecido subcutâneo",
+        206445,
+        1.96
+      ],
+      [
+        2020,
+        "IV. Doenças endócrinas, nutricionais e metabólicas",
+        198738,
+        1.89
+      ],
+      [
+        2020,
+        "XXI. Fatores que influenciam o estado de saúde",
+        197155,
+        1.87
+      ],
+      [
+        2020,
+        "V. Transtornos mentais e comportamentais",
+        196383,
+        1.86
+      ],
+      [
+        2020,
+        "XVIII. Sintomas, sinais e achados anormais",
+        185931,
+        1.77
+      ],
+      [
+        2020,
+        "VI. Doenças do sistema nervoso",
+        163772,
+        1.56
+      ],
+      [
+        2020,
+        "XIII. Doenças do sistema osteomuscular e do tecido conjuntivo",
+        143201,
+        1.36
+      ],
+      [
+        2020,
+        "III. Doenças do sangue e dos órgãos hematopoéticos",
+        91140,
+        0.87
+      ],
+      [
+        2020,
+        "VII. Doenças do olho e anexos",
+        82224,
+        0.78
+      ],
+      [
+        2020,
+        "XVII. Malformações congênitas, deformidades e anomalias cromossômicas",
+        61523,
+        0.58
+      ],
+      [
+        2020,
+        "VIII. Doenças do ouvido e da apófise mastóide",
+        11302,
+        0.11
+      ],
+      [
+        2020,
+        "XXII. Códigos para propósitos especiais",
+        1775,
+        0.02
+      ],
+      [
+        2021,
+        "XV. Gravidez, parto e puerpério",
+        2311986,
+        19.99
+      ],
+      [
+        2021,
+        "I. Algumas doenças infecciosas e parasitárias",
+        1747710,
+        15.11
+      ],
+      [
+        2021,
+        "XIX. Lesões, envenenamento e outras consequências de causas externas",
+        1258653,
+        10.88
+      ],
+      [
+        2021,
+        "IX. Doenças do aparelho circulatório",
+        1025656,
+        8.87
+      ],
+      [
+        2021,
+        "XI. Doenças do aparelho digestivo",
+        933392,
+        8.07
+      ],
+      [
+        2021,
+        "II. Neoplasias [tumores]",
+        809660,
+        7.0
+      ],
+      [
+        2021,
+        "X. Doenças do aparelho respiratório",
+        803361,
+        6.95
+      ],
+      [
+        2021,
+        "XIV. Doenças do aparelho geniturinário",
+        676833,
+        5.85
+      ],
+      [
+        2021,
+        "XVI. Algumas afecções originadas no período perinatal",
+        327335,
+        2.83
+      ],
+      [
+        2021,
+        "XXI. Fatores que influenciam o estado de saúde",
+        218384,
+        1.89
+      ],
+      [
+        2021,
+        "XII. Doenças da pele e do tecido subcutâneo",
+        211931,
+        1.83
+      ],
+      [
+        2021,
+        "IV. Doenças endócrinas, nutricionais e metabólicas",
+        206663,
+        1.79
+      ],
+      [
+        2021,
+        "V. Transtornos mentais e comportamentais",
+        205000,
+        1.77
+      ],
+      [
+        2021,
+        "XVIII. Sintomas, sinais e achados anormais",
+        203881,
+        1.76
+      ],
+      [
+        2021,
+        "VI. Doenças do sistema nervoso",
+        181217,
+        1.57
+      ],
+      [
+        2021,
+        "XIII. Doenças do sistema osteomuscular e do tecido conjuntivo",
+        155928,
+        1.35
+      ],
+      [
+        2021,
+        "VII. Doenças do olho e anexos",
+        102863,
+        0.89
+      ],
+      [
+        2021,
+        "III. Doenças do sangue e dos órgãos hematopoéticos",
+        99277,
+        0.86
+      ],
+      [
+        2021,
+        "XVII. Malformações congênitas, deformidades e anomalias cromossômicas",
+        72233,
+        0.62
+      ],
+      [
+        2021,
+        "VIII. Doenças do ouvido e da apófise mastóide",
+        12770,
+        0.11
+      ],
+      [
+        2021,
+        "XXII. Códigos para propósitos especiais",
+        1795,
+        0.02
+      ],
+      [
+        2022,
+        "XV. Gravidez, parto e puerpério",
+        2228231,
+        18.02
+      ],
+      [
+        2022,
+        "XIX. Lesões, envenenamento e outras consequências de causas externas",
+        1351021,
+        10.93
+      ],
+      [
+        2022,
+        "XI. Doenças do aparelho digestivo",
+        1275195,
+        10.31
+      ],
+      [
+        2022,
+        "X. Doenças do aparelho respiratório",
+        1233129,
+        9.97
+      ],
+      [
+        2022,
+        "IX. Doenças do aparelho circulatório",
+        1196868,
+        9.68
+      ],
+      [
+        2022,
+        "II. Neoplasias [tumores]",
+        938041,
+        7.59
+      ],
+      [
+        2022,
+        "XIV. Doenças do aparelho geniturinário",
+        876180,
+        7.09
+      ],
+      [
+        2022,
+        "I. Algumas doenças infecciosas e parasitárias",
+        875030,
+        7.08
+      ],
+      [
+        2022,
+        "XVI. Algumas afecções originadas no período perinatal",
+        330088,
+        2.67
+      ],
+      [
+        2022,
+        "XXI. Fatores que influenciam o estado de saúde",
+        301626,
+        2.44
+      ],
+      [
+        2022,
+        "XII. Doenças da pele e do tecido subcutâneo",
+        264678,
+        2.14
+      ],
+      [
+        2022,
+        "IV. Doenças endócrinas, nutricionais e metabólicas",
+        235131,
+        1.9
+      ],
+      [
+        2022,
+        "XVIII. Sintomas, sinais e achados anormais",
+        232943,
+        1.88
+      ],
+      [
+        2022,
+        "V. Transtornos mentais e comportamentais",
+        227038,
+        1.84
+      ],
+      [
+        2022,
+        "VI. Doenças do sistema nervoso",
+        218963,
+        1.77
+      ],
+      [
+        2022,
+        "XIII. Doenças do sistema osteomuscular e do tecido conjuntivo",
+        215638,
+        1.74
+      ],
+      [
+        2022,
+        "VII. Doenças do olho e anexos",
+        139772,
+        1.13
+      ],
+      [
+        2022,
+        "III. Doenças do sangue e dos órgãos hematopoéticos",
+        117411,
+        0.95
+      ],
+      [
+        2022,
+        "XVII. Malformações congênitas, deformidades e anomalias cromossômicas",
+        85424,
+        0.69
+      ],
+      [
+        2022,
+        "VIII. Doenças do ouvido e da apófise mastóide",
+        20868,
+        0.17
+      ],
+      [
+        2022,
+        "XXII. Códigos para propósitos especiais",
+        615,
+        0.0
+      ],
+      [
+        2023,
+        "XV. Gravidez, parto e puerpério",
+        2215429,
+        16.74
+      ],
+      [
+        2023,
+        "XIX. Lesões, envenenamento e outras consequências de causas externas",
+        1475990,
+        11.16
+      ],
+      [
+        2023,
+        "XI. Doenças do aparelho digestivo",
+        1415423,
+        10.7
+      ],
+      [
+        2023,
+        "X. Doenças do aparelho respiratório",
+        1311452,
+        9.91
+      ],
+      [
+        2023,
+        "IX. Doenças do aparelho circulatório",
+        1278758,
+        9.66
+      ],
+      [
+        2023,
+        "II. Neoplasias [tumores]",
+        1019671,
+        7.71
+      ],
+      [
+        2023,
+        "XIV. Doenças do aparelho geniturinário",
+        1000915,
+        7.56
+      ],
+      [
+        2023,
+        "I. Algumas doenças infecciosas e parasitárias",
+        782495,
+        5.91
+      ],
+      [
+        2023,
+        "XXI. Fatores que influenciam o estado de saúde",
+        413225,
+        3.12
+      ],
+      [
+        2023,
+        "XVI. Algumas afecções originadas no período perinatal",
+        349686,
+        2.64
+      ],
+      [
+        2023,
+        "XII. Doenças da pele e do tecido subcutâneo",
+        314281,
+        2.38
+      ],
+      [
+        2023,
+        "XVIII. Sintomas, sinais e achados anormais",
+        258220,
+        1.95
+      ],
+      [
+        2023,
+        "V. Transtornos mentais e comportamentais",
+        252917,
+        1.91
+      ],
+      [
+        2023,
+        "XIII. Doenças do sistema osteomuscular e do tecido conjuntivo",
+        252549,
+        1.91
+      ],
+      [
+        2023,
+        "IV. Doenças endócrinas, nutricionais e metabólicas",
+        246505,
+        1.86
+      ],
+      [
+        2023,
+        "VI. Doenças do sistema nervoso",
+        234486,
+        1.77
+      ],
+      [
+        2023,
+        "VII. Doenças do olho e anexos",
+        161769,
+        1.22
+      ],
+      [
+        2023,
+        "III. Doenças do sangue e dos órgãos hematopoéticos",
+        129242,
+        0.98
+      ],
+      [
+        2023,
+        "XVII. Malformações congênitas, deformidades e anomalias cromossômicas",
+        92481,
+        0.7
+      ],
+      [
+        2023,
+        "VIII. Doenças do ouvido e da apófise mastóide",
+        25544,
+        0.19
+      ],
+      [
+        2023,
+        "XXII. Códigos para propósitos especiais",
+        484,
+        0.0
+      ]
+    ],
+    "truncated": false,
+    "seconds": 2.7102804159512743
+  },
+  "difficulty": "hard",
+  "category": "agregacao_complexa"
+}

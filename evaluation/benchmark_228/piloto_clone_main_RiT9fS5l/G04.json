@@ -1,0 +1,116 @@
+[
+  {
+    "question": "No cadastro de hospitais, conte os estabelecimentos com endereço no município de Juiz de Fora (MG). Quero o número de códigos CNES distintos.",
+    "state": "respondido",
+    "answer": "Estabelecimentos hospitalares cadastrados em Juiz de Fora (MG): 19.",
+    "result": {
+      "linhas": [
+        [
+          19
+        ]
+      ],
+      "colunas": [
+        "codigos_cnes_distintos"
+      ],
+      "rotulos": [
+        "codigos_cnes_distintos"
+      ],
+      "sql": "SELECT COUNT(DISTINCT h.CNES) AS codigos_cnes_distintos\nFROM hospital h\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE strip_accents(m.NO_MUNICIPIO) = strip_accents('Juiz de Fora')\n  AND m.SG_UF = 'MG';",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 2.922503959038295,
+    "metrics": {
+      "modelo_ms": 2893.25,
+      "chamadas": 1,
+      "sql_ms": 9.92,
+      "total_ms": 2903.4,
+      "app_ms": 0.23
+    },
+    "context": []
+  },
+  {
+    "question": "Repita a contagem do cadastro, mudando a cidade para Uberaba, também em Minas.",
+    "state": "respondido",
+    "answer": "Códigos CNES distintos de hospitais com endereço em Uberaba (MG): 12. “Repita” mantém a métrica da pergunta anterior: número de códigos CNES distintos no cadastro de hospitais.",
+    "result": {
+      "linhas": [
+        [
+          12
+        ]
+      ],
+      "colunas": [
+        "codigos_cnes_distintos"
+      ],
+      "rotulos": [
+        "codigos_cnes_distintos"
+      ],
+      "sql": "SELECT COUNT(DISTINCT h.CNES) AS codigos_cnes_distintos\nFROM hospital h\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE strip_accents(m.NO_MUNICIPIO) = strip_accents('Uberaba')\n  AND m.SG_UF = 'MG';",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 4.726966875023209,
+    "metrics": {
+      "modelo_ms": 4713.99,
+      "chamadas": 1,
+      "sql_ms": 6.46,
+      "total_ms": 4720.63,
+      "app_ms": 0.19
+    },
+    "context": [
+      "“Repita” mantém a métrica da pergunta anterior: número de códigos CNES distintos no cadastro de hospitais."
+    ]
+  },
+  {
+    "question": "Agora, entre os hospitais dessa última cidade, quantos CNES diferentes registraram ao menos uma saída hospitalar em setembro de 2017?",
+    "state": "respondido",
+    "answer": "CNES distintos de hospitais em Uberaba (MG) com alta em setembro de 2017: 8. “Última cidade” refere-se a Uberaba (MG), da consulta anterior. “Hospitais dessa cidade” significa estabelecimentos localizados em Uberaba, não hospitais de outras cidades que atenderam residentes de Uberaba.",
+    "result": {
+      "linhas": [
+        [
+          8
+        ]
+      ],
+      "colunas": [
+        "codigos_cnes_distintos"
+      ],
+      "rotulos": [
+        "codigos_cnes_distintos"
+      ],
+      "sql": "SELECT COUNT(DISTINCT i.CNES) AS codigos_cnes_distintos\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE strip_accents(m.NO_MUNICIPIO) = strip_accents('Uberaba')\n  AND m.SG_UF = 'MG'\n  AND i.DT_SAIDA >= DATE '2017-09-01'\n  AND i.DT_SAIDA < DATE '2017-10-01';",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 4.925668166950345,
+    "metrics": {
+      "modelo_ms": 4776.85,
+      "chamadas": 1,
+      "sql_ms": 143.36,
+      "total_ms": 4920.41,
+      "app_ms": 0.2
+    },
+    "context": [
+      "“Última cidade” refere-se a Uberaba (MG), da consulta anterior.",
+      "“Hospitais dessa cidade” significa estabelecimentos localizados em Uberaba, não hospitais de outras cidades que atenderam residentes de Uberaba."
+    ]
+  },
+  {
+    "question": "Quantos médicos estavam de plantão nesses estabelecimentos às oito da manhã do último domingo daquele mês?",
+    "state": "fora",
+    "answer": "Não é possível contar médicos de plantão às 8h com as tabelas disponíveis; faltam dados de escala ou presença de profissionais por estabelecimento e horário.",
+    "result": null,
+    "options": [],
+    "seconds": 4.0046612080186605,
+    "metrics": {
+      "modelo_ms": 3993.48,
+      "chamadas": 1,
+      "sql_ms": 4.2,
+      "total_ms": 3997.79,
+      "app_ms": 0.11
+    },
+    "context": []
+  }
+]

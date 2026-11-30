@@ -1,0 +1,52 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 163.315.019.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Preenchimento de raça/cor (sim/não) = true"
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN raca_cor rc ON rc.RACA_COR = i.RACA_COR\nWHERE coalesce(rc.RACA_COR BETWEEN 1 AND 5, false) = ?\nLIMIT 51",
+  "params": [
+    true
+  ],
+  "rows": [
+    [
+      163315019
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.12479000000000001,
+  "executed": true,
+  "kind": "answered",
+  "latency": 1.9508715000119992,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 4898,
+        "input_tokens_details": {
+          "cache_write_tokens": 31,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 31
+          },
+          "cached_tokens": 4864
+        },
+        "output_tokens": 104,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 5002
+      }
+    }
+  ],
+  "wall_seconds": 3.157158000045456,
+  "system": "agent_datasus",
+  "id": "GT055",
+  "question": "Quantas internações possuem raça/cor identificada, excluindo sem informação?"
+}

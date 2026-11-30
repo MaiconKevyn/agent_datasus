@@ -1,0 +1,67 @@
+{
+  "state": "respondido",
+  "answer": "Complexidade assistencial: Alta complexidade — Óbitos por 100 AIHs com desfecho informado (%): 3,62, Internações (AIHs): 14.664.431, AIHs com óbito: 530.860.\nComplexidade assistencial: Média complexidade — Óbitos por 100 AIHs com desfecho informado (%): 4,36, Internações (AIHs): 197.160.052, AIHs com óbito: 8.599.881.\nComplexidade assistencial: Sem informação — Óbitos por 100 AIHs com desfecho informado (%): 0,00, Internações (AIHs): 12, AIHs com óbito: 0.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025."
+  ],
+  "sql": "SELECT cx.DESCRICAO AS complexidade, 100.0 * count(*) FILTER (WHERE i.MORTE) / nullif(count(i.MORTE), 0) AS mortalidade, count(*) AS aihs, CASE WHEN count(i.MORTE) > 0 THEN count(*) FILTER (WHERE i.MORTE) END AS obitos, count(*) AS _base, count(i.MORTE) AS _validos_mortalidade, count(i.MORTE) AS _validos_obitos\nFROM internacao i\nLEFT JOIN complexidade cx ON cx.COMPLEX = i.COMPLEX\nGROUP BY 1\nORDER BY complexidade ASC NULLS LAST\nLIMIT 30001",
+  "params": [],
+  "rows": [
+    [
+      "Alta complexidade",
+      3.6200518110794753,
+      14664431,
+      530860
+    ],
+    [
+      "Média complexidade",
+      4.361878033994432,
+      197160052,
+      8599881
+    ],
+    [
+      null,
+      0.0,
+      12,
+      0
+    ]
+  ],
+  "columns": [
+    "complexidade",
+    "mortalidade",
+    "aihs",
+    "obitos"
+  ],
+  "sql_seconds": 1.4794200000000002,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.605971041950397,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5638,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5635
+        },
+        "output_tokens": 101,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 5739
+      }
+    }
+  ],
+  "wall_seconds": 5.0287292919820175,
+  "system": "agent_datasus",
+  "id": "GT171",
+  "question": "Qual foi a taxa de mortalidade hospitalar entre as internações do SUS, por complexidade assistencial registrada?"
+}

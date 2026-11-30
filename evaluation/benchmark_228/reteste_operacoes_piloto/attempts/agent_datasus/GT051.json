@@ -1,0 +1,99 @@
+{
+  "state": "respondido",
+  "answer": "Município de residência: São Paulo · UF de residência: SP — Internações (AIHs): 10.422.020.\nMunicípio de residência: Rio de Janeiro · UF de residência: RJ — Internações (AIHs): 3.969.784.\nMunicípio de residência: Brasília · UF de residência: DF — Internações (AIHs): 2.910.843.\nMunicípio de residência: Salvador · UF de residência: BA — Internações (AIHs): 2.576.301.\nMunicípio de residência: Fortaleza · UF de residência: CE — Internações (AIHs): 2.529.412.\nMunicípio de residência: Belo Horizonte · UF de residência: MG — Internações (AIHs): 2.456.799.\nMunicípio de residência: Curitiba · UF de residência: PR — Internações (AIHs): 2.034.729.\nMunicípio de residência: Manaus · UF de residência: AM — Internações (AIHs): 1.941.940.\nMunicípio de residência: Recife · UF de residência: PE — Internações (AIHs): 1.875.925.\nMunicípio de residência: Porto Alegre · UF de residência: RS — Internações (AIHs): 1.786.945.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Ranking solicitado: 10 grupos por Internações (AIHs)."
+  ],
+  "sql": "SELECT mr.NO_MUNICIPIO AS municipio_res, mr.SG_UF AS uf_res, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nGROUP BY 1, 2\nORDER BY aihs DESC NULLS LAST, municipio_res ASC NULLS LAST, uf_res ASC NULLS LAST\nLIMIT 10",
+  "params": [],
+  "rows": [
+    [
+      "São Paulo",
+      "SP",
+      10422020
+    ],
+    [
+      "Rio de Janeiro",
+      "RJ",
+      3969784
+    ],
+    [
+      "Brasília",
+      "DF",
+      2910843
+    ],
+    [
+      "Salvador",
+      "BA",
+      2576301
+    ],
+    [
+      "Fortaleza",
+      "CE",
+      2529412
+    ],
+    [
+      "Belo Horizonte",
+      "MG",
+      2456799
+    ],
+    [
+      "Curitiba",
+      "PR",
+      2034729
+    ],
+    [
+      "Manaus",
+      "AM",
+      1941940
+    ],
+    [
+      "Recife",
+      "PE",
+      1875925
+    ],
+    [
+      "Porto Alegre",
+      "RS",
+      1786945
+    ]
+  ],
+  "columns": [
+    "municipio_res",
+    "uf_res",
+    "aihs"
+  ],
+  "sql_seconds": 1.24239,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.3683157920022495,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 6549,
+        "input_tokens_details": {
+          "cache_write_tokens": 922,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 922
+          },
+          "cached_tokens": 5624
+        },
+        "output_tokens": 98,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 6647
+      }
+    }
+  ],
+  "wall_seconds": 4.719204834022094,
+  "system": "agent_datasus",
+  "id": "GT051",
+  "question": "Quais são os 10 municípios de residência dos pacientes com mais internações? Considere as regiões administrativas do Distrito Federal como Brasília."
+}

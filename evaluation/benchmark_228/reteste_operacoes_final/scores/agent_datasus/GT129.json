@@ -1,0 +1,88 @@
+{
+  "id": "GT129",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid_principal",
+      "_base"
+    ],
+    "row_count": 8571,
+    "rows": [
+      [
+        "A00",
+        13
+      ],
+      [
+        "A000",
+        312
+      ],
+      [
+        "A001",
+        14
+      ],
+      [
+        "A009",
+        189
+      ],
+      [
+        "A01",
+        1
+      ],
+      [
+        "A010",
+        46
+      ],
+      [
+        "A011",
+        12
+      ],
+      [
+        "A012",
+        5
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta lista códigos de diagnóstico principal, e todos os códigos mostrados na prévia coincidem com o resultado esperado. Porém, a lista entregue não cobre os 8.571 códigos distintos: a resposta termina em Z999 e omite itens posteriores da ordenação, como Z999? Não há confirmação de cobertura integral; a prévia da execução é truncada, e o SQL usado também não exclui códigos nulos, vazios ou '0'/'0000', ao contrário do SQL de referência. Portanto, não é possível considerar a lista completa nem o cálculo semanticamente equivalente.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A resposta lista códigos de diagnóstico principal e a execução mostra 8.571 códigos distintos para internações com MORTE = true. A prévia da tabela é explicitamente parcial; portanto, a ausência de códigos não exibidos na resposta não permite concluir que foram inventados nem que a lista está completa."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta apresenta uma lista extensa de códigos, mas não há como confirmar que ela cobre todos os códigos solicitados: o resultado da execução está truncado após A083. Além disso, o SQL executado agrupa todos os valores de DIAG_PRINC para internações com óbito, sem excluir nulos, vazios ou códigos '0'/'0000', como faz a referência. Embora ambos indiquem 8.571 linhas, a checagem disponível informa que os resultados não são equivalentes. Não há contradição demonstrada para os códigos listados, então isso não basta para marcar alucinação.",
+    "review": {
+      "label": "Partially Correct",
+      "complete": false,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": false,
+      "sql_equivalent_representation": false,
+      "cause": "filtro",
+      "reason": "A resposta lista códigos de diagnóstico principal, e todos os códigos mostrados na prévia coincidem com o resultado esperado. Porém, a lista entregue não cobre os 8.571 códigos distintos: a resposta termina em Z999 e omite itens posteriores da ordenação, como Z999? Não há confirmação de cobertura integral; a prévia da execução é truncada, e o SQL usado também não exclui códigos nulos, vazios ou '0'/'0000', ao contrário do SQL de referência. Portanto, não é possível considerar a lista completa nem o cálculo semanticamente equivalente."
+    }
+  }
+}

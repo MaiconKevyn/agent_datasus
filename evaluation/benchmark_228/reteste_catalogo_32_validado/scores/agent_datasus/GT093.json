@@ -1,0 +1,59 @@
+{
+  "id": "GT093",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf_res",
+      "ano_entrada",
+      "obitos",
+      "_base",
+      "_validos_obitos"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "MA",
+        2021,
+        17704,
+        456436,
+        456436
+      ],
+      [
+        "RS",
+        2021,
+        56408,
+        719533,
+        719533
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa que o ano de maior número de óbitos foi 2021 para ambas as UFs: MA, com 17.704, e RS, com 56.408. Esses valores correspondem aos resultados esperados; não há outros anos empatados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os anos e as contagens correspondem às linhas retornadas pela execução: MA, 2021, 17.704 óbitos; RS, 2021, 56.408. O SQL usa DT_INTER, portanto «ano de entrada» é fiel ao critério executado. A contagem é de AIHs com óbito, não de pessoas únicas."
+  }
+}

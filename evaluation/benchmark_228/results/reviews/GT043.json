@@ -1,0 +1,55 @@
+{
+  "id": "GT043",
+  "original": {
+    "id": "GT043",
+    "difficulty": "medium",
+    "question": "Quantas internações tiveram tanto diagnóstico principal quanto secundário?",
+    "query": "SELECT COUNT(*) AS com_ambos_diagnosticos FROM internacoes WHERE \"DIAG_PRINC\" IS NOT NULL AND \"DIAG_SECUN\" IS NOT NULL;",
+    "tables": [
+      "internacoes"
+    ],
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT COUNT(*) AS com_ambos_diagnosticos FROM internacoes WHERE \"DIAG_PRINC\" IS NOT NULL AND \"DIAG_SECUN...\n                                                       ^",
+    "seconds": 0.0006161250057630241,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantas internações tiveram tanto diagnóstico principal quanto secundário?",
+    "sql": "SELECT COUNT(*) AS com_ambos_diagnosticos FROM internacao\nWHERE DIAG_SECUN NOT IN ('', '0000') OR (DIAGSEC1 IS NOT NULL AND DIAGSEC1 NOT IN ('', '0000'))",
+    "category": "filtro",
+    "prior_reason": "`DIAG_SECUN <> '0'` casava a base inteira. Diagnóstico secundário vive em DIAG_SECUN até 2014 e em DIAGSEC1..9 depois; aceita só DIAG_SECUN ou as duas fontes."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quantas internações tiveram diagnóstico principal e pelo menos um diagnóstico secundário registrado?",
+    "sql": "SELECT COUNT(*) AS com_ambos_diagnosticos\nFROM internacao\nWHERE DIAG_SECUN IS NOT NULL AND DIAG_SECUN NOT IN ('', '0000')\n   OR DIAGSEC1 IS NOT NULL AND DIAGSEC1 <> ''\n   OR DIAGSEC2 IS NOT NULL AND DIAGSEC2 <> ''\n   OR DIAGSEC3 IS NOT NULL AND DIAGSEC3 <> ''\n   OR DIAGSEC4 IS NOT NULL AND DIAGSEC4 <> ''\n   OR DIAGSEC5 IS NOT NULL AND DIAGSEC5 <> ''\n   OR DIAGSEC6 IS NOT NULL AND DIAGSEC6 <> ''\n   OR DIAGSEC7 IS NOT NULL AND DIAGSEC7 <> ''\n   OR DIAGSEC8 IS NOT NULL AND DIAGSEC8 <> ''\n   OR DIAGSEC9 IS NOT NULL AND DIAGSEC9 <> ''",
+    "reason": "DIAG_PRINC nunca é nulo, mas o SQL candidato verifica apenas DIAG_SECUN e DIAGSEC1, deixando de contar internações cujo diagnóstico secundário aparece em DIAGSEC2–DIAGSEC9. A consulta corrigida considera o formato antigo em DIAG_SECUN e os campos secundários usados a partir de 2015, excluindo os placeholders documentados.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Quantas internações tiveram diagnóstico principal e pelo menos um diagnóstico secundário registrado?",
+      "reason": "O SQL conta internações, não linhas de diagnósticos, e considera os campos de diagnóstico secundário usados em períodos distintos: DIAG_SECUN até 2014 e DIAGSEC1 a DIAGSEC9 a partir de 2015. Exclui os valores vazios e os placeholders de DIAG_SECUN ('0000'). DIAG_PRINC é sempre preenchido no fato, então não é necessário filtrá-lo explicitamente."
+    }
+  },
+  "status": "Corrected",
+  "question": "Quantas internações tiveram diagnóstico principal e pelo menos um diagnóstico secundário registrado?",
+  "sql": "SELECT COUNT(*) AS com_ambos_diagnosticos\nFROM internacao\nWHERE DIAG_SECUN IS NOT NULL AND DIAG_SECUN NOT IN ('', '0000')\n   OR DIAGSEC1 IS NOT NULL AND DIAGSEC1 <> ''\n   OR DIAGSEC2 IS NOT NULL AND DIAGSEC2 <> ''\n   OR DIAGSEC3 IS NOT NULL AND DIAGSEC3 <> ''\n   OR DIAGSEC4 IS NOT NULL AND DIAGSEC4 <> ''\n   OR DIAGSEC5 IS NOT NULL AND DIAGSEC5 <> ''\n   OR DIAGSEC6 IS NOT NULL AND DIAGSEC6 <> ''\n   OR DIAGSEC7 IS NOT NULL AND DIAGSEC7 <> ''\n   OR DIAGSEC8 IS NOT NULL AND DIAGSEC8 <> ''\n   OR DIAGSEC9 IS NOT NULL AND DIAGSEC9 <> ''",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "com_ambos_diagnosticos"
+    ],
+    "rows": [
+      [
+        38552374
+      ]
+    ],
+    "truncated": false,
+    "seconds": 9.046327957999893
+  },
+  "difficulty": "medium",
+  "category": "filtro"
+}

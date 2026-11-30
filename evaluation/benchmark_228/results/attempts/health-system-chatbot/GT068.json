@@ -1,0 +1,136 @@
+{
+  "state": "answered",
+  "answer": "Os 10 procedimentos presentes no maior número de internações são:\n\n| Procedimento | Internações |\n|---|---:|\n| Parto normal | 17.714.531 |\n| Tratamento de pneumonias ou influenza (gripe) | 11.962.505 |\n| Parto cesariano | 11.426.853 |\n| Tratamento de doenças infecciosas intestinais | 4.765.150 |\n| Tratamento de outras doenças bacterianas | 4.592.711 |\n| Tratamento com cirurgias múltiplas | 4.393.964 |\n| Tratamento das doenças crônicas das vias aéreas inferiores | 4.058.453 |\n| Tratamento de insuficiência cardíaca | 4.041.532 |\n| Diagnóstico e/ou atendimento de urgência em clínica médica | 3.735.057 |\n| Tratamento de intercorrências clínicas na gravidez | 3.642.515 |\n\nCada internação foi contada uma única vez por procedimento. A consulta não aplicou recorte temporal.",
+  "sql": "WITH contagens AS (\n    SELECT PROC_REA, COUNT(DISTINCT N_AIH) AS internacoes\n    FROM internacao_procedimento\n    GROUP BY PROC_REA\n), top_10 AS (\n    SELECT PROC_REA, internacoes\n    FROM contagens\n    ORDER BY internacoes DESC\n    LIMIT 10\n)\nSELECT t.PROC_REA AS codigo_procedimento,\n       COALESCE(p.NOME_PROC, pm.NOME_PROC) AS procedimento,\n       t.internacoes AS internacoes\nFROM top_10 t\nLEFT JOIN procedimentos p ON t.PROC_REA = p.PROC_REA\nLEFT JOIN procedimentos_manuais pm ON t.PROC_REA = pm.PROC_REA\nORDER BY t.internacoes DESC",
+  "rows": [
+    {
+      "codigo_procedimento": "0310010039",
+      "procedimento": "PARTO NORMAL",
+      "internacoes": 17714531
+    },
+    {
+      "codigo_procedimento": "0303140151",
+      "procedimento": "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+      "internacoes": 11962505
+    },
+    {
+      "codigo_procedimento": "0411010034",
+      "procedimento": "PARTO CESARIANO",
+      "internacoes": 11426853
+    },
+    {
+      "codigo_procedimento": "0303010061",
+      "procedimento": "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+      "internacoes": 4765150
+    },
+    {
+      "codigo_procedimento": "0303010037",
+      "procedimento": "TRATAMENTO DE OUTRAS DOENCAS BACTERIANAS",
+      "internacoes": 4592711
+    },
+    {
+      "codigo_procedimento": "0415010012",
+      "procedimento": "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+      "internacoes": 4393964
+    },
+    {
+      "codigo_procedimento": "0303140046",
+      "procedimento": "TRATAMENTO DAS DOENCAS CRONICAS DAS VIAS AEREAS INFERIORES",
+      "internacoes": 4058453
+    },
+    {
+      "codigo_procedimento": "0303060212",
+      "procedimento": "TRATAMENTO DE INSUFICIENCIA CARDIACA",
+      "internacoes": 4041532
+    },
+    {
+      "codigo_procedimento": "0301060088",
+      "procedimento": "DIAGNOSTICO E/OU ATENDIMENTO DE URGENCIA EM CLINICA MEDICA",
+      "internacoes": 3735057
+    },
+    {
+      "codigo_procedimento": "0303100044",
+      "procedimento": "TRATAMENTO DE INTERCORRENCIAS CLINICAS NA GRAVIDEZ",
+      "internacoes": 3642515
+    }
+  ],
+  "columns": [
+    "codigo_procedimento",
+    "procedimento",
+    "internacoes"
+  ],
+  "attempts": 2,
+  "sql_seconds": 5.005441999994218,
+  "executed": true,
+  "kind": "answered",
+  "latency": 32.98353770899121,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12644,
+        "completion_tokens": 407,
+        "total_tokens": 13051,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 352,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 88,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12940,
+        "completion_tokens": 839,
+        "total_tokens": 13779,
+        "prompt_tokens_details": {
+          "cached_tokens": 12290,
+          "cache_write_tokens": 647,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 489,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 870,
+        "completion_tokens": 224,
+        "total_tokens": 1094,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 34.02445749996696,
+  "system": "health-system-chatbot",
+  "id": "GT068",
+  "question": "Quais são os 10 procedimentos mais comuns entre as internações, contando cada internação uma única vez por procedimento?"
+}

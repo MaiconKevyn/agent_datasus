@@ -1,0 +1,54 @@
+{
+  "state": "respondido",
+  "answer": "Permanência média (dias): 3,60.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Ano de entrada = 2015",
+    "Categoria do CID principal (uma letra e dois dígitos) em K35"
+  ],
+  "sql": "SELECT avg(i.DIAS_PERM) AS media_dias, count(*) AS _base, count(i.DIAS_PERM) AS _validos_media_dias\nFROM internacao i\nWHERE year(i.DT_INTER) = ? AND upper(left(i.DIAG_PRINC, 3)) IN (?)\nLIMIT 30001",
+  "params": [
+    2015,
+    "K35"
+  ],
+  "rows": [
+    [
+      3.6018108512387688
+    ]
+  ],
+  "columns": [
+    "media_dias"
+  ],
+  "sql_seconds": 0.70547,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.684399542049505,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 6979,
+        "input_tokens_details": {
+          "cache_write_tokens": 46,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 46
+          },
+          "cached_tokens": 6930
+        },
+        "output_tokens": 127,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 7106
+      }
+    }
+  ],
+  "wall_seconds": 5.212204332929105,
+  "system": "agent_datasus",
+  "id": "NI18",
+  "question": "Qual foi a permanência média em dias das internações iniciadas em 2015 com diagnóstico principal na categoria K35, incluindo suas subcategorias?"
+}

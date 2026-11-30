@@ -1,0 +1,58 @@
+{
+  "id": "NI20",
+  "system": "text-to-sql-chatbot",
+  "category": "Diagnóstico",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_cid",
+      "quantidade"
+    ],
+    "row_count": 4,
+    "rows": [
+      [
+        "I638",
+        13817
+      ],
+      [
+        "I639",
+        2208
+      ],
+      [
+        "I635",
+        2044
+      ],
+      [
+        "I630",
+        1186
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta informa os quatro códigos e suas quantidades corretamente: I638 — 13.817; I639 — 2.208; I635 — 2.044; I630 — 1.186. O SQL usa alta em 2020, filtra diagnósticos iniciados por I63 e ordena por frequência decrescente e código crescente para desempatar. O resultado obtido coincide com o esperado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os quatro códigos e as quantidades correspondem às linhas retornadas pela execução SQL. A interpretação da categoria I63 como códigos iniciados por I63 é sustentada pelo filtro LIKE 'I63%', e a contagem por linha corresponde a AIHs, conforme o catálogo. A ordem apresentada segue a frequência; não houve empate que exigisse aplicar o desempate por código."
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "state": "respondido",
+  "answer": "Estabelecimento (nome): HOSPITAL DE CUIDADOS INTENSIVOS HCI · UF do hospital: MA · CNES do estabelecimento: 9161449 — Óbitos por 100 AIHs com desfecho informado (%): 61,40, Internações (AIHs): 2.448, AIHs com óbito: 1.503.\nEstabelecimento (nome): HOSPITAL MACRORREGIONAL DRA RUTH NOLETO · UF do hospital: MA · CNES do estabelecimento: 9065768 — Óbitos por 100 AIHs com desfecho informado (%): 47,49, Internações (AIHs): 3.302, AIHs com óbito: 1.568.\nEstabelecimento (nome): HOSPITAL DA CIDADE DR JACKSON LAGO · UF do hospital: MA · CNES do estabelecimento: 2308800 — Óbitos por 100 AIHs com desfecho informado (%): 47,19, Internações (AIHs): 12.949, AIHs com óbito: 6.111.\nEstabelecimento (nome): COMPLEXO HOSPITALAR GENTIL FILHO · UF do hospital: MA · CNES do estabelecimento: 3388301 — Óbitos por 100 AIHs com desfecho informado (%): 46,13, Internações (AIHs): 9.779, AIHs com óbito: 4.511.\nEstabelecimento (nome): INCOR SANTA MONICA · UF do hospital: MA · CNES do estabelecimento: 2531208 — Óbitos por 100 AIHs com desfecho informado (%): 45,53, Internações (AIHs): 984, AIHs com óbito: 448.\nEstabelecimento (nome): ASSOCIACAO HOSPITALAR VILA NOVA · UF do hospital: RS · CNES do estabelecimento: 2693801 — Óbitos por 100 AIHs com desfecho informado (%): 53,71, Internações (AIHs): 21.972, AIHs com óbito: 11.802.\nEstabelecimento (nome): HOSPITAL SAO VICENTE DE PAULO · UF do hospital: RS · CNES do estabelecimento: 2257815 — Óbitos por 100 AIHs com desfecho informado (%): 46,61, Internações (AIHs): 1.208, AIHs com óbito: 563.\nEstabelecimento (nome): HOSPITAL DE CARIDADE SAO VICENTE DE PAULO · UF do hospital: RS · CNES do estabelecimento: 2263858 — Óbitos por 100 AIHs com desfecho informado (%): 46,43, Internações (AIHs): 7.669, AIHs com óbito: 3.561.\nEstabelecimento (nome): HOSPITAL REGIONAL NELSON CORNETET · UF do hospital: RS · CNES do estabelecimento: 0181927 — Óbitos por 100 AIHs com desfecho informado (%): 44,62, Internações (AIHs): 1.441, AIHs com óbito: 643.\nEstabelecimento (nome): HOSPITAL NOSSA SENHORA APARECIDA DE CAMAQUA · UF do hospital: RS · CNES do estabelecimento: 2257548 — Óbitos por 100 AIHs com desfecho informado (%): 41,98, Internações (AIHs): 1.746, AIHs com óbito: 733.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "UF do hospital em MA / RS",
+    "Internação com utilização de UTI = true",
+    "Ranking solicitado: 5 grupos por Óbitos por 100 AIHs com desfecho informado (%).",
+    "Ranking separado por UF do hospital.",
+    "Cada grupo deve ter pelo menos 501 AIHs."
+  ],
+  "sql": "SELECT * FROM (\nSELECT h.NO_HOSPITAL AS hospital, mh.SG_UF AS uf_hosp, i.CNES AS cnes, 100.0 * count(*) FILTER (WHERE i.MORTE) / nullif(count(i.MORTE), 0) AS mortalidade, count(*) AS aihs, CASE WHEN count(i.MORTE) > 0 THEN count(*) FILTER (WHERE i.MORTE) END AS obitos, count(*) AS _base, count(i.MORTE) AS _validos_mortalidade, count(i.MORTE) AS _validos_obitos\nFROM internacao i\nLEFT JOIN hospital h ON h.CNES = i.CNES\nLEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = h.MUNIC_MOV\nWHERE lower(strip_accents(mh.SG_UF)) IN (lower(strip_accents(?)), lower(strip_accents(?))) AND (i.MARCA_UTI > 0) = ?\nGROUP BY 1, 2, 3\nHAVING count(*) >= ?\n) AS grupos\nQUALIFY row_number() OVER (PARTITION BY uf_hosp ORDER BY mortalidade DESC NULLS LAST, hospital ASC NULLS LAST, uf_hosp ASC NULLS LAST, cnes ASC NULLS LAST) <= ?\nORDER BY uf_hosp, mortalidade DESC NULLS LAST, hospital ASC NULLS LAST, uf_hosp ASC NULLS LAST, cnes ASC NULLS LAST\nLIMIT 30001",
+  "params": [
+    "MA",
+    "RS",
+    true,
+    501,
+    5
+  ],
+  "rows": [
+    [
+      "HOSPITAL DE CUIDADOS INTENSIVOS HCI",
+      "MA",
+      "9161449",
+      61.39705882352941,
+      2448,
+      1503
+    ],
+    [
+      "HOSPITAL MACRORREGIONAL DRA RUTH NOLETO",
+      "MA",
+      "9065768",
+      47.48637189582072,
+      3302,
+      1568
+    ],
+    [
+      "HOSPITAL DA CIDADE DR JACKSON LAGO",
+      "MA",
+      "2308800",
+      47.19283342343038,
+      12949,
+      6111
+    ],
+    [
+      "COMPLEXO HOSPITALAR GENTIL FILHO",
+      "MA",
+      "3388301",
+      46.12946109009101,
+      9779,
+      4511
+    ],
+    [
+      "INCOR SANTA MONICA",
+      "MA",
+      "2531208",
+      45.52845528455285,
+      984,
+      448
+    ],
+    [
+      "ASSOCIACAO HOSPITALAR VILA NOVA",
+      "RS",
+      "2693801",
+      53.71381758601857,
+      21972,
+      11802
+    ],
+    [
+      "HOSPITAL SAO VICENTE DE PAULO",
+      "RS",
+      "2257815",
+      46.60596026490066,
+      1208,
+      563
+    ],
+    [
+      "HOSPITAL DE CARIDADE SAO VICENTE DE PAULO",
+      "RS",
+      "2263858",
+      46.4336940931021,
+      7669,
+      3561
+    ],
+    [
+      "HOSPITAL REGIONAL NELSON CORNETET",
+      "RS",
+      "0181927",
+      44.621790423317144,
+      1441,
+      643
+    ],
+    [
+      "HOSPITAL NOSSA SENHORA APARECIDA DE CAMAQUA",
+      "RS",
+      "2257548",
+      41.98167239404353,
+      1746,
+      733
+    ]
+  ],
+  "columns": [
+    "hospital",
+    "uf_hosp",
+    "cnes",
+    "mortalidade",
+    "aihs",
+    "obitos"
+  ],
+  "sql_seconds": 0.5416,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.8774579169694334,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5715,
+        "input_tokens_details": {
+          "cache_write_tokens": 5712,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 5712
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 145,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 5860
+      }
+    }
+  ],
+  "wall_seconds": 6.034861291991547,
+  "system": "agent_datasus",
+  "id": "GT221",
+  "question": "Em cada estado, Maranhão e Rio Grande do Sul, quais são os cinco hospitais com maior taxa de óbito nas internações com uso de UTI? Considere o estado do estabelecimento e apenas hospitais com mais de 500 internações com uso de UTI."
+}

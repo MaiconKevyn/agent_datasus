@@ -1,0 +1,49 @@
+{
+  "id": "GT041",
+  "system": "agent_datasus",
+  "category": "temporal",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "hospitais",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1372,
+        960622
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1372,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 1.372 estabelecimentos hospitalares distintos. O resultado da execução retorna 1.372 para count(distinct CNES), com uso de UTI e ano de entrada 2020, conforme solicitado. A contagem auxiliar de AIHs não altera a resposta.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta conta CNES distintos entre internações com MARCA_UTI > 0 e DT_INTER no ano de 2020. O resultado fornecido é 1.372, igual ao número informado."
+  }
+}

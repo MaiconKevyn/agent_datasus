@@ -1,0 +1,101 @@
+{
+  "id": "GT087",
+  "system": "agent_datasus",
+  "category": "taxa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano_entrada",
+      "uf_res",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 36,
+    "rows": [
+      [
+        2008,
+        "MA",
+        1.3610287888514652,
+        341139,
+        341139
+      ],
+      [
+        2008,
+        "RS",
+        4.32524652528657,
+        719196,
+        719196
+      ],
+      [
+        2009,
+        "MA",
+        1.4393541855497427,
+        377322,
+        377322
+      ],
+      [
+        2009,
+        "RS",
+        4.485298249990747,
+        729539,
+        729539
+      ],
+      [
+        2010,
+        "MA",
+        1.4240385208963515,
+        404975,
+        404975
+      ],
+      [
+        2010,
+        "RS",
+        4.597212862731206,
+        722677,
+        722677
+      ],
+      [
+        2011,
+        "MA",
+        1.5804426889361733,
+        412163,
+        412163
+      ],
+      [
+        2011,
+        "RS",
+        4.622384753331692,
+        710975,
+        710975
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta as 36 combinações de ano e UF, de 2008 a 2025, com taxas correspondentes às esperadas após arredondamento a duas casas decimais. O SQL executado retorna os mesmos valores ao arredondá-los; as colunas auxiliares não alteram o resultado solicitado. A descrição da taxa como óbitos por 100 AIHs é compatível com os dados apresentados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os percentuais apresentados correspondem aos resultados da consulta, arredondados para duas casas decimais. A consulta usa o ano de entrada (DT_INTER) e a UF de residência, conforme indicado no texto. A qualificação “com desfecho informado” também é compatível com o denominador count(i.MORTE)."
+  }
+}

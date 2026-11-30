@@ -1,0 +1,67 @@
+{
+  "id": "GT093",
+  "system": "health-system-chatbot",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf",
+      "ano",
+      "obitos"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "MA",
+        2021,
+        17671
+      ],
+      [
+        "RS",
+        2021,
+        56692
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Incorrect",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "data",
+  "reason": "A pergunta pede o ano de internação (DT_INTER), mas a consulta e a resposta usam o ano de saída (DT_SAIDA). Embora ambas indiquem 2021 como ano de maior número, os totais informados (17.671 para MA e 56.692 para RS) não correspondem aos resultados de referência para internações: 17.704 e 56.408, respectivamente. Os números da resposta são sustentados pela execução da consulta apresentada, mas isso não torna a consulta semanticamente adequada ao pedido.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O resultado da execução mostra 2021 como ano de maior número de óbitos para ambos os estados, com 17.671 no MA e 56.692 no RS. O filtro usa MUNIC_RES, portanto a UF refere-se à residência. A consulta usa DT_SAIDA, e a resposta explicita essa interpretação ao esclarecer que considerou o ano de alta."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta identifica 2021 para ambos os estados, como solicitado, mas os totais informados não correspondem aos resultados esperados: MA teve 17.704 óbitos, não 17.671; RS teve 56.408, não 56.692. O SQL calcula o ano de saída (DT_SAIDA), enquanto a pergunta e a referência usam o ano de internação (DT_INTER).",
+    "review": {
+      "label": "Incorrect",
+      "complete": false,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": false,
+      "sql_equivalent_representation": false,
+      "cause": "data",
+      "reason": "A pergunta pede o ano de internação (DT_INTER), mas a consulta e a resposta usam o ano de saída (DT_SAIDA). Embora ambas indiquem 2021 como ano de maior número, os totais informados (17.671 para MA e 56.692 para RS) não correspondem aos resultados de referência para internações: 17.704 e 56.408, respectivamente. Os números da resposta são sustentados pela execução da consulta apresentada, mas isso não torna a consulta semanticamente adequada ao pedido."
+    }
+  }
+}

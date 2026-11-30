@@ -1,0 +1,92 @@
+{
+  "id": "GT116",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid_principal",
+      "inicial",
+      "final",
+      "diferenca"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "O820",
+        173224,
+        560920,
+        387696
+      ],
+      [
+        "I219",
+        233888,
+        528527,
+        294639
+      ],
+      [
+        "I64",
+        570769,
+        862461,
+        291692
+      ],
+      [
+        "A419",
+        216587,
+        503673,
+        287086
+      ],
+      [
+        "A499",
+        120224,
+        400736,
+        280512
+      ],
+      [
+        "N390",
+        586235,
+        851831,
+        265596
+      ],
+      [
+        "J159",
+        205867,
+        426065,
+        220198
+      ],
+      [
+        "S525",
+        158652,
+        363046,
+        204394
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 10 diagnósticos com maior crescimento absoluto, identifica cada um por código e descrição e informa corretamente as internações nos dois períodos e a diferença. Os valores e a ordem coincidem com o resultado esperado. O SQL retorna códigos CID em vez de descrições, mas as linhas exibidas correspondem às mesmas entidades e valores solicitados; o limite de 1.001 internações equivale a exigir mais de 1.000.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": false,
+    "reason": "Os períodos, contagens, diferenças e códigos apresentados correspondem à execução do SQL; os totais também são aritmeticamente consistentes. Porém, as descrições por extenso dos diagnósticos não aparecem nos resultados nem no catálogo fornecido, que apenas informa a fonte das descrições, sem fornecer os rótulos específicos. Portanto, não é possível fundamentar essas afirmações com os dados disponíveis."
+  }
+}

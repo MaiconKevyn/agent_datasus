@@ -1,0 +1,49 @@
+{
+  "id": "NI19",
+  "system": "agent_datasus",
+  "category": "Diagnóstico",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1633079,
+        1633079
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1633079,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta informa 1.633.079, valor sustentado pelo resultado executado e igual ao esperado. Porém, o SQL aplicado também exclui o marcador '0', não mencionado no pedido, e compara o diagnóstico secundário aparado com o principal sem apará-lo. A coincidência do total não comprova que esses filtros diferentes sejam equivalentes.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A resposta informa 1.633.079 AIHs, exatamente o resultado da consulta executada. O filtro usa o ano de saída de 2013, exclui os marcadores vazios e 0000 e exige que o diagnóstico secundário seja diferente do principal. Embora também exclua o marcador '0', isso não altera a fidelidade do número apresentado em relação à execução."
+  }
+}

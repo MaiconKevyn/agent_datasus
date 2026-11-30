@@ -1,0 +1,49 @@
+{
+  "state": "respondido",
+  "answer": "Maior valor nominal de uma AIH (R$): 546.207,48.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025."
+  ],
+  "sql": "SELECT max(i.VAL_TOT) AS valor_maximo, count(*) AS _base, count(i.VAL_TOT) AS _validos_valor_maximo\nFROM internacao i\nLIMIT 30001",
+  "params": [],
+  "rows": [
+    [
+      546207.48
+    ]
+  ],
+  "columns": [
+    "valor_maximo"
+  ],
+  "sql_seconds": 0.00834,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.78466008300893,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5631,
+        "input_tokens_details": {
+          "cache_write_tokens": 31,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 31
+          },
+          "cached_tokens": 5597
+        },
+        "output_tokens": 149,
+        "output_tokens_details": {
+          "reasoning_tokens": 55
+        },
+        "total_tokens": 5780
+      }
+    }
+  ],
+  "wall_seconds": 4.054605624987744,
+  "system": "agent_datasus",
+  "id": "GT054",
+  "question": "Qual foi o maior valor total nominal de uma AIH de internação registrado?"
+}

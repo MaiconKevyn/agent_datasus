@@ -1,0 +1,101 @@
+{
+  "id": "GT081",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "procedimento",
+      "codigo_proc",
+      "aihs_distintas",
+      "_base"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "Feminino",
+        "PARTO NORMAL",
+        "0310010039",
+        17712676,
+        17712676
+      ],
+      [
+        "Feminino",
+        "PARTO CESARIANO",
+        "0411010034",
+        11425181,
+        11425182
+      ],
+      [
+        "Feminino",
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        "0303140151",
+        5730851,
+        5730851
+      ],
+      [
+        "Feminino",
+        "TRATAMENTO DE INTERCORRENCIAS CLINICAS NA GRAVIDEZ",
+        "0303100044",
+        3641746,
+        3641746
+      ],
+      [
+        "Feminino",
+        "CURETAGEM POS-ABORTAMENTO / PUERPERAL",
+        "0411020013",
+        3096343,
+        3096343
+      ],
+      [
+        "Masculino",
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        "0303140151",
+        6231654,
+        6231654
+      ],
+      [
+        "Masculino",
+        "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+        "0415010012",
+        2530770,
+        2530770
+      ],
+      [
+        "Masculino",
+        "TRATAMENTO DE OUTRAS DOENCAS BACTERIANAS",
+        "0303010037",
+        2418076,
+        2418076
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os cinco procedimentos por sexo e as contagens de AIHs distintas, correspondendo às dez linhas esperadas. Os códigos informados também correspondem aos procedimentos. A divergência de representação é apenas a inclusão de códigos e descrições; os valores centrais estão sustentados pelo resultado da execução.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez itens, rótulos, códigos e contagens apresentados correspondem às linhas retornadas pela execução SQL. A consulta conta AIHs distintas por procedimento e sexo, como solicitado. O filtro por N_AIH restringe o conjunto analisado, mas a resposta não afirma que representa toda a base; portanto, isso não torna suas afirmações factuais inventadas."
+  }
+}

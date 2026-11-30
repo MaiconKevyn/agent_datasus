@@ -1,0 +1,67 @@
+{
+  "state": "answered",
+  "answer": "Foram **6.518 internações por meningite que terminaram em óbito**. A contagem considera meningite no diagnóstico principal e óbito durante a internação.",
+  "sql": "SELECT COUNT(*) AS internacoes_com_obito\nFROM internacao i\nWHERE i.MORTE = TRUE\n  AND (i.DIAG_PRINC LIKE 'A87%'\n       OR i.DIAG_PRINC LIKE 'G00%'\n       OR i.DIAG_PRINC LIKE 'G01%'\n       OR i.DIAG_PRINC LIKE 'G02%'\n       OR i.DIAG_PRINC LIKE 'G03%')",
+  "rows": [
+    [
+      6518
+    ]
+  ],
+  "columns": [
+    "internacoes_com_obito"
+  ],
+  "sql_seconds": 0.47776320803677663,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.481735875015147,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12525,
+        "completion_tokens": 323,
+        "total_tokens": 12848,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 233,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 77,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 515,
+        "completion_tokens": 39,
+        "total_tokens": 554,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 6.11008591594873,
+  "system": "text-to-sql-chatbot",
+  "id": "GT014",
+  "question": "Quantas internações por meningite ocasionaram em morte?"
+}

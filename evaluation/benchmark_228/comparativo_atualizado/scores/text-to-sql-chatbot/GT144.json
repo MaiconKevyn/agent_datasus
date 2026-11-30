@@ -1,0 +1,47 @@
+{
+  "id": "GT144",
+  "system": "text-to-sql-chatbot",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "internacoes"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        2063285
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 2063285,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 2.063.285 internações com diagnóstico principal iniciado por I21, exatamente o total obtido pela consulta. A menção às subcategorias é compatível com o filtro LIKE 'I21%'; o período de 2008 a 2025 não contradiz os dados apresentados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A contagem de 2.063.285 corresponde ao resultado da execução de `DIAG_PRINC LIKE 'I21%'`, que abrange I21 e suas subcategorias. O catálogo confirma que os códigos CID no fato não têm ponto e que `LIKE 'I21%'` é a forma de incluir todas as subcategorias. O intervalo de 2008 a 2025 é respaldado pela cobertura da base."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "NI19",
+  "system": "health-system-chatbot",
+  "category": "Diagnóstico",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs_com_diagnostico_secundario_diferente"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1633079
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1633079,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": true,
+  "cause": "filtro",
+  "reason": "A resposta informa 1.633.079, exatamente o valor retornado pela execução, e cobre todos os critérios mencionados. Porém, o SQL executado não aplica TRIM a DIAG_SECUN; assim, não exclui necessariamente valores compostos apenas por espaços, como exige a referência. O resultado agregado coincide com o esperado, mas isso não comprova que o filtro efetivamente calcula o mesmo conjunto de AIHs.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O número 1.633.079 corresponde ao resultado da execução SQL. A consulta filtra altas em 2013, exclui os valores vazios e '0000' de DIAG_SECUN e conta apenas códigos diferentes de DIAG_PRINC, conforme pedido."
+  }
+}

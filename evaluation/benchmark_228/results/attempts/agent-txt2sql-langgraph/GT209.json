@@ -1,0 +1,193 @@
+{
+  "state": "answerable",
+  "answer": "Entre as combinações hospital–especialidade com mais de 1.000 internações, estes hospitais tiveram a maior taxa de mortalidade em cada especialidade:\n\n| Especialidade | Hospital executante | Internações | Óbitos | Taxa de mortalidade |\n|---|---|---:|---:|---:|\n| BUCO MAXILO FACIAL | HOSPITAL SAO JOSE DE DOENCAS INFECCIOSAS | 1.622 | 480 | 29,59% |\n| CARDIOLOGIA | HOSPITAL REGIONAL PUBLICO DA TRANSAMAZONICA | 1.224 | 10 | 0,82% |\n| CIRURGIA GERAL | HOSPITAL DE APOIO DE BRASILIA HAB | 1.264 | 870 | 68,83% |\n| CIRURGICO/DIAGNOSTICO/TERAPEUTICO | HOSPITAL REGIONAL DO SUDESTE DO PARA DR GERALDO VELOSO | 2.801 | 535 | 19,10% |\n| ENDOCRINOLOGIA | HOSPITAL DE CANCER DE PERNAMBUCO | 9.139 | 6.484 | 70,95% |\n| GASTROENTEROLOGIA | SANTA CASA DE URUGUAIANA | 3.167 | 53 | 1,67% |\n| GINECOLOGIA | HOSPITAL ESCOLA DR HELVIO AUTO | 3.404 | 406 | 11,93% |\n| NEFROLOGIAUROLOGIA | HOSPITAL CLINICO DE CORREAS H C C | 3.800 | 237 | 6,24% |\n| NEUROCIRURGIA | HOSPITAL DAS CLINICAS FAEPA RIBEIRAO PRETO | 58.031 | 2.326 | 4,01% |\n| OBSTETRICIA CIRURGICA | CENTRO DE REFERENCIA EM MOLESTIAS INFECCIOSAS | 2.276 | 17 | 0,75% |\n| ONCOLOGIA | IMIP | 7.963 | 206 | 2,59% |\n| ORTOPEDIATRAUMATOLOGIA | HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO | 8.437 | 1 | 0,01% |\n| OTORRINOLARINGOLOGIA | HOSPITAL DAS CLINICAS DA FACULDADE DE MEDICINA DE BOTUCATU | 2.303 | 3 | 0,13% |\n| SAUDE MENTAL | HOSPITAL MUNICIPAL DR OSWALDO PREDILIANO SANTANA | 1.553 | 21 | 1,35% |\n\nO resultado fornecido retorna um hospital por especialidade; não mostra outros hospitais empatados.",
+  "sql": "WITH taxas AS ( SELECT i.ESPEC, i.CNES, COUNT(*) AS total_internacoes, COUNT(*) FILTER (WHERE i.MORTE = true) AS total_obitos, COUNT(*) FILTER (WHERE i.MORTE = true)::DOUBLE / COUNT(*) AS taxa_mortalidade FROM internacao AS i WHERE i.ESPEC IS NOT NULL AND i.CNES IS NOT NULL GROUP BY i.ESPEC, i.CNES HAVING COUNT(*) > 1000 ), classificadas AS ( SELECT t.*, RANK() OVER ( PARTITION BY t.ESPEC ORDER BY t.taxa_mortalidade DESC ) AS posicao FROM taxas AS t ) SELECT e.DESCRICAO AS especialidade, h.NO_HOSPITAL AS hospital, c.CNES, c.total_internacoes, c.total_obitos, c.taxa_mortalidade FROM classificadas AS c JOIN especialidade AS e ON c.ESPEC = e.ESPEC JOIN hospital AS h ON c.CNES = h.CNES WHERE c.posicao = 1 ORDER BY especialidade, hospital, c.CNES;",
+  "rows": [
+    {
+      "especialidade": "BUCO MAXILO FACIAL",
+      "hospital": "HOSPITAL SAO JOSE DE DOENCAS INFECCIOSAS",
+      "CNES": "2561417",
+      "total_internacoes": 1622,
+      "total_obitos": 480,
+      "taxa_mortalidade": 0.2959309494451295
+    },
+    {
+      "especialidade": "CARDIOLOGIA",
+      "hospital": "HOSPITAL REGIONAL PUBLICO DA TRANSAMAZONICA",
+      "CNES": "5597501",
+      "total_internacoes": 1224,
+      "total_obitos": 10,
+      "taxa_mortalidade": 0.008169934640522876
+    },
+    {
+      "especialidade": "CIRURGIA GERAL",
+      "hospital": "HOSPITAL DE APOIO DE BRASILIA HAB",
+      "CNES": "2649527",
+      "total_internacoes": 1264,
+      "total_obitos": 870,
+      "taxa_mortalidade": 0.6882911392405063
+    },
+    {
+      "especialidade": "CIRURGICO/DIAGNOSTICO/TERAPEUTICO",
+      "hospital": "HOSPITAL REGIONAL DO SUDESTE DO PARA DR GERALDO VELOSO",
+      "CNES": "5599504",
+      "total_internacoes": 2801,
+      "total_obitos": 535,
+      "taxa_mortalidade": 0.19100321313816493
+    },
+    {
+      "especialidade": "ENDOCRINOLOGIA",
+      "hospital": "HOSPITAL DE CANCER DE PERNAMBUCO",
+      "CNES": "0000582",
+      "total_internacoes": 9139,
+      "total_obitos": 6484,
+      "taxa_mortalidade": 0.7094868147499727
+    },
+    {
+      "especialidade": "GASTROENTEROLOGIA",
+      "hospital": "SANTA CASA DE URUGUAIANA",
+      "CNES": "2248190",
+      "total_internacoes": 3167,
+      "total_obitos": 53,
+      "taxa_mortalidade": 0.01673508051784023
+    },
+    {
+      "especialidade": "GINECOLOGIA",
+      "hospital": "HOSPITAL ESCOLA DR HELVIO AUTO",
+      "CNES": "2720035",
+      "total_internacoes": 3404,
+      "total_obitos": 406,
+      "taxa_mortalidade": 0.11927144535840188
+    },
+    {
+      "especialidade": "NEFROLOGIAUROLOGIA",
+      "hospital": "HOSPITAL CLINICO DE CORREAS H C C",
+      "CNES": "2275619",
+      "total_internacoes": 3800,
+      "total_obitos": 237,
+      "taxa_mortalidade": 0.06236842105263158
+    },
+    {
+      "especialidade": "NEUROCIRURGIA",
+      "hospital": "HOSPITAL DAS CLINICAS FAEPA RIBEIRAO PRETO",
+      "CNES": "2082187",
+      "total_internacoes": 58031,
+      "total_obitos": 2326,
+      "taxa_mortalidade": 0.04008202512450242
+    },
+    {
+      "especialidade": "OBSTETRICIA CIRURGICA",
+      "hospital": "CENTRO DE REFERENCIA EM MOLESTIAS INFECCIOSAS",
+      "CNES": "0009695",
+      "total_internacoes": 2276,
+      "total_obitos": 17,
+      "taxa_mortalidade": 0.007469244288224956
+    },
+    {
+      "especialidade": "ONCOLOGIA",
+      "hospital": "IMIP",
+      "CNES": "0000434",
+      "total_internacoes": 7963,
+      "total_obitos": 206,
+      "taxa_mortalidade": 0.02586964711792038
+    },
+    {
+      "especialidade": "ORTOPEDIATRAUMATOLOGIA",
+      "hospital": "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+      "CNES": "2078015",
+      "total_internacoes": 8437,
+      "total_obitos": 1,
+      "taxa_mortalidade": 0.00011852554225435582
+    },
+    {
+      "especialidade": "OTORRINOLARINGOLOGIA",
+      "hospital": "HOSPITAL DAS CLINICAS DA FACULDADE DE MEDICINA DE BOTUCATU",
+      "CNES": "2748223",
+      "total_internacoes": 2303,
+      "total_obitos": 3,
+      "taxa_mortalidade": 0.0013026487190620929
+    },
+    {
+      "especialidade": "SAUDE MENTAL",
+      "hospital": "HOSPITAL MUNICIPAL DR OSWALDO PREDILIANO SANTANA",
+      "CNES": "2204649",
+      "total_internacoes": 1553,
+      "total_obitos": 21,
+      "taxa_mortalidade": 0.013522215067611075
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.6433658599853516,
+  "executed": true,
+  "kind": "answered",
+  "latency": 14.225766583986115,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8703,
+        "completion_tokens": 599,
+        "total_tokens": 9302,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 58,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 202,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 9252,
+        "completion_tokens": 631,
+        "total_tokens": 9883,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 607,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 220,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 1454,
+        "completion_tokens": 615,
+        "total_tokens": 2069,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1451,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 15.258184791950043,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT209",
+  "question": "Para cada especialidade de leito registrada na AIH, qual hospital executante teve a maior taxa de mortalidade entre as combinações hospital-especialidade com mais de 1.000 internações? Inclua todos os hospitais empatados na maior taxa."
+}

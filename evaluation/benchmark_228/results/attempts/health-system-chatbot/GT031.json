@@ -1,0 +1,72 @@
+{
+  "state": "answered",
+  "answer": "Porto Alegre (RS) está localizada na latitude **-30,1122** e longitude **-51,1634**.",
+  "sql": "SELECT NO_MUNICIPIO AS municipio,\n       SG_UF AS uf,\n       latitude AS latitude,\n       longitude AS longitude\nFROM municipios\nWHERE strip_accents(NO_MUNICIPIO) = strip_accents('Porto Alegre')\n  AND SG_UF = 'RS'\nLIMIT 1",
+  "rows": [
+    {
+      "municipio": "Porto Alegre",
+      "uf": "RS",
+      "latitude": -30.112199783325195,
+      "longitude": -51.16339874267578
+    }
+  ],
+  "columns": [
+    "municipio",
+    "uf",
+    "latitude",
+    "longitude"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.04473637498449534,
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.116147167049348,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12534,
+        "completion_tokens": 246,
+        "total_tokens": 12780,
+        "prompt_tokens_details": {
+          "cached_tokens": 12531,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 72,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 471,
+        "completion_tokens": 30,
+        "total_tokens": 501,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 5.74243583297357,
+  "system": "health-system-chatbot",
+  "id": "GT031",
+  "question": "Qual a latitude e longitude de Porto Alegre?"
+}

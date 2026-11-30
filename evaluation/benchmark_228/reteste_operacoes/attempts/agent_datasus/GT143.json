@@ -1,0 +1,52 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 2.703.251.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Nome do diagnóstico principal para resolução no dicionário = acidente vascular cerebral inespecifico"
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE upper(left(i.DIAG_PRINC, 3)) = ?\nLIMIT 30001",
+  "params": [
+    "I64"
+  ],
+  "rows": [
+    [
+      2703251
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.35473000000000005,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.3103145830100402,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5715,
+        "input_tokens_details": {
+          "cache_write_tokens": 50,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 50
+          },
+          "cached_tokens": 5662
+        },
+        "output_tokens": 290,
+        "output_tokens_details": {
+          "reasoning_tokens": 173
+        },
+        "total_tokens": 6005
+      }
+    }
+  ],
+  "wall_seconds": 4.626880791969597,
+  "system": "agent_datasus",
+  "id": "GT143",
+  "question": "Quantas internações por acidente vascular cerebral inespecífico foram registradas?"
+}

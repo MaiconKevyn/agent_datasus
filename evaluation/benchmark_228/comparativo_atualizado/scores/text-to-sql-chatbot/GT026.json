@@ -1,0 +1,47 @@
+{
+  "id": "GT026",
+  "system": "text-to-sql-chatbot",
+  "category": "filtro",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "valor_medio"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        5360.0469770607515
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 5360.0469770629425,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta informa R$ 5.360,05, arredondamento correto do valor esperado (R$ 5.360,0469770629425). O SQL calcula a média de VAL_TOT para internações com MORTE = TRUE. O resultado executado difere ligeiramente do esperado (R$ 5.360,0469770607515), embora a diferença não altere o valor apresentado com duas casas decimais.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O SQL calcula AVG(VAL_TOT) para internações com MORTE = TRUE e retorna 5360,0469..., corretamente arredondado para R$ 5.360,05. O catálogo confirma que VAL_TOT é expresso em reais e que seus valores são nominais, sem correção inflacionária."
+  }
+}

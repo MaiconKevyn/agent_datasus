@@ -1,0 +1,2340 @@
+[
+  {
+    "id": "NI01",
+    "stages": {
+      "link_values": 0.009183832909911871,
+      "generate_sql": 3.737019291962497,
+      "_execute_with_repair": 0.2041352919768542,
+      "synthesize": 2.071373207960278
+    },
+    "state": "answered",
+    "answer": "Foram **725.451 internações de urgência** com data de entrada em fevereiro de 2016, em todo o Brasil.",
+    "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao\nWHERE CAR_INT = 2\n  AND year(DT_INTER) = 2016\n  AND month(DT_INTER) = 2",
+    "rows": [
+      [
+        725451
+      ]
+    ],
+    "columns": [
+      "internacoes"
+    ],
+    "sql_seconds": 0.20219133293721825,
+    "attempts": 1,
+    "errors": [],
+    "executed": true,
+    "kind": "answered",
+    "latency": 6.021747666993178,
+    "calls": [
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 12318,
+          "completion_tokens": 164,
+          "total_tokens": 12482,
+          "prompt_tokens_details": {
+            "cached_tokens": 12315,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 468,
+          "completion_tokens": 31,
+          "total_tokens": 499,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "NI02",
+    "stages": {
+      "link_values": 0.009027292020618916,
+      "generate_sql": 3.850654917070642,
+      "_execute_with_repair": 0.17743383301422,
+      "synthesize": 1.5298852500272915
+    },
+    "state": "answered",
+    "answer": "Ocorreram **71.501 altas** de pacientes com 90 anos ou mais no primeiro semestre de 2019.",
+    "sql": "SELECT COUNT(*) AS altas\nFROM internacao\nWHERE IDADE >= 90\n  AND DT_SAIDA >= DATE '2019-01-01'\n  AND DT_SAIDA < DATE '2019-07-01'",
+    "rows": [
+      [
+        71501
+      ]
+    ],
+    "columns": [
+      "altas"
+    ],
+    "sql_seconds": 0.16885383403860033,
+    "attempts": 1,
+    "errors": [],
+    "executed": true,
+    "kind": "answered",
+    "latency": 5.567035375046544,
+    "calls": [
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 12588,
+          "completion_tokens": 206,
+          "total_tokens": 12794,
+          "prompt_tokens_details": {
+            "cached_tokens": 12585,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 45,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 439,
+          "completion_tokens": 28,
+          "total_tokens": 467,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "NI03",
+    "stages": {
+      "link_values": 0.00983270793221891,
+      "generate_sql": 3.8634190410375595,
+      "_execute_with_repair": 0.23335341701749712,
+      "synthesize": 1.1603006250225008
+    },
+    "state": "answered",
+    "answer": "107.650 internações encerradas em 2017 começaram antes de 2017.",
+    "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao\nWHERE year(DT_SAIDA) = 2017\n  AND DT_INTER < DATE '2017-01-01'",
+    "rows": [
+      [
+        107650
+      ]
+    ],
+    "columns": [
+      "internacoes"
+    ],
+    "sql_seconds": 0.22427470900584012,
+    "attempts": 1,
+    "errors": [],
+    "executed": true,
+    "kind": "answered",
+    "latency": 5.266944207949564,
+    "calls": [
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 12649,
+          "completion_tokens": 175,
+          "total_tokens": 12824,
+          "prompt_tokens_details": {
+            "cached_tokens": 12646,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 34,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 428,
+          "completion_tokens": 21,
+          "total_tokens": 449,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "NI04",
+    "stages": {
+      "link_values": 0.009201749926432967,
+      "generate_sql": 3.922973250038922,
+      "_execute_with_repair": 0.24900249997153878,
+      "synthesize": 1.7860335420118645
+    },
+    "state": "answered",
+    "answer": "Houve 561.083 AIHs no 1º trimestre, 249.036 no 2º, 371.275 no 3º e 471.383 no 4º trimestre de 2020. O menor total foi no 2º trimestre; o maior, no 1º. Considerou-se “iniciadas” pela data de entrada e “eletivas” conforme a classificação usada na consulta.",
+    "sql": "SELECT quarter(DT_INTER) AS trimestre_entrada,\n       COUNT(*) AS total_aihs\nFROM internacao\nWHERE CAR_INT = 1\n  AND year(DT_INTER) = 2020\nGROUP BY trimestre_entrada\nORDER BY trimestre_entrada\nLIMIT 10000",
+    "rows": [
+      [
+        1,
+        561083
+      ],
+      [
+        2,
+        249036
+      ],
+      [
+        3,
+        371275
+      ],
+      [
+        4,
+        471383
+      ]
+    ],
+    "columns": [
+      "trimestre_entrada",
+      "total_aihs"
+    ],
+    "sql_seconds": 0.24648629094008356,
+    "attempts": 1,
+    "errors": [],
+    "executed": true,
+    "kind": "answered",
+    "latency": 5.967244790983386,
+    "calls": [
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 12733,
+          "completion_tokens": 194,
+          "total_tokens": 12927,
+          "prompt_tokens_details": {
+            "cached_tokens": 12730,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 535,
+          "completion_tokens": 92,
+          "total_tokens": 627,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "NI05",
+    "stages": {
+      "link_values": 0.004559374996460974,
+      "generate_sql": 2.8503057500347495,
+      "_execute_with_repair": 0.17435041698627174,
+      "synthesize": 1.4371066250605509
+    },
+    "state": "answered",
+    "answer": "Foram registradas pelo menos três diárias de acompanhante em 2.336.293 AIHs com alta em 2014.",
+    "sql": "SELECT COUNT(*) AS total_aih\nFROM internacao\nWHERE year(DT_SAIDA) = 2014\n  AND DIAR_ACOM >= 3",
+    "rows": [
+      [
+        2336293
+      ]
+    ],
+    "columns": [
+      "total_aih"
+    ],
+    "sql_seconds": 0.15956266690045595,
+    "attempts": 1,
+    "errors": [],
+    "executed": true,
+    "kind": "answered",
+    "latency": 4.466410957975313,
+    "calls": [
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 12649,
+          "completion_tokens": 223,
+          "total_tokens": 12872,
+          "prompt_tokens_details": {
+            "cached_tokens": 12646,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 31,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 427,
+          "completion_tokens": 30,
+          "total_tokens": 457,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "NI06",
+    "stages": {
+      "link_values": 0.006043375004082918,
+      "generate_sql": 4.181820375029929,
+      "_execute_with_repair": 0.21869512496050447,
+      "synthesize": 2.3915832919301465
+    },
+    "state": "answered",
+    "answer": "14,93% das internações de pessoas com 75 anos ou mais que começaram em 2022 tiveram uso de UTI. O cálculo considera todas as internações elegíveis e define uso de UTI por MARCA_UTI > 0.",
+    "sql": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE MARCA_UTI > 0) / COUNT(*), 2) AS percentual_com_uso_uti\nFROM internacao\nWHERE IDADE >= 75\n  AND year(DT_INTER) = 2022",
+    "rows": [
+      [
+        14.93
+      ]
+    ],
+    "columns": [
+      "percentual_com_uso_uti"
+    ],
+    "sql_seconds": 0.2156664589419961,
+    "attempts": 1,
+    "errors": [],
+    "executed": true,
+    "kind": "answered",
+    "latency": 6.7981907919747755,
+    "calls": [
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 12810,
+          "completion_tokens": 338,
+          "total_tokens": 13148,
+          "prompt_tokens_details": {
+            "cached_tokens": 12807,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 60,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 530,
+          "completion_tokens": 55,
+          "total_tokens": 585,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "NI07",
+    "stages": {
+      "link_values": 0.00011529203038662672,
+      "generate_sql": 3.7184210000559688,
+      "_execute_with_repair": 0.21839504095260054,
+      "synthesize": 2.4346478750230744
+    },
+    "state": "answered",
+    "answer": "A mediana foi de **9 dias** de permanência. “Alta em 2018” foi considerada pela data de saída, e uso de UTI, por indicador maior que zero.",
+    "sql": "SELECT median(DIAS_PERM) AS mediana_dias_permanencia\nFROM internacao\nWHERE CAR_INT = 2\n  AND year(DT_SAIDA) = 2018\n  AND MARCA_UTI > 0",
+    "rows": [
+      [
+        9.0
+      ]
+    ],
+    "columns": [
+      "mediana_dias_permanencia"
+    ],
+    "sql_seconds": 0.2164422090863809,
+    "attempts": 1,
+    "errors": [],
+    "executed": true,
+    "kind": "answered",
+    "latency": 6.37161362497136,
+    "calls": [
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 12328,
+          "completion_tokens": 297,
+          "total_tokens": 12625,
+          "prompt_tokens_details": {
+            "cached_tokens": 12325,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 50,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 507,
+          "completion_tokens": 42,
+          "total_tokens": 549,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "NI08",
+    "stages": {
+      "link_values": 0.005481500062160194,
+      "generate_sql": 3.8387050840537995,
+      "_execute_with_repair": 0.34446437505539507,
+      "synthesize": 2.4637790840351954
+    },
+    "state": "answered",
+    "answer": "A diferença na mortalidade hospitalar foi de **19,27 pontos percentuais em 2016**, **18,49 em 2017**, **18,17 em 2018** e **17,51 em 2019**, sempre maior entre as AIHs com UTI. A diferença diminuiu a cada ano. **Suposição:** mortalidade corresponde a AIHs encerradas em óbito; UTI é identificada por `MARCA_UTI > 0` e a diferença é com UTI menos sem UTI.",
+    "sql": "SELECT year(DT_SAIDA) AS ano,\n       ROUND(\n         100.0 * AVG(MORTE::INT) FILTER (WHERE MARCA_UTI > 0)\n         - 100.0 * AVG(MORTE::INT) FILTER (WHERE MARCA_UTI = 0),\n         2\n       ) AS diferenca_mortalidade_pontos_percentuais\nFROM internacao\nWHERE year(DT_SAIDA) BETWEEN 2016 AND 2019\nGROUP BY ano\nORDER BY ano\nLIMIT 10000",
+    "rows": [
+      [
+        2016,
+        19.27
+      ],
+      [
+        2017,
+        18.49
+      ],
+      [
+        2018,
+        18.17
+      ],
+      [
+        2019,
+        17.51
+      ]
+    ],
+    "columns": [
+      "ano",
+      "diferenca_mortalidade_pontos_percentuais"
+    ],
+    "sql_seconds": 0.34299112495500594,
+    "attempts": 1,
+    "errors": [],
+    "executed": true,
+    "kind": "answered",
+    "latency": 6.652483958983794,
+    "calls": [
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 12625,
+          "completion_tokens": 314,
+          "total_tokens": 12939,
+          "prompt_tokens_details": {
+            "cached_tokens": 12622,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 670,
+          "completion_tokens": 114,
+          "total_tokens": 784,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "NI09",
+    "stages": {
+      "link_values": 0.004052416072227061,
+      "generate_sql": 2.9107569159241393,
+      "_execute_with_repair": 0.19805029104463756,
+      "synthesize": 1.2022580000339076
+    },
+    "state": "answered",
+    "answer": "O valor médio dos serviços profissionais nas AIHs de alta complexidade encerradas em 2016 foi de **R$ 1.098,12**. Valores financeiros são nominais.",
+    "sql": "SELECT ROUND(AVG(VAL_SP), 2) AS valor_medio_servicos_profissionais\nFROM internacao\nWHERE COMPLEX = 3\n  AND year(DT_SAIDA) = 2016",
+    "rows": [
+      [
+        1098.12
+      ]
+    ],
+    "columns": [
+      "valor_medio_servicos_profissionais"
+    ],
+    "sql_seconds": 0.19727800006512552,
+    "attempts": 1,
+    "errors": [],
+    "executed": true,
+    "kind": "answered",
+    "latency": 4.315171333029866,
+    "calls": [
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 12760,
+          "completion_tokens": 206,
+          "total_tokens": 12966,
+          "prompt_tokens_details": {
+            "cached_tokens": 12757,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 41,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 448,
+          "completion_tokens": 41,
+          "total_tokens": 489,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "NI10",
+    "stages": {
+      "link_values": 0.005498667014762759,
+      "generate_sql": 3.0939899160293862,
+      "_execute_with_repair": 0.2451279159868136,
+      "synthesize": 1.203708584071137
+    },
+    "state": "answered",
+    "answer": "O valor total faturado pelas AIHs com alta em abril de 2021 foi de **R$ 3.156.243.536,03**. Valores financeiros nominais.",
+    "sql": "SELECT ROUND(SUM(VAL_TOT), 2) AS valor_total_reais\nFROM internacao\nWHERE year(DT_SAIDA) = 2021\n  AND month(DT_SAIDA) = 4",
+    "rows": [
+      [
+        3156243536.03
+      ]
+    ],
+    "columns": [
+      "valor_total_reais"
+    ],
+    "sql_seconds": 0.24347787501756102,
+    "attempts": 1,
+    "errors": [],
+    "executed": true,
+    "kind": "answered",
+    "latency": 4.548407291062176,
+    "calls": [
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 12325,
+          "completion_tokens": 197,
+          "total_tokens": 12522,
+          "prompt_tokens_details": {
+            "cached_tokens": 12322,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 48,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 449,
+          "completion_tokens": 41,
+          "total_tokens": 490,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "NI11",
+    "stages": {
+      "link_values": 0.005217166966758668,
+      "generate_sql": 3.062456708983518,
+      "_execute_with_repair": 0.1296589580597356,
+      "synthesize": 1.9778493749909103
+    },
+    "state": "answered",
+    "answer": "Nenhuma AIH com alta em 2019 registrou uso de UTI e valor de UTI igual a zero na mesma internação: foram 0 casos.",
+    "sql": "SELECT COUNT(*) AS aihs\nFROM internacao\nWHERE year(DT_SAIDA) = 2019\n  AND MARCA_UTI > 0\n  AND VAL_UTI = 0",
+    "rows": [
+      [
+        0
+      ]
+    ],
+    "columns": [
+      "aihs"
+    ],
+    "sql_seconds": 0.1178955000359565,
+    "attempts": 1,
+    "errors": [],
+    "executed": true,
+    "kind": "answered",
+    "latency": 5.175225040991791,
+    "calls": [
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 12330,
+          "completion_tokens": 231,
+          "total_tokens": 12561,
+          "prompt_tokens_details": {
+            "cached_tokens": 12327,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 75,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 444,
+          "completion_tokens": 37,
+          "total_tokens": 481,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "NI12",
+    "stages": {
+      "link_values": 0.005107249948196113,
+      "generate_sql": 3.2169978749006987,
+      "_execute_with_repair": 0.45807329192757607,
+      "synthesize": 1.5169338749255985
+    },
+    "state": "answered",
+    "answer": "Os serviços profissionais corresponderam a **22,05%** do valor total faturado nas AIHs eletivas encerradas em 2023.",
+    "sql": "SELECT\n  100.0 * SUM(VAL_SP) / NULLIF(SUM(VAL_TOT), 0) AS percentual_servicos_profissionais\nFROM internacao\nWHERE CAR_INT = 1\n  AND year(DT_SAIDA) = 2023",
+    "rows": [
+      [
+        22.050384292646353
+      ]
+    ],
+    "columns": [
+      "percentual_servicos_profissionais"
+    ],
+    "sql_seconds": 0.4556438340805471,
+    "attempts": 1,
+    "errors": [],
+    "executed": true,
+    "kind": "answered",
+    "latency": 5.197177291964181,
+    "calls": [
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 12691,
+          "completion_tokens": 237,
+          "total_tokens": 12928,
+          "prompt_tokens_details": {
+            "cached_tokens": 12688,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 61,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 476,
+          "completion_tokens": 33,
+          "total_tokens": 509,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "NI13",
+    "stages": {
+      "link_values": 0.006013875012286007,
+      "generate_sql": 2.905838542035781,
+      "_execute_with_repair": 0.13274625001940876,
+      "synthesize": 1.7564715829212219
+    },
+    "state": "answered",
+    "answer": "Foram 106.205 internações de residentes de Manaus com início em 2011, independentemente do local de atendimento. «Começaram em 2011» foi interpretado como data de internação em 2011; o município considerado é o de residência.",
+    "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao\nWHERE MUNIC_RES = 130260\n  AND year(DT_INTER) = 2011",
+    "rows": [
+      [
+        106205
+      ]
+    ],
+    "columns": [
+      "internacoes"
+    ],
+    "sql_seconds": 0.12409008399117738,
+    "attempts": 1,
+    "errors": [],
+    "executed": true,
+    "kind": "answered",
+    "latency": 4.80112416704651,
+    "calls": [
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 12752,
+          "completion_tokens": 220,
+          "total_tokens": 12972,
+          "prompt_tokens_details": {
+            "cached_tokens": 12749,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 50,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 470,
+          "completion_tokens": 60,
+          "total_tokens": 530,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "NI14",
+    "stages": {
+      "link_values": 0.004410540917888284,
+      "generate_sql": 4.676676291041076,
+      "_execute_with_repair": 0.23553791688755155,
+      "synthesize": 1.5848304580431432
+    },
+    "state": "answered",
+    "answer": "Em 2017, ocorreram **60.314 altas** em hospitais de Curitiba entre pacientes que residiam em outro município. O recorte geográfico é pelo local de atendimento.",
+    "sql": "SELECT COUNT(*) AS altas\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE year(i.DT_SAIDA) = 2017\n  AND m.CO_MUNICIPIO_6D = 410690\n  AND i.MUNIC_RES <> h.MUNIC_MOV",
+    "rows": [
+      [
+        60314
+      ]
+    ],
+    "columns": [
+      "altas"
+    ],
+    "sql_seconds": 0.2310787090100348,
+    "attempts": 1,
+    "errors": [],
+    "executed": true,
+    "kind": "answered",
+    "latency": 6.50156624999363,
+    "calls": [
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 12723,
+          "completion_tokens": 275,
+          "total_tokens": 12998,
+          "prompt_tokens_details": {
+            "cached_tokens": 12720,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 92,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 475,
+          "completion_tokens": 40,
+          "total_tokens": 515,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "NI15",
+    "stages": {
+      "link_values": 0.004718832904472947,
+      "generate_sql": 7.198188000009395,
+      "_execute_with_repair": 0.16759508301038295,
+      "synthesize": 1.6200410419842228
+    },
+    "state": "answered",
+    "answer": "Os três municípios de residência de Pernambuco com mais internações iniciadas em 2022 foram: Recife, com 108.805; Jaboatão dos Guararapes, com 42.335; e Olinda, com 27.514. A contagem considera como início da internação o ano da data de entrada.",
+    "sql": "SELECT i.MUNIC_RES AS codigo_municipal,\n       m.NO_MUNICIPIO AS municipio,\n       COUNT(*) AS internacoes\nFROM internacao i\nJOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D\nWHERE m.SG_UF = 'PE'\n  AND year(i.DT_INTER) = 2022\nGROUP BY i.MUNIC_RES, m.NO_MUNICIPIO\nORDER BY internacoes DESC, codigo_municipal ASC\nLIMIT 3",
+    "rows": [
+      [
+        261160,
+        "Recife",
+        108805
+      ],
+      [
+        260790,
+        "Jaboatão dos Guararapes",
+        42335
+      ],
+      [
+        260960,
+        "Olinda",
+        27514
+      ]
+    ],
+    "columns": [
+      "codigo_municipal",
+      "municipio",
+      "internacoes"
+    ],
+    "sql_seconds": 0.16428141703363508,
+    "attempts": 1,
+    "errors": [],
+    "executed": true,
+    "kind": "answered",
+    "latency": 8.99059508391656,
+    "calls": [
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 12442,
+          "completion_tokens": 306,
+          "total_tokens": 12748,
+          "prompt_tokens_details": {
+            "cached_tokens": 12439,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 611,
+          "completion_tokens": 71,
+          "total_tokens": 682,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "NI16",
+    "stages": {
+      "link_values": 0.004545667092315853,
+      "generate_sql": 8.589339917059988,
+      "_execute_with_repair": 0.19372562505304813,
+      "synthesize": 2.2287230420624837
+    },
+    "state": "answered",
+    "answer": "12,14% das altas de 2020 de residentes de Goiás foram atendidas em hospitais do Distrito Federal. O recorte considera o local de residência do paciente e inclui todas as regiões administrativas do DF como local de atendimento.",
+    "sql": "SELECT ROUND(\n         100.0 * COUNT(*) FILTER (WHERE h.MUNIC_MOV BETWEEN 530000 AND 539999)\n         / NULLIF(COUNT(*), 0),\n         2\n       ) AS percentual_atendido_no_df\nFROM internacao i\nJOIN municipios residencia ON i.MUNIC_RES = residencia.CO_MUNICIPIO_6D\nJOIN hospital h ON i.CNES = h.CNES\nWHERE residencia.SG_UF = 'GO'\n  AND year(i.DT_SAIDA) = 2020",
+    "rows": [
+      [
+        12.14
+      ]
+    ],
+    "columns": [
+      "percentual_atendido_no_df"
+    ],
+    "sql_seconds": 0.1908232090063393,
+    "attempts": 1,
+    "errors": [],
+    "executed": true,
+    "kind": "answered",
+    "latency": 11.01639087498188,
+    "calls": [
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 12438,
+          "completion_tokens": 438,
+          "total_tokens": 12876,
+          "prompt_tokens_details": {
+            "cached_tokens": 12435,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 152,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 586,
+          "completion_tokens": 49,
+          "total_tokens": 635,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "NI17",
+    "stages": {
+      "link_values": 0.007119042100384831,
+      "generate_sql": 4.249991874909028,
+      "_execute_with_repair": 0.33642429194878787,
+      "synthesize": 1.1558236670680344
+    },
+    "state": "answered",
+    "answer": "Foram 268.385 internações em todo o Brasil que terminaram em 2017 com diagnóstico principal exatamente J189.",
+    "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao\nWHERE year(DT_SAIDA) = 2017\n  AND DIAG_PRINC = 'J189'",
+    "rows": [
+      [
+        268385
+      ]
+    ],
+    "columns": [
+      "internacoes"
+    ],
+    "sql_seconds": 0.3281285420525819,
+    "attempts": 1,
+    "errors": [],
+    "executed": true,
+    "kind": "answered",
+    "latency": 5.749394792015664,
+    "calls": [
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 12480,
+          "completion_tokens": 190,
+          "total_tokens": 12670,
+          "prompt_tokens_details": {
+            "cached_tokens": 12477,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 23,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 425,
+          "completion_tokens": 29,
+          "total_tokens": 454,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "NI18",
+    "stages": {
+      "link_values": 0.005726666888222098,
+      "generate_sql": 5.245692374999635,
+      "_execute_with_repair": 0.29099837492685765,
+      "synthesize": 2.564246332971379
+    },
+    "state": "answered",
+    "answer": "A permanência média foi de **3,60 dias** nas internações iniciadas em 2015 com diagnóstico principal começando por K35. O cálculo considera como início a data de entrada e inclui todos os códigos com esse prefixo.",
+    "sql": "SELECT AVG(DIAS_PERM) AS permanencia_media_dias\nFROM internacao\nWHERE year(DT_INTER) = 2015\n  AND DIAG_PRINC LIKE 'K35%'",
+    "rows": [
+      [
+        3.6018108512387688
+      ]
+    ],
+    "columns": [
+      "permanencia_media_dias"
+    ],
+    "sql_seconds": 0.2899177079088986,
+    "attempts": 1,
+    "errors": [],
+    "executed": true,
+    "kind": "answered",
+    "latency": 8.106712125008926,
+    "calls": [
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 12707,
+          "completion_tokens": 276,
+          "total_tokens": 12983,
+          "prompt_tokens_details": {
+            "cached_tokens": 12704,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 48,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 497,
+          "completion_tokens": 52,
+          "total_tokens": 549,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "NI19",
+    "stages": {
+      "link_values": 0.0034472079714760184,
+      "generate_sql": 2.8220468750223517,
+      "_execute_with_repair": 0.5926320420112461,
+      "synthesize": 1.9451614160789177
+    },
+    "state": "answered",
+    "answer": "Foram 1.633.079 AIHs encerradas em 2013 com diagnóstico secundário preenchido e diferente do diagnóstico principal, desconsiderando vazios e o marcador “0000”.",
+    "sql": "SELECT COUNT(*) AS total_aih\nFROM internacao\nWHERE year(DT_SAIDA) = 2013\n  AND DIAG_SECUN NOT IN ('', '0000')\n  AND DIAG_SECUN <> DIAG_PRINC",
+    "rows": [
+      [
+        1633079
+      ]
+    ],
+    "columns": [
+      "total_aih"
+    ],
+    "sql_seconds": 0.5911624169675633,
+    "attempts": 1,
+    "errors": [],
+    "executed": true,
+    "kind": "answered",
+    "latency": 5.3633392920019105,
+    "calls": [
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 12784,
+          "completion_tokens": 212,
+          "total_tokens": 12996,
+          "prompt_tokens_details": {
+            "cached_tokens": 12781,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 45,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 466,
+          "completion_tokens": 43,
+          "total_tokens": 509,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "NI20",
+    "stages": {
+      "link_values": 0.005209583090618253,
+      "generate_sql": 5.777601332985796,
+      "_execute_with_repair": 0.32408933294937015,
+      "synthesize": 2.83391633303836
+    },
+    "state": "answered",
+    "answer": "Os quatro códigos completos mais frequentes foram: **I638** — 13.817 internações; **I639** — 2.208; **I635** — 2.044; e **I630** — 1.186. A ordenação segue a quantidade, com código como critério de desempate. Interpretei “códigos completos” como subcategorias de I63, excluindo a categoria I63 em si.",
+    "sql": "SELECT i.DIAG_PRINC AS codigo_diagnostico,\n       COUNT(*) AS quantidade\nFROM internacao i\nWHERE year(i.DT_SAIDA) = 2020\n  AND i.DIAG_PRINC LIKE 'I63%'\n  AND length(i.DIAG_PRINC) > 3\nGROUP BY i.DIAG_PRINC\nORDER BY quantidade DESC, codigo_diagnostico ASC\nLIMIT 4",
+    "rows": [
+      [
+        "I638",
+        13817
+      ],
+      [
+        "I639",
+        2208
+      ],
+      [
+        "I635",
+        2044
+      ],
+      [
+        "I630",
+        1186
+      ]
+    ],
+    "columns": [
+      "codigo_diagnostico",
+      "quantidade"
+    ],
+    "sql_seconds": 0.3228254170389846,
+    "attempts": 1,
+    "errors": [],
+    "executed": true,
+    "kind": "answered",
+    "latency": 8.940853209001943,
+    "calls": [
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 12729,
+          "completion_tokens": 507,
+          "total_tokens": 13236,
+          "prompt_tokens_details": {
+            "cached_tokens": 12726,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 273,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 573,
+          "completion_tokens": 97,
+          "total_tokens": 670,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "NI21",
+    "stages": {
+      "link_values": 0.003596666967496276,
+      "generate_sql": 3.1416981669608504,
+      "_execute_with_repair": 0.0012281249510124326,
+      "synthesize": 1.6360612499993294
+    },
+    "state": "answered",
+    "answer": "Constam 224 municípios do Piauí no cadastro, contando uma vez cada código.",
+    "sql": "SELECT COUNT(DISTINCT CO_MUNICIPIO_6D) AS municipios\nFROM municipios\nWHERE SG_UF = 'PI'",
+    "rows": [
+      [
+        224
+      ]
+    ],
+    "columns": [
+      "municipios"
+    ],
+    "sql_seconds": 0.0005101249553263187,
+    "attempts": 1,
+    "errors": [],
+    "executed": true,
+    "kind": "answered",
+    "latency": 4.782645457889885,
+    "calls": [
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 12725,
+          "completion_tokens": 180,
+          "total_tokens": 12905,
+          "prompt_tokens_details": {
+            "cached_tokens": 12722,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 53,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 417,
+          "completion_tokens": 21,
+          "total_tokens": 438,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "NI22",
+    "stages": {
+      "link_values": 0.0031881670001894236,
+      "generate_sql": 3.852163166971877,
+      "_execute_with_repair": 0.0031206660205498338,
+      "synthesize": 2.069094332982786
+    },
+    "state": "answered",
+    "answer": "175 estabelecimentos distintos de Santa Catarina possuem código de gestão 2. A contagem considera o município onde o estabelecimento está localizado e inclui estabelecimentos mesmo sem internações no período.",
+    "sql": "SELECT COUNT(DISTINCT h.CNES) AS estabelecimentos\nFROM hospital h\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE m.SG_UF = 'SC'\n  AND h.GESTAO = '2'",
+    "rows": [
+      [
+        175
+      ]
+    ],
+    "columns": [
+      "estabelecimentos"
+    ],
+    "sql_seconds": 0.0015575829893350601,
+    "attempts": 1,
+    "errors": [],
+    "executed": true,
+    "kind": "answered",
+    "latency": 5.927611624938436,
+    "calls": [
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 12778,
+          "completion_tokens": 330,
+          "total_tokens": 13108,
+          "prompt_tokens_details": {
+            "cached_tokens": 12775,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 85,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 509,
+          "completion_tokens": 39,
+          "total_tokens": 548,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "NI23",
+    "stages": {
+      "link_values": 0.0036577079445123672,
+      "generate_sql": 2.8421610000077635,
+      "_execute_with_repair": 0.0027405830333009362,
+      "synthesize": 2.24754129210487
+    },
+    "state": "answered",
+    "answer": "Há 10 regiões de saúde diferentes com nome informado no cadastro de municípios de Alagoas.",
+    "sql": "SELECT COUNT(DISTINCT NO_REGIAO_SAUDE) AS regioes_de_saude_com_nome\nFROM municipios\nWHERE SG_UF = 'AL'\n  AND NO_REGIAO_SAUDE IS NOT NULL",
+    "rows": [
+      [
+        10
+      ]
+    ],
+    "columns": [
+      "regioes_de_saude_com_nome"
+    ],
+    "sql_seconds": 0.001265041995793581,
+    "attempts": 1,
+    "errors": [],
+    "executed": true,
+    "kind": "answered",
+    "latency": 5.096138749970123,
+    "calls": [
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 12829,
+          "completion_tokens": 196,
+          "total_tokens": 13025,
+          "prompt_tokens_details": {
+            "cached_tokens": 12826,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 48,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 439,
+          "completion_tokens": 22,
+          "total_tokens": 461,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "NI24",
+    "stages": {
+      "link_values": 0.0038942500250414014,
+      "generate_sql": 4.555451624910347,
+      "_execute_with_repair": 0.0034018750302493572,
+      "synthesize": 4.430842041969299
+    },
+    "state": "answered",
+    "answer": "As cinco UFs com mais estabelecimentos são: **SP (906 CNES distintos)**, **MG (662)**, **BA (650)**, **PR (523)** e **GO (411)**. A UF foi definida pelo município do estabelecimento, ou seja, pelo local de atendimento.",
+    "sql": "SELECT COALESCE(m.SG_UF, CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 'DF' END) AS uf,\n       COUNT(DISTINCT h.CNES) AS cnes_distintos\nFROM hospital h\nLEFT JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE COALESCE(m.SG_UF, CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 'DF' END) IS NOT NULL\nGROUP BY 1\nORDER BY cnes_distintos DESC, uf\nLIMIT 5",
+    "rows": [
+      [
+        "SP",
+        906
+      ],
+      [
+        "MG",
+        662
+      ],
+      [
+        "BA",
+        650
+      ],
+      [
+        "PR",
+        523
+      ],
+      [
+        "GO",
+        411
+      ]
+    ],
+    "columns": [
+      "uf",
+      "cnes_distintos"
+    ],
+    "sql_seconds": 0.002108207903802395,
+    "attempts": 1,
+    "errors": [],
+    "executed": true,
+    "kind": "answered",
+    "latency": 8.993623332935385,
+    "calls": [
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 12680,
+          "completion_tokens": 364,
+          "total_tokens": 13044,
+          "prompt_tokens_details": {
+            "cached_tokens": 12677,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 85,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 600,
+          "completion_tokens": 63,
+          "total_tokens": 663,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "NI25",
+    "stages": {
+      "link_values": 0.0042085410095751286,
+      "generate_sql": 2.436246500001289,
+      "_execute_with_repair": 0.7912601660937071,
+      "synthesize": 2.5054694999707863
+    },
+    "state": "answered",
+    "answer": "Foram contabilizados 1.069.949 registros do procedimento 0310010039 em internações com alta em 2012, incluindo repetições na mesma AIH.",
+    "sql": "SELECT COUNT(*) AS registros_procedimento\nFROM internacao_procedimento ip\nJOIN internacao i ON i.N_AIH = ip.N_AIH\nWHERE ip.PROC_REA = '0310010039'\n  AND year(i.DT_SAIDA) = 2012",
+    "rows": [
+      [
+        1069949
+      ]
+    ],
+    "columns": [
+      "registros_procedimento"
+    ],
+    "sql_seconds": 0.7899413750274107,
+    "attempts": 1,
+    "errors": [],
+    "executed": true,
+    "kind": "answered",
+    "latency": 5.737278457963839,
+    "calls": [
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 12772,
+          "completion_tokens": 174,
+          "total_tokens": 12946,
+          "prompt_tokens_details": {
+            "cached_tokens": 12769,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 469,
+          "completion_tokens": 40,
+          "total_tokens": 509,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "NI26",
+    "stages": {
+      "link_values": 0.004729750100523233,
+      "generate_sql": 4.313257499947213,
+      "_execute_with_repair": 0.921809250023216,
+      "synthesize": 2.6885534579632804
+    },
+    "state": "answered",
+    "answer": "Foram **4.134.900 AIHs distintas** encerradas em 2011 com pelo menos um procedimento realizado cujo código começa por 04. “Encerradas” foi interpretado como alta registrada em 2011.",
+    "sql": "SELECT COUNT(*) AS aihs_distintas\nFROM internacao i\nWHERE year(i.DT_SAIDA) = 2011\n  AND EXISTS (\n    SELECT 1\n    FROM internacao_procedimento ip\n    WHERE ip.N_AIH = i.N_AIH\n      AND ip.PROC_REA LIKE '04%'\n  )",
+    "rows": [
+      [
+        4134900
+      ]
+    ],
+    "columns": [
+      "aihs_distintas"
+    ],
+    "sql_seconds": 0.9196268750820309,
+    "attempts": 1,
+    "errors": [],
+    "executed": true,
+    "kind": "answered",
+    "latency": 7.928429792053066,
+    "calls": [
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 12426,
+          "completion_tokens": 269,
+          "total_tokens": 12695,
+          "prompt_tokens_details": {
+            "cached_tokens": 12423,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 36,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 518,
+          "completion_tokens": 50,
+          "total_tokens": 568,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "NI27",
+    "stages": {
+      "link_values": 0.004526083939708769,
+      "generate_sql": 4.904984417022206,
+      "_execute_with_repair": 0.8683000419987366,
+      "synthesize": 3.073760416940786
+    },
+    "state": "answered",
+    "answer": "Foram 52.935 AIHs com entrada em 2019 que tiveram mais de uma linha de procedimento realizado, contando também linhas com códigos repetidos. O recorte considera a data de internação (DT_INTER), não a data de saída.",
+    "sql": "SELECT COUNT(*) AS aihs_com_mais_de_uma_linha_procedimento\nFROM (\n    SELECT i.N_AIH\n    FROM internacao i\n    JOIN internacao_procedimento ip ON ip.N_AIH = i.N_AIH\n    WHERE year(i.DT_INTER) = 2019\n    GROUP BY i.N_AIH\n    HAVING COUNT(*) > 1\n) AS aihs_multilinha\nLIMIT 10000",
+    "rows": [
+      [
+        52935
+      ]
+    ],
+    "columns": [
+      "aihs_com_mais_de_uma_linha_procedimento"
+    ],
+    "sql_seconds": 0.8670091249514371,
+    "attempts": 1,
+    "errors": [],
+    "executed": true,
+    "kind": "answered",
+    "latency": 8.851634375052527,
+    "calls": [
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 12784,
+          "completion_tokens": 345,
+          "total_tokens": 13129,
+          "prompt_tokens_details": {
+            "cached_tokens": 12781,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 118,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 548,
+          "completion_tokens": 54,
+          "total_tokens": 602,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "NI28",
+    "stages": {
+      "link_values": 0.008638459024950862,
+      "generate_sql": 5.729408000013791,
+      "_execute_with_repair": 0.22941637493204325,
+      "synthesize": 3.907642750069499
+    },
+    "state": "answered",
+    "answer": "Os três códigos com mais linhas foram: **0310010039 — Parto normal: 17.180**; **0411010034 — Parto cesariano: 5.705**; e **0411020013 — Curetagem pós-abortamento/puerperal: 3.321**. O local é definido pela UF do hospital (atendimento); a contagem inclui repetições do mesmo procedimento em uma AIH.",
+    "sql": "SELECT ip.PROC_REA AS codigo_procedimento,\n       COALESCE(p.NOME_PROC, pm.NOME_PROC) AS nome_procedimento,\n       COUNT(*) AS quantidade_linhas\nFROM internacao_procedimento ip\nJOIN internacao i ON i.N_AIH = ip.N_AIH\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nLEFT JOIN procedimentos p ON ip.PROC_REA = p.PROC_REA\nLEFT JOIN procedimentos_manuais pm ON ip.PROC_REA = pm.PROC_REA\nWHERE year(i.DT_SAIDA) = 2015\n  AND m.SG_UF = 'SE'\nGROUP BY ip.PROC_REA, p.NOME_PROC, pm.NOME_PROC\nORDER BY quantidade_linhas DESC, codigo_procedimento ASC\nLIMIT 3",
+    "rows": [
+      [
+        "0310010039",
+        "PARTO NORMAL",
+        17180
+      ],
+      [
+        "0411010034",
+        "PARTO CESARIANO",
+        5705
+      ],
+      [
+        "0411020013",
+        "CURETAGEM POS-ABORTAMENTO / PUERPERAL",
+        3321
+      ]
+    ],
+    "columns": [
+      "codigo_procedimento",
+      "nome_procedimento",
+      "quantidade_linhas"
+    ],
+    "sql_seconds": 0.22606291703414172,
+    "attempts": 1,
+    "errors": [],
+    "executed": true,
+    "kind": "answered",
+    "latency": 9.875173083040863,
+    "calls": [
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 12768,
+          "completion_tokens": 565,
+          "total_tokens": 13333,
+          "prompt_tokens_details": {
+            "cached_tokens": 12765,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 199,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 728,
+          "completion_tokens": 97,
+          "total_tokens": 825,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "NI29",
+    "stages": {
+      "link_values": 0.003487749956548214,
+      "generate_sql": 2.5599121670238674,
+      "_execute_with_repair": 0.004532417049631476,
+      "synthesize": 3.077594125061296
+    },
+    "state": "answered",
+    "answer": "A população registrada no indicador municipal de Campo Grande (MS) para 2018 é de 885.711 habitantes.",
+    "sql": "SELECT s.QT_POPULACAO AS populacao\nFROM socioeconomico s\nJOIN municipios m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D\nWHERE strip_accents(m.NO_MUNICIPIO) = strip_accents('Campo Grande')\n  AND m.SG_UF = 'MS'\n  AND s.NU_ANO = 2018\nLIMIT 1",
+    "rows": [
+      [
+        885711
+      ]
+    ],
+    "columns": [
+      "populacao"
+    ],
+    "sql_seconds": 0.002774749998934567,
+    "attempts": 1,
+    "errors": [],
+    "executed": true,
+    "kind": "answered",
+    "latency": 5.645616166992113,
+    "calls": [
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 12745,
+          "completion_tokens": 192,
+          "total_tokens": 12937,
+          "prompt_tokens_details": {
+            "cached_tokens": 12742,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 475,
+          "completion_tokens": 27,
+          "total_tokens": 502,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "NI30",
+    "stages": {
+      "link_values": 0.003964041941799223,
+      "generate_sql": 3.113640374969691,
+      "_execute_with_repair": 0.0061417919350788,
+      "synthesize": 2.527720959042199
+    },
+    "state": "answered",
+    "answer": "Em 2019, o Espírito Santo tinha 4.312 leitos SUS, somando os indicadores municipais.",
+    "sql": "SELECT SUM(s.QT_LEITOS_SUS) AS leitos_sus\nFROM socioeconomico s\nJOIN municipios m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D\nWHERE s.NU_ANO = 2019\n  AND m.SG_UF = 'ES'",
+    "rows": [
+      [
+        4312
+      ]
+    ],
+    "columns": [
+      "leitos_sus"
+    ],
+    "sql_seconds": 0.0040470840176567435,
+    "attempts": 1,
+    "errors": [],
+    "executed": true,
+    "kind": "answered",
+    "latency": 5.651555584045127,
+    "calls": [
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 12482,
+          "completion_tokens": 245,
+          "total_tokens": 12727,
+          "prompt_tokens_details": {
+            "cached_tokens": 12479,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 53,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 460,
+          "completion_tokens": 26,
+          "total_tokens": 486,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "NI31",
+    "stages": {
+      "link_values": 0.004443709040060639,
+      "generate_sql": 3.4657626249827445,
+      "_execute_with_repair": 0.00368570804130286,
+      "synthesize": 3.2024315840099007
+    },
+    "state": "answered",
+    "answer": "Os três municípios do Ceará com mais nascidos vivos em 2017 foram: Fortaleza, com 36.718; Caucaia, com 5.428; e Maracanaú, com 4.420. Não foi necessário aplicar o desempate por código municipal.",
+    "sql": "SELECT m.NO_MUNICIPIO AS municipio,\n       s.QT_NASCIDOS_VIVOS AS nascidos_vivos\nFROM socioeconomico s\nJOIN municipios m\n  ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D\nWHERE m.SG_UF = 'CE'\n  AND s.NU_ANO = 2017\nORDER BY s.QT_NASCIDOS_VIVOS DESC, s.CO_MUNICIPIO_6D ASC\nLIMIT 3",
+    "rows": [
+      [
+        "Fortaleza",
+        36718
+      ],
+      [
+        "Caucaia",
+        5428
+      ],
+      [
+        "Maracanaú",
+        4420
+      ]
+    ],
+    "columns": [
+      "municipio",
+      "nascidos_vivos"
+    ],
+    "sql_seconds": 0.001842375029809773,
+    "attempts": 1,
+    "errors": [],
+    "executed": true,
+    "kind": "answered",
+    "latency": 6.676383374957368,
+    "calls": [
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 12828,
+          "completion_tokens": 302,
+          "total_tokens": 13130,
+          "prompt_tokens_details": {
+            "cached_tokens": 12825,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 75,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 539,
+          "completion_tokens": 60,
+          "total_tokens": 599,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "NI32",
+    "stages": {
+      "link_values": 0.004658499965444207,
+      "generate_sql": 3.40741162491031,
+      "_execute_with_repair": 0.0031622080132365227,
+      "synthesize": 3.067132957978174
+    },
+    "state": "answered",
+    "answer": "Dois municípios da Bahia tinham população positiva e zero leitos SUS registrados no indicador de 2021. registros sem informação de leitos foram excluídos.",
+    "sql": "SELECT COUNT(DISTINCT s.CO_MUNICIPIO_6D) AS municipios\nFROM socioeconomico s\nJOIN municipios m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D\nWHERE s.NU_ANO = 2021\n  AND m.SG_UF = 'BA'\n  AND s.QT_POPULACAO > 0\n  AND s.QT_LEITOS_SUS = 0",
+    "rows": [
+      [
+        2
+      ]
+    ],
+    "columns": [
+      "municipios"
+    ],
+    "sql_seconds": 0.0017969999462366104,
+    "attempts": 1,
+    "errors": [],
+    "executed": true,
+    "kind": "answered",
+    "latency": 6.482431082986295,
+    "calls": [
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 12675,
+          "completion_tokens": 293,
+          "total_tokens": 12968,
+          "prompt_tokens_details": {
+            "cached_tokens": 12672,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 91,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      {
+        "model": "gpt-6-luna",
+        "http": 200,
+        "served_model": "gpt-6-luna",
+        "usage": {
+          "prompt_tokens": 496,
+          "completion_tokens": 35,
+          "total_tokens": 531,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+]

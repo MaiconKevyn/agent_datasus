@@ -1,0 +1,50 @@
+{
+  "id": "GT075",
+  "system": "text-to-sql-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf_residencia",
+      "internacoes_com_obito"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "MA",
+        190961
+      ],
+      [
+        "RS",
+        700133
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente os totais: 190.961 para MA e 700.133 para RS, no período solicitado. Porém, a afirmação de que os últimos meses de 2025 estão incompletos não é sustentada pelos resultados ou pelo contexto fornecido.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dois números e os rótulos MA e RS correspondem às linhas retornadas pela execução. O recorte usa óbitos, residência e altas entre 2008 e 2025. A observação de que os últimos meses de 2025 estão incompletos é respaldada pelo catálogo."
+  }
+}

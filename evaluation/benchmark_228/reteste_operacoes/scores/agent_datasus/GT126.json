@@ -1,0 +1,73 @@
+{
+  "id": "GT126",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "quantil",
+      "grupos",
+      "minimo",
+      "maximo",
+      "media"
+    ],
+    "row_count": 4,
+    "rows": [
+      [
+        1,
+        1768,
+        1,
+        1905,
+        641.5972850678733
+      ],
+      [
+        2,
+        1768,
+        1905,
+        9091,
+        4936.907239819005
+      ],
+      [
+        3,
+        1768,
+        9092,
+        30096,
+        17346.903280542985
+      ],
+      [
+        4,
+        1767,
+        30116,
+        871017,
+        96939.6570458404
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os quatro quartis, a quantidade de hospitais em cada um (rotulada como número de grupos) e os intervalos mínimo–máximo de internações. Os valores coincidem com a execução; as médias também estão corretas com arredondamento a duas casas decimais.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores e rótulos da resposta correspondem às quatro linhas retornadas pela consulta, com médias arredondadas a duas casas decimais. A consulta agrupa AIHs por CNES e aplica NTILE(4) aos hospitais; assim, “número de grupos” representa hospitais, e os mínimos e máximos informam os intervalos de volume em cada quartil. O empate no limite de 1.905 aparece em ambos os quartis conforme o resultado."
+  }
+}

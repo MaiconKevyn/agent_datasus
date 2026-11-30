@@ -1,0 +1,83 @@
+{
+  "id": "GT068",
+  "system": "health-system-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_procedimento",
+      "procedimento",
+      "internacoes"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "0310010039",
+        "PARTO NORMAL",
+        17714531
+      ],
+      [
+        "0303140151",
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        11962505
+      ],
+      [
+        "0411010034",
+        "PARTO CESARIANO",
+        11426853
+      ],
+      [
+        "0303010061",
+        "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+        4765150
+      ],
+      [
+        "0303010037",
+        "TRATAMENTO DE OUTRAS DOENCAS BACTERIANAS",
+        4592711
+      ],
+      [
+        "0415010012",
+        "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+        4393964
+      ],
+      [
+        "0303140046",
+        "TRATAMENTO DAS DOENCAS CRONICAS DAS VIAS AEREAS INFERIORES",
+        4058453
+      ],
+      [
+        "0303060212",
+        "TRATAMENTO DE INSUFICIENCIA CARDIACA",
+        4041532
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta lista os 10 procedimentos e as respectivas contagens de internações, todas coincidentes com os resultados obtidos. A contagem distinta por internação e procedimento corresponde ao pedido. O SQL retorna também um código auxiliar, mas os valores das colunas solicitadas correspondem integralmente aos esperados. A consulta não aplica recorte temporal.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez nomes e respectivos totais coincidem com as linhas da execução fornecida; os rótulos foram apresentados em português com variações de acentuação e capitalização. A consulta conta cada N_AIH uma única vez por código de procedimento. A observação de que não houve recorte temporal é compatível com a consulta sem filtro de datas."
+  }
+}

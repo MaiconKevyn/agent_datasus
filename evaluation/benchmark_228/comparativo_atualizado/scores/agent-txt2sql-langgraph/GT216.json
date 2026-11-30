@@ -1,0 +1,101 @@
+{
+  "id": "GT216",
+  "system": "agent-txt2sql-langgraph",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano_alta",
+      "total_internacoes",
+      "internacoes_com_obito",
+      "proporcao_obitos",
+      "media_movel_simples_ate_3_anos"
+    ],
+    "row_count": 16,
+    "rows": [
+      [
+        2008,
+        711836,
+        30499,
+        0.042845543074528404,
+        0.042845543074528404
+      ],
+      [
+        2009,
+        728436,
+        32664,
+        0.044841276378432694,
+        0.04384340972648055
+      ],
+      [
+        2010,
+        723492,
+        33256,
+        0.04596595401193102,
+        0.04455092448829737
+      ],
+      [
+        2011,
+        710785,
+        32850,
+        0.04621650710130349,
+        0.04567457916388907
+      ],
+      [
+        2012,
+        723182,
+        33298,
+        0.04604373449560415,
+        0.04607539853627956
+      ],
+      [
+        2013,
+        737332,
+        35296,
+        0.04786988764898309,
+        0.04671004308196358
+      ],
+      [
+        2014,
+        764379,
+        36054,
+        0.04716770083950501,
+        0.04702710766136408
+      ],
+      [
+        2015,
+        759718,
+        36480,
+        0.04801781713741151,
+        0.047685135208633204
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 16 anos solicitados e todos os valores da média móvel, arredondados a duas casas e expressos em porcentagem. Eles correspondem aos resultados da execução: por exemplo, 0,0428455 em proporção equivale a 4,28%, e 0,0635111 em 2023 equivale a 6,35%. O SQL calcula a proporção anual de óbitos e sua média móvel de até três anos; as colunas adicionais são auxiliares.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os anos e percentuais apresentados correspondem às médias móveis calculadas na execução, arredondadas para duas casas decimais. O recorte por residência no RS e ano da alta está expresso na consulta; não há afirmações factuais adicionais sem suporte."
+  }
+}

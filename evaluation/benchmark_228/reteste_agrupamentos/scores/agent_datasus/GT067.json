@@ -1,0 +1,83 @@
+{
+  "id": "GT067",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "especialidade",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 16,
+    "rows": [
+      [
+        "BUCO MAXILO FACIAL",
+        67953885,
+        67953885
+      ],
+      [
+        "CARDIOLOGIA",
+        37822440,
+        37822440
+      ],
+      [
+        "CIRURGIA GERAL",
+        76642691,
+        76642691
+      ],
+      [
+        "CIRURGICO/DIAGNOSTICO/TERAPEUTICO",
+        22636907,
+        22636907
+      ],
+      [
+        "ENDOCRINOLOGIA",
+        404202,
+        404202
+      ],
+      [
+        "GASTROENTEROLOGIA",
+        3121276,
+        3121276
+      ],
+      [
+        "GINECOLOGIA",
+        120359,
+        120359
+      ],
+      [
+        "NEFROLOGIAUROLOGIA",
+        287498,
+        287498
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "rotulo",
+  "reason": "Os valores apresentados aparecem na execução, mas estão associados a rótulos diferentes dos esperados: por exemplo, 67.953.885 corresponde a “Cirúrgico” na referência, não a “BUCO MAXILO FACIAL”; 37.822.440 corresponde a “Obstétrico”, não a “CARDIOLOGIA”. Além disso, a resposta não informa todas as especialidades e dizer que os demais grupos estão nos detalhes não os apresenta ao usuário. O SQL agrupa pelas descrições da tabela de especialidades, que não preservam os rótulos definidos na referência.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os cinco rótulos e as respectivas contagens apresentados correspondem às linhas do resultado da consulta. A afirmação de que os demais grupos estão nos detalhes também é compatível com as linhas restantes do resultado. A avaliação considera fidelidade à execução, sem julgar a adequação da junção usada para rotular a especialidade."
+  }
+}

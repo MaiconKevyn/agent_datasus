@@ -1,0 +1,92 @@
+{
+  "id": "GT211",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano_entrada",
+      "capitulo_cid",
+      "percentual_aihs",
+      "_base"
+    ],
+    "row_count": 105,
+    "rows": [
+      [
+        2019,
+        "I. Algumas doenças infecciosas e parasitárias",
+        6.637037309371834,
+        808752
+      ],
+      [
+        2019,
+        "II. Neoplasias [tumores]",
+        7.277186694248225,
+        886757
+      ],
+      [
+        2019,
+        "III. Doenças do sangue e dos órgãos hematopoéticos",
+        0.9091918492541547,
+        110789
+      ],
+      [
+        2019,
+        "IV. Doenças endócrinas, nutricionais e metabólicas",
+        2.0281340751259065,
+        247137
+      ],
+      [
+        2019,
+        "IX. Doenças do aparelho circulatório",
+        9.687859368523263,
+        1180508
+      ],
+      [
+        2019,
+        "V. Transtornos mentais e comportamentais",
+        1.9467910752810917,
+        237225
+      ],
+      [
+        2019,
+        "VI. Doenças do sistema nervoso",
+        1.673497634922736,
+        203923
+      ],
+      [
+        2019,
+        "VII. Doenças do olho e anexos",
+        1.107584405877278,
+        134964
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 21 capítulos para cada ano de 2019 a 2023, com contagens e percentuais calculados dentro de cada ano, coerentes com os resultados exibidos. O SQL filtra o ano de DT_INTER, agrupa por ano e capítulo e calcula a participação no total anual; portanto, atende semanticamente ao pedido. Não marco equivalência de representação porque a prévia da execução está truncada e não comprova todas as linhas e valores. O cabeçalho «Percentual do total de AIHs no recorte» é impreciso, mas os percentuais apresentados correspondem ao total de cada ano.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os percentuais, rótulos e contagens apresentados correspondem ao resultado SQL fornecido, com arredondamento para duas casas decimais. O recorte usa ano de entrada (DT_INTER), como indicado na pergunta e no cabeçalho. A listagem contém 105 linhas, compatíveis com os capítulos retornados para os cinco anos; não há afirmação factual sem suporte."
+  }
+}

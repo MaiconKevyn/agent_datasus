@@ -1,0 +1,92 @@
+{
+  "id": "GT210",
+  "system": "health-system-chatbot",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "capitulo_cid",
+      "codigo_procedimento",
+      "procedimento",
+      "linhas_procedimento"
+    ],
+    "row_count": 22,
+    "rows": [
+      [
+        "I. Algumas doenças infecciosas e parasitárias",
+        "0303010061",
+        "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+        4731121
+      ],
+      [
+        "II. Neoplasias [tumores]",
+        "0304100021",
+        "TRATAMENTO CLINICO DE PACIENTE ONCOLOGICO",
+        2092425
+      ],
+      [
+        "III. Doenças do sangue e dos órgãos hematopoéticos",
+        "0303020032",
+        "TRATAMENTO DE ANEMIA APLASTICA E OUTRAS ANEMIAS",
+        539512
+      ],
+      [
+        "IV. Doenças endócrinas, nutricionais e metabólicas",
+        "0303030038",
+        "TRATAMENTO DE DIABETES MELLITUS",
+        1807168
+      ],
+      [
+        "IX. Doenças do aparelho circulatório",
+        "0303060212",
+        "TRATAMENTO DE INSUFICIENCIA CARDIACA",
+        4019464
+      ],
+      [
+        "V. Transtornos mentais e comportamentais",
+        "0303170093",
+        "TRATAMENTO EM PSIQUIATRIA (POR DIA)",
+        4281276
+      ],
+      [
+        "VI. Doenças do sistema nervoso",
+        "0303040165",
+        "TRATAMENTO DE CRISES EPILETICAS NAO CONTROLADAS",
+        765412
+      ],
+      [
+        "VII. Doenças do olho e anexos",
+        "0405050372",
+        "FACOEMULSIFICACAO C/ IMPLANTE DE LENTE INTRA-OCULAR DOBRAVEL",
+        622245
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta apresenta corretamente os totais dos três maiores procedimentos e afirma, de modo compatível com os resultados exibidos, que não há empates na primeira posição. Porém, a pergunta pede o procedimento mais frequente para cada capítulo, e a resposta não informa os resultados dos outros 19 capítulos. O resultado efetivamente obtido pelo sistema contém 22 linhas; a comparação dessas linhas com o esperado mostra os mesmos capítulos, procedimentos e valores. O SQL executado, contudo, não aplica o filtro de procedimentos presentes nas tabelas de procedimentos antes de calcular as posições; assim, a coincidência dos resultados exibidos não comprova que a consulta calcula semanticamente o que foi solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os totais destacados correspondem às linhas da execução: capítulo XV, parto normal, 17.638.613; capítulo X, tratamento de pneumonias ou influenza, 11.696.513; capítulo I, tratamento de doenças infecciosas intestinais, 4.731.121. A consulta retorna uma linha por capítulo, portanto não há empate nas primeiras posições entre os capítulos apresentados. A observação de que a contagem inclui repetições é compatível com COUNT(*) sobre as linhas de internacao_procedimento; o recorte a diagnósticos com capítulo disponível também corresponde às junções da consulta. A frase «a amostra traz 22 capítulos» descreve as 22 linhas retornadas."
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "GT032",
+  "original": {
+    "id": "GT032",
+    "difficulty": "easy",
+    "question": "Quantos municípios estão no estado do RS?",
+    "query": "SELECT COUNT(*) AS municipios_rs FROM municipios WHERE \"SG_UF\" = 'RS';",
+    "tables": [
+      "municipios"
+    ],
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": true,
+    "columns": [
+      "municipios_rs"
+    ],
+    "rows": [
+      [
+        497
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.0009068750077858567
+  },
+  "candidate": {
+    "question": "Quantos municípios estão no estado do RS?",
+    "sql": "SELECT COUNT(*) AS municipios_rs FROM municipios WHERE \"SG_UF\" = 'RS'",
+    "category": "filtro",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Quantos municípios estão no estado do RS?",
+    "reason": "A consulta conta as linhas da dimensão municipios filtradas pela sigla do Rio Grande do Sul. O catálogo confirma que a dimensão contém municípios brasileiros e que SG_UF armazena a sigla da UF; a execução retorna 497."
+  },
+  "status": "Valid",
+  "question": "Quantos municípios estão no estado do RS?",
+  "sql": "SELECT COUNT(*) AS municipios_rs FROM municipios WHERE \"SG_UF\" = 'RS'",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "municipios_rs"
+    ],
+    "rows": [
+      [
+        497
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.00025949999690055847
+  },
+  "difficulty": "easy",
+  "category": "filtro"
+}

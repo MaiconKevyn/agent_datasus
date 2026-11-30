@@ -1,0 +1,47 @@
+{
+  "id": "NB13",
+  "system": "text-to-sql-chatbot",
+  "category": "Financeiro",
+  "difficulty": "fácil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "maior_valor_servicos_hospitalares"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        225424.65999999997
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 225424.65999999997,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta informa o máximo de VAL_SH para AIHs com DT_SAIDA em junho de 2018: R$ 225.424,66. Esse valor corresponde ao resultado da execução (225424.65999999997), e o filtro por ano e mês representa o período solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O valor informado corresponde ao MAX(VAL_SH) retornado pela consulta para altas em junho de 2018 (225424.65999999997, arredondado para R$ 225.424,66). O uso de DT_SAIDA para definir o mês de alta e a interpretação de VAL_SH como valor de serviços hospitalares em reais nominais são sustentados pelo catálogo."
+  }
+}

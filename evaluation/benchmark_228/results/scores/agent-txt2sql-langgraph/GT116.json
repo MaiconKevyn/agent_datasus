@@ -1,0 +1,101 @@
+{
+  "id": "GT116",
+  "system": "agent-txt2sql-langgraph",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_diagnostico",
+      "diagnostico_principal",
+      "internacoes_2008_2012",
+      "internacoes_2019_2023",
+      "crescimento_absoluto"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "O820",
+        "Parto p/cesariana eletiva",
+        173224,
+        560920,
+        387696
+      ],
+      [
+        "I219",
+        "Infarto agudo do miocardio NE",
+        233888,
+        528527,
+        294639
+      ],
+      [
+        "I64",
+        "Acid vasc cerebr NE como hemorrag isquemico",
+        570769,
+        862461,
+        291692
+      ],
+      [
+        "A419",
+        "Septicemia NE",
+        216587,
+        503673,
+        287086
+      ],
+      [
+        "A499",
+        "Infecc bacter NE",
+        120224,
+        400736,
+        280512
+      ],
+      [
+        "N390",
+        "Infecc do trato urinario de localiz NE",
+        586235,
+        851831,
+        265596
+      ],
+      [
+        "J159",
+        "Pneumonia bacter NE",
+        205867,
+        426065,
+        220198
+      ],
+      [
+        "S525",
+        "Frat da extremidade distal do radio",
+        158652,
+        363046,
+        204394
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": true,
+  "cause": "juncao",
+  "reason": "A resposta apresenta os 10 diagnósticos e os valores de ambos os períodos e do crescimento, coincidentes com os resultados esperados. Os códigos adicionais também aparecem na execução. O SQL, porém, associa os diagnósticos apenas à tabela cid, enquanto a referência inclui também cid_manuais; assim, pode deixar de considerar diagnósticos registrados somente nessa segunda tabela. Apesar disso, as linhas exibidas coincidem com as entidades e os valores esperados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez códigos, rótulos e valores apresentados correspondem às linhas retornadas pela consulta. As diferenças entre os períodos estão corretamente calculadas por subtração e a ordenação é decrescente. A consulta usa DT_INTER, como pede a pergunta sobre internações iniciadas, e aplica o filtro de mais de 1.000 internações no primeiro período. A amostra de replay exibe apenas oito linhas, mas o resultado nativo contém dez e sustenta as duas linhas restantes."
+  }
+}

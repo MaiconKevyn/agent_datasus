@@ -1,0 +1,49 @@
+{
+  "id": "GT022",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "hospitais",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        6019,
+        9130741
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 6019,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 6.019 hospitais distintos com pelo menos uma morte, correspondendo ao resultado obtido (6.019) e ao esperado. O contexto também esclarece que a unidade considerada é a AIH e que morte na AIH equivale a true.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O SQL conta os CNES distintos entre AIHs com MORTE = true, e a execução retorna 6.019. O rótulo “hospitais” corresponde à coluna CNES; o recorte é a base disponível, de 2008 a 2025."
+  }
+}

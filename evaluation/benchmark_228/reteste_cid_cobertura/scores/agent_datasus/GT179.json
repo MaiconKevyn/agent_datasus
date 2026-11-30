@@ -1,0 +1,74 @@
+{
+  "id": "GT179",
+  "system": "agent_datasus",
+  "category": "taxa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "raca",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 5,
+    "rows": [
+      [
+        "Amarela",
+        4.299999664199528,
+        2680163,
+        2680163
+      ],
+      [
+        "Branca",
+        4.937022998030736,
+        70083044,
+        70083044
+      ],
+      [
+        "Indígena",
+        2.057139554334596,
+        588244,
+        588244
+      ],
+      [
+        "Parda",
+        3.7037222228516473,
+        81997213,
+        81997213
+      ],
+      [
+        "Preta",
+        5.20383538017073,
+        7966355,
+        7966355
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa as cinco raças/cores e suas taxas, todas compatíveis com os resultados esperados quando arredondadas a duas casas decimais: Amarela 4,30%, Branca 4,94%, Indígena 2,06%, Parda 3,70% e Preta 5,20%. O SQL calcula a proporção de óbitos entre AIHs com desfecho informado; seus valores sem arredondamento correspondem aos valores apresentados na resposta após arredondamento.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Todos os rótulos e percentuais apresentados correspondem às linhas retornadas pela execução, arredondados para duas casas decimais. A execução também mostra que, em cada grupo exibido, o número de AIHs com desfecho válido coincide com a base do grupo. A categoria «Sem informação» não foi incluída pelo filtro, e a resposta não afirma que seja abrangente."
+  }
+}

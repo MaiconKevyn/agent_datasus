@@ -1,0 +1,48 @@
+{
+  "state": "respondido",
+  "answer": "UFs distintas no cadastro municipal: 27.",
+  "context": [
+    "Unidade de análise: registros do cadastro de municípios."
+  ],
+  "sql": "SELECT count(distinct d.SG_UF) AS ufs_distintas, count(*) AS _base\nFROM municipios d\nLIMIT 51",
+  "params": [],
+  "rows": [
+    [
+      27
+    ]
+  ],
+  "columns": [
+    "ufs_distintas"
+  ],
+  "sql_seconds": 0.00138,
+  "executed": true,
+  "kind": "answered",
+  "latency": 1.8881130830268376,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 4461,
+        "input_tokens_details": {
+          "cache_write_tokens": 32,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 32
+          },
+          "cached_tokens": 4426
+        },
+        "output_tokens": 84,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 4545
+      }
+    }
+  ],
+  "wall_seconds": 3.3055215000058524,
+  "system": "agent_datasus",
+  "id": "GT103",
+  "question": "Quantas unidades da Federação (UF) distintas estão representadas na dimensão de municípios?"
+}

@@ -1,0 +1,57 @@
+{
+  "id": "GT004",
+  "original": {
+    "id": "GT004",
+    "difficulty": "easy",
+    "question": "Quantos códigos CID-10 estão disponíveis?",
+    "query": "SELECT COUNT(*) AS total_cids FROM cid;",
+    "tables": [
+      "cid"
+    ],
+    "notes": "Reference table only - 14.2k codes. Table was renamed from cid10 to cid",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": true,
+    "columns": [
+      "total_cids"
+    ],
+    "rows": [
+      [
+        14253
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.0005048750317655504
+  },
+  "candidate": {
+    "question": "Quantos códigos CID-10 estão disponíveis?",
+    "sql": "SELECT COUNT(*) AS total_cids FROM cid",
+    "category": "agregacao_simples",
+    "prior_reason": "'Disponíveis' aceita incluir cid_manuais."
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Quantos códigos CID-10 estão disponíveis?",
+    "reason": "A consulta conta os 14.253 códigos presentes na dimensão `cid`, que é o construto da consulta original. `cid_manuais` é uma tabela complementar para códigos ausentes da dimensão, não um motivo para alterar a contagem solicitada."
+  },
+  "status": "Valid",
+  "question": "Quantos códigos CID-10 estão disponíveis?",
+  "sql": "SELECT COUNT(*) AS total_cids FROM cid",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "total_cids"
+    ],
+    "rows": [
+      [
+        14253
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.0012469589710235596
+  },
+  "difficulty": "easy",
+  "category": "agregacao_simples"
+}

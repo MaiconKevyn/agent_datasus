@@ -1,0 +1,49 @@
+{
+  "id": "GT155",
+  "system": "agent_datasus",
+  "category": "temporal",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        52237009,
+        52237009
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 52237009,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 52.237.009 internações no primeiro trimestre, igual ao resultado esperado. O SQL conta registros de internação cuja data de entrada está no trimestre 1; a coluna auxiliar duplicada não altera o valor solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O resultado da execução conta 52.237.009 linhas de internacao com DT_INTER no primeiro trimestre (quarter = 1). O texto relata esse total como AIHs, unidade sustentada pelo contexto e pelo catálogo."
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "pergunta": "Para as AIHs com alta em 10 de fevereiro de 2020, quais os dois prefixos de dois dígitos de procedimento com mais linhas vinculadas? Informe prefixo e número de linhas; desempate pelo prefixo crescente.",
+  "segundos": 3.935983333038166,
+  "estado": "respondido",
+  "resposta": "Os dois prefixos com mais linhas vinculadas são **03**, com **19.230 linhas**, e **04**, com **10.642 linhas**.",
+  "turno": "b06b51df4d42402fa35e35f339cbdb53",
+  "contexto": [],
+  "consulta": {
+    "linhas": [
+      [
+        "03",
+        19230
+      ],
+      [
+        "04",
+        10642
+      ]
+    ],
+    "colunas": [
+      "prefixo",
+      "numero_de_linhas"
+    ],
+    "rotulos": [
+      "prefixo",
+      "numero_de_linhas"
+    ],
+    "sql": "SELECT LEFT(ip.PROC_REA, 2) AS prefixo,\n       COUNT(*) AS numero_de_linhas\nFROM internacao i\nJOIN internacao_procedimento ip ON ip.N_AIH = i.N_AIH\nWHERE i.DT_SAIDA = DATE '2020-02-10'\nGROUP BY LEFT(ip.PROC_REA, 2)\nORDER BY numero_de_linhas DESC, prefixo ASC\nLIMIT 2;",
+    "parametros": [],
+    "truncado": false
+  },
+  "opcoes": [],
+  "metricas": {
+    "modelo_ms": 3556.22,
+    "chamadas": 2,
+    "sql_ms": 376.64,
+    "total_ms": 3933.15,
+    "app_ms": 0.3
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "id": "GT115",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "especialidade",
+      "hospital",
+      "cnes",
+      "valor_total",
+      "_base",
+      "_validos_valor_total"
+    ],
+    "row_count": 15,
+    "rows": [
+      [
+        "Cirúrgico",
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        "2078015",
+        1830467859.02,
+        402874,
+        402874
+      ],
+      [
+        "Clínico",
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        "2078015",
+        1186730005.36,
+        347061,
+        347061
+      ],
+      [
+        "Crônicos",
+        "CASAS ANDRE LUIZ GUARULHOS",
+        "2082276",
+        262814507.23,
+        1177,
+        1177
+      ],
+      [
+        "Leito dia / AIDS",
+        "HOSPITAL NOSSA SENHORA DA CONCEICAO",
+        "2237571",
+        3184775.2,
+        5771,
+        5771
+      ],
+      [
+        "Leito dia / cirúrgico",
+        "HOSPITAL DAS CLINICAS FAEPA RIBEIRAO PRETO",
+        "2082187",
+        44320505.68,
+        58031,
+        58031
+      ],
+      [
+        "Leito dia / geriatria",
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        "2078015",
+        537190.79,
+        8437,
+        8437
+      ],
+      [
+        "Leito dia / intercorrência pós-transplante",
+        "HOSPITAL AMARAL CARVALHO JAU",
+        "2083086",
+        23122426.22,
+        26558,
+        26558
+      ],
+      [
+        "Leito dia / saúde mental",
+        "CLINICA DR HELIO ROTENBERG",
+        "0016292",
+        21371721.24,
+        32916,
+        32916
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "outro",
+  "reason": "A resposta informa corretamente os vencedores e valores das especialidades apresentadas, e o resultado da execução confirma os 15 hospitais listados, inclusive ABEMP (CNES 2372150), com receita de R$ 0,00 e 717 internações. Porém, para «Saúde mental (longa permanência)», há vários hospitais empatados na maior receita, todos com R$ 0,00; a referência retorna esses empates, mas a resposta apresenta apenas um. O SQL usa ROW_NUMBER e seleciona um único hospital por especialidade, em vez de retornar todos os vencedores empatados. Assim, a resposta omite resultados solicitados e o SQL não é semanticamente equivalente à referência nesse caso.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os hospitais, códigos CNES, rótulos de especialidade e valores apresentados correspondem às linhas retornadas pela execução. A consulta soma VAL_TOT por hospital e especialidade, exige pelo menos 501 AIHs e seleciona o maior total em cada especialidade. O catálogo confirma que VAL_TOT é o valor total nominal da AIH, em reais."
+  }
+}

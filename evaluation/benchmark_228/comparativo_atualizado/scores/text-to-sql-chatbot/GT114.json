@@ -1,0 +1,83 @@
+{
+  "id": "GT114",
+  "system": "text-to-sql-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "metodo_contraceptivo",
+      "internacoes",
+      "percentual"
+    ],
+    "row_count": 13,
+    "rows": [
+      [
+        "Sem informação",
+        37020978,
+        97.88
+      ],
+      [
+        "Preservativo",
+        351270,
+        0.93
+      ],
+      [
+        "Hormônio oral",
+        316376,
+        0.84
+      ],
+      [
+        "Coito interrompido",
+        37108,
+        0.1
+      ],
+      [
+        "LAM",
+        29925,
+        0.08
+      ],
+      [
+        "DIU",
+        24195,
+        0.06
+      ],
+      [
+        "Hormônio injetável",
+        22155,
+        0.06
+      ],
+      [
+        "Diafragma",
+        6754,
+        0.02
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente que 37.020.978 internações (97,88%) estão sem informação e apresenta os totais de preservativo (351.270) e hormônio oral (316.376). Porém, não discrimina os demais métodos e respectivos totais, como solicitado na distribuição completa. O SQL calcula os mesmos grupos e contagens da referência; os percentuais são colunas auxiliares.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os números e percentuais citados correspondem às linhas retornadas pela consulta, que calcula a distribuição entre todas as internações com ESPEC = 2. O catálogo identifica ESPEC = 2 como obstétrico. A ressalva de que “Sem informação” agrupa valores ausentes ou sem correspondência também descreve corretamente a lógica da consulta."
+  }
+}

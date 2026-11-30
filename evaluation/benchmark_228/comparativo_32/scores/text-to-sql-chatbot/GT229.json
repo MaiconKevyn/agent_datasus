@@ -1,0 +1,83 @@
+{
+  "id": "GT229",
+  "system": "text-to-sql-chatbot",
+  "category": "hospital",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf_residencia",
+      "uf_hospital",
+      "internacoes"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "GO",
+        "DF",
+        687190
+      ],
+      [
+        "MA",
+        "PI",
+        152276
+      ],
+      [
+        "MG",
+        "SP",
+        141547
+      ],
+      [
+        "BA",
+        "PE",
+        128697
+      ],
+      [
+        "PE",
+        "BA",
+        78724
+      ],
+      [
+        "SC",
+        "PR",
+        58944
+      ],
+      [
+        "BA",
+        "SE",
+        52131
+      ],
+      [
+        "PB",
+        "PE",
+        48319
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta identifica corretamente os quatro primeiros pares e seus volumes. Também informa corretamente que os outros seis têm volumes entre 38.936 e 78.724, mas não apresenta quais são esses pares, como solicitado. A consulta retorna os mesmos dez pares e valores do resultado esperado e filtra as altas de 2008 a 2025.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os quatro maiores pares e suas contagens conferem com os resultados da execução. Os outros seis pares estão corretamente resumidos como tendo entre 38.936 e 78.724 internações, conforme a amostra de resultados. A descrição das UFs de residência e do hospital é compatível com as colunas usadas, e o recorte por altas de 2008 a 2025 e a ressalva de que 2025 está incompleto são sustentados pelo catálogo."
+  }
+}

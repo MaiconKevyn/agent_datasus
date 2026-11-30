@@ -1,0 +1,48 @@
+{
+  "state": "respondido",
+  "answer": "Total no cadastro de níveis de instrução: 4.",
+  "context": [
+    "Unidade de análise: registros do cadastro de níveis de instrução."
+  ],
+  "sql": "SELECT count(*) AS cadastrados, count(*) AS _base\nFROM instrucao d\nLIMIT 30001",
+  "params": [],
+  "rows": [
+    [
+      4
+    ]
+  ],
+  "columns": [
+    "cadastrados"
+  ],
+  "sql_seconds": 0.00099,
+  "executed": true,
+  "kind": "answered",
+  "latency": 1.9164560830104165,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5625,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5622
+        },
+        "output_tokens": 94,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 5719
+      }
+    }
+  ],
+  "wall_seconds": 3.1731529160169885,
+  "system": "agent_datasus",
+  "id": "GT097",
+  "question": "Quantos níveis de instrução estão cadastrados?"
+}

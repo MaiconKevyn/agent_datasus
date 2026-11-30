@@ -1,0 +1,52 @@
+{
+  "state": "respondido",
+  "answer": "AIHs com óbito: 307.112.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Idade registrada em anos completos no SIHRD9 = 0"
+  ],
+  "sql": "SELECT CASE WHEN count(i.MORTE) > 0 THEN count(*) FILTER (WHERE i.MORTE) END AS obitos, count(*) AS _base, count(i.MORTE) AS _validos_obitos\nFROM internacao i\nWHERE i.IDADE = ?\nLIMIT 30001",
+  "params": [
+    0
+  ],
+  "rows": [
+    [
+      307112
+    ]
+  ],
+  "columns": [
+    "obitos"
+  ],
+  "sql_seconds": 0.29494,
+  "executed": true,
+  "kind": "answered",
+  "latency": 7.406032375060022,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 6962,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 6959
+        },
+        "output_tokens": 175,
+        "output_tokens_details": {
+          "reasoning_tokens": 67
+        },
+        "total_tokens": 7137
+      }
+    }
+  ],
+  "wall_seconds": 8.826929667033255,
+  "system": "agent_datasus",
+  "id": "GT158",
+  "question": "Quantas internações de pacientes com idade zero resultaram em morte?"
+}

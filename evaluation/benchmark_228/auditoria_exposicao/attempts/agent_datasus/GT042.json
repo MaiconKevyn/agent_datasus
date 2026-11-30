@@ -1,0 +1,56 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 7.655.591.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Idade registrada em anos completos no SIHRD9 ≥ 71",
+    "Mês de entrada em qualquer ano (1–12) em 6 / 7 / 8"
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE i.IDADE >= ? AND month(i.DT_INTER) IN (?, ?, ?)\nLIMIT 30001",
+  "params": [
+    71,
+    6,
+    7,
+    8
+  ],
+  "rows": [
+    [
+      7655591
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.88328,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.132248083944432,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5648,
+        "input_tokens_details": {
+          "cache_write_tokens": 48,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 48
+          },
+          "cached_tokens": 5597
+        },
+        "output_tokens": 217,
+        "output_tokens_details": {
+          "reasoning_tokens": 87
+        },
+        "total_tokens": 5865
+      }
+    }
+  ],
+  "wall_seconds": 5.462283417000435,
+  "system": "agent_datasus",
+  "id": "GT042",
+  "question": "Quantas internações de pacientes com mais de 70 anos ocorreram no inverno (junho a agosto)? Considere a data de internação (entrada)."
+}

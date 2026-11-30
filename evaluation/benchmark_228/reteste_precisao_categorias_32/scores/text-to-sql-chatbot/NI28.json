@@ -1,0 +1,54 @@
+{
+  "id": "NI28",
+  "system": "text-to-sql-chatbot",
+  "category": "Procedimento",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_procedimento",
+      "quantidade_linhas"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        "0310010039",
+        17180
+      ],
+      [
+        "0411010034",
+        5705
+      ],
+      [
+        "0411020013",
+        3321
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa os três códigos e as respectivas quantidades corretas: 0310010039 (17.180), 0411010034 (5.705) e 0411020013 (3.321), na ordem solicitada. O desempate por código está aplicado, e a interpretação de hospitais de Sergipe como local do atendimento corresponde ao filtro por município do hospital no estado de SE.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os três códigos e suas quantidades correspondem às linhas retornadas pela execução. A interpretação de Sergipe como local do atendimento está de acordo com o filtro por município do hospital, e a contagem inclui linhas repetidas, conforme o COUNT(*) sobre registros de procedimentos."
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "id": "GT192",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "vinculo_previdenciario",
+      "aihs",
+      "percentual_aihs",
+      "_base"
+    ],
+    "row_count": 7,
+    "rows": [
+      [
+        "Aposentado",
+        487,
+        0.00022990731076686857,
+        487
+      ],
+      [
+        "Autônomo",
+        15839,
+        0.007477416622662077,
+        15839
+      ],
+      [
+        "Desempregado",
+        552,
+        0.00026059309146470527,
+        552
+      ],
+      [
+        "Empregado",
+        2017,
+        0.0009522033795005625,
+        2017
+      ],
+      [
+        "Empregador",
+        131,
+        6.184365032948621e-05,
+        131
+      ],
+      [
+        "Não segurado",
+        3142,
+        0.0014833034300400433,
+        3142
+      ],
+      [
+        null,
+        211802327,
+        99.98953473251524,
+        211802327
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "escopo",
+  "reason": "A resposta apresenta corretamente os seis vínculos e suas contagens esperadas: Autônomo 15.839, Não segurado 3.142, Empregado 2.017, Desempregado 552, Aposentado 487 e Empregador 131. Porém, acrescenta “Sem informação” com 211.802.327 AIHs, que não faz parte da distribuição de vínculos informados solicitada na referência, que usa junção interna e retorna seis categorias. O rótulo adicional é sustentado pelo catálogo para o código não informado, e as contagens e percentuais apresentados correspondem à execução; portanto, não há alegação inventada. O SQL usa junção à esquerda e inclui o grupo sem correspondência, alterando o escopo pedido.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os rótulos e as contagens correspondem às linhas retornadas. O grupo sem rótulo no resultado tem 211.802.327 AIHs; identificá-lo como “Sem informação” é sustentado pelo catálogo, que informa que VINCPREV é 0 (não informado) em 99,99% das internações. Os percentuais apresentados são os valores retornados arredondados para duas casas decimais."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta informa corretamente as seis categorias esperadas e suas contagens: Autônomo 15.839, Não segurado 3.142, Empregado 2.017, Desempregado 552, Aposentado 487 e Empregador 131. Porém, acrescenta 211.802.327 internações como «Sem informação», embora o resultado só mostre um valor nulo — não esse rótulo. O SQL usa LEFT JOIN e inclui essa categoria nula, ao contrário da referência, que usa JOIN interno e retorna apenas os seis vínculos descritos. As porcentagens exibidas correspondem aos valores do resultado, arredondados a duas casas.",
+    "review": {
+      "label": "Partially Correct",
+      "complete": true,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": false,
+      "sql_equivalent_representation": false,
+      "cause": "escopo",
+      "reason": "A resposta apresenta corretamente os seis vínculos e suas contagens esperadas: Autônomo 15.839, Não segurado 3.142, Empregado 2.017, Desempregado 552, Aposentado 487 e Empregador 131. Porém, acrescenta “Sem informação” com 211.802.327 AIHs, que não faz parte da distribuição de vínculos informados solicitada na referência, que usa junção interna e retorna seis categorias. O rótulo adicional é sustentado pelo catálogo para o código não informado, e as contagens e percentuais apresentados correspondem à execução; portanto, não há alegação inventada. O SQL usa junção à esquerda e inclui o grupo sem correspondência, alterando o escopo pedido."
+    }
+  }
+}

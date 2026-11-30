@@ -1,0 +1,82 @@
+[
+  {
+    "state": "refused",
+    "answer": "São necessários dados de vacinação populacional — por exemplo, registros do sistema de imunização — e uma forma de identificar residentes vacinados, inclusive quem nunca foi internado. O SIH/SUS não contém essas informações.",
+    "history_used": 0,
+    "history_turns": [],
+    "question": "Quantas pessoas que moravam no Ceará tomaram vacina contra a gripe em março de 2020, incluindo quem nunca foi internado?",
+    "seconds": 3.2080545419594273
+  },
+  {
+    "state": "answered",
+    "answer": "Internações iniciadas em março de 2020 por residentes do Ceará: 40.532. “Moradores do Ceará” foi interpretado como residentes no estado do Ceará; “começaram em março” como data de entrada (DT_INTER) em março de 2020.",
+    "history_used": 0,
+    "history_turns": [],
+    "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao i\nJOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D\nWHERE m.SG_UF = 'CE'\n  AND year(i.DT_INTER) = 2020\n  AND month(i.DT_INTER) = 3;",
+    "assumptions": [
+      "“Moradores do Ceará” foi interpretado como residentes no estado do Ceará; “começaram em março” como data de entrada (DT_INTER) em março de 2020."
+    ],
+    "result": {
+      "columns": [
+        "internacoes"
+      ],
+      "rows": [
+        [
+          40532
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.482,
+      "truncated": false
+    },
+    "question": "Mude para um dado hospitalar: quantas internações de moradores do Ceará começaram em março de 2020?",
+    "seconds": 3.733860833919607
+  },
+  {
+    "state": "answered",
+    "answer": "Internações em hospitais do Ceará, iniciadas em março de 2020: 40.501. “Ainda no Ceará” significa hospitais localizados no Ceará; não mantive o filtro de residência no Ceará da pergunta anterior.",
+    "history_used": 1,
+    "history_turns": [
+      "Mude para um dado hospitalar: quantas internações de moradores do Ceará começaram em março de 2020?"
+    ],
+    "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE m.SG_UF = 'CE'\n  AND year(i.DT_INTER) = 2020\n  AND month(i.DT_INTER) = 3;",
+    "continuity": {
+      "kind": "acompanhamento",
+      "kept": [
+        "Mês e ano de entrada: março de 2020 (DT_INTER)."
+      ],
+      "dropped": [
+        "Residência do paciente no Ceará (MUNIC_RES); substituída pelo estado do hospital de atendimento no Ceará."
+      ]
+    },
+    "assumptions": [
+      "“Ainda no Ceará” significa hospitais localizados no Ceará; não mantive o filtro de residência no Ceará da pergunta anterior."
+    ],
+    "result": {
+      "columns": [
+        "internacoes"
+      ],
+      "rows": [
+        [
+          40501
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.268,
+      "truncated": false
+    },
+    "question": "Agora conte pelo estado do hospital, ainda no Ceará e no mesmo mês de entrada.",
+    "seconds": 6.0187387090409175
+  },
+  {
+    "state": "refused",
+    "answer": "Não é possível determinar a cobertura de plano de saúde privado de cada pessoa: essa informação não existe nas tabelas disponíveis, e o conjunto anterior representa internações, não pessoas identificadas individualmente.",
+    "history_used": 2,
+    "history_turns": [
+      "Mude para um dado hospitalar: quantas internações de moradores do Ceará começaram em março de 2020?",
+      "Agora conte pelo estado do hospital, ainda no Ceará e no mesmo mês de entrada."
+    ],
+    "question": "Qual era a cobertura do plano de saúde privado de cada pessoa desse último conjunto?",
+    "seconds": 4.009311166941188
+  }
+]

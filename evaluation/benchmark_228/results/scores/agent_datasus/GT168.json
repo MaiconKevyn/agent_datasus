@@ -1,0 +1,53 @@
+{
+  "id": "GT168",
+  "system": "agent_datasus",
+  "category": "armadilha",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "Feminino",
+        123759548,
+        123759548
+      ],
+      [
+        "Masculino",
+        88064947,
+        88064947
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": false,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "agregacao",
+  "reason": "A resposta informa corretamente os números de internações por sexo: Feminino, 123.759.548; Masculino, 88.064.947. Porém, omite os percentuais do total solicitados (58,43% e 41,57%). O SQL executado também calcula apenas as contagens, não os percentuais.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os números por sexo estão sustentados pela execução e pelo catálogo. Porém, a resposta não apresenta os percentuais pedidos; isso é falta de cobertura, não alucinação. Como não há afirmação factual inventada ou contradita, faithful é false por incompletude, hallucination é false."
+  }
+}

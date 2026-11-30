@@ -1,0 +1,46 @@
+{
+  "state": "answered",
+  "answer": "Linhas do procedimento 0310010039 em internações com alta em 2012: 1.069.949.",
+  "sql": "SELECT COUNT(*) AS linhas_procedimento\nFROM internacao_procedimento ip\nJOIN internacao i ON i.N_AIH = ip.N_AIH\nWHERE ip.PROC_REA = '0310010039'\n  AND year(i.DT_SAIDA) = 2012",
+  "rows": [
+    [
+      1069949
+    ]
+  ],
+  "columns": [
+    "linhas_procedimento"
+  ],
+  "sql_seconds": 0.8034735829569399,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.4361395000014454,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 13057,
+        "completion_tokens": 214,
+        "total_tokens": 13271,
+        "prompt_tokens_details": {
+          "cached_tokens": 12574,
+          "cache_write_tokens": 480,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 4.150184916914441,
+  "system": "text-to-sql-chatbot",
+  "id": "NI25",
+  "question": "Quantos registros do procedimento 0310010039 estão ligados a internações com alta em 2012? Conte linhas de procedimento, inclusive repetições na mesma AIH."
+}

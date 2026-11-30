@@ -1,0 +1,48 @@
+{
+  "state": "sem_registros",
+  "answer": "Nenhum registro corresponde aos filtros utilizados.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Especialidade = Psiquiatria"
+  ],
+  "sql": "SELECT CASE WHEN count(i.MORTE) > 0 THEN count(*) FILTER (WHERE i.MORTE) END AS obitos, count(*) AS _base, count(i.MORTE) AS _validos_obitos\nFROM internacao i\nLEFT JOIN especialidade es ON es.ESPEC = i.ESPEC\nWHERE lower(strip_accents(es.DESCRICAO)) = lower(strip_accents(?))\nLIMIT 51",
+  "params": [
+    "Psiquiatria"
+  ],
+  "rows": [],
+  "columns": [
+    "obitos"
+  ],
+  "sql_seconds": 0.07379000000000001,
+  "executed": true,
+  "kind": "answered",
+  "latency": 1.9750952500035055,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 2359,
+        "input_tokens_details": {
+          "cache_write_tokens": 36,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 36
+          },
+          "cached_tokens": 2320
+        },
+        "output_tokens": 122,
+        "output_tokens_details": {
+          "reasoning_tokens": 43
+        },
+        "total_tokens": 2481
+      }
+    }
+  ],
+  "wall_seconds": 3.105985000031069,
+  "system": "agent_datasus",
+  "id": "GT107",
+  "question": "Quantas internações com especialidade do leito registrada como Psiquiatria resultaram em óbito?"
+}

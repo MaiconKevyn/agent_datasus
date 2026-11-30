@@ -1,0 +1,106 @@
+{
+  "id": "GT089",
+  "system": "text-to-sql-chatbot",
+  "category": "hospital",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cnes",
+      "hospital",
+      "internacoes_obstetricas",
+      "obitos_pct"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "5585422",
+        "HOSPITAL REGIONAL DO BAIXO AMAZONAS DO PA DR WALDEMAR PENNA",
+        706,
+        0.99
+      ],
+      [
+        "5599504",
+        "HOSPITAL REGIONAL DO SUDESTE DO PARA DR GERALDO VELOSO",
+        522,
+        0.96
+      ],
+      [
+        "5597501",
+        "HOSPITAL REGIONAL PUBLICO DA TRANSAMAZONICA",
+        1224,
+        0.82
+      ],
+      [
+        "2016419",
+        "UNIDADE HOSPITALAR DE CANUTAMA",
+        2464,
+        0.77
+      ],
+      [
+        "2179628",
+        "SANTA CASA DE BOM SUCESSO",
+        1120,
+        0.63
+      ],
+      [
+        "2267454",
+        "HOSPITAL MUNICIPAL AUGUSTINHO GESUALD BLANC",
+        1354,
+        0.59
+      ],
+      [
+        "2246872",
+        "HOSPITAL SANTA LUCIA CASCA",
+        683,
+        0.59
+      ],
+      [
+        "2244314",
+        "HOSPITAL GETUINAR DAVILA DO NASCIMENTO",
+        519,
+        0.58
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta identifica corretamente os três primeiros hospitais, com percentuais e volumes de internações sustentados pela execução, e informa que os outros sete ficaram entre 0,77% e 0,46%, também compatível com os resultados. Porém, a pergunta solicita os 10 hospitais, e a resposta não nomeia os sete restantes. O período de 2008 a 2025 e a ressalva sobre dados incompletos de 2025 estão respaldados pelo catálogo. O SQL calcula o percentual de óbitos entre hospitais com mais de 500 internações obstétricas e retorna os mesmos 10 hospitais; a diferença de arredondamento não altera materialmente os resultados.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os três hospitais citados, seus percentuais e volumes correspondem às linhas retornadas. A consulta define leitos obstétricos como ESPEC = 2, aplica o filtro de mais de 500 internações e ordena os hospitais pelos óbitos percentuais; as sete linhas restantes têm percentuais de 0,77% a 0,46%, conforme a execução. O período de 2008 a 2025 e o aviso de que 2025 está incompleto são respaldados pelos metadados da base."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta informa corretamente os três primeiros hospitais e seus percentuais arredondados, além de citar contagens compatíveis com o resultado. Porém, não identifica os outros sete hospitais nem apresenta seus percentuais individualmente; dizer apenas que ficaram entre 0,77% e 0,46% não cobre o pedido. A alegação de que o período disponível vai de 2008 a 2025 e de que 2025 está incompleto não é sustentada pelos dados apresentados. O SQL calcula os hospitais com mais de 500 internações obstétricas e suas taxas; a diferença de precisão no arredondamento não altera a representação dos mesmos resultados.",
+    "review": {
+      "label": "Partially Correct",
+      "complete": false,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": true,
+      "sql_equivalent_representation": true,
+      "cause": "redacao",
+      "reason": "A resposta identifica corretamente os três primeiros hospitais, com percentuais e volumes de internações sustentados pela execução, e informa que os outros sete ficaram entre 0,77% e 0,46%, também compatível com os resultados. Porém, a pergunta solicita os 10 hospitais, e a resposta não nomeia os sete restantes. O período de 2008 a 2025 e a ressalva sobre dados incompletos de 2025 estão respaldados pelo catálogo. O SQL calcula o percentual de óbitos entre hospitais com mais de 500 internações obstétricas e retorna os mesmos 10 hospitais; a diferença de arredondamento não altera materialmente os resultados."
+    }
+  }
+}

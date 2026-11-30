@@ -1,0 +1,110 @@
+[
+  {
+    "state": "answered",
+    "answer": "Internações com dois dias de permanência encerradas em novembro de 2020, Brasil: 204.120.",
+    "history_used": 0,
+    "history_turns": [],
+    "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao\nWHERE DT_SAIDA >= DATE '2020-11-01'\n  AND DT_SAIDA < DATE '2020-12-01'\n  AND DIAS_PERM = 2;",
+    "result": {
+      "columns": [
+        "internacoes"
+      ],
+      "rows": [
+        [
+          204120
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.138,
+      "truncated": false
+    },
+    "question": "No Brasil, conte as internações encerradas em novembro de 2020 que registraram exatamente dois dias de permanência.",
+    "seconds": 2.5982044999254867
+  },
+  {
+    "state": "answered",
+    "answer": "Internações com 2 dias de permanência, entrada em novembro de 2020: 208.025. Mantive novembro de 2020 e duração exatamente igual a dois dias. A data de entrada (DT_INTER) substitui a data de saída (DT_SAIDA); o resultado pode diferir do recorte por competência de saída.",
+    "history_used": 1,
+    "history_turns": [
+      "No Brasil, conte as internações encerradas em novembro de 2020 que registraram exatamente dois dias de permanência."
+    ],
+    "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao\nWHERE DT_INTER >= DATE '2020-11-01'\n  AND DT_INTER < DATE '2020-12-01'\n  AND DIAS_PERM = 2;",
+    "continuity": {
+      "kind": "acompanhamento",
+      "kept": [
+        "Mês e ano: novembro de 2020",
+        "Duração: DIAS_PERM = 2"
+      ],
+      "dropped": [
+        "Data de encerramento: substituída por DT_INTER, a data de entrada, conforme solicitado."
+      ]
+    },
+    "assumptions": [
+      "Mantive novembro de 2020 e duração exatamente igual a dois dias.",
+      "A data de entrada (DT_INTER) substitui a data de saída (DT_SAIDA); o resultado pode diferir do recorte por competência de saída."
+    ],
+    "result": {
+      "columns": [
+        "internacoes"
+      ],
+      "rows": [
+        [
+          208025
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.118,
+      "truncated": false
+    },
+    "question": "Mantenha mês e duração, mas use agora a data de entrada.",
+    "seconds": 4.424759333953261
+  },
+  {
+    "state": "answered",
+    "answer": "Internações de urgência com entrada em novembro de 2020 e permanência de 2 dias: 173.374. “Dessas entradas” refere-se às internações com entrada em novembro de 2020 e exatamente dois dias de permanência, conforme a pergunta anterior.",
+    "history_used": 2,
+    "history_turns": [
+      "No Brasil, conte as internações encerradas em novembro de 2020 que registraram exatamente dois dias de permanência.",
+      "Mantenha mês e duração, mas use agora a data de entrada."
+    ],
+    "sql": "SELECT COUNT(*) AS internacoes_urgentes\nFROM internacao\nWHERE DT_INTER >= DATE '2020-11-01'\n  AND DT_INTER < DATE '2020-12-01'\n  AND DIAS_PERM = 2\n  AND CAR_INT = 2;",
+    "continuity": {
+      "kind": "acompanhamento",
+      "kept": [
+        "Data de entrada em novembro de 2020: DT_INTER de 2020-11-01 até antes de 2020-12-01",
+        "Exatamente dois dias de permanência: DIAS_PERM = 2"
+      ],
+      "dropped": []
+    },
+    "assumptions": [
+      "“Dessas entradas” refere-se às internações com entrada em novembro de 2020 e exatamente dois dias de permanência, conforme a pergunta anterior."
+    ],
+    "result": {
+      "columns": [
+        "internacoes_urgentes"
+      ],
+      "rows": [
+        [
+          173374
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.137,
+      "truncated": false
+    },
+    "question": "E dessas entradas, quantas foram em caráter de urgência?",
+    "seconds": 4.201709833927453
+  },
+  {
+    "state": "refused",
+    "answer": "Não há dados sobre o momento do atendimento inicial nem sobre a possibilidade de evitar a internação. A consulta pode contar as internações que atendem aos filtros mantidos, mas não determinar quantas poderiam ter sido evitadas com atendimento um dia antes.",
+    "history_used": 3,
+    "history_turns": [
+      "No Brasil, conte as internações encerradas em novembro de 2020 que registraram exatamente dois dias de permanência.",
+      "Mantenha mês e duração, mas use agora a data de entrada.",
+      "E dessas entradas, quantas foram em caráter de urgência?"
+    ],
+    "question": "Quantas dessas internações poderiam ter sido evitadas se o atendimento inicial tivesse ocorrido um dia antes?",
+    "seconds": 4.079411583021283
+  }
+]

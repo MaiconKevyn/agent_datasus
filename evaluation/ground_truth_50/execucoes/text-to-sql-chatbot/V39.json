@@ -1,0 +1,21 @@
+{
+  "state": "answered",
+  "answer": "Municípios de MG com hospitais dos dois códigos de gestão: 15. Interpretei “abrigam” como município de localização do hospital (MUNIC_MOV), e considerei os códigos de gestão como valores cadastrais distintos, sem atribuir a eles rótulos não disponíveis.",
+  "context": [
+    "Interpretei “abrigam” como município de localização do hospital (MUNIC_MOV), e considerei os códigos de gestão como valores cadastrais distintos, sem atribuir a eles rótulos não disponíveis."
+  ],
+  "sql": "WITH municipios_com_ambas_gestao AS (\n  SELECT m.CO_MUNICIPIO_6D\n  FROM hospital h\n  JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\n  WHERE m.SG_UF = 'MG'\n  GROUP BY m.CO_MUNICIPIO_6D\n  HAVING COUNT(*) FILTER (WHERE h.GESTAO = '1') > 0\n     AND COUNT(*) FILTER (WHERE h.GESTAO = '2') > 0\n)\nSELECT COUNT(*) AS municipios\nFROM municipios_com_ambas_gestao;",
+  "rows": [
+    [
+      15
+    ]
+  ],
+  "columns": [
+    "municipios"
+  ],
+  "truncated": false,
+  "error": null,
+  "id": "V39",
+  "pergunta": "No cadastro hospitalar, quantos municípios de Minas Gerais abrigam pelo menos um hospital com código de gestão 1 e outro com código de gestão 2?",
+  "segundos": 4.190644499962218
+}

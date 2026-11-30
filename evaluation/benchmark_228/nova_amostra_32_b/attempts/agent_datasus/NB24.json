@@ -1,0 +1,137 @@
+{
+  "state": "respondido",
+  "answer": "Ano de entrada: 2020 · CID principal (código): N18 (Insuficiência renal crônica) — Percentual do total de AIHs no recorte (%): 0,57 (457 AIHs).\nAno de entrada: 2020 · CID principal (código): N180 (Doença renal em estádio final) — Percentual do total de AIHs no recorte (%): 28,30 (22.803 AIHs).\nAno de entrada: 2020 · CID principal (código): N188 (Outra insuficiência renal crônica) — Percentual do total de AIHs no recorte (%): 11,64 (9.378 AIHs).\nAno de entrada: 2020 · CID principal (código): N189 (Insuficiência renal crônica não especificada) — Percentual do total de AIHs no recorte (%): 59,50 (47.952 AIHs).\nAno de entrada: 2021 · CID principal (código): N18 (Insuficiência renal crônica) — Percentual do total de AIHs no recorte (%): 0,95 (776 AIHs).\nAno de entrada: 2021 · CID principal (código): N180 (Doença renal em estádio final) — Percentual do total de AIHs no recorte (%): 27,71 (22.592 AIHs).\nAno de entrada: 2021 · CID principal (código): N188 (Outra insuficiência renal crônica) — Percentual do total de AIHs no recorte (%): 11,52 (9.391 AIHs).\nAno de entrada: 2021 · CID principal (código): N189 (Insuficiência renal crônica não especificada) — Percentual do total de AIHs no recorte (%): 59,82 (48.773 AIHs).\nAno de entrada: 2022 · CID principal (código): N18 (Insuficiência renal crônica) — Percentual do total de AIHs no recorte (%): 1,59 (1.546 AIHs).\nAno de entrada: 2022 · CID principal (código): N180 (Doença renal em estádio final) — Percentual do total de AIHs no recorte (%): 28,00 (27.151 AIHs).\nAno de entrada: 2022 · CID principal (código): N188 (Outra insuficiência renal crônica) — Percentual do total de AIHs no recorte (%): 10,95 (10.618 AIHs).\nAno de entrada: 2022 · CID principal (código): N189 (Insuficiência renal crônica não especificada) — Percentual do total de AIHs no recorte (%): 59,45 (57.650 AIHs).",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Categoria do CID principal (uma letra e dois dígitos) = N18",
+    "Ano de entrada ≥ 2020",
+    "Ano de entrada ≤ 2022",
+    "Descrições dos diagnósticos: DATASUS CID-10 V2008."
+  ],
+  "sql": "SELECT year(i.DT_INTER) AS ano_entrada, i.DIAG_PRINC AS cid_principal, 100.0 * count(*) / nullif(sum(count(*)) over (partition by year(i.DT_INTER)), 0) AS percentual_aihs, count(*) AS _base\nFROM internacao i\nWHERE upper(left(i.DIAG_PRINC, 3)) = ? AND year(i.DT_INTER) >= ? AND year(i.DT_INTER) <= ?\nGROUP BY 1, 2\nORDER BY ano_entrada ASC NULLS LAST, cid_principal ASC NULLS LAST\nLIMIT 30001",
+  "params": [
+    "N18",
+    2020,
+    2022
+  ],
+  "rows": [
+    [
+      2020,
+      "N18",
+      0.5670678744261075
+    ],
+    [
+      2020,
+      "N180",
+      28.295073830500062
+    ],
+    [
+      2020,
+      "N188",
+      11.63667948877032
+    ],
+    [
+      2020,
+      "N189",
+      59.501178806303514
+    ],
+    [
+      2021,
+      "N18",
+      0.9517735367708384
+    ],
+    [
+      2021,
+      "N180",
+      27.709365647843793
+    ],
+    [
+      2021,
+      "N188",
+      11.51817691213266
+    ],
+    [
+      2021,
+      "N189",
+      59.82068390325271
+    ],
+    [
+      2022,
+      "N18",
+      1.5943897282524622
+    ],
+    [
+      2022,
+      "N180",
+      28.000825039962873
+    ],
+    [
+      2022,
+      "N188",
+      10.95034290723457
+    ],
+    [
+      2022,
+      "N189",
+      59.454442324550094
+    ]
+  ],
+  "columns": [
+    "ano_entrada",
+    "cid_principal",
+    "percentual_aihs"
+  ],
+  "sql_seconds": 0.80147,
+  "executed": true,
+  "kind": "answered",
+  "latency": 15.861671083024703,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8459,
+        "input_tokens_details": {
+          "cache_write_tokens": 65,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 65
+          },
+          "cached_tokens": 8391
+        },
+        "output_tokens": 453,
+        "output_tokens_details": {
+          "reasoning_tokens": 324
+        },
+        "total_tokens": 8912
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 9690,
+        "input_tokens_details": {
+          "cache_write_tokens": 1296,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 1296
+          },
+          "cached_tokens": 8391
+        },
+        "output_tokens": 572,
+        "output_tokens_details": {
+          "reasoning_tokens": 408
+        },
+        "total_tokens": 10262
+      }
+    }
+  ],
+  "wall_seconds": 17.043906500097364,
+  "system": "agent_datasus",
+  "id": "NB24",
+  "question": "Para cada ano de entrada de 2020 a 2022, qual percentual das AIHs da categoria principal N18 tinha código completo N189? Use todas as subcategorias e a própria categoria N18, quando registrada, no denominador."
+}

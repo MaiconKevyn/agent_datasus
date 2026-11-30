@@ -1,0 +1,58 @@
+{
+  "id": "NI20",
+  "system": "text-to-sql-chatbot",
+  "category": "Diagnóstico",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_diagnostico",
+      "internacoes"
+    ],
+    "row_count": 4,
+    "rows": [
+      [
+        "I638",
+        13817
+      ],
+      [
+        "I639",
+        2208
+      ],
+      [
+        "I635",
+        2044
+      ],
+      [
+        "I630",
+        1186
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa os quatro códigos e suas quantidades, em ordem decrescente de frequência, conforme o resultado: I638 — 13.817; I639 — 2.208; I635 — 2.044; I630 — 1.186. O SQL aplica o filtro de alta em 2020 e diagnóstico principal iniciado por I63, agrupa por código e desempata por código ascendente.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os quatro códigos e as respectivas quantidades correspondem exatamente às linhas retornadas pela execução SQL. A ordenação também segue a frequência decrescente; não houve empate que exigisse aplicar o desempate por código."
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "state": "respondido",
+  "answer": "Raça/cor (dicionário): Amarela — Percentual do total de AIHs no recorte (%): 1,64 (2.680.163 AIHs).\nRaça/cor (dicionário): Branca — Percentual do total de AIHs no recorte (%): 42,91 (70.083.044 AIHs).\nRaça/cor (dicionário): Indígena — Percentual do total de AIHs no recorte (%): 0,36 (588.244 AIHs).\nRaça/cor (dicionário): Parda — Percentual do total de AIHs no recorte (%): 50,21 (81.997.213 AIHs).\nRaça/cor (dicionário): Preta — Percentual do total de AIHs no recorte (%): 4,88 (7.966.355 AIHs).",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Preenchimento de raça/cor (sim/não) = true"
+  ],
+  "sql": "SELECT rc.DESCRICAO AS raca, 100.0 * count(*) / nullif(sum(count(*)) over (), 0) AS percentual_aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN raca_cor rc ON rc.RACA_COR = i.RACA_COR\nWHERE coalesce(rc.RACA_COR BETWEEN 1 AND 5, false) = ?\nGROUP BY 1\nORDER BY raca ASC NULLS LAST\nLIMIT 30001",
+  "params": [
+    true
+  ],
+  "rows": [
+    [
+      "Amarela",
+      1.6411001366628748
+    ],
+    [
+      "Branca",
+      42.912797873170504
+    ],
+    [
+      "Indígena",
+      0.36018977532005186
+    ],
+    [
+      "Parda",
+      50.208005058003884
+    ],
+    [
+      "Preta",
+      4.87790715684269
+    ]
+  ],
+  "columns": [
+    "raca",
+    "percentual_aihs"
+  ],
+  "sql_seconds": 0.29657,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.484566833009012,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5633,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5630
+        },
+        "output_tokens": 158,
+        "output_tokens_details": {
+          "reasoning_tokens": 42
+        },
+        "total_tokens": 5791
+      }
+    }
+  ],
+  "wall_seconds": 4.282187125005294,
+  "system": "agent_datasus",
+  "id": "GT178",
+  "question": "Qual a distribuição percentual das internações por raça/cor, excluindo as sem informação?"
+}

@@ -1,0 +1,83 @@
+{
+  "id": "GT061",
+  "system": "health-system-chatbot",
+  "category": "agregacao_simples",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "idade_anos",
+      "internacoes",
+      "percentual"
+    ],
+    "row_count": 130,
+    "rows": [
+      [
+        0,
+        8934410,
+        4.22
+      ],
+      [
+        1,
+        5373762,
+        2.54
+      ],
+      [
+        2,
+        2463297,
+        1.16
+      ],
+      [
+        3,
+        2028575,
+        0.96
+      ],
+      [
+        4,
+        1790000,
+        0.85
+      ],
+      [
+        5,
+        1608075,
+        0.76
+      ],
+      [
+        6,
+        1437955,
+        0.68
+      ],
+      [
+        7,
+        1300432,
+        0.61
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "truncamento",
+  "reason": "A resposta informa corretamente que a idade 0 tem 8.934.410 internações (4,22%) e descreve o aumento até 21–22 anos, com cerca de 3,9 milhões por idade (1,84%). Também ressalva que a prévia não permite determinar o pico de toda a distribuição. Porém, não apresenta a distribuição completa solicitada. O SQL agrupa por idade e calcula contagens e percentuais, mas as prévias exibidas estão truncadas e ordenadas de forma diferente; não há comprovação suficiente, pelas linhas visíveis, para afirmar equivalência integral dos resultados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A idade é registrada em anos completos, e a consulta conta linhas da tabela de internações, isto é, AIHs, não pessoas únicas. Os números de 0 anos e o pico observado aos 21–22 anos correspondem aos dados exibidos; a ressalva de que a prévia não basta para identificar o pico de toda a distribuição é adequada."
+  }
+}

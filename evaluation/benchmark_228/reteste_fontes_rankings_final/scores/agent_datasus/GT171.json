@@ -1,0 +1,74 @@
+{
+  "id": "GT171",
+  "system": "agent_datasus",
+  "category": "taxa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "complexidade",
+      "mortalidade",
+      "aihs",
+      "obitos",
+      "_base",
+      "_validos_mortalidade",
+      "_validos_obitos"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        "Alta complexidade",
+        3.6200518110794753,
+        14664431,
+        530860,
+        14664431,
+        14664431,
+        14664431
+      ],
+      [
+        "Média complexidade",
+        4.361878033994432,
+        197160052,
+        8599881,
+        197160052,
+        197160052,
+        197160052
+      ],
+      [
+        null,
+        0.0,
+        12,
+        0,
+        12,
+        12,
+        12
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta as três categorias, com totais de internações, óbitos e taxas correspondentes aos resultados: média complexidade, 197.160.052 internações, 8.599.881 óbitos e 4,36%; alta complexidade, 14.664.431, 530.860 e 3,62%; sem informação, 12, zero e 0,00%. A categoria sem informação corresponde à complexidade não classificada. Embora o SQL retorne essa categoria como NULL e use uma expressão de mortalidade diferente da referência, os dados executados mostram todos os 12 registros com MORTE informado, e os valores calculados coincidem.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os números e percentuais correspondem à execução, com arredondamento a duas casas. A coluna MORTE foi contabilizada em todas as AIHs desses grupos, como confirmam os totais de válidos iguais aos totais de internações. Os 12 casos sem rótulo correspondem ao código de complexidade 0, ausente da dimensão; «Sem informação» é uma descrição compatível. O intervalo de 2008–2025 também é respaldado pelos metadados."
+  }
+}

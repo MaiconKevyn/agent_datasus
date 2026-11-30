@@ -1,0 +1,52 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 14.336.465.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Dias de permanência = 0"
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE i.DIAS_PERM = ?\nLIMIT 51",
+  "params": [
+    0
+  ],
+  "rows": [
+    [
+      14336465
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.0681,
+  "executed": true,
+  "kind": "answered",
+  "latency": 1.99747020797804,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 4894,
+        "input_tokens_details": {
+          "cache_write_tokens": 27,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 27
+          },
+          "cached_tokens": 4864
+        },
+        "output_tokens": 101,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 4995
+      }
+    }
+  ],
+  "wall_seconds": 3.1483508340315893,
+  "system": "agent_datasus",
+  "id": "GT149",
+  "question": "Quantas internações tiveram permanência registrada como zero dias?"
+}

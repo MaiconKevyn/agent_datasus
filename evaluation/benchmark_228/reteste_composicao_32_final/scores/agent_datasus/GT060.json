@@ -1,0 +1,51 @@
+{
+  "id": "GT060",
+  "system": "agent_datasus",
+  "category": "agregacao_simples",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "valor_medio",
+      "_base",
+      "_validos_valor_medio"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1601.5774033674397,
+        211824495,
+        211824495
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1601.5774033675011,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa a média nominal por AIH como R$ 1.601,58, arredondamento razoável do resultado obtido (R$ 1.601,577403...). A consulta calcula a média de VAL_TOT por internação, conforme solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A média calculada é R$ 1.601,5774 por AIH, que arredondada a duas casas resulta em R$ 1.601,58. A consulta abrange 211.824.495 linhas, uma por AIH, e o catálogo confirma que VAL_TOT está em reais e tem média de aproximadamente R$ 1.601,58."
+  }
+}

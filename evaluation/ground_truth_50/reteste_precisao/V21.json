@@ -1,0 +1,32 @@
+{
+  "pergunta": "Nas internações com alta em 2013, quantas tinham simultaneamente diagnóstico secundário antigo e CID de notificação preenchidos com códigos reais? Exclua nulos, brancos e 0000 nos dois campos.",
+  "segundos": 2.6641039999667555,
+  "estado": "respondido",
+  "resposta": "Internações com diagnóstico secundário antigo e CID de notificação reais na alta em 2013: 6.678.",
+  "turno": "b7776d0d6c854c2d9af5aaae03932841",
+  "contexto": [],
+  "consulta": {
+    "linhas": [
+      [
+        6678
+      ]
+    ],
+    "colunas": [
+      "internacoes_com_ambos_codigos_reais"
+    ],
+    "rotulos": [
+      "internacoes_com_ambos_codigos_reais"
+    ],
+    "sql": "SELECT COUNT(*) AS internacoes_com_ambos_codigos_reais\nFROM internacao\nWHERE year(DT_SAIDA) = 2013\n  AND DIAG_SECUN NOT IN ('', '0000')\n  AND CID_NOTIF NOT IN ('', '0000');",
+    "parametros": [],
+    "truncado": false
+  },
+  "opcoes": [],
+  "metricas": {
+    "modelo_ms": 2135.51,
+    "chamadas": 1,
+    "sql_ms": 527.3,
+    "total_ms": 2662.96,
+    "app_ms": 0.15
+  }
+}

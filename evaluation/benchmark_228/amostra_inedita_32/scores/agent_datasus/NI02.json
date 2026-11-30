@@ -1,0 +1,49 @@
+{
+  "id": "NI02",
+  "system": "agent_datasus",
+  "category": "Produção",
+  "difficulty": "fácil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        71501,
+        71501
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 71501,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 71.501 internações (AIHs), igual ao resultado esperado para pacientes com idade ≥ 90 anos e saída no primeiro semestre de 2019. A consulta executada aplica esse filtro e retorna 71.501; a coluna auxiliar não altera o valor solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A execução retorna 71.501 AIHs para IDADE ≥ 90 e altas entre 1º de janeiro e 30 de junho de 2019. O catálogo confirma que IDADE está em anos completos e que cada linha da tabela internacao corresponde a uma AIH."
+  }
+}

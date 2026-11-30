@@ -1,0 +1,89 @@
+{
+  "state": "respondido",
+  "answer": "CID principal (código): O800 (Parto espontâneo cefálico) — Internações (AIHs): 13.546.739.\nCID principal (código): J189 (Pneumonia não especificada) — Internações (AIHs): 4.719.124.\nCID principal (código): O809 (Parto único espontâneo, não especificado) — Internações (AIHs): 3.433.207.\nCID principal (código): N390 (Infecção do trato urinário de localização não especificada) — Internações (AIHs): 2.827.145.\nCID principal (código): I64 (Acidente vascular cerebral, não especificado como hemorrágico ou isquêmico) — Internações (AIHs): 2.703.251.\nCID principal (código): A09 (Diarréia e gastroenterite de origem infecciosa presumível) — Internações (AIHs): 2.516.535.\nCID principal (código): I500 (Insuficiência cardíaca congestiva) — Internações (AIHs): 2.135.024.\nCID principal (código): Z302 (Esterilização) — Internações (AIHs): 2.104.129.\nCID principal (código): B342 (Infecção por coronavírus de localização não especificada) — Internações (AIHs): 1.869.780.\nCID principal (código): K409 (Hérnia inguinal unilateral ou não especificada, sem obstrução ou gangrena) — Internações (AIHs): 1.765.872.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Ranking solicitado: 10 grupos por Internações (AIHs).",
+    "Descrições dos diagnósticos: DATASUS CID-10 V2008."
+  ],
+  "sql": "SELECT i.DIAG_PRINC AS cid_principal, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nGROUP BY 1\nORDER BY aihs DESC NULLS LAST, cid_principal ASC NULLS LAST\nLIMIT 10",
+  "params": [],
+  "rows": [
+    [
+      "O800",
+      13546739
+    ],
+    [
+      "J189",
+      4719124
+    ],
+    [
+      "O809",
+      3433207
+    ],
+    [
+      "N390",
+      2827145
+    ],
+    [
+      "I64",
+      2703251
+    ],
+    [
+      "A09",
+      2516535
+    ],
+    [
+      "I500",
+      2135024
+    ],
+    [
+      "Z302",
+      2104129
+    ],
+    [
+      "B342",
+      1869780
+    ],
+    [
+      "K409",
+      1765872
+    ]
+  ],
+  "columns": [
+    "cid_principal",
+    "aihs"
+  ],
+  "sql_seconds": 0.40920999999999996,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.1180395419942215,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5635,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5632
+        },
+        "output_tokens": 98,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 5733
+      }
+    }
+  ],
+  "wall_seconds": 4.626068542012945,
+  "system": "agent_datasus",
+  "id": "GT069",
+  "question": "Quais são os 10 códigos CID-10 de diagnóstico principal mais frequentes nas internações?"
+}

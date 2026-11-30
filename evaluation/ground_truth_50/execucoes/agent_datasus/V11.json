@@ -1,0 +1,21 @@
+{
+  "state": "respondido",
+  "answer": "Soma de valor total menos serviços hospitalares nas altas de 15/03/2019: R$ 20.643.825,50 (valor nominal). Os valores são nominais, sem correção pela inflação. A diferença é calculada por AIH antes de somar e arredondar.",
+  "context": [
+    "Os valores são nominais, sem correção pela inflação.",
+    "A diferença é calculada por AIH antes de somar e arredondar."
+  ],
+  "sql": "SELECT ROUND(SUM(VAL_TOT - VAL_SH), 2) AS soma_diferenca_reais\nFROM internacao\nWHERE DT_SAIDA = DATE '2019-03-15';",
+  "rows": [
+    [
+      20643825.5
+    ]
+  ],
+  "columns": [
+    "soma_diferenca_reais"
+  ],
+  "truncated": false,
+  "id": "V11",
+  "pergunta": "Nas internações com alta em 15 de março de 2019, qual a soma nominal, em reais, do valor total menos o valor dos serviços hospitalares de cada AIH? Arredonde a soma aos centavos.",
+  "segundos": 5.900122667080723
+}

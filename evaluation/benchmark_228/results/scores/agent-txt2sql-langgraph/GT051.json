@@ -1,0 +1,74 @@
+{
+  "id": "GT051",
+  "system": "agent-txt2sql-langgraph",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio_residencia",
+      "total_internacoes"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "São Paulo",
+        10422020
+      ],
+      [
+        "Rio de Janeiro",
+        3969784
+      ],
+      [
+        "Salvador",
+        2576301
+      ],
+      [
+        "Fortaleza",
+        2529412
+      ],
+      [
+        "Belo Horizonte",
+        2456799
+      ],
+      [
+        "Curitiba",
+        2034729
+      ],
+      [
+        "Manaus",
+        1941940
+      ],
+      [
+        "Recife",
+        1875925
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "juncao",
+  "reason": "A resposta lista corretamente nove municípios e seus totais, mas não aplica a regra de agrupar como Brasília as regiões administrativas do DF. Por isso, apresenta Brasília com 1.648.393 internações, em vez de 2.134.824, e a coloca em 10º lugar, quando deveria estar em 6º. As afirmações refletem o resultado da consulta executada, mas a consulta não reproduz o mapeamento exigido.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez rótulos e suas contagens coincidem com as linhas retornadas pela execução SQL. A consulta não incorpora os códigos das regiões administrativas do DF à contagem de Brasília, apesar do pedido; isso limita a cobertura do resultado, mas não torna inventados os valores apresentados."
+  }
+}

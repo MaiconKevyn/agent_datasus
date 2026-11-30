@@ -1,0 +1,47 @@
+{
+  "id": "GT053",
+  "system": "agent-txt2sql-langgraph",
+  "category": "agregacao_simples",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "valor_total_gasto"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        339253324672.0
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": {
+    "expected": 339253324658.65,
+    "literal_found": false
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "agregacao",
+  "reason": "A resposta informa aproximadamente R$ 339,3 bilhões, compatível com o total esperado de R$ 339.253.324.658,65. Porém, o SQL soma sem conversão para decimal e arredonda para zero casas; o resultado obtido foi R$ 339.253.324.672,00, não o total com a precisão solicitada pela referência.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta retornou R$ 339.253.324.672, arredondado para aproximadamente R$ 339,3 bilhões. O catálogo confirma que VAL_TOT é o valor total da AIH em reais e que a soma da base é R$ 339,25 bilhões."
+  }
+}

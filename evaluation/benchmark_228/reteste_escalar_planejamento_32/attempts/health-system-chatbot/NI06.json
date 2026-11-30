@@ -1,0 +1,66 @@
+{
+  "state": "answered",
+  "answer": "14,93% das internações de pessoas com pelo menos 75 anos iniciadas em 2022 tiveram uso de UTI. Considerou-se a data de entrada da internação e uso indicado por MARCA_UTI > 0, independentemente de cobrança.",
+  "sql": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE MARCA_UTI > 0) / COUNT(*), 2) AS percentual_com_uso_uti\nFROM internacao\nWHERE IDADE >= 75\n  AND year(DT_INTER) = 2022",
+  "rows": [
+    {
+      "percentual_com_uso_uti": 14.93
+    }
+  ],
+  "columns": [
+    "percentual_com_uso_uti"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.20598891691770405,
+  "executed": true,
+  "kind": "answered",
+  "latency": 13.407128000049852,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12810,
+        "completion_tokens": 347,
+        "total_tokens": 13157,
+        "prompt_tokens_details": {
+          "cached_tokens": 12807,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 69,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 531,
+        "completion_tokens": 58,
+        "total_tokens": 589,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 14.11804837489035,
+  "system": "health-system-chatbot",
+  "id": "NI06",
+  "question": "Entre as internações de pessoas com pelo menos 75 anos que começaram em 2022, qual percentual teve uso de UTI, independentemente de haver cobrança de UTI?"
+}

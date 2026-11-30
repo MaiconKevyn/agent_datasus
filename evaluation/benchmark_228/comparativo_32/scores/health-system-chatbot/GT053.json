@@ -1,0 +1,61 @@
+{
+  "id": "GT053",
+  "system": "health-system-chatbot",
+  "category": "agregacao_simples",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "valor_total_gasto"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        339253324671.73047
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": true,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 339253324658.65,
+    "literal_found": false
+  },
+  "label": "Incorrect",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "agregacao",
+  "reason": "A resposta informa R$ 339.253.324.671,71, valor sustentado pelo resultado da consulta executada, mas o total esperado pela consulta de referência é R$ 339.253.324.658,65 — uma diferença de R$ 13,06. Como a pergunta solicita apenas o total, o pedido está completo, mas a conclusão numérica central está incorreta.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A soma executada é R$ 339.253.324.671,7135, que arredondada para centavos corresponde a R$ 339.253.324.671,71. O catálogo informa que VAL_TOT está em reais e que os valores são nominais, sem correção inflacionária."
+  },
+  "answer_reconciliation": {
+    "first_label": "Incorrect",
+    "first_reason": "A resposta informa R$ 339.253.324.671,71, mas o resultado executado foi 339.253.324.671,73047 e o valor esperado, calculado com soma decimal, foi R$ 339.253.324.658,65. Portanto, o total apresentado não corresponde ao resultado disponível nem ao esperado. O SQL soma VAL_TOT, mas sua saída não equivale à referência.",
+    "review": {
+      "label": "Incorrect",
+      "complete": true,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": true,
+      "sql_equivalent_representation": false,
+      "cause": "agregacao",
+      "reason": "A resposta informa R$ 339.253.324.671,71, valor sustentado pelo resultado da consulta executada, mas o total esperado pela consulta de referência é R$ 339.253.324.658,65 — uma diferença de R$ 13,06. Como a pergunta solicita apenas o total, o pedido está completo, mas a conclusão numérica central está incorreta."
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "id": "GT234",
+  "system": "text-to-sql-chatbot",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "capitulo_cid",
+      "internacoes_alto_custo"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "I. Algumas doenças infecciosas e parasitárias",
+        501318
+      ],
+      [
+        "IX. Doenças do aparelho circulatório",
+        443207
+      ],
+      [
+        "XVI. Algumas afecções originadas no período perinatal",
+        280884
+      ],
+      [
+        "X. Doenças do aparelho respiratório",
+        232159
+      ],
+      [
+        "XIX. Lesões, envenenamento e outras consequências de causas externas",
+        120541
+      ],
+      [
+        "XIV. Doenças do aparelho geniturinário",
+        113983
+      ],
+      [
+        "XI. Doenças do aparelho digestivo",
+        89112
+      ],
+      [
+        "II. Neoplasias [tumores]",
+        86820
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta lista os 10 capítulos e suas contagens de internações de alto custo, em ordem decrescente. Os nomes e valores apresentados correspondem ao resultado obtido: de 501.318 para doenças infecciosas e parasitárias a 55.785 para doenças do sistema nervoso. Também informa corretamente o critério de alto custo e a atribuição pelo diagnóstico principal. A consulta executada retorna os mesmos capítulos e contagens; não retorna o custo total, mas essa coluna não foi solicitada na pergunta.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os 10 rótulos e as contagens informados correspondem às linhas retornadas pela execução, inclusive a ordem do ranking. A explicação sobre o critério de alto custo e a atribuição do capítulo pelo diagnóstico principal também corresponde à consulta SQL."
+  }
+}

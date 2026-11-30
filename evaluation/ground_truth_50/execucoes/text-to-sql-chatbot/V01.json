@@ -1,0 +1,22 @@
+{
+  "state": "answered",
+  "answer": "Trimestres de 2018 em que internações iniciadas no último dia superaram as do primeiro: 0. “Internações iniciadas” significa usar DT_INTER, não a data de saída. O primeiro e o último dia de cada trimestre são as datas de calendário, inclusive.",
+  "context": [
+    "“Internações iniciadas” significa usar DT_INTER, não a data de saída.",
+    "O primeiro e o último dia de cada trimestre são as datas de calendário, inclusive."
+  ],
+  "sql": "WITH contagens AS (\n  SELECT\n    date_trunc('quarter', DT_INTER)::DATE AS inicio_trimestre,\n    COUNT(*) FILTER (WHERE DT_INTER = date_trunc('quarter', DT_INTER)::DATE) AS no_primeiro_dia,\n    COUNT(*) FILTER (\n      WHERE DT_INTER = (date_trunc('quarter', DT_INTER) + INTERVAL '3 months' - INTERVAL '1 day')::DATE\n    ) AS no_ultimo_dia\n  FROM internacao\n  WHERE DT_INTER >= DATE '2018-01-01'\n    AND DT_INTER < DATE '2019-01-01'\n  GROUP BY 1\n)\nSELECT COUNT(*) FILTER (WHERE no_ultimo_dia > no_primeiro_dia) AS trimestres_com_mais_internacoes_no_ultimo_dia\nFROM contagens;",
+  "rows": [
+    [
+      0
+    ]
+  ],
+  "columns": [
+    "trimestres_com_mais_internacoes_no_ultimo_dia"
+  ],
+  "truncated": false,
+  "error": null,
+  "id": "V01",
+  "pergunta": "Em quantos dos quatro trimestres de 2018 as internações iniciadas no último dia do trimestre foram mais numerosas que as iniciadas no primeiro dia do mesmo trimestre?",
+  "segundos": 6.934157000039704
+}

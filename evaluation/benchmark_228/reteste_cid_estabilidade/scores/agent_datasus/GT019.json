@@ -1,0 +1,88 @@
+{
+  "id": "GT019",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio_res",
+      "uf_res",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 5,
+    "rows": [
+      [
+        "São Paulo",
+        "SP",
+        1854412,
+        1854412
+      ],
+      [
+        "Rio de Janeiro",
+        "RJ",
+        932469,
+        932469
+      ],
+      [
+        "Manaus",
+        "AM",
+        560836,
+        560836
+      ],
+      [
+        "Salvador",
+        "BA",
+        511551,
+        511551
+      ],
+      [
+        "Fortaleza",
+        "CE",
+        510286,
+        510286
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "juncao",
+  "reason": "A resposta acerta São Paulo (1.854.412), Rio de Janeiro (932.469), Manaus (560.836) e Salvador (511.551), mas omite Brasília (617.964), que deveria estar em terceiro lugar, e inclui Fortaleza (510.286) como quinto município. A execução própria sustenta os nomes e valores exibidos, mas a lista não corresponde aos cinco maiores solicitados. O SQL usa uma faixa diferente para normalizar códigos de residência de Brasília da usada na referência, alterando o resultado da junção.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os cinco municípios, UFs e totais de AIHs correspondem exatamente às linhas retornadas pela execução. O filtro ESPEC = 2 é identificado no catálogo como leito obstétrico, e a contagem por linha de internacao corresponde a AIHs."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta apresenta quatro municípios que constam no resultado esperado, com valores corretos, mas omite Brasília (DF), com 617.964 internações, e inclui Fortaleza (CE), que não está entre os cinco primeiros no resultado de referência. O SQL usa uma faixa diferente para mapear códigos de residência ao Distrito Federal (530000–530099, em vez de 530000–539999), o que altera o escopo da agregação e não calcula corretamente o ranking solicitado.",
+    "review": {
+      "label": "Partially Correct",
+      "complete": false,
+      "faithful": true,
+      "hallucination": true,
+      "sql_semantic": false,
+      "sql_equivalent_representation": false,
+      "cause": "juncao",
+      "reason": "A resposta acerta São Paulo (1.854.412), Rio de Janeiro (932.469), Manaus (560.836) e Salvador (511.551), mas omite Brasília (617.964), que deveria estar em terceiro lugar, e inclui Fortaleza (510.286) como quinto município. A execução própria sustenta os nomes e valores exibidos, mas a lista não corresponde aos cinco maiores solicitados. O SQL usa uma faixa diferente para normalizar códigos de residência de Brasília da usada na referência, alterando o resultado da junção."
+    }
+  }
+}

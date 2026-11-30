@@ -1,0 +1,292 @@
+{
+  "state": "answered",
+  "answer": "O custo médio diário por AIH varia conforme a especialidade do leito e o desfecho. Entre as internações sem óbito, o maior valor foi em **“Não documentado”** (R$ 2.861,50; 1.560 internações) e o menor em **Saúde mental (longa permanência)** (R$ 0,00; 314.791). Entre as internações com óbito, o maior também foi em **“Não documentado”** (R$ 3.012,50; 1.258) e o menor em **Saúde mental (longa permanência)** (R$ 0,00; 1.014). Os valores financeiros são nominais, sem correção pela inflação; a duração considera os dias de entrada e saída, inclusive quando coincidem.",
+  "sql": "SELECT\n  i.ESPEC AS codigo_especialidade_leito,\n  CASE i.ESPEC\n    WHEN 1 THEN 'Cirúrgico'\n    WHEN 2 THEN 'Obstétrico'\n    WHEN 3 THEN 'Clínico'\n    WHEN 4 THEN 'Crônicos'\n    WHEN 5 THEN 'Psiquiatria'\n    WHEN 6 THEN 'Pneumologia sanitária'\n    WHEN 7 THEN 'Pediátrico'\n    WHEN 8 THEN 'Reabilitação'\n    WHEN 9 THEN 'Leito dia / cirúrgico'\n    WHEN 10 THEN 'Leito dia / AIDS'\n    WHEN 11 THEN 'Leito dia / fibrose cística'\n    WHEN 12 THEN 'Leito dia / intercorrência pós-transplante'\n    WHEN 13 THEN 'Leito dia / geriatria'\n    WHEN 14 THEN 'Leito dia / saúde mental'\n    WHEN 17 THEN 'Não documentado'\n    WHEN 87 THEN 'Saúde mental (longa permanência)'\n    ELSE 'Não classificada'\n  END AS especialidade_leito,\n  CASE WHEN i.MORTE THEN 'Óbito' ELSE 'Não óbito' END AS desfecho,\n  COUNT(*) AS internacoes,\n  ROUND(AVG(i.VAL_TOT / (date_diff('day', i.DT_INTER, i.DT_SAIDA) + 1)), 2) AS custo_medio_por_dia_calendario\nFROM internacao i\nGROUP BY\n  i.ESPEC,\n  especialidade_leito,\n  desfecho\nORDER BY i.ESPEC, desfecho\nLIMIT 10000",
+  "rows": [
+    [
+      1,
+      "Cirúrgico",
+      "Não óbito",
+      66544303,
+      493.79
+    ],
+    [
+      1,
+      "Cirúrgico",
+      "Óbito",
+      1409582,
+      1330.02
+    ],
+    [
+      2,
+      "Obstétrico",
+      "Não óbito",
+      37811332,
+      195.96
+    ],
+    [
+      2,
+      "Obstétrico",
+      "Óbito",
+      11108,
+      512.87
+    ],
+    [
+      3,
+      "Clínico",
+      "Não óbito",
+      69401186,
+      151.42
+    ],
+    [
+      3,
+      "Clínico",
+      "Óbito",
+      7241505,
+      487.24
+    ],
+    [
+      4,
+      "Crônicos",
+      "Não óbito",
+      308622,
+      189.95
+    ],
+    [
+      4,
+      "Crônicos",
+      "Óbito",
+      95580,
+      85.21
+    ],
+    [
+      5,
+      "Psiquiatria",
+      "Não óbito",
+      3115973,
+      89.93
+    ],
+    [
+      5,
+      "Psiquiatria",
+      "Óbito",
+      5303,
+      48.87
+    ],
+    [
+      6,
+      "Pneumologia sanitária",
+      "Não óbito",
+      112616,
+      149.76
+    ],
+    [
+      6,
+      "Pneumologia sanitária",
+      "Óbito",
+      7743,
+      230.07
+    ],
+    [
+      7,
+      "Pediátrico",
+      "Não óbito",
+      22282944,
+      173.7
+    ],
+    [
+      7,
+      "Pediátrico",
+      "Óbito",
+      353963,
+      927.94
+    ],
+    [
+      8,
+      "Reabilitação",
+      "Não óbito",
+      286849,
+      47.43
+    ],
+    [
+      8,
+      "Reabilitação",
+      "Óbito",
+      649,
+      65.11
+    ],
+    [
+      9,
+      "Leito dia / cirúrgico",
+      "Não óbito",
+      2020359,
+      532.8
+    ],
+    [
+      9,
+      "Leito dia / cirúrgico",
+      "Óbito",
+      2554,
+      742.49
+    ],
+    [
+      10,
+      "Leito dia / AIDS",
+      "Não óbito",
+      125769,
+      12.77
+    ],
+    [
+      10,
+      "Leito dia / AIDS",
+      "Óbito",
+      73,
+      58.06
+    ],
+    [
+      11,
+      "Leito dia / fibrose cística",
+      "Não óbito",
+      104,
+      66.62
+    ],
+    [
+      11,
+      "Leito dia / fibrose cística",
+      "Óbito",
+      3,
+      283.41
+    ],
+    [
+      12,
+      "Leito dia / intercorrência pós-transplante",
+      "Não óbito",
+      109942,
+      117.11
+    ],
+    [
+      12,
+      "Leito dia / intercorrência pós-transplante",
+      "Óbito",
+      359,
+      677.22
+    ],
+    [
+      13,
+      "Leito dia / geriatria",
+      "Não óbito",
+      8475,
+      20.86
+    ],
+    [
+      13,
+      "Leito dia / geriatria",
+      "Óbito",
+      1,
+      35.03
+    ],
+    [
+      14,
+      "Leito dia / saúde mental",
+      "Não óbito",
+      248929,
+      24.15
+    ],
+    [
+      14,
+      "Leito dia / saúde mental",
+      "Óbito",
+      46,
+      30.02
+    ],
+    [
+      17,
+      "Não documentado",
+      "Não óbito",
+      1560,
+      2861.5
+    ],
+    [
+      17,
+      "Não documentado",
+      "Óbito",
+      1258,
+      3012.5
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "Não óbito",
+      314791,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "Óbito",
+      1014,
+      0.0
+    ]
+  ],
+  "columns": [
+    "codigo_especialidade_leito",
+    "especialidade_leito",
+    "desfecho",
+    "internacoes",
+    "custo_medio_por_dia_calendario"
+  ],
+  "sql_seconds": 1.8402074580080807,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 10.294680959021207,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12745,
+        "completion_tokens": 810,
+        "total_tokens": 13555,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 453,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 237,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 1551,
+        "completion_tokens": 178,
+        "total_tokens": 1729,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1548,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 10.90830458299024,
+  "system": "text-to-sql-chatbot",
+  "id": "GT230",
+  "question": "Qual é o custo médio por dia-calendário de internação, calculado pela média do custo total por dia de cada AIH, por especialidade do leito conforme a classificação da AIH e por desfecho (óbito ou não durante a internação)? Inclua a quantidade de internações em cada grupo."
+}

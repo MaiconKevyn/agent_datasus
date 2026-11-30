@@ -1,0 +1,50 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 211.501.821.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Valor de serviços profissionais por AIH (R$; VAL_SP) diferente do campo Valor de serviços hospitalares por AIH (R$; VAL_SH)"
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE i.VAL_SP <> i.VAL_SH\nLIMIT 30001",
+  "params": [],
+  "rows": [
+    [
+      211501821
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.57439,
+  "executed": true,
+  "kind": "answered",
+  "latency": 10.110082375002094,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 7188,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 7185
+        },
+        "output_tokens": 198,
+        "output_tokens_details": {
+          "reasoning_tokens": 77
+        },
+        "total_tokens": 7386
+      }
+    }
+  ],
+  "wall_seconds": 11.503037707996555,
+  "system": "agent_datasus",
+  "id": "campos",
+  "question": "Em quantas AIHs o valor de serviços profissionais foi diferente do valor de serviços hospitalares?"
+}

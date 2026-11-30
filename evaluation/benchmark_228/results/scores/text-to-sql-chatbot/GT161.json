@@ -1,0 +1,50 @@
+{
+  "id": "GT161",
+  "system": "text-to-sql-chatbot",
+  "category": "hospital",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf",
+      "hospitais_cadastrados"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "MA",
+        353
+      ],
+      [
+        "RS",
+        371
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa os dois valores solicitados: 353 hospitais no Maranhão (MA) e 371 no Rio Grande do Sul (RS). O SQL executado usa os mesmos municípios e estados e retorna esses valores para cada UF.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores informados correspondem às linhas retornadas pela execução: MA, 353 hospitais distintos por CNES; RS, 371. A consulta usa o município do estabelecimento (hospital.MUNIC_MOV), conforme solicitado."
+  }
+}

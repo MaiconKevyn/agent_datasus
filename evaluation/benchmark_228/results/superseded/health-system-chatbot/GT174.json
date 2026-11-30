@@ -1,0 +1,565 @@
+{
+  "state": "answered",
+  "answer": "Na amostra apresentada, o capítulo **XV — Gravidez, parto e puerpério** se destaca: o código O800, sozinho, aparece em **13.546.739 internações**, o maior volume entre os diagnósticos listados. Também aparecem com frequência os capítulos **X — Doenças do aparelho respiratório** (J189: **4.719.124**) e **XIV — Doenças do aparelho geniturinário** (N390: **2.827.145**). A consulta lista códigos de diagnóstico principal, não totais agregados por capítulo; portanto, não permite determinar o ranking completo dos capítulos por volume.",
+  "sql": "SELECT i.DIAG_PRINC AS codigo_diagnostico,\n       COALESCE(c.DS_CAPITULO, cm.DS_CAPITULO, 'Capítulo não identificado') AS capitulo_cid,\n       COUNT(*) AS internacoes\nFROM internacao i\nLEFT JOIN cid c ON i.DIAG_PRINC = c.CID\nLEFT JOIN cid_manuais cm ON i.DIAG_PRINC = cm.CID\nGROUP BY i.DIAG_PRINC, COALESCE(c.DS_CAPITULO, cm.DS_CAPITULO, 'Capítulo não identificado')\nORDER BY internacoes DESC\nLIMIT 100",
+  "rows": [
+    {
+      "codigo_diagnostico": "O800",
+      "capitulo_cid": "XV. Gravidez, parto e puerpério",
+      "internacoes": 13546739
+    },
+    {
+      "codigo_diagnostico": "J189",
+      "capitulo_cid": "X. Doenças do aparelho respiratório",
+      "internacoes": 4719124
+    },
+    {
+      "codigo_diagnostico": "O809",
+      "capitulo_cid": "XV. Gravidez, parto e puerpério",
+      "internacoes": 3433207
+    },
+    {
+      "codigo_diagnostico": "N390",
+      "capitulo_cid": "XIV. Doenças do aparelho geniturinário",
+      "internacoes": 2827145
+    },
+    {
+      "codigo_diagnostico": "I64",
+      "capitulo_cid": "IX. Doenças do aparelho circulatório",
+      "internacoes": 2703251
+    },
+    {
+      "codigo_diagnostico": "A09",
+      "capitulo_cid": "I. Algumas doenças infecciosas e parasitárias",
+      "internacoes": 2516535
+    },
+    {
+      "codigo_diagnostico": "I500",
+      "capitulo_cid": "IX. Doenças do aparelho circulatório",
+      "internacoes": 2135024
+    },
+    {
+      "codigo_diagnostico": "Z302",
+      "capitulo_cid": "XXI. Fatores que influenciam o estado de saúde",
+      "internacoes": 2104129
+    },
+    {
+      "codigo_diagnostico": "B342",
+      "capitulo_cid": "I. Algumas doenças infecciosas e parasitárias",
+      "internacoes": 1869780
+    },
+    {
+      "codigo_diagnostico": "K409",
+      "capitulo_cid": "XI. Doenças do aparelho digestivo",
+      "internacoes": 1765872
+    },
+    {
+      "codigo_diagnostico": "O829",
+      "capitulo_cid": "XV. Gravidez, parto e puerpério",
+      "internacoes": 1756653
+    },
+    {
+      "codigo_diagnostico": "I509",
+      "capitulo_cid": "IX. Doenças do aparelho circulatório",
+      "internacoes": 1755205
+    },
+    {
+      "codigo_diagnostico": "J180",
+      "capitulo_cid": "X. Doenças do aparelho respiratório",
+      "internacoes": 1751563
+    },
+    {
+      "codigo_diagnostico": "O821",
+      "capitulo_cid": "XV. Gravidez, parto e puerpério",
+      "internacoes": 1729511
+    },
+    {
+      "codigo_diagnostico": "J459",
+      "capitulo_cid": "X. Doenças do aparelho respiratório",
+      "internacoes": 1711950
+    },
+    {
+      "codigo_diagnostico": "K359",
+      "capitulo_cid": "XI. Doenças do aparelho digestivo",
+      "internacoes": 1498230
+    },
+    {
+      "codigo_diagnostico": "I219",
+      "capitulo_cid": "IX. Doenças do aparelho circulatório",
+      "internacoes": 1456345
+    },
+    {
+      "codigo_diagnostico": "A419",
+      "capitulo_cid": "I. Algumas doenças infecciosas e parasitárias",
+      "internacoes": 1450982
+    },
+    {
+      "codigo_diagnostico": "I200",
+      "capitulo_cid": "IX. Doenças do aparelho circulatório",
+      "internacoes": 1392177
+    },
+    {
+      "codigo_diagnostico": "O820",
+      "capitulo_cid": "XV. Gravidez, parto e puerpério",
+      "internacoes": 1363581
+    },
+    {
+      "codigo_diagnostico": "J159",
+      "capitulo_cid": "X. Doenças do aparelho respiratório",
+      "internacoes": 1326873
+    },
+    {
+      "codigo_diagnostico": "O034",
+      "capitulo_cid": "XV. Gravidez, parto e puerpério",
+      "internacoes": 1292741
+    },
+    {
+      "codigo_diagnostico": "O808",
+      "capitulo_cid": "XV. Gravidez, parto e puerpério",
+      "internacoes": 1282475
+    },
+    {
+      "codigo_diagnostico": "J158",
+      "capitulo_cid": "X. Doenças do aparelho respiratório",
+      "internacoes": 1190527
+    },
+    {
+      "codigo_diagnostico": "I10",
+      "capitulo_cid": "IX. Doenças do aparelho circulatório",
+      "internacoes": 1149239
+    },
+    {
+      "codigo_diagnostico": "K429",
+      "capitulo_cid": "XI. Doenças do aparelho digestivo",
+      "internacoes": 1114723
+    },
+    {
+      "codigo_diagnostico": "A499",
+      "capitulo_cid": "I. Algumas doenças infecciosas e parasitárias",
+      "internacoes": 1099636
+    },
+    {
+      "codigo_diagnostico": "J449",
+      "capitulo_cid": "X. Doenças do aparelho respiratório",
+      "internacoes": 1080975
+    },
+    {
+      "codigo_diagnostico": "I839",
+      "capitulo_cid": "IX. Doenças do aparelho circulatório",
+      "internacoes": 1022710
+    },
+    {
+      "codigo_diagnostico": "S525",
+      "capitulo_cid": "XIX. Lesões, envenenamento e outras consequências de causas externas",
+      "internacoes": 1018429
+    },
+    {
+      "codigo_diagnostico": "L989",
+      "capitulo_cid": "XII. Doenças da pele e do tecido subcutâneo",
+      "internacoes": 1014999
+    },
+    {
+      "codigo_diagnostico": "A90",
+      "capitulo_cid": "I. Algumas doenças infecciosas e parasitárias",
+      "internacoes": 1013666
+    },
+    {
+      "codigo_diagnostico": "K808",
+      "capitulo_cid": "XI. Doenças do aparelho digestivo",
+      "internacoes": 962319
+    },
+    {
+      "codigo_diagnostico": "A049",
+      "capitulo_cid": "I. Algumas doenças infecciosas e parasitárias",
+      "internacoes": 942670
+    },
+    {
+      "codigo_diagnostico": "K810",
+      "capitulo_cid": "XI. Doenças do aparelho digestivo",
+      "internacoes": 930463
+    },
+    {
+      "codigo_diagnostico": "P599",
+      "capitulo_cid": "XVI. Algumas afecções originadas no período perinatal",
+      "internacoes": 926999
+    },
+    {
+      "codigo_diagnostico": "J960",
+      "capitulo_cid": "X. Doenças do aparelho respiratório",
+      "internacoes": 925899
+    },
+    {
+      "codigo_diagnostico": "D259",
+      "capitulo_cid": "II. Neoplasias [tumores]",
+      "internacoes": 909762
+    },
+    {
+      "codigo_diagnostico": "J188",
+      "capitulo_cid": "X. Doenças do aparelho respiratório",
+      "internacoes": 907383
+    },
+    {
+      "codigo_diagnostico": "N47",
+      "capitulo_cid": "XIV. Doenças do aparelho geniturinário",
+      "internacoes": 901567
+    },
+    {
+      "codigo_diagnostico": "S068",
+      "capitulo_cid": "XIX. Lesões, envenenamento e outras consequências de causas externas",
+      "internacoes": 882555
+    },
+    {
+      "codigo_diagnostico": "O021",
+      "capitulo_cid": "XV. Gravidez, parto e puerpério",
+      "internacoes": 880487
+    },
+    {
+      "codigo_diagnostico": "O828",
+      "capitulo_cid": "XV. Gravidez, parto e puerpério",
+      "internacoes": 879128
+    },
+    {
+      "codigo_diagnostico": "N189",
+      "capitulo_cid": "XIV. Doenças do aparelho geniturinário",
+      "internacoes": 870003
+    },
+    {
+      "codigo_diagnostico": "A46",
+      "capitulo_cid": "I. Algumas doenças infecciosas e parasitárias",
+      "internacoes": 769562
+    },
+    {
+      "codigo_diagnostico": "K802",
+      "capitulo_cid": "XI. Doenças do aparelho digestivo",
+      "internacoes": 766134
+    },
+    {
+      "codigo_diagnostico": "S822",
+      "capitulo_cid": "XIX. Lesões, envenenamento e outras consequências de causas externas",
+      "internacoes": 716586
+    },
+    {
+      "codigo_diagnostico": "Z470",
+      "capitulo_cid": "XXI. Fatores que influenciam o estado de saúde",
+      "internacoes": 684233
+    },
+    {
+      "codigo_diagnostico": "O342",
+      "capitulo_cid": "XV. Gravidez, parto e puerpério",
+      "internacoes": 683076
+    },
+    {
+      "codigo_diagnostico": "O420",
+      "capitulo_cid": "XV. Gravidez, parto e puerpério",
+      "internacoes": 682000
+    },
+    {
+      "codigo_diagnostico": "Z039",
+      "capitulo_cid": "XXI. Fatores que influenciam o estado de saúde",
+      "internacoes": 678118
+    },
+    {
+      "codigo_diagnostico": "P073",
+      "capitulo_cid": "XVI. Algumas afecções originadas no período perinatal",
+      "internacoes": 677465
+    },
+    {
+      "codigo_diagnostico": "K800",
+      "capitulo_cid": "XI. Doenças do aparelho digestivo",
+      "internacoes": 658162
+    },
+    {
+      "codigo_diagnostico": "R02",
+      "capitulo_cid": "XVIII. Sintomas, sinais e achados anormais",
+      "internacoes": 594211
+    },
+    {
+      "codigo_diagnostico": "O654",
+      "capitulo_cid": "XV. Gravidez, parto e puerpério",
+      "internacoes": 590290
+    },
+    {
+      "codigo_diagnostico": "J219",
+      "capitulo_cid": "X. Doenças do aparelho respiratório",
+      "internacoes": 579950
+    },
+    {
+      "codigo_diagnostico": "A085",
+      "capitulo_cid": "I. Algumas doenças infecciosas e parasitárias",
+      "internacoes": 578963
+    },
+    {
+      "codigo_diagnostico": "G409",
+      "capitulo_cid": "VI. Doenças do sistema nervoso",
+      "internacoes": 578629
+    },
+    {
+      "codigo_diagnostico": "J128",
+      "capitulo_cid": "X. Doenças do aparelho respiratório",
+      "internacoes": 567495
+    },
+    {
+      "codigo_diagnostico": "O998",
+      "capitulo_cid": "XV. Gravidez, parto e puerpério",
+      "internacoes": 560562
+    },
+    {
+      "codigo_diagnostico": "O623",
+      "capitulo_cid": "XV. Gravidez, parto e puerpério",
+      "internacoes": 558413
+    },
+    {
+      "codigo_diagnostico": "F200",
+      "capitulo_cid": "V. Transtornos mentais e comportamentais",
+      "internacoes": 555054
+    },
+    {
+      "codigo_diagnostico": "K929",
+      "capitulo_cid": "XI. Doenças do aparelho digestivo",
+      "internacoes": 547619
+    },
+    {
+      "codigo_diagnostico": "C61",
+      "capitulo_cid": "II. Neoplasias [tumores]",
+      "internacoes": 538724
+    },
+    {
+      "codigo_diagnostico": "S720",
+      "capitulo_cid": "XIX. Lesões, envenenamento e outras consequências de causas externas",
+      "internacoes": 535751
+    },
+    {
+      "codigo_diagnostico": "L97",
+      "capitulo_cid": "XII. Doenças da pele e do tecido subcutâneo",
+      "internacoes": 521329
+    },
+    {
+      "codigo_diagnostico": "K928",
+      "capitulo_cid": "XI. Doenças do aparelho digestivo",
+      "internacoes": 519972
+    },
+    {
+      "codigo_diagnostico": "O200",
+      "capitulo_cid": "XV. Gravidez, parto e puerpério",
+      "internacoes": 515222
+    },
+    {
+      "codigo_diagnostico": "K439",
+      "capitulo_cid": "XI. Doenças do aparelho digestivo",
+      "internacoes": 513830
+    },
+    {
+      "codigo_diagnostico": "E86",
+      "capitulo_cid": "IV. Doenças endócrinas, nutricionais e metabólicas",
+      "internacoes": 508999
+    },
+    {
+      "codigo_diagnostico": "J353",
+      "capitulo_cid": "X. Doenças do aparelho respiratório",
+      "internacoes": 490581
+    },
+    {
+      "codigo_diagnostico": "K403",
+      "capitulo_cid": "XI. Doenças do aparelho digestivo",
+      "internacoes": 490333
+    },
+    {
+      "codigo_diagnostico": "A490",
+      "capitulo_cid": "I. Algumas doenças infecciosas e parasitárias",
+      "internacoes": 481032
+    },
+    {
+      "codigo_diagnostico": "R100",
+      "capitulo_cid": "XVIII. Sintomas, sinais e achados anormais",
+      "internacoes": 471317
+    },
+    {
+      "codigo_diagnostico": "N179",
+      "capitulo_cid": "XIV. Doenças do aparelho geniturinário",
+      "internacoes": 467662
+    },
+    {
+      "codigo_diagnostico": "S828",
+      "capitulo_cid": "XIX. Lesões, envenenamento e outras consequências de causas externas",
+      "internacoes": 457209
+    },
+    {
+      "codigo_diagnostico": "C509",
+      "capitulo_cid": "II. Neoplasias [tumores]",
+      "internacoes": 456146
+    },
+    {
+      "codigo_diagnostico": "A491",
+      "capitulo_cid": "I. Algumas doenças infecciosas e parasitárias",
+      "internacoes": 445096
+    },
+    {
+      "codigo_diagnostico": "S723",
+      "capitulo_cid": "XIX. Lesões, envenenamento e outras consequências de causas externas",
+      "internacoes": 444833
+    },
+    {
+      "codigo_diagnostico": "I209",
+      "capitulo_cid": "IX. Doenças do aparelho circulatório",
+      "internacoes": 442704
+    },
+    {
+      "codigo_diagnostico": "O801",
+      "capitulo_cid": "XV. Gravidez, parto e puerpério",
+      "internacoes": 442081
+    },
+    {
+      "codigo_diagnostico": "O48",
+      "capitulo_cid": "XV. Gravidez, parto e puerpério",
+      "internacoes": 439831
+    },
+    {
+      "codigo_diagnostico": "E46",
+      "capitulo_cid": "IV. Doenças endócrinas, nutricionais e metabólicas",
+      "internacoes": 428029
+    },
+    {
+      "codigo_diagnostico": "K805",
+      "capitulo_cid": "XI. Doenças do aparelho digestivo",
+      "internacoes": 422530
+    },
+    {
+      "codigo_diagnostico": "N10",
+      "capitulo_cid": "XIV. Doenças do aparelho geniturinário",
+      "internacoes": 414395
+    },
+    {
+      "codigo_diagnostico": "E148",
+      "capitulo_cid": "IV. Doenças endócrinas, nutricionais e metabólicas",
+      "internacoes": 409400
+    },
+    {
+      "codigo_diagnostico": "O141",
+      "capitulo_cid": "XV. Gravidez, parto e puerpério",
+      "internacoes": 403747
+    },
+    {
+      "codigo_diagnostico": "O689",
+      "capitulo_cid": "XV. Gravidez, parto e puerpério",
+      "internacoes": 400948
+    },
+    {
+      "codigo_diagnostico": "T813",
+      "capitulo_cid": "XIX. Lesões, envenenamento e outras consequências de causas externas",
+      "internacoes": 398543
+    },
+    {
+      "codigo_diagnostico": "N200",
+      "capitulo_cid": "XIV. Doenças do aparelho geniturinário",
+      "internacoes": 398283
+    },
+    {
+      "codigo_diagnostico": "P229",
+      "capitulo_cid": "XVI. Algumas afecções originadas no período perinatal",
+      "internacoes": 392500
+    },
+    {
+      "codigo_diagnostico": "N180",
+      "capitulo_cid": "XIV. Doenças do aparelho geniturinário",
+      "internacoes": 392385
+    },
+    {
+      "codigo_diagnostico": "J168",
+      "capitulo_cid": "X. Doenças do aparelho respiratório",
+      "internacoes": 390794
+    },
+    {
+      "codigo_diagnostico": "N201",
+      "capitulo_cid": "XIV. Doenças do aparelho geniturinário",
+      "internacoes": 390599
+    },
+    {
+      "codigo_diagnostico": "F102",
+      "capitulo_cid": "V. Transtornos mentais e comportamentais",
+      "internacoes": 388980
+    },
+    {
+      "codigo_diagnostico": "D649",
+      "capitulo_cid": "III. Doenças do sangue e dos órgãos hematopoéticos",
+      "internacoes": 386620
+    },
+    {
+      "codigo_diagnostico": "S626",
+      "capitulo_cid": "XIX. Lesões, envenenamento e outras consequências de causas externas",
+      "internacoes": 384829
+    },
+    {
+      "codigo_diagnostico": "C20",
+      "capitulo_cid": "II. Neoplasias [tumores]",
+      "internacoes": 383799
+    },
+    {
+      "codigo_diagnostico": "O759",
+      "capitulo_cid": "XV. Gravidez, parto e puerpério",
+      "internacoes": 379144
+    },
+    {
+      "codigo_diagnostico": "F29",
+      "capitulo_cid": "V. Transtornos mentais e comportamentais",
+      "internacoes": 375897
+    }
+  ],
+  "columns": [
+    "codigo_diagnostico",
+    "capitulo_cid",
+    "internacoes"
+  ],
+  "attempts": 1,
+  "sql_seconds": 2.266583584016189,
+  "executed": true,
+  "kind": "answered",
+  "latency": 8.142147291044239,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12457,
+        "completion_tokens": 311,
+        "total_tokens": 12768,
+        "prompt_tokens_details": {
+          "cached_tokens": 12454,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 1533,
+        "completion_tokens": 138,
+        "total_tokens": 1671,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1530,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 8.87867191695841,
+  "system": "health-system-chatbot",
+  "id": "GT174",
+  "question": "Quais capítulos CID aparecem com maior volume de internações?"
+}

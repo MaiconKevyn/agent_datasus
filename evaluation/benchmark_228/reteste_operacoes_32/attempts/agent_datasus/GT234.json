@@ -1,0 +1,91 @@
+{
+  "state": "respondido",
+  "answer": "Capítulo do diagnóstico principal: I. Algumas doenças infecciosas e parasitárias — Internações (AIHs): 501.318.\nCapítulo do diagnóstico principal: IX. Doenças do aparelho circulatório — Internações (AIHs): 443.207.\nCapítulo do diagnóstico principal: XVI. Algumas afecções originadas no período perinatal — Internações (AIHs): 280.884.\nCapítulo do diagnóstico principal: X. Doenças do aparelho respiratório — Internações (AIHs): 232.159.\nCapítulo do diagnóstico principal: XIX. Lesões, envenenamento e outras consequências de causas externas — Internações (AIHs): 120.541.\nCapítulo do diagnóstico principal: XIV. Doenças do aparelho geniturinário — Internações (AIHs): 113.983.\nCapítulo do diagnóstico principal: XI. Doenças do aparelho digestivo — Internações (AIHs): 89.112.\nCapítulo do diagnóstico principal: II. Neoplasias [tumores] — Internações (AIHs): 86.820.\nCapítulo do diagnóstico principal: XVII. Malformações congênitas, deformidades e anomalias cromossômicas — Internações (AIHs): 78.076.\nCapítulo do diagnóstico principal: VI. Doenças do sistema nervoso — Internações (AIHs): 55.785.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Valor total da aih por AIH (R$; VAL_TOT) acima do percentil 99",
+    "Ranking solicitado: 10 grupos por Internações (AIHs)."
+  ],
+  "sql": "SELECT cd.DS_CAPITULO AS capitulo_cid, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN (SELECT CID, DS_CAPITULO FROM cid UNION ALL SELECT m.CID, m.DS_CAPITULO FROM cid_manuais m ANTI JOIN cid USING (CID)) cd ON cd.CID = i.DIAG_PRINC\nWHERE i.VAL_TOT > (SELECT quantile_cont(i.VAL_TOT, ?) FROM internacao i)\nGROUP BY 1\nORDER BY aihs DESC NULLS LAST, capitulo_cid ASC NULLS LAST\nLIMIT 10",
+  "params": [
+    0.99
+  ],
+  "rows": [
+    [
+      "I. Algumas doenças infecciosas e parasitárias",
+      501318
+    ],
+    [
+      "IX. Doenças do aparelho circulatório",
+      443207
+    ],
+    [
+      "XVI. Algumas afecções originadas no período perinatal",
+      280884
+    ],
+    [
+      "X. Doenças do aparelho respiratório",
+      232159
+    ],
+    [
+      "XIX. Lesões, envenenamento e outras consequências de causas externas",
+      120541
+    ],
+    [
+      "XIV. Doenças do aparelho geniturinário",
+      113983
+    ],
+    [
+      "XI. Doenças do aparelho digestivo",
+      89112
+    ],
+    [
+      "II. Neoplasias [tumores]",
+      86820
+    ],
+    [
+      "XVII. Malformações congênitas, deformidades e anomalias cromossômicas",
+      78076
+    ],
+    [
+      "VI. Doenças do sistema nervoso",
+      55785
+    ]
+  ],
+  "columns": [
+    "capitulo_cid",
+    "aihs"
+  ],
+  "sql_seconds": 3.97699,
+  "executed": true,
+  "kind": "answered",
+  "latency": 8.572283750050701,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 7147,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 7144
+        },
+        "output_tokens": 175,
+        "output_tokens_details": {
+          "reasoning_tokens": 54
+        },
+        "total_tokens": 7322
+      }
+    }
+  ],
+  "wall_seconds": 9.842736167018302,
+  "system": "agent_datasus",
+  "id": "GT234",
+  "question": "Quais são os 10 capítulos CID com mais internações de alto custo, considerando internações com valor total acima do percentil 99 do valor total?"
+}

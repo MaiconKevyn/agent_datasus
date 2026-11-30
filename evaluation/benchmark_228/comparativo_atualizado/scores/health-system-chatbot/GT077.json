@@ -1,0 +1,106 @@
+{
+  "id": "GT077",
+  "system": "health-system-chatbot",
+  "category": "outros",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_municipio",
+      "municipio",
+      "uf",
+      "media_dias_internacao"
+    ],
+    "row_count": 5588,
+    "rows": [
+      [
+        520005,
+        "Abadia de Goiás",
+        "GO",
+        4.69
+      ],
+      [
+        310010,
+        "Abadia dos Dourados",
+        "MG",
+        4.97
+      ],
+      [
+        520010,
+        "Abadiânia",
+        "GO",
+        5.16
+      ],
+      [
+        150010,
+        "Abaetetuba",
+        "PA",
+        3.93
+      ],
+      [
+        310020,
+        "Abaeté",
+        "MG",
+        3.85
+      ],
+      [
+        230010,
+        "Abaiara",
+        "CE",
+        4.71
+      ],
+      [
+        290020,
+        "Abaré",
+        "BA",
+        3.89
+      ],
+      [
+        410010,
+        "Abatiá",
+        "PR",
+        4.04
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "truncamento",
+  "reason": "A consulta calcula a média por código de município, mantendo municípios homônimos separados, e os dois exemplos citados — Abadia de Goiás (4,69 dias) e Abadia dos Dourados (4,97 dias) — correspondem aos resultados obtidos. Porém, a resposta não apresenta a lista solicitada para todos os municípios: informa que a prévia contém 200 linhas e que as demais foram omitidas. O período de altas de 2008 a 2025 também é sustentado pela verificação do catálogo.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta calcula a média de DIAS_PERM por código de município de residência, com municípios separados pelo código, e os dois exemplos citados correspondem às linhas exibidas. A prévia contém 200 linhas, enquanto a evidência de reprodução informa 5.588 resultados; dizer que as demais foram omitidas é compatível. A base cobre altas de 2008 a 2025, conforme o catálogo."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "O texto informa corretamente que os municípios são distinguidos pelo código e que a prévia contém 200 linhas; os exemplos também conferem com os dados: Abadia de Goiás, 4,69 dias, e Abadia dos Dourados, 4,97 dias. Porém, não apresenta os demais municípios solicitados. A afirmação de que o período é definido pela data de alta entre 2008 e 2025 não é sustentada pela consulta executada, que não aplica esse filtro. O SQL calcula a média por código de município, preservando municípios homônimos, embora arredonde para duas casas e ordene alfabeticamente. Não há comprovação de que os valores arredondados sejam integralmente equivalentes aos valores de referência.",
+    "review": {
+      "label": "Partially Correct",
+      "complete": false,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": true,
+      "sql_equivalent_representation": true,
+      "cause": "truncamento",
+      "reason": "A consulta calcula a média por código de município, mantendo municípios homônimos separados, e os dois exemplos citados — Abadia de Goiás (4,69 dias) e Abadia dos Dourados (4,97 dias) — correspondem aos resultados obtidos. Porém, a resposta não apresenta a lista solicitada para todos os municípios: informa que a prévia contém 200 linhas e que as demais foram omitidas. O período de altas de 2008 a 2025 também é sustentado pela verificação do catálogo."
+    }
+  }
+}

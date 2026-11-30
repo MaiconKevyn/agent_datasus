@@ -1,0 +1,54 @@
+{
+  "id": "GT158",
+  "original": {
+    "id": "GT158",
+    "difficulty": "easy",
+    "question": "Quantas internacoes de pacientes com idade zero resultaram em morte?",
+    "query": "SELECT COUNT(*) AS mortes_idade_zero FROM internacoes WHERE \"IDADE\" = 0 AND \"MORTE\" = true;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Tema: mortalidade hospitalar. Metrica: count. Denominador/escopo: internacoes IDADE=0 e MORTE=true. Conta obitos hospitalares em registros com IDADE=0.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT COUNT(*) AS mortes_idade_zero FROM internacoes WHERE \"IDADE\" = 0 AND \"MORTE\" = true;\n                                                  ^",
+    "seconds": 0.0007916250033304095,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantas internacoes de pacientes com idade zero resultaram em morte?",
+    "sql": "SELECT COUNT(*) AS mortes_idade_zero FROM internacao WHERE \"IDADE\" = 0 AND \"MORTE\" = true",
+    "category": "filtro",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Quantas internações de pacientes com idade zero resultaram em morte?",
+    "reason": "A consulta conta registros de internação com IDADE = 0 e MORTE = true. O catálogo define IDADE em anos completos, sendo zero para menores de um ano; MORTE indica óbito durante a internação. A tabela e os campos usados correspondem ao catálogo."
+  },
+  "status": "Corrected",
+  "question": "Quantas internações de pacientes com idade zero resultaram em morte?",
+  "sql": "SELECT COUNT(*) AS mortes_idade_zero FROM internacao WHERE \"IDADE\" = 0 AND \"MORTE\" = true",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "mortes_idade_zero"
+    ],
+    "rows": [
+      [
+        307112
+      ]
+    ],
+    "truncated": false,
+    "seconds": 1.7230127910152078
+  },
+  "difficulty": "easy",
+  "category": "filtro",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta e o SQL são semanticamente consistentes: a unidade contada é a internação/AIH, não pessoas únicas; `IDADE = 0` significa idade em anos completos, incluindo menores de 1 ano, e `MORTE = true` indica óbito durante a internação. `COUNT(*)` é apropriado no grão de uma linha por AIH e não há joins que possam duplicar registros, nem filtros temporais ou de cobertura adicionais. O resultado é 307.112 internações com essas condições."
+  }
+}

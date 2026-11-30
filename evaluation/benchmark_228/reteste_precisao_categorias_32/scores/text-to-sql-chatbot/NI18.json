@@ -1,0 +1,47 @@
+{
+  "id": "NI18",
+  "system": "text-to-sql-chatbot",
+  "category": "Diagnóstico",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "permanencia_media_dias"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        3.6018108512387688
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 3.6,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A consulta usa DT_INTER no ano de 2015 e seleciona DIAG_PRINC pelo prefixo K35, incluindo subcategorias, como solicitado. A média calculada, 3,6018108512387688 dias, arredondada a duas casas decimais, é 3,60 dias, equivalente ao resultado esperado de 3,6 dias. A ressalva sobre o uso de DT_INTER é pertinente e não contradiz a resposta.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A média de 3,6018108512387688 dias corresponde ao resultado da execução. O filtro usa DT_INTER no ano de 2015, como solicitado por “iniciadas em 2015”, e DIAG_PRINC LIKE 'K35%' inclui a categoria K35 e suas subcategorias, conforme a regra de códigos CID sem ponto. A observação sobre esse recorte poder diferir do critério usual DT_SAIDA também é compatível com os metadados."
+  }
+}

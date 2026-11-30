@@ -1,0 +1,51 @@
+{
+  "id": "GT033",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "idade_media",
+      "_base",
+      "_validos_idade_media"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        39.83804216315965,
+        211824495,
+        211824495
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 39.83804216315965,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa a idade média em anos como 39,84, arredondamento correto do resultado obtido (39,83804216315965). O SQL calcula a média de IDADE nas internações; a coluna auxiliar de contagem não altera o valor solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A média de 39,84 anos corresponde ao resultado de 39,838..., calculado sobre 211.824.495 internações; todas têm idade registrada. A unidade de análise e o intervalo de anos disponíveis para entradas também são compatíveis com os metadados."
+  }
+}

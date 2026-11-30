@@ -1,0 +1,47 @@
+{
+  "id": "NI11",
+  "system": "agent-txt2sql-langgraph",
+  "category": "Financeiro",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "total_aihs"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        0
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 0,
+    "literal_found": false
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta informa corretamente que nenhuma AIH atende ao critério, em concordância com o resultado esperado de 0. Porém, o SQL usa MARCA_UTI <> 0, enquanto a referência exige MARCA_UTI > 0; esses filtros não são semanticamente equivalentes.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta conta AIHs com alta em 2019, MARCA_UTI diferente de zero e VAL_UTI igual a zero. O resultado executado é 0, sustentando a afirmação de que nenhuma AIH desse recorte satisfaz os filtros."
+  }
+}

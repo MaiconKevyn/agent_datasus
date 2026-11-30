@@ -1,0 +1,101 @@
+{
+  "id": "GT127",
+  "system": "text-to-sql-chatbot",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid",
+      "diagnostico",
+      "internacoes_primeiro_periodo",
+      "internacoes_segundo_periodo",
+      "queda_internacoes"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "A09",
+        "Diarreia e gastroenterite orig infecc presum",
+        1023825,
+        425235,
+        598590
+      ],
+      [
+        "O800",
+        "Parto espontaneo cefalico",
+        4100669,
+        3573748,
+        526921
+      ],
+      [
+        "J459",
+        "Asma NE",
+        764752,
+        295966,
+        468786
+      ],
+      [
+        "O808",
+        "Outr tipos de parto unico espontaneo",
+        552701,
+        214717,
+        337984
+      ],
+      [
+        "O809",
+        "Parto unico espontaneo NE",
+        1130350,
+        794469,
+        335881
+      ],
+      [
+        "A049",
+        "Infecc intestinal bacter NE",
+        463823,
+        129206,
+        334617
+      ],
+      [
+        "J188",
+        "Outr pneumonias dev microorg NE",
+        436925,
+        136288,
+        300637
+      ],
+      [
+        "O821",
+        "Parto p/cesariana de emergencia",
+        622829,
+        338103,
+        284726
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente os quatro maiores diagnósticos e suas quedas: 598.590, 526.921, 468.786 e 337.984. Porém, a pergunta pede os 10 diagnósticos, e os outros seis não são identificados: dizer apenas que suas quedas variam de 335.881 a 269.242 não apresenta os diagnósticos nem cada valor. As alegações feitas são sustentadas pelo resultado da execução. O SQL calcula as contagens nos períodos solicitados, aplica o limite de mais de 1.000 internações no primeiro período e ordena pelas quedas; desconsiderada a coluna auxiliar CID, o resultado exibido corresponde integralmente às entidades e valores esperados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As quedas citadas para os quatro primeiros diagnósticos e o intervalo das demais reduções são compatíveis com as linhas retornadas pela execução. A explicação identifica corretamente a data de entrada e os períodos inclusivos, e a consulta aplica o critério de mais de 1.000 internações no primeiro período, contando ausência no segundo período como zero. O resumo não apresenta todas as dez linhas, mas falta de cobertura não é alucinação."
+  }
+}

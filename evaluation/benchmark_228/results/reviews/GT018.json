@@ -1,0 +1,68 @@
+{
+  "id": "GT018",
+  "original": {
+    "id": "GT018",
+    "difficulty": "medium",
+    "question": "Quantos habitantes tem o município que tem a maior população segundo dados do IBGE?",
+    "query": "WITH latest_year AS (\n    SELECT MAX(\"NU_ANO\") AS ano FROM socioeconomico WHERE \"QT_POPULACAO\" IS NOT NULL\n)\nSELECT mu.\"NO_MUNICIPIO\" AS municipio_maior_populacao,\n       s.\"QT_POPULACAO\" AS total_habitantes\nFROM socioeconomico s\nJOIN latest_year ly ON s.\"NU_ANO\" = ly.ano\nJOIN municipios mu ON s.\"CO_MUNICIPIO_6D\" = mu.\"CO_MUNICIPIO_6D\"\nWHERE s.\"QT_POPULACAO\" IS NOT NULL\nORDER BY s.\"QT_POPULACAO\" DESC\nLIMIT 1;",
+    "tables": [
+      "socioeconomico",
+      "municipios"
+    ],
+    "notes": "CRITICAL: dado_ibge was replaced by socioeconomico. Use current wide-format column QT_POPULACAO and join municipios for city name. Returns both city name and population count. Result: São Paulo",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": true,
+    "columns": [
+      "municipio_maior_populacao",
+      "total_habitantes"
+    ],
+    "rows": [
+      [
+        "São Paulo",
+        11895578
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.0023076250217854977
+  },
+  "candidate": {
+    "question": "Segundo os indicadores socioeconômicos, quantos habitantes tinha em 2024 o município mais populoso?",
+    "sql": "SELECT MAX(QT_POPULACAO) AS populacao FROM socioeconomico WHERE NU_ANO = 2024",
+    "category": "socioeconomico",
+    "prior_reason": "socioeconomico tem população; ano fixado no enunciado (a população muda por ano)."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Segundo os dados socioeconômicos disponíveis, qual município tinha a maior população no ano mais recente disponível (2024) e quantos habitantes tinha?",
+    "sql": "WITH populacao_maxima AS (\n    SELECT MAX(QT_POPULACAO) AS QT_POPULACAO\n    FROM socioeconomico\n    WHERE NU_ANO = 2024\n      AND QT_POPULACAO IS NOT NULL\n)\nSELECT mu.NO_MUNICIPIO AS municipio_maior_populacao,\n       s.QT_POPULACAO AS total_habitantes\nFROM socioeconomico s\nJOIN populacao_maxima p ON s.QT_POPULACAO = p.QT_POPULACAO\nJOIN municipios mu ON s.CO_MUNICIPIO_6D = mu.CO_MUNICIPIO_6D\nWHERE s.NU_ANO = 2024\n  AND s.QT_POPULACAO IS NOT NULL;",
+    "reason": "A candidata fixou 2024, que é o ano mais recente disponível em socioeconomico, mas a consulta retornava apenas o valor máximo, sem identificar o município pedido na intenção original. A versão corrigida retorna o município e sua população; se houver empate no máximo, preserva todos os municípios empatados.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Segundo os dados socioeconômicos disponíveis, qual município tinha a maior população no ano mais recente disponível (2024) e quantos habitantes tinha?",
+      "reason": "A pergunta explicita o ano mais recente disponível na tabela socioeconomico: 2024. A consulta compara a população dos municípios nesse ano e retorna o município ou municípios no máximo, incluindo empates. O município retornado corresponde ao construto de maior população."
+    }
+  },
+  "status": "Corrected",
+  "question": "Segundo os dados socioeconômicos disponíveis, qual município tinha a maior população no ano mais recente disponível (2024) e quantos habitantes tinha?",
+  "sql": "WITH populacao_maxima AS (\n    SELECT MAX(QT_POPULACAO) AS QT_POPULACAO\n    FROM socioeconomico\n    WHERE NU_ANO = 2024\n      AND QT_POPULACAO IS NOT NULL\n)\nSELECT mu.NO_MUNICIPIO AS municipio_maior_populacao,\n       s.QT_POPULACAO AS total_habitantes\nFROM socioeconomico s\nJOIN populacao_maxima p ON s.QT_POPULACAO = p.QT_POPULACAO\nJOIN municipios mu ON s.CO_MUNICIPIO_6D = mu.CO_MUNICIPIO_6D\nWHERE s.NU_ANO = 2024\n  AND s.QT_POPULACAO IS NOT NULL;",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "municipio_maior_populacao",
+      "total_habitantes"
+    ],
+    "rows": [
+      [
+        "São Paulo",
+        11895578
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.005696750013157725
+  },
+  "difficulty": "medium",
+  "category": "socioeconomico"
+}

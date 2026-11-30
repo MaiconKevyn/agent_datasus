@@ -1,0 +1,102 @@
+{
+  "state": "respondido",
+  "answer": "Município do indicador: Rio da Conceição · UF do município: TO — Maior taxa municipal registrada de mortalidade infantil por mil nascidos vivos: 96,77.\nMunicípio do indicador: Mirim Doce · UF do município: SC — Maior taxa municipal registrada de mortalidade infantil por mil nascidos vivos: 95,24.\nMunicípio do indicador: Capão Alto · UF do município: SC — Maior taxa municipal registrada de mortalidade infantil por mil nascidos vivos: 90,91.\nMunicípio do indicador: Coronel Pilar · UF do município: RS — Maior taxa municipal registrada de mortalidade infantil por mil nascidos vivos: 90,91.\nMunicípio do indicador: Cruzália · UF do município: SP — Maior taxa municipal registrada de mortalidade infantil por mil nascidos vivos: 90,91.\nMunicípio do indicador: Porto Vera Cruz · UF do município: RS — Maior taxa municipal registrada de mortalidade infantil por mil nascidos vivos: 90,91.\nMunicípio do indicador: Maurilândia do Tocantins · UF do município: TO — Maior taxa municipal registrada de mortalidade infantil por mil nascidos vivos: 83,33.\nMunicípio do indicador: Presidente Kubitschek · UF do município: MG — Maior taxa municipal registrada de mortalidade infantil por mil nascidos vivos: 83,33.\nMunicípio do indicador: Tio Hugo · UF do município: RS — Maior taxa municipal registrada de mortalidade infantil por mil nascidos vivos: 83,33.\nMunicípio do indicador: Cachoeira Grande · UF do município: MA — Maior taxa municipal registrada de mortalidade infantil por mil nascidos vivos: 81,97.",
+  "context": [
+    "Unidade de análise: registros município-ano.",
+    "Anos disponíveis (indicador): 2008, 2009, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2024.",
+    "Ano do indicador = 2021",
+    "Ranking solicitado: 10 grupos por Maior taxa municipal registrada de mortalidade infantil por mil nascidos vivos."
+  ],
+  "sql": "SELECT ms.NO_MUNICIPIO AS municipio, ms.SG_UF AS uf, max(s.VL_MORT_INFANTIL) AS maior_taxa_infantil, count(*) AS _base, count(s.VL_MORT_INFANTIL) AS _validos_maior_taxa_infantil\nFROM socioeconomico s\nLEFT JOIN municipios ms ON ms.CO_MUNICIPIO_6D = s.CO_MUNICIPIO_6D\nWHERE s.NU_ANO = ?\nGROUP BY 1, 2\nORDER BY maior_taxa_infantil DESC NULLS LAST, municipio ASC NULLS LAST, uf ASC NULLS LAST\nLIMIT 10",
+  "params": [
+    2021
+  ],
+  "rows": [
+    [
+      "Rio da Conceição",
+      "TO",
+      96.77
+    ],
+    [
+      "Mirim Doce",
+      "SC",
+      95.24
+    ],
+    [
+      "Capão Alto",
+      "SC",
+      90.91
+    ],
+    [
+      "Coronel Pilar",
+      "RS",
+      90.91
+    ],
+    [
+      "Cruzália",
+      "SP",
+      90.91
+    ],
+    [
+      "Porto Vera Cruz",
+      "RS",
+      90.91
+    ],
+    [
+      "Maurilândia do Tocantins",
+      "TO",
+      83.33
+    ],
+    [
+      "Presidente Kubitschek",
+      "MG",
+      83.33
+    ],
+    [
+      "Tio Hugo",
+      "RS",
+      83.33
+    ],
+    [
+      "Cachoeira Grande",
+      "MA",
+      81.97
+    ]
+  ],
+  "columns": [
+    "municipio",
+    "uf",
+    "maior_taxa_infantil"
+  ],
+  "sql_seconds": 0.00367,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.8529513749526814,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5018,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5015
+        },
+        "output_tokens": 242,
+        "output_tokens_details": {
+          "reasoning_tokens": 122
+        },
+        "total_tokens": 5260
+      }
+    }
+  ],
+  "wall_seconds": 4.064715082990006,
+  "system": "agent_datasus",
+  "id": "GT190",
+  "question": "Quais municípios tiveram as 10 maiores taxas de mortalidade infantil em 2021?"
+}

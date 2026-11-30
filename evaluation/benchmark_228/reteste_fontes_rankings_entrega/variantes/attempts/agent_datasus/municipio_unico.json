@@ -1,0 +1,53 @@
+{
+  "state": "respondido",
+  "answer": "Latitude (graus): -10,986599922180176.\nLongitude (graus): -37,10029983520508.",
+  "context": [
+    "Unidade de análise: registros do cadastro de municípios.",
+    "Município = Aracaju"
+  ],
+  "sql": "SELECT min(d.latitude) AS latitude, min(d.longitude) AS longitude, count(*) AS _base\nFROM municipios d\nWHERE lower(strip_accents(d.NO_MUNICIPIO)) = lower(strip_accents(?))\nLIMIT 30001",
+  "params": [
+    "Aracaju"
+  ],
+  "rows": [
+    [
+      -10.986599922180176,
+      -37.10029983520508
+    ]
+  ],
+  "columns": [
+    "latitude",
+    "longitude"
+  ],
+  "sql_seconds": 0.00229,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.2235860000364482,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5805,
+        "input_tokens_details": {
+          "cache_write_tokens": 5802,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 5802
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 163,
+        "output_tokens_details": {
+          "reasoning_tokens": 49
+        },
+        "total_tokens": 5968
+      }
+    }
+  ],
+  "wall_seconds": 4.184722125006374,
+  "system": "agent_datasus",
+  "id": "municipio_unico",
+  "question": "Quais as coordenadas de Aracaju no cadastro de municípios?"
+}

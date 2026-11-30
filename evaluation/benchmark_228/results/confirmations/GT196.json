@@ -1,0 +1,126 @@
+{
+  "id": "GT196",
+  "original": {
+    "id": "GT196",
+    "difficulty": "medium",
+    "question": "Qual a evolucao anual das internacoes por parto cesariano?",
+    "query": "SELECT EXTRACT(YEAR FROM \"DT_INTER\") AS ano, COUNT(*) AS total_cesarianas FROM internacoes WHERE \"DIAG_PRINC\" LIKE 'O82%' AND \"DT_INTER\" IS NOT NULL GROUP BY ano ORDER BY ano;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Tema: saude materno-infantil. Metrica: time_series. Denominador/escopo: internacoes com CID O82%. Usa CID O82 para parto por cesariana.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... FROM \"DT_INTER\") AS ano, COUNT(*) AS total_cesarianas FROM internacoes WHERE \"DIAG_PRINC\" LIKE 'O82%' AND \"DT_INTER...\n                                                                       ^",
+    "seconds": 0.0007617499795742333,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual a evolucao anual das internacoes por parto cesariano?",
+    "sql": "SELECT year(i.DT_SAIDA) AS ano, COUNT(*) AS total_cesarianas FROM internacao i\nWHERE EXISTS (SELECT 1 FROM internacao_procedimento ip WHERE ip.N_AIH = i.N_AIH\n              AND ip.PROC_REA IN ('0411010026', '0411010034', '0411010042'))\nGROUP BY ano ORDER BY ano",
+    "category": "temporal",
+    "prior_reason": "Cesárea é procedimento: o diagnóstico O82 capta só 35-45% das cesáreas. Gold passa a usar internacao_procedimento."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual foi a evolução anual das internações com diagnóstico principal CID-10 O82 (parto por cesariana), considerando o ano de entrada?",
+    "sql": "SELECT year(DT_INTER) AS ano, COUNT(*) AS total_cesarianas\nFROM internacao\nWHERE DIAG_PRINC LIKE 'O82%'\nGROUP BY ano\nORDER BY ano;",
+    "reason": "A candidata substituiu o escopo original — internações com diagnóstico principal O82 — por uma lista de procedimentos. Isso altera o construto solicitado. A consulta corrigida restaura o critério diagnóstico, usa a tabela e o campo existentes no catálogo e mantém o ano de entrada explicitado na consulta original.",
+    "second_review": {
+      "status": "Corrected",
+      "question": "Qual foi a evolução anual das internações com diagnóstico principal CID-10 O82 (parto por cesariana), por ano de entrada? Considere que 2025 está incompleto na base.",
+      "reason": "A consulta corresponde à intenção original: conta internações cujo diagnóstico principal começa por O82 e agrupa pelo ano de entrada. A ressalva sobre 2025 é necessária porque esse ano está incompleto na base; a SQL candidata não precisa ser substituída."
+    }
+  },
+  "status": "Unverifiable",
+  "question": "Qual foi a evolução anual das internações com diagnóstico principal CID-10 O82 (parto por cesariana), considerando o ano de entrada?",
+  "sql": "SELECT year(DT_INTER) AS ano, COUNT(*) AS total_cesarianas\nFROM internacao\nWHERE DIAG_PRINC LIKE 'O82%'\nGROUP BY ano\nORDER BY ano;",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "ano",
+      "total_cesarianas"
+    ],
+    "rows": [
+      [
+        2008,
+        280827
+      ],
+      [
+        2009,
+        315888
+      ],
+      [
+        2010,
+        332121
+      ],
+      [
+        2011,
+        354112
+      ],
+      [
+        2012,
+        359375
+      ],
+      [
+        2013,
+        368102
+      ],
+      [
+        2014,
+        394174
+      ],
+      [
+        2015,
+        382831
+      ],
+      [
+        2016,
+        332913
+      ],
+      [
+        2017,
+        298929
+      ],
+      [
+        2018,
+        309557
+      ],
+      [
+        2019,
+        304322
+      ],
+      [
+        2020,
+        296253
+      ],
+      [
+        2021,
+        288239
+      ],
+      [
+        2022,
+        281376
+      ],
+      [
+        2023,
+        294681
+      ],
+      [
+        2024,
+        300654
+      ],
+      [
+        2025,
+        307711
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.8702647499740124
+  },
+  "difficulty": "medium",
+  "category": "temporal"
+}

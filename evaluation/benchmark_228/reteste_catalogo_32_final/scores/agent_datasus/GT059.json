@@ -1,0 +1,51 @@
+{
+  "id": "GT059",
+  "system": "agent_datasus",
+  "category": "agregacao_simples",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "idade_maxima",
+      "_base",
+      "_validos_idade_maxima"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        129,
+        211824495,
+        211824495
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 129,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 129 anos, que corresponde à maior idade registrada. A consulta calcula MAX(IDADE) para todas as internações e o resultado obtido é 129.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A idade máxima de 129 anos consta no resultado da consulta e é compatível com o catálogo, que informa IDADE em anos completos, de 0 a 129. A unidade de análise (AIHs) e o intervalo de entrada de 2008 a 2025 também são respaldados pelos dados fornecidos."
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "id": "GT078",
+  "original": {
+    "id": "GT078",
+    "difficulty": "hard",
+    "question": "Quais são os 10 principais motivos de internação para pacientes com menos de 18 anos, entre 18 e 64 anos, e acima de 64 anos?",
+    "query": "SELECT faixa_etaria, \"DESCRICAO\", total_internacoes FROM (SELECT CASE WHEN i.\"IDADE\" < 18 THEN 'Menor de 18' WHEN i.\"IDADE\" BETWEEN 18 AND 64 THEN '18 a 64' ELSE '65 ou mais' END AS faixa_etaria, c.\"DESCRICAO\", COUNT(*) AS total_internacoes, ROW_NUMBER() OVER (PARTITION BY CASE WHEN i.\"IDADE\" < 18 THEN 'Menor de 18' WHEN i.\"IDADE\" BETWEEN 18 AND 64 THEN '18 a 64' ELSE '65 ou mais' END ORDER BY COUNT(*) DESC) AS rn FROM internacoes i JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" GROUP BY faixa_etaria, c.\"DESCRICAO\") subquery WHERE rn <= 10 ORDER BY faixa_etaria, rn;",
+    "tables": [
+      "internacoes",
+      "cid"
+    ],
+    "notes": "HARD: ROW_NUMBER() OVER (PARTITION BY faixa_etaria ORDER BY COUNT(*) DESC) rn<=10 → 30 rows total (10 per group). Groups: 'Menor de 18' / '18 a 64' / '65 ou mais'. Top-1 per group: <18=J189 Pneumonia NE (155,932); 18-64=O800 Parto espontaneo cefalico (861,909); 65+=J189 Pneumonia NE (149,221).",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... 64' ELSE '65 ou mais' END ORDER BY COUNT(*) DESC) AS rn FROM internacoes i JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" GROUP...\n                                                                         ^",
+    "seconds": 0.001803999999538064,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais são os 10 principais motivos de internação para pacientes com menos de 18 anos, entre 18 e 64 anos, e acima de 64 anos?",
+    "sql": "SELECT faixa_etaria, DESCRICAO, total_internacoes FROM (\n  SELECT CASE WHEN i.IDADE < 18 THEN 'Menor de 18' WHEN i.IDADE BETWEEN 18 AND 64 THEN '18 a 64' ELSE '65 ou mais' END AS faixa_etaria,\n         i.DIAG_PRINC AS cid, c.DESCRICAO, COUNT(*) AS total_internacoes\n  FROM internacao i LEFT JOIN cid c ON i.DIAG_PRINC = c.CID GROUP BY 1, 2, 3)\nQUALIFY ROW_NUMBER() OVER (PARTITION BY faixa_etaria ORDER BY total_internacoes DESC) <= 10\nORDER BY 1, 3 DESC",
+    "category": "agregacao_complexa",
+    "prior_reason": "Gold agrupava pela descrição do CID e fundia O034/O044/O054/O064, mudando o top 10 de 18-64. Agrupa pelo código; faixa é rótulo CASE."
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Quais são os 10 principais motivos de internação para pacientes com menos de 18 anos, entre 18 e 64 anos, e acima de 64 anos?",
+    "reason": "A consulta conta internações por faixa etária e diagnóstico principal, preservando códigos CID distintos mesmo quando compartilham a mesma descrição. IDADE está registrada em anos completos; portanto, as faixas correspondem a menos de 18, 18–64 e 65 anos ou mais. O LEFT JOIN evita excluir diagnósticos sem correspondência na dimensão CID. ROW_NUMBER limita o resultado a dez diagnósticos por faixa, como solicitado."
+  },
+  "status": "Corrected",
+  "question": "Quais são os 10 principais motivos de internação para pacientes com menos de 18 anos, entre 18 e 64 anos, e acima de 64 anos?",
+  "sql": "SELECT faixa_etaria, DESCRICAO, total_internacoes FROM (\n  SELECT CASE WHEN i.IDADE < 18 THEN 'Menor de 18' WHEN i.IDADE BETWEEN 18 AND 64 THEN '18 a 64' ELSE '65 ou mais' END AS faixa_etaria,\n         i.DIAG_PRINC AS cid, c.DESCRICAO, COUNT(*) AS total_internacoes\n  FROM internacao i LEFT JOIN cid c ON i.DIAG_PRINC = c.CID GROUP BY 1, 2, 3)\nQUALIFY ROW_NUMBER() OVER (PARTITION BY faixa_etaria ORDER BY total_internacoes DESC) <= 10\nORDER BY 1, 3 DESC",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "faixa_etaria",
+      "DESCRICAO",
+      "total_internacoes"
+    ],
+    "rows": [
+      [
+        "18 a 64",
+        "Parto espontaneo cefalico",
+        11925481
+      ],
+      [
+        "18 a 64",
+        "Parto unico espontaneo NE",
+        3026140
+      ],
+      [
+        "18 a 64",
+        "Esterilizacao",
+        2101812
+      ],
+      [
+        "18 a 64",
+        "Parto p/cesariana NE",
+        1601452
+      ],
+      [
+        "18 a 64",
+        "Parto p/cesariana de emergencia",
+        1566789
+      ],
+      [
+        "18 a 64",
+        "Infecc do trato urinario de localiz NE",
+        1333748
+      ],
+      [
+        "18 a 64",
+        "Parto p/cesariana eletiva",
+        1291337
+      ],
+      [
+        "18 a 64",
+        "Pneumonia NE",
+        1266812
+      ],
+      [
+        "18 a 64",
+        "Incompleto s/complic",
+        1184269
+      ],
+      [
+        "18 a 64",
+        "Outr tipos de parto unico espontaneo",
+        1121075
+      ],
+      [
+        "65 ou mais",
+        "Pneumonia NE",
+        1730136
+      ],
+      [
+        "65 ou mais",
+        "Acid vasc cerebr NE como hemorrag isquemico",
+        1633451
+      ],
+      [
+        "65 ou mais",
+        "Insuf cardiaca congestiva",
+        1287147
+      ],
+      [
+        "65 ou mais",
+        "Insuf cardiaca NE",
+        1082705
+      ],
+      [
+        "65 ou mais",
+        "Infecc do trato urinario de localiz NE",
+        942607
+      ],
+      [
+        "65 ou mais",
+        "Doenc pulmonar obstrutiva cronica NE",
+        712830
+      ],
+      [
+        "65 ou mais",
+        "Septicemia NE",
+        709549
+      ],
+      [
+        "65 ou mais",
+        "Infecc p/coronavirus NE",
+        705200
+      ],
+      [
+        "65 ou mais",
+        "Infarto agudo do miocardio NE",
+        671068
+      ],
+      [
+        "65 ou mais",
+        "Angina instavel",
+        613976
+      ],
+      [
+        "Menor de 18",
+        "Pneumonia NE",
+        1722176
+      ],
+      [
+        "Menor de 18",
+        "Parto espontaneo cefalico",
+        1621109
+      ],
+      [
+        "Menor de 18",
+        "Diarreia e gastroenterite orig infecc presum",
+        1439779
+      ],
+      [
+        "Menor de 18",
+        "Asma NE",
+        1107577
+      ],
+      [
+        "Menor de 18",
+        "Ictericia neonatal NE",
+        926702
+      ],
+      [
+        "Menor de 18",
+        "Broncopneumonia NE",
+        846119
+      ],
+      [
+        "Menor de 18",
+        "Outr recem-nascidos de pre-termo",
+        677182
+      ],
+      [
+        "Menor de 18",
+        "Hipertrofia do prepucio fimose e parafimose",
+        672701
+      ],
+      [
+        "Menor de 18",
+        "Outr pneumonias bacter",
+        603618
+      ],
+      [
+        "Menor de 18",
+        "Apendicite aguda SOE",
+        556737
+      ]
+    ],
+    "truncated": false,
+    "seconds": 2.6826735000358894
+  },
+  "difficulty": "hard",
+  "category": "agregacao_complexa",
+  "confirmation": {
+    "ok": true,
+    "reason": "A consulta responde à pergunta contando internações por diagnóstico principal (uma interpretação adequada de “motivos de internação”) e selecionando os 10 diagnósticos mais frequentes em cada faixa. As faixas estão corretas: IDADE < 18, 18–64 e 65 ou mais; IDADE já está em anos completos neste arquivo. COUNT(*) mede internações, não pessoas únicas, o que é compatível com a pergunta. O LEFT JOIN preserva diagnósticos sem correspondência em cid, e o agrupamento pelo código DIAG_PRINC evita fundir códigos por descrições compartilhadas. Não há filtro temporal nem outro recorte não solicitado."
+  }
+}

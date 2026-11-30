@@ -1,0 +1,59 @@
+{
+  "state": "respondido",
+  "answer": "UF de residência: MA — Valor total das AIHs (R$): 7.780.473.718,58.\nUF de residência: RS — Valor total das AIHs (R$): 23.982.815.639,14.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "UF de residência em MA / RS"
+  ],
+  "sql": "SELECT mr.SG_UF AS uf_res, sum(i.VAL_TOT) AS valor_total, count(*) AS _base, count(i.VAL_TOT) AS _validos_valor_total\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = i.MUNIC_RES\nWHERE lower(strip_accents(mr.SG_UF)) IN (lower(strip_accents(?)), lower(strip_accents(?)))\nGROUP BY 1\nORDER BY uf_res ASC NULLS LAST\nLIMIT 51",
+  "params": [
+    "MA",
+    "RS"
+  ],
+  "rows": [
+    [
+      "MA",
+      7780473718.579164
+    ],
+    [
+      "RS",
+      23982815639.13863
+    ]
+  ],
+  "columns": [
+    "uf_res",
+    "valor_total"
+  ],
+  "sql_seconds": 0.30612,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.8418755830498412,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 3352,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 3349
+        },
+        "output_tokens": 80,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 3432
+      }
+    }
+  ],
+  "wall_seconds": 4.004850916971918,
+  "system": "agent_datasus",
+  "id": "GT187",
+  "question": "Qual o valor total de internações por estado de residência, MA e RS?"
+}

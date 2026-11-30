@@ -1,0 +1,67 @@
+{
+  "state": "answered",
+  "answer": "14,93% das internações de pessoas com 75 anos ou mais iniciadas em 2022 tiveram uso de UTI, independentemente de cobrança. «Começaram em 2022» foi considerado pela data de entrada.",
+  "sql": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE MARCA_UTI > 0) / NULLIF(COUNT(*), 0), 2) AS percentual_com_uso_uti\nFROM internacao\nWHERE IDADE >= 75\n  AND year(DT_INTER) = 2022",
+  "rows": [
+    [
+      14.93
+    ]
+  ],
+  "columns": [
+    "percentual_com_uso_uti"
+  ],
+  "sql_seconds": 0.18710562505293638,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.922379750059918,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12810,
+        "completion_tokens": 290,
+        "total_tokens": 13100,
+        "prompt_tokens_details": {
+          "cached_tokens": 12807,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 53,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 510,
+        "completion_tokens": 51,
+        "total_tokens": 561,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 6.470352582982741,
+  "system": "text-to-sql-chatbot",
+  "id": "NI06",
+  "question": "Entre as internações de pessoas com pelo menos 75 anos que começaram em 2022, qual percentual teve uso de UTI, independentemente de haver cobrança de UTI?"
+}

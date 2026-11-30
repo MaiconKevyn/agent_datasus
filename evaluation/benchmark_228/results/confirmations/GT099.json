@@ -1,0 +1,55 @@
+{
+  "id": "GT099",
+  "original": {
+    "id": "GT099",
+    "difficulty": "easy",
+    "question": "Qual o total gasto em internações de UTI?",
+    "query": "SELECT SUM(\"VAL_UTI\") AS total_gasto_uti FROM internacoes WHERE \"VAL_UTI\" > 0;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "CRITICAL: uti_detalhes absorbed into internacoes. VAL_UTI > 0 identifies UTI admissions. Result: ~R$9.36 billion.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT SUM(\"VAL_UTI\") AS total_gasto_uti FROM internacoes WHERE \"VAL_UTI\" > 0;\n                                                      ^",
+    "seconds": 0.0005992079968564212,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual o total gasto em internações de UTI?",
+    "sql": "SELECT SUM(\"VAL_UTI\") AS total_gasto_uti FROM internacao WHERE \"VAL_UTI\" > 0",
+    "category": "filtro",
+    "prior_reason": "'Total gasto em internações de UTI' aceita SUM(VAL_UTI) ou o custo total das internações com UTI."
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Qual o total gasto em internações de UTI?",
+    "reason": "A consulta soma VAL_UTI apenas nas AIHs com valor de UTI positivo, medindo o gasto registrado em UTI — não o custo total da internação. A redação é compatível com esse construto."
+  },
+  "status": "Corrected",
+  "question": "Qual foi o valor total faturado pelas internações que utilizaram UTI, considerando todo o valor da internação?",
+  "sql": "SELECT sum(VAL_TOT) FROM internacao WHERE MARCA_UTI>0",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "sum(VAL_TOT)"
+    ],
+    "rows": [
+      [
+        174226967528.21716
+      ]
+    ],
+    "truncated": false,
+    "seconds": 1.9618047920521349
+  },
+  "difficulty": "easy",
+  "category": "filtro",
+  "manual_reason": "A pergunta pede o gasto das internações com UTI, incluindo todos os componentes.",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta final esclarece razoavelmente que se deseja somar o valor total da AIH para internações que utilizaram UTI. O SQL é semanticamente equivalente: MARCA_UTI > 0 identifica uso de UTI e VAL_TOT soma o valor integral faturado de cada internação, sem confundi-lo com VAL_UTI, que é apenas o valor faturado de UTI. A unidade contada é a internação/AIH, não pessoas únicas; não há joins que possam duplicar linhas. Como o pedido abrange todo o período, não há filtro temporal indevido. A expressão “todo o valor da internação” distingue o objetivo do gasto apenas com UTI."
+  }
+}

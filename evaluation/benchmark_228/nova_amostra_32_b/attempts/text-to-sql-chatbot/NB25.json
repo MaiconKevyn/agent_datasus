@@ -1,0 +1,46 @@
+{
+  "state": "answered",
+  "answer": "Código IBGE de sete dígitos de Santarém (PA): 1.506.807.",
+  "sql": "SELECT CO_MUNICIPIO_7D AS codigo_ibge_7d\nFROM municipios\nWHERE strip_accents(NO_MUNICIPIO) = strip_accents('Santarém')\n  AND SG_UF = 'PA'\nLIMIT 100",
+  "rows": [
+    [
+      1506807
+    ]
+  ],
+  "columns": [
+    "codigo_ibge_7d"
+  ],
+  "sql_seconds": 0.0005594580434262753,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.5197327500209212,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12920,
+        "completion_tokens": 348,
+        "total_tokens": 13268,
+        "prompt_tokens_details": {
+          "cached_tokens": 12574,
+          "cache_write_tokens": 343,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 109,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 4.113441459019668,
+  "system": "text-to-sql-chatbot",
+  "id": "NB25",
+  "question": "No cadastro de municípios, qual é o código IBGE de sete dígitos de Santarém, no Pará?"
+}

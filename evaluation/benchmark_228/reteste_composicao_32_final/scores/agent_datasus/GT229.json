@@ -1,0 +1,92 @@
+{
+  "id": "GT229",
+  "system": "agent_datasus",
+  "category": "hospital",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf_res",
+      "uf_hosp",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "GO",
+        "DF",
+        687190,
+        687190
+      ],
+      [
+        "MA",
+        "PI",
+        152276,
+        152276
+      ],
+      [
+        "MG",
+        "SP",
+        141547,
+        141547
+      ],
+      [
+        "BA",
+        "PE",
+        128697,
+        128697
+      ],
+      [
+        "PE",
+        "BA",
+        78724,
+        78724
+      ],
+      [
+        "SC",
+        "PR",
+        58944,
+        58944
+      ],
+      [
+        "BA",
+        "SE",
+        52131,
+        52131
+      ],
+      [
+        "PB",
+        "PE",
+        48319,
+        48319
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 10 pares de UFs e os respectivos volumes, todos coincidentes com os resultados esperados. O SQL filtra altas de 2008 a 2025, exclui internações dentro da mesma UF e calcula e ordena o volume por par. A ressalva de que 2025 está incompleto também aparece no contexto.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez pares de UFs e suas contagens correspondem às linhas retornadas pela execução SQL. A unidade AIH é compatível com a granularidade da tabela de internações. A resposta não afirma que 2025 está completo; a ausência de um aviso sobre a cobertura parcial é falta de informação, não uma afirmação inventada."
+  }
+}

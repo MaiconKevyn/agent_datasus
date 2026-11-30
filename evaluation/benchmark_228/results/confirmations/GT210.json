@@ -1,0 +1,194 @@
+{
+  "id": "GT210",
+  "original": {
+    "id": "GT210",
+    "difficulty": "hard",
+    "question": "Qual procedimento mais frequente em cada capitulo CID?",
+    "query": "WITH agg AS (SELECT c.\"DS_CAPITULO\" AS capitulo_cid, p.\"NOME_PROC\" AS procedimento, COUNT(*) AS total_procedimentos FROM internacao_procedimento ip JOIN internacoes i ON ip.\"N_AIH\" = i.\"N_AIH\" JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" JOIN procedimentos p ON ip.\"PROC_REA\" = p.\"PROC_REA\" GROUP BY c.\"DS_CAPITULO\", p.\"NOME_PROC\"), ranked AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY capitulo_cid ORDER BY total_procedimentos DESC) AS rn FROM agg) SELECT capitulo_cid, procedimento, total_procedimentos FROM ranked WHERE rn = 1 ORDER BY total_procedimentos DESC LIMIT 20;",
+    "tables": [
+      "internacao_procedimento",
+      "internacoes",
+      "cid",
+      "procedimentos"
+    ],
+    "notes": "Tema: procedimentos. Metrica: top_per_group. Denominador/escopo: procedimentos por capitulo CID. Usa janela por capitulo CID para selecionar procedimento mais frequente.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...*) AS total_procedimentos FROM internacao_procedimento ip JOIN internacoes i ON ip.\"N_AIH\" = i.\"N_AIH\" JOIN cid c ON i...\n                                                                          ^",
+    "seconds": 0.0009673329768702388,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual procedimento mais frequente em cada capitulo CID?",
+    "sql": "SELECT capitulo, procedimento, total FROM (\n  SELECT c.DS_CAPITULO AS capitulo, p.NOME_PROC AS procedimento, COUNT(DISTINCT ip.N_AIH) AS total\n  FROM internacao_procedimento ip JOIN internacao i ON i.N_AIH = ip.N_AIH\n  JOIN cid c ON i.DIAG_PRINC = c.CID JOIN procedimentos p ON ip.PROC_REA = p.PROC_REA\n  GROUP BY 1, 2)\nQUALIFY ROW_NUMBER() OVER (PARTITION BY capitulo ORDER BY total DESC) = 1\nORDER BY total DESC",
+    "category": "agregacao_complexa",
+    "prior_reason": "PROC_REA migrado. Exclui diagnósticos sem capítulo (códigos só em cid_manuais); variantes com LEFT JOIN e contagem por linha aceitas."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Para cada capítulo CID do diagnóstico principal com internações e procedimentos registrados, qual procedimento realizado aparece mais vezes nas linhas de procedimentos? Inclua todos os procedimentos empatados na primeira posição de cada capítulo.",
+    "sql": "WITH procedimentos_completos AS (\n  SELECT PROC_REA, NOME_PROC FROM procedimentos\n  UNION ALL\n  SELECT PROC_REA, NOME_PROC FROM procedimentos_manuais\n),\ncids_completos AS (\n  SELECT CID, DS_CAPITULO FROM cid\n  UNION ALL\n  SELECT CID, DS_CAPITULO FROM cid_manuais\n),\nagg AS (\n  SELECT c.DS_CAPITULO AS capitulo_cid,\n         ip.PROC_REA AS codigo_procedimento,\n         p.NOME_PROC AS procedimento,\n         COUNT(*) AS total_linhas_procedimento\n  FROM internacao_procedimento ip\n  JOIN internacao i ON ip.N_AIH = i.N_AIH\n  JOIN cids_completos c ON i.DIAG_PRINC = c.CID\n  JOIN procedimentos_completos p ON ip.PROC_REA = p.PROC_REA\n  GROUP BY c.DS_CAPITULO, ip.PROC_REA, p.NOME_PROC\n),\nranked AS (\n  SELECT *, RANK() OVER (\n    PARTITION BY capitulo_cid\n    ORDER BY total_linhas_procedimento DESC\n  ) AS posicao\n  FROM agg\n)\nSELECT capitulo_cid, codigo_procedimento, procedimento, total_linhas_procedimento\nFROM ranked\nWHERE posicao = 1\nORDER BY total_linhas_procedimento DESC, capitulo_cid, codigo_procedimento",
+    "reason": "A consulta candidata conta linhas de procedimentos, em consonância com a pergunta, e preserva empates com RANK. Porém, agrupa apenas pelo nome: descrições compartilhadas por códigos distintos podem fundir procedimentos e alterar o vencedor. Corrigi o agrupamento para usar PROC_REA e incluí o código no resultado. A pergunta delimita os capítulos com registros observados, pois os INNER JOINs não produzem linhas para capítulos sem internações ou procedimentos correspondentes."
+  },
+  "status": "Corrected",
+  "question": "Para cada capítulo CID do diagnóstico principal com internações e procedimentos registrados, qual procedimento realizado aparece mais vezes nas linhas de procedimentos? Inclua todos os procedimentos empatados na primeira posição de cada capítulo.",
+  "sql": "WITH procedimentos_completos AS (\n  SELECT PROC_REA, NOME_PROC FROM procedimentos\n  UNION ALL\n  SELECT PROC_REA, NOME_PROC FROM procedimentos_manuais\n),\ncids_completos AS (\n  SELECT CID, DS_CAPITULO FROM cid\n  UNION ALL\n  SELECT CID, DS_CAPITULO FROM cid_manuais\n),\nagg AS (\n  SELECT c.DS_CAPITULO AS capitulo_cid,\n         ip.PROC_REA AS codigo_procedimento,\n         p.NOME_PROC AS procedimento,\n         COUNT(*) AS total_linhas_procedimento\n  FROM internacao_procedimento ip\n  JOIN internacao i ON ip.N_AIH = i.N_AIH\n  JOIN cids_completos c ON i.DIAG_PRINC = c.CID\n  JOIN procedimentos_completos p ON ip.PROC_REA = p.PROC_REA\n  GROUP BY c.DS_CAPITULO, ip.PROC_REA, p.NOME_PROC\n),\nranked AS (\n  SELECT *, RANK() OVER (\n    PARTITION BY capitulo_cid\n    ORDER BY total_linhas_procedimento DESC\n  ) AS posicao\n  FROM agg\n)\nSELECT capitulo_cid, codigo_procedimento, procedimento, total_linhas_procedimento\nFROM ranked\nWHERE posicao = 1\nORDER BY total_linhas_procedimento DESC, capitulo_cid, codigo_procedimento",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "capitulo_cid",
+      "codigo_procedimento",
+      "procedimento",
+      "total_linhas_procedimento"
+    ],
+    "rows": [
+      [
+        "XV. Gravidez, parto e puerpério",
+        "0310010039",
+        "PARTO NORMAL",
+        17638613
+      ],
+      [
+        "X. Doenças do aparelho respiratório",
+        "0303140151",
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        11696513
+      ],
+      [
+        "I. Algumas doenças infecciosas e parasitárias",
+        "0303010061",
+        "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+        4731121
+      ],
+      [
+        "V. Transtornos mentais e comportamentais",
+        "0303170093",
+        "TRATAMENTO EM PSIQUIATRIA (POR DIA)",
+        4281276
+      ],
+      [
+        "IX. Doenças do aparelho circulatório",
+        "0303060212",
+        "TRATAMENTO DE INSUFICIENCIA CARDIACA",
+        4019464
+      ],
+      [
+        "XIV. Doenças do aparelho geniturinário",
+        "0303150050",
+        "TRATAMENTO DE OUTRAS DOENCAS DO APARELHO URINARIO",
+        2541318
+      ],
+      [
+        "XI. Doenças do aparelho digestivo",
+        "0407030026",
+        "COLECISTECTOMIA",
+        2204914
+      ],
+      [
+        "II. Neoplasias [tumores]",
+        "0304100021",
+        "TRATAMENTO CLINICO DE PACIENTE ONCOLOGICO",
+        2092425
+      ],
+      [
+        "XIX. Lesões, envenenamento e outras consequências de causas externas",
+        "0308010019",
+        "TRATAMENTO DE TRAUMATISMOS DE LOCALIZACAO ESPECIFICADA / NAO ESPECIFICADA",
+        2047323
+      ],
+      [
+        "IV. Doenças endócrinas, nutricionais e metabólicas",
+        "0303030038",
+        "TRATAMENTO DE DIABETES MELLITUS",
+        1807168
+      ],
+      [
+        "XVI. Algumas afecções originadas no período perinatal",
+        "0303160039",
+        "TRATAMENTO DE OUTROS TRANSTORNOS ORIGINADOS NO PERIODO PERINATAL",
+        1413521
+      ],
+      [
+        "XXI. Fatores que influenciam o estado de saúde",
+        "0409060186",
+        "LAQUEADURA TUBARIA",
+        884555
+      ],
+      [
+        "VI. Doenças do sistema nervoso",
+        "0303040165",
+        "TRATAMENTO DE CRISES EPILETICAS NAO CONTROLADAS",
+        765412
+      ],
+      [
+        "XII. Doenças da pele e do tecido subcutâneo",
+        "0401020100",
+        "EXTIRPACAO E SUPRESSAO DE LESAO DE PELE E DE TECIDO CELULAR SUBCUTANEO",
+        666814
+      ],
+      [
+        "VII. Doenças do olho e anexos",
+        "0405050372",
+        "FACOEMULSIFICACAO C/ IMPLANTE DE LENTE INTRA-OCULAR DOBRAVEL",
+        622245
+      ],
+      [
+        "XVIII. Sintomas, sinais e achados anormais",
+        "0301060088",
+        "DIAGNOSTICO E/OU ATENDIMENTO DE URGENCIA EM CLINICA MEDICA",
+        619199
+      ],
+      [
+        "III. Doenças do sangue e dos órgãos hematopoéticos",
+        "0303020032",
+        "TRATAMENTO DE ANEMIA APLASTICA E OUTRAS ANEMIAS",
+        539512
+      ],
+      [
+        "XIII. Doenças do sistema osteomuscular e do tecido conjuntivo",
+        "0415010012",
+        "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+        347487
+      ],
+      [
+        "VIII. Doenças do ouvido e da apófise mastóide",
+        "0303140070",
+        "TRATAMENTO DE DOENCA DO OUVIDO EXTERNO MEDIO E DA MASTOIDE",
+        148861
+      ],
+      [
+        "XVII. Malformações congênitas, deformidades e anomalias cromossômicas",
+        "0415010012",
+        "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+        143582
+      ],
+      [
+        "XX. Causas externas de morbidade e de mortalidade",
+        "0301060088",
+        "DIAGNOSTICO E/OU ATENDIMENTO DE URGENCIA EM CLINICA MEDICA",
+        5887
+      ],
+      [
+        "XXII. Códigos para propósitos especiais",
+        "0303010223",
+        "TRATAMENTO DE INFECCAO PELO CORONAVIRUS ? COVID 19",
+        1413
+      ]
+    ],
+    "truncated": false,
+    "seconds": 18.885074124962557
+  },
+  "difficulty": "hard",
+  "category": "agregacao_complexa",
+  "resource_retry": {
+    "initial_error": "interrupt error: interrupted!",
+    "successful": true
+  },
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta final esclarece de forma compatível com a pergunta original que a frequência é contada em linhas de procedimentos, não em pessoas únicas nem em internações distintas. O SQL conta essas linhas por capítulo do diagnóstico principal e código de procedimento; os joins usam as tabelas fato e incluem os complementos manuais de CID e procedimentos. RANK() com posicao = 1 preserva empates. Portanto, o resultado responde à interpretação declarada para os capítulos com correspondências registradas."
+  }
+}

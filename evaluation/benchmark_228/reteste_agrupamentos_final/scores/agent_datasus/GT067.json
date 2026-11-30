@@ -1,0 +1,83 @@
+{
+  "id": "GT067",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "especialidade",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 16,
+    "rows": [
+      [
+        "BUCO MAXILO FACIAL",
+        67953885,
+        67953885
+      ],
+      [
+        "CARDIOLOGIA",
+        37822440,
+        37822440
+      ],
+      [
+        "CIRURGIA GERAL",
+        76642691,
+        76642691
+      ],
+      [
+        "CIRURGICO/DIAGNOSTICO/TERAPEUTICO",
+        22636907,
+        22636907
+      ],
+      [
+        "ENDOCRINOLOGIA",
+        404202,
+        404202
+      ],
+      [
+        "GASTROENTEROLOGIA",
+        3121276,
+        3121276
+      ],
+      [
+        "GINECOLOGIA",
+        120359,
+        120359
+      ],
+      [
+        "NEFROLOGIAUROLOGIA",
+        287498,
+        287498
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Incorrect",
+  "complete": false,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "rotulo",
+  "reason": "Os cinco valores citados aparecem no resultado da execução, associados aos rótulos apresentados. Porém, esses rótulos não correspondem às especialidades pedidas segundo a referência: por exemplo, 67.953.885 deveria ser «Cirúrgico», não «BUCO MAXILO FACIAL», e 76.642.691 deveria ser «Clínico», não «CIRURGIA GERAL». Além disso, a resposta não apresenta a lista completa. O SQL agrupa pelas descrições da tabela especialidade, em vez de calcular as categorias definidas na consulta de referência.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": true,
+    "reason": "Os números e rótulos citados coincidem com as linhas retornadas pela consulta. Porém, o catálogo afirma explicitamente que internacao.ESPEC não corresponde à dimensão especialidade: a junção troca os rótulos. Assim, apresentar esses totais como contagens das especialidades nomeadas é contradito pelos metadados. A frase sobre os demais grupos nos detalhes é compatível com as linhas retornadas."
+  }
+}

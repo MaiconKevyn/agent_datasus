@@ -1,0 +1,49 @@
+{
+  "state": "respondido",
+  "answer": "Permanência média (dias): 4,92.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025."
+  ],
+  "sql": "SELECT avg(i.DIAS_PERM) AS media_dias, count(*) AS _base, count(i.DIAS_PERM) AS _validos_media_dias\nFROM internacao i\nLIMIT 51",
+  "params": [],
+  "rows": [
+    [
+      4.919910032123528
+    ]
+  ],
+  "columns": [
+    "media_dias"
+  ],
+  "sql_seconds": 0.053090000000000005,
+  "executed": true,
+  "kind": "answered",
+  "latency": 1.9110613749944605,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 3360,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 3357
+        },
+        "output_tokens": 84,
+        "output_tokens_details": {
+          "reasoning_tokens": 22
+        },
+        "total_tokens": 3444
+      }
+    }
+  ],
+  "wall_seconds": 3.1101536250207573,
+  "system": "agent_datasus",
+  "id": "GT017",
+  "question": "Qual o tempo médio de permanência hospitalar, em dias, entre as internações do SUS registradas na base?"
+}

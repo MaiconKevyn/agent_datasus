@@ -1,0 +1,95 @@
+{
+  "id": "GT070",
+  "original": {
+    "id": "GT070",
+    "difficulty": "medium",
+    "question": "Quais os 10 motivos mais comuns de internação para pacientes indígenas?",
+    "query": "SELECT c.\"DESCRICAO\", COUNT(*) AS total_internacoes FROM internacoes i JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" WHERE i.\"RACA_COR\" = 5 GROUP BY c.\"DESCRICAO\" ORDER BY total_internacoes DESC LIMIT 10;",
+    "tables": [
+      "internacoes",
+      "cid"
+    ],
+    "notes": "RACA_COR = 5 filters indigenous patients. 'motivos mais comuns' = description only (no explicit CID code request). LIMIT 10. Top: Parto espontaneo cefalico ~7,668",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT c.\"DESCRICAO\", COUNT(*) AS total_internacoes FROM internacoes i JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" WHERE...\n                                                                 ^",
+    "seconds": 0.0005847079446539283,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais os 10 motivos mais comuns de internação para pacientes indígenas?",
+    "sql": "SELECT c.\"DESCRICAO\", COUNT(*) AS total_internacoes FROM internacao i LEFT JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" WHERE i.\"RACA_COR\" = 5 GROUP BY c.\"DESCRICAO\" ORDER BY total_internacoes DESC LIMIT 10",
+    "category": "join_dimensao",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais são os 10 diagnósticos principais mais frequentes nas internações de pacientes indígenas?",
+    "sql": "SELECT COALESCE(c.DESCRICAO, cm.DESCRICAO) AS diagnostico, COUNT(*) AS total_internacoes FROM internacao i LEFT JOIN cid c ON i.DIAG_PRINC = c.CID LEFT JOIN cid_manuais cm ON i.DIAG_PRINC = cm.CID WHERE i.RACA_COR = 5 GROUP BY COALESCE(c.DESCRICAO, cm.DESCRICAO) ORDER BY total_internacoes DESC LIMIT 10",
+    "reason": "A intenção original usa o diagnóstico principal como medida de “motivo”. A pergunta foi explicitada para evitar sugerir que a base registra uma causa mais ampla. O LEFT JOIN apenas com cid deixa de rotular 2.732 códigos existentes em cid_manuais e os agrupa indevidamente em uma categoria nula; a consulta passa a incluir essas descrições. A contagem é de internações (uma linha por AIH), e RACA_COR = 5 identifica pacientes indígenas.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Quais são os 10 diagnósticos principais mais frequentes nas internações de pacientes indígenas?",
+      "reason": "A pergunta esclarece que “motivos” se refere ao diagnóstico principal. O filtro RACA_COR = 5 corresponde a pacientes indígenas, e cada linha de internacao representa uma AIH, portanto COUNT(*) conta internações. Os LEFT JOINs preservam diagnósticos sem correspondência nas dimensões; agrupar pela descrição mantém a intenção original de apresentar motivos por descrição, sem exigir códigos CID."
+    }
+  },
+  "status": "Corrected",
+  "question": "Quais são os 10 diagnósticos principais mais frequentes nas internações de pacientes indígenas?",
+  "sql": "SELECT COALESCE(c.DESCRICAO, cm.DESCRICAO) AS diagnostico, COUNT(*) AS total_internacoes FROM internacao i LEFT JOIN cid c ON i.DIAG_PRINC = c.CID LEFT JOIN cid_manuais cm ON i.DIAG_PRINC = cm.CID WHERE i.RACA_COR = 5 GROUP BY COALESCE(c.DESCRICAO, cm.DESCRICAO) ORDER BY total_internacoes DESC LIMIT 10",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "diagnostico",
+      "total_internacoes"
+    ],
+    "rows": [
+      [
+        "Parto espontaneo cefalico",
+        82697
+      ],
+      [
+        "Pneumonia NE",
+        33614
+      ],
+      [
+        "Parto unico espontaneo NE",
+        25956
+      ],
+      [
+        "Diarreia e gastroenterite orig infecc presum",
+        24996
+      ],
+      [
+        "Broncopneumonia NE",
+        13305
+      ],
+      [
+        "Pneumonia bacter NE",
+        11357
+      ],
+      [
+        "Infecc do trato urinario de localiz NE",
+        10634
+      ],
+      [
+        "Outr pneumonias bacter",
+        7357
+      ],
+      [
+        "Asma NE",
+        7325
+      ],
+      [
+        "Infecc intestinal bacter NE",
+        7144
+      ]
+    ],
+    "truncated": false,
+    "seconds": 1.0529208750231192
+  },
+  "difficulty": "medium",
+  "category": "join_dimensao"
+}

@@ -1,0 +1,46 @@
+{
+  "state": "answered",
+  "answer": "Internações iniciadas em 2017, em leito pediátrico, de crianças menores de 1 ano: 460.056. “Iniciadas em 2017” usa DT_INTER, conforme pedido explícito, e não a data de alta DT_SAIDA. “Leito pediátrico” corresponde a ESPEC = 7 no domínio de especialidade do leito da AIH. “Menos de um ano completo” corresponde a IDADE = 0, idade registrada em anos completos.",
+  "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao i\nWHERE year(i.DT_INTER) = 2017\n  AND i.ESPEC = 7\n  AND i.IDADE = 0",
+  "rows": [
+    [
+      460056
+    ]
+  ],
+  "columns": [
+    "internacoes"
+  ],
+  "sql_seconds": 0.2948423749767244,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.743371499935165,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12939,
+        "completion_tokens": 330,
+        "total_tokens": 13269,
+        "prompt_tokens_details": {
+          "cached_tokens": 12574,
+          "cache_write_tokens": 362,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 4.41711145802401,
+  "system": "text-to-sql-chatbot",
+  "id": "NB05",
+  "question": "Nas internações iniciadas em 2017 em leito pediátrico, quantas eram de crianças com menos de um ano completo?"
+}

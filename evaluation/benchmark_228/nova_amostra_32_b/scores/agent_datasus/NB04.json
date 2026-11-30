@@ -1,0 +1,47 @@
+{
+  "id": "NB04",
+  "system": "agent_datasus",
+  "category": "Calendário",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "quantidade"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        20
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 20,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 20 grupos por data de entrada, isto é, 20 dias. O SQL conta as datas com mais de 35 mil AIHs; como a contagem é inteira, usar >= 35001 equivale a > 35000.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O resultado SQL conta os dias de janeiro de 2023 em que houve pelo menos 35.001 AIHs com data de entrada naquele dia. A resposta informa 20 grupos/dias, coerente com a consulta e com o pedido de contar dias, não AIHs."
+  }
+}

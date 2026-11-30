@@ -15,6 +15,7 @@ function message(label, text, kind) {
   return box;
 }
 function details(box, data) {
+  const pageSize = 50;
   const panel = node("details", null, box);
   node("summary", "Resultado e SQL", panel);
   const wrap = node("div", null, panel);
@@ -26,7 +27,7 @@ function details(box, data) {
     if (i === cidColumn) node("th", "Diagnóstico", header);
   });
   const body = table.createTBody();
-  data.linhas.forEach(row => {
+  function addRow(row) {
     const tr = node("tr", null, body);
     row.forEach((value, i) => {
       const numeric = typeof value === "number" && !/^(ano($|_)|codigo_)/.test(data.colunas[i]);
@@ -37,7 +38,24 @@ function details(box, data) {
         if (info) cell.title = info.fonte;
       }
     });
-  });
+  }
+  let offset = 0;
+  const navigation = node("div", null, panel);
+  const previous = node("button", "Anterior", navigation);
+  const position = node("span", "", navigation);
+  const next = node("button", "Próxima", navigation);
+  function showPage() {
+    body.replaceChildren();
+    (data.linhas_formatadas ?? data.linhas).slice(offset, offset + pageSize).forEach(addRow);
+    position.textContent = " " + (offset + 1) + "–" + Math.min(offset + pageSize, data.linhas.length) + " de " + data.linhas.length + " ";
+    previous.hidden = offset === 0;
+    next.hidden = offset + pageSize >= data.linhas.length;
+  }
+  previous.onclick = () => { offset -= pageSize; showPage(); };
+  next.onclick = () => { offset += pageSize; showPage(); };
+  navigation.hidden = data.linhas.length <= pageSize;
+  showPage();
+  if (!navigation.hidden) panel.open = true;
   node("small", data.truncado ? "Exibição parcial dos grupos." : data.linhas.length + " linha(s) de resultado.", panel);
   node("pre", data.sql, panel);
   if (data.parametros.length) node("p", "Parâmetros na ordem do SQL: " + JSON.stringify(data.parametros), panel);
@@ -64,7 +82,9 @@ form.addEventListener("submit", async event => {
     if (data.estado !== "erro") thread.querySelectorAll(".choices").forEach(el => el.remove());
     turn = data.turno;
     const titles = {respondido:"Resultado",esclarecer:"Esclarecimento",fora:"Cobertura da base",insuficiente:"Limitação dos dados",sem_registros:"Sem registros",erro:"Falha técnica"};
-    const box = message(titles[data.estado], data.resposta, "reply");
+    const isLongTable = data.consulta?.linhas.length > 50;
+    const reply = isLongTable ? (data.consulta.truncado ? "Resultado parcial" : "Resultado completo") + " na tabela abaixo." : data.resposta;
+    const box = message(titles[data.estado], reply, "reply");
     if (data.contexto.length) node("small", data.contexto.join("\n"), box);
     if (data.opcoes?.length) {
       const choices = node("div", null, box);

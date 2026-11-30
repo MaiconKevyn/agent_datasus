@@ -1,0 +1,52 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 12.573.952.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Idade registrada em anos completos no SIHRD9 ≥ 80"
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE i.IDADE >= ?\nLIMIT 30001",
+  "params": [
+    80
+  ],
+  "rows": [
+    [
+      12573952
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.39333999999999997,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.9140105840051547,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5629,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5626
+        },
+        "output_tokens": 144,
+        "output_tokens_details": {
+          "reasoning_tokens": 36
+        },
+        "total_tokens": 5773
+      }
+    }
+  ],
+  "wall_seconds": 4.285271917004138,
+  "system": "agent_datasus",
+  "id": "GT156",
+  "question": "Quantas internações foram de pacientes com 80 anos ou mais?"
+}

@@ -1,0 +1,57 @@
+{
+  "state": "respondido",
+  "answer": "Saídas hospitalares registradas (AIHs com data de saída): 60.314.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (saida): 2008–2025.",
+    "Município do hospital = Curitiba",
+    "Ano de saída ≥ 2017",
+    "Ano de saída ≤ 2017",
+    "Município de residência diferente do campo Município do hospital"
+  ],
+  "sql": "SELECT count(i.DT_SAIDA) AS altas, count(*) AS _base\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nLEFT JOIN hospital h ON h.CNES = i.CNES\nLEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END\nWHERE lower(strip_accents(mh.NO_MUNICIPIO)) = lower(strip_accents(?)) AND year(i.DT_SAIDA) >= ? AND year(i.DT_SAIDA) <= ? AND (CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END) <> (CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END)\nLIMIT 30001",
+  "params": [
+    "Curitiba",
+    2017,
+    2017
+  ],
+  "rows": [
+    [
+      60314
+    ]
+  ],
+  "columns": [
+    "altas"
+  ],
+  "sql_seconds": 0.23584,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.624546249979176,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8385,
+        "input_tokens_details": {
+          "cache_write_tokens": 38,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 38
+          },
+          "cached_tokens": 8344
+        },
+        "output_tokens": 431,
+        "output_tokens_details": {
+          "reasoning_tokens": 259
+        },
+        "total_tokens": 8816
+      }
+    }
+  ],
+  "wall_seconds": 5.86193195800297,
+  "system": "agent_datasus",
+  "id": "NI14",
+  "question": "Em 2017, quantas altas ocorreram em hospitais de Curitiba entre pacientes que residiam em outro município?"
+}

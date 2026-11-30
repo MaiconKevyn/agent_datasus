@@ -1,0 +1,74 @@
+{
+  "id": "GT179",
+  "system": "agent_datasus",
+  "category": "taxa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "raca",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 5,
+    "rows": [
+      [
+        "Amarela",
+        4.299999664199528,
+        2680163,
+        2680163
+      ],
+      [
+        "Branca",
+        4.937022998030736,
+        70083044,
+        70083044
+      ],
+      [
+        "Indígena",
+        2.057139554334596,
+        588244,
+        588244
+      ],
+      [
+        "Parda",
+        3.7037222228516473,
+        81997213,
+        81997213
+      ],
+      [
+        "Preta",
+        5.20383538017073,
+        7966355,
+        7966355
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta as cinco categorias e suas taxas por 100 AIHs: Amarela 4,30%, Branca 4,94%, Indígena 2,06%, Parda 3,70% e Preta 5,20%. Os valores correspondem aos resultados da execução arredondados a duas casas decimais. O SQL calcula a taxa de mortalidade por raça/cor entre os registros com desfecho informado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os cinco rótulos e percentuais correspondem ao resultado da consulta, com arredondamento. A consulta inclui as categorias de raça/cor identificadas (códigos 1 a 5), e os denominadores apresentados como AIHs com desfecho informado coincidem com as contagens retornadas. A categoria sem informação foi excluída, conforme o filtro; sua ausência na resposta não é uma afirmação inventada."
+  }
+}

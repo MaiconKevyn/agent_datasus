@@ -1,0 +1,47 @@
+{
+  "id": "GT049",
+  "system": "text-to-sql-chatbot",
+  "category": "taxa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "taxa_mortalidade_pct"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        7.84
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 7.84,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa a taxa de 7,84%, correspondente ao resultado esperado para as internações de residentes no Rio Grande do Sul com entrada em 2021. O SQL aplica os filtros corretos e calcula 100 vezes a média do indicador de óbito, equivalente à proporção de internações encerradas em óbito; seu resultado é 7,84.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O resultado da execução mostra 7,84. A descrição de taxa como proporção de internações encerradas em óbito é compatível com MORTE e com o cálculo AVG(MORTE::INT). O filtro usa município de residência no RS e ano de entrada (DT_INTER) em 2021, conforme a consulta; a afirmação não especifica outro critério temporal."
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "state": "answered",
+  "answer": "Foram **4.591 internações** com diagnóstico principal nas categorias CID-10 G00 a G03 que terminaram em óbito.\n\nA contagem inclui todas as subcategorias de G00, G01, G02 e G03.",
+  "sql": "SELECT COUNT(*) AS internacoes_com_obito\nFROM internacao\nWHERE MORTE = TRUE\n  AND (DIAG_PRINC LIKE 'G00%'\n    OR DIAG_PRINC LIKE 'G01%'\n    OR DIAG_PRINC LIKE 'G02%'\n    OR DIAG_PRINC LIKE 'G03%')",
+  "rows": [
+    [
+      4591
+    ]
+  ],
+  "columns": [
+    "internacoes_com_obito"
+  ],
+  "sql_seconds": 0.3003332499647513,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.97648804099299,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12656,
+        "completion_tokens": 320,
+        "total_tokens": 12976,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 364,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 121,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 504,
+        "completion_tokens": 54,
+        "total_tokens": 558,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 5.841787334007677,
+  "system": "text-to-sql-chatbot",
+  "id": "GT014",
+  "question": "Quantas internações terminaram em óbito entre aquelas com diagnóstico principal de meningite das categorias CID-10 G00 a G03?"
+}

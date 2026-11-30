@@ -1,0 +1,119 @@
+[
+  {
+    "question": "Preciso do número de internações iniciadas em outubro de 2014 em Campina Grande (PB). Qual é o total?",
+    "state": "esclarecer",
+    "answer": "Você quer considerar o local de residência do paciente ou o local da internação (município do hospital)?",
+    "result": null,
+    "options": [
+      "Local de residência",
+      "Local do hospital"
+    ],
+    "seconds": 2.013373624999076,
+    "metrics": {
+      "modelo_ms": 2001.38,
+      "chamadas": 1,
+      "sql_ms": 3.75,
+      "total_ms": 2005.25,
+      "app_ms": 0.12
+    },
+    "context": []
+  },
+  {
+    "question": "Use o endereço de quem foi internado, mesmo que o atendimento ocorresse fora da cidade.",
+    "state": "respondido",
+    "answer": "Internações iniciadas em outubro de 2014 — residentes de Campina Grande (PB): 1.996. Campina Grande refere-se ao município de residência do paciente, independentemente do município do hospital.",
+    "result": {
+      "linhas": [
+        [
+          1996
+        ]
+      ],
+      "colunas": [
+        "total_internacoes"
+      ],
+      "rotulos": [
+        "total_internacoes"
+      ],
+      "sql": "SELECT COUNT(*) AS total_internacoes\nFROM internacao i\nJOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D\nWHERE strip_accents(m.NO_MUNICIPIO) = strip_accents('Campina Grande')\n  AND m.SG_UF = 'PB'\n  AND i.DT_INTER >= DATE '2014-10-01'\n  AND i.DT_INTER < DATE '2014-11-01';",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 4.055173999979161,
+    "metrics": {
+      "modelo_ms": 3903.23,
+      "chamadas": 1,
+      "sql_ms": 136.89,
+      "total_ms": 4040.45,
+      "app_ms": 0.33
+    },
+    "context": [
+      "Campina Grande refere-se ao município de residência do paciente, independentemente do município do hospital."
+    ]
+  },
+  {
+    "question": "Consegue me dizer quantas daquelas internações tiveram permanência registrada de pelo menos sete dias?",
+    "state": "respondido",
+    "answer": "Internações de residentes em Campina Grande iniciadas em outubro de 2014 com permanência de pelo menos 7 dias: 402. “Aquelas internações” refere-se às internações iniciadas em outubro de 2014 de residentes em Campina Grande (PB), conforme o recorte esclarecido anteriormente. Permanência registrada de pelo menos sete dias é interpretada como DIAS_PERM >= 7.",
+    "result": {
+      "linhas": [
+        [
+          402
+        ]
+      ],
+      "colunas": [
+        "internacoes_com_permanencia_7_dias_ou_mais"
+      ],
+      "rotulos": [
+        "internacoes_com_permanencia_7_dias_ou_mais"
+      ],
+      "sql": "SELECT COUNT(*) AS internacoes_com_permanencia_7_dias_ou_mais\nFROM internacao i\nJOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D\nWHERE strip_accents(m.NO_MUNICIPIO) = strip_accents('Campina Grande')\n  AND m.SG_UF = 'PB'\n  AND i.DT_INTER >= DATE '2014-10-01'\n  AND i.DT_INTER < DATE '2014-11-01'\n  AND i.DIAS_PERM >= 7;",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 5.21735812490806,
+    "metrics": {
+      "modelo_ms": 5124.03,
+      "chamadas": 1,
+      "sql_ms": 86.62,
+      "total_ms": 5210.92,
+      "app_ms": 0.27
+    },
+    "context": [
+      "“Aquelas internações” refere-se às internações iniciadas em outubro de 2014 de residentes em Campina Grande (PB), conforme o recorte esclarecido anteriormente.",
+      "Permanência registrada de pelo menos sete dias é interpretada como DIAS_PERM >= 7."
+    ]
+  },
+  {
+    "question": "Troque o limite de sete para dez dias e mantenha o restante.",
+    "state": "respondido",
+    "answer": "Internações de residentes de Campina Grande (PB), iniciadas em outubro de 2014, com permanência de pelo menos 10 dias: 261.",
+    "result": {
+      "linhas": [
+        [
+          261
+        ]
+      ],
+      "colunas": [
+        "internacoes_com_permanencia_10_dias_ou_mais"
+      ],
+      "rotulos": [
+        "internacoes_com_permanencia_10_dias_ou_mais"
+      ],
+      "sql": "SELECT COUNT(*) AS internacoes_com_permanencia_10_dias_ou_mais\nFROM internacao i\nJOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D\nWHERE strip_accents(m.NO_MUNICIPIO) = strip_accents('Campina Grande')\n  AND m.SG_UF = 'PB'\n  AND i.DT_INTER >= DATE '2014-10-01'\n  AND i.DT_INTER < DATE '2014-11-01'\n  AND i.DIAS_PERM >= 10;",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 3.595879834028892,
+    "metrics": {
+      "modelo_ms": 3516.49,
+      "chamadas": 1,
+      "sql_ms": 73.66,
+      "total_ms": 3590.33,
+      "app_ms": 0.18
+    },
+    "context": []
+  }
+]

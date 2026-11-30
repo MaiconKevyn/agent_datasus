@@ -1,0 +1,73 @@
+{
+  "id": "GT108",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "raca",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 6,
+    "rows": [
+      [
+        "Amarela",
+        2680163,
+        2680163
+      ],
+      [
+        "Branca",
+        70083044,
+        70083044
+      ],
+      [
+        "Indígena",
+        588244,
+        588244
+      ],
+      [
+        "Parda",
+        81997213,
+        81997213
+      ],
+      [
+        "Preta",
+        7966355,
+        7966355
+      ],
+      [
+        null,
+        48509476,
+        48509476
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "rotulo",
+  "reason": "A resposta apresenta as seis categorias e os respectivos totais corretos, incluindo 48.509.476 para “Sem informação”. O resultado da execução sustenta esse total, embora a categoria apareça como NULL; o SQL não a converte para o rótulo solicitado “Sem informação”, como faz a referência.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As contagens correspondem aos resultados da consulta e à distribuição de raça/cor informada no catálogo. O rótulo «Sem informação» é respaldado pelo catálogo para RACA_COR = 99, que aparece como valor nulo após o LEFT JOIN. A unidade AIH também é compatível com a granularidade da tabela."
+  }
+}

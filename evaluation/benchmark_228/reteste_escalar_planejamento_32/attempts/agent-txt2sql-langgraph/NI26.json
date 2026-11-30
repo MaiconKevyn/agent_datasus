@@ -1,0 +1,84 @@
+{
+  "state": "answerable",
+  "answer": "Nenhuma AIH distinta encerrada em 2011 teve pelo menos um procedimento cujo código começa por 04.",
+  "sql": "SELECT COUNT(DISTINCT i.N_AIH) AS total_aihs FROM internacao AS i JOIN internacao_procedimento AS ip ON ip.N_AIH = i.N_AIH WHERE EXTRACT(YEAR FROM i.DT_SAIDA) = 2011 AND CAST(ip.PROC_REA AS VARCHAR) LIKE '4%';",
+  "rows": [
+    {
+      "total_aihs": 0
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.264589786529541,
+  "executed": true,
+  "kind": "answered",
+  "latency": 13.191271624993533,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8674,
+        "completion_tokens": 349,
+        "total_tokens": 9023,
+        "prompt_tokens_details": {
+          "cached_tokens": 8671,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 147,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8923,
+        "completion_tokens": 405,
+        "total_tokens": 9328,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 278,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 203,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 195,
+        "completion_tokens": 26,
+        "total_tokens": 221,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 14.180553000071086,
+  "system": "agent-txt2sql-langgraph",
+  "id": "NI26",
+  "question": "Quantas AIHs distintas encerradas em 2011 tiveram pelo menos um procedimento cujo código começa por 04?"
+}

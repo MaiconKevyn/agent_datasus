@@ -1,0 +1,92 @@
+{
+  "id": "GT185",
+  "system": "agent_datasus",
+  "category": "hospital",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "hospital",
+      "cnes",
+      "uso_uti",
+      "_base"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "HOSPITAL DO ROCIO",
+        "0013846",
+        150919,
+        665496
+      ],
+      [
+        "SANTA CASA DE BELO HORIZONTE",
+        "0027014",
+        148080,
+        730711
+      ],
+      [
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        "2078015",
+        140982,
+        871017
+      ],
+      [
+        "HOSPITAL DE BASE DE SAO JOSE DO RIO PRETO",
+        "2077396",
+        110335,
+        689236
+      ],
+      [
+        "HOSPITAL ANGELINA CARON",
+        "0013633",
+        110198,
+        526695
+      ],
+      [
+        "IMIP",
+        "0000434",
+        90156,
+        818701
+      ],
+      [
+        "HC DA FMUSP INSTITUTO DO CORACAO INCOR SAO PAULO",
+        "2071568",
+        83320,
+        226355
+      ],
+      [
+        "HOSPITAL DAS CLINICAS FAEPA RIBEIRAO PRETO",
+        "2082187",
+        81403,
+        691857
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 10 hospitais solicitados e seus volumes de internações com UTI, todos correspondentes aos resultados esperados: de HOSPITAL DO ROCIO (150.919) a HOSPITAL DE CLINICAS (78.902). Os nomes e os valores estão corretos; os CNES adicionais não prejudicam a resposta. O SQL calcula o total por hospital e os resultados exibidos correspondem integralmente às mesmas entidades e valores da referência.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez estabelecimentos, seus CNES e as contagens informadas correspondem às linhas retornadas pela consulta. O filtro MARCA_UTI > 0 identifica internações com uso de UTI, conforme o catálogo, e o agrupamento é por estabelecimento."
+  }
+}

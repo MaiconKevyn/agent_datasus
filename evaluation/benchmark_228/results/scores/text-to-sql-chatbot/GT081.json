@@ -1,0 +1,92 @@
+{
+  "id": "GT081",
+  "system": "text-to-sql-chatbot",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "codigo_procedimento",
+      "procedimento",
+      "internacoes"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "Masculino",
+        "0303140151",
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        6231654
+      ],
+      [
+        "Masculino",
+        "0415010012",
+        "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+        2530770
+      ],
+      [
+        "Masculino",
+        "0303010037",
+        "TRATAMENTO DE OUTRAS DOENCAS BACTERIANAS",
+        2418076
+      ],
+      [
+        "Masculino",
+        "0303010061",
+        "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+        2271853
+      ],
+      [
+        "Masculino",
+        "0303060212",
+        "TRATAMENTO DE INSUFICIENCIA CARDIACA",
+        2091693
+      ],
+      [
+        "Feminino",
+        "0310010039",
+        "PARTO NORMAL",
+        17712676
+      ],
+      [
+        "Feminino",
+        "0411010034",
+        "PARTO CESARIANO",
+        11425181
+      ],
+      [
+        "Feminino",
+        "0303140151",
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        5730851
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta apresenta corretamente os cinco procedimentos e as contagens para cada sexo: os valores correspondem às 10 linhas esperadas, e afirma que cada internação foi contada uma única vez por procedimento. A consulta também calcula contagens distintas por internação e procedimento e seleciona os cinco primeiros por sexo. As colunas auxiliares e a ordem dos sexos diferem, mas as linhas exibidas confirmam os mesmos procedimentos e valores. Porém, a afirmação de que o período disponível é 2008–2025 não é sustentada pela consulta nem pelos resultados fornecidos.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os cinco procedimentos, rótulos e números de cada sexo correspondem às linhas retornadas pela execução. A consulta conta COUNT(DISTINCT N_AIH) por procedimento e sexo, portanto conta cada internação uma única vez por procedimento. O critério de desempate pelo código está explícito na ordenação do ranking. A menção ao intervalo 2008–2025 é compatível com a cobertura geral da base."
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "GT047",
+  "system": "agent_datasus",
+  "category": "temporal",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "mes_civil_entrada",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        6,
+        2199979,
+        2199979
+      ],
+      [
+        7,
+        2081848,
+        2081848
+      ],
+      [
+        8,
+        1964236,
+        1964236
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": {
+    "expected": 6246063,
+    "literal_found": false
+  },
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente os totais por mês: junho 2.199.979, julho 2.081.848 e agosto 1.964.236. Eles somam 6.246.063 internações, mas a resposta não declara o total solicitado. O SQL calcula contagens mensais nos meses corretos e permite obter o total pela soma, embora não retorne diretamente uma única contagem agregada.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os três valores informados correspondem às linhas retornadas pela execução para os meses de entrada 6, 7 e 8. O contexto sustenta que são AIHs, agrupadas pelo capítulo J do diagnóstico principal e considerando os anos disponíveis de 2008 a 2025. A resposta não soma os meses, mas a falta dessa soma não é uma afirmação inventada."
+  }
+}

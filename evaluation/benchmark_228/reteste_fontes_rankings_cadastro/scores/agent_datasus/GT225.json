@@ -1,0 +1,128 @@
+{
+  "id": "GT225",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "faixa_idade",
+      "mortalidade",
+      "aihs",
+      "obitos",
+      "_base",
+      "_validos_mortalidade",
+      "_validos_obitos"
+    ],
+    "row_count": 8,
+    "rows": [
+      [
+        "Feminino",
+        "0–39",
+        7.063037059594582,
+        151054,
+        10669,
+        151054,
+        151054,
+        151054
+      ],
+      [
+        "Feminino",
+        "40–59",
+        15.38480962429883,
+        277215,
+        42649,
+        277215,
+        277215,
+        277215
+      ],
+      [
+        "Feminino",
+        "60–79",
+        25.87472079989039,
+        313843,
+        81206,
+        313843,
+        313843,
+        313843
+      ],
+      [
+        "Feminino",
+        "80+",
+        35.15179440812352,
+        115024,
+        40433,
+        115024,
+        115024,
+        115024
+      ],
+      [
+        "Masculino",
+        "0–39",
+        8.098922354241504,
+        180950,
+        14655,
+        180950,
+        180950,
+        180950
+      ],
+      [
+        "Masculino",
+        "40–59",
+        16.274804023454777,
+        368539,
+        59979,
+        368539,
+        368539,
+        368539
+      ],
+      [
+        "Masculino",
+        "60–79",
+        28.863205664574362,
+        358297,
+        103416,
+        358297,
+        358297,
+        358297
+      ],
+      [
+        "Masculino",
+        "80+",
+        38.631557277337976,
+        106866,
+        41284,
+        106866,
+        106866,
+        106866
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta as taxas para os dois sexos e as quatro faixas etárias, com contagens de internações e óbitos. Os valores coincidem com os resultados: por exemplo, 7,06% para mulheres de 0–39 anos e 38,63% para homens com 80 anos ou mais. A ressalva sobre AIHs com desfecho informado não altera os resultados observados, pois todas as 8 categorias têm contagem de desfechos válidos igual à de internações. O SQL executado produz os mesmos grupos e taxas; suas colunas e valores diferem na representação, mas correspondem aos resultados solicitados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os oito grupos, rótulos, percentuais e contagens correspondem às linhas retornadas pela execução. Os percentuais também são consistentes com óbitos divididos pelas AIHs com desfecho informado em cada grupo."
+  }
+}

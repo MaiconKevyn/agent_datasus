@@ -1,0 +1,73 @@
+{
+  "id": "GT108",
+  "system": "text-to-sql-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_raca_cor",
+      "raca_cor",
+      "internacoes"
+    ],
+    "row_count": 6,
+    "rows": [
+      [
+        3,
+        "Parda",
+        81997213
+      ],
+      [
+        1,
+        "Branca",
+        70083044
+      ],
+      [
+        99,
+        "Sem informação",
+        48509476
+      ],
+      [
+        2,
+        "Preta",
+        7966355
+      ],
+      [
+        4,
+        "Amarela",
+        2680163
+      ],
+      [
+        5,
+        "Indígena",
+        588244
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa as seis categorias e suas contagens, todas correspondentes aos resultados: Parda 81.997.213; Branca 70.083.044; Sem informação 48.509.476; Preta 7.966.355; Amarela 2.680.163; Indígena 588.244. O SQL agrupa pelas mesmas categorias e conta as internações; a coluna adicional de código não altera os valores solicitados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Todas as contagens e categorias informadas correspondem às linhas retornadas pela execução. A afirmação de que a contagem considera todo o período é compatível com a consulta, que não aplica filtro temporal, e com o período da base informado no catálogo."
+  }
+}

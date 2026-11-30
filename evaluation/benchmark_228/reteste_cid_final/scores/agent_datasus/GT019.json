@@ -1,0 +1,74 @@
+{
+  "id": "GT019",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio_res",
+      "uf_res",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 5,
+    "rows": [
+      [
+        "São Paulo",
+        "SP",
+        1854412,
+        1854412
+      ],
+      [
+        "Rio de Janeiro",
+        "RJ",
+        932469,
+        932469
+      ],
+      [
+        "Manaus",
+        "AM",
+        560836,
+        560836
+      ],
+      [
+        "Salvador",
+        "BA",
+        511551,
+        511551
+      ],
+      [
+        "Fortaleza",
+        "CE",
+        510286,
+        510286
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Incorrect",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta lista quatro municípios que aparecem na execução, mas deixa Brasília (DF), que deveria estar em terceiro lugar, e inclui Fortaleza (CE), em quinto, no lugar dela. A consulta aplicada mapeia MUNIC_RES de 530000 a 530099 para Brasília, enquanto a referência mapeia de 530000 a 539999; portanto, não calcula o ranking solicitado. Os valores informados correspondem à execução disponível, então não são inventados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os cinco municípios, UFs e totais de AIHs correspondem às linhas retornadas pela execução. O filtro ESPEC = 2 é identificado no contexto como leito obstétrico, e a consulta usa o município de residência do paciente."
+  }
+}

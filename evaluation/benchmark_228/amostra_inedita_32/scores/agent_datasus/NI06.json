@@ -1,0 +1,49 @@
+{
+  "id": "NI06",
+  "system": "agent_datasus",
+  "category": "Assistência",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "taxa_uti",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        14.928059614294142,
+        1396712
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 14.93,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 14,93%, correspondente a 14,928% arredondado a duas casas, entre as AIHs de pessoas com pelo menos 75 anos cuja internação começou em 2022. O cálculo considera marca de UTI, sem exigir cobrança de UTI.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O percentual de 14,93% corresponde ao resultado de 14,9280596%, arredondado a duas casas. O filtro MARCA_UTI > 0 identifica uso de UTI, independentemente da cobrança, e a unidade AIH e o período disponível de entrada são compatíveis com os dados fornecidos."
+  }
+}

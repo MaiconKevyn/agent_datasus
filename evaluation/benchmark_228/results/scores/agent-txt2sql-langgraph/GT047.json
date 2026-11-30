@@ -1,0 +1,79 @@
+{
+  "id": "GT047",
+  "system": "agent-txt2sql-langgraph",
+  "category": "temporal",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano",
+      "total_internacoes"
+    ],
+    "row_count": 18,
+    "rows": [
+      [
+        2008,
+        390269
+      ],
+      [
+        2009,
+        451161
+      ],
+      [
+        2010,
+        383617
+      ],
+      [
+        2011,
+        360407
+      ],
+      [
+        2012,
+        374241
+      ],
+      [
+        2013,
+        373474
+      ],
+      [
+        2014,
+        351513
+      ],
+      [
+        2015,
+        334014
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 6246063,
+    "literal_found": false
+  },
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": true,
+  "cause": "granularidade",
+  "reason": "A resposta informa corretamente que 2025 teve o maior total, com 417.124, e 2020 o menor, com 169.447, mas não responde diretamente ao total solicitado. O SQL agrupa por ano, em vez de retornar uma contagem única. Ainda assim, as 18 linhas exibidas cobrem 2008 a 2025 e somam 6.246.063, exatamente o total esperado; por isso, representam integralmente os valores pedidos.",
+  "projection_match": null,
+  "representation_only": true,
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores de 2025 (417.124) e 2020 (169.447), assim como a identificação de 2025 como maior total e 2020 como menor entre os anos retornados, correspondem diretamente aos resultados da execução. O filtro por diagnósticos J e meses de junho a agosto sustenta a descrição usada na resposta."
+  }
+}

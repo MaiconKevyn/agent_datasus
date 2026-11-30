@@ -1,0 +1,49 @@
+{
+  "state": "respondido",
+  "answer": "Maior idade registrada (anos): 129.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025."
+  ],
+  "sql": "SELECT max(i.IDADE) AS idade_maxima, count(*) AS _base, count(i.IDADE) AS _validos_idade_maxima\nFROM internacao i\nLIMIT 30001",
+  "params": [],
+  "rows": [
+    [
+      129
+    ]
+  ],
+  "columns": [
+    "idade_maxima"
+  ],
+  "sql_seconds": 0.18189,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.224993042065762,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 6471,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 6468
+        },
+        "output_tokens": 117,
+        "output_tokens_details": {
+          "reasoning_tokens": 23
+        },
+        "total_tokens": 6588
+      }
+    }
+  ],
+  "wall_seconds": 3.494919541059062,
+  "system": "agent_datasus",
+  "id": "GT059",
+  "question": "Qual a maior idade registrada nas internações?"
+}

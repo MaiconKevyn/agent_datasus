@@ -1,0 +1,56 @@
+{
+  "id": "GT138",
+  "original": {
+    "id": "GT138",
+    "difficulty": "easy",
+    "question": "Quantas internacoes tiveram valor total maior que zero?",
+    "query": "SELECT COUNT(*) AS internacoes_com_valor_total FROM internacoes WHERE \"VAL_TOT\" > 0;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Tema: custos. Metrica: count. Denominador/escopo: internacoes com VAL_TOT positivo. Conta registros com VAL_TOT positivo.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT COUNT(*) AS internacoes_com_valor_total FROM internacoes WHERE \"VAL_TOT\" > 0;\n                                                            ^",
+    "seconds": 0.0011199580039829016,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantas internacoes tiveram valor total maior que zero?",
+    "sql": "SELECT COUNT(*) AS internacoes_com_valor_total FROM internacao WHERE \"VAL_TOT\" > 0",
+    "category": "filtro",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quantas internações tiveram valor total maior que zero?",
+    "sql": "SELECT COUNT(*) AS internacoes_com_valor_total FROM internacao WHERE VAL_TOT > 0;",
+    "reason": "A consulta candidata conta corretamente AIHs da tabela `internacao` com VAL_TOT positivo, e cada linha representa uma internação. Corrigi apenas a redação para acentuação e a referência à tabela conforme o catálogo; não alterei o construto.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Quantas internações tiveram valor total maior que zero?",
+      "reason": "A pergunta preserva a intenção original: contar internações com VAL_TOT positivo. A consulta usa a tabela correta, internacao, e COUNT(*) corresponde à granularidade de uma linha por AIH."
+    }
+  },
+  "status": "Corrected",
+  "question": "Quantas internações tiveram valor total maior que zero?",
+  "sql": "SELECT COUNT(*) AS internacoes_com_valor_total FROM internacao WHERE VAL_TOT > 0;",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "internacoes_com_valor_total"
+    ],
+    "rows": [
+      [
+        211503400
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.3019055830081925
+  },
+  "difficulty": "easy",
+  "category": "filtro"
+}

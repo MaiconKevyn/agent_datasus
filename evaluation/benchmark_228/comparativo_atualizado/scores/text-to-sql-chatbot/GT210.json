@@ -1,0 +1,106 @@
+{
+  "id": "GT210",
+  "system": "text-to-sql-chatbot",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "capitulo_cid",
+      "codigo_procedimento",
+      "procedimento",
+      "linhas_procedimento"
+    ],
+    "row_count": 22,
+    "rows": [
+      [
+        "I. Algumas doenças infecciosas e parasitárias",
+        "0303010061",
+        "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+        2399042
+      ],
+      [
+        "II. Neoplasias [tumores]",
+        "0409060135",
+        "HISTERECTOMIA TOTAL",
+        417719
+      ],
+      [
+        "III. Doenças do sangue e dos órgãos hematopoéticos",
+        "0303020032",
+        "TRATAMENTO DE ANEMIA APLASTICA E OUTRAS ANEMIAS",
+        318023
+      ],
+      [
+        "IV. Doenças endócrinas, nutricionais e metabólicas",
+        "0303030046",
+        "TRATAMENTO DE DISTURBIOS METABOLICOS",
+        484868
+      ],
+      [
+        "IX. Doenças do aparelho circulatório",
+        "0303040149",
+        "TRATAMENTO DE ACIDENTE VASCULAR CEREBRAL - AVC (ISQUEMICO OU HEMORRAGICO AGUDO)",
+        2499992
+      ],
+      [
+        "V. Transtornos mentais e comportamentais",
+        "0303170093",
+        "TRATAMENTO EM PSIQUIATRIA (POR DIA)",
+        860616
+      ],
+      [
+        "VI. Doenças do sistema nervoso",
+        "0303040165",
+        "TRATAMENTO DE CRISES EPILETICAS NAO CONTROLADAS",
+        435925
+      ],
+      [
+        "VII. Doenças do olho e anexos",
+        "0405050372",
+        "FACOEMULSIFICACAO C/ IMPLANTE DE LENTE INTRA-OCULAR DOBRAVEL",
+        164901
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "granularidade",
+  "reason": "A resposta lista líderes para os 22 capítulos retornados pela execução e seus valores correspondem ao resultado dessa consulta. Porém, o SQL agrupa também por código de diagnóstico principal, de modo que compara contagens por combinação de capítulo, diagnóstico e procedimento, em vez de somar as linhas por capítulo e procedimento. Isso altera vários líderes e totais: por exemplo, para o capítulo IX, a resposta indica AVC com 2.499.992 linhas, enquanto a referência aponta tratamento de insuficiência cardíaca com 4.019.464; para o capítulo XI, indica hernioplastia com 1.620.940, enquanto a referência aponta colecistectomia com 2.204.914. A consulta, portanto, não calcula o critério pedido, e os resultados não são uma representação equivalente dos esperados. A afirmação sobre não haver empates descreve a execução, mas não corrige a divergência.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As afirmações e os 22 procedimentos líderes, capítulos e totais correspondem às linhas retornadas pela execução. A contagem é explicitamente descrita como linhas de procedimentos, coerente com COUNT(*) na consulta. A consulta não encontrou empates na primeira posição. A referência aos anos de 2008 a 2025 é compatível com o período da base; não se afirma uma contagem específica por ano."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta apresenta resultados para os 22 capítulos e vários procedimentos e totais coincidem com a execução, mas o SQL agrupa também por diagnóstico principal e depois classifica por capítulo. Assim, seleciona líderes por diagnóstico dentro de cada capítulo, não o procedimento mais frequente agregado por capítulo, como pede a pergunta. Há divergências, por exemplo, no capítulo XV: a execução mostra PARTO NORMAL com 12.497.684 linhas, enquanto o resultado esperado é 17.638.613; no capítulo IX, a resposta indica tratamento de AVC com 2.499.992, mas o esperado é tratamento de insuficiência cardíaca com 4.019.464. A resposta não cobre corretamente o pedido, embora acerte alguns líderes. A afirmação sobre os anos de 2008 a 2025 não é verificável nos resultados fornecidos.",
+    "review": {
+      "label": "Partially Correct",
+      "complete": false,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": false,
+      "sql_equivalent_representation": false,
+      "cause": "granularidade",
+      "reason": "A resposta lista líderes para os 22 capítulos retornados pela execução e seus valores correspondem ao resultado dessa consulta. Porém, o SQL agrupa também por código de diagnóstico principal, de modo que compara contagens por combinação de capítulo, diagnóstico e procedimento, em vez de somar as linhas por capítulo e procedimento. Isso altera vários líderes e totais: por exemplo, para o capítulo IX, a resposta indica AVC com 2.499.992 linhas, enquanto a referência aponta tratamento de insuficiência cardíaca com 4.019.464; para o capítulo XI, indica hernioplastia com 1.620.940, enquanto a referência aponta colecistectomia com 2.204.914. A consulta, portanto, não calcula o critério pedido, e os resultados não são uma representação equivalente dos esperados. A afirmação sobre não haver empates descreve a execução, mas não corrige a divergência."
+    }
+  }
+}

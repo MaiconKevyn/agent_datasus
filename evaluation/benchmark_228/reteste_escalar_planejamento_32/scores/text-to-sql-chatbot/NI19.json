@@ -1,0 +1,47 @@
+{
+  "id": "NI19",
+  "system": "text-to-sql-chatbot",
+  "category": "Diagnóstico",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs_com_diagnostico_secundario_diferente"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1633079
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1633079,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta informa 1.633.079, valor confirmado pela execução, e cobre o pedido. Porém, o SQL não aplica TRIM a DIAG_SECUN: exclui o valor vazio exato e 0000, mas não necessariamente valores compostos por espaços, ao contrário do filtro de referência.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O número 1.633.079 corresponde exatamente ao resultado da execução SQL. O filtro considera altas em 2013, exclui valores vazios e '0000' e exige que DIAG_SECUN seja diferente de DIAG_PRINC."
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "id": "GT225",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "faixa_idade",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 8,
+    "rows": [
+      [
+        "Feminino",
+        "0–39",
+        7.063037059594582,
+        151054,
+        151054
+      ],
+      [
+        "Feminino",
+        "40–59",
+        15.38480962429883,
+        277215,
+        277215
+      ],
+      [
+        "Feminino",
+        "60–79",
+        25.87472079989039,
+        313843,
+        313843
+      ],
+      [
+        "Feminino",
+        "80+",
+        35.15179440812352,
+        115024,
+        115024
+      ],
+      [
+        "Masculino",
+        "0–39",
+        8.098922354241504,
+        180950,
+        180950
+      ],
+      [
+        "Masculino",
+        "40–59",
+        16.274804023454777,
+        368539,
+        368539
+      ],
+      [
+        "Masculino",
+        "60–79",
+        28.863205664574362,
+        358297,
+        358297
+      ],
+      [
+        "Masculino",
+        "80+",
+        38.631557277337976,
+        106866,
+        106866
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta as oito combinações de sexo e faixa etária solicitadas, com taxas que correspondem às esperadas após arredondamento a duas casas. A execução também confirma as contagens de internações em todas as faixas; nesse resultado, o número de desfechos válidos coincide com o total de internações. A formulação «AIHs com desfecho informado» é, portanto, compatível com os dados obtidos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os oito percentuais, rótulos de sexo e faixas etárias correspondem ao resultado da execução, arredondados a duas casas decimais. A consulta filtra os diagnósticos B342 e B972, agrupa por sexo e pelas faixas solicitadas, e calcula óbitos como percentual das AIHs com MORTE informado; a evidência mostra que todas as AIHs desses grupos têm desfecho informado."
+  }
+}

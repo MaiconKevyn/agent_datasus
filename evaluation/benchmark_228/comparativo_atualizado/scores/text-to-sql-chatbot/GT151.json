@@ -1,0 +1,47 @@
+{
+  "id": "GT151",
+  "system": "text-to-sql-chatbot",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "idade_mediana_anos"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        37.0
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 37.0,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa a mediana de 37 anos, igual ao resultado esperado e ao resultado da consulta executada. A consulta calcula a mediana de IDADE; o agregado desconsidera valores nulos, e a diferença no nome da coluna é apenas de alias.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta calcula a mediana de IDADE em todas as linhas de internacao e retorna 37,0. O catálogo informa que IDADE está em anos completos; portanto, «37 anos» é sustentado pela execução e pelos metadados."
+  }
+}

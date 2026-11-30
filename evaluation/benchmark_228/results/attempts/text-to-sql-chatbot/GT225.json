@@ -1,0 +1,115 @@
+{
+  "state": "answered",
+  "answer": "A taxa de óbito durante a internação aumenta com a faixa etária em ambos os sexos. Entre as mulheres, vai de 7,06% (0–39 anos) a 35,15% (80 anos ou mais); entre os homens, de 8,10% a 38,63%. Em todas as faixas, a taxa é maior entre os homens; os grupos de 60–79 anos tiveram 25,87% entre mulheres e 28,86% entre homens.\n\nA taxa considera internações com óbito registrado como `MORTE = TRUE`; foram considerados apenas os códigos exatos B34.2 e B97.2 no diagnóstico principal.",
+  "sql": "SELECT s.DESCRICAO AS sexo,\n       CASE\n         WHEN i.IDADE BETWEEN 0 AND 39 THEN '0–39'\n         WHEN i.IDADE BETWEEN 40 AND 59 THEN '40–59'\n         WHEN i.IDADE BETWEEN 60 AND 79 THEN '60–79'\n         ELSE '80 anos ou mais'\n       END AS faixa_etaria,\n       COUNT(*) AS internacoes,\n       ROUND(100.0 * AVG(i.MORTE::INT), 2) AS taxa_obito_pct\nFROM internacao i\nJOIN sexo s ON i.SEXO = s.SEXO\nWHERE i.DIAG_PRINC IN ('B342', 'B972')\nGROUP BY s.DESCRICAO, faixa_etaria\nORDER BY s.DESCRICAO,\n         CASE faixa_etaria\n           WHEN '0–39' THEN 1\n           WHEN '40–59' THEN 2\n           WHEN '60–79' THEN 3\n           ELSE 4\n         END\nLIMIT 10000",
+  "rows": [
+    [
+      "Feminino",
+      "0–39",
+      151054,
+      7.06
+    ],
+    [
+      "Feminino",
+      "40–59",
+      277215,
+      15.38
+    ],
+    [
+      "Feminino",
+      "60–79",
+      313843,
+      25.87
+    ],
+    [
+      "Feminino",
+      "80 anos ou mais",
+      115024,
+      35.15
+    ],
+    [
+      "Masculino",
+      "0–39",
+      180950,
+      8.1
+    ],
+    [
+      "Masculino",
+      "40–59",
+      368539,
+      16.27
+    ],
+    [
+      "Masculino",
+      "60–79",
+      358297,
+      28.86
+    ],
+    [
+      "Masculino",
+      "80 anos ou mais",
+      106866,
+      38.63
+    ]
+  ],
+  "columns": [
+    "sexo",
+    "faixa_etaria",
+    "internacoes",
+    "taxa_obito_pct"
+  ],
+  "sql_seconds": 1.1959557919763029,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 7.112097584002186,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12536,
+        "completion_tokens": 503,
+        "total_tokens": 13039,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 244,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 121,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 857,
+        "completion_tokens": 144,
+        "total_tokens": 1001,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 8.044941083993763,
+  "system": "text-to-sql-chatbot",
+  "id": "GT225",
+  "question": "Qual a taxa de óbito durante a internação, por sexo e faixa etária (0–39, 40–59, 60–79 e 80 anos ou mais), entre as internações cujo diagnóstico principal esteja codificado como B34.2 ou B97.2?"
+}

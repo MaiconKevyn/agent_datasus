@@ -1,0 +1,47 @@
+{
+  "id": "GT049",
+  "system": "agent-txt2sql-langgraph",
+  "category": "taxa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "taxa_mortalidade_percentual"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        7.839529250222019
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 7.84,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 7,84%, valor que corresponde à taxa calculada pela execução (7,839529…%) arredondada a duas casas decimais. O SQL aplica o filtro de residentes no RS e ano de entrada 2021 e calcula a proporção de internações com MORTE.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A execução retorna 7,8395%, que arredondado a duas casas é 7,84%. O filtro usa residência no RS e ano de entrada DT_INTER igual a 2021, conforme a pergunta. A resposta descreve esse recorte sem acrescentar afirmações não sustentadas."
+  }
+}

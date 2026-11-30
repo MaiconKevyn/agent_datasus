@@ -1,0 +1,47 @@
+{
+  "id": "NI27",
+  "system": "agent_datasus",
+  "category": "Procedimento",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "quantidade"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        52935
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 52935,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 52.935 grupos, correspondentes às AIHs com mais de uma linha de procedimento em 2019. O SQL agrupa por AIH, conta as linhas de procedimento e seleciona grupos com pelo menos duas; o resultado coincide com o esperado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta conta, para AIHs com entrada em 2019, quantas têm pelo menos duas linhas em internacao_procedimento, incluindo linhas com código repetido. O resultado é 52.935; os rótulos e o intervalo informado são compatíveis com a consulta e os metadados."
+  }
+}

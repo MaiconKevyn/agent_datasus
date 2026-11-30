@@ -1,0 +1,50 @@
+{
+  "id": "GT179",
+  "system": "agent_datasus",
+  "category": "taxa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "raca_identificada",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        true,
+        4.309994906224761,
+        163315019,
+        163315019
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "granularidade",
+  "reason": "A resposta informa 4,31% para o conjunto de AIHs com raça/cor identificada, valor sustentado pela execução (4,30999%). Porém, a pergunta pede a taxa por raça/cor, e faltam as taxas das categorias individuais. O SQL agrega todas as categorias identificadas em um único grupo, em vez de calcular uma taxa para cada raça/cor.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A taxa informada, 4,31%, corresponde ao resultado da consulta (4,30999%), calculado entre as AIHs com raça/cor identificada e desfecho de mortalidade válido. A unidade AIH e a classificação de raça/cor identificada como categorias 1 a 5 também são compatíveis com o SQL e o catálogo."
+  }
+}

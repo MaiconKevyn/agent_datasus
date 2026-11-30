@@ -1,0 +1,147 @@
+{
+  "GT019": [
+    "Plano e identidade geográfica",
+    "O planejamento terminou sem SQL executável. A operação combina leito obstétrico e ranking por município de residência. O log desta versão não expõe a validação exata que falhou.",
+    "Resolver código ou nome do leito e completar automaticamente a identidade do município com UF antes do ranking."
+  ],
+  "GT027": [
+    "Código usado como descrição",
+    "O SQL compara a descrição textual do leito ao valor literal 2. Isso elimina as AIHs obstétricas antes de calcular a medida ou a distribuição.",
+    "Normalizar filtros numéricos de especialidade para o código do leito antes de compilar."
+  ],
+  "GT047": [
+    "Terminologia do catálogo",
+    "O agente reconhece os meses mas pede uma definição de doença respiratória. A referência utiliza como diagnóstico principal o capítulo respiratório J.",
+    "Vincular o conceito ao capítulo correspondente e manter meses e data de entrada."
+  ],
+  "GT051": [
+    "Identidade geográfica",
+    "O pedido exige somar as regiões administrativas do DF em Brasília. O vínculo municipal por código literal deixa registros sem correspondência.",
+    "Aplicar a correspondência do DF ao município da dimensão, preservando em separado o código de residência original."
+  ],
+  "GT063": [
+    "Limite de entrega",
+    "A referência tem 130 idades. O limite corta grupos após a agregação.",
+    "Entregar todas as idades em tabela paginada ou arquivo e conferir quantidade, rótulos e médias."
+  ],
+  "GT068": [
+    "Memória de execução",
+    "Contar AIHs distintas por procedimento na tabela com mais de 216 milhões de linhas excede a memória da consulta.",
+    "Validar deduplicação exata em partições por código e AIH antes de consolidar o top 10."
+  ],
+  "GT077": [
+    "Plano e identidade geográfica",
+    "A combinação de nome, UF e código bruto requer identificação explícita de municípios homônimos. A tentativa falhou na validação; a saída integral teria 5.588 linhas.",
+    "Completar as chaves do plano e disponibilizar o resultado extenso por páginas ou arquivo."
+  ],
+  "GT081": [
+    "Memória de execução",
+    "O ranking exige contar AIHs distintas em grupos de procedimentos após relacioná-los às internações. O DuckDB registrou esgotamento da memória.",
+    "Deduplicar pares AIH–procedimento em partições exatas, aplicar os recortes demográficos e só então classificar."
+  ],
+  "GT089": [
+    "Código usado como descrição",
+    "O SQL compara a descrição textual do leito ao valor literal 2. Isso elimina as AIHs obstétricas antes de calcular a medida ou a distribuição.",
+    "Normalizar filtros numéricos de especialidade para o código do leito antes de compilar."
+  ],
+  "GT111": [
+    "Comparação entre agregações",
+    "Para contar hospitais sem nenhum óbito é necessário verificar todos os desfechos de cada hospital e contar os grupos sem óbito.",
+    "Representar ausência de evento por grupo e contagem subsequente dos grupos elegíveis; validar desfechos nulos."
+  ],
+  "GT113": [
+    "Comparação entre agregações",
+    "A referência compara a taxa municipal à taxa estadual ponderada por internações, calculada antes de excluir municípios pequenos. O plano só aceita um nível de agregação para a taxa.",
+    "Modelar a população do denominador estadual separadamente e aplicar o mínimo municipal apenas no resultado local."
+  ],
+  "GT114": [
+    "Código usado como descrição",
+    "O SQL compara a descrição textual do leito ao valor literal 2. Isso elimina as AIHs obstétricas antes de calcular a medida ou a distribuição.",
+    "Normalizar filtros numéricos de especialidade para o código do leito antes de compilar."
+  ],
+  "GT116": [
+    "Comparação entre períodos",
+    "O pedido exige somar admissões por diagnóstico em dois intervalos e ordenar a diferença, com elegibilidade baseada no primeiro intervalo.",
+    "Implementar medidas condicionadas por período e testar limites, empates e diagnósticos ausentes."
+  ],
+  "GT118": [
+    "Comparação entre agregações",
+    "A elegibilidade exige mais de mil internações totais e zero internações com UTI por hospital. Filtrar apenas linhas sem UTI altera essa população.",
+    "Aplicar filtros sobre contagens condicionais após agrupar o hospital."
+  ],
+  "GT121": [
+    "Interseção de rankings",
+    "É necessário construir dois rankings sobre o mesmo conjunto de municípios elegíveis, com os desempates solicitados, e intersectá-los.",
+    "Permitir dois critérios independentes de posição, preservando as chaves municipais e a população compartilhada."
+  ],
+  "GT126": [
+    "Quartis e janelas",
+    "Os quartis são calculados sobre hospitais após agregar seu volume. Há ainda uma segunda agregação por quartil.",
+    "Introduzir NTILE sobre uma tabela agregada e resumir os volumes dentro de cada quartil."
+  ],
+  "GT127": [
+    "Comparação entre períodos",
+    "A queda por diagnóstico precisa incluir ausência no segundo intervalo como zero e usar o volume do primeiro para elegibilidade.",
+    "Alinhar as chaves dos períodos, preencher somente a contagem ausente com zero e ordenar a queda."
+  ],
+  "GT129": [
+    "Limite de entrega",
+    "A lista completa contém 8.571 códigos distintos nas AIHs com óbito; o limite da aplicação só entrega uma fração.",
+    "Oferecer listagem paginada/exportável com contagem total e validação das chaves."
+  ],
+  "GT132": [
+    "Medida indisponível",
+    "A consulta requer valor de serviço hospitalar (VAL_SH), com elegibilidade baseada em AIHs que têm esse valor. A versão em questão não representou a medida.",
+    "Usar média do campo específico, filtrar informados e aplicar o mínimo antes de classificar por UF."
+  ],
+  "GT174": [
+    "Dicionários suplementares",
+    "O agrupamento por capítulo usa a tabela CID principal e perde códigos exclusivos do cadastro suplementar, alterando totais de capítulos.",
+    "Incluir os CIDs suplementares com precedência da chave principal para evitar duplicação."
+  ],
+  "GT197": [
+    "Código usado como descrição",
+    "O parâmetro O foi comparado ao título completo do capítulo, deixando a distribuição etária vazia.",
+    "Resolver a letra contra o cadastro antes de filtrar o capítulo. Se houver mais de um capítulo, pedir o título."
+  ],
+  "GT205": [
+    "Comparação entre agregações",
+    "A taxa de uso de UTI municipal deve ser comparada à referência estadual calculada com todas as AIHs de residentes. A saída esperada contém 114 municípios.",
+    "Calcular numerador/denominador por município e estado, aplicar o corte local e paginar a lista."
+  ],
+  "GT210": [
+    "Dicionários suplementares",
+    "As dimensões de diagnósticos e procedimentos não cobrem todos os códigos observados. Um grupo sem rótulo altera o resultado do ranking por capítulo.",
+    "Combinar os dicionários regulares e suplementares por chave, verificar ausências remanescentes e manter os empates."
+  ],
+  "GT211": [
+    "Denominador por período",
+    "O percentual pedido usa o total de cada ano. A versão inicial do percentual agrupado usa um denominador global.",
+    "Particionar o denominador por ano e disponibilizar os 105 pares ano/capítulo."
+  ],
+  "GT213": [
+    "Terminologia do catálogo",
+    "O agente pediu código para urgência/eletiva embora ambas correspondam a rótulos do caráter da internação.",
+    "Resolver variantes de gênero e acentuação do rótulo cadastral e conferir as taxas por faixa e caráter."
+  ],
+  "GT216": [
+    "Quartis e janelas",
+    "A média móvel opera sobre proporções anuais de alta, com janelas iniciais de um e dois anos. A consulta tipada não representa a segunda etapa.",
+    "Agregar por ano de saída e aplicar janela móvel ordenada, com validação explícita de anos ausentes."
+  ],
+  "GT225": [
+    "Código usado como descrição",
+    "Os CIDs fornecidos continham ponto e foram comparados literalmente aos códigos armazenados sem ponto.",
+    "Normalizar códigos equivalentes antes de gerar o predicado e preservar sexo, idade e denominador."
+  ],
+  "GT227": [
+    "Memória de execução",
+    "O ranking exige contar AIHs distintas em grupos de procedimentos após relacioná-los às internações. O DuckDB registrou esgotamento da memória.",
+    "Deduplicar pares AIH–procedimento em partições exatas, aplicar os recortes demográficos e só então classificar."
+  ],
+  "GT230": [
+    "Medida indisponível",
+    "A referência calcula primeiro o valor por dia-calendário inclusivo de cada AIH, depois a média dessas razões. Somar custos e dias separadamente muda a medida.",
+    "Expor a razão por AIH com tratamento de datas inválidas e agregar por especialidade e desfecho."
+  ]
+}

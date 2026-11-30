@@ -1,0 +1,110 @@
+{
+  "id": "GT209",
+  "system": "text-to-sql-chatbot",
+  "category": "outros",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_especialidade",
+      "especialidade_leito",
+      "cnes",
+      "hospital",
+      "internacoes",
+      "taxa_mortalidade_pct"
+    ],
+    "row_count": 15,
+    "rows": [
+      [
+        1,
+        "Cirúrgico",
+        "2561417",
+        "HOSPITAL SAO JOSE DE DOENCAS INFECCIOSAS",
+        1622,
+        29.59
+      ],
+      [
+        2,
+        "Obstétrico",
+        "5597501",
+        "HOSPITAL REGIONAL PUBLICO DA TRANSAMAZONICA",
+        1224,
+        0.82
+      ],
+      [
+        3,
+        "Clínico",
+        "2649527",
+        "HOSPITAL DE APOIO DE BRASILIA HAB",
+        1264,
+        68.83
+      ],
+      [
+        4,
+        "Crônicos",
+        "0000582",
+        "HOSPITAL DE CANCER DE PERNAMBUCO",
+        9139,
+        70.95
+      ],
+      [
+        5,
+        "Psiquiatria",
+        "2248190",
+        "SANTA CASA DE URUGUAIANA",
+        3167,
+        1.67
+      ],
+      [
+        6,
+        "Pneumologia sanitária",
+        "2720035",
+        "HOSPITAL ESCOLA DR HELVIO AUTO",
+        3404,
+        11.93
+      ],
+      [
+        7,
+        "Pediátrico",
+        "5599504",
+        "HOSPITAL REGIONAL DO SUDESTE DO PARA DR GERALDO VELOSO",
+        2801,
+        19.1
+      ],
+      [
+        8,
+        "Reabilitação",
+        "2275619",
+        "HOSPITAL CLINICO DE CORREAS H C C",
+        3800,
+        6.24
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente as maiores taxas citadas (70,95% para Crônicos e 68,83% para Clínico), a menor taxa (0,01% para Leito dia/geriatria) e que Leito dia/fibrose cística não aparece. Porém, não apresenta os hospitais e as taxas para as demais especialidades, embora o pedido seja para cada uma. A afirmação de que os dados abrangem 2008 a 2025 não é sustentada pelos resultados disponíveis. O SQL calcula as taxas por combinação de hospital e especialidade, aplica o corte de mais de 1.000 internações e mantém empates; seus 15 resultados correspondem aos valores e entidades esperados, com apenas diferenças de representação e uma coluna auxiliar.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": false,
+    "reason": "Os números e hospitais destacados correspondem às linhas retornadas, e a ausência de «Leito dia / fibrose cística» é compatível com a saída. Porém, a afirmação de que o período abrangido é 2008–2025 não é sustentada pela execução: o SQL não filtra nem calcula o intervalo temporal das internações desse subconjunto. A nota sobre o período geral da base não comprova a cobertura específica desses grupos."
+  }
+}

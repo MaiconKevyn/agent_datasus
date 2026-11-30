@@ -1,0 +1,101 @@
+{
+  "id": "GT216",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano_saida",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade",
+      "media_movel"
+    ],
+    "row_count": 16,
+    "rows": [
+      [
+        2008,
+        4.28455430745284,
+        711836,
+        711836,
+        4.28455430745284
+      ],
+      [
+        2009,
+        4.48412763784327,
+        728436,
+        728436,
+        4.3843409726480544
+      ],
+      [
+        2010,
+        4.5965954011931025,
+        723492,
+        723492,
+        4.455092448829737
+      ],
+      [
+        2011,
+        4.621650710130349,
+        710785,
+        710785,
+        4.567457916388907
+      ],
+      [
+        2012,
+        4.604373449560415,
+        723182,
+        723182,
+        4.607539853627956
+      ],
+      [
+        2013,
+        4.786988764898309,
+        737332,
+        737332,
+        4.671004308196358
+      ],
+      [
+        2014,
+        4.716770083950501,
+        764379,
+        764379,
+        4.702710766136408
+      ],
+      [
+        2015,
+        4.801781713741152,
+        759718,
+        759718,
+        4.768513520863321
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta a média móvel para todos os anos de 2008 a 2023, e os valores arredondados coincidem com os esperados: de 4,28 em 2008 a 6,35 em 2023, incluindo 6,46 em 2021 e 6,71 em 2022. Também inclui as taxas anuais; a execução mostra que o número de registros válidos para MORTE coincide com o total de internações em cada ano, portanto o denominador usado no SQL corresponde ao pedido neste conjunto de dados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores apresentados coincidem, arredondados a duas casas decimais, com as taxas e médias móveis produzidas pela execução para 2008–2023. O rótulo «por 100 AIHs com desfecho informado» também é compatível com o cálculo: o denominador é COUNT(MORTE), e a execução indica que todos os registros desse recorte têm esse campo informado."
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "state": "answered",
+  "answer": "**Maranhão (MA):** Clínica São Francisco — **R$ 3.872,27** por internação (18.854 internações); UTI Grajaú — **R$ 3.839,19** (972); Clínica La Ravardiere Ltda — **R$ 3.259,43** (28.954).\n\n**Rio Grande do Sul (RS):** Instituto de Cardiologia — **R$ 5.167,94** (109.084 internações); Hospital Sanatório Partenon — **R$ 3.934,13** (3.471); Hospital Regional de Santa Maria — **R$ 3.030,63** (12.987).\n\nOs valores são nominais, e os estados correspondem ao município onde cada estabelecimento está localizado. Considerou-se VAL_SH informado quando não era nulo; valores zero, se existentes, foram incluídos.",
+  "sql": "WITH medias AS (\n    SELECT\n        m.SG_UF AS uf,\n        h.CNES AS cnes,\n        h.NO_HOSPITAL AS hospital,\n        COUNT(*) AS internacoes_com_val_sh,\n        AVG(i.VAL_SH) AS valor_medio_servicos_hospitalares\n    FROM internacao i\n    JOIN hospital h ON i.CNES = h.CNES\n    JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\n    WHERE m.SG_UF IN ('MA', 'RS')\n      AND i.VAL_SH IS NOT NULL\n    GROUP BY m.SG_UF, h.CNES, h.NO_HOSPITAL\n    HAVING COUNT(*) > 500\n)\nSELECT\n    uf,\n    cnes,\n    hospital,\n    internacoes_com_val_sh,\n    ROUND(valor_medio_servicos_hospitalares, 2) AS valor_medio_val_sh\nFROM medias\nQUALIFY ROW_NUMBER() OVER (\n    PARTITION BY uf\n    ORDER BY valor_medio_servicos_hospitalares DESC, cnes\n) <= 3\nORDER BY uf, valor_medio_val_sh DESC",
+  "rows": [
+    {
+      "uf": "MA",
+      "cnes": "2455781",
+      "hospital": "CLINICA SAO FRANCISCO",
+      "internacoes_com_val_sh": 18854,
+      "valor_medio_val_sh": 3872.27
+    },
+    {
+      "uf": "MA",
+      "cnes": "0145602",
+      "hospital": "UTI GRAJAU",
+      "internacoes_com_val_sh": 972,
+      "valor_medio_val_sh": 3839.19
+    },
+    {
+      "uf": "MA",
+      "cnes": "2698056",
+      "hospital": "CLINICA LA RAVARDIERE LTDA",
+      "internacoes_com_val_sh": 28954,
+      "valor_medio_val_sh": 3259.43
+    },
+    {
+      "uf": "RS",
+      "cnes": "2237849",
+      "hospital": "INSTITUTO DE CARDIOLOGIA",
+      "internacoes_com_val_sh": 109084,
+      "valor_medio_val_sh": 5167.94
+    },
+    {
+      "uf": "RS",
+      "cnes": "2237121",
+      "hospital": "HOSPITAL SANATORIO PARTENON",
+      "internacoes_com_val_sh": 3471,
+      "valor_medio_val_sh": 3934.13
+    },
+    {
+      "uf": "RS",
+      "cnes": "9575936",
+      "hospital": "HOSPITAL REGIONAL DE SANTA MARIA",
+      "internacoes_com_val_sh": 12987,
+      "valor_medio_val_sh": 3030.63
+    }
+  ],
+  "columns": [
+    "uf",
+    "cnes",
+    "hospital",
+    "internacoes_com_val_sh",
+    "valor_medio_val_sh"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.3125300829997286,
+  "executed": true,
+  "kind": "answered",
+  "latency": 8.14766304200748,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12917,
+        "completion_tokens": 657,
+        "total_tokens": 13574,
+        "prompt_tokens_details": {
+          "cached_tokens": 12914,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 230,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 900,
+        "completion_tokens": 192,
+        "total_tokens": 1092,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 8.809928041999228,
+  "system": "health-system-chatbot",
+  "id": "GT132",
+  "question": "Quais são os 3 hospitais com maior valor médio de serviços hospitalares (VAL_SH) por internação em cada um dos estados do Maranhão e do Rio Grande do Sul, considerando hospitais com mais de 500 internações com VAL_SH informado? O estado é o do município onde o estabelecimento está localizado."
+}

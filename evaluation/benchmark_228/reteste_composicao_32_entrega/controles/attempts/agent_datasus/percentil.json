@@ -1,0 +1,55 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 8.431.645.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Ano de entrada = 2018",
+    "Dias de permanência abaixo do percentil 75"
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE year(i.DT_INTER) = ? AND i.DIAS_PERM < (SELECT quantile_cont(i.DIAS_PERM, ?) FROM internacao i WHERE year(i.DT_INTER) = ?)\nLIMIT 30001",
+  "params": [
+    2018,
+    0.75,
+    2018
+  ],
+  "rows": [
+    [
+      8431645
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.34257,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.0189895409857854,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 6986,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 6983
+        },
+        "output_tokens": 197,
+        "output_tokens_details": {
+          "reasoning_tokens": 69
+        },
+        "total_tokens": 7183
+      }
+    }
+  ],
+  "wall_seconds": 4.44341995799914,
+  "system": "agent_datasus",
+  "id": "percentil",
+  "question": "Entre as AIHs com entrada em 2018, quantas tiveram dias de permanência estritamente abaixo do percentil 75 dos dias de permanência das AIHs desse mesmo ano?"
+}

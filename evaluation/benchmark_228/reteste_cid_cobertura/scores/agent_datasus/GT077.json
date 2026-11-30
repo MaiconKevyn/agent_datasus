@@ -1,0 +1,110 @@
+{
+  "id": "GT077",
+  "system": "agent_datasus",
+  "category": "outros",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_res",
+      "municipio_res",
+      "uf_res",
+      "media_dias",
+      "_base",
+      "_validos_media_dias"
+    ],
+    "row_count": 51,
+    "rows": [
+      [
+        110001,
+        "Alta Floresta D'Oeste",
+        "RO",
+        3.2503684858763906,
+        49527,
+        49527
+      ],
+      [
+        110002,
+        "Ariquemes",
+        "RO",
+        4.174912647238933,
+        111044,
+        111044
+      ],
+      [
+        110003,
+        "Cabixi",
+        "RO",
+        3.7644927536231885,
+        8832,
+        8832
+      ],
+      [
+        110004,
+        "Cacoal",
+        "RO",
+        4.50836191728722,
+        112534,
+        112534
+      ],
+      [
+        110005,
+        "Cerejeiras",
+        "RO",
+        3.8320669158649427,
+        32638,
+        32638
+      ],
+      [
+        110006,
+        "Colorado do Oeste",
+        "RO",
+        4.097063711911358,
+        27075,
+        27075
+      ],
+      [
+        110007,
+        "Corumbiara",
+        "RO",
+        4.157022390229718,
+        6878,
+        6878
+      ],
+      [
+        110008,
+        "Costa Marques",
+        "RO",
+        3.8256284798380293,
+        11854,
+        11854
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "truncamento",
+  "reason": "A resposta apresenta médias por código municipal para 50 municípios de Rondônia, e os valores exibidos correspondem ao resultado executado. Porém, o pedido abrange todos os municípios: o resultado de referência tem 5.588 grupos, enquanto a resposta informa que exibiu apenas 50. Portanto, há uma omissão material, apesar de a limitação ter sido explicitada. Além disso, o SQL limita os resultados e substitui códigos de residência do DF por um único código no vínculo com a tabela de municípios, divergindo do agrupamento e da identificação exatos da referência.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os 50 grupos exibidos correspondem às linhas de resultado apresentadas: códigos, nomes, UFs e médias coincidem com a execução, arredondadas a duas casas. A média é de DIAS_PERM por código municipal de residência, mantendo municípios separados. A nota de limite de 50 grupos é sustentada pela consulta e pelo contexto; não há afirmação de que esses sejam todos os municípios."
+  }
+}

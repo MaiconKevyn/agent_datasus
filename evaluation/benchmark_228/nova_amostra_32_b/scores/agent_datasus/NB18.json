@@ -1,0 +1,74 @@
+{
+  "id": "NB18",
+  "system": "agent_datasus",
+  "category": "Território",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf_hosp",
+      "_base"
+    ],
+    "row_count": 18,
+    "rows": [
+      [
+        "BA",
+        6
+      ],
+      [
+        "CE",
+        2
+      ],
+      [
+        "DF",
+        67
+      ],
+      [
+        "GO",
+        127
+      ],
+      [
+        "MA",
+        116
+      ],
+      [
+        "MG",
+        2
+      ],
+      [
+        "MS",
+        3
+      ],
+      [
+        "MT",
+        4
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta lista as 18 siglas distintas esperadas, incluindo DF: BA, CE, DF, GO, MA, MG, MS, MT, PA, PB, PE, PI, PR, RJ, RS, SC, SP e TO. O SQL agrupa por UF do hospital e retorna essas mesmas siglas; a contagem é apenas uma coluna auxiliar.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As 18 siglas listadas correspondem às linhas retornadas pela execução. O filtro seleciona residentes de Palmas (TO) e altas em 2016; a UF é obtida pelo município do hospital, com os códigos de regiões administrativas do DF tratados como DF."
+  }
+}

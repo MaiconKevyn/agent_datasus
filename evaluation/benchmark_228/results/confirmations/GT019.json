@@ -1,0 +1,79 @@
+{
+  "id": "GT019",
+  "original": {
+    "id": "GT019",
+    "difficulty": "medium",
+    "question": "Quais os cinco municípios com mais internações obstétricas registradas?",
+    "query": "SELECT mu.\"NO_MUNICIPIO\", COUNT(*) AS total_internacoes FROM internacoes i JOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\" WHERE i.\"ESPEC\" = 2 GROUP BY mu.\"NO_MUNICIPIO\" ORDER BY total_internacoes DESC LIMIT 5;",
+    "tables": [
+      "internacoes",
+      "municipios"
+    ],
+    "notes": "CRITICAL: obstetricos table absorbed. ESPEC = 2 identifies obstetric cases. Result: São Luís, Porto Alegre, Imperatriz, Pelotas, Canoas",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...LECT mu.\"NO_MUNICIPIO\", COUNT(*) AS total_internacoes FROM internacoes i JOIN municipios mu ON i.\"MUNIC_RES\" = mu....\n                                                                      ^",
+    "seconds": 0.0014595839893445373,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais os cinco municípios com mais internações obstétricas registradas?",
+    "sql": "SELECT m.SG_UF AS uf, m.NO_MUNICIPIO AS municipio, COUNT(*) AS total_internacoes\nFROM internacao i JOIN municipios m\n  ON m.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nWHERE i.ESPEC = 2 GROUP BY m.CO_MUNICIPIO_6D, 1, 2 ORDER BY total_internacoes DESC LIMIT 5",
+    "category": "join_dimensao",
+    "prior_reason": "DF corrigido."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais são os cinco municípios de residência dos pacientes com mais internações classificadas como leito obstétrico?",
+    "reason": "A consulta candidata usa MUNIC_RES, portanto ordena municípios pela residência do paciente, não pela localização do hospital. A pergunta foi esclarecida para explicitar essa convenção e que a classificação obstétrica se refere a ESPEC = 2. O mapeamento dos códigos 5300xx do DF para Brasília evita perder essas internações na junção; o SQL candidato atende ao construto."
+  },
+  "status": "Corrected",
+  "question": "Quais são os cinco municípios de residência dos pacientes com mais internações classificadas como leito obstétrico?",
+  "sql": "SELECT m.SG_UF AS uf, m.NO_MUNICIPIO AS municipio, COUNT(*) AS total_internacoes\nFROM internacao i JOIN municipios m\n  ON m.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nWHERE i.ESPEC = 2 GROUP BY m.CO_MUNICIPIO_6D, 1, 2 ORDER BY total_internacoes DESC LIMIT 5",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "uf",
+      "municipio",
+      "total_internacoes"
+    ],
+    "rows": [
+      [
+        "SP",
+        "São Paulo",
+        1854412
+      ],
+      [
+        "RJ",
+        "Rio de Janeiro",
+        932469
+      ],
+      [
+        "DF",
+        "Brasília",
+        617964
+      ],
+      [
+        "AM",
+        "Manaus",
+        560836
+      ],
+      [
+        "BA",
+        "Salvador",
+        511551
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.49440412496915087
+  },
+  "difficulty": "medium",
+  "category": "join_dimensao",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta esclarecida especifica municípios de residência, então usar MUNIC_RES é adequado; o tratamento dos códigos 5300xx do DF evita perder essas internações no vínculo com municípios. ESPEC = 2 corresponde a leito obstétrico no domínio da AIH, e COUNT(*) conta internações, a unidade solicitada, não pessoas únicas. O ranking não impõe filtros ou denominadores adicionais."
+  }
+}

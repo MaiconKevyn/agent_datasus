@@ -1,0 +1,46 @@
+{
+  "id": "GT072",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        21272224,
+        21272224
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "granularidade",
+  "reason": "O texto informa corretamente o total combinado dos dois estados: 7.794.187 + 13.478.037 = 21.272.224 internações. Porém, omite os totais separados por estado, que são solicitados na consulta de referência. O SQL também agrega MA e RS em uma única linha, em vez de calcular um total para cada UF.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O total de 21.272.224 corresponde ao resultado da execução. A consulta filtra pela UF do município de residência (MUNIC_RES → municipios.SG_UF) para MA e RS; a unidade AIH é compatível com a granularidade da tabela internacao. A referência a 2008–2025 também é sustentada pelos metadados da base."
+  }
+}

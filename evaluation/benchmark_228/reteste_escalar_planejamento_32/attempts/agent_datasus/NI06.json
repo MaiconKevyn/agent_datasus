@@ -1,0 +1,56 @@
+{
+  "state": "respondido",
+  "answer": "Internações com UTI por 100 AIHs (%): 14,93.\nInternações (AIHs): 1.396.712.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Idade registrada em anos completos no SIHRD9 ≥ 75",
+    "Ano de entrada = 2022"
+  ],
+  "sql": "SELECT 100.0 * count(*) FILTER (WHERE i.MARCA_UTI > 0) / nullif(count(*), 0) AS taxa_uti, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE i.IDADE >= ? AND year(i.DT_INTER) = ?\nLIMIT 30001",
+  "params": [
+    75,
+    2022
+  ],
+  "rows": [
+    [
+      14.928059614294142,
+      1396712
+    ]
+  ],
+  "columns": [
+    "taxa_uti",
+    "aihs"
+  ],
+  "sql_seconds": 0.32850999999999997,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.5356308750342578,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8403,
+        "input_tokens_details": {
+          "cache_write_tokens": 104,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 104
+          },
+          "cached_tokens": 8296
+        },
+        "output_tokens": 133,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 8536
+      }
+    }
+  ],
+  "wall_seconds": 4.707183000049554,
+  "system": "agent_datasus",
+  "id": "NI06",
+  "question": "Entre as internações de pessoas com pelo menos 75 anos que começaram em 2022, qual percentual teve uso de UTI, independentemente de haver cobrança de UTI?"
+}

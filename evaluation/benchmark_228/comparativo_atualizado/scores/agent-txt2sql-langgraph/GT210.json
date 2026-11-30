@@ -1,0 +1,92 @@
+{
+  "id": "GT210",
+  "system": "agent-txt2sql-langgraph",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "capitulo_cid",
+      "PROC_REA",
+      "procedimento",
+      "linhas_procedimentos"
+    ],
+    "row_count": 22,
+    "rows": [
+      [
+        "I. Algumas doenças infecciosas e parasitárias",
+        "0303010061",
+        "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+        4731121
+      ],
+      [
+        "II. Neoplasias [tumores]",
+        "0304100021",
+        "TRATAMENTO CLINICO DE PACIENTE ONCOLOGICO",
+        2092421
+      ],
+      [
+        "III. Doenças do sangue e dos órgãos hematopoéticos",
+        "0303020032",
+        "TRATAMENTO DE ANEMIA APLASTICA E OUTRAS ANEMIAS",
+        539512
+      ],
+      [
+        "IV. Doenças endócrinas, nutricionais e metabólicas",
+        "0303030038",
+        "TRATAMENTO DE DIABETES MELLITUS",
+        1807168
+      ],
+      [
+        "IX. Doenças do aparelho circulatório",
+        "0303060212",
+        "TRATAMENTO DE INSUFICIENCIA CARDIACA",
+        4019464
+      ],
+      [
+        "V. Transtornos mentais e comportamentais",
+        "0303170093",
+        "TRATAMENTO EM PSIQUIATRIA (POR DIA)",
+        4281276
+      ],
+      [
+        "VI. Doenças do sistema nervoso",
+        "0303040165",
+        "TRATAMENTO DE CRISES EPILETICAS NAO CONTROLADAS",
+        765412
+      ],
+      [
+        "VII. Doenças do olho e anexos",
+        "0405050372",
+        "FACOEMULSIFICACAO C/ IMPLANTE DE LENTE INTRA-OCULAR DOBRAVEL",
+        622245
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "escopo",
+  "reason": "A resposta apresenta corretamente os procedimentos e as contagens retornadas pela execução para os 20 capítulos listados, mas omite os capítulos XXI e XXII, que também constam no resultado obtido: laqueadura tubária (884.555 linhas) e tratamento de infecção por coronavírus/COVID-19 (1.262 linhas). O SQL não inclui as tabelas manuais usadas pela referência, portanto não calcula o escopo solicitado integralmente; por exemplo, os totais de II e XIV diferem dos esperados (2.092.421 vs. 2.092.425; 2.541.301 vs. 2.541.318). A afirmação de que não há empates é compatível com o resultado executado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": false,
+    "reason": "Os dados de execução retornam 22 capítulos, incluindo XXI (Fatores que influenciam o estado de saúde) e XXII (Códigos para propósitos especiais), com seus procedimentos e contagens. A resposta omite esses dois capítulos e afirma que não houve outros resultados, embora a execução os mostre. Os 20 capítulos apresentados e seus valores correspondem aos dados."
+  }
+}

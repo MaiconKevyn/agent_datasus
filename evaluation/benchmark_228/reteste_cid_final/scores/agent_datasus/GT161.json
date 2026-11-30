@@ -1,0 +1,53 @@
+{
+  "id": "GT161",
+  "system": "agent_datasus",
+  "category": "hospital",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf",
+      "cadastrados",
+      "_base"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "MA",
+        353,
+        353
+      ],
+      [
+        "RS",
+        371,
+        371
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa corretamente os dois totais por UF: 353 hospitais no MA e 371 no RS. O SQL efetivamente agrupa os registros pela UF do município do estabelecimento e retorna esses mesmos valores.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os totais informados — 353 estabelecimentos no MA e 371 no RS — correspondem às linhas retornadas pela consulta. A contagem considera hospitais cujo município do estabelecimento foi associado a uma UF pela tabela de municípios."
+  }
+}

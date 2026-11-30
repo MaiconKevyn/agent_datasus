@@ -1,0 +1,63 @@
+{
+  "state": "answerable",
+  "answer": "No cadastro de municípios de Alagoas, **10 regiões de saúde** têm nome informado.",
+  "sql": "SELECT COUNT(DISTINCT m.NO_REGIAO_SAUDE) AS total_regioes_saude FROM municipios AS m WHERE m.SG_UF = 'AL' AND m.NO_REGIAO_SAUDE IS NOT NULL AND TRIM(m.NO_REGIAO_SAUDE) <> '';",
+  "rows": [
+    {
+      "total_regioes_saude": 10
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.0026099681854248047,
+  "executed": true,
+  "kind": "answered",
+  "latency": 9.452793666976504,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8670,
+        "completion_tokens": 158,
+        "total_tokens": 8828,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 25,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 189,
+        "completion_tokens": 22,
+        "total_tokens": 211,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 10.297466750023887,
+  "system": "agent-txt2sql-langgraph",
+  "id": "NI23",
+  "question": "No cadastro de municípios de Alagoas, quantas regiões de saúde diferentes têm nome informado?"
+}

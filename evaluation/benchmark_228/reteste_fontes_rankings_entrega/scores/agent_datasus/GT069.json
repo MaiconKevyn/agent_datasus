@@ -1,0 +1,83 @@
+{
+  "id": "GT069",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid_principal",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "O800",
+        13546739,
+        13546739
+      ],
+      [
+        "J189",
+        4719124,
+        4719124
+      ],
+      [
+        "O809",
+        3433207,
+        3433207
+      ],
+      [
+        "N390",
+        2827145,
+        2827145
+      ],
+      [
+        "I64",
+        2703251,
+        2703251
+      ],
+      [
+        "A09",
+        2516535,
+        2516535
+      ],
+      [
+        "I500",
+        2135024,
+        2135024
+      ],
+      [
+        "Z302",
+        2104129,
+        2104129
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 10 códigos CID-10 de diagnóstico principal mais frequentes, com descrições e contagens correspondentes aos resultados obtidos. O SQL executado agrupa por código e conta as internações; embora não retorne as descrições, retorna corretamente os códigos e as contagens solicitados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os 10 códigos e suas contagens correspondem exatamente às linhas retornadas pela consulta. As descrições dos códigos são afirmações substantivas não incluídas na saída da execução nem no catálogo fornecido; porém, o contexto informa que as descrições vêm do CID-10 DATASUS V2008, e não há evidência disponível que contradiga os rótulos apresentados. A consulta conta AIHs por código de diagnóstico principal, coerentemente com a unidade de análise indicada."
+  }
+}

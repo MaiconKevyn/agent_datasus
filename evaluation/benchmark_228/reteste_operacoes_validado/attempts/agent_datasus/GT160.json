@@ -1,0 +1,53 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 27.769.321.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Ano de entrada fora do intervalo inclusivo 2007 / 2023"
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE year(i.DT_INTER) NOT BETWEEN ? AND ?\nLIMIT 30001",
+  "params": [
+    2007,
+    2023
+  ],
+  "rows": [
+    [
+      27769321
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.19102000000000002,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.201089249982033,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5635,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5632
+        },
+        "output_tokens": 114,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 5749
+      }
+    }
+  ],
+  "wall_seconds": 4.4023110829875804,
+  "system": "agent_datasus",
+  "id": "GT160",
+  "question": "Quantas internações têm data de entrada fora do período de 2007 a 2023?"
+}

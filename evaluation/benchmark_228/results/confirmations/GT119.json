@@ -1,0 +1,187 @@
+{
+  "id": "GT119",
+  "original": {
+    "id": "GT119",
+    "difficulty": "hard",
+    "question": "Qual o custo médio de UTI por especialidade médica e sexo do paciente, considerando apenas internações com custo de UTI registrado?",
+    "query": "SELECT e.\"DESCRICAO\" AS especialidade, CASE WHEN i.\"SEXO\" = 1 THEN 'Masculino' ELSE 'Feminino' END AS sexo, ROUND(AVG(i.\"VAL_UTI\"), 2) AS custo_medio_uti FROM internacoes i JOIN especialidade e ON i.\"ESPEC\" = e.\"ESPEC\" WHERE i.\"VAL_UTI\" > 0 AND i.\"SEXO\" IN (1, 3) GROUP BY e.\"DESCRICAO\", i.\"SEXO\" ORDER BY custo_medio_uti DESC;",
+    "tables": [
+      "internacoes",
+      "especialidade"
+    ],
+    "notes": "HARD: JOIN especialidade + CASE WHEN for sex label + dual filter (VAL_UTI > 0, SEXO IN) + GROUP BY 2 dimensions. Returns 14 rows (3 cols: especialidade, sexo, custo_medio_uti). Top by custo_medio: PEDIATRICOS Feminino R$11,572; PEDIATRICOS Masculino R$11,001; CLINICOS Masculino R$9,540.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... AS sexo, ROUND(AVG(i.\"VAL_UTI\"), 2) AS custo_medio_uti FROM internacoes i JOIN especialidade e ON i.\"ESPEC\" = e.\"ESPEC...\n                                                                        ^",
+    "seconds": 0.0006564999930560589,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual o custo médio de UTI por especialidade médica e sexo do paciente, considerando apenas internações com custo de UTI registrado?",
+    "sql": "SELECT i.ESPEC AS espec, CASE i.ESPEC WHEN 1 THEN 'Cirúrgico' WHEN 2 THEN 'Obstétrico' WHEN 3 THEN 'Clínico' WHEN 4 THEN 'Crônicos' WHEN 5 THEN 'Psiquiatria' WHEN 6 THEN 'Pneumologia sanitária' WHEN 7 THEN 'Pediátrico' WHEN 8 THEN 'Reabilitação' WHEN 9 THEN 'Leito dia / cirúrgico' WHEN 10 THEN 'Leito dia / AIDS' WHEN 11 THEN 'Leito dia / fibrose cística' WHEN 12 THEN 'Leito dia / intercorrência pós-transplante' WHEN 13 THEN 'Leito dia / geriatria' WHEN 14 THEN 'Leito dia / saúde mental' WHEN 17 THEN 'Não documentado' WHEN 87 THEN 'Saúde mental (longa permanência)' END AS especialidade, CASE WHEN i.SEXO = 1 THEN 'Masculino' ELSE 'Feminino' END AS sexo,\n       ROUND(AVG(i.VAL_UTI), 2) AS custo_medio_uti\nFROM internacao i WHERE i.VAL_UTI > 0 GROUP BY 1, 2, 3 ORDER BY custo_medio_uti DESC",
+    "category": "join_dimensao",
+    "prior_reason": "Mesmo problema do join ESPEC x especialidade."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual o custo médio de UTI por especialidade do leito registrada na AIH e sexo do paciente, considerando apenas internações com valor de UTI registrado?",
+    "reason": "ESPEC representa a especialidade do leito no padrão da AIH, não uma especialidade médica. A consulta candidata usa os rótulos correspondentes a ESPEC e calcula a média entre internações com VAL_UTI > 0; o fato contém apenas os códigos de sexo 1 e 3. Ajustei a pergunta para explicitar o construto medido."
+  },
+  "status": "Corrected",
+  "question": "Qual o custo médio de UTI por especialidade do leito registrada na AIH e sexo do paciente, considerando apenas internações com valor de UTI registrado?",
+  "sql": "SELECT i.ESPEC AS espec, CASE i.ESPEC WHEN 1 THEN 'Cirúrgico' WHEN 2 THEN 'Obstétrico' WHEN 3 THEN 'Clínico' WHEN 4 THEN 'Crônicos' WHEN 5 THEN 'Psiquiatria' WHEN 6 THEN 'Pneumologia sanitária' WHEN 7 THEN 'Pediátrico' WHEN 8 THEN 'Reabilitação' WHEN 9 THEN 'Leito dia / cirúrgico' WHEN 10 THEN 'Leito dia / AIDS' WHEN 11 THEN 'Leito dia / fibrose cística' WHEN 12 THEN 'Leito dia / intercorrência pós-transplante' WHEN 13 THEN 'Leito dia / geriatria' WHEN 14 THEN 'Leito dia / saúde mental' WHEN 17 THEN 'Não documentado' WHEN 87 THEN 'Saúde mental (longa permanência)' END AS especialidade, CASE WHEN i.SEXO = 1 THEN 'Masculino' ELSE 'Feminino' END AS sexo,\n       ROUND(AVG(i.VAL_UTI), 2) AS custo_medio_uti\nFROM internacao i WHERE i.VAL_UTI > 0 GROUP BY 1, 2, 3 ORDER BY custo_medio_uti DESC",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "espec",
+      "especialidade",
+      "sexo",
+      "custo_medio_uti"
+    ],
+    "rows": [
+      [
+        17,
+        "Não documentado",
+        "Feminino",
+        13588.5
+      ],
+      [
+        17,
+        "Não documentado",
+        "Masculino",
+        13345.59
+      ],
+      [
+        8,
+        "Reabilitação",
+        "Masculino",
+        6763.9
+      ],
+      [
+        7,
+        "Pediátrico",
+        "Feminino",
+        6077.34
+      ],
+      [
+        7,
+        "Pediátrico",
+        "Masculino",
+        5800.07
+      ],
+      [
+        6,
+        "Pneumologia sanitária",
+        "Masculino",
+        5329.95
+      ],
+      [
+        8,
+        "Reabilitação",
+        "Feminino",
+        5175.74
+      ],
+      [
+        3,
+        "Clínico",
+        "Masculino",
+        5150.81
+      ],
+      [
+        3,
+        "Clínico",
+        "Feminino",
+        5016.91
+      ],
+      [
+        6,
+        "Pneumologia sanitária",
+        "Feminino",
+        4635.09
+      ],
+      [
+        2,
+        "Obstétrico",
+        "Masculino",
+        4025.54
+      ],
+      [
+        12,
+        "Leito dia / intercorrência pós-transplante",
+        "Feminino",
+        3557.37
+      ],
+      [
+        12,
+        "Leito dia / intercorrência pós-transplante",
+        "Masculino",
+        3333.94
+      ],
+      [
+        1,
+        "Cirúrgico",
+        "Masculino",
+        3053.92
+      ],
+      [
+        1,
+        "Cirúrgico",
+        "Feminino",
+        2799.32
+      ],
+      [
+        10,
+        "Leito dia / AIDS",
+        "Feminino",
+        2523.24
+      ],
+      [
+        11,
+        "Leito dia / fibrose cística",
+        "Feminino",
+        2211.99
+      ],
+      [
+        9,
+        "Leito dia / cirúrgico",
+        "Feminino",
+        1725.15
+      ],
+      [
+        2,
+        "Obstétrico",
+        "Feminino",
+        1541.82
+      ],
+      [
+        11,
+        "Leito dia / fibrose cística",
+        "Masculino",
+        1317.59
+      ],
+      [
+        9,
+        "Leito dia / cirúrgico",
+        "Masculino",
+        1238.66
+      ],
+      [
+        10,
+        "Leito dia / AIDS",
+        "Masculino",
+        1025.53
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.6662058340152726
+  },
+  "difficulty": "hard",
+  "category": "join_dimensao",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta final esclarece de forma razoável “especialidade médica” como a especialidade do leito registrada na AIH; o CASE usa o domínio de internacao.ESPEC e não junta incorretamente com a dimensão especialidade. VAL_UTI > 0 seleciona internações com valor de UTI faturado, como pede a pergunta, e AVG(VAL_UTI) calcula o custo médio por internação nesse subconjunto. O agrupamento por ESPEC e SEXO é compatível com o fato: SEXO=1 é masculino e o outro valor presente, 3, é feminino. A consulta usa identificadores válidos e não introduz duplicação por joins."
+  }
+}

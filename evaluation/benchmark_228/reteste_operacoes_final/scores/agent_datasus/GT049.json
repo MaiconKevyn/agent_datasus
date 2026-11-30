@@ -1,0 +1,51 @@
+{
+  "id": "GT049",
+  "system": "agent_datasus",
+  "category": "taxa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        7.839529250222019,
+        719533,
+        719533
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 7.84,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 7,84%, que corresponde a 7,839529% arredondado a duas casas. A execução mostra 719.533 internações e 719.533 desfechos válidos, portanto usar os desfechos informados no denominador não altera o escopo nem a taxa neste resultado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A taxa calculada é 7,8395%, arredondada corretamente para 7,84%. O denominador informado corresponde às 719.533 AIHs do recorte, todas incluídas em count(i.MORTE). O filtro usa residência no RS e data de entrada em 2021, conforme a pergunta."
+  }
+}

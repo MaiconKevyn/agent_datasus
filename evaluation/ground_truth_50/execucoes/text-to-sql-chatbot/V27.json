@@ -1,0 +1,22 @@
+{
+  "state": "answered",
+  "answer": "AIHs com saída em 2019, diagnóstico principal I50 e DIAGSEC1 I10: 4.686. Interpreto “categoria I50” e “categoria I10” como incluindo todas as subcategorias com esses prefixos. “Saída em 2019” refere-se ao ano de DT_SAIDA.",
+  "context": [
+    "Interpreto “categoria I50” e “categoria I10” como incluindo todas as subcategorias com esses prefixos.",
+    "“Saída em 2019” refere-se ao ano de DT_SAIDA."
+  ],
+  "sql": "SELECT COUNT(*) AS total_aihs\nFROM internacao i\nWHERE year(i.DT_SAIDA) = 2019\n  AND i.DIAG_PRINC LIKE 'I50%'\n  AND i.DIAGSEC1 IS NOT NULL\n  AND i.DIAGSEC1 <> ''\n  AND i.DIAGSEC1 LIKE 'I10%';",
+  "rows": [
+    [
+      4686
+    ]
+  ],
+  "columns": [
+    "total_aihs"
+  ],
+  "truncated": false,
+  "error": null,
+  "id": "V27",
+  "pergunta": "Quantas AIHs com saída em 2019 tiveram a categoria I50 como diagnóstico principal e a categoria I10 no primeiro campo novo de diagnóstico secundário (DIAGSEC1)?",
+  "segundos": 8.238723707967438
+}

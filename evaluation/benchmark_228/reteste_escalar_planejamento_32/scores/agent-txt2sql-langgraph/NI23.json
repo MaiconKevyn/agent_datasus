@@ -1,0 +1,47 @@
+{
+  "id": "NI23",
+  "system": "agent-txt2sql-langgraph",
+  "category": "Cadastro",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "total_regioes_saude"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        10
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 10,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 10 regiões de saúde diferentes com nome informado. A execução retorna 10 para municípios de Alagoas, contando nomes distintos e excluindo valores nulos ou vazios, conforme solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A resposta informa 10 regiões de saúde com nome informado, conforme o resultado da consulta: COUNT(DISTINCT NO_REGIAO_SAUDE) em municípios de Alagoas, excluindo valores nulos e vazios."
+  }
+}

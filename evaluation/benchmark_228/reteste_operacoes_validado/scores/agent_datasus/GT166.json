@@ -1,0 +1,49 @@
+{
+  "id": "GT166",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "vinculos",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        0,
+        0
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 0,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A pergunta solicita a contagem de registros sem código de procedimento realizado. O SQL executado filtra PROC_REA IS NULL e retorna 0; a resposta informa que não há registros e que o total é 0, em concordância com o esperado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta filtrou PROC_REA IS NULL e retornou 0 vínculos; portanto, a resposta de que nenhum registro correspondeu a esse filtro é fiel à execução. A descrição de anos disponíveis não foi afirmada na resposta."
+  }
+}

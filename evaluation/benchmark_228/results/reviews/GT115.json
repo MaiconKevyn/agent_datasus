@@ -1,0 +1,1155 @@
+{
+  "id": "GT115",
+  "original": {
+    "id": "GT115",
+    "difficulty": "hard",
+    "question": "Qual o hospital com maior receita total por especialidade médica, considerando apenas hospitais com mais de 500 internações na especialidade?",
+    "query": "SELECT especialidade, \"CNES\", receita_total FROM (SELECT e.\"DESCRICAO\" AS especialidade, i.\"CNES\", ROUND(SUM(i.\"VAL_TOT\"), 2) AS receita_total, ROW_NUMBER() OVER (PARTITION BY e.\"DESCRICAO\" ORDER BY SUM(i.\"VAL_TOT\") DESC) AS rn FROM internacoes i JOIN especialidade e ON i.\"ESPEC\" = e.\"ESPEC\" GROUP BY e.\"DESCRICAO\", i.\"CNES\" HAVING COUNT(*) > 500) sub WHERE rn = 1 ORDER BY receita_total DESC;",
+    "tables": [
+      "internacoes",
+      "especialidade"
+    ],
+    "notes": "HARD: ROW_NUMBER() OVER (PARTITION BY especialidade ORDER BY SUM DESC) with HAVING filter inside subquery. Returns top-1 hospital per specialty (13 rows). Top CIRURGICO: CNES 2237253 R$2.12B; CLINICOS: CNES 2237601 R$990M.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... BY e.\"DESCRICAO\" ORDER BY SUM(i.\"VAL_TOT\") DESC) AS rn FROM internacoes i JOIN especialidade e ON i.\"ESPEC\" = e.\"ESPEC...\n                                                                        ^",
+    "seconds": 0.0006883339956402779,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual o hospital com maior receita total por especialidade médica, considerando apenas hospitais com mais de 500 internações na especialidade?",
+    "sql": "SELECT espec, especialidade, CNES, receita_total FROM (\n  SELECT i.ESPEC AS espec, CASE i.ESPEC WHEN 1 THEN 'Cirúrgico' WHEN 2 THEN 'Obstétrico' WHEN 3 THEN 'Clínico' WHEN 4 THEN 'Crônicos' WHEN 5 THEN 'Psiquiatria' WHEN 6 THEN 'Pneumologia sanitária' WHEN 7 THEN 'Pediátrico' WHEN 8 THEN 'Reabilitação' WHEN 9 THEN 'Leito dia / cirúrgico' WHEN 10 THEN 'Leito dia / AIDS' WHEN 11 THEN 'Leito dia / fibrose cística' WHEN 12 THEN 'Leito dia / intercorrência pós-transplante' WHEN 13 THEN 'Leito dia / geriatria' WHEN 14 THEN 'Leito dia / saúde mental' WHEN 17 THEN 'Não documentado' WHEN 87 THEN 'Saúde mental (longa permanência)' END AS especialidade, i.CNES, ROUND(SUM(i.VAL_TOT), 2) AS receita_total\n  FROM internacao i GROUP BY 1, 2, 3 HAVING COUNT(*) > 500)\nQUALIFY ROW_NUMBER() OVER (PARTITION BY espec ORDER BY receita_total DESC) = 1\nORDER BY receita_total DESC",
+    "category": "agregacao_complexa",
+    "prior_reason": "Mesmo problema do join ESPEC x especialidade."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Para cada especialidade do leito registrada na AIH, qual hospital teve a maior receita total nominal de internações, considerando apenas hospitais com mais de 500 internações nessa especialidade? Considere todas as internações disponíveis na base.",
+    "sql": "WITH receitas AS (\n  SELECT\n    i.ESPEC AS espec,\n    CASE i.ESPEC\n      WHEN 1 THEN 'Cirúrgico'\n      WHEN 2 THEN 'Obstétrico'\n      WHEN 3 THEN 'Clínico'\n      WHEN 4 THEN 'Crônicos'\n      WHEN 5 THEN 'Psiquiatria'\n      WHEN 6 THEN 'Pneumologia sanitária'\n      WHEN 7 THEN 'Pediátrico'\n      WHEN 8 THEN 'Reabilitação'\n      WHEN 9 THEN 'Leito dia / cirúrgico'\n      WHEN 10 THEN 'Leito dia / AIDS'\n      WHEN 11 THEN 'Leito dia / fibrose cística'\n      WHEN 12 THEN 'Leito dia / intercorrência pós-transplante'\n      WHEN 13 THEN 'Leito dia / geriatria'\n      WHEN 14 THEN 'Leito dia / saúde mental'\n      WHEN 17 THEN 'Não documentado'\n      WHEN 87 THEN 'Saúde mental (longa permanência)'\n    END AS especialidade,\n    i.CNES,\n    SUM(i.VAL_TOT) AS receita_total,\n    COUNT(*) AS internacoes\n  FROM internacao i\n  GROUP BY i.ESPEC, i.CNES\n  HAVING COUNT(*) > 500\n), ranqueadas AS (\n  SELECT *, RANK() OVER (PARTITION BY espec ORDER BY receita_total DESC) AS posicao\n  FROM receitas\n)\nSELECT espec, especialidade, CNES, ROUND(receita_total, 2) AS receita_total\nFROM ranqueadas\nWHERE posicao = 1\nORDER BY receita_total DESC",
+    "reason": "A junção original de ESPEC com a dimensão especialidade atribuiria rótulos incompatíveis: ESPEC representa a especialidade do leito no padrão da AIH. A candidata evita essa junção e usa corretamente o domínio de ESPEC. A pergunta foi ajustada para explicitar esse significado e que a receita é nominal, pois VAL_TOT não é deflacionado. ROW_NUMBER pode descartar arbitrariamente hospitais empatados na maior receita; RANK preserva todos os empatados. A contagem é de internações por hospital e especialidade, na granularidade da AIH.",
+    "second_review": {
+      "status": "Corrected",
+      "question": "Para cada especialidade do leito registrada na AIH, qual hospital teve a maior receita total nominal de internações, considerando apenas hospitais com mais de 500 internações nessa especialidade? Considere todas as internações disponíveis na base.",
+      "reason": "A redação esclarece que se trata da especialidade do leito registrada na AIH: a coluna ESPEC não corresponde à dimensão especialidade, portanto o join usado na consulta original atribuiria rótulos incorretos. O SQL candidato usa os códigos e rótulos adequados, calcula receita por hospital e especialidade e aplica o limite de internações antes de selecionar o maior valor. RANK também preserva empates no maior valor. A receita é nominal, conforme VAL_TOT."
+    }
+  },
+  "status": "Corrected",
+  "question": "Para cada especialidade do leito registrada na AIH, qual hospital teve a maior receita total nominal de internações, considerando apenas hospitais com mais de 500 internações nessa especialidade? Considere todas as internações disponíveis na base.",
+  "sql": "WITH receitas AS (\n  SELECT\n    i.ESPEC AS espec,\n    CASE i.ESPEC\n      WHEN 1 THEN 'Cirúrgico'\n      WHEN 2 THEN 'Obstétrico'\n      WHEN 3 THEN 'Clínico'\n      WHEN 4 THEN 'Crônicos'\n      WHEN 5 THEN 'Psiquiatria'\n      WHEN 6 THEN 'Pneumologia sanitária'\n      WHEN 7 THEN 'Pediátrico'\n      WHEN 8 THEN 'Reabilitação'\n      WHEN 9 THEN 'Leito dia / cirúrgico'\n      WHEN 10 THEN 'Leito dia / AIDS'\n      WHEN 11 THEN 'Leito dia / fibrose cística'\n      WHEN 12 THEN 'Leito dia / intercorrência pós-transplante'\n      WHEN 13 THEN 'Leito dia / geriatria'\n      WHEN 14 THEN 'Leito dia / saúde mental'\n      WHEN 17 THEN 'Não documentado'\n      WHEN 87 THEN 'Saúde mental (longa permanência)'\n    END AS especialidade,\n    i.CNES,\n    SUM(i.VAL_TOT) AS receita_total,\n    COUNT(*) AS internacoes\n  FROM internacao i\n  GROUP BY i.ESPEC, i.CNES\n  HAVING COUNT(*) > 500\n), ranqueadas AS (\n  SELECT *, RANK() OVER (PARTITION BY espec ORDER BY receita_total DESC) AS posicao\n  FROM receitas\n)\nSELECT espec, especialidade, CNES, ROUND(receita_total, 2) AS receita_total\nFROM ranqueadas\nWHERE posicao = 1\nORDER BY receita_total DESC",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "espec",
+      "especialidade",
+      "CNES",
+      "receita_total"
+    ],
+    "rows": [
+      [
+        1,
+        "Cirúrgico",
+        "2078015",
+        1830467859.02
+      ],
+      [
+        3,
+        "Clínico",
+        "2078015",
+        1186730005.36
+      ],
+      [
+        7,
+        "Pediátrico",
+        "0000434",
+        452379934.68
+      ],
+      [
+        4,
+        "Crônicos",
+        "2082276",
+        262814507.23
+      ],
+      [
+        2,
+        "Obstétrico",
+        "2323397",
+        158162596.62
+      ],
+      [
+        5,
+        "Psiquiatria",
+        "2085143",
+        119991061.9
+      ],
+      [
+        6,
+        "Pneumologia sanitária",
+        "3753433",
+        50899716.85
+      ],
+      [
+        17,
+        "Não documentado",
+        "9662561",
+        44552797.67
+      ],
+      [
+        9,
+        "Leito dia / cirúrgico",
+        "2082187",
+        44320505.68
+      ],
+      [
+        8,
+        "Reabilitação",
+        "2673916",
+        36854290.4
+      ],
+      [
+        12,
+        "Leito dia / intercorrência pós-transplante",
+        "2083086",
+        23122426.22
+      ],
+      [
+        14,
+        "Leito dia / saúde mental",
+        "0016292",
+        21371721.24
+      ],
+      [
+        10,
+        "Leito dia / AIDS",
+        "2237571",
+        3184775.2
+      ],
+      [
+        13,
+        "Leito dia / geriatria",
+        "2078015",
+        537190.79
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2135132",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2215586",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2204649",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2145960",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "6920977",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2379627",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2305623",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2722399",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2645157",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2337576",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2205904",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2776014",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2615797",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2344882",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2733579",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "6995462",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "6007317",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2248204",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2558254",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2537192",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2001578",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2526638",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "5717515",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2127989",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2135124",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2712008",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2278332",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "7145594",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2249618",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2708000",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2259893",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2090961",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2786435",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "3949621",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2079348",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2372150",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2340690",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2098911",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2205866",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2136139",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "6388671",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2248220",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2252260",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "4020405",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2124289",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2149419",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2678322",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "5093619",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2365499",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2261057",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2248298",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2235420",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2233347",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2490935",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2078139",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "0010537",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2135108",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2760843",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2228726",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "0010472",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2127091",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2764776",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2760703",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2134268",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2120410",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2232146",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "6014194",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2261030",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2252244",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2261111",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2252228",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2691876",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2328046",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2139200",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2195585",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2134276",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2222043",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2219654",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2205009",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2428385",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2232162",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2252287",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2232189",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2558017",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2092611",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2720043",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2527413",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2760940",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2102587",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2240335",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2227908",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2651394",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2099438",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2114267",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2168731",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2587289",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2244225",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2261995",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2236362",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2257467",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2087103",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "0010480",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2193310",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2146355",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "6892256",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2711990",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2283239",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2280051",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2232928",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2233312",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2236370",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2708779",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2219638",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2221756",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2356287",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2752743",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2733307",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2259907",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2257556",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2792974",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "0010502",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2163829",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2126796",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2582066",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2268922",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2279355",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "6389104",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2080028",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2786117",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2426579",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2122650",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2178591",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2119471",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2135949",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2208822",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2167727",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2362880",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2752808",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2639262",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2551764",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "7166494",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2237601",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2227932",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2244330",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2252198",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2244357",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "6053858",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "4042085",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2129566",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2375826",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2708078",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2288885",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "3017060",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2749319",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2600536",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2209195",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2138875",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2710935",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "5717256",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2272601",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2653982",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "6295320",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2232170",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2232154",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2266474",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "3508528",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2228556",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "2261081",
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "0002275",
+        0.0
+      ]
+    ],
+    "truncated": false,
+    "seconds": 8.362040082982276
+  },
+  "difficulty": "hard",
+  "category": "agregacao_complexa"
+}

@@ -1,0 +1,21 @@
+{
+  "state": "respondido",
+  "answer": "Municípios do Paraná com queda de pelo menos 10 técnicos de enfermagem entre 2014 e 2019: 6. “Número informado” significa que QT_TECNICOS_ENFERMAGEM não é NULL nos dois anos. A queda é calculada como o total de 2014 menos o total de 2019; considera-se queda de pelo menos 10 quando essa diferença é ≥ 10.",
+  "context": [
+    "“Número informado” significa que QT_TECNICOS_ENFERMAGEM não é NULL nos dois anos.",
+    "A queda é calculada como o total de 2014 menos o total de 2019; considera-se queda de pelo menos 10 quando essa diferença é ≥ 10."
+  ],
+  "sql": "WITH indicadores AS (\n    SELECT\n        s.CO_MUNICIPIO_6D,\n        MAX(s.QT_TECNICOS_ENFERMAGEM) FILTER (WHERE s.NU_ANO = 2014) AS tecnicos_2014,\n        MAX(s.QT_TECNICOS_ENFERMAGEM) FILTER (WHERE s.NU_ANO = 2019) AS tecnicos_2019\n    FROM socioeconomico s\n    JOIN municipios m\n      ON m.CO_MUNICIPIO_6D = s.CO_MUNICIPIO_6D\n    WHERE m.SG_UF = 'PR'\n      AND s.NU_ANO IN (2014, 2019)\n    GROUP BY s.CO_MUNICIPIO_6D\n)\nSELECT COUNT(*) AS municipios_com_queda_de_10_ou_mais_tecnicos\nFROM indicadores\nWHERE tecnicos_2014 IS NOT NULL\n  AND tecnicos_2019 IS NOT NULL\n  AND tecnicos_2014 - tecnicos_2019 >= 10;",
+  "rows": [
+    [
+      6
+    ]
+  ],
+  "columns": [
+    "municipios_com_queda_de_10_ou_mais_tecnicos"
+  ],
+  "truncated": false,
+  "id": "V47",
+  "pergunta": "Entre os municípios do Paraná com número de técnicos de enfermagem informado em 2014 e 2019, quantos registraram queda de pelo menos dez técnicos entre esses dois anos?",
+  "segundos": 4.1449939999729395
+}

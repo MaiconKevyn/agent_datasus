@@ -1,0 +1,117 @@
+{
+  "id": "GT216",
+  "original": {
+    "id": "GT216",
+    "difficulty": "hard",
+    "question": "Qual a media movel de 3 anos da taxa de mortalidade no RS?",
+    "query": "WITH anual AS (SELECT EXTRACT(YEAR FROM i.\"DT_INTER\") AS ano, COUNT(*) AS total_internacoes, SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes FROM internacoes i LEFT JOIN municipios m ON i.\"MUNIC_RES\" = m.\"CO_MUNICIPIO_6D\" WHERE m.\"SG_UF\" = 'RS' AND EXTRACT(YEAR FROM i.\"DT_INTER\") BETWEEN 2008 AND 2023 GROUP BY ano), taxas AS (SELECT ano, total_internacoes, total_mortes, total_mortes * 100.0 / NULLIF(total_internacoes, 0) AS taxa_mortalidade FROM anual) SELECT ano, ROUND(AVG(taxa_mortalidade) OVER (ORDER BY ano ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), 2) AS media_movel_3_anos_taxa_mortalidade FROM taxas ORDER BY ano;",
+    "tables": [
+      "internacoes",
+      "municipios"
+    ],
+    "notes": "Tema: mortalidade hospitalar. Metrica: moving_average_rate. Denominador/escopo: internacoes RS por ano. Calcula taxa anual e aplica janela movel de 3 anos.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes FROM internacoes i LEFT JOIN municipios m ON i.\"MUNIC_RES\" =...\n                                                                          ^",
+    "seconds": 0.000848374969791621,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual a media movel de 3 anos da taxa de mortalidade no RS?",
+    "sql": "WITH anual AS (SELECT year(i.DT_SAIDA) AS ano, COUNT(*) AS total_internacoes, SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes FROM internacao i LEFT JOIN municipios m ON i.\"MUNIC_RES\" = m.\"CO_MUNICIPIO_6D\" WHERE m.\"SG_UF\" = 'RS' AND year(i.DT_SAIDA) BETWEEN 2008 AND 2023 GROUP BY ano), taxas AS (SELECT ano, total_internacoes, total_mortes, total_mortes * 100.0 / NULLIF(total_internacoes, 0) AS taxa_mortalidade FROM anual) SELECT ano, ROUND(AVG(taxa_mortalidade) OVER (ORDER BY ano ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), 2) AS media_movel_3_anos_taxa_mortalidade FROM taxas ORDER BY ano",
+    "category": "agregacao_complexa",
+    "prior_reason": "RS aceita residência ou local do atendimento."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual é, de 2008 a 2023, a média móvel simples de até três anos da proporção anual de internações encerradas por óbito entre as internações de residentes no Rio Grande do Sul, agrupadas pelo ano da alta?",
+    "reason": "A consulta candidata calcula a proporção de AIHs encerradas por óbito entre as internações de residentes no RS, usando o ano da alta e a média das taxas anuais em uma janela de até três anos. A redação original não definia se o recorte temporal era por admissão ou alta nem se RS se referia à residência ou ao local do atendimento. A pergunta final explicita as convenções usadas e distingue essa medida de uma taxa de mortalidade populacional."
+  },
+  "status": "Corrected",
+  "question": "Qual é, de 2008 a 2023, a média móvel simples de até três anos da proporção anual de internações encerradas por óbito entre as internações de residentes no Rio Grande do Sul, agrupadas pelo ano da alta?",
+  "sql": "WITH anual AS (SELECT year(i.DT_SAIDA) AS ano, COUNT(*) AS total_internacoes, SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes FROM internacao i LEFT JOIN municipios m ON i.\"MUNIC_RES\" = m.\"CO_MUNICIPIO_6D\" WHERE m.\"SG_UF\" = 'RS' AND year(i.DT_SAIDA) BETWEEN 2008 AND 2023 GROUP BY ano), taxas AS (SELECT ano, total_internacoes, total_mortes, total_mortes * 100.0 / NULLIF(total_internacoes, 0) AS taxa_mortalidade FROM anual) SELECT ano, ROUND(AVG(taxa_mortalidade) OVER (ORDER BY ano ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), 2) AS media_movel_3_anos_taxa_mortalidade FROM taxas ORDER BY ano",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "ano",
+      "media_movel_3_anos_taxa_mortalidade"
+    ],
+    "rows": [
+      [
+        2008,
+        4.28
+      ],
+      [
+        2009,
+        4.38
+      ],
+      [
+        2010,
+        4.46
+      ],
+      [
+        2011,
+        4.57
+      ],
+      [
+        2012,
+        4.61
+      ],
+      [
+        2013,
+        4.67
+      ],
+      [
+        2014,
+        4.7
+      ],
+      [
+        2015,
+        4.77
+      ],
+      [
+        2016,
+        4.88
+      ],
+      [
+        2017,
+        5.0
+      ],
+      [
+        2018,
+        5.14
+      ],
+      [
+        2019,
+        5.15
+      ],
+      [
+        2020,
+        5.58
+      ],
+      [
+        2021,
+        6.46
+      ],
+      [
+        2022,
+        6.71
+      ],
+      [
+        2023,
+        6.35
+      ]
+    ],
+    "truncated": false,
+    "seconds": 1.1988047910272144
+  },
+  "difficulty": "hard",
+  "category": "agregacao_complexa",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta esclarecida define uma proporção anual de internações encerradas por óbito, por ano da alta, entre internações de residentes no RS, e uma média móvel simples de até três anos. O SQL corresponde a essa unidade e aos denominadores: conta internações (não pessoas únicas), usa MORTE para identificar óbito na internação e MUNIC_RES para selecionar residência. A janela inclui o ano corrente e até os dois anteriores; portanto, nos primeiros anos calcula a média dos anos disponíveis. O período 2008–2023 não sofre perda pela dimensão tempo, que não é usada. O filtro após o LEFT JOIN exclui municípios sem correspondência, mas, conforme o esquema, essa lacuna é específica de códigos do DF, não do RS. A métrica é proporção de internações com óbito, não uma taxa populacional."
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "id": "GT231",
+  "original": {
+    "id": "GT231",
+    "difficulty": "hard",
+    "question": "Qual percentual de internacoes possui diagnostico secundario preenchido por ano e por desfecho?",
+    "query": "WITH agg AS (SELECT EXTRACT(YEAR FROM \"DT_INTER\") AS ano, CASE WHEN \"MORTE\" = true THEN 'obito' ELSE 'sem_obito' END AS desfecho, COUNT(*) AS total_internacoes, SUM(CASE WHEN \"DIAG_SECUN\" IS NOT NULL AND \"DIAG_SECUN\" <> '' THEN 1 ELSE 0 END) AS com_diag_secundario FROM internacoes WHERE \"DT_INTER\" IS NOT NULL GROUP BY ano, desfecho) SELECT ano, desfecho, total_internacoes, com_diag_secundario, ROUND(com_diag_secundario * 100.0 / NULLIF(total_internacoes, 0), 2) AS percentual_com_diag_secundario FROM agg ORDER BY ano, desfecho;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Tema: qualidade de dados. Metrica: data_completeness_pct. Denominador/escopo: internacoes por ano/desfecho. Calcula percentual de DIAG_SECUN preenchido por ano e desfecho.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...ECUN\" <> '' THEN 1 ELSE 0 END) AS com_diag_secundario FROM internacoes WHERE \"DT_INTER\" IS NOT NULL GROUP BY ano, desf...\n                                                                      ^",
+    "seconds": 0.0017798339831642807,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual percentual de internacoes possui diagnostico secundario preenchido por ano e por desfecho?",
+    "sql": "SELECT year(DT_SAIDA) AS ano, CASE WHEN MORTE THEN 'obito' ELSE 'sem_obito' END AS desfecho,\n       ROUND(100.0 * COUNT(*) FILTER (WHERE DIAG_SECUN NOT IN ('', '0000')\n             OR (DIAGSEC1 IS NOT NULL AND DIAGSEC1 NOT IN ('', '0000'))) / COUNT(*), 2) AS percentual\nFROM internacao GROUP BY 1, 2 ORDER BY 1, 2",
+    "category": "taxa",
+    "prior_reason": "Mesmo problema de placeholder; aceita DIAG_SECUN só ou DIAG_SECUN + DIAGSEC1."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual percentual de internações possui ao menos um diagnóstico secundário registrado, por ano da alta e por desfecho (óbito ou sem óbito)?",
+    "sql": "SELECT year(DT_SAIDA) AS ano,\n       CASE WHEN MORTE THEN 'obito' ELSE 'sem_obito' END AS desfecho,\n       ROUND(\n         100.0 * COUNT(*) FILTER (\n           WHERE (DIAG_SECUN IS NOT NULL AND DIAG_SECUN NOT IN ('', '0000'))\n              OR (DIAGSEC1 IS NOT NULL AND DIAGSEC1 NOT IN ('', '0000'))\n              OR (DIAGSEC2 IS NOT NULL AND DIAGSEC2 NOT IN ('', '0000'))\n              OR (DIAGSEC3 IS NOT NULL AND DIAGSEC3 NOT IN ('', '0000'))\n              OR (DIAGSEC4 IS NOT NULL AND DIAGSEC4 NOT IN ('', '0000'))\n              OR (DIAGSEC5 IS NOT NULL AND DIAGSEC5 NOT IN ('', '0000'))\n              OR (DIAGSEC6 IS NOT NULL AND DIAGSEC6 NOT IN ('', '0000'))\n              OR (DIAGSEC7 IS NOT NULL AND DIAGSEC7 NOT IN ('', '0000'))\n              OR (DIAGSEC8 IS NOT NULL AND DIAGSEC8 NOT IN ('', '0000'))\n              OR (DIAGSEC9 IS NOT NULL AND DIAGSEC9 NOT IN ('', '0000'))\n         ) / COUNT(*),\n         2\n       ) AS percentual\nFROM internacao\nGROUP BY 1, 2\nORDER BY 1, 2",
+    "reason": "A candidata usa apenas DIAGSEC1, deixando de contar diagnósticos registrados nas demais colunas DIAGSEC2–9. No SIHRD9, DIAG_SECUN contém dados reais até 2014 e placeholders a partir de 2015, quando os diagnósticos secundários passam a estar nas colunas DIAGSEC1–9; por isso, a medida considera qualquer desses campos preenchido, excluindo placeholders. O ano foi definido como ano da alta, conforme a convenção temporal da base.",
+    "second_review": {
+      "status": "Corrected",
+      "question": "Qual percentual de internações possui o campo DIAG_SECUN preenchido, por ano da alta e por desfecho (óbito ou sem óbito)?",
+      "sql": "SELECT year(DT_SAIDA) AS ano,\n       CASE WHEN MORTE THEN 'obito' ELSE 'sem_obito' END AS desfecho,\n       ROUND(\n         100.0 * COUNT(*) FILTER (\n           WHERE DIAG_SECUN IS NOT NULL\n             AND DIAG_SECUN NOT IN ('', '0000')\n         ) / COUNT(*),\n         2\n       ) AS percentual_com_diag_secundario\nFROM internacao\nGROUP BY 1, 2\nORDER BY 1, 2;",
+      "reason": "A intenção original e as notas especificam DIAG_SECUN; a candidata ampliou a métrica para incluir DIAGSEC1–9, que são outros campos. Também adotou o ano da alta, convenção temporal padrão da base, explicitada na pergunta final. O SQL exclui os placeholders vazios e '0000' de DIAG_SECUN, sem os quais registros sem diagnóstico real seriam contados como preenchidos."
+    }
+  },
+  "status": "Unverifiable",
+  "question": "Qual percentual de internações possui ao menos um diagnóstico secundário registrado, por ano da alta e por desfecho (óbito ou sem óbito)?",
+  "sql": "SELECT year(DT_SAIDA) AS ano,\n       CASE WHEN MORTE THEN 'obito' ELSE 'sem_obito' END AS desfecho,\n       ROUND(\n         100.0 * COUNT(*) FILTER (\n           WHERE (DIAG_SECUN IS NOT NULL AND DIAG_SECUN NOT IN ('', '0000'))\n              OR (DIAGSEC1 IS NOT NULL AND DIAGSEC1 NOT IN ('', '0000'))\n              OR (DIAGSEC2 IS NOT NULL AND DIAGSEC2 NOT IN ('', '0000'))\n              OR (DIAGSEC3 IS NOT NULL AND DIAGSEC3 NOT IN ('', '0000'))\n              OR (DIAGSEC4 IS NOT NULL AND DIAGSEC4 NOT IN ('', '0000'))\n              OR (DIAGSEC5 IS NOT NULL AND DIAGSEC5 NOT IN ('', '0000'))\n              OR (DIAGSEC6 IS NOT NULL AND DIAGSEC6 NOT IN ('', '0000'))\n              OR (DIAGSEC7 IS NOT NULL AND DIAGSEC7 NOT IN ('', '0000'))\n              OR (DIAGSEC8 IS NOT NULL AND DIAGSEC8 NOT IN ('', '0000'))\n              OR (DIAGSEC9 IS NOT NULL AND DIAGSEC9 NOT IN ('', '0000'))\n         ) / COUNT(*),\n         2\n       ) AS percentual\nFROM internacao\nGROUP BY 1, 2\nORDER BY 1, 2",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "ano",
+      "desfecho",
+      "percentual"
+    ],
+    "rows": [
+      [
+        2008,
+        "obito",
+        16.58
+      ],
+      [
+        2008,
+        "sem_obito",
+        10.37
+      ],
+      [
+        2009,
+        "obito",
+        16.97
+      ],
+      [
+        2009,
+        "sem_obito",
+        11.29
+      ],
+      [
+        2010,
+        "obito",
+        17.95
+      ],
+      [
+        2010,
+        "sem_obito",
+        12.64
+      ],
+      [
+        2011,
+        "obito",
+        19.04
+      ],
+      [
+        2011,
+        "sem_obito",
+        13.58
+      ],
+      [
+        2012,
+        "obito",
+        19.41
+      ],
+      [
+        2012,
+        "sem_obito",
+        14.3
+      ],
+      [
+        2013,
+        "obito",
+        19.74
+      ],
+      [
+        2013,
+        "sem_obito",
+        15.01
+      ],
+      [
+        2014,
+        "obito",
+        21.55
+      ],
+      [
+        2014,
+        "sem_obito",
+        16.01
+      ],
+      [
+        2015,
+        "obito",
+        32.99
+      ],
+      [
+        2015,
+        "sem_obito",
+        17.02
+      ],
+      [
+        2016,
+        "obito",
+        33.19
+      ],
+      [
+        2016,
+        "sem_obito",
+        18.36
+      ],
+      [
+        2017,
+        "obito",
+        32.81
+      ],
+      [
+        2017,
+        "sem_obito",
+        18.72
+      ],
+      [
+        2018,
+        "obito",
+        32.85
+      ],
+      [
+        2018,
+        "sem_obito",
+        18.98
+      ],
+      [
+        2019,
+        "obito",
+        32.78
+      ],
+      [
+        2019,
+        "sem_obito",
+        19.67
+      ],
+      [
+        2020,
+        "obito",
+        32.73
+      ],
+      [
+        2020,
+        "sem_obito",
+        21.72
+      ],
+      [
+        2021,
+        "obito",
+        30.71
+      ],
+      [
+        2021,
+        "sem_obito",
+        21.14
+      ],
+      [
+        2022,
+        "obito",
+        33.52
+      ],
+      [
+        2022,
+        "sem_obito",
+        21.35
+      ],
+      [
+        2023,
+        "obito",
+        34.45
+      ],
+      [
+        2023,
+        "sem_obito",
+        21.6
+      ],
+      [
+        2024,
+        "obito",
+        34.73
+      ],
+      [
+        2024,
+        "sem_obito",
+        21.82
+      ],
+      [
+        2025,
+        "obito",
+        34.51
+      ],
+      [
+        2025,
+        "sem_obito",
+        22.32
+      ]
+    ],
+    "truncated": false,
+    "seconds": 34.3677265419974
+  },
+  "difficulty": "hard",
+  "category": "taxa"
+}

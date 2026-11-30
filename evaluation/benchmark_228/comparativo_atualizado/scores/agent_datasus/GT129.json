@@ -1,0 +1,74 @@
+{
+  "id": "GT129",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid_principal",
+      "_base"
+    ],
+    "row_count": 8571,
+    "rows": [
+      [
+        "A00",
+        13
+      ],
+      [
+        "A000",
+        312
+      ],
+      [
+        "A001",
+        14
+      ],
+      [
+        "A009",
+        189
+      ],
+      [
+        "A01",
+        1
+      ],
+      [
+        "A010",
+        46
+      ],
+      [
+        "A011",
+        12
+      ],
+      [
+        "A012",
+        5
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os códigos distintos de diagnóstico principal associados a internações com óbito e informa o total de 8.571 grupos. A lista corresponde à consulta executada; a prévia de resultados está truncada, mas a resposta contém a listagem completa reportada pelo sistema. O SQL efetivamente agrupa pelos códigos após excluir valores nulos, vazios e códigos 0/0000, mantendo apenas registros com óbito.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A lista apresentada corresponde aos códigos DIAG_PRINC distintos de internações com MORTE = true no resultado da consulta: há 8.571 grupos, e os códigos exibidos no início e no fim coincidem com as linhas retornadas. O resultado está truncado na evidência, mas a regra para amostras de tabelas grandes impede tratar códigos não visíveis na prévia como inventados; o total de 8.571 também é confirmado pela execução."
+  }
+}

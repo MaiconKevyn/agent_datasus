@@ -1,0 +1,47 @@
+{
+  "id": "GT111",
+  "system": "health-system-chatbot",
+  "category": "filtro",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "hospitais_sem_obitos"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1052
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1052,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "data",
+  "reason": "A contagem de 1.052 hospitais corresponde ao resultado obtido. Porém, a resposta afirma que a base cobre o período de 2008 a 2025, informação que não é demonstrada pela consulta nem pelo resultado apresentado.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta encontra 1.052 CNES com internações e nenhuma linha com MORTE verdadeira, e o resultado executado confirma essa contagem. A ressalva delimita corretamente a conclusão às internações observadas na base; o catálogo informa que ela cobre altas de 2008 a 2025. «Hospitais» é uma forma compatível com a unidade CNES."
+  }
+}

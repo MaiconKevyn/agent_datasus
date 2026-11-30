@@ -1,0 +1,44 @@
+{
+  "id": "GT229",
+  "original": {
+    "id": "GT229",
+    "difficulty": "hard",
+    "question": "Quais pares de estado de residencia e estado do hospital tiveram maior volume de internacoes interestaduais?",
+    "query": "WITH base AS (SELECT mr.\"SG_UF\" AS uf_residencia, mh.\"SG_UF\" AS uf_hospital FROM internacoes i LEFT JOIN municipios mr ON i.\"MUNIC_RES\" = mr.\"CO_MUNICIPIO_6D\" JOIN hospital h ON i.\"CNES\" = h.\"CNES\" JOIN municipios mh ON h.\"MUNIC_MOV\" = mh.\"CO_MUNICIPIO_6D\" WHERE regexp_full_match(mr.\"SG_UF\", '^[A-Z]{2}$') AND regexp_full_match(mh.\"SG_UF\", '^[A-Z]{2}$')) SELECT uf_residencia, uf_hospital, COUNT(*) AS total_internacoes FROM base WHERE uf_residencia <> uf_hospital GROUP BY uf_residencia, uf_hospital ORDER BY total_internacoes DESC LIMIT 10;",
+    "tables": [
+      "internacoes",
+      "municipios",
+      "hospital"
+    ],
+    "notes": "Tema: territorio. Metrica: top_flows. Denominador/escopo: internacoes interestaduais. Ranqueia pares UF residencia -> UF hospital quando diferentes.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... mr.\"SG_UF\" AS uf_residencia, mh.\"SG_UF\" AS uf_hospital FROM internacoes i LEFT JOIN municipios mr ON i.\"MUNIC_RES\" ...\n                                                                        ^",
+    "seconds": 0.0008725419756956398,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais os 10 pares de estado de residência e estado do hospital com maior volume de internações interestaduais?",
+    "sql": "SELECT mr.SG_UF AS uf_residencia, mh.SG_UF AS uf_hospital, COUNT(*) AS internacoes FROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nJOIN municipios mh ON mh.CO_MUNICIPIO_6D = CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END\nWHERE mr.SG_UF <> mh.SG_UF GROUP BY 1, 2 ORDER BY internacoes DESC LIMIT 10",
+    "category": "hospital",
+    "prior_reason": "hospital dá a UF do atendimento; top-N fixado. DF corrigido."
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Quais os 10 pares de estado de residência e estado do hospital com maior volume de internações interestaduais?",
+    "reason": "A pergunta mantém a intenção original e explicita o limite de 10, presente na consulta de referência. O SQL conta AIHs por par de UFs, exclui fluxos dentro da mesma UF e consolida códigos de regiões administrativas do DF em Brasília antes de obter a UF. As junções com municípios também restringem a contagem a internações com UFs identificáveis. A falha de execução informada é de memória, não uma evidência de erro semântico."
+  },
+  "status": "Unverifiable",
+  "question": "Quais os 10 pares de estado de residência e estado do hospital com maior volume de internações interestaduais?",
+  "sql": "SELECT mr.SG_UF AS uf_residencia, mh.SG_UF AS uf_hospital, COUNT(*) AS internacoes FROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nJOIN municipios mh ON mh.CO_MUNICIPIO_6D = CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END\nWHERE mr.SG_UF <> mh.SG_UF GROUP BY 1, 2 ORDER BY internacoes DESC LIMIT 10",
+  "expected": {
+    "ok": false,
+    "error": "Out of Memory Error: could not allocate block of size 256.0 KiB (2.7 GiB/2.7 GiB used)\n\nPossible solutions:\n* Reducing the number of threads (SET threads=X)\n* Disabling insertion-order preservation (SET preserve_insertion_order=false)\n* Increasing the memory limit (SET memory_limit='...GB')\n\nSee also https://duckdb.org/docs/stable/guides/performance/how_to_tune_workloads",
+    "seconds": 31.151343041972723
+  },
+  "difficulty": "hard",
+  "category": "hospital"
+}

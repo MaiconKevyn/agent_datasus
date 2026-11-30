@@ -1,0 +1,96 @@
+{
+  "state": "answered",
+  "answer": "Os cinco municípios de residência com mais internações classificadas como leito obstétrico são: São Paulo (SP), com 1.854.412; Rio de Janeiro (RJ), com 932.469; Brasília (DF), com 617.964; Manaus (AM), com 560.836; e Salvador (BA), com 511.551. Os números cobrem todo o período disponível na base (2008 a 2025); os códigos das regiões administrativas do DF foram consolidados em Brasília.",
+  "sql": "WITH internacoes_por_municipio AS (\n  SELECT CASE\n           WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010\n           ELSE i.MUNIC_RES\n         END AS codigo_municipio,\n         COUNT(*) AS internacoes\n  FROM internacao i\n  WHERE i.ESPEC = 2\n  GROUP BY 1\n)\nSELECT m.CO_MUNICIPIO_6D AS codigo_municipio,\n       m.NO_MUNICIPIO AS municipio,\n       m.SG_UF AS uf,\n       ipm.internacoes AS internacoes\nFROM internacoes_por_municipio ipm\nLEFT JOIN municipios m\n  ON ipm.codigo_municipio = m.CO_MUNICIPIO_6D\nORDER BY ipm.internacoes DESC\nLIMIT 5",
+  "rows": [
+    {
+      "codigo_municipio": 355030,
+      "municipio": "São Paulo",
+      "uf": "SP",
+      "internacoes": 1854412
+    },
+    {
+      "codigo_municipio": 330455,
+      "municipio": "Rio de Janeiro",
+      "uf": "RJ",
+      "internacoes": 932469
+    },
+    {
+      "codigo_municipio": 530010,
+      "municipio": "Brasília",
+      "uf": "DF",
+      "internacoes": 617964
+    },
+    {
+      "codigo_municipio": 130260,
+      "municipio": "Manaus",
+      "uf": "AM",
+      "internacoes": 560836
+    },
+    {
+      "codigo_municipio": 292740,
+      "municipio": "Salvador",
+      "uf": "BA",
+      "internacoes": 511551
+    }
+  ],
+  "columns": [
+    "codigo_municipio",
+    "municipio",
+    "uf",
+    "internacoes"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.2513701670104638,
+  "executed": true,
+  "kind": "answered",
+  "latency": 8.233613249962218,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12625,
+        "completion_tokens": 552,
+        "total_tokens": 13177,
+        "prompt_tokens_details": {
+          "cached_tokens": 12622,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 179,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 715,
+        "completion_tokens": 110,
+        "total_tokens": 825,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 8.932892040989827,
+  "system": "health-system-chatbot",
+  "id": "GT019",
+  "question": "Quais são os cinco municípios de residência dos pacientes com mais internações classificadas como leito obstétrico?"
+}

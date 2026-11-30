@@ -1,0 +1,53 @@
+{
+  "id": "NB08",
+  "system": "text-to-sql-chatbot",
+  "category": "Perfil",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "idade",
+      "internacoes"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "Feminino",
+        60,
+        64505
+      ],
+      [
+        "Masculino",
+        60,
+        73206
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa, para ambos os sexos, a idade mais frequente (60 anos) e as contagens corretas: Feminino, 64.505; Masculino, 73.206. Também identifica corretamente o recorte pela data de internação em 2018. O SQL calcula as contagens por sexo e idade, seleciona a maior contagem e desempata pela menor idade; o resultado coincide com o esperado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As duas idades, contagens e rótulos correspondem às linhas retornadas pela execução. O SQL seleciona internações iniciadas em 2018 por DT_INTER, aplica IDADE ≥ 60 e desempata pela menor idade; a observação sobre a data de internação também está correta."
+  }
+}

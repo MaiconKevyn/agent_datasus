@@ -1,0 +1,47 @@
+{
+  "id": "NI27",
+  "system": "health-system-chatbot",
+  "category": "Procedimento",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs_com_mais_de_uma_linha_de_procedimento"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        52935
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 52935,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 52.935 AIHs, correspondendo ao resultado obtido. O SQL conta AIHs com mais de uma linha de procedimento e filtra pela data de internação em 2019; COUNT(*) inclui linhas com códigos repetidos. A explicação sobre DT_INTER também está correta.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A contagem de 52.935 é exatamente o resultado da consulta executada. O filtro usa DT_INTER, coerente com a interpretação explícita de “entrada”, e COUNT(*) > 1 em internacao_procedimento conta linhas, inclusive quando o código se repete. A explicação descreve corretamente esse critério."
+  }
+}

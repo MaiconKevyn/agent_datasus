@@ -1,0 +1,92 @@
+{
+  "id": "GT127",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid_principal",
+      "inicial",
+      "final",
+      "diferenca"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "A09",
+        1023825,
+        425235,
+        598590
+      ],
+      [
+        "O800",
+        4100669,
+        3573748,
+        526921
+      ],
+      [
+        "J459",
+        764752,
+        295966,
+        468786
+      ],
+      [
+        "O808",
+        552701,
+        214717,
+        337984
+      ],
+      [
+        "O809",
+        1130350,
+        794469,
+        335881
+      ],
+      [
+        "A049",
+        463823,
+        129206,
+        334617
+      ],
+      [
+        "J188",
+        436925,
+        136288,
+        300637
+      ],
+      [
+        "O821",
+        622829,
+        338103,
+        284726
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 10 diagnósticos na ordem correta e informa, para cada um, os valores dos dois períodos e a queda absoluta. Os códigos e descrições correspondem aos diagnósticos retornados pela execução, e os números coincidem exatamente com os resultados esperados. O SQL usa o limite de 1.001 AIHs, equivalente a mais de 1.000, e calcula a diferença solicitada.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": false,
+    "reason": "Os códigos e as contagens correspondem às linhas retornadas pela consulta, e as quedas absolutas estão aritmeticamente corretas. A consulta também usa a data de entrada e aplica o limite de mais de 1.000 internações no primeiro período. Porém, as descrições textuais dos diagnósticos não são fornecidas pela execução nem pelo catálogo apresentado, portanto não é possível fundamentá-las com os dados disponíveis."
+  }
+}

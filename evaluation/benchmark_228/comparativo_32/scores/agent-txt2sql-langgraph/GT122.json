@@ -1,0 +1,115 @@
+{
+  "id": "GT122",
+  "system": "agent-txt2sql-langgraph",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "PROC_REA",
+      "NOME_PROC",
+      "registros_realizados",
+      "registros_acumulados",
+      "percentual_acumulado"
+    ],
+    "row_count": 112,
+    "rows": [
+      [
+        "0310010039",
+        "PARTO NORMAL",
+        17714531,
+        17714531,
+        0.08197068519275101
+      ],
+      [
+        "0303140151",
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        11962505,
+        29677036,
+        0.1373249438785559
+      ],
+      [
+        "0411010034",
+        "PARTO CESARIANO",
+        11426854,
+        41103890,
+        0.19020057755903708
+      ],
+      [
+        "0303010061",
+        "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+        4765150,
+        45869040,
+        0.21225041960939886
+      ],
+      [
+        "0303010037",
+        "TRATAMENTO DE OUTRAS DOENCAS BACTERIANAS",
+        4592711,
+        50461751,
+        0.23350233237876794
+      ],
+      [
+        "0415010012",
+        "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+        4393964,
+        54855715,
+        0.25383458050841257
+      ],
+      [
+        "0303170093",
+        "TRATAMENTO EM PSIQUIATRIA (POR DIA)",
+        4282808,
+        59138523,
+        0.2736524749990426
+      ],
+      [
+        "0303140046",
+        "TRATAMENTO DAS DOENCAS CRONICAS DAS VIAS AEREAS INFERIORES",
+        4058453,
+        63196976,
+        0.2924322086105379
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta informa corretamente o primeiro procedimento, PARTO NORMAL, com 17.714.531 registros e cerca de 8,20%, e identifica que a lista completa não foi apresentada. Assim, porém, não entrega os procedimentos solicitados. Além disso, afirma que os 112 selecionados somam até 80%, mas a consulta de referência retorna 111 linhas e exige percentual acumulado de no máximo 80%; a consulta executada inclui a linha que cruza esse limite, podendo elevar o acumulado final para cerca de 80,14%. Portanto, essa afirmação não é sustentada e a consulta não implementa o filtro pedido.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As afirmações correspondem à execução: a consulta retornou 112 procedimentos, o primeiro é PARTO NORMAL (0310010039), com 17.714.531 registros, e sua participação é 0,0819707, ou 8,20% do total. A resposta diz corretamente que a amostra exibida contém apenas os 20 primeiros e que os demais não aparecem nela. “Somam até 80%” descreve o critério da consulta; embora a última linha ultrapasse ligeiramente 80% (80,1423%), o texto não afirma que a soma final seja exatamente ou no máximo 80%."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta informa corretamente o primeiro procedimento e seu volume: PARTO NORMAL, com 17.714.531 registros (8,20%). Porém, não apresenta a lista solicitada; diz que os demais não aparecem, embora a prévia de execução fornecida exiba dezenas de linhas. Além disso, afirma que os 112 procedimentos juntos representam até 80%, mas o SQL inclui cada procedimento cujo acumulado anterior ao item é inferior a 80%, podendo incluir o item que ultrapassa esse limite; a referência, em contraste, exige percentual acumulado de no máximo 80%. O SQL também usa apenas a tabela procedimentos com junção interna, em vez de incluir procedimentos_manuais e preservar registros sem correspondência, como faz a referência. A contagem de 112 não coincide com as 111 linhas esperadas.",
+    "review": {
+      "label": "Partially Correct",
+      "complete": false,
+      "faithful": false,
+      "hallucination": true,
+      "sql_semantic": false,
+      "sql_equivalent_representation": false,
+      "cause": "filtro",
+      "reason": "A resposta informa corretamente o primeiro procedimento, PARTO NORMAL, com 17.714.531 registros e cerca de 8,20%, e identifica que a lista completa não foi apresentada. Assim, porém, não entrega os procedimentos solicitados. Além disso, afirma que os 112 selecionados somam até 80%, mas a consulta de referência retorna 111 linhas e exige percentual acumulado de no máximo 80%; a consulta executada inclui a linha que cruza esse limite, podendo elevar o acumulado final para cerca de 80,14%. Portanto, essa afirmação não é sustentada e a consulta não implementa o filtro pedido."
+    }
+  }
+}

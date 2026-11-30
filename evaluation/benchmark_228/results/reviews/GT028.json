@@ -1,0 +1,118 @@
+{
+  "id": "GT028",
+  "original": {
+    "id": "GT028",
+    "difficulty": "hard",
+    "question": "Quais sao os 10 municípios com mais de 100 internações com a maior taxa de mortalidade?",
+    "query": "SELECT mu.\"NO_MUNICIPIO\" AS municipio, COUNT(*) AS total_internacoes, SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS taxa_mortalidade FROM internacoes i JOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\" GROUP BY mu.\"NO_MUNICIPIO\" HAVING COUNT(*) > 100 ORDER BY taxa_mortalidade DESC LIMIT 10;",
+    "tables": [
+      "internacoes",
+      "municipios"
+    ],
+    "notes": "CRITICAL: mortes table absorbed. Use MORTE boolean with CASE WHEN for mortality rate calculation. HAVING COUNT(*) > 100 excludes low-volume municipalities. Top: São Bernardo do Campo ~9.82%",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS taxa_mortalidade FROM internacoes i JOIN municipios mu ON i.\"MUNIC_RES\" = mu....\n                                                                          ^",
+    "seconds": 0.0006122079794295132,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais sao os 10 municípios com mais de 100 internações com a maior taxa de mortalidade?",
+    "sql": "SELECT m.NO_MUNICIPIO AS municipio, ROUND(100.0 * AVG(i.MORTE::INT), 2) AS taxa_mortalidade\nFROM internacao i JOIN municipios m\n  ON m.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nGROUP BY m.CO_MUNICIPIO_6D, 1 HAVING COUNT(*) > 100 ORDER BY taxa_mortalidade DESC LIMIT 10",
+    "category": "taxa",
+    "prior_reason": "DF corrigido; gold devolve só a taxa pedida."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Considerando as internações do SIH-RD com alta entre 2008 e 2025, quais são os 10 municípios de residência com mais de 100 internações e as maiores taxas de óbito durante a internação? Apresente também o total de internações e de óbitos por município.",
+    "sql": "SELECT m.NO_MUNICIPIO AS municipio, COUNT(*) AS total_internacoes, COUNT(*) FILTER (WHERE i.MORTE) AS total_obitos, ROUND(100.0 * COUNT(*) FILTER (WHERE i.MORTE) / COUNT(*), 2) AS taxa_mortalidade FROM internacao i LEFT JOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D GROUP BY i.MUNIC_RES, m.NO_MUNICIPIO HAVING COUNT(*) > 100 ORDER BY taxa_mortalidade DESC, total_internacoes DESC LIMIT 10",
+    "reason": "A intenção original mede óbitos durante a internação por município de residência, não por município do hospital. A candidata altera a classificação ao converter códigos de regiões administrativas do DF em Brasília; o ajuste usa a junção direta indicada pelo catálogo e preserva os códigos sem correspondência, sem atribuí-los arbitrariamente a outro município. A redação explicita residência, o desfecho, o período disponível e pede os totais que ajudam a interpretar a taxa.",
+    "second_review": {
+      "status": "Corrected",
+      "question": "Considerando as internações do SIH-RD com alta entre 2008 e 2025 (período de 2025 incompleto), quais são os 10 municípios de residência com mais de 100 internações e as maiores taxas de óbito durante a internação? Apresente, por município, o total de internações, o total de óbitos e a taxa de óbito.",
+      "sql": "SELECT COALESCE(m.NO_MUNICIPIO, 'Código ' || CAST(i.MUNIC_RES AS VARCHAR)) AS municipio, i.MUNIC_RES AS codigo_municipio, COUNT(*) AS total_internacoes, COUNT(*) FILTER (WHERE i.MORTE) AS total_obitos, ROUND(100.0 * COUNT(*) FILTER (WHERE i.MORTE) / COUNT(*), 2) AS taxa_mortalidade FROM internacao i LEFT JOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D GROUP BY i.MUNIC_RES, m.NO_MUNICIPIO HAVING COUNT(*) > 100 ORDER BY taxa_mortalidade DESC, total_internacoes DESC LIMIT 10",
+      "reason": "A intenção original não especifica se o município é o de residência ou o do hospital; a redação candidata explicita residência, uma interpretação razoável e coerente com MUNIC_RES. O cálculo usa internações como denominador e MORTE como óbito durante a internação, e a junção por código evita combinar municípios de mesmo nome. Porém, alguns códigos de residência não têm correspondência na dimensão de municípios; a consulta candidata os apresenta como NULL, sem permitir identificar o município. A SQL corrigida exibe o código nesses casos. Também fica explícito que 2025 está incompleto na base."
+    }
+  },
+  "status": "Unverifiable",
+  "question": "Considerando as internações do SIH-RD com alta entre 2008 e 2025, quais são os 10 municípios de residência com mais de 100 internações e as maiores taxas de óbito durante a internação? Apresente também o total de internações e de óbitos por município.",
+  "sql": "SELECT m.NO_MUNICIPIO AS municipio, COUNT(*) AS total_internacoes, COUNT(*) FILTER (WHERE i.MORTE) AS total_obitos, ROUND(100.0 * COUNT(*) FILTER (WHERE i.MORTE) / COUNT(*), 2) AS taxa_mortalidade FROM internacao i LEFT JOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D GROUP BY i.MUNIC_RES, m.NO_MUNICIPIO HAVING COUNT(*) > 100 ORDER BY taxa_mortalidade DESC, total_internacoes DESC LIMIT 10",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "municipio",
+      "total_internacoes",
+      "total_obitos",
+      "taxa_mortalidade"
+    ],
+    "rows": [
+      [
+        null,
+        13702,
+        1509,
+        11.01
+      ],
+      [
+        "Nova Friburgo",
+        158696,
+        14567,
+        9.18
+      ],
+      [
+        "Arapuá",
+        1814,
+        159,
+        8.77
+      ],
+      [
+        "Pindorama",
+        16007,
+        1372,
+        8.57
+      ],
+      [
+        "Mendes",
+        19730,
+        1674,
+        8.48
+      ],
+      [
+        "Itaboraí",
+        172803,
+        14609,
+        8.45
+      ],
+      [
+        "Saquarema",
+        73734,
+        6220,
+        8.44
+      ],
+      [
+        "Araçatuba",
+        164182,
+        13456,
+        8.2
+      ],
+      [
+        "Santa Cruz do Escalvado",
+        4756,
+        384,
+        8.07
+      ],
+      [
+        "Barra Longa",
+        5508,
+        443,
+        8.04
+      ]
+    ],
+    "truncated": false,
+    "seconds": 3.964974125032313
+  },
+  "difficulty": "hard",
+  "category": "taxa"
+}

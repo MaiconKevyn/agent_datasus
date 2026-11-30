@@ -1,0 +1,51 @@
+{
+  "id": "GT158",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "obitos",
+      "_base",
+      "_validos_obitos"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        307112,
+        8934410,
+        8934410
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 307112,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 307.112 AIHs com óbito entre pacientes com idade zero, igual ao resultado esperado de 307112. O SQL efetivamente calcula essa contagem; as colunas auxiliares não alteram o valor solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A execução encontrou 307.112 AIHs com MORTE=true entre as internações com IDADE=0 (8.934.410 AIHs no total desse recorte). A resposta informa esse número e identifica a unidade como AIHs, em consonância com os dados fornecidos."
+  }
+}

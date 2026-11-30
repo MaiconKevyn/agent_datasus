@@ -1,0 +1,53 @@
+{
+  "id": "GT175",
+  "system": "health-system-chatbot",
+  "category": "taxa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "internacoes",
+      "taxa_mortalidade_pct"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "Masculino",
+        88064947,
+        5.57
+      ],
+      [
+        "Feminino",
+        123759548,
+        3.41
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "Informa corretamente as taxas por sexo: 5,57% para homens e 3,41% para mulheres. A diferença de 2,16 pontos percentuais também está correta. As contagens de internações coincidem com a execução. Porém, o período de 2008–2025 não é demonstrado pelos resultados disponíveis, então essa afirmação não está sustentada.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As contagens, os rótulos e as taxas de mortalidade correspondem ao resultado da execução. A diferença de 2,16 pontos percentuais é aritmética verificável (5,57 − 3,41). O período de 2008–2025 é compatível com a cobertura da base; a taxa usa MORTE sobre o total de internações de cada sexo."
+  }
+}

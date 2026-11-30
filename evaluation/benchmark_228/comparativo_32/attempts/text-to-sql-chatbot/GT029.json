@@ -1,0 +1,67 @@
+{
+  "state": "answered",
+  "answer": "O valor médio faturado de UTI entre as internações de homens com valor de UTI positivo foi de **R$ 4.356,36**. Os valores são nominais.",
+  "sql": "SELECT ROUND(AVG(VAL_UTI), 2) AS valor_medio_uti\nFROM internacao\nWHERE SEXO = 1\n  AND VAL_UTI > 0",
+  "rows": [
+    [
+      4356.36
+    ]
+  ],
+  "columns": [
+    "valor_medio_uti"
+  ],
+  "sql_seconds": 0.1597261669812724,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.8622121670050547,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12734,
+        "completion_tokens": 232,
+        "total_tokens": 12966,
+        "prompt_tokens_details": {
+          "cached_tokens": 12731,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 79,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 437,
+        "completion_tokens": 42,
+        "total_tokens": 479,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 4.419477334013209,
+  "system": "text-to-sql-chatbot",
+  "id": "GT029",
+  "question": "Qual é o valor médio faturado de UTI entre as internações de homens com valor de UTI positivo?"
+}

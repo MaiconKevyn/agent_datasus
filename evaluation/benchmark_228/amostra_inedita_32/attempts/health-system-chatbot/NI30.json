@@ -1,0 +1,66 @@
+{
+  "state": "answered",
+  "answer": "O Espírito Santo tinha 4.312 leitos SUS em 2019, somando os indicadores municipais.",
+  "sql": "SELECT SUM(s.QT_LEITOS_SUS) AS leitos_sus\nFROM socioeconomico s\nJOIN municipios m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D\nWHERE m.SG_UF = 'ES'\n  AND s.NU_ANO = 2019",
+  "rows": [
+    {
+      "leitos_sus": 4312
+    }
+  ],
+  "columns": [
+    "leitos_sus"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.04389387497212738,
+  "executed": true,
+  "kind": "answered",
+  "latency": 7.550460916012526,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12482,
+        "completion_tokens": 229,
+        "total_tokens": 12711,
+        "prompt_tokens_details": {
+          "cached_tokens": 12479,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 57,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 466,
+        "completion_tokens": 25,
+        "total_tokens": 491,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 8.205673292046413,
+  "system": "health-system-chatbot",
+  "id": "NI30",
+  "question": "Somando os indicadores municipais de 2019 do Espírito Santo, quantos leitos SUS havia no estado?"
+}

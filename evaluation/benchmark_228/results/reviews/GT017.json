@@ -1,0 +1,56 @@
+{
+  "id": "GT017",
+  "original": {
+    "id": "GT017",
+    "difficulty": "easy",
+    "question": "Qual o tempo médio de permanência hospitalar?",
+    "query": "SELECT AVG(\"DIAS_PERM\") AS tempo_medio_permanencia FROM internacoes;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "CRITICAL: Column renamed from QT_DIARIAS to DIAS_PERM. Result: ~5.35 days",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT AVG(\"DIAS_PERM\") AS tempo_medio_permanencia FROM internacoes;\n                                                                ^",
+    "seconds": 0.001109457982238382,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual o tempo médio de permanência hospitalar?",
+    "sql": "SELECT AVG(\"DIAS_PERM\") AS tempo_medio_permanencia FROM internacao",
+    "category": "agregacao_simples",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual o tempo médio de permanência hospitalar, em dias, entre as internações do SUS registradas na base?",
+    "sql": "SELECT AVG(DIAS_PERM) AS tempo_medio_permanencia FROM internacao;",
+    "reason": "A consulta candidata usa a tabela inexistente `internacao` sem delimitar a tabela, mas o fato correto é `internacao`; ajustei a referência para o nome usado no catálogo. `DIAS_PERM` mede permanência em dias, e a média considera uma linha por AIH. O resultado informado, cerca de 4,92 dias, é compatível com o catálogo; o valor aproximado de 5,35 nas notas originais não é sustentado pela execução apresentada. A pergunta explicita a população SUS registrada na base.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Qual o tempo médio de permanência hospitalar, em dias, entre as internações do SUS registradas na base?",
+      "reason": "A pergunta mantém a intenção original. A consulta calcula a média de DIAS_PERM sobre as linhas de internacao, cuja granularidade é uma AIH encerrada; não há junções que alterem a contagem. O resultado observado, cerca de 4,92 dias, não coincide com a estimativa antiga de 5,35 dias, mas isso não invalida a consulta no SIHRD9."
+    }
+  },
+  "status": "Corrected",
+  "question": "Qual o tempo médio de permanência hospitalar, em dias, entre as internações do SUS registradas na base?",
+  "sql": "SELECT AVG(DIAS_PERM) AS tempo_medio_permanencia FROM internacao;",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "tempo_medio_permanencia"
+    ],
+    "rows": [
+      [
+        4.919910032123528
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.16712591698160395
+  },
+  "difficulty": "easy",
+  "category": "agregacao_simples"
+}

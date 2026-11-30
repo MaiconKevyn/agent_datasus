@@ -1,0 +1,184 @@
+{
+  "id": "GT209",
+  "original": {
+    "id": "GT209",
+    "difficulty": "hard",
+    "question": "Qual hospital tem maior taxa de mortalidade por especialidade, considerando apenas combinacoes com mais de 1000 internacoes?",
+    "query": "WITH agg AS (SELECT e.\"DESCRICAO\" AS especialidade, i.\"CNES\", COALESCE(h.\"NO_HOSPITAL\", 'Sem nome cadastrado') AS hospital, COUNT(*) AS total_internacoes, SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM internacoes i JOIN especialidade e ON i.\"ESPEC\" = e.\"ESPEC\" JOIN hospital h ON i.\"CNES\" = h.\"CNES\" GROUP BY e.\"DESCRICAO\", i.\"CNES\", h.\"NO_HOSPITAL\" HAVING COUNT(*) > 1000), ranked AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY especialidade ORDER BY taxa_mortalidade DESC, total_internacoes DESC) AS rn FROM agg) SELECT especialidade, \"CNES\", hospital, total_internacoes, total_mortes, taxa_mortalidade FROM ranked WHERE rn = 1 ORDER BY taxa_mortalidade DESC;",
+    "tables": [
+      "internacoes",
+      "especialidade",
+      "hospital"
+    ],
+    "notes": "Tema: hospital. Metrica: top_per_specialty_mortality. Denominador/escopo: hospital-especialidade com >1000 internacoes. Usa ROW_NUMBER por especialidade para selecionar hospital de maior taxa.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM internacoes i JOIN especialidade e ON i.\"ESPEC\" = e.\"ESPEC...\n                                                                        ^",
+    "seconds": 0.0016152079915627837,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual hospital tem maior taxa de mortalidade por especialidade, considerando apenas combinacoes com mais de 1000 internacoes?",
+    "sql": "WITH agg AS (SELECT e.\"DESCRICAO\" AS especialidade, i.\"CNES\", COALESCE(h.\"NO_HOSPITAL\", 'Sem nome cadastrado') AS hospital, COUNT(*) AS total_internacoes, SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM internacao i JOIN especialidade e ON i.\"ESPEC\" = e.\"ESPEC\" JOIN hospital h ON i.\"CNES\" = h.\"CNES\" GROUP BY e.\"DESCRICAO\", i.\"CNES\", h.\"NO_HOSPITAL\" HAVING COUNT(*) > 1000), ranked AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY especialidade ORDER BY taxa_mortalidade DESC, total_internacoes DESC) AS rn FROM agg) SELECT especialidade, \"CNES\", hospital, total_internacoes, total_mortes, taxa_mortalidade FROM ranked WHERE rn = 1 ORDER BY taxa_mortalidade DESC;",
+    "category": "outros",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Para cada especialidade de leito registrada na AIH, qual hospital executante teve a maior taxa de mortalidade entre as combinações hospital-especialidade com mais de 1.000 internações? Inclua todos os hospitais empatados na maior taxa.",
+    "sql": "WITH agg AS (\n    SELECT\n        i.ESPEC AS codigo_especialidade,\n        CASE i.ESPEC\n            WHEN 1 THEN 'Cirúrgico'\n            WHEN 2 THEN 'Obstétrico'\n            WHEN 3 THEN 'Clínico'\n            WHEN 4 THEN 'Crônicos'\n            WHEN 5 THEN 'Psiquiatria'\n            WHEN 6 THEN 'Pneumologia sanitária'\n            WHEN 7 THEN 'Pediátrico'\n            WHEN 8 THEN 'Reabilitação'\n            WHEN 9 THEN 'Leito dia/cirúrgico'\n            WHEN 10 THEN 'Leito dia/AIDS'\n            WHEN 11 THEN 'Leito dia/fibrose cística'\n            WHEN 12 THEN 'Leito dia/intercorrência pós-transplante'\n            WHEN 13 THEN 'Leito dia/geriatria'\n            WHEN 14 THEN 'Leito dia/saúde mental'\n            WHEN 17 THEN 'Não documentado'\n            WHEN 87 THEN 'Saúde mental (longa permanência)'\n            ELSE 'Outro'\n        END AS especialidade,\n        i.CNES,\n        COALESCE(h.NO_HOSPITAL, 'Sem nome cadastrado') AS hospital,\n        COUNT(*) AS total_internacoes,\n        COUNT(*) FILTER (WHERE i.MORTE = TRUE) AS total_mortes\n    FROM internacao i\n    JOIN hospital h ON i.CNES = h.CNES\n    GROUP BY i.ESPEC, i.CNES, h.NO_HOSPITAL\n    HAVING COUNT(*) > 1000\n), ranked AS (\n    SELECT *,\n        total_mortes * 100.0 / total_internacoes AS taxa_mortalidade,\n        RANK() OVER (\n            PARTITION BY codigo_especialidade\n            ORDER BY total_mortes * 1.0 / total_internacoes DESC\n        ) AS posicao\n    FROM agg\n)\nSELECT especialidade, CNES, hospital, total_internacoes, total_mortes,\n       ROUND(taxa_mortalidade, 2) AS taxa_mortalidade\nFROM ranked\nWHERE posicao = 1\nORDER BY taxa_mortalidade DESC;",
+    "reason": "A consulta candidata associa internacao.ESPEC à dimensão especialidade, mas o catálogo alerta que essas codificações são diferentes; esse join atribui rótulos incorretos e pode excluir internações. A substituição usa os rótulos documentados para ESPEC e considera o hospital executante. Também retorna todos os empatados na maior taxa por especialidade, em vez de escolher arbitrariamente um único hospital.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Para cada especialidade de leito registrada na AIH, qual hospital executante teve a maior taxa de mortalidade entre as combinações hospital-especialidade com mais de 1.000 internações? Inclua todos os hospitais empatados na maior taxa.",
+      "reason": "A consulta calcula a proporção de internações com óbito por combinação de hospital e especialidade da AIH, aplica o limite de mais de 1.000 internações e inclui todos os empates na maior taxa. Usa corretamente os códigos de internacao.ESPEC, sem juntá-los à dimensão especialidade, cujos rótulos não correspondem a esse domínio. A junção com hospital é compatível com o catálogo."
+    }
+  },
+  "status": "Corrected",
+  "question": "Para cada especialidade de leito registrada na AIH, qual hospital executante teve a maior taxa de mortalidade entre as combinações hospital-especialidade com mais de 1.000 internações? Inclua todos os hospitais empatados na maior taxa.",
+  "sql": "WITH agg AS (\n    SELECT\n        i.ESPEC AS codigo_especialidade,\n        CASE i.ESPEC\n            WHEN 1 THEN 'Cirúrgico'\n            WHEN 2 THEN 'Obstétrico'\n            WHEN 3 THEN 'Clínico'\n            WHEN 4 THEN 'Crônicos'\n            WHEN 5 THEN 'Psiquiatria'\n            WHEN 6 THEN 'Pneumologia sanitária'\n            WHEN 7 THEN 'Pediátrico'\n            WHEN 8 THEN 'Reabilitação'\n            WHEN 9 THEN 'Leito dia/cirúrgico'\n            WHEN 10 THEN 'Leito dia/AIDS'\n            WHEN 11 THEN 'Leito dia/fibrose cística'\n            WHEN 12 THEN 'Leito dia/intercorrência pós-transplante'\n            WHEN 13 THEN 'Leito dia/geriatria'\n            WHEN 14 THEN 'Leito dia/saúde mental'\n            WHEN 17 THEN 'Não documentado'\n            WHEN 87 THEN 'Saúde mental (longa permanência)'\n            ELSE 'Outro'\n        END AS especialidade,\n        i.CNES,\n        COALESCE(h.NO_HOSPITAL, 'Sem nome cadastrado') AS hospital,\n        COUNT(*) AS total_internacoes,\n        COUNT(*) FILTER (WHERE i.MORTE = TRUE) AS total_mortes\n    FROM internacao i\n    JOIN hospital h ON i.CNES = h.CNES\n    GROUP BY i.ESPEC, i.CNES, h.NO_HOSPITAL\n    HAVING COUNT(*) > 1000\n), ranked AS (\n    SELECT *,\n        total_mortes * 100.0 / total_internacoes AS taxa_mortalidade,\n        RANK() OVER (\n            PARTITION BY codigo_especialidade\n            ORDER BY total_mortes * 1.0 / total_internacoes DESC\n        ) AS posicao\n    FROM agg\n)\nSELECT especialidade, CNES, hospital, total_internacoes, total_mortes,\n       ROUND(taxa_mortalidade, 2) AS taxa_mortalidade\nFROM ranked\nWHERE posicao = 1\nORDER BY taxa_mortalidade DESC;",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "especialidade",
+      "CNES",
+      "hospital",
+      "total_internacoes",
+      "total_mortes",
+      "taxa_mortalidade"
+    ],
+    "rows": [
+      [
+        "Crônicos",
+        "0000582",
+        "HOSPITAL DE CANCER DE PERNAMBUCO",
+        9139,
+        6484,
+        70.95
+      ],
+      [
+        "Clínico",
+        "2649527",
+        "HOSPITAL DE APOIO DE BRASILIA HAB",
+        1264,
+        870,
+        68.83
+      ],
+      [
+        "Não documentado",
+        "9662561",
+        "HOSPITAL DE AMOR NOSSA SENHORA",
+        1613,
+        618,
+        38.31
+      ],
+      [
+        "Cirúrgico",
+        "2561417",
+        "HOSPITAL SAO JOSE DE DOENCAS INFECCIOSAS",
+        1622,
+        480,
+        29.59
+      ],
+      [
+        "Pediátrico",
+        "5599504",
+        "HOSPITAL REGIONAL DO SUDESTE DO PARA DR GERALDO VELOSO",
+        2801,
+        535,
+        19.1
+      ],
+      [
+        "Pneumologia sanitária",
+        "2720035",
+        "HOSPITAL ESCOLA DR HELVIO AUTO",
+        3404,
+        406,
+        11.93
+      ],
+      [
+        "Reabilitação",
+        "2275619",
+        "HOSPITAL CLINICO DE CORREAS H C C",
+        3800,
+        237,
+        6.24
+      ],
+      [
+        "Leito dia/cirúrgico",
+        "2082187",
+        "HOSPITAL DAS CLINICAS FAEPA RIBEIRAO PRETO",
+        58031,
+        2326,
+        4.01
+      ],
+      [
+        "Leito dia/intercorrência pós-transplante",
+        "0000434",
+        "IMIP",
+        7963,
+        206,
+        2.59
+      ],
+      [
+        "Psiquiatria",
+        "2248190",
+        "SANTA CASA DE URUGUAIANA",
+        3167,
+        53,
+        1.67
+      ],
+      [
+        "Saúde mental (longa permanência)",
+        "2204649",
+        "HOSPITAL MUNICIPAL DR OSWALDO PREDILIANO SANTANA",
+        1553,
+        21,
+        1.35
+      ],
+      [
+        "Obstétrico",
+        "5597501",
+        "HOSPITAL REGIONAL PUBLICO DA TRANSAMAZONICA",
+        1224,
+        10,
+        0.82
+      ],
+      [
+        "Leito dia/AIDS",
+        "0009695",
+        "CENTRO DE REFERENCIA EM MOLESTIAS INFECCIOSAS",
+        2276,
+        17,
+        0.75
+      ],
+      [
+        "Leito dia/saúde mental",
+        "2748223",
+        "HOSPITAL DAS CLINICAS DA FACULDADE DE MEDICINA DE BOTUCATU",
+        2303,
+        3,
+        0.13
+      ],
+      [
+        "Leito dia/geriatria",
+        "2078015",
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        8437,
+        1,
+        0.01
+      ]
+    ],
+    "truncated": false,
+    "seconds": 6.136506583017763
+  },
+  "difficulty": "hard",
+  "category": "outros",
+  "confirmation": {
+    "ok": true,
+    "reason": "O SQL corresponde à pergunta esclarecida: agrupa internações por código de especialidade da AIH e hospital executante, mantém combinações com mais de 1.000 internações e seleciona todas as empatadas na maior taxa de óbito dentro de cada especialidade. Usa corretamente ESPEC sem juntá-la à dimensão incompatível `especialidade`, define a taxa com MORTE e conta internações — não pessoas únicas. A junção por CNES tem cobertura integral e não duplica linhas. O resultado abrange o período disponível na base (2008–2025), cujo final de 2025 é incompleto; essa ressalva limita a interpretação temporal, mas não contradiz o escopo amplo da pergunta."
+  }
+}

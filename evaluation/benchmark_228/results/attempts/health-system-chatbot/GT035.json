@@ -1,0 +1,91 @@
+{
+  "state": "answered",
+  "answer": "O diagnóstico principal mais comum foi **parto espontâneo cefálico (CID O800)**, com **13.546.739 internações**. A contagem considera internações (AIHs), não pacientes únicos, e abrange as altas de 2008 a 2025.",
+  "sql": "SELECT i.DIAG_PRINC AS codigo_cid,\n       COALESCE(c.DESCRICAO, cm.DESCRICAO, 'Descrição não disponível') AS diagnostico,\n       COUNT(*) AS internacoes\nFROM internacao i\nLEFT JOIN cid c ON i.DIAG_PRINC = c.CID\nLEFT JOIN cid_manuais cm ON i.DIAG_PRINC = cm.CID\nGROUP BY i.DIAG_PRINC, COALESCE(c.DESCRICAO, cm.DESCRICAO, 'Descrição não disponível')\nQUALIFY COUNT(*) = MAX(COUNT(*)) OVER ()\nORDER BY codigo_cid",
+  "rows": [
+    {
+      "codigo_cid": "O800",
+      "diagnostico": "Parto espontaneo cefalico",
+      "internacoes": 13546739
+    }
+  ],
+  "columns": [
+    "codigo_cid",
+    "diagnostico",
+    "internacoes"
+  ],
+  "attempts": 2,
+  "sql_seconds": 1.8239038750180043,
+  "executed": true,
+  "kind": "answered",
+  "latency": 10.84845300001325,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12651,
+        "completion_tokens": 414,
+        "total_tokens": 13065,
+        "prompt_tokens_details": {
+          "cached_tokens": 12648,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 90,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12899,
+        "completion_tokens": 435,
+        "total_tokens": 13334,
+        "prompt_tokens_details": {
+          "cached_tokens": 12290,
+          "cache_write_tokens": 606,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 96,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 603,
+        "completion_tokens": 62,
+        "total_tokens": 665,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 11.495310667029116,
+  "system": "health-system-chatbot",
+  "id": "GT035",
+  "question": "Qual é o diagnóstico principal mais comum entre as internações hospitalares do SUS? Em caso de empate, liste todos os diagnósticos empatados."
+}

@@ -1,0 +1,92 @@
+{
+  "id": "GT211",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano_entrada",
+      "capitulo_cid",
+      "percentual_aihs",
+      "_base"
+    ],
+    "row_count": 51,
+    "rows": [
+      [
+        2019,
+        "I. Algumas doenças infecciosas e parasitárias",
+        6.637037309371834,
+        808752
+      ],
+      [
+        2019,
+        "II. Neoplasias [tumores]",
+        7.277186694248225,
+        886757
+      ],
+      [
+        2019,
+        "III. Doenças do sangue e dos órgãos hematopoéticos",
+        0.9091918492541547,
+        110789
+      ],
+      [
+        2019,
+        "IV. Doenças endócrinas, nutricionais e metabólicas",
+        2.0281340751259065,
+        247137
+      ],
+      [
+        2019,
+        "IX. Doenças do aparelho circulatório",
+        9.687859368523263,
+        1180508
+      ],
+      [
+        2019,
+        "V. Transtornos mentais e comportamentais",
+        1.9467910752810917,
+        237225
+      ],
+      [
+        2019,
+        "VI. Doenças do sistema nervoso",
+        1.673497634922736,
+        203923
+      ],
+      [
+        2019,
+        "VII. Doenças do olho e anexos",
+        1.107584405877278,
+        134964
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "truncamento",
+  "reason": "Os percentuais e as contagens apresentados para os grupos exibidos correspondem aos dados executados. Porém, a resposta mostra apenas 50 grupos e termina no capítulo VII de 2021; não apresenta os demais capítulos de 2021 nem os anos de 2022 e 2023. O contexto informa o limite de exibição, mas isso não completa o pedido para todos os anos e capítulos. O SQL calcula percentuais por ano e capítulo, mas o LIMIT 51, com ordenação alfabética, impede que o resultado cubra integralmente o escopo solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os percentuais, contagens e rótulos apresentados correspondem aos resultados da execução. A resposta informa que a exibição foi limitada; a falta dos demais grupos e anos é cobertura incompleta, não uma afirmação inventada."
+  }
+}

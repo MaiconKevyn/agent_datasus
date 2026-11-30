@@ -1,0 +1,80 @@
+{
+  "state": "answered",
+  "answer": "Nas internações eletivas iniciadas em 2020, houve 561.083 AIHs no 1º trimestre, 249.036 no 2º, 371.275 no 3º e 471.383 no 4º. O menor total foi no 2º trimestre, e o maior, no 1º. A contagem considera a data de entrada e a classificação de internação eletiva conforme as definições usadas na consulta.",
+  "sql": "WITH trimestres AS (\n    SELECT * FROM (VALUES (1), (2), (3), (4)) AS t(trimestre)\n)\nSELECT t.trimestre AS trimestre_entrada,\n       COUNT(i.N_AIH) AS aihs\nFROM trimestres t\nLEFT JOIN internacao i\n  ON quarter(i.DT_INTER) = t.trimestre\n AND year(i.DT_INTER) = 2020\n AND i.CAR_INT = 1\nGROUP BY t.trimestre\nORDER BY t.trimestre",
+  "rows": [
+    {
+      "trimestre_entrada": 1,
+      "aihs": 561083
+    },
+    {
+      "trimestre_entrada": 2,
+      "aihs": 249036
+    },
+    {
+      "trimestre_entrada": 3,
+      "aihs": 371275
+    },
+    {
+      "trimestre_entrada": 4,
+      "aihs": 471383
+    }
+  ],
+  "columns": [
+    "trimestre_entrada",
+    "aihs"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.23010220797732472,
+  "executed": true,
+  "kind": "answered",
+  "latency": 7.518535832990892,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12733,
+        "completion_tokens": 429,
+        "total_tokens": 13162,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 441,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 169,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 572,
+        "completion_tokens": 98,
+        "total_tokens": 670,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 8.139649666962214,
+  "system": "health-system-chatbot",
+  "id": "NI04",
+  "question": "Nas internações eletivas iniciadas em 2020, quantas AIHs houve em cada trimestre de entrada? Mostre os quatro trimestres."
+}

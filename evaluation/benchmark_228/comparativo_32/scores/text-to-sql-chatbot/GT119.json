@@ -1,0 +1,115 @@
+{
+  "id": "GT119",
+  "system": "text-to-sql-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_especialidade",
+      "especialidade_leito",
+      "sexo",
+      "internacoes_com_valor_uti",
+      "custo_medio_uti"
+    ],
+    "row_count": 22,
+    "rows": [
+      [
+        1,
+        "Cirúrgico",
+        "Feminino",
+        2642141,
+        2799.32
+      ],
+      [
+        1,
+        "Cirúrgico",
+        "Masculino",
+        3512759,
+        3053.92
+      ],
+      [
+        2,
+        "Obstétrico",
+        "Feminino",
+        168127,
+        1541.82
+      ],
+      [
+        2,
+        "Obstétrico",
+        "Masculino",
+        1034,
+        4025.54
+      ],
+      [
+        3,
+        "Clínico",
+        "Feminino",
+        2805483,
+        5016.91
+      ],
+      [
+        3,
+        "Clínico",
+        "Masculino",
+        3388774,
+        5150.81
+      ],
+      [
+        6,
+        "Pneumologia sanitária",
+        "Feminino",
+        1265,
+        4635.09
+      ],
+      [
+        6,
+        "Pneumologia sanitária",
+        "Masculino",
+        3364,
+        5329.95
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente valores para algumas combinações, mas não apresenta a média de todas as especialidades e sexos solicitados. Além disso, afirma que o maior custo médio entre homens, nas especialidades documentadas, foi o clínico (R$ 5.150,81); o resultado mostra que foi reabilitação, com R$ 6.763,90. As demais comparações citadas são compatíveis com os resultados. O SQL calcula a média por especialidade e sexo para VAL_UTI > 0, e as 22 combinações e seus valores correspondem aos resultados esperados.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores e rótulos citados correspondem às linhas mostradas na execução. A consulta usa VAL_UTI > 0, conforme o recorte pedido, e os valores são nominais, como informa o catálogo. As comparações de maiores e menores estão corretas entre as categorias mencionadas; não há afirmação de que sejam os máximos ou mínimos de todas as especialidades."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta informa corretamente alguns valores e considera internações com VAL_UTI > 0, mas não apresenta os custos médios para todas as combinações de especialidade e sexo solicitadas. Também erra ao apontar os maiores e menores valores entre especialidades documentadas: para homens, o maior é Reabilitação (R$ 6.763,90), não Clínica (R$ 5.150,81); o menor é Leito dia / AIDS (R$ 1.025,53), não Leito dia / cirúrgico. O SQL calcula a média por especialidade e sexo com o filtro correto; apesar da coluna auxiliar de contagem e da ordenação diferente, os 22 pares de especialidade, sexo e média correspondem aos resultados esperados.",
+    "review": {
+      "label": "Partially Correct",
+      "complete": false,
+      "faithful": false,
+      "hallucination": true,
+      "sql_semantic": true,
+      "sql_equivalent_representation": true,
+      "cause": "redacao",
+      "reason": "A resposta informa corretamente valores para algumas combinações, mas não apresenta a média de todas as especialidades e sexos solicitados. Além disso, afirma que o maior custo médio entre homens, nas especialidades documentadas, foi o clínico (R$ 5.150,81); o resultado mostra que foi reabilitação, com R$ 6.763,90. As demais comparações citadas são compatíveis com os resultados. O SQL calcula a média por especialidade e sexo para VAL_UTI > 0, e as 22 combinações e seus valores correspondem aos resultados esperados."
+    }
+  }
+}

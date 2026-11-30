@@ -1,0 +1,53 @@
+{
+  "id": "GT035",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid_principal",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        "O800",
+        13546739,
+        13546739
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "agregacao",
+  "reason": "A resposta identifica corretamente O800 (Parto espontâneo cefálico) como diagnóstico principal mais comum, com 13.546.739 internações; o resultado esperado não apresenta empate. Porém, o SQL usa LIMIT 1, então não listaria todos os diagnósticos em caso de empate, como solicitado. Além disso, não retorna a descrição do diagnóstico, portanto o resultado SQL não representa integralmente as colunas pedidas.",
+  "projection_match": [
+    "codigo_diagnostico",
+    "total"
+  ],
+  "representation_only": false,
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O SQL agrupa as AIHs por diagnóstico principal e retorna O800 com 13.546.739 AIHs, o maior resultado no ranking (LIMIT 1). O código e a contagem da resposta correspondem à execução. A descrição de O800 como “Parto espontâneo cefálico” é compatível com a informação do catálogo de que esse CID descreve um tipo clínico de parto."
+  }
+}

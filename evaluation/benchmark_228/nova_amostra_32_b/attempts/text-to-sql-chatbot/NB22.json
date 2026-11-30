@@ -1,0 +1,46 @@
+{
+  "state": "answered",
+  "answer": "Internações iniciadas em 2016, J45, idade 5–14, com óbito: 13. A categoria J45 inclui todos os diagnósticos principais cujo código começa por J45, inclusive subcategorias. “Iniciadas em 2016” refere-se ao ano de entrada, DT_INTER.",
+  "sql": "SELECT COUNT(*) AS internacoes_com_obito\nFROM internacao\nWHERE year(DT_INTER) = 2016\n  AND DIAG_PRINC LIKE 'J45%'\n  AND IDADE BETWEEN 5 AND 14\n  AND MORTE = TRUE",
+  "rows": [
+    [
+      13
+    ]
+  ],
+  "columns": [
+    "internacoes_com_obito"
+  ],
+  "sql_seconds": 0.6033929579425603,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.571247082902119,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 13153,
+        "completion_tokens": 369,
+        "total_tokens": 13522,
+        "prompt_tokens_details": {
+          "cached_tokens": 12574,
+          "cache_write_tokens": 576,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 65,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 5.266877708956599,
+  "system": "text-to-sql-chatbot",
+  "id": "NB22",
+  "question": "Das internações iniciadas em 2016 com diagnóstico principal da categoria J45, quantas foram de pessoas com idade de 5 a 14 anos e terminaram em óbito?"
+}

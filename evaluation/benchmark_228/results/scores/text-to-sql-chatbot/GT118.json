@@ -1,0 +1,97 @@
+{
+  "id": "GT118",
+  "system": "text-to-sql-chatbot",
+  "category": "agregacao_simples",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cnes",
+      "hospital",
+      "internacoes"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "0010529",
+        "HRPL",
+        197493
+      ],
+      [
+        "2082209",
+        "PS E MATERNIDADE NAIR FONSECA LEITAO ARANTES",
+        171611
+      ],
+      [
+        "2338114",
+        "HOSPITAL SANTA LUCIA",
+        140128
+      ],
+      [
+        "2351994",
+        "HOSPITAL DE CARUARU JESUS NAZARENO",
+        128663
+      ],
+      [
+        "2772299",
+        "HOSPITAL MUNICIPAL SANTA INES",
+        125309
+      ],
+      [
+        "6303153",
+        "HOSPITAL NOSSA SENHORA DA GUIA",
+        122035
+      ],
+      [
+        "2006340",
+        "CASA DE SAUDE SANTO ANTONIO",
+        117395
+      ],
+      [
+        "2328003",
+        "HOSPITAL E CASA DE SAUDE DE RUSSAS",
+        115356
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A consulta calcula corretamente os dez hospitais com mais de 1.000 internações e nenhuma com MARCA_UTI > 0, e seus resultados correspondem aos da referência. O texto informa corretamente os três primeiros volumes — 197.493, 171.611 e 140.128 — e o décimo, 113.056, mas omite os nomes e volumes do quarto ao nono lugar. Portanto, não apresenta a lista completa solicitada.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os nomes e números citados correspondem às linhas da execução: o HRPL lidera com 197.493, seguido pelos hospitais com 171.611 e 140.128, e o décimo registra 113.056. A consulta seleciona hospitais com mais de 1.000 internações e nenhuma com MARCA_UTI > 0; a definição de uso de UTI pelo catálogo confirma esse critério. O intervalo 2008–2025 é compatível com a cobertura da base."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta informa corretamente o primeiro, o segundo, o terceiro e o décimo hospitais, com contagens compatíveis com o resultado, e descreve corretamente o critério de UTI. Porém, não identifica os demais hospitais nem apresenta a lista completa dos dez solicitados. A afirmação de que o período disponível é 2008–2025 não é sustentada pela consulta nem pelos resultados fornecidos. O SQL efetivamente calcula os hospitais com mais de 1.000 internações e nenhuma ocorrência de MARCA_UTI > 0; os pares CNES e contagem retornados coincidem com os esperados, apesar da coluna adicional com o nome do hospital.",
+    "review": {
+      "label": "Partially Correct",
+      "complete": false,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": true,
+      "sql_equivalent_representation": true,
+      "cause": "redacao",
+      "reason": "A consulta calcula corretamente os dez hospitais com mais de 1.000 internações e nenhuma com MARCA_UTI > 0, e seus resultados correspondem aos da referência. O texto informa corretamente os três primeiros volumes — 197.493, 171.611 e 140.128 — e o décimo, 113.056, mas omite os nomes e volumes do quarto ao nono lugar. Portanto, não apresenta a lista completa solicitada."
+    }
+  }
+}

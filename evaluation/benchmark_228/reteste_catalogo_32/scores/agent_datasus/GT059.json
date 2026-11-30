@@ -1,0 +1,51 @@
+{
+  "id": "GT059",
+  "system": "agent_datasus",
+  "category": "agregacao_simples",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "idade_minima",
+      "_base",
+      "_validos_idade_minima"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        0,
+        211824495,
+        211824495
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": {
+    "expected": 129,
+    "literal_found": false
+  },
+  "label": "Incorrect",
+  "complete": false,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "agregacao",
+  "reason": "A pergunta pede a maior idade, que é 129 anos conforme o resultado esperado. A resposta informa a menor idade (0 anos), valor confirmado pela execução de MIN, mas não responde à pergunta.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": true,
+    "reason": "A pergunta pede a maior idade, mas a consulta calcula a menor idade (`min(IDADE)`) e retorna 0. A resposta descreve corretamente esse resultado como a menor idade, porém não responde à maior idade; a afirmação factual não contradiz a execução."
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "state": "respondido",
+  "answer": "Ano de entrada: 2008 — Internações com UTI: 472.825.\nAno de entrada: 2009 — Internações com UTI: 513.958.\nAno de entrada: 2010 — Internações com UTI: 554.192.\nAno de entrada: 2011 — Internações com UTI: 587.204.\nAno de entrada: 2012 — Internações com UTI: 615.975.\nAno de entrada: 2013 — Internações com UTI: 645.117.\nAno de entrada: 2014 — Internações com UTI: 681.680.\nAno de entrada: 2015 — Internações com UTI: 702.906.\nAno de entrada: 2016 — Internações com UTI: 724.642.\nAno de entrada: 2017 — Internações com UTI: 764.700.\nAno de entrada: 2018 — Internações com UTI: 799.542.\nAno de entrada: 2019 — Internações com UTI: 854.889.\nAno de entrada: 2020 — Internações com UTI: 960.622.\nAno de entrada: 2021 — Internações com UTI: 1.183.405.\nAno de entrada: 2022 — Internações com UTI: 1.080.112.\nAno de entrada: 2023 — Internações com UTI: 1.179.799.\nAno de entrada: 2024 — Internações com UTI: 1.262.640.\nAno de entrada: 2025 — Internações com UTI: 1.211.282.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025."
+  ],
+  "sql": "SELECT year(i.DT_INTER) AS ano_entrada, count(*) FILTER (WHERE i.MARCA_UTI <> 0) AS uso_uti, count(*) AS _base\nFROM internacao i\nGROUP BY 1\nORDER BY ano_entrada ASC NULLS LAST\nLIMIT 30001",
+  "params": [],
+  "rows": [
+    [
+      2008,
+      472825
+    ],
+    [
+      2009,
+      513958
+    ],
+    [
+      2010,
+      554192
+    ],
+    [
+      2011,
+      587204
+    ],
+    [
+      2012,
+      615975
+    ],
+    [
+      2013,
+      645117
+    ],
+    [
+      2014,
+      681680
+    ],
+    [
+      2015,
+      702906
+    ],
+    [
+      2016,
+      724642
+    ],
+    [
+      2017,
+      764700
+    ],
+    [
+      2018,
+      799542
+    ],
+    [
+      2019,
+      854889
+    ],
+    [
+      2020,
+      960622
+    ],
+    [
+      2021,
+      1183405
+    ],
+    [
+      2022,
+      1080112
+    ],
+    [
+      2023,
+      1179799
+    ],
+    [
+      2024,
+      1262640
+    ],
+    [
+      2025,
+      1211282
+    ]
+  ],
+  "columns": [
+    "ano_entrada",
+    "uso_uti"
+  ],
+  "sql_seconds": 0.37962,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.356925208005123,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5637,
+        "input_tokens_details": {
+          "cache_write_tokens": 37,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 37
+          },
+          "cached_tokens": 5597
+        },
+        "output_tokens": 169,
+        "output_tokens_details": {
+          "reasoning_tokens": 67
+        },
+        "total_tokens": 5806
+      }
+    }
+  ],
+  "wall_seconds": 3.5449431669549085,
+  "system": "agent_datasus",
+  "id": "GT183",
+  "question": "Qual foi a evolução anual das internações com uso de UTI, agrupadas pelo ano de admissão?"
+}

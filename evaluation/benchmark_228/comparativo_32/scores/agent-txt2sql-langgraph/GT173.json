@@ -1,0 +1,78 @@
+{
+  "id": "GT173",
+  "system": "agent-txt2sql-langgraph",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "CID",
+      "DESCRICAO",
+      "total_internacoes"
+    ],
+    "row_count": 7,
+    "rows": [
+      [
+        "I219",
+        "Infarto agudo do miocardio NE",
+        1456345
+      ],
+      [
+        "I210",
+        "Infarto agudo transmural parede ant miocard",
+        284308
+      ],
+      [
+        "I214",
+        "Infarto agudo subendocardico do miocardio",
+        103792
+      ],
+      [
+        "I211",
+        "Infarto agudo transmural parede inf miocard",
+        87839
+      ],
+      [
+        "I213",
+        "Infarto agudo transmural miocardio loc NE",
+        79753
+      ],
+      [
+        "I212",
+        "Infarto agudo transmural miocardio outr loc",
+        31095
+      ],
+      [
+        "I21",
+        "Infarto agudo do miocardio",
+        20153
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 7 CIDs retornados, com suas descrições e contagens corretas, e esclarece que o resultado contém 7, não 10. O SQL filtra internações com diagnóstico principal iniciado por I21 e conta por CID; os resultados exibidos coincidem com os esperados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os sete códigos, rótulos e totais apresentados correspondem às sete linhas retornadas pela consulta. A resposta também informa corretamente que o resultado retornou 7 CIDs, não 10."
+  }
+}

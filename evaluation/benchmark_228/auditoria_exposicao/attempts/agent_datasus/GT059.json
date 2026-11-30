@@ -1,0 +1,73 @@
+{
+  "state": "respondido",
+  "answer": "Idade registrada em anos completos no SIHRD9: 129 — Internações (AIHs): 23.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Ranking solicitado: 1 grupos por Idade registrada em anos completos no SIHRD9."
+  ],
+  "sql": "SELECT i.IDADE AS idade, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nGROUP BY 1\nORDER BY idade DESC NULLS LAST\nLIMIT 1",
+  "params": [],
+  "rows": [
+    [
+      129,
+      23
+    ]
+  ],
+  "columns": [
+    "idade",
+    "aihs"
+  ],
+  "sql_seconds": 0.28452999999999995,
+  "executed": true,
+  "kind": "answered",
+  "latency": 6.056570708984509,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5624,
+        "input_tokens_details": {
+          "cache_write_tokens": 24,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 24
+          },
+          "cached_tokens": 5597
+        },
+        "output_tokens": 157,
+        "output_tokens_details": {
+          "reasoning_tokens": 55
+        },
+        "total_tokens": 5781
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 6487,
+        "input_tokens_details": {
+          "cache_write_tokens": 887,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 887
+          },
+          "cached_tokens": 5597
+        },
+        "output_tokens": 231,
+        "output_tokens_details": {
+          "reasoning_tokens": 134
+        },
+        "total_tokens": 6718
+      }
+    }
+  ],
+  "wall_seconds": 7.352842582971789,
+  "system": "agent_datasus",
+  "id": "GT059",
+  "question": "Qual a maior idade registrada nas internações?"
+}

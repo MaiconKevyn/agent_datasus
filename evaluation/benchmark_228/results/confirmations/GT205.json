@@ -1,0 +1,739 @@
+{
+  "id": "GT205",
+  "original": {
+    "id": "GT205",
+    "difficulty": "hard",
+    "question": "Quais municipios do RS tem taxa de uso de UTI acima da media estadual, considerando apenas municipios com mais de 1000 internacoes?",
+    "query": "WITH rs AS (SELECT m.\"NO_MUNICIPIO\" AS municipio, COUNT(*) AS total_internacoes, SUM(CASE WHEN i.\"MARCA_UTI\" <> 0 THEN 1 ELSE 0 END) AS internacoes_uti FROM internacoes i LEFT JOIN municipios m ON i.\"MUNIC_RES\" = m.\"CO_MUNICIPIO_6D\" WHERE m.\"SG_UF\" = 'RS' GROUP BY m.\"NO_MUNICIPIO\"), media AS (SELECT SUM(internacoes_uti) * 100.0 / NULLIF(SUM(total_internacoes), 0) AS taxa_media_rs FROM rs) SELECT rs.municipio, rs.total_internacoes, rs.internacoes_uti, ROUND(rs.internacoes_uti * 100.0 / NULLIF(rs.total_internacoes, 0), 2) AS taxa_uti FROM rs, media WHERE rs.total_internacoes > 1000 AND rs.internacoes_uti * 100.0 / NULLIF(rs.total_internacoes, 0) > media.taxa_media_rs ORDER BY taxa_uti DESC LIMIT 10;",
+    "tables": [
+      "internacoes",
+      "municipios"
+    ],
+    "notes": "Tema: UTI. Metrica: above_average_rate. Denominador/escopo: municipios RS com mais de 1000 internacoes. Calcula taxa municipal de UTI e compara com media ponderada do RS.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... i.\"MARCA_UTI\" <> 0 THEN 1 ELSE 0 END) AS internacoes_uti FROM internacoes i LEFT JOIN municipios m ON i.\"MUNIC_RES\" =...\n                                                                          ^",
+    "seconds": 0.000752124993596226,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais municipios do RS tem taxa de uso de UTI acima da media estadual, considerando apenas municipios com mais de 1000 internacoes?",
+    "sql": "WITH rs AS (SELECT m.\"NO_MUNICIPIO\" AS municipio, COUNT(*) AS total_internacoes, SUM(CASE WHEN i.\"MARCA_UTI\" <> 0 THEN 1 ELSE 0 END) AS internacoes_uti FROM internacao i LEFT JOIN municipios m ON i.\"MUNIC_RES\" = m.\"CO_MUNICIPIO_6D\" WHERE m.\"SG_UF\" = 'RS' GROUP BY m.\"NO_MUNICIPIO\"), media AS (SELECT SUM(internacoes_uti) * 100.0 / NULLIF(SUM(total_internacoes), 0) AS taxa_media_rs FROM rs) SELECT rs.municipio, rs.total_internacoes, rs.internacoes_uti, ROUND(rs.internacoes_uti * 100.0 / NULLIF(rs.total_internacoes, 0), 2) AS taxa_uti FROM rs, media WHERE rs.total_internacoes > 1000 AND rs.internacoes_uti * 100.0 / NULLIF(rs.total_internacoes, 0) > media.taxa_media_rs ORDER BY taxa_uti DESC",
+    "category": "agregacao_complexa",
+    "prior_reason": "Municípios do RS aceita residência ou local do atendimento."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais municípios do RS de residência dos pacientes têm taxa de uso de UTI acima da média estadual, considerando apenas municípios com mais de 1.000 internações de residentes?",
+    "reason": "A consulta usa MUNIC_RES, portanto identifica o município de residência do paciente, não o local do atendimento. A pergunta foi esclarecida para corresponder a esse critério. A taxa estadual calculada é ponderada pelo número de internações, e MARCA_UTI diferente de zero identifica uso de UTI. A consulta não precisa ser substituída."
+  },
+  "status": "Corrected",
+  "question": "Quais municípios do RS de residência dos pacientes têm taxa de uso de UTI acima da média estadual, considerando apenas municípios com mais de 1.000 internações de residentes?",
+  "sql": "WITH rs AS (SELECT m.\"NO_MUNICIPIO\" AS municipio, COUNT(*) AS total_internacoes, SUM(CASE WHEN i.\"MARCA_UTI\" <> 0 THEN 1 ELSE 0 END) AS internacoes_uti FROM internacao i LEFT JOIN municipios m ON i.\"MUNIC_RES\" = m.\"CO_MUNICIPIO_6D\" WHERE m.\"SG_UF\" = 'RS' GROUP BY m.\"NO_MUNICIPIO\"), media AS (SELECT SUM(internacoes_uti) * 100.0 / NULLIF(SUM(total_internacoes), 0) AS taxa_media_rs FROM rs) SELECT rs.municipio, rs.total_internacoes, rs.internacoes_uti, ROUND(rs.internacoes_uti * 100.0 / NULLIF(rs.total_internacoes, 0), 2) AS taxa_uti FROM rs, media WHERE rs.total_internacoes > 1000 AND rs.internacoes_uti * 100.0 / NULLIF(rs.total_internacoes, 0) > media.taxa_media_rs ORDER BY taxa_uti DESC",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "municipio",
+      "total_internacoes",
+      "internacoes_uti",
+      "taxa_uti"
+    ],
+    "rows": [
+      [
+        "Bagé",
+        136302,
+        17964,
+        13.18
+      ],
+      [
+        "Cidreira",
+        16470,
+        2059,
+        12.5
+      ],
+      [
+        "Imbé",
+        27105,
+        3287,
+        12.13
+      ],
+      [
+        "Rosário do Sul",
+        53202,
+        6386,
+        12.0
+      ],
+      [
+        "Tramandaí",
+        60367,
+        7200,
+        11.93
+      ],
+      [
+        "São Borja",
+        93820,
+        11168,
+        11.9
+      ],
+      [
+        "Barra do Ribeiro",
+        11800,
+        1390,
+        11.78
+      ],
+      [
+        "Balneário Pinhal",
+        12450,
+        1439,
+        11.56
+      ],
+      [
+        "Bozano",
+        2322,
+        265,
+        11.41
+      ],
+      [
+        "Candiota",
+        7109,
+        806,
+        11.34
+      ],
+      [
+        "Nova Santa Rita",
+        25471,
+        2876,
+        11.29
+      ],
+      [
+        "Capão do Leão",
+        22432,
+        2519,
+        11.23
+      ],
+      [
+        "Três de Maio",
+        27318,
+        3066,
+        11.22
+      ],
+      [
+        "Arroio do Padre",
+        2119,
+        237,
+        11.18
+      ],
+      [
+        "Morro Redondo",
+        6100,
+        677,
+        11.1
+      ],
+      [
+        "Alegrete",
+        104699,
+        11601,
+        11.08
+      ],
+      [
+        "Jóia",
+        6747,
+        746,
+        11.06
+      ],
+      [
+        "Guaíba",
+        93811,
+        10327,
+        11.01
+      ],
+      [
+        "Catuípe",
+        8367,
+        918,
+        10.97
+      ],
+      [
+        "Imigrante",
+        4783,
+        522,
+        10.91
+      ],
+      [
+        "Pelotas",
+        341191,
+        36977,
+        10.84
+      ],
+      [
+        "Bento Gonçalves",
+        119709,
+        12925,
+        10.8
+      ],
+      [
+        "Independência",
+        8066,
+        869,
+        10.77
+      ],
+      [
+        "Canguçu",
+        61216,
+        6513,
+        10.64
+      ],
+      [
+        "Arroio do Sal",
+        10334,
+        1092,
+        10.57
+      ],
+      [
+        "Mariana Pimentel",
+        4323,
+        455,
+        10.53
+      ],
+      [
+        "São Gabriel",
+        87503,
+        9074,
+        10.37
+      ],
+      [
+        "Canoas",
+        473876,
+        48996,
+        10.34
+      ],
+      [
+        "Coronel Barros",
+        2873,
+        297,
+        10.34
+      ],
+      [
+        "Passo do Sobrado",
+        6479,
+        669,
+        10.33
+      ],
+      [
+        "Santa Tereza",
+        2484,
+        255,
+        10.27
+      ],
+      [
+        "Porto Alegre",
+        1786945,
+        183223,
+        10.25
+      ],
+      [
+        "Eldorado do Sul",
+        40246,
+        4122,
+        10.24
+      ],
+      [
+        "Santa Rosa",
+        96374,
+        9869,
+        10.24
+      ],
+      [
+        "Três Passos",
+        38692,
+        3954,
+        10.22
+      ],
+      [
+        "Nova Roma do Sul",
+        2082,
+        212,
+        10.18
+      ],
+      [
+        "Ijuí",
+        92025,
+        9343,
+        10.15
+      ],
+      [
+        "Manoel Viana",
+        4911,
+        497,
+        10.12
+      ],
+      [
+        "Viamão",
+        270638,
+        26899,
+        9.94
+      ],
+      [
+        "Alegria",
+        4550,
+        450,
+        9.89
+      ],
+      [
+        "Esperança do Sul",
+        6221,
+        613,
+        9.85
+      ],
+      [
+        "Minas do Leão",
+        10063,
+        983,
+        9.77
+      ],
+      [
+        "Tiradentes do Sul",
+        9091,
+        877,
+        9.65
+      ],
+      [
+        "Sertão Santana",
+        6544,
+        628,
+        9.6
+      ],
+      [
+        "Garruchos",
+        3255,
+        312,
+        9.59
+      ],
+      [
+        "Estrela",
+        40837,
+        3893,
+        9.53
+      ],
+      [
+        "Santa Margarida do Sul",
+        2852,
+        270,
+        9.47
+      ],
+      [
+        "Lajeado",
+        77087,
+        7298,
+        9.47
+      ],
+      [
+        "Três Forquilhas",
+        3526,
+        334,
+        9.47
+      ],
+      [
+        "Pareci Novo",
+        3739,
+        353,
+        9.44
+      ],
+      [
+        "Colinas",
+        4241,
+        400,
+        9.43
+      ],
+      [
+        "Monte Belo do Sul",
+        3147,
+        294,
+        9.34
+      ],
+      [
+        "Cachoeirinha",
+        136229,
+        12716,
+        9.33
+      ],
+      [
+        "Sant'Ana do Livramento",
+        95877,
+        8905,
+        9.29
+      ],
+      [
+        "Montenegro",
+        64836,
+        5984,
+        9.23
+      ],
+      [
+        "Brochier",
+        4980,
+        459,
+        9.22
+      ],
+      [
+        "Terra de Areia",
+        10516,
+        969,
+        9.21
+      ],
+      [
+        "Alvorada",
+        271243,
+        24962,
+        9.2
+      ],
+      [
+        "Gravataí",
+        246109,
+        22583,
+        9.18
+      ],
+      [
+        "Dom Pedro de Alcântara",
+        3436,
+        315,
+        9.17
+      ],
+      [
+        "Fazenda Vilanova",
+        6341,
+        580,
+        9.15
+      ],
+      [
+        "Ajuricaba",
+        8811,
+        802,
+        9.1
+      ],
+      [
+        "Harmonia",
+        4163,
+        378,
+        9.08
+      ],
+      [
+        "Caxias do Sul",
+        370322,
+        33534,
+        9.06
+      ],
+      [
+        "Arambaré",
+        4897,
+        441,
+        9.01
+      ],
+      [
+        "Cachoeira do Sul",
+        108787,
+        9803,
+        9.01
+      ],
+      [
+        "Farroupilha",
+        76970,
+        6937,
+        9.01
+      ],
+      [
+        "Glorinha",
+        7050,
+        631,
+        8.95
+      ],
+      [
+        "São Valentim",
+        4745,
+        419,
+        8.83
+      ],
+      [
+        "Tavares",
+        4679,
+        412,
+        8.81
+      ],
+      [
+        "Sapucaia do Sul",
+        173281,
+        15186,
+        8.76
+      ],
+      [
+        "Torres",
+        49933,
+        4376,
+        8.76
+      ],
+      [
+        "Áurea",
+        5288,
+        463,
+        8.76
+      ],
+      [
+        "Pinto Bandeira",
+        1132,
+        99,
+        8.75
+      ],
+      [
+        "Capela de Santana",
+        11365,
+        994,
+        8.75
+      ],
+      [
+        "Capão da Canoa",
+        65694,
+        5751,
+        8.75
+      ],
+      [
+        "Barra do Quaraí",
+        2784,
+        242,
+        8.69
+      ],
+      [
+        "Carlos Gomes",
+        2069,
+        179,
+        8.65
+      ],
+      [
+        "Vacaria",
+        87000,
+        7515,
+        8.64
+      ],
+      [
+        "Uruguaiana",
+        118716,
+        10236,
+        8.62
+      ],
+      [
+        "Bom Progresso",
+        3772,
+        325,
+        8.62
+      ],
+      [
+        "Sapiranga",
+        98683,
+        8471,
+        8.58
+      ],
+      [
+        "Eugênio de Castro",
+        2986,
+        256,
+        8.57
+      ],
+      [
+        "Esmeralda",
+        3925,
+        335,
+        8.54
+      ],
+      [
+        "Vale Verde",
+        4128,
+        352,
+        8.53
+      ],
+      [
+        "Entre-Ijuís",
+        11474,
+        978,
+        8.52
+      ],
+      [
+        "Santa Clara do Sul",
+        7370,
+        627,
+        8.51
+      ],
+      [
+        "Santo Ângelo",
+        92879,
+        7887,
+        8.49
+      ],
+      [
+        "Itati",
+        3244,
+        275,
+        8.48
+      ],
+      [
+        "Nova Hartz",
+        22470,
+        1904,
+        8.47
+      ],
+      [
+        "Pinhal da Serra",
+        2364,
+        200,
+        8.46
+      ],
+      [
+        "Tapes",
+        20010,
+        1686,
+        8.43
+      ],
+      [
+        "Santo Antônio do Planalto",
+        2971,
+        250,
+        8.41
+      ],
+      [
+        "Xangri-lá",
+        18317,
+        1538,
+        8.4
+      ],
+      [
+        "São José do Inhacorá",
+        2495,
+        209,
+        8.38
+      ],
+      [
+        "Carazinho",
+        89590,
+        7503,
+        8.37
+      ],
+      [
+        "Taquara",
+        64160,
+        5342,
+        8.33
+      ],
+      [
+        "Três Cachoeiras",
+        12053,
+        988,
+        8.2
+      ],
+      [
+        "Sério",
+        2584,
+        212,
+        8.2
+      ],
+      [
+        "Esteio",
+        116091,
+        9508,
+        8.19
+      ],
+      [
+        "Herval",
+        5694,
+        465,
+        8.17
+      ],
+      [
+        "Cerro Grande do Sul",
+        10445,
+        851,
+        8.15
+      ],
+      [
+        "Itatiba do Sul",
+        4833,
+        394,
+        8.15
+      ],
+      [
+        "Gentil",
+        2155,
+        175,
+        8.12
+      ],
+      [
+        "Cruzeiro do Sul",
+        14671,
+        1189,
+        8.1
+      ],
+      [
+        "Gramado",
+        51801,
+        4187,
+        8.08
+      ],
+      [
+        "Hulha Negra",
+        7025,
+        567,
+        8.07
+      ],
+      [
+        "Rio Grande",
+        241710,
+        19518,
+        8.07
+      ],
+      [
+        "São Leopoldo",
+        208175,
+        16724,
+        8.03
+      ],
+      [
+        "Tabaí",
+        4981,
+        399,
+        8.01
+      ],
+      [
+        "Novo Cabrais",
+        5063,
+        404,
+        7.98
+      ],
+      [
+        "Almirante Tamandaré do Sul",
+        2860,
+        228,
+        7.97
+      ],
+      [
+        "Muitos Capões",
+        3610,
+        286,
+        7.92
+      ],
+      [
+        "Paulo Bento",
+        3223,
+        254,
+        7.88
+      ]
+    ],
+    "truncated": false,
+    "seconds": 1.0781376250088215
+  },
+  "difficulty": "hard",
+  "category": "agregacao_complexa",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta esclarecida especifica municípios de residência, e o SQL usa MUNIC_RES e filtra RS. A taxa é calculada como internações com MARCA_UTI diferente de zero sobre todas as internações de residentes — uso de UTI, não faturamento —; o limite estrito de mais de 1.000 internações e a comparação com a taxa estadual ponderada pelo total de internações são coerentes. A consulta considera todo o período disponível na base, 2008–2025; como o fim de 2025 está incompleto, os resultados devem ser entendidos nesse escopo, sem interpretar o último ano como completo."
+  }
+}

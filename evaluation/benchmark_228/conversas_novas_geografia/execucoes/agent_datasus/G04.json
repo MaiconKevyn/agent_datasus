@@ -1,0 +1,112 @@
+[
+  {
+    "state": "respondido",
+    "answer": "Códigos distintos de estabelecimentos hospitalares no cadastro: 19.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "codigos_cadastrais_distintos"
+      ],
+      "rotulos": [
+        "Códigos distintos de estabelecimentos hospitalares no cadastro"
+      ],
+      "linhas": [
+        [
+          19
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(distinct d.CNES) AS codigos_cadastrais_distintos, count(*) AS _base\nFROM hospital d\nLEFT JOIN municipios mc ON mc.CO_MUNICIPIO_6D = CASE WHEN d.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE d.MUNIC_MOV END\nWHERE lower(strip_accents(mc.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(mc.SG_UF)) = lower(strip_accents(?))\nLIMIT 30001",
+      "parametros": [
+        "Juiz de Fora",
+        "MG"
+      ]
+    },
+    "context": [
+      "Unidade de análise: registros do cadastro de estabelecimentos hospitalares.",
+      "Município do estabelecimento = Juiz de Fora",
+      "UF do estabelecimento = MG"
+    ],
+    "history_used": false,
+    "question": "No cadastro de hospitais, conte os estabelecimentos com endereço no município de Juiz de Fora (MG). Quero o número de códigos CNES distintos.",
+    "seconds": 2.8216139170108363
+  },
+  {
+    "state": "respondido",
+    "answer": "Códigos distintos de estabelecimentos hospitalares no cadastro: 12.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "codigos_cadastrais_distintos"
+      ],
+      "rotulos": [
+        "Códigos distintos de estabelecimentos hospitalares no cadastro"
+      ],
+      "linhas": [
+        [
+          12
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(distinct d.CNES) AS codigos_cadastrais_distintos, count(*) AS _base\nFROM hospital d\nLEFT JOIN municipios mc ON mc.CO_MUNICIPIO_6D = CASE WHEN d.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE d.MUNIC_MOV END\nWHERE lower(strip_accents(mc.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(mc.SG_UF)) = lower(strip_accents(?))\nLIMIT 30001",
+      "parametros": [
+        "Uberaba",
+        "MG"
+      ]
+    },
+    "context": [
+      "Unidade de análise: registros do cadastro de estabelecimentos hospitalares.",
+      "Município do estabelecimento = Uberaba",
+      "UF do estabelecimento = MG"
+    ],
+    "history_used": true,
+    "question": "Repita a contagem do cadastro, mudando a cidade para Uberaba, também em Minas.",
+    "seconds": 4.084519915981218
+  },
+  {
+    "state": "respondido",
+    "answer": "Estabelecimentos distintos com AIH: 8.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "hospitais"
+      ],
+      "rotulos": [
+        "Estabelecimentos distintos com AIH"
+      ],
+      "linhas": [
+        [
+          8
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(distinct i.CNES) AS hospitais, count(*) AS _base\nFROM internacao i\nLEFT JOIN hospital h ON h.CNES = i.CNES\nLEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END\nWHERE lower(strip_accents(mh.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(mh.SG_UF)) = lower(strip_accents(?)) AND (i.DT_SAIDA BETWEEN ? AND ?)\nLIMIT 30001",
+      "parametros": [
+        "Uberaba",
+        "MG",
+        "2017-09-01",
+        "2017-09-30"
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (saida): 2008–2025.",
+      "Município do hospital = Uberaba",
+      "UF do hospital = MG",
+      "Mês de saída (AAAA-MM) = 2017-09"
+    ],
+    "history_used": true,
+    "question": "Agora, entre os hospitais dessa última cidade, quantos CNES diferentes registraram ao menos uma saída hospitalar em setembro de 2017?",
+    "seconds": 3.6617955419933423
+  },
+  {
+    "state": "fora",
+    "answer": "O extrato não contém dados sobre médicos de plantão nem escalas por horário. A referência a setembro de 2017 e aos hospitais de Uberaba não permite determinar quantos estavam de serviço às oito da manhã do último domingo do mês.",
+    "choices": [],
+    "result": null,
+    "context": [],
+    "history_used": true,
+    "question": "Quantos médicos estavam de plantão nesses estabelecimentos às oito da manhã do último domingo daquele mês?",
+    "seconds": 2.902665541972965
+  }
+]

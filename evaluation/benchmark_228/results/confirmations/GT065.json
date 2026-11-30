@@ -1,0 +1,70 @@
+{
+  "id": "GT065",
+  "original": {
+    "id": "GT065",
+    "difficulty": "medium",
+    "question": "Qual o nível de instrução dos pacientes internados?",
+    "query": "SELECT ins.\"DESCRICAO\", COUNT(*) AS total FROM internacoes i JOIN instrucao ins ON i.\"INSTRU\" = ins.\"INSTRU\" WHERE i.\"INSTRU\" IS NOT NULL AND i.\"INSTRU\" != 0 GROUP BY ins.\"INSTRU\", ins.\"DESCRICAO\" ORDER BY total DESC;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "CRITICAL: INSTRU is a numeric code in internacoes (not a JOIN to instrucao lookup). 0=Sem info (majority). For human-readable labels JOIN instrucao table.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT ins.\"DESCRICAO\", COUNT(*) AS total FROM internacoes i JOIN instrucao ins ON i.\"INSTRU\" = ins.\"INSTRU...\n                                                       ^",
+    "seconds": 0.0011307919630780816,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual o nível de instrução dos pacientes internados?",
+    "sql": "SELECT ins.\"DESCRICAO\", COUNT(*) AS total FROM internacao i LEFT JOIN instrucao ins ON i.\"INSTRU\" = ins.\"INSTRU\" WHERE i.\"INSTRU\" IS NOT NULL AND i.\"INSTRU\" != 0 GROUP BY ins.\"INSTRU\", ins.\"DESCRICAO\" ORDER BY total DESC",
+    "category": "join_dimensao",
+    "prior_reason": "Linhas de códigos fora da dimensão são escolha de apresentação: aceita INNER JOIN."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual a distribuição dos níveis de instrução informados e classificados entre os pacientes internados?",
+    "sql": "SELECT ins.\"DESCRICAO\", COUNT(*) AS total FROM internacao i JOIN instrucao ins ON i.\"INSTRU\" = ins.\"INSTRU\" WHERE i.\"INSTRU\" BETWEEN 1 AND 4 GROUP BY ins.\"INSTRU\", ins.\"DESCRICAO\" ORDER BY total DESC",
+    "reason": "A pergunta original foi preservada como distribuição dos níveis classificados, excluindo instrução não informada (código 0). A dimensão cobre os códigos 1 a 4; outros códigos presentes no fato não têm rótulo nela. O LEFT JOIN candidato os manteria em um grupo sem descrição, misturando registros não classificados à distribuição rotulada.",
+    "second_review": {
+      "status": "Corrected",
+      "question": "Qual a distribuição dos níveis de instrução informados e classificados entre as internações hospitalares?",
+      "reason": "A consulta conta internações (AIHs), não pacientes únicos. A pergunta foi ajustada para refletir essa granularidade e explicitar que considera apenas os níveis classificados de 1 a 4; o código 0 representa instrução não informada e é excluído. O SQL candidato corresponde a esse recorte."
+    }
+  },
+  "status": "Unverifiable",
+  "question": "Qual a distribuição dos níveis de instrução informados e classificados entre os pacientes internados?",
+  "sql": "SELECT ins.\"DESCRICAO\", COUNT(*) AS total FROM internacao i JOIN instrucao ins ON i.\"INSTRU\" = ins.\"INSTRU\" WHERE i.\"INSTRU\" BETWEEN 1 AND 4 GROUP BY ins.\"INSTRU\", ins.\"DESCRICAO\" ORDER BY total DESC",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "DESCRICAO",
+      "total"
+    ],
+    "rows": [
+      [
+        "2º grau",
+        1166505
+      ],
+      [
+        "1º grau",
+        1039906
+      ],
+      [
+        "3º grau",
+        153580
+      ],
+      [
+        "Analfabeto",
+        136994
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.18845645798137411
+  },
+  "difficulty": "medium",
+  "category": "join_dimensao"
+}

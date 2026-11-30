@@ -1,0 +1,53 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 20.153.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "CID principal (código) = I21 (Infarto agudo do miocárdio)",
+    "Descrições dos diagnósticos: DATASUS CID-10 V2008."
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE lower(strip_accents(i.DIAG_PRINC)) = lower(strip_accents(?))\nLIMIT 30001",
+  "params": [
+    "I21"
+  ],
+  "rows": [
+    [
+      20153
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.93271,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.3784653340117075,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5727,
+        "input_tokens_details": {
+          "cache_write_tokens": 62,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 62
+          },
+          "cached_tokens": 5662
+        },
+        "output_tokens": 168,
+        "output_tokens_details": {
+          "reasoning_tokens": 57
+        },
+        "total_tokens": 5895
+      }
+    }
+  ],
+  "wall_seconds": 5.357210542017128,
+  "system": "agent_datasus",
+  "id": "GT144",
+  "question": "Quantas internações tiveram infarto agudo do miocárdio, categoria CID-10 I21, como diagnóstico principal?"
+}

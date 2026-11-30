@@ -1,0 +1,126 @@
+{
+  "state": "respondido",
+  "answer": "Município de residência\tÓbitos por 100 AIHs com desfecho informado (%)\tInternações (AIHs)\tAIHs com óbito\tReferência do conjunto\nPinheiro Machado\t7,73\t12.580\t972\t5,19\nPirapó\t7,64\t2.972\t227\t5,19\nSanto Antônio das Missões\t7,56\t10.637\t804\t5,19\nMorro Redondo\t7,56\t6.100\t461\t5,19\nUruguaiana\t7,33\t118.716\t8.701\t5,19\nRosário do Sul\t7,27\t53.202\t3.867\t5,19\nBagé\t7,22\t136.302\t9.841\t5,19\nBozano\t7,15\t2.322\t166\t5,19\nDezesseis de Novembro\t7,03\t3.656\t257\t5,19\nEugênio de Castro\t6,93\t2.986\t207\t5,19",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "UF de residência = RS",
+    "Cada grupo deve ter pelo menos 501 AIHs."
+  ],
+  "sql": "WITH grupos AS (SELECT mr.NO_MUNICIPIO AS municipio_res, 100.0 * count(*) FILTER (WHERE i.MORTE) / nullif(count(i.MORTE), 0) AS mortalidade, count(*) AS aihs, CASE WHEN count(i.MORTE) > 0 THEN count(*) FILTER (WHERE i.MORTE) END AS obitos, count(*) AS _base, count(i.MORTE) AS _validos_mortalidade, count(i.MORTE) AS _validos_obitos\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nWHERE lower(strip_accents(mr.SG_UF)) = lower(strip_accents(?))\nGROUP BY 1\nHAVING count(*) >= ?),\npopulacao AS (SELECT 100.0 * count(*) FILTER (WHERE i.MORTE) / nullif(count(i.MORTE), 0) AS mortalidade, count(*) AS _base, count(i.MORTE) AS _validos_mortalidade\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nWHERE lower(strip_accents(mr.SG_UF)) = lower(strip_accents(?)))\nSELECT grupos.*, populacao.mortalidade AS referencia FROM grupos CROSS JOIN populacao WHERE grupos.mortalidade > populacao.mortalidade ORDER BY grupos.mortalidade DESC, municipio_res LIMIT 10",
+  "params": [
+    "RS",
+    501,
+    "RS"
+  ],
+  "rows": [
+    [
+      "Pinheiro Machado",
+      7.726550079491256,
+      12580,
+      972,
+      5.1946214422767945
+    ],
+    [
+      "Pirapó",
+      7.637954239569313,
+      2972,
+      227,
+      5.1946214422767945
+    ],
+    [
+      "Santo Antônio das Missões",
+      7.558522139701044,
+      10637,
+      804,
+      5.1946214422767945
+    ],
+    [
+      "Morro Redondo",
+      7.557377049180328,
+      6100,
+      461,
+      5.1946214422767945
+    ],
+    [
+      "Uruguaiana",
+      7.329256376562553,
+      118716,
+      8701,
+      5.1946214422767945
+    ],
+    [
+      "Rosário do Sul",
+      7.268523739709034,
+      53202,
+      3867,
+      5.1946214422767945
+    ],
+    [
+      "Bagé",
+      7.219996771874221,
+      136302,
+      9841,
+      5.1946214422767945
+    ],
+    [
+      "Bozano",
+      7.14900947459087,
+      2322,
+      166,
+      5.1946214422767945
+    ],
+    [
+      "Dezesseis de Novembro",
+      7.029540481400438,
+      3656,
+      257,
+      5.1946214422767945
+    ],
+    [
+      "Eugênio de Castro",
+      6.932350971198928,
+      2986,
+      207,
+      5.1946214422767945
+    ]
+  ],
+  "columns": [
+    "municipio_res",
+    "mortalidade",
+    "aihs",
+    "obitos",
+    "referencia"
+  ],
+  "sql_seconds": 0.59037,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.520373459032271,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5720,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5717
+        },
+        "output_tokens": 302,
+        "output_tokens_details": {
+          "reasoning_tokens": 148
+        },
+        "total_tokens": 6022
+      }
+    }
+  ],
+  "wall_seconds": 5.210954374982975,
+  "system": "agent_datasus",
+  "id": "GT113",
+  "question": "Quais são os 10 municípios do RS com taxa de mortalidade acima da média estadual, considerando internações de pacientes residentes em cada município, apenas municípios com mais de 500 internações e todo o período disponível na base? A mortalidade corresponde a óbitos durante a internação."
+}

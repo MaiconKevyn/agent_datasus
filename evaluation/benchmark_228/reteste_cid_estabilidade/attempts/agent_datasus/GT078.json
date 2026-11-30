@@ -1,0 +1,203 @@
+{
+  "state": "respondido",
+  "answer": "Faixas contíguas de idade definidas por cortes_idade: 0–17 · CID principal (código): J189 (Pneumonia não especificada) — Internações (AIHs): 1.722.176.\nFaixas contíguas de idade definidas por cortes_idade: 0–17 · CID principal (código): O800 (Parto espontâneo cefálico) — Internações (AIHs): 1.621.109.\nFaixas contíguas de idade definidas por cortes_idade: 0–17 · CID principal (código): A09 (Diarréia e gastroenterite de origem infecciosa presumível) — Internações (AIHs): 1.439.779.\nFaixas contíguas de idade definidas por cortes_idade: 0–17 · CID principal (código): J459 (Asma não especificada) — Internações (AIHs): 1.107.577.\nFaixas contíguas de idade definidas por cortes_idade: 0–17 · CID principal (código): P599 (Icterícia neonatal não especificada) — Internações (AIHs): 926.702.\nFaixas contíguas de idade definidas por cortes_idade: 0–17 · CID principal (código): J180 (Broncopneumonia não especificada) — Internações (AIHs): 846.119.\nFaixas contíguas de idade definidas por cortes_idade: 0–17 · CID principal (código): P073 (Outros recém-nascidos de pré-termo) — Internações (AIHs): 677.182.\nFaixas contíguas de idade definidas por cortes_idade: 0–17 · CID principal (código): N47 (Hipertrofia do prepúcio, fimose e parafimose) — Internações (AIHs): 672.701.\nFaixas contíguas de idade definidas por cortes_idade: 0–17 · CID principal (código): J158 (Outras pneumonias bacterianas) — Internações (AIHs): 603.618.\nFaixas contíguas de idade definidas por cortes_idade: 0–17 · CID principal (código): K359 (Apendicite aguda sem outra especificação) — Internações (AIHs): 556.737.\nFaixas contíguas de idade definidas por cortes_idade: 18–64 · CID principal (código): O800 (Parto espontâneo cefálico) — Internações (AIHs): 11.925.481.\nFaixas contíguas de idade definidas por cortes_idade: 18–64 · CID principal (código): O809 (Parto único espontâneo, não especificado) — Internações (AIHs): 3.026.140.\nFaixas contíguas de idade definidas por cortes_idade: 18–64 · CID principal (código): Z302 (Esterilização) — Internações (AIHs): 2.101.812.\nFaixas contíguas de idade definidas por cortes_idade: 18–64 · CID principal (código): O829 (Parto por cesariana, não especificada) — Internações (AIHs): 1.601.452.\nFaixas contíguas de idade definidas por cortes_idade: 18–64 · CID principal (código): O821 (Parto por cesariana de emergência) — Internações (AIHs): 1.566.789.\nFaixas contíguas de idade definidas por cortes_idade: 18–64 · CID principal (código): N390 (Infecção do trato urinário de localização não especificada) — Internações (AIHs): 1.333.748.\nFaixas contíguas de idade definidas por cortes_idade: 18–64 · CID principal (código): O820 (Parto por cesariana eletiva) — Internações (AIHs): 1.291.337.\nFaixas contíguas de idade definidas por cortes_idade: 18–64 · CID principal (código): J189 (Pneumonia não especificada) — Internações (AIHs): 1.266.812.\nFaixas contíguas de idade definidas por cortes_idade: 18–64 · CID principal (código): O034 (Aborto espontâneo - incompleto, sem complicações) — Internações (AIHs): 1.184.269.\nFaixas contíguas de idade definidas por cortes_idade: 18–64 · CID principal (código): O808 (Outros tipos de parto único espontâneo) — Internações (AIHs): 1.121.075.\nFaixas contíguas de idade definidas por cortes_idade: 65+ · CID principal (código): J189 (Pneumonia não especificada) — Internações (AIHs): 1.730.136.\nFaixas contíguas de idade definidas por cortes_idade: 65+ · CID principal (código): I64 (Acidente vascular cerebral, não especificado como hemorrágico ou isquêmico) — Internações (AIHs): 1.633.451.\nFaixas contíguas de idade definidas por cortes_idade: 65+ · CID principal (código): I500 (Insuficiência cardíaca congestiva) — Internações (AIHs): 1.287.147.\nFaixas contíguas de idade definidas por cortes_idade: 65+ · CID principal (código): I509 (Insuficiência cardíaca não especificada) — Internações (AIHs): 1.082.705.\nFaixas contíguas de idade definidas por cortes_idade: 65+ · CID principal (código): N390 (Infecção do trato urinário de localização não especificada) — Internações (AIHs): 942.607.\nFaixas contíguas de idade definidas por cortes_idade: 65+ · CID principal (código): J449 (Doença pulmonar obstrutiva crônica não especificada) — Internações (AIHs): 712.830.\nFaixas contíguas de idade definidas por cortes_idade: 65+ · CID principal (código): A419 (Septicemia não especificada) — Internações (AIHs): 709.549.\nFaixas contíguas de idade definidas por cortes_idade: 65+ · CID principal (código): B342 (Infecção por coronavírus de localização não especificada) — Internações (AIHs): 705.200.\nFaixas contíguas de idade definidas por cortes_idade: 65+ · CID principal (código): I219 (Infarto agudo do miocárdio não especificado) — Internações (AIHs): 671.068.\nFaixas contíguas de idade definidas por cortes_idade: 65+ · CID principal (código): I200 (Angina instável) — Internações (AIHs): 613.976.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Ranking solicitado: 10 grupos por Internações (AIHs).",
+    "Ranking separado por Faixas contíguas de idade definidas por cortes_idade.",
+    "Descrições dos diagnósticos: DATASUS CID-10 V2008."
+  ],
+  "sql": "SELECT * FROM (\nSELECT CASE WHEN i.IDADE IS NULL THEN NULL WHEN i.IDADE < 18 THEN '0–17' WHEN i.IDADE < 65 THEN '18–64' ELSE '65+' END AS faixa_idade, i.DIAG_PRINC AS cid_principal, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nGROUP BY 1, 2\n) AS grupos\nQUALIFY row_number() OVER (PARTITION BY faixa_idade ORDER BY aihs DESC NULLS LAST, faixa_idade ASC NULLS LAST, cid_principal ASC NULLS LAST) <= ?\nORDER BY faixa_idade, aihs DESC NULLS LAST, faixa_idade ASC NULLS LAST, cid_principal ASC NULLS LAST\nLIMIT 51",
+  "params": [
+    10
+  ],
+  "rows": [
+    [
+      "0–17",
+      "J189",
+      1722176
+    ],
+    [
+      "0–17",
+      "O800",
+      1621109
+    ],
+    [
+      "0–17",
+      "A09",
+      1439779
+    ],
+    [
+      "0–17",
+      "J459",
+      1107577
+    ],
+    [
+      "0–17",
+      "P599",
+      926702
+    ],
+    [
+      "0–17",
+      "J180",
+      846119
+    ],
+    [
+      "0–17",
+      "P073",
+      677182
+    ],
+    [
+      "0–17",
+      "N47",
+      672701
+    ],
+    [
+      "0–17",
+      "J158",
+      603618
+    ],
+    [
+      "0–17",
+      "K359",
+      556737
+    ],
+    [
+      "18–64",
+      "O800",
+      11925481
+    ],
+    [
+      "18–64",
+      "O809",
+      3026140
+    ],
+    [
+      "18–64",
+      "Z302",
+      2101812
+    ],
+    [
+      "18–64",
+      "O829",
+      1601452
+    ],
+    [
+      "18–64",
+      "O821",
+      1566789
+    ],
+    [
+      "18–64",
+      "N390",
+      1333748
+    ],
+    [
+      "18–64",
+      "O820",
+      1291337
+    ],
+    [
+      "18–64",
+      "J189",
+      1266812
+    ],
+    [
+      "18–64",
+      "O034",
+      1184269
+    ],
+    [
+      "18–64",
+      "O808",
+      1121075
+    ],
+    [
+      "65+",
+      "J189",
+      1730136
+    ],
+    [
+      "65+",
+      "I64",
+      1633451
+    ],
+    [
+      "65+",
+      "I500",
+      1287147
+    ],
+    [
+      "65+",
+      "I509",
+      1082705
+    ],
+    [
+      "65+",
+      "N390",
+      942607
+    ],
+    [
+      "65+",
+      "J449",
+      712830
+    ],
+    [
+      "65+",
+      "A419",
+      709549
+    ],
+    [
+      "65+",
+      "B342",
+      705200
+    ],
+    [
+      "65+",
+      "I219",
+      671068
+    ],
+    [
+      "65+",
+      "I200",
+      613976
+    ]
+  ],
+  "columns": [
+    "faixa_idade",
+    "cid_principal",
+    "aihs"
+  ],
+  "sql_seconds": 1.00752,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.8227496249601245,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5035,
+        "input_tokens_details": {
+          "cache_write_tokens": 50,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 50
+          },
+          "cached_tokens": 4982
+        },
+        "output_tokens": 261,
+        "output_tokens_details": {
+          "reasoning_tokens": 153
+        },
+        "total_tokens": 5296
+      }
+    }
+  ],
+  "wall_seconds": 6.070586416986771,
+  "system": "agent_datasus",
+  "id": "GT078",
+  "question": "Quais são os 10 principais motivos de internação para pacientes com menos de 18 anos, entre 18 e 64 anos, e acima de 64 anos?"
+}

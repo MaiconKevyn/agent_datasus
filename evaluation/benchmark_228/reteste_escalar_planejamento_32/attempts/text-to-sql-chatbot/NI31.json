@@ -1,0 +1,81 @@
+{
+  "state": "answered",
+  "answer": "Os três municípios do Ceará com mais nascidos vivos em 2017 foram: **Fortaleza**, com 36.718; **Caucaia**, com 5.428; e **Maracanaú**, com 4.420.",
+  "sql": "SELECT m.NO_MUNICIPIO AS municipio,\n       s.QT_NASCIDOS_VIVOS AS nascidos_vivos,\n       m.CO_MUNICIPIO_6D AS codigo_municipal\nFROM socioeconomico s\nJOIN municipios m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D\nWHERE s.NU_ANO = 2017\n  AND m.SG_UF = 'CE'\nORDER BY s.QT_NASCIDOS_VIVOS DESC, m.CO_MUNICIPIO_6D ASC\nLIMIT 3",
+  "rows": [
+    [
+      "Fortaleza",
+      36718,
+      230440
+    ],
+    [
+      "Caucaia",
+      5428,
+      230370
+    ],
+    [
+      "Maracanaú",
+      4420,
+      230765
+    ]
+  ],
+  "columns": [
+    "municipio",
+    "nascidos_vivos",
+    "codigo_municipal"
+  ],
+  "sql_seconds": 0.0021185409277677536,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 9.058211207971908,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 13047,
+        "completion_tokens": 344,
+        "total_tokens": 13391,
+        "prompt_tokens_details": {
+          "cached_tokens": 12508,
+          "cache_write_tokens": 536,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 91,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 570,
+        "completion_tokens": 54,
+        "total_tokens": 624,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 9.669287124997936,
+  "system": "text-to-sql-chatbot",
+  "id": "NI31",
+  "question": "Quais os três municípios do Ceará com maior número de nascidos vivos no indicador de 2017? Informe o nome e o número e use o menor código municipal para desempatar."
+}

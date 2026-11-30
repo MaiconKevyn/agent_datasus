@@ -1,0 +1,54 @@
+{
+  "id": "NI15",
+  "system": "health-system-chatbot",
+  "category": "Território",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio",
+      "internacoes"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        "Recife",
+        108805
+      ],
+      [
+        "Jaboatão dos Guararapes",
+        42335
+      ],
+      [
+        "Olinda",
+        27514
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa os três municípios e suas quantidades corretamente: Recife (108.805), Jaboatão dos Guararapes (42.335) e Olinda (27.514). Também explicita que considera a data de entrada em 2022, em linha com a consulta. O SQL calcula o escopo solicitado e seu resultado coincide integralmente com o esperado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os nomes e as quantidades correspondem às três linhas retornadas pela execução, e o texto informa corretamente que “iniciadas em 2022” foi filtrado pela data de entrada (DT_INTER). O SQL ordena empates pelo menor código municipal, conforme solicitado. A junção interna com municípios pode excluir códigos de residência do DF, mas isso não contradiz os resultados apresentados para Pernambuco."
+  }
+}

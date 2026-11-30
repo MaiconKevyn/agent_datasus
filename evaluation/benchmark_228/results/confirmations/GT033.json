@@ -1,0 +1,53 @@
+{
+  "id": "GT033",
+  "original": {
+    "id": "GT033",
+    "difficulty": "easy",
+    "question": "Qual a idade média dos pacientes internados?",
+    "query": "SELECT AVG(\"IDADE\") AS idade_media FROM internacoes WHERE \"IDADE\" IS NOT NULL;",
+    "tables": [
+      "internacoes"
+    ],
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT AVG(\"IDADE\") AS idade_media FROM internacoes WHERE \"IDADE\" IS NOT NULL;\n                                                ^",
+    "seconds": 0.0005755419842898846,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual a idade média dos pacientes internados?",
+    "sql": "SELECT AVG(\"IDADE\") AS idade_media FROM internacao WHERE \"IDADE\" IS NOT NULL",
+    "category": "filtro",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual a idade média, em anos, dos pacientes nas internações registradas?",
+    "reason": "A coluna IDADE já está em anos completos, e a média da consulta corresponde à média por AIH (internação), não à média de pacientes únicos. A redação foi ajustada para explicitar essa granularidade."
+  },
+  "status": "Corrected",
+  "question": "Qual a idade média, em anos, dos pacientes nas internações registradas?",
+  "sql": "SELECT AVG(\"IDADE\") AS idade_media FROM internacao WHERE \"IDADE\" IS NOT NULL",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "idade_media"
+    ],
+    "rows": [
+      [
+        39.83804216315965
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.3225067909806967
+  },
+  "difficulty": "easy",
+  "category": "filtro",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta esclarece que a média é sobre as internações registradas, então calcular AVG(IDADE) por linha corresponde à unidade de análise da tabela (uma linha por AIH), não a pessoas únicas. IDADE já está normalizada em anos, e o filtro de nulos não altera o sentido da métrica."
+  }
+}

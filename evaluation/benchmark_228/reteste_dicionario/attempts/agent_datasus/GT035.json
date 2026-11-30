@@ -1,0 +1,249 @@
+{
+  "state": "respondido",
+  "answer": "CID principal (código): O800 (Parto espontâneo cefálico) — Internações (AIHs): 13.546.739.\nCID principal (código): J189 (Pneumonia não especificada) — Internações (AIHs): 4.719.124.\nCID principal (código): O809 (Parto único espontâneo, não especificado) — Internações (AIHs): 3.433.207.\nCID principal (código): N390 (Infecção do trato urinário de localização não especificada) — Internações (AIHs): 2.827.145.\nCID principal (código): I64 (Acidente vascular cerebral, não especificado como hemorrágico ou isquêmico) — Internações (AIHs): 2.703.251.\nOs demais grupos exibidos estão nos detalhes da consulta.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Descrições dos diagnósticos: DATASUS CID-10 V2008.",
+    "Exibição limitada a 50 grupos após agregação e ordenação."
+  ],
+  "sql": "SELECT i.DIAG_PRINC AS cid_principal, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nGROUP BY 1\nORDER BY aihs DESC NULLS LAST, cid_principal ASC NULLS LAST\nLIMIT 51",
+  "params": [],
+  "rows": [
+    [
+      "O800",
+      13546739
+    ],
+    [
+      "J189",
+      4719124
+    ],
+    [
+      "O809",
+      3433207
+    ],
+    [
+      "N390",
+      2827145
+    ],
+    [
+      "I64",
+      2703251
+    ],
+    [
+      "A09",
+      2516535
+    ],
+    [
+      "I500",
+      2135024
+    ],
+    [
+      "Z302",
+      2104129
+    ],
+    [
+      "B342",
+      1869780
+    ],
+    [
+      "K409",
+      1765872
+    ],
+    [
+      "O829",
+      1756653
+    ],
+    [
+      "I509",
+      1755205
+    ],
+    [
+      "J180",
+      1751563
+    ],
+    [
+      "O821",
+      1729511
+    ],
+    [
+      "J459",
+      1711950
+    ],
+    [
+      "K359",
+      1498230
+    ],
+    [
+      "I219",
+      1456345
+    ],
+    [
+      "A419",
+      1450982
+    ],
+    [
+      "I200",
+      1392177
+    ],
+    [
+      "O820",
+      1363581
+    ],
+    [
+      "J159",
+      1326873
+    ],
+    [
+      "O034",
+      1292741
+    ],
+    [
+      "O808",
+      1282475
+    ],
+    [
+      "J158",
+      1190527
+    ],
+    [
+      "I10",
+      1149239
+    ],
+    [
+      "K429",
+      1114723
+    ],
+    [
+      "A499",
+      1099636
+    ],
+    [
+      "J449",
+      1080975
+    ],
+    [
+      "I839",
+      1022710
+    ],
+    [
+      "S525",
+      1018429
+    ],
+    [
+      "L989",
+      1014999
+    ],
+    [
+      "A90",
+      1013666
+    ],
+    [
+      "K808",
+      962319
+    ],
+    [
+      "A049",
+      942670
+    ],
+    [
+      "K810",
+      930463
+    ],
+    [
+      "P599",
+      926999
+    ],
+    [
+      "J960",
+      925899
+    ],
+    [
+      "D259",
+      909762
+    ],
+    [
+      "J188",
+      907383
+    ],
+    [
+      "N47",
+      901567
+    ],
+    [
+      "S068",
+      882555
+    ],
+    [
+      "O021",
+      880487
+    ],
+    [
+      "O828",
+      879128
+    ],
+    [
+      "N189",
+      870003
+    ],
+    [
+      "A46",
+      769562
+    ],
+    [
+      "K802",
+      766134
+    ],
+    [
+      "S822",
+      716586
+    ],
+    [
+      "Z470",
+      684233
+    ],
+    [
+      "O342",
+      683076
+    ],
+    [
+      "O420",
+      682000
+    ]
+  ],
+  "columns": [
+    "cid_principal",
+    "aihs"
+  ],
+  "sql_seconds": 0.29554,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.8154125420260243,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 3366,
+        "input_tokens_details": {
+          "cache_write_tokens": 45,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 45
+          },
+          "cached_tokens": 3318
+        },
+        "output_tokens": 313,
+        "output_tokens_details": {
+          "reasoning_tokens": 245
+        },
+        "total_tokens": 3679
+      }
+    }
+  ],
+  "wall_seconds": 5.127649041998666,
+  "system": "agent_datasus",
+  "id": "GT035",
+  "question": "Qual é o diagnóstico principal mais comum entre as internações hospitalares do SUS? Em caso de empate, liste todos os diagnósticos empatados."
+}

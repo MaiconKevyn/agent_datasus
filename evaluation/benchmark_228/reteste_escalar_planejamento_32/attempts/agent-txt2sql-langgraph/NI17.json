@@ -1,0 +1,84 @@
+{
+  "state": "answerable",
+  "answer": "Foram **268.385 internações** em todo o Brasil que terminaram em 2017 com diagnóstico principal J189.",
+  "sql": "SELECT COUNT(*) AS total_internacoes FROM internacao WHERE EXTRACT(YEAR FROM DT_SAIDA) = 2017 AND DIAG_PRINC = 'J189';",
+  "rows": [
+    {
+      "total_internacoes": 268385
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.25618481636047363,
+  "executed": true,
+  "kind": "answered",
+  "latency": 9.498949334025383,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8673,
+        "completion_tokens": 133,
+        "total_tokens": 8806,
+        "prompt_tokens_details": {
+          "cached_tokens": 8670,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8854,
+        "completion_tokens": 321,
+        "total_tokens": 9175,
+        "prompt_tokens_details": {
+          "cached_tokens": 8851,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 197,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 164,
+        "completion_tokens": 29,
+        "total_tokens": 193,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 10.393711040960625,
+  "system": "agent-txt2sql-langgraph",
+  "id": "NI17",
+  "question": "Quantas internações terminaram em 2017 com diagnóstico principal exatamente J189, em todo o Brasil?"
+}

@@ -1,0 +1,58 @@
+{
+  "state": "respondido",
+  "answer": "Mediana dos dias de permanência: 9,00.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (saida): 2008–2025.",
+    "Caráter da internação = Urgência",
+    "Ano de saída ≥ 2018",
+    "Ano de saída ≤ 2018",
+    "Internação com utilização de UTI = true"
+  ],
+  "sql": "SELECT median(i.DIAS_PERM) AS mediana_dias, count(*) AS _base, count(i.DIAS_PERM) AS _validos_mediana_dias\nFROM internacao i\nLEFT JOIN car_int ci ON ci.CAR_INT = i.CAR_INT\nWHERE lower(strip_accents(ci.DESCRICAO)) = lower(strip_accents(?)) AND year(i.DT_SAIDA) >= ? AND year(i.DT_SAIDA) <= ? AND (i.MARCA_UTI > 0) = ?\nLIMIT 30001",
+  "params": [
+    "Urgência",
+    2018,
+    2018,
+    true
+  ],
+  "rows": [
+    [
+      9.0
+    ]
+  ],
+  "columns": [
+    "mediana_dias"
+  ],
+  "sql_seconds": 0.23092,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.8231303330976516,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8224,
+        "input_tokens_details": {
+          "cache_write_tokens": 44,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 44
+          },
+          "cached_tokens": 8177
+        },
+        "output_tokens": 217,
+        "output_tokens_details": {
+          "reasoning_tokens": 54
+        },
+        "total_tokens": 8441
+      }
+    }
+  ],
+  "wall_seconds": 5.066816957900301,
+  "system": "agent_datasus",
+  "id": "NI07",
+  "question": "Qual foi a mediana dos dias de permanência para as internações de urgência com alta em 2018 e uso de UTI?"
+}

@@ -1,0 +1,131 @@
+{
+  "id": "GT181",
+  "original": {
+    "id": "GT181",
+    "difficulty": "medium",
+    "question": "Qual a evolucao anual das internacoes por doencas respiratorias?",
+    "query": "SELECT EXTRACT(YEAR FROM \"DT_INTER\") AS ano, COUNT(*) AS total_respiratorias FROM internacoes WHERE \"DIAG_PRINC\" LIKE 'J%' AND \"DT_INTER\" IS NOT NULL GROUP BY ano ORDER BY ano;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Tema: doencas respiratorias. Metrica: time_series. Denominador/escopo: internacoes com CID J%. Usa prefixo CID J para doencas respiratorias.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... FROM \"DT_INTER\") AS ano, COUNT(*) AS total_respiratorias FROM internacoes WHERE \"DIAG_PRINC\" LIKE 'J%' AND \"DT_INTER\"...\n                                                                          ^",
+    "seconds": 0.0010767080239020288,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual a evolucao anual das internacoes por doencas respiratorias?",
+    "sql": "SELECT year(DT_SAIDA) AS ano, COUNT(*) AS total_respiratorias FROM internacao WHERE \"DIAG_PRINC\" LIKE 'J%' AND DT_SAIDA IS NOT NULL GROUP BY ano ORDER BY ano",
+    "category": "temporal",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual foi a evolução anual das internações por doenças respiratórias, agrupadas pelo ano de entrada (data de internação)?",
+    "sql": "SELECT year(DT_INTER) AS ano, COUNT(*) AS total_respiratorias FROM internacao WHERE DIAG_PRINC LIKE 'J%' GROUP BY ano ORDER BY ano",
+    "reason": "A candidata agrupava pela data de saída, mas a consulta original define a série pelo ano de entrada (DT_INTER). A pergunta explicita essa convenção, e o SQL usa a tabela e o campo corretos do SIHRD9.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Qual foi a evolução anual das internações por doenças respiratórias, agrupadas pelo ano de entrada (data de internação)?",
+      "reason": "A redação esclarece que o recorte anual usa a data de entrada, conforme a intenção e o SQL originais. O prefixo J do diagnóstico principal corresponde ao critério definido para doenças respiratórias, e a contagem é feita diretamente sobre a tabela de internações, sem junções que alterem a granularidade."
+    }
+  },
+  "status": "Ambiguous",
+  "question": "Qual foi a evolução anual das internações por doenças respiratórias, agrupadas pelo ano de entrada (data de internação)?",
+  "sql": "SELECT year(DT_INTER) AS ano, COUNT(*) AS total_respiratorias FROM internacao WHERE DIAG_PRINC LIKE 'J%' GROUP BY ano ORDER BY ano",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "ano",
+      "total_respiratorias"
+    ],
+    "rows": [
+      [
+        2008,
+        1396537
+      ],
+      [
+        2009,
+        1537573
+      ],
+      [
+        2010,
+        1452856
+      ],
+      [
+        2011,
+        1407664
+      ],
+      [
+        2012,
+        1312140
+      ],
+      [
+        2013,
+        1316636
+      ],
+      [
+        2014,
+        1247618
+      ],
+      [
+        2015,
+        1206971
+      ],
+      [
+        2016,
+        1155874
+      ],
+      [
+        2017,
+        1187002
+      ],
+      [
+        2018,
+        1180369
+      ],
+      [
+        2019,
+        1190791
+      ],
+      [
+        2020,
+        745729
+      ],
+      [
+        2021,
+        803361
+      ],
+      [
+        2022,
+        1233129
+      ],
+      [
+        2023,
+        1311452
+      ],
+      [
+        2024,
+        1363903
+      ],
+      [
+        2025,
+        1359505
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.4237089999951422
+  },
+  "difficulty": "medium",
+  "category": "temporal",
+  "confirmation": {
+    "ok": false,
+    "status": "Ambiguous",
+    "reason": "O SQL mede internações cujo diagnóstico principal pertence ao capítulo J da CID-10, uma interpretação plausível de “doenças respiratórias”, e usa corretamente o ano de entrada conforme o esclarecimento. Porém, a base codifica COVID-19 principalmente como B342, fora do capítulo J; assim, a série não inclui essas internações e pode representar de forma materialmente incompleta a evolução respiratória, sobretudo nos anos da pandemia. Além disso, 2025 está incompleto. Conta internações, não pessoas únicas."
+  }
+}

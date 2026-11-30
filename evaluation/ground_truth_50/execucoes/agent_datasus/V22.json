@@ -1,0 +1,18 @@
+{
+  "state": "respondido",
+  "answer": "AIHs com alta em abril de 2020, dois primeiros campos secundários preenchidos e códigos diferentes: 18.664.",
+  "context": [],
+  "sql": "SELECT COUNT(*) AS total_aih\nFROM internacao i\nWHERE year(i.DT_SAIDA) = 2020\n  AND month(i.DT_SAIDA) = 4\n  AND i.DIAGSEC1 IS NOT NULL\n  AND i.DIAGSEC1 NOT IN ('', '0000')\n  AND i.DIAGSEC2 IS NOT NULL\n  AND i.DIAGSEC2 NOT IN ('', '0000')\n  AND i.DIAGSEC1 <> i.DIAGSEC2;",
+  "rows": [
+    [
+      18664
+    ]
+  ],
+  "columns": [
+    "total_aih"
+  ],
+  "truncated": false,
+  "id": "V22",
+  "pergunta": "Com saída em abril de 2020, quantas AIHs tinham preenchidos os dois primeiros novos campos de diagnóstico secundário e códigos diferentes entre eles? Desconsidere nulo, branco e 0000.",
+  "segundos": 6.086794291972183
+}

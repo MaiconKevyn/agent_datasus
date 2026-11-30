@@ -1,0 +1,110 @@
+{
+  "id": "GT077",
+  "system": "agent_datasus",
+  "category": "outros",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio_res",
+      "codigo_res",
+      "uf_res",
+      "media_dias",
+      "_base",
+      "_validos_media_dias"
+    ],
+    "row_count": 5588,
+    "rows": [
+      [
+        "Abadia de Goiás",
+        520005,
+        "GO",
+        4.694915254237288,
+        13688,
+        13688
+      ],
+      [
+        "Abadia dos Dourados",
+        310010,
+        "MG",
+        4.965671641791045,
+        7370,
+        7370
+      ],
+      [
+        "Abadiânia",
+        520010,
+        "GO",
+        5.162489626556017,
+        12050,
+        12050
+      ],
+      [
+        "Abaetetuba",
+        150010,
+        "PA",
+        3.9316294496547712,
+        202909,
+        202909
+      ],
+      [
+        "Abaeté",
+        310020,
+        "MG",
+        3.853716606561395,
+        28561,
+        28561
+      ],
+      [
+        "Abaiara",
+        230010,
+        "CE",
+        4.708874458874459,
+        9240,
+        9240
+      ],
+      [
+        "Abaré",
+        290020,
+        "BA",
+        3.889365404935049,
+        16089,
+        16089
+      ],
+      [
+        "Abatiá",
+        410010,
+        "PR",
+        4.043208908406524,
+        12752,
+        12752
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": true,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "rotulo",
+  "reason": "A resposta apresenta médias por código municipal, separa municípios de mesmo nome e informa 5.588 grupos, atendendo ao escopo do pedido. Porém, para códigos como 530050 e 530180, mostra “Sem informação” como município e UF, enquanto os resultados esperados trazem valores nulos nesses campos. As médias correspondentes são próximas às esperadas, mas os rótulos não coincidem; por isso, a resposta não é integralmente correta nem equivalente. O SQL calcula a média por código de residência e mantém os grupos separados.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": true,
+    "reason": "A consulta agrupou por código MUNIC_RES e pelos nomes/UF da junção direta mr_raw, mas os códigos 530020–530180 não constam na dimensão municipios; portanto, para esses grupos, os dados sustentam rótulos municipais e UF nulos, não “Sem informação” como nome e UF. A resposta ainda atribui esses códigos às regiões administrativas do DF sem evidência de que sejam nomes municipais. Os demais valores apresentados seguem a amostra e a ordenação do resultado; a média de DIAS_PERM em dias é compatível com o catálogo. O total declarado de 5.588 grupos também coincide com a execução."
+  }
+}

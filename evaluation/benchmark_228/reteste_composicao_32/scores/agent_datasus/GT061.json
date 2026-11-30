@@ -1,0 +1,83 @@
+{
+  "id": "GT061",
+  "system": "agent_datasus",
+  "category": "agregacao_simples",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "idade",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 130,
+    "rows": [
+      [
+        0,
+        8934410,
+        8934410
+      ],
+      [
+        1,
+        5373762,
+        5373762
+      ],
+      [
+        2,
+        2463297,
+        2463297
+      ],
+      [
+        3,
+        2028575,
+        2028575
+      ],
+      [
+        4,
+        1790000,
+        1790000
+      ],
+      [
+        5,
+        1608075,
+        1608075
+      ],
+      [
+        6,
+        1437955,
+        1437955
+      ],
+      [
+        7,
+        1300432,
+        1300432
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "truncamento",
+  "reason": "A resposta apresenta a distribuição por idade e os valores exibidos coincidem com os resultados disponíveis. Porém, a prévia do resultado da execução está truncada após a idade 64, então não é possível confirmar os valores de 65 a 129; por isso, não se pode atestar a fidelidade integral nem a equivalência completa dos resultados. O SQL agrupa as internações por idade e conta os registros corretamente; a ordenação crescente, diferente da referência decrescente, não altera a distribuição.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A idade em anos completos é respaldada pelo catálogo, e a consulta agrupa as AIHs por IDADE contando linhas, coerente com a unidade de análise. O resultado informa 130 grupos, compatível com as idades de 0 a 129. Embora a prévia não mostre todas as linhas intermediárias, isso não basta para caracterizar os valores omitidos como inventados."
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "GT170",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "complexidade",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        "Alta complexidade",
+        14664431,
+        14664431
+      ],
+      [
+        "Média complexidade",
+        197160052,
+        197160052
+      ],
+      [
+        null,
+        12,
+        12
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa as três categorias e seus totais corretos: 14.664.431 de alta complexidade, 197.160.052 de média complexidade e 12 sem classificação. “Sem informação” corresponde aos 12 registros sem classificação; no resultado da consulta, eles aparecem com rótulo nulo.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os três totais e os rótulos de alta e média complexidade correspondem à execução. Os 12 registros sem rótulo vêm do LEFT JOIN sem correspondência; o catálogo confirma que há 12 linhas com COMPLEX = 0, ausente da dimensão. «Sem informação» é uma forma sustentada de descrever essa ausência de classificação. A unidade AIH é compatível com a unidade de análise informada."
+  }
+}

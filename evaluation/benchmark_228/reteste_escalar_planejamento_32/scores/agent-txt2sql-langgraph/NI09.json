@@ -1,0 +1,47 @@
+{
+  "id": "NI09",
+  "system": "agent-txt2sql-langgraph",
+  "category": "Financeiro",
+  "difficulty": "fácil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "valor_medio_servicos_profissionais_reais"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1098.1235731450186
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1098.12,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa R$ 1.098,12 para o valor médio solicitado. A consulta retorna 1098,1235731450186, que arredondado a duas casas decimais corresponde a R$ 1.098,12.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O resultado da execução informa média de 1098,123573... reais, que arredondada a centavos corresponde a R$ 1.098,12. O filtro COMPLEX = '03' foi interpretado pela execução e retornou esse valor; escolher um filtro equivocado não torna a resposta infiel ao resultado obtido."
+  }
+}

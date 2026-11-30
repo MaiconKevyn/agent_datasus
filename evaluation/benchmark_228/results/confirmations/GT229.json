@@ -1,0 +1,109 @@
+{
+  "id": "GT229",
+  "original": {
+    "id": "GT229",
+    "difficulty": "hard",
+    "question": "Quais pares de estado de residencia e estado do hospital tiveram maior volume de internacoes interestaduais?",
+    "query": "WITH base AS (SELECT mr.\"SG_UF\" AS uf_residencia, mh.\"SG_UF\" AS uf_hospital FROM internacoes i LEFT JOIN municipios mr ON i.\"MUNIC_RES\" = mr.\"CO_MUNICIPIO_6D\" JOIN hospital h ON i.\"CNES\" = h.\"CNES\" JOIN municipios mh ON h.\"MUNIC_MOV\" = mh.\"CO_MUNICIPIO_6D\" WHERE regexp_full_match(mr.\"SG_UF\", '^[A-Z]{2}$') AND regexp_full_match(mh.\"SG_UF\", '^[A-Z]{2}$')) SELECT uf_residencia, uf_hospital, COUNT(*) AS total_internacoes FROM base WHERE uf_residencia <> uf_hospital GROUP BY uf_residencia, uf_hospital ORDER BY total_internacoes DESC LIMIT 10;",
+    "tables": [
+      "internacoes",
+      "municipios",
+      "hospital"
+    ],
+    "notes": "Tema: territorio. Metrica: top_flows. Denominador/escopo: internacoes interestaduais. Ranqueia pares UF residencia -> UF hospital quando diferentes.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... mr.\"SG_UF\" AS uf_residencia, mh.\"SG_UF\" AS uf_hospital FROM internacoes i LEFT JOIN municipios mr ON i.\"MUNIC_RES\" ...\n                                                                        ^",
+    "seconds": 0.0008725419756956398,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais os 10 pares de estado de residência e estado do hospital com maior volume de internações interestaduais?",
+    "sql": "SELECT mr.SG_UF AS uf_residencia, mh.SG_UF AS uf_hospital, COUNT(*) AS internacoes FROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nJOIN municipios mh ON mh.CO_MUNICIPIO_6D = CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END\nWHERE mr.SG_UF <> mh.SG_UF GROUP BY 1, 2 ORDER BY internacoes DESC LIMIT 10",
+    "category": "hospital",
+    "prior_reason": "hospital dá a UF do atendimento; top-N fixado. DF corrigido."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais são os 10 pares de UF de residência do paciente e UF do hospital com maior volume de internações interestaduais, considerando as altas de 2008 a 2025? O ano de 2025 está incompleto.",
+    "reason": "A consulta candidata preserva o construto: compara a UF de residência com a UF do hospital, exclui pares da mesma UF e trata códigos de regiões administrativas do DF como Brasília. Não é necessário substituir o SQL. Esclareci que o recorte temporal usa todo o período disponível e que 2025 está incompleto, para evitar interpretar seus totais como um ano completo."
+  },
+  "status": "Corrected",
+  "question": "Quais são os 10 pares de UF de residência do paciente e UF do hospital com maior volume de internações interestaduais, considerando as altas de 2008 a 2025? O ano de 2025 está incompleto.",
+  "sql": "SELECT mr.SG_UF AS uf_residencia, mh.SG_UF AS uf_hospital, COUNT(*) AS internacoes FROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nJOIN municipios mh ON mh.CO_MUNICIPIO_6D = CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END\nWHERE mr.SG_UF <> mh.SG_UF GROUP BY 1, 2 ORDER BY internacoes DESC LIMIT 10",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "uf_residencia",
+      "uf_hospital",
+      "internacoes"
+    ],
+    "rows": [
+      [
+        "GO",
+        "DF",
+        687190
+      ],
+      [
+        "MA",
+        "PI",
+        152276
+      ],
+      [
+        "MG",
+        "SP",
+        141547
+      ],
+      [
+        "BA",
+        "PE",
+        128697
+      ],
+      [
+        "PE",
+        "BA",
+        78724
+      ],
+      [
+        "SC",
+        "PR",
+        58944
+      ],
+      [
+        "BA",
+        "SE",
+        52131
+      ],
+      [
+        "PB",
+        "PE",
+        48319
+      ],
+      [
+        "PR",
+        "SC",
+        43608
+      ],
+      [
+        "MG",
+        "DF",
+        38936
+      ]
+    ],
+    "truncated": false,
+    "seconds": 2.4789227499859408
+  },
+  "difficulty": "hard",
+  "category": "hospital",
+  "resource_retry": {
+    "initial_error": "out of memory error: could not allocate block of size 256.0 kib (2.7 gib/2.7 gib used)\n\npossible solutions:\n* reducing the number of threads (set threads=x)\n* disabling insertion-order preservation (set preserve_insertion_order=false)\n* increasing the memory limit (set memory_limit='...gb')\n\nsee also https://duckdb.org/docs/stable/guides/performance/how_to_tune_workloads",
+    "successful": true
+  },
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta refinada preserva o sentido da original e especifica o top 10 e o período. A base cobre altas (DT_SAIDA) de 2008 a 2025; portanto, a ausência de filtro temporal explícito no SQL não amplia o período, e a pergunta avisa que 2025 está incompleto. A consulta compara corretamente a UF de residência (MUNIC_RES) com a UF do hospital (MUNIC_MOV), exclui pares intrastaduais e conta internações, que é a unidade disponível — não pessoas únicas. Os joins com hospital e municípios, incluindo a normalização dos códigos de regiões administrativas do DF para Brasília, são adequados para obter as UFs sem duplicar internações nem excluir esses casos."
+  }
+}

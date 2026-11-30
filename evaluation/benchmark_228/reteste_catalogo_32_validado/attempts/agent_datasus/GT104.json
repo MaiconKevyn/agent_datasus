@@ -1,0 +1,52 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 211.440.122.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Valor de serviços hospitalares por AIH (R$; VAL_SH) > 0"
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE i.VAL_SH > ?\nLIMIT 30001",
+  "params": [
+    0.0
+  ],
+  "rows": [
+    [
+      211440122
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.24396,
+  "executed": true,
+  "kind": "answered",
+  "latency": 37.63220266602002,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 6650,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 6647
+        },
+        "output_tokens": 162,
+        "output_tokens_details": {
+          "reasoning_tokens": 48
+        },
+        "total_tokens": 6812
+      }
+    }
+  ],
+  "wall_seconds": 38.84005179197993,
+  "system": "agent_datasus",
+  "id": "GT104",
+  "question": "Quantas internações tiveram cobrança de serviço hospitalar?"
+}

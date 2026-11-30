@@ -1,0 +1,53 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 21.272.224.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "UF de residência em MA / RS"
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = i.MUNIC_RES\nWHERE lower(strip_accents(mr.SG_UF)) IN (lower(strip_accents(?)), lower(strip_accents(?)))\nLIMIT 51",
+  "params": [
+    "MA",
+    "RS"
+  ],
+  "rows": [
+    [
+      21272224
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.32872,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.2117618750198744,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 3198,
+        "input_tokens_details": {
+          "cache_write_tokens": 40,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 40
+          },
+          "cached_tokens": 3155
+        },
+        "output_tokens": 180,
+        "output_tokens_details": {
+          "reasoning_tokens": 101
+        },
+        "total_tokens": 3378
+      }
+    }
+  ],
+  "wall_seconds": 4.476083957997616,
+  "system": "agent_datasus",
+  "id": "GT072",
+  "question": "Qual o total de internações de residentes no Maranhão e no Rio Grande do Sul, considerando o estado de residência do paciente?"
+}

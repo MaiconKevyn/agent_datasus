@@ -1,0 +1,83 @@
+{
+  "id": "GT186",
+  "system": "text-to-sql-chatbot",
+  "category": "hospital",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cnes",
+      "hospital",
+      "mortes"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "0000655",
+        "HOSPITAL DA RESTAURACAO",
+        59978
+      ],
+      [
+        "2077396",
+        "HOSPITAL DE BASE DE SAO JOSE DO RIO PRETO",
+        42062
+      ],
+      [
+        "6123740",
+        "INSTITUTO DO CANCER DO ESTADO DE SAO PAULO",
+        39888
+      ],
+      [
+        "2798662",
+        "HGNI HOSPITAL GERAL DE NOVA IGUACU",
+        38185
+      ],
+      [
+        "2237571",
+        "HOSPITAL NOSSA SENHORA DA CONCEICAO",
+        38183
+      ],
+      [
+        "2078015",
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        37063
+      ],
+      [
+        "0027014",
+        "SANTA CASA DE BELO HORIZONTE",
+        36918
+      ],
+      [
+        "2077477",
+        "HOSP STA MARCELINA SAO PAULO",
+        36647
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 10 hospitais e seus números de mortes na mesma ordem e com os mesmos valores do resultado: de 59.978 no Hospital da Restauração a 34.095 no Hospital Geral do Estado Dr. Osvaldo Brandão Vilela. A ressalva de que os registros são internações encerradas em óbito, não necessariamente pessoas únicas, é compatível com a contagem. O SQL retorna também CNES como coluna auxiliar, mas os hospitais e valores pedidos coincidem integralmente.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez hospitais, a ordem e as contagens correspondem ao resultado da consulta. Os nomes estão apresentados com acentos e algumas abreviações, sem alterar a identificação dos hospitais. O filtro MORTE = TRUE sustenta a descrição de internações com óbito, e o agrupamento por hospital sustenta a referência ao local do atendimento. A observação de que os registros não representam necessariamente pessoas únicas é compatível com a granularidade de uma linha por AIH."
+  }
+}

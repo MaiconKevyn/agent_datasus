@@ -1,0 +1,92 @@
+{
+  "id": "GT068",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "procedimento",
+      "codigo_proc",
+      "aihs_distintas",
+      "_base"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "PARTO NORMAL",
+        "0310010039",
+        17714531,
+        17714531
+      ],
+      [
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        "0303140151",
+        11962505,
+        11962505
+      ],
+      [
+        "PARTO CESARIANO",
+        "0411010034",
+        11426853,
+        11426854
+      ],
+      [
+        "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+        "0303010061",
+        4765150,
+        4765150
+      ],
+      [
+        "TRATAMENTO DE OUTRAS DOENCAS BACTERIANAS",
+        "0303010037",
+        4592711,
+        4592711
+      ],
+      [
+        "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+        "0415010012",
+        4393964,
+        4393964
+      ],
+      [
+        "TRATAMENTO DAS DOENCAS CRONICAS DAS VIAS AEREAS INFERIORES",
+        "0303140046",
+        4058453,
+        4058453
+      ],
+      [
+        "TRATAMENTO DE INSUFICIENCIA CARDIACA",
+        "0303060212",
+        4041532,
+        4041532
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta lista os 10 procedimentos e os respectivos totais de internações distintas, correspondendo aos valores esperados. Os códigos adicionais são compatíveis com os resultados da execução. O SQL calcula a contagem distinta por procedimento; a coluna auxiliar _base não afeta os valores solicitados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez nomes, códigos e números correspondem às linhas do resultado SQL. A contagem é de AIHs distintas por código de procedimento, conforme solicitado. Embora a execução some contagens distintas de partições, a evidência de replay confirma que os totais apresentados coincidem com os resultados para os itens listados; não há afirmação factual sem suporte."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "GT161",
+  "system": "agent_datasus",
+  "category": "hospital",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf_hosp",
+      "hospitais",
+      "_base"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "MA",
+        353,
+        7665968
+      ],
+      [
+        "RS",
+        371,
+        13463038
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "escopo",
+  "reason": "A resposta informa MA = 353 e RS = 371, valores que coincidem com os esperados, mas os apresenta como estabelecimentos distintos com AIH. A pergunta pede hospitais cadastrados segundo o município do estabelecimento; o SQL executado conta CNES distintos presentes nas internações, não todos os hospitais cadastrados. O contexto também identifica AIHs como unidade de análise. Portanto, a coincidência numérica não demonstra que o escopo solicitado foi calculado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores informados (MA: 353; RS: 371) correspondem às contagens de CNES distintos no resultado da execução. A consulta identifica a UF pelo município do estabelecimento hospitalar, conforme solicitado. «Estabelecimentos distintos com AIH» descreve o filtro efetivamente aplicado: hospitais com ao menos uma AIH na base."
+  }
+}

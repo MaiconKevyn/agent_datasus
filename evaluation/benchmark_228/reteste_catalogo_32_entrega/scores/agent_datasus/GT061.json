@@ -1,0 +1,83 @@
+{
+  "id": "GT061",
+  "system": "agent_datasus",
+  "category": "agregacao_simples",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "idade",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 130,
+    "rows": [
+      [
+        0,
+        8934410,
+        8934410
+      ],
+      [
+        1,
+        5373762,
+        5373762
+      ],
+      [
+        2,
+        2463297,
+        2463297
+      ],
+      [
+        3,
+        2028575,
+        2028575
+      ],
+      [
+        4,
+        1790000,
+        1790000
+      ],
+      [
+        5,
+        1608075,
+        1608075
+      ],
+      [
+        6,
+        1437955,
+        1437955
+      ],
+      [
+        7,
+        1300432,
+        1300432
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "truncamento",
+  "reason": "A resposta apresenta a distribuição para as 130 idades, e os valores exibidos até 64 coincidem com os resultados disponíveis. Porém, a execução foi truncada após a idade 64; portanto, não é possível confirmar pelos dados disponíveis os valores apresentados para as idades seguintes. O SQL agrupa por idade e conta as internações, atendendo semanticamente ao pedido, embora ordene por idade em vez de por total.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta retornou 130 grupos de idade, e o catálogo confirma que IDADE é expressa em anos completos, de 0 a 129. Os valores mostrados coincidem com as linhas disponíveis na execução; os valores intermediários ausentes da prévia não são motivo para acusar invenção, pois a tabela é apresentada por amostra."
+  }
+}

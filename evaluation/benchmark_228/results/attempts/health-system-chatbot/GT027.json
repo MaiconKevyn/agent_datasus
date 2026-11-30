@@ -1,0 +1,66 @@
+{
+  "state": "answered",
+  "answer": "Foram registradas 168.889 internações obstétricas com uso de UTI, considerando internações classificadas como ESPEC = 2 e MARCA_UTI maior que zero.",
+  "sql": "SELECT COUNT(*) AS internacoes_obstetricas_com_uti\nFROM internacao\nWHERE ESPEC = 2\n  AND MARCA_UTI > 0",
+  "rows": [
+    {
+      "internacoes_obstetricas_com_uti": 168889
+    }
+  ],
+  "columns": [
+    "internacoes_obstetricas_com_uti"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.1683574999915436,
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.206680540984962,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12625,
+        "completion_tokens": 256,
+        "total_tokens": 12881,
+        "prompt_tokens_details": {
+          "cached_tokens": 12622,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 35,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 473,
+        "completion_tokens": 43,
+        "total_tokens": 516,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 6.0031037089647725,
+  "system": "health-system-chatbot",
+  "id": "GT027",
+  "question": "Quantas internações obstétricas utilizaram UTI?"
+}

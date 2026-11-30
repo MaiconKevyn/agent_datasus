@@ -1,0 +1,99 @@
+{
+  "id": "GT174",
+  "original": {
+    "id": "GT174",
+    "difficulty": "medium",
+    "question": "Quais capitulos CID aparecem com maior volume de internacoes?",
+    "query": "SELECT c.\"DS_CAPITULO\" AS capitulo_cid, COUNT(*) AS total_internacoes FROM internacoes i JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" GROUP BY c.\"DS_CAPITULO\" ORDER BY total_internacoes DESC LIMIT 10;",
+    "tables": [
+      "internacoes",
+      "cid"
+    ],
+    "notes": "Tema: doencas especificas. Metrica: top_n. Denominador/escopo: internacoes por capitulo CID. Agrupa por cid.DS_CAPITULO para reduzir granularidade clinica.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...ITULO\" AS capitulo_cid, COUNT(*) AS total_internacoes FROM internacoes i JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" GROUP...\n                                                                      ^",
+    "seconds": 0.000726125028450042,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais capitulos CID aparecem com maior volume de internacoes?",
+    "sql": "SELECT COALESCE(c.DS_CAPITULO, cm.DS_CAPITULO) AS capitulo_cid, COUNT(*) AS total_internacoes\nFROM internacao i LEFT JOIN cid c ON i.DIAG_PRINC = c.CID LEFT JOIN cid_manuais cm ON i.DIAG_PRINC = cm.CID\nGROUP BY 1 ORDER BY 2 DESC",
+    "category": "join_dimensao",
+    "prior_reason": "Códigos só em cid_manuais caíam num capítulo NULL; gold completa o capítulo por cid_manuais e aceita a versão antiga e o INNER JOIN."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais capítulos CID aparecem com maior volume de internações?",
+    "sql": "SELECT COALESCE(c.DS_CAPITULO, cm.DS_CAPITULO) AS capitulo_cid, COUNT(*) AS total_internacoes\nFROM internacao i\nLEFT JOIN cid c ON i.DIAG_PRINC = c.CID\nLEFT JOIN cid_manuais cm ON i.DIAG_PRINC = cm.CID\nGROUP BY 1\nORDER BY 2 DESC\nLIMIT 10;",
+    "reason": "A consulta candidata inclui os códigos complementares de cid_manuais, evitando perder capítulos de diagnósticos principais ausentes de cid. Porém, omite o limite de 10 presente na consulta original; ele foi restaurado para preservar a intenção. A contagem corresponde a internações, pois cada linha de internacao representa uma AIH.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Quais capítulos CID aparecem com maior volume de internações?",
+      "reason": "A consulta conta AIHs por capítulo do diagnóstico principal, agrupando pela descrição do capítulo e ordenando pelo maior volume. O LEFT JOIN preserva internações cujos códigos não estejam na dimensão principal, e o COALESCE usa a dimensão complementar para os códigos CID manuais. O limite de 10 corresponde à solicitação de listar os capítulos com maior volume."
+    }
+  },
+  "status": "Corrected",
+  "question": "Quais capítulos CID aparecem com maior volume de internações?",
+  "sql": "SELECT COALESCE(c.DS_CAPITULO, cm.DS_CAPITULO) AS capitulo_cid, COUNT(*) AS total_internacoes\nFROM internacao i\nLEFT JOIN cid c ON i.DIAG_PRINC = c.CID\nLEFT JOIN cid_manuais cm ON i.DIAG_PRINC = cm.CID\nGROUP BY 1\nORDER BY 2 DESC\nLIMIT 10;",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "capitulo_cid",
+      "total_internacoes"
+    ],
+    "rows": [
+      [
+        "XV. Gravidez, parto e puerpério",
+        41827920
+      ],
+      [
+        "X. Doenças do aparelho respiratório",
+        22409110
+      ],
+      [
+        "XIX. Lesões, envenenamento e outras consequências de causas externas",
+        20987126
+      ],
+      [
+        "IX. Doenças do aparelho circulatório",
+        20838983
+      ],
+      [
+        "XI. Doenças do aparelho digestivo",
+        20304448
+      ],
+      [
+        "I. Algumas doenças infecciosas e parasitárias",
+        16650558
+      ],
+      [
+        "XIV. Doenças do aparelho geniturinário",
+        14818424
+      ],
+      [
+        "II. Neoplasias [tumores]",
+        14187103
+      ],
+      [
+        "XVI. Algumas afecções originadas no período perinatal",
+        4904104
+      ],
+      [
+        "XXI. Fatores que influenciam o estado de saúde",
+        4872336
+      ]
+    ],
+    "truncated": false,
+    "seconds": 2.2135954160476103
+  },
+  "difficulty": "medium",
+  "category": "join_dimensao",
+  "confirmation": {
+    "ok": true,
+    "reason": "O SQL é semanticamente adequado se «capítulos CID» for interpretado como capítulo do diagnóstico principal (DIAG_PRINC), uma interpretação razoável para classificar cada internação uma única vez. Conta linhas de internacao, cujo grão é uma AIH única, e usa LEFT JOIN às dimensões CID e CID manuais, sem filtros ou joins que reduzam a cobertura ou multipliquem internações. O resultado abrange 2008–2025; como o fim de 2025 está incompleto, isso deve ser considerado ao interpretar o total agregado."
+  }
+}

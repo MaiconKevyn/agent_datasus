@@ -1,0 +1,159 @@
+{
+  "acumulado": {
+    "pergunta": "Liste os anos de alta em ordem decrescente de quantidade de AIHs, mantendo só os anos cujo percentual acumulado chega a no máximo 60%. Mostre ano, número de AIHs e percentual acumulado.",
+    "referencia": "with a as (select year(DT_SAIDA) y,count(*) n from internacao group by 1), b as (select *,100.0*sum(n) over(order by n desc,y rows unbounded preceding)/sum(n) over() pct from a) select * from b where pct<=60 order by n desc,y",
+    "esperado": [
+      [
+        2024,
+        14029795,
+        6.62331096316316
+      ],
+      [
+        2025,
+        13870697,
+        13.17151352113456
+      ],
+      [
+        2023,
+        13229171,
+        19.416858753752724
+      ],
+      [
+        2022,
+        12364501,
+        25.25400284797091
+      ],
+      [
+        2019,
+        12182081,
+        31.005028478882956
+      ],
+      [
+        2018,
+        11852602,
+        36.60051071997127
+      ],
+      [
+        2021,
+        11559113,
+        42.05744005196377
+      ],
+      [
+        2017,
+        11518524,
+        47.495207766221746
+      ],
+      [
+        2014,
+        11351797,
+        52.854265508811906
+      ],
+      [
+        2010,
+        11344346,
+        58.20980571675622
+      ]
+    ],
+    "obtido": [],
+    "resposta": "Ano de entrada\tInternações (AIHs)\tParticipação acumulada (%)\n2024\t14.035.832\t6,63\n2025\t13.733.489\t13,11\n2023\t13.231.522\t19,36\n2022\t12.363.890\t25,19\n2019\t12.185.437\t30,95\n2018\t11.857.648\t36,54\n2021\t11.566.528\t42,00\n2017\t11.522.847\t47,44\n2014\t11.353.704\t52,80\n2010\t11.348.269\t58,16",
+    "confere": false
+  },
+  "municipal": {
+    "pergunta": "Apresente a taxa de internações iniciadas em 2018 por 10 mil habitantes em cada quartil da quantidade de leitos SUS municipal de 2018, pela residência. Inclua quantidade de municípios, internações e população.",
+    "referencia": "with m as (select CO_MUNICIPIO_6D cod, QT_POPULACAO pop,ntile(4) over(order by QT_LEITOS_SUS,CO_MUNICIPIO_6D) q from socioeconomico where NU_ANO=2018 and QT_POPULACAO>0 and QT_LEITOS_SUS is not null), a as (select MUNIC_RES cod,count(*) n from internacao where year(DT_INTER)=2018 group by 1) select q,count(*),sum(coalesce(n,0)),sum(pop),10000.0*sum(coalesce(n,0))/sum(pop) from m left join a using(cod) group by 1 order by 1",
+    "esperado": [
+      [
+        1,
+        863,
+        612812,
+        10669759,
+        574.3447438690977
+      ],
+      [
+        2,
+        863,
+        896577,
+        14126147,
+        634.693239423319
+      ],
+      [
+        3,
+        863,
+        1578079,
+        24870936,
+        634.5072819133144
+      ],
+      [
+        4,
+        863,
+        7936453,
+        143562860,
+        552.8207643676087
+      ]
+    ],
+    "obtido": [
+      [
+        1,
+        863,
+        612812,
+        10669759,
+        574.3447438690977
+      ],
+      [
+        2,
+        863,
+        896577,
+        14126147,
+        634.693239423319
+      ],
+      [
+        3,
+        863,
+        1578079,
+        24870936,
+        634.5072819133144
+      ],
+      [
+        4,
+        863,
+        7936453,
+        143562860,
+        552.8207643676087
+      ]
+    ],
+    "resposta": "Quantil de Leitos SUS\tMunicípios\tInternações (AIHs)\tHabitantes\tInternações (AIHs) por 10000 habitantes\n1\t863\t612.812\t10.669.759\t574,34\n2\t863\t896.577\t14.126.147\t634,69\n3\t863\t1.578.079\t24.870.936\t634,51\n4\t863\t7.936.453\t143.562.860\t552,82",
+    "confere": true
+  },
+  "campos": {
+    "pergunta": "Em quantas AIHs o valor de serviços profissionais foi diferente do valor de serviços hospitalares?",
+    "referencia": "select count(*) from internacao where VAL_SP <> VAL_SH",
+    "esperado": [
+      [
+        211501821
+      ]
+    ],
+    "obtido": [
+      [
+        211501821
+      ]
+    ],
+    "resposta": "Internações (AIHs): 211.501.821.",
+    "confere": true
+  },
+  "percentil": {
+    "pergunta": "Entre as AIHs com entrada em 2018, quantas tiveram dias de permanência estritamente abaixo do percentil 75 dos dias de permanência das AIHs desse mesmo ano?",
+    "referencia": "with a as (select DIAS_PERM d from internacao where year(DT_INTER)=2018) select count(*) from a where d<(select quantile_cont(d,.75) from a)",
+    "esperado": [
+      [
+        8431645
+      ]
+    ],
+    "obtido": [
+      [
+        8431645
+      ]
+    ],
+    "resposta": "Internações (AIHs): 8.431.645.",
+    "confere": true
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "id": "GT230",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "especialidade",
+      "obito_registrado",
+      "custo_dia_calendario",
+      "aihs",
+      "_base",
+      "_validos_custo_dia_calendario"
+    ],
+    "row_count": 32,
+    "rows": [
+      [
+        "Cirúrgico",
+        false,
+        493.7853341187999,
+        66544303,
+        66544303,
+        66544303
+      ],
+      [
+        "Cirúrgico",
+        true,
+        1330.0213469615671,
+        1409582,
+        1409582,
+        1409582
+      ],
+      [
+        "Clínico",
+        false,
+        151.4180659734753,
+        69401186,
+        69401186,
+        69401186
+      ],
+      [
+        "Clínico",
+        true,
+        487.23707289910624,
+        7241505,
+        7241505,
+        7241505
+      ],
+      [
+        "Crônicos",
+        false,
+        189.94513739848094,
+        308622,
+        308622,
+        308622
+      ],
+      [
+        "Crônicos",
+        true,
+        85.20706652842546,
+        95580,
+        95580,
+        95580
+      ],
+      [
+        "Leito dia / AIDS",
+        false,
+        12.768112377974546,
+        125769,
+        125769,
+        125769
+      ],
+      [
+        "Leito dia / AIDS",
+        true,
+        58.06442932992798,
+        73,
+        73,
+        73
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 32 grupos por especialidade e desfecho, com custo médio diário e quantidade de internações. Valores e contagens correspondem aos resultados esperados; a ordenação e pequenas diferenças de rótulo não alteram o conteúdo. O SQL executado também retorna esses mesmos grupos e valores, usando rótulos textuais e indicador booleano para o desfecho.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os rótulos das especialidades seguem a classificação de internacao.ESPEC indicada no catálogo; os valores, arredondados a centavos, e as quantidades correspondem às linhas fornecidas pela execução SQL. O cálculo usa VAL_TOT dividido pelo número de dias-calendário entre entrada e saída, incluindo ambos os dias, e agrupa por indicador de óbito. O catálogo respalda os rótulos de moeda e a unidade de análise; não há afirmação factual sem sustentação."
+  }
+}

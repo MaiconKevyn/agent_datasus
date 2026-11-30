@@ -1,0 +1,49 @@
+{
+  "id": "GT159",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        0,
+        0
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 0,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta informa 0 internações com valor total nulo, conforme o resultado esperado. Porém, o SQL aplicado filtra por `(VAL_TOT IS NOT NULL) IS NULL`, condição incorreta que não calcula a contagem de valores nulos; o resultado 0 é apenas uma coincidência numérica.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": false,
+    "reason": "A consulta não conta valores totais nulos: `(i.VAL_TOT IS NOT NULL) IS NULL` é sempre falso, pois a expressão interna retorna um booleano não nulo. Portanto, o resultado 0 descreve apenas essa condição, não a quantidade de AIHs com `VAL_TOT` nulo. O catálogo não informa a nulidade dessa coluna, então o número apresentado como resposta à pergunta não está sustentado pelos dados disponíveis."
+  }
+}

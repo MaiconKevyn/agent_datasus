@@ -1,0 +1,50 @@
+{
+  "id": "GT157",
+  "original": {
+    "id": "GT157",
+    "difficulty": "easy",
+    "question": "Quantas internacoes foram de criancas de 1 a 4 anos?",
+    "query": "SELECT COUNT(*) AS internacoes_1_a_4_anos FROM internacoes WHERE \"IDADE\" BETWEEN 1 AND 4;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Tema: perfil demografico. Metrica: count. Denominador/escopo: internacoes com IDADE 1-4. Conta internacoes entre 1 e 4 anos.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT COUNT(*) AS internacoes_1_a_4_anos FROM internacoes WHERE \"IDADE\" BETWEEN 1 AND 4;\n                                                       ^",
+    "seconds": 0.002793791994918138,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantas internacoes foram de criancas de 1 a 4 anos?",
+    "sql": "SELECT COUNT(*) AS internacoes_1_a_4_anos FROM internacao WHERE \"IDADE\" BETWEEN 1 AND 4",
+    "category": "filtro",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Quantas internações foram de crianças de 1 a 4 anos?",
+    "reason": "A consulta conta linhas de internacao, cada uma correspondente a uma AIH, e filtra IDADE entre 1 e 4 anos. O catálogo confirma que IDADE está expressa em anos completos; o nome correto da tabela no SIHRD9 é internacao."
+  },
+  "status": "Corrected",
+  "question": "Quantas internações foram de crianças de 1 a 4 anos?",
+  "sql": "SELECT COUNT(*) AS internacoes_1_a_4_anos FROM internacao WHERE \"IDADE\" BETWEEN 1 AND 4",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "internacoes_1_a_4_anos"
+    ],
+    "rows": [
+      [
+        11655634
+      ]
+    ],
+    "truncated": false,
+    "seconds": 1.4801598750054836
+  },
+  "difficulty": "easy",
+  "category": "filtro"
+}

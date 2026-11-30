@@ -1,0 +1,47 @@
+{
+  "id": "NI16",
+  "system": "agent-txt2sql-langgraph",
+  "category": "Território",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "percentual_atendidas_em_hospitais_do_df"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        3.4598824934758383
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": {
+    "expected": 12.14,
+    "literal_found": false
+  },
+  "label": "Incorrect",
+  "complete": true,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta fornece um percentual para o ano, a população e o destino solicitados, mas o valor está errado: informa 3,46%, correspondente à execução do SQL apresentado, enquanto o resultado esperado é 12,14%. O SQL usa a UF obtida por junção com a tabela de municípios para identificar hospitais no DF; esse filtro não reproduz o critério de localização de referência (munic_mov entre 530000 e 539999).",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": true,
+    "reason": "O percentual de 3,46% corresponde ao resultado da consulta, mas a consulta identifica o DF apenas quando `hospital.MUNIC_MOV` encontra correspondência em `municipios`. Segundo o catálogo, códigos de regiões administrativas do DF usados por hospitais não existem nessa dimensão; sem completar esses códigos como DF, a consulta deixa parte dos atendimentos no DF fora do numerador. Portanto, o valor não sustenta a afirmação sobre todas as regiões administrativas, como solicitado."
+  }
+}

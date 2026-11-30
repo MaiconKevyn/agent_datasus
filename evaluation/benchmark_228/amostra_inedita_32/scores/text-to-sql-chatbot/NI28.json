@@ -1,0 +1,54 @@
+{
+  "id": "NI28",
+  "system": "text-to-sql-chatbot",
+  "category": "Procedimento",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_procedimento",
+      "quantidade_linhas"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        "0310010039",
+        17180
+      ],
+      [
+        "0411010034",
+        5705
+      ],
+      [
+        "0411020013",
+        3321
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta informa os três códigos e suas quantidades corretamente: 0310010039 — 17.180; 0411010034 — 5.705; 0411020013 — 3.321. O recorte e a contagem correspondem ao pedido, e o SQL calcula os registros para hospitais de Sergipe com alta em 2015, ordenando por quantidade decrescente e código crescente. Não há resultados divergentes a justificar equivalência de representação.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os três códigos e as quantidades reproduzem as linhas retornadas pela execução. O recorte por local de atendimento em Sergipe e por alta em 2015 corresponde aos filtros e junções da consulta. A observação de que a contagem inclui linhas repetidas é compatível com COUNT(*) sobre internacao_procedimento."
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "id": "GT183",
+  "system": "agent_datasus",
+  "category": "temporal",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano_entrada",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 18,
+    "rows": [
+      [
+        2008,
+        472825,
+        472825
+      ],
+      [
+        2009,
+        513958,
+        513958
+      ],
+      [
+        2010,
+        554192,
+        554192
+      ],
+      [
+        2011,
+        587204,
+        587204
+      ],
+      [
+        2012,
+        615975,
+        615975
+      ],
+      [
+        2013,
+        645117,
+        645117
+      ],
+      [
+        2014,
+        681680,
+        681680
+      ],
+      [
+        2015,
+        702906,
+        702906
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 18 anos disponíveis e as respectivas contagens de internações com uso de UTI, agrupadas pelo ano de entrada. Os valores correspondem aos resultados esperados; «AIHs» é compatível com a unidade de análise indicada. O SQL calcula a contagem por ano e sua saída coincide integralmente com a referência nas colunas solicitadas, desconsiderada a coluna auxiliar duplicada.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Todos os anos e números apresentados correspondem exatamente às linhas de native_rows. O SQL filtra MARCA_UTI > 0, que o catálogo define como uso de UTI, conta AIHs e agrupa pelo ano de DT_INTER, conforme o pedido por ano de admissão. A base cobre 2008–2025, e o catálogo confirma que há uma linha por AIH."
+  }
+}

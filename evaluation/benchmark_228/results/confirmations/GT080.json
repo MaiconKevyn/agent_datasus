@@ -1,0 +1,55 @@
+{
+  "id": "GT080",
+  "original": {
+    "id": "GT080",
+    "difficulty": "medium",
+    "question": "Quantas mortes foram registradas no estado do RS?",
+    "query": "SELECT COUNT(*) AS total_mortes FROM internacoes i JOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\" WHERE i.\"MORTE\" = true AND mu.\"SG_UF\" = 'RS';",
+    "tables": [
+      "internacoes",
+      "municipios"
+    ],
+    "notes": "CRITICAL: deaths are stored in internacoes.MORTE. State filter must use municipios.SG_UF via internacoes.MUNIC_RES. Single-state question returns one total, not GROUP BY.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT COUNT(*) AS total_mortes FROM internacoes i JOIN municipios mu ON i.\"MUNIC_RES\" = mu....\n                                             ^",
+    "seconds": 0.000596500001847744,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantas mortes foram registradas no estado do RS?",
+    "sql": "SELECT COUNT(*) AS total_mortes FROM internacao i JOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\" WHERE i.\"MORTE\" = true AND mu.\"SG_UF\" = 'RS'",
+    "category": "join_dimensao",
+    "prior_reason": "'No estado do RS' aceita residência ou local do atendimento."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quantos óbitos em internações de pacientes residentes no estado do RS foram registrados?",
+    "reason": "A consulta filtra o estado pelo município de residência do paciente (MUNIC_RES), não pelo local do hospital. A pergunta foi esclarecida para explicitar essa convenção e que a contagem é de óbitos registrados em internações. O SQL candidato corresponde a essa intenção; como cada linha representa uma AIH, a contagem é de internações com óbito, não necessariamente de pacientes únicos."
+  },
+  "status": "Corrected",
+  "question": "Quantos óbitos em internações de pacientes residentes no estado do RS foram registrados?",
+  "sql": "SELECT COUNT(*) AS total_mortes FROM internacao i JOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\" WHERE i.\"MORTE\" = true AND mu.\"SG_UF\" = 'RS'",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "total_mortes"
+    ],
+    "rows": [
+      [
+        700133
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.5055818749824539
+  },
+  "difficulty": "medium",
+  "category": "join_dimensao",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta final especifica pacientes residentes no RS, então MUNIC_RES e o filtro mu.SG_UF = 'RS' são adequados; essa é uma interpretação razoável de “no estado” na pergunta original. MORTE = true conta óbitos durante a internação. Como cada linha de internacao é uma AIH, o resultado conta internações com óbito, não pessoas únicas. A junção com municipios não duplica registros; o INNER JOIN pode excluir códigos sem correspondência, mas a perda documentada é de regiões administrativas do DF, não do RS. O total abrange os registros disponíveis de 2008 a 2025; os últimos meses de 2025 estão incompletos, portanto não representa um período anual completo."
+  }
+}

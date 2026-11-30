@@ -1,0 +1,127 @@
+[
+  {
+    "state": "respondido",
+    "answer": "Saídas hospitalares registradas (AIHs com data de saída): 3.060.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "altas"
+      ],
+      "rotulos": [
+        "Saídas hospitalares registradas (AIHs com data de saída)"
+      ],
+      "linhas": [
+        [
+          3060
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(i.DT_SAIDA) AS altas, count(*) AS _base\nFROM internacao i\nLEFT JOIN hospital h ON h.CNES = i.CNES\nLEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END\nWHERE lower(strip_accents(mh.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(mh.SG_UF)) = lower(strip_accents(?)) AND (i.DT_SAIDA BETWEEN ? AND ?)\nLIMIT 30001",
+      "parametros": [
+        "Maringá",
+        "PR",
+        "2016-05-01",
+        "2016-05-31"
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (saida): 2008–2025.",
+      "Município do hospital = Maringá",
+      "UF do hospital = PR",
+      "Mês de saída (AAAA-MM) = 2016-05"
+    ],
+    "history_used": false,
+    "question": "Nos hospitais de Maringá (PR), quantas internações tiveram saída em maio de 2016, independentemente de onde morava o paciente?",
+    "seconds": 4.546645333990455
+  },
+  {
+    "state": "respondido",
+    "answer": "Sexo: Masculino — Saídas hospitalares registradas (AIHs com data de saída): 1.402.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "sexo",
+        "altas"
+      ],
+      "rotulos": [
+        "Sexo",
+        "Saídas hospitalares registradas (AIHs com data de saída)"
+      ],
+      "linhas": [
+        [
+          "Masculino",
+          1402
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT sx.DESCRICAO AS sexo, count(i.DT_SAIDA) AS altas, count(*) AS _base\nFROM internacao i\nLEFT JOIN hospital h ON h.CNES = i.CNES\nLEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END\nLEFT JOIN sexo sx ON sx.SEXO = i.SEXO\nWHERE lower(strip_accents(mh.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(mh.SG_UF)) = lower(strip_accents(?)) AND (i.DT_SAIDA BETWEEN ? AND ?) AND lower(strip_accents(sx.DESCRICAO)) = lower(strip_accents(?))\nGROUP BY 1\nORDER BY sexo ASC NULLS LAST\nLIMIT 30001",
+      "parametros": [
+        "Maringá",
+        "PR",
+        "2016-05-01",
+        "2016-05-31",
+        "Masculino"
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (saida): 2008–2025.",
+      "Município do hospital = Maringá",
+      "UF do hospital = PR",
+      "Mês de saída (AAAA-MM) = 2016-05",
+      "Sexo = Masculino"
+    ],
+    "history_used": true,
+    "question": "Dentre essas saídas, quantas eram de pacientes do sexo masculino?",
+    "seconds": 2.661599540966563
+  },
+  {
+    "state": "fora",
+    "answer": "O extrato não contém horários de chamada da ambulância nem de chegada ao hospital, então não é possível calcular esse intervalo médio.",
+    "choices": [],
+    "result": null,
+    "context": [],
+    "history_used": true,
+    "question": "Desses pacientes, qual foi o tempo médio em minutos entre a chamada da ambulância e sua chegada ao hospital?",
+    "seconds": 2.2923542499775067
+  },
+  {
+    "state": "respondido",
+    "answer": "AIHs com óbito: 67.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "obitos"
+      ],
+      "rotulos": [
+        "AIHs com óbito"
+      ],
+      "linhas": [
+        [
+          67
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT CASE WHEN count(i.MORTE) > 0 THEN count(*) FILTER (WHERE i.MORTE) END AS obitos, count(*) AS _base, count(i.MORTE) AS _validos_obitos\nFROM internacao i\nLEFT JOIN hospital h ON h.CNES = i.CNES\nLEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END\nLEFT JOIN sexo sx ON sx.SEXO = i.SEXO\nWHERE lower(strip_accents(mh.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(mh.SG_UF)) = lower(strip_accents(?)) AND (i.DT_SAIDA BETWEEN ? AND ?) AND lower(strip_accents(sx.DESCRICAO)) = lower(strip_accents(?))\nLIMIT 30001",
+      "parametros": [
+        "Maringá",
+        "PR",
+        "2016-05-01",
+        "2016-05-31",
+        "Masculino"
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (saida): 2008–2025.",
+      "Município do hospital = Maringá",
+      "UF do hospital = PR",
+      "Mês de saída (AAAA-MM) = 2016-05",
+      "Sexo = Masculino"
+    ],
+    "history_used": true,
+    "question": "Voltando aos homens daquele levantamento, quantas dessas internações terminaram em óbito hospitalar?",
+    "seconds": 2.9542980840196833
+  }
+]

@@ -1,0 +1,58 @@
+{
+  "state": "respondido",
+  "answer": "UF do estabelecimento: MA — Total no cadastro de estabelecimentos hospitalares: 353.\nUF do estabelecimento: RS — Total no cadastro de estabelecimentos hospitalares: 371.",
+  "context": [
+    "Unidade de análise: registros do cadastro de estabelecimentos hospitalares.",
+    "UF do estabelecimento em MA / RS"
+  ],
+  "sql": "SELECT mc.SG_UF AS uf, count(*) AS cadastrados, count(*) AS _base\nFROM hospital d\nLEFT JOIN municipios mc ON mc.CO_MUNICIPIO_6D = d.MUNIC_MOV\nWHERE lower(strip_accents(mc.SG_UF)) IN (lower(strip_accents(?)), lower(strip_accents(?)))\nGROUP BY 1\nORDER BY uf ASC NULLS LAST\nLIMIT 30001",
+  "params": [
+    "MA",
+    "RS"
+  ],
+  "rows": [
+    [
+      "MA",
+      353
+    ],
+    [
+      "RS",
+      371
+    ]
+  ],
+  "columns": [
+    "uf",
+    "cadastrados"
+  ],
+  "sql_seconds": 0.00234,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.016611625032965,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5643,
+        "input_tokens_details": {
+          "cache_write_tokens": 43,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 43
+          },
+          "cached_tokens": 5597
+        },
+        "output_tokens": 113,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 5756
+      }
+    }
+  ],
+  "wall_seconds": 3.3727192920050584,
+  "system": "agent_datasus",
+  "id": "GT161",
+  "question": "Quantos hospitais cadastrados estão localizados no Maranhão (MA) e no Rio Grande do Sul (RS), segundo o município do estabelecimento?"
+}

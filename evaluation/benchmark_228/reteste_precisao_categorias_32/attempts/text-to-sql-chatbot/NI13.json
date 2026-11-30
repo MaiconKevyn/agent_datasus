@@ -1,0 +1,46 @@
+{
+  "state": "answered",
+  "answer": "Internações iniciadas em 2011 de residentes de Manaus (AM): 106.205. “Começaram em 2011” foi interpretado como a data de entrada, DT_INTER, e não a data de alta. “Residentes de Manaus” foi interpretado pela geografia de residência do paciente (MUNIC_RES), independentemente do local de atendimento.",
+  "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao i\nJOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D\nWHERE m.CO_MUNICIPIO_6D = 130260\n  AND m.SG_UF = 'AM'\n  AND year(i.DT_INTER) = 2011",
+  "rows": [
+    [
+      106205
+    ]
+  ],
+  "columns": [
+    "internacoes"
+  ],
+  "sql_seconds": 0.13807262491900474,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.483795625041239,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 13037,
+        "completion_tokens": 408,
+        "total_tokens": 13445,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 13034,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 96,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 5.164097417029552,
+  "system": "text-to-sql-chatbot",
+  "id": "NI13",
+  "question": "Quantas internações de residentes de Manaus (AM) começaram em 2011, independentemente do local de atendimento?"
+}

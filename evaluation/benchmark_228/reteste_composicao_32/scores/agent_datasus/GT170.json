@@ -1,0 +1,58 @@
+{
+  "id": "GT170",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "complexidade",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        "Alta complexidade",
+        14664431,
+        14664431
+      ],
+      [
+        "Média complexidade",
+        197160052,
+        197160052
+      ],
+      [
+        null,
+        12,
+        12
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa as três quantidades: 14.664.431 para alta complexidade, 197.160.052 para média complexidade e 12 sem classificação. “Sem informação” identifica adequadamente os registros sem classificação; os valores coincidem com os resultados esperados. O SQL também conta as internações por complexidade e mantém um grupo para descrições nulas, correspondente aos registros sem classificação.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As três quantidades correspondem ao resultado da execução: 14.664.431 para alta complexidade, 197.160.052 para média e 12 registros sem rótulo na dimensão. A unidade AIHs está indicada no contexto e é compatível com a tabela de internações. «Sem informação» é uma forma de rotular os 12 valores sem correspondência, sustentada pelo catálogo, que informa que o fato tem 12 registros com COMPLEX = 0, ausente da dimensão."
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "id": "GT180",
+  "system": "agent_datasus",
+  "category": "temporal",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "mes_entrada",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 12,
+    "rows": [
+      [
+        "2023-01",
+        1059726,
+        1059726
+      ],
+      [
+        "2023-02",
+        978941,
+        978941
+      ],
+      [
+        "2023-03",
+        1172498,
+        1172498
+      ],
+      [
+        "2023-04",
+        1082939,
+        1082939
+      ],
+      [
+        "2023-05",
+        1185252,
+        1185252
+      ],
+      [
+        "2023-06",
+        1117054,
+        1117054
+      ],
+      [
+        "2023-07",
+        1120308,
+        1120308
+      ],
+      [
+        "2023-08",
+        1167290,
+        1167290
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "truncamento",
+  "reason": "A resposta informa corretamente os totais de janeiro a maio de 2023, mas não apresenta os valores de junho a dezembro, solicitados para todos os meses. O resultado da execução contém os 12 meses; os meses foram representados como AAAA-MM, em vez de números, sem alterar as entidades ou os totais.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os cinco meses e respectivos totais informados coincidem com as linhas da execução. A afirmação de que os demais grupos estão nos detalhes da consulta é compatível com a execução, que contém os 12 meses; a resposta apenas não os reproduz."
+  }
+}

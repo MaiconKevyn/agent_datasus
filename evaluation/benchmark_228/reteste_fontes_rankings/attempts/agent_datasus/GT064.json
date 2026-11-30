@@ -1,0 +1,52 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 51.891.023.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Idade registrada em anos completos no SIHRD9 ≥ 61"
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE i.IDADE >= ?\nLIMIT 30001",
+  "params": [
+    61
+  ],
+  "rows": [
+    [
+      51891023
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.23308,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.813575167034287,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5627,
+        "input_tokens_details": {
+          "cache_write_tokens": 27,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 27
+          },
+          "cached_tokens": 5597
+        },
+        "output_tokens": 146,
+        "output_tokens_details": {
+          "reasoning_tokens": 38
+        },
+        "total_tokens": 5773
+      }
+    }
+  ],
+  "wall_seconds": 4.4265112920547836,
+  "system": "agent_datasus",
+  "id": "GT064",
+  "question": "Quantas internações com idade acima de 60 anos?"
+}

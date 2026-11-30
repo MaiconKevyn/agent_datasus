@@ -1,0 +1,89 @@
+{
+  "id": "GT185",
+  "original": {
+    "id": "GT185",
+    "difficulty": "medium",
+    "question": "Quais sao os 10 hospitais com maior volume de internacoes em UTI?",
+    "query": "SELECT i.\"CNES\", COALESCE(h.\"NO_HOSPITAL\", 'Sem nome cadastrado') AS hospital, COUNT(*) AS internacoes_uti FROM internacoes i JOIN hospital h ON i.\"CNES\" = h.\"CNES\" WHERE i.\"MARCA_UTI\" <> 0 GROUP BY i.\"CNES\", h.\"NO_HOSPITAL\" ORDER BY internacoes_uti DESC LIMIT 10;",
+    "tables": [
+      "internacoes",
+      "hospital"
+    ],
+    "notes": "Tema: UTI. Metrica: top_n. Denominador/escopo: internacoes UTI por hospital. Ranqueia hospitais pelo volume de internacoes com MARCA_UTI diferente de zero.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... cadastrado') AS hospital, COUNT(*) AS internacoes_uti FROM internacoes i JOIN hospital h ON i.\"CNES\" = h.\"CNES\" WHERE...\n                                                                       ^",
+    "seconds": 0.0006243750103749335,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais sao os 10 hospitais com maior volume de internacoes em UTI?",
+    "sql": "SELECT h.NO_HOSPITAL AS hospital, COUNT(*) AS internacoes_uti FROM internacao i JOIN hospital h ON i.CNES = h.CNES\nWHERE i.MARCA_UTI > 0 GROUP BY h.CNES, 1 ORDER BY internacoes_uti DESC LIMIT 10",
+    "category": "hospital",
+    "prior_reason": "hospital tem dados. UTI = MARCA_UTI > 0 (indicador); VAL_UTI > 0 aceito."
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Quais são os 10 hospitais com maior volume de internações em UTI?",
+    "reason": "A consulta conta internações (uma linha por AIH) com MARCA_UTI > 0, que identifica uso de UTI, e agrupa por CNES para distinguir hospitais mesmo quando têm nomes iguais. Não há multiplicação nem exclusão causada pela junção, pois CNES tem cobertura total entre as tabelas. A SQL candidata atende à intenção original."
+  },
+  "status": "Corrected",
+  "question": "Quais são os 10 hospitais com maior volume de internações em UTI?",
+  "sql": "SELECT h.NO_HOSPITAL AS hospital, COUNT(*) AS internacoes_uti FROM internacao i JOIN hospital h ON i.CNES = h.CNES\nWHERE i.MARCA_UTI > 0 GROUP BY h.CNES, 1 ORDER BY internacoes_uti DESC LIMIT 10",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "hospital",
+      "internacoes_uti"
+    ],
+    "rows": [
+      [
+        "HOSPITAL DO ROCIO",
+        150919
+      ],
+      [
+        "SANTA CASA DE BELO HORIZONTE",
+        148080
+      ],
+      [
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        140982
+      ],
+      [
+        "HOSPITAL DE BASE DE SAO JOSE DO RIO PRETO",
+        110335
+      ],
+      [
+        "HOSPITAL ANGELINA CARON",
+        110198
+      ],
+      [
+        "IMIP",
+        90156
+      ],
+      [
+        "HC DA FMUSP INSTITUTO DO CORACAO INCOR SAO PAULO",
+        83320
+      ],
+      [
+        "HOSPITAL DAS CLINICAS FAEPA RIBEIRAO PRETO",
+        81403
+      ],
+      [
+        "HOSPITAL BP",
+        79462
+      ],
+      [
+        "HOSPITAL DE CLINICAS",
+        78902
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.35250891698524356
+  },
+  "difficulty": "medium",
+  "category": "hospital"
+}

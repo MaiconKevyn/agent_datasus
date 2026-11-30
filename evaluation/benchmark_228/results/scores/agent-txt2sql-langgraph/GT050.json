@@ -1,0 +1,47 @@
+{
+  "id": "GT050",
+  "system": "agent-txt2sql-langgraph",
+  "category": "taxa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "percentual_obitos"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1.7460138517769461
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1.75,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 1,75%, correspondente ao resultado calculado de 1,7460138517769461% arredondado a duas casas. O SQL calcula a taxa para internações de pacientes com idade entre 30 e 45 anos, inclusive.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O SQL calcula a proporção de internações com MORTE = TRUE entre registros com IDADE de 30 a 45 anos, inclusive. O resultado é 1,746%, que foi corretamente arredondado para cerca de 1,75%."
+  }
+}

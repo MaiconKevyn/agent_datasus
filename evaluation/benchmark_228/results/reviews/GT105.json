@@ -1,0 +1,50 @@
+{
+  "id": "GT105",
+  "original": {
+    "id": "GT105",
+    "difficulty": "medium",
+    "question": "Quantas internações ocorreram em fins de semana (sábado e domingo)?",
+    "query": "SELECT COUNT(*) AS internacoes_fds FROM internacoes WHERE EXTRACT(DOW FROM \"DT_INTER\") IN (0, 6) AND \"DT_INTER\" IS NOT NULL;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "CRITICAL: DuckDB DOW — 0=Sunday, 6=Saturday. Temporal EXTRACT on DT_INTER. Result: ~3,646,287 weekend admissions (~19.8% of total).",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT COUNT(*) AS internacoes_fds FROM internacoes WHERE EXTRACT(DOW FROM \"DT_INTER\") IN (0, 6...\n                                                ^",
+    "seconds": 0.0006618340266868472,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantas internações ocorreram em fins de semana (sábado e domingo)? Considere a data de internação (entrada).",
+    "sql": "SELECT COUNT(*) AS internacoes_fds FROM internacao WHERE EXTRACT(DOW FROM \"DT_INTER\") IN (0, 6) AND \"DT_INTER\" IS NOT NULL",
+    "category": "temporal",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quantas internações tiveram entrada em fins de semana (sábado e domingo)?",
+    "reason": "A redação explicita que o recorte é pela data de entrada, como determina a consulta original. O SQL candidato usa corretamente DT_INTER e conta as internações sem multiplicação por junções."
+  },
+  "status": "Corrected",
+  "question": "Quantas internações tiveram entrada em fins de semana (sábado e domingo)?",
+  "sql": "SELECT COUNT(*) AS internacoes_fds FROM internacao WHERE EXTRACT(DOW FROM \"DT_INTER\") IN (0, 6) AND \"DT_INTER\" IS NOT NULL",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "internacoes_fds"
+    ],
+    "rows": [
+      [
+        42568836
+      ]
+    ],
+    "truncated": false,
+    "seconds": 2.4564345410326496
+  },
+  "difficulty": "medium",
+  "category": "temporal"
+}

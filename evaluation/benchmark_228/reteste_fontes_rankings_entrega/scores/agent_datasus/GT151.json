@@ -1,0 +1,51 @@
+{
+  "id": "GT151",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "idade_mediana",
+      "_base",
+      "_validos_idade_mediana"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        37.0,
+        211824495,
+        211824495
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 37.0,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa mediana de 37 anos, igual ao resultado esperado. Embora o SQL não filtre explicitamente valores nulos, a execução mostra 211.824.495 registros e a mesma quantidade de idades válidas; portanto, a mediana calculada corresponde à mediana pedida. As colunas adicionais são auxiliares.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A mediana calculada é 37,0, com todas as 211.824.495 AIHs tendo idade registrada. A unidade em anos é sustentada pelo catálogo, que define IDADE em anos completos."
+  }
+}

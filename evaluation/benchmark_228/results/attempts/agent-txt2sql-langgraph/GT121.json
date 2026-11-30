@@ -1,0 +1,108 @@
+{
+  "state": "answerable",
+  "answer": "Os municípios que aparecem entre os 20 primeiros nas duas classificações são:\n\n- **Rio Grande (RS):** 241.710 internações; taxa de óbitos de 6,55%. Posições: 12º em volume e 20º em taxa.\n- **São Leopoldo (RS):** 208.175 internações; taxa de 6,88%. Posições: 14º em volume e 12º em taxa.\n- **Bagé (RS):** 136.302 internações; taxa de 7,22%. Posições: 20º em volume e 7º em taxa.",
+  "sql": "WITH agregados AS ( SELECT m.NO_MUNICIPIO AS municipio, m.SG_UF AS uf, COUNT(*) AS internacoes, SUM(CASE WHEN i.MORTE = TRUE THEN 1 ELSE 0 END) AS obitos, SUM(CASE WHEN i.MORTE = TRUE THEN 1.0 ELSE 0.0 END) / COUNT(*) AS taxa_obitos FROM internacao i JOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D WHERE m.SG_UF IN ('MA', 'RS') GROUP BY m.NO_MUNICIPIO, m.SG_UF HAVING COUNT(*) > 500 ), classificacoes AS ( SELECT *, ROW_NUMBER() OVER ( ORDER BY internacoes DESC, municipio, uf ) AS posicao_volume, ROW_NUMBER() OVER ( ORDER BY taxa_obitos DESC, municipio, uf ) AS posicao_taxa_obitos FROM agregados ) SELECT municipio, uf, internacoes, obitos, taxa_obitos, posicao_volume, posicao_taxa_obitos FROM classificacoes WHERE posicao_volume <= 20 AND posicao_taxa_obitos <= 20 ORDER BY posicao_volume, municipio, uf;",
+  "rows": [
+    {
+      "municipio": "Rio Grande",
+      "uf": "RS",
+      "internacoes": 241710,
+      "obitos": 15837,
+      "taxa_obitos": 0.06552066526002234,
+      "posicao_volume": 12,
+      "posicao_taxa_obitos": 20
+    },
+    {
+      "municipio": "São Leopoldo",
+      "uf": "RS",
+      "internacoes": 208175,
+      "obitos": 14329,
+      "taxa_obitos": 0.0688315119490813,
+      "posicao_volume": 14,
+      "posicao_taxa_obitos": 12
+    },
+    {
+      "municipio": "Bagé",
+      "uf": "RS",
+      "internacoes": 136302,
+      "obitos": 9841,
+      "taxa_obitos": 0.07219996771874221,
+      "posicao_volume": 20,
+      "posicao_taxa_obitos": 7
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.35579681396484375,
+  "executed": true,
+  "kind": "answered",
+  "latency": 10.609518125012983,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8737,
+        "completion_tokens": 607,
+        "total_tokens": 9344,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 92,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 153,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 9306,
+        "completion_tokens": 562,
+        "total_tokens": 9868,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 661,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 111,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 649,
+        "completion_tokens": 136,
+        "total_tokens": 785,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 11.599837125046179,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT121",
+  "question": "Considerando as internações SUS por município de residência, quais municípios dos estados do MA e RS, cada um com mais de 500 internações, aparecem simultaneamente entre os 20 primeiros no volume de internações e na taxa de óbitos durante a internação? Faça as classificações em conjunto para os dois estados; em caso de empate, desempate pelo nome do município e, depois, pela sigla da UF."
+}

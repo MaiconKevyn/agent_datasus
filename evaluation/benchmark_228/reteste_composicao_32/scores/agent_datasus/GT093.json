@@ -1,0 +1,59 @@
+{
+  "id": "GT093",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf_res",
+      "ano_saida",
+      "obitos",
+      "_base",
+      "_validos_obitos"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "MA",
+        2021,
+        17671,
+        455943,
+        455943
+      ],
+      [
+        "RS",
+        2021,
+        56692,
+        719803,
+        719803
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "data",
+  "reason": "A resposta informa 2021 para MA e RS, que são os anos de maior número de óbitos segundo o resultado esperado, e cobre ambos os estados e os possíveis empates. Porém, acrescenta contagens diferentes das esperadas: 17.671 e 56.692, em vez de 17.704 e 56.408. Esses números adicionais são sustentados pelo resultado da execução, então não são inventados. O SQL usa DT_SAIDA, mas a pergunta e a referência usam o ano de DT_INTER; por isso, ele não calcula semanticamente o pedido, mesmo que os anos retornados coincidam.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os anos e as contagens informados coincidem com as linhas retornadas pela consulta. A métrica conta AIHs com óbito por ano de saída e UF de residência; o contexto também identifica a unidade de análise como AIHs."
+  }
+}

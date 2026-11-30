@@ -1,0 +1,119 @@
+{
+  "id": "GT119",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "especialidade",
+      "sexo",
+      "uti_valor_medio_positivo",
+      "uti_valor_medio",
+      "_base",
+      "_validos_uti_valor_medio_positivo",
+      "_validos_uti_valor_medio"
+    ],
+    "row_count": 32,
+    "rows": [
+      [
+        "Cirúrgico",
+        "Feminino",
+        2799.318743424403,
+        217.33924251893706,
+        34030646,
+        2642141,
+        34030646
+      ],
+      [
+        "Cirúrgico",
+        "Masculino",
+        3053.915398558046,
+        316.23362384480333,
+        33923239,
+        3512759,
+        33923239
+      ],
+      [
+        "Clínico",
+        "Feminino",
+        5016.912318658127,
+        364.18244258315747,
+        38647833,
+        2805483,
+        38647833
+      ],
+      [
+        "Clínico",
+        "Masculino",
+        5150.811819932835,
+        459.4026163824871,
+        37994858,
+        3388774,
+        37994858
+      ],
+      [
+        "Crônicos",
+        "Feminino",
+        null,
+        0.0,
+        181457,
+        0,
+        181457
+      ],
+      [
+        "Crônicos",
+        "Masculino",
+        null,
+        0.0,
+        222745,
+        0,
+        222745
+      ],
+      [
+        "Leito dia / AIDS",
+        "Feminino",
+        2523.2366666666667,
+        0.3928337528218169,
+        38539,
+        6,
+        38539
+      ],
+      [
+        "Leito dia / AIDS",
+        "Masculino",
+        1025.528888888889,
+        0.10572099469663129,
+        87303,
+        9,
+        87303
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta a média de UTI para cada combinação de especialidade e sexo com cobrança positiva, e os valores conferem com os resultados esperados (por exemplo, Cirúrgico/Feminino: R$ 2.799,32; Clínico/Masculino: R$ 5.150,81). Também identifica os grupos sem cobrança positiva. Inclui, como informação adicional, a média considerando todos os valores registrados, inclusive zeros; essa distinção está apoiada nos resultados e nas ressalvas do contexto. O SQL calcula a média positiva solicitada, mas também retorna médias com zeros e grupos sem cobrança positiva, por isso sua representação não é integralmente equivalente à saída esperada.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os rótulos de especialidade correspondem ao domínio de internacao.ESPEC e os valores apresentados coincidem, arredondados a centavos, com os resultados da execução. A resposta também distingue a média de VAL_UTI positivo da média incluindo zeros; os grupos sem valores positivos são corretamente indicados como sem média positiva. A execução filtra VAL_UTI IS NOT NULL, conforme o contexto de valores informados."
+  }
+}

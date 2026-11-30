@@ -1,0 +1,86 @@
+{
+  "id": "NI16",
+  "system": "agent_datasus",
+  "category": "Território",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf_hosp",
+      "percentual_aihs",
+      "_base"
+    ],
+    "row_count": 27,
+    "rows": [
+      [
+        "AC",
+        0.00744800006875077,
+        26
+      ],
+      [
+        "AL",
+        0.009166769315385563,
+        32
+      ],
+      [
+        "AM",
+        0.0045833846576927816,
+        16
+      ],
+      [
+        "AP",
+        0.0005729230822115977,
+        2
+      ],
+      [
+        "BA",
+        0.0492713850701974,
+        172
+      ],
+      [
+        "CE",
+        0.014036615514184144,
+        49
+      ],
+      [
+        "DF",
+        12.139380727440438,
+        42377
+      ],
+      [
+        "ES",
+        0.003437538493269586,
+        12
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 12.14,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa que 12,14% das altas de residentes de Goiás em 2020 foram em hospitais do DF, valor que coincide com o esperado. O resultado da execução mostra 12,13938% para DF, que arredondado a duas casas é 12,14%; a listagem adicional por UF não altera a resposta. O SQL calcula esse percentual por UF do hospital, incluindo o DF.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A resposta reproduz os percentuais e contagens do resultado SQL. Para o DF, informa 12,14% e 42.377 AIHs; o SQL agrega por UF do hospital, contabiliza residentes de GO com alta em 2020 e mapeia códigos de regiões administrativas do DF para Brasília. As demais linhas também correspondem aos valores do resultado; as pequenas diferenças aparentes decorrem do arredondamento."
+  }
+}

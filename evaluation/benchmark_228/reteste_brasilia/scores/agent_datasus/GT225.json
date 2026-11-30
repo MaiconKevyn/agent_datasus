@@ -1,0 +1,101 @@
+{
+  "id": "GT225",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "faixa_idade",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 8,
+    "rows": [
+      [
+        "Feminino",
+        "0–39",
+        7.063037059594582,
+        151054,
+        151054
+      ],
+      [
+        "Feminino",
+        "40–59",
+        15.38480962429883,
+        277215,
+        277215
+      ],
+      [
+        "Feminino",
+        "60–79",
+        25.87472079989039,
+        313843,
+        313843
+      ],
+      [
+        "Feminino",
+        "80+",
+        35.15179440812352,
+        115024,
+        115024
+      ],
+      [
+        "Masculino",
+        "0–39",
+        8.098922354241504,
+        180950,
+        180950
+      ],
+      [
+        "Masculino",
+        "40–59",
+        16.274804023454777,
+        368539,
+        368539
+      ],
+      [
+        "Masculino",
+        "60–79",
+        28.863205664574362,
+        358297,
+        358297
+      ],
+      [
+        "Masculino",
+        "80+",
+        38.631557277337976,
+        106866,
+        106866
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta as oito taxas solicitadas por sexo e faixa etária, todas coincidentes com os resultados esperados após arredondamento a duas casas decimais. A unidade indicada, óbitos por 100 AIHs com desfecho informado, é compatível com os dados: em todos os grupos, AIHs com desfecho informado e total de internações têm a mesma contagem. O SQL calcula as taxas corretas; as colunas auxiliares não alteram os valores pedidos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As oito taxas e os rótulos de sexo e faixa etária correspondem ao resultado da execução SQL, com arredondamento para duas casas decimais. A expressão da pergunta sobre óbitos durante a internação é compatível com a coluna MORTE e o cálculo apresentado. A indicação de AIHs como unidade também é sustentada pelo catálogo."
+  }
+}

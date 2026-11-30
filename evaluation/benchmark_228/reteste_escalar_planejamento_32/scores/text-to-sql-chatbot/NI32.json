@@ -1,0 +1,47 @@
+{
+  "id": "NI32",
+  "system": "text-to-sql-chatbot",
+  "category": "Indicadores",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipios"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        2
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 2,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 2 municípios, correspondendo ao resultado esperado para a Bahia em 2021 com população positiva e zero leitos SUS. O SQL executado também retorna 2; embora use COUNT(*) em vez de COUNT(DISTINCT), os resultados exibidos coincidem.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta conta municípios da Bahia no indicador de 2021 com população positiva e QT_LEITOS_SUS igual a zero; o resultado da execução é 2. A resposta reproduz esse resultado e o recorte solicitado."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "NB11",
+  "system": "text-to-sql-chatbot",
+  "category": "Assistência",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "proporcao_pct"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        2.83
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 2.83,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 2,83%, calculado como a proporção de internações de urgência (CAR_INT = 2) encerradas em 2014, segundo DT_SAIDA, com DIAS_PERM igual a zero. O resultado obtido coincide com o esperado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O percentual de 2,83% corresponde ao resultado da execução SQL. O filtro seleciona internações de urgência (CAR_INT = 2) com alta em 2014 (ano de DT_SAIDA), e calcula a fração com DIAS_PERM = 0 sobre todas as internações desse recorte, multiplicada por 100. A explicação do denominador é compatível com a consulta."
+  }
+}

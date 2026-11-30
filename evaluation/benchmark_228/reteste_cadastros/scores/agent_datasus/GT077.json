@@ -1,0 +1,92 @@
+{
+  "id": "GT077",
+  "system": "agent_datasus",
+  "category": "outros",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_res",
+      "media_dias",
+      "_base",
+      "_validos_media_dias"
+    ],
+    "row_count": 51,
+    "rows": [
+      [
+        110001,
+        3.2503684858763906,
+        49527,
+        49527
+      ],
+      [
+        110002,
+        4.174912647238933,
+        111044,
+        111044
+      ],
+      [
+        110003,
+        3.7644927536231885,
+        8832,
+        8832
+      ],
+      [
+        110004,
+        4.50836191728722,
+        112534,
+        112534
+      ],
+      [
+        110005,
+        3.8320669158649427,
+        32638,
+        32638
+      ],
+      [
+        110006,
+        4.097063711911358,
+        27075,
+        27075
+      ],
+      [
+        110007,
+        4.157022390229718,
+        6878,
+        6878
+      ],
+      [
+        110008,
+        3.8256284798380293,
+        11854,
+        11854
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "truncamento",
+  "reason": "Os cinco códigos e as médias apresentados correspondem aos resultados da execução (por exemplo, 110001: 3,25 dias; 110002: 4,17 dias). Porém, a resposta não informa os nomes dos municípios e não apresenta a relação completa solicitada; dizer que os demais grupos estão nos detalhes não substitui os itens no texto avaliado. O SQL agrupa por código, o que separa municípios de mesmo nome, mas limita a consulta a 51 grupos, ante 5.588 no resultado esperado, e não inclui nomes nem UFs. Portanto, não cobre o escopo completo.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os cinco códigos municipais e as médias apresentadas correspondem aos valores da execução, arredondados para duas casas decimais. A observação sobre os demais grupos não contradiz os dados; a resposta apenas não enumera todos eles."
+  }
+}

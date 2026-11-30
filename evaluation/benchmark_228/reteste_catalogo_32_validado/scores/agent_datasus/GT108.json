@@ -1,0 +1,73 @@
+{
+  "id": "GT108",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "raca",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 6,
+    "rows": [
+      [
+        "Amarela",
+        2680163,
+        2680163
+      ],
+      [
+        "Branca",
+        70083044,
+        70083044
+      ],
+      [
+        "Indígena",
+        588244,
+        588244
+      ],
+      [
+        "Parda",
+        81997213,
+        81997213
+      ],
+      [
+        "Preta",
+        7966355,
+        7966355
+      ],
+      [
+        null,
+        48509476,
+        48509476
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa as seis categorias e suas contagens corretamente. O resultado da execução tem os mesmos valores; a categoria sem descrição aparece como NULL no SQL, mas é apresentada como “Sem informação” na resposta, correspondente ao grupo de raça/cor ausente.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As contagens correspondem exatamente às linhas retornadas pela execução. Os rótulos das cinco categorias estão sustentados pela dimensão `raca_cor`; o valor nulo da junção corresponde a RACA_COR = 99, que o catálogo identifica como “Sem informação”. A unidade AIHs é compatível com a granularidade da tabela."
+  }
+}

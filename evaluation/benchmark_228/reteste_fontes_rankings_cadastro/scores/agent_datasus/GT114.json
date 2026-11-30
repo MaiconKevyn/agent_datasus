@@ -1,0 +1,83 @@
+{
+  "id": "GT114",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "contraceptivo",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 13,
+    "rows": [
+      [
+        "Billings",
+        3256,
+        3256
+      ],
+      [
+        "Cinto térmico",
+        1723,
+        1723
+      ],
+      [
+        "Coito interrompido",
+        37108,
+        37108
+      ],
+      [
+        "DIU",
+        24195,
+        24195
+      ],
+      [
+        "Diafragma",
+        6754,
+        6754
+      ],
+      [
+        "Espermicida",
+        2799,
+        2799
+      ],
+      [
+        "Hormônio injetável",
+        22155,
+        22155
+      ],
+      [
+        "Hormônio oral",
+        316376,
+        316376
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 13 métodos, incluindo “Sem informação”, com os totais correspondentes às internações obstétricas (ESPEC = 2). Os valores conferem com os resultados obtidos. No SQL executado, a linha de descrição nula reúne 37.020.978 internações e corresponde à categoria “SEM INFORMACAO” da referência; os demais grupos e totais também coincidem.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os nomes e as contagens apresentados correspondem às linhas exibidas na execução. A linha sem rótulo da junção tem contagem 37.020.978 e foi descrita como «Sem informação», interpretação compatível com a ausência de correspondência na dimensão de contraceptivos para esses registros. O filtro ESPEC = 2 também corresponde ao recorte solicitado."
+  }
+}

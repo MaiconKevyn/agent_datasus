@@ -1,0 +1,138 @@
+{
+  "id": "GT130",
+  "original": {
+    "id": "GT130",
+    "difficulty": "hard",
+    "question": "Quais são os 10 municípios com maior taxa de mortalidade em internações obstétricas, entre aqueles com mais de 200 internações obstétricas e taxa acima da média nacional obstétrica?",
+    "query": "WITH media_obs AS (\n    SELECT SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / COUNT(*) AS taxa_media_obstetrica\n    FROM internacoes i\n    WHERE i.\"ESPEC\" = 2\n)\nSELECT mu.\"NO_MUNICIPIO\" AS nome,\n       mu.\"SG_UF\" AS estado,\n       COUNT(*) AS total_obstetrico,\n       SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes,\n       ROUND(SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 4) AS taxa_mort_obstetrica,\n       ROUND(mo.taxa_media_obstetrica, 4) AS media_nacional\nFROM internacoes i\nJOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\", media_obs mo\nWHERE i.\"ESPEC\" = 2\nGROUP BY mu.\"NO_MUNICIPIO\", mu.\"SG_UF\", mo.taxa_media_obstetrica\nHAVING COUNT(*) > 200\n   AND SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / COUNT(*) > mo.taxa_media_obstetrica\nORDER BY taxa_mort_obstetrica DESC\nLIMIT 10;",
+    "tables": [
+      "internacoes",
+      "municipios"
+    ],
+    "notes": "HARD: CTE for national obstetric avg + cross-join + 2 HAVING conditions (volume + rate threshold) + ESPEC=2 filter. National obstetric mortality avg: ~0.0274%. Top: Lavras do Sul RS 0.8464%, Aceguá RS 0.6079%. Returns municipalities with 2–7 obstetric deaths but high rate due to small volume.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 12: FROM internacoes i\n              ^",
+    "seconds": 0.0008441669633612037,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais são os 10 municípios com maior taxa de mortalidade em internações obstétricas, entre aqueles com mais de 200 internações obstétricas e taxa acima da média nacional obstétrica?",
+    "sql": "WITH media_obs AS (\n    SELECT SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / COUNT(*) AS taxa_media_obstetrica\n    FROM internacao i\n    WHERE i.\"ESPEC\" = 2\n)\nSELECT mu.\"NO_MUNICIPIO\" AS nome,\n       mu.\"SG_UF\" AS estado,\n       COUNT(*) AS total_obstetrico,\n       SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes,\n       ROUND(SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 4) AS taxa_mort_obstetrica,\n       ROUND(mo.taxa_media_obstetrica, 4) AS media_nacional\nFROM internacao i\nJOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\", media_obs mo\nWHERE i.\"ESPEC\" = 2\nGROUP BY mu.\"NO_MUNICIPIO\", mu.\"SG_UF\", mo.taxa_media_obstetrica\nHAVING COUNT(*) > 200\n   AND SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / COUNT(*) > mo.taxa_media_obstetrica\nORDER BY taxa_mort_obstetrica DESC\nLIMIT 10",
+    "category": "agregacao_complexa",
+    "prior_reason": "Município de residência ou do hospital; 'obstétrica' aceita ESPEC 2 ou capítulo O."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais são os 10 municípios de residência com maior taxa de mortalidade entre as internações obstétricas (ESPEC = 2) com alta registrada na base entre 2008 e 2025, considerando apenas municípios identificados na dimensão de municípios, com mais de 200 internações obstétricas e taxa acima da média nacional dessas internações?",
+    "reason": "A consulta calcula a taxa por internação obstétrica e compara cada município à média nacional, com o limite de volume solicitado. Especifiquei residência, pois o SQL usa MUNIC_RES, e o período por alta, conforme a convenção da base. O JOIN interno à dimensão também exclui códigos de residência sem correspondência nela, incluindo códigos de regiões administrativas do DF; a redação final explicita esse escopo."
+  },
+  "status": "Unverifiable",
+  "question": "Quais são os 10 municípios de residência com maior taxa de mortalidade entre as internações obstétricas (ESPEC = 2) com alta registrada na base entre 2008 e 2025, considerando apenas municípios identificados na dimensão de municípios, com mais de 200 internações obstétricas e taxa acima da média nacional dessas internações?",
+  "sql": "WITH media_obs AS (\n    SELECT SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / COUNT(*) AS taxa_media_obstetrica\n    FROM internacao i\n    WHERE i.\"ESPEC\" = 2\n)\nSELECT mu.\"NO_MUNICIPIO\" AS nome,\n       mu.\"SG_UF\" AS estado,\n       COUNT(*) AS total_obstetrico,\n       SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes,\n       ROUND(SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 4) AS taxa_mort_obstetrica,\n       ROUND(mo.taxa_media_obstetrica, 4) AS media_nacional\nFROM internacao i\nJOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\", media_obs mo\nWHERE i.\"ESPEC\" = 2\nGROUP BY mu.\"NO_MUNICIPIO\", mu.\"SG_UF\", mo.taxa_media_obstetrica\nHAVING COUNT(*) > 200\n   AND SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / COUNT(*) > mo.taxa_media_obstetrica\nORDER BY taxa_mort_obstetrica DESC\nLIMIT 10",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "nome",
+      "estado",
+      "total_obstetrico",
+      "total_mortes",
+      "taxa_mort_obstetrica",
+      "media_nacional"
+    ],
+    "rows": [
+      [
+        "Lavras do Sul",
+        "RS",
+        919,
+        9,
+        0.9793,
+        0.0294
+      ],
+      [
+        "Pouso Novo",
+        "RS",
+        218,
+        2,
+        0.9174,
+        0.0294
+      ],
+      [
+        "Ibituruna",
+        "MG",
+        356,
+        3,
+        0.8427,
+        0.0294
+      ],
+      [
+        "Italva",
+        "RJ",
+        240,
+        2,
+        0.8333,
+        0.0294
+      ],
+      [
+        "Canutama",
+        "AM",
+        2453,
+        19,
+        0.7746,
+        0.0294
+      ],
+      [
+        "Conceição do Tocantins",
+        "TO",
+        663,
+        5,
+        0.7541,
+        0.0294
+      ],
+      [
+        "Córrego Danta",
+        "MG",
+        268,
+        2,
+        0.7463,
+        0.0294
+      ],
+      [
+        "Aperibé",
+        "RJ",
+        1310,
+        8,
+        0.6107,
+        0.0294
+      ],
+      [
+        "Aceguá",
+        "RS",
+        727,
+        4,
+        0.5502,
+        0.0294
+      ],
+      [
+        "Coronel Bicaco",
+        "RS",
+        1012,
+        5,
+        0.4941,
+        0.0294
+      ]
+    ],
+    "truncated": false,
+    "seconds": 1.230905000003986
+  },
+  "difficulty": "hard",
+  "category": "agregacao_complexa",
+  "confirmation": {
+    "ok": false,
+    "status": "Unverifiable",
+    "reason": "A pergunta final e o SQL são semanticamente consistentes: contam internações obstétricas (ESPEC = 2), calculam a mortalidade por internação, comparam cada município à média nacional do mesmo conjunto e período, e aplicam os limites pedidos. A escolha de município de residência é uma interpretação razoável e está explicitada; o JOIN também implementa o escopo de municípios identificados na dimensão. Porém, o resultado informado é inconsistente: row_count indica 10, mas rows contém apenas 5 municípios, portanto não é possível validar a lista apresentada como os 10 primeiros. Além disso, 2025 está incompleto na base; a consulta o inclui, então qualquer resultado para 2008–2025 deve ser apresentado com essa ressalva."
+  }
+}

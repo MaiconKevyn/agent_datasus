@@ -1,0 +1,93 @@
+{
+  "state": "answerable",
+  "answer": "Foram registradas **211.824.495 internações**: 146.644.431 de alta complexidade, 197.160.052 de média complexidade e 12 sem classificação.",
+  "sql": "SELECT COALESCE(c.DESCRICAO, 'Sem classificação') AS complexidade_assistencial, COUNT(*) AS quantidade_internacoes FROM internacao AS i LEFT JOIN complexidade AS c ON i.COMPLEX = c.COMPLEX GROUP BY COALESCE(c.DESCRICAO, 'Sem classificação') ORDER BY complexidade_assistencial;",
+  "rows": [
+    {
+      "complexidade_assistencial": "Alta complexidade",
+      "quantidade_internacoes": 14664431
+    },
+    {
+      "complexidade_assistencial": "Média complexidade",
+      "quantidade_internacoes": 197160052
+    },
+    {
+      "complexidade_assistencial": "Sem classificação",
+      "quantidade_internacoes": 12
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.7440388202667236,
+  "executed": true,
+  "kind": "answered",
+  "latency": 7.51340545900166,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8672,
+        "completion_tokens": 158,
+        "total_tokens": 8830,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 27,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8924,
+        "completion_tokens": 331,
+        "total_tokens": 9255,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 279,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 178,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 267,
+        "completion_tokens": 44,
+        "total_tokens": 311,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 8.475055457907729,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT170",
+  "question": "Qual a quantidade de internações do SUS por complexidade assistencial registrada, incluindo os registros sem classificação?"
+}

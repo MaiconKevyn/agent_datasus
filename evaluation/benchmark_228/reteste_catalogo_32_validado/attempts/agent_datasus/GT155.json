@@ -1,0 +1,52 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 52.237.009.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Trimestre civil da entrada (1–4) = 1"
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE quarter(i.DT_INTER) = ?\nLIMIT 30001",
+  "params": [
+    1
+  ],
+  "rows": [
+    [
+      52237009
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.23474,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.512721750070341,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 6483,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 6480
+        },
+        "output_tokens": 173,
+        "output_tokens_details": {
+          "reasoning_tokens": 60
+        },
+        "total_tokens": 6656
+      }
+    }
+  ],
+  "wall_seconds": 3.7140133749926463,
+  "system": "agent_datasus",
+  "id": "GT155",
+  "question": "Quantas internações ocorreram no primeiro trimestre? Considere a data de internação (entrada)."
+}

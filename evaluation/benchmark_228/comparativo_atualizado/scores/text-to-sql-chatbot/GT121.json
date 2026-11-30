@@ -1,0 +1,78 @@
+{
+  "id": "GT121",
+  "system": "text-to-sql-chatbot",
+  "category": "outros",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_municipio",
+      "municipio",
+      "uf",
+      "internacoes",
+      "obitos",
+      "taxa_obitos_pct",
+      "posicao_volume",
+      "posicao_taxa_obitos"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        431560,
+        "Rio Grande",
+        "RS",
+        241710,
+        15837,
+        6.55,
+        12,
+        20
+      ],
+      [
+        431870,
+        "São Leopoldo",
+        "RS",
+        208175,
+        14329,
+        6.88,
+        14,
+        12
+      ],
+      [
+        430160,
+        "Bagé",
+        "RS",
+        136302,
+        9841,
+        7.22,
+        20,
+        7
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta identifica os três municípios que aparecem nas duas classificações: Bagé (RS), São Leopoldo (RS) e Rio Grande (RS), e informa corretamente que nenhum município do MA aparece. As posições e os valores citados correspondem ao resultado: Bagé, 20º no volume e 7º na taxa, com 136.302 internações e 7,22%; São Leopoldo, 14º e 12º, com 208.175 e 6,88%; Rio Grande, 12º e 20º, com 241.710 e 6,55%. O SQL aplica o escopo e os critérios pedidos; as colunas adicionais não alteram as entidades e os valores solicitados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os três municípios, estados, posições, volumes e taxas citados correspondem às linhas retornadas pela execução. A afirmação de que nenhum município do MA aparece é sustentada pelo resultado, que contém somente três linhas, todas do RS. A descrição da taxa como proporção de internações com óbito também corresponde ao cálculo SQL."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "state": "respondido",
+  "answer": "Dias de 2016 com admissões eletivas e de urgência por apendicite aguda: 366. Interpreto a categoria K35 como o código K35 e suas subcategorias (prefixo K35). O ano de 2016 é definido pela data de entrada, conforme pedido.",
+  "context": [
+    "Interpreto a categoria K35 como o código K35 e suas subcategorias (prefixo K35).",
+    "O ano de 2016 é definido pela data de entrada, conforme pedido."
+  ],
+  "sql": "WITH dias AS (\n    SELECT i.DT_INTER\n    FROM internacao i\n    WHERE year(i.DT_INTER) = 2016\n      AND i.DIAG_PRINC LIKE 'K35%'\n      AND i.CAR_INT IN (1, 2)\n    GROUP BY i.DT_INTER\n    HAVING COUNT(*) FILTER (WHERE i.CAR_INT = 1) > 0\n       AND COUNT(*) FILTER (WHERE i.CAR_INT = 2) > 0\n)\nSELECT COUNT(*) AS dias_com_eletiva_e_urgencia\nFROM dias;",
+  "rows": [
+    [
+      366
+    ]
+  ],
+  "columns": [
+    "dias_com_eletiva_e_urgencia"
+  ],
+  "truncated": false,
+  "id": "V28",
+  "pergunta": "Entre as internações com entrada em 2016 por diagnóstico principal da categoria K35, em quantos dias distintos do ano houve ao menos uma admissão eletiva e uma de urgência para essa categoria?",
+  "segundos": 4.421332249999978
+}

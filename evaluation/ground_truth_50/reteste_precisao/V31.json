@@ -1,0 +1,32 @@
+{
+  "pergunta": "Em março de 2017, em quantos municípios de residência do Paraná houve pacientes com internações iniciadas tanto em hospitais do próprio Paraná quanto em hospitais de outro estado? Conte municípios, sem exigir que seja a mesma pessoa.",
+  "segundos": 4.893310416955501,
+  "estado": "respondido",
+  "resposta": "Municípios de residência do Paraná com internações iniciadas em março de 2017 em hospitais do PR e de fora do PR: 112.",
+  "turno": "45347c7213fc4305ba08bf47a8ee8365",
+  "contexto": [],
+  "consulta": {
+    "linhas": [
+      [
+        112
+      ]
+    ],
+    "colunas": [
+      "municipios_residencia"
+    ],
+    "rotulos": [
+      "municipios_residencia"
+    ],
+    "sql": "WITH por_municipio AS (\n    SELECT i.MUNIC_RES,\n           COUNT(*) FILTER (WHERE uf_hospital = 'PR') AS no_pr,\n           COUNT(*) FILTER (WHERE uf_hospital IS NOT NULL AND uf_hospital <> 'PR') AS fora_pr\n    FROM internacao i\n    LEFT JOIN municipios m_res\n        ON i.MUNIC_RES = m_res.CO_MUNICIPIO_6D\n    JOIN hospital h\n        ON i.CNES = h.CNES\n    LEFT JOIN municipios m_hosp\n        ON h.MUNIC_MOV = m_hosp.CO_MUNICIPIO_6D\n    CROSS JOIN LATERAL (\n        SELECT COALESCE(\n            m_hosp.SG_UF,\n            CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 'DF' END\n        ) AS uf_hospital\n    ) u\n    WHERE m_res.SG_UF = 'PR'\n      AND i.DT_INTER >= DATE '2017-03-01'\n      AND i.DT_INTER < DATE '2017-04-01'\n    GROUP BY i.MUNIC_RES\n)\nSELECT COUNT(*) AS municipios_residencia\nFROM por_municipio\nWHERE no_pr > 0 AND fora_pr > 0;",
+    "parametros": [],
+    "truncado": false
+  },
+  "opcoes": [],
+  "metricas": {
+    "modelo_ms": 4711.77,
+    "chamadas": 1,
+    "sql_ms": 179.08,
+    "total_ms": 4891.21,
+    "app_ms": 0.36
+  }
+}

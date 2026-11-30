@@ -1,0 +1,110 @@
+{
+  "id": "GT113",
+  "system": "agent-txt2sql-langgraph",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_municipio",
+      "municipio",
+      "total_internacoes",
+      "total_obitos",
+      "taxa_mortalidade",
+      "taxa_mortalidade_estadual"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        431450,
+        "Pinheiro Machado",
+        12580,
+        972,
+        0.07726550079491255,
+        0.05194621442276794
+      ],
+      [
+        431455,
+        "Pirapó",
+        2972,
+        227,
+        0.07637954239569314,
+        0.05194621442276794
+      ],
+      [
+        431770,
+        "Santo Antônio das Missões",
+        10637,
+        804,
+        0.07558522139701043,
+        0.05194621442276794
+      ],
+      [
+        431245,
+        "Morro Redondo",
+        6100,
+        461,
+        0.07557377049180328,
+        0.05194621442276794
+      ],
+      [
+        432240,
+        "Uruguaiana",
+        118716,
+        8701,
+        0.07329256376562553,
+        0.05194621442276794
+      ],
+      [
+        431640,
+        "Rosário do Sul",
+        53202,
+        3867,
+        0.07268523739709033,
+        0.05194621442276794
+      ],
+      [
+        430160,
+        "Bagé",
+        136302,
+        9841,
+        0.07219996771874221,
+        0.05194621442276794
+      ],
+      [
+        430258,
+        "Bozano",
+        2322,
+        166,
+        0.0714900947459087,
+        0.05194621442276794
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 10 municípios esperados, com totais de internações e taxas de mortalidade correspondentes. A média estadual informada como 5,19% é compatível com 0,051946..., e os números de óbitos exibidos também correspondem aos resultados da execução. O SQL calcula as taxas por município e a média estadual sobre as internações no RS, aplica o limite de mais de 500 internações e retorna os 10 maiores.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os municípios, as internações, os óbitos e as taxas apresentadas correspondem às linhas retornadas pela execução; as porcentagens estão arredondadas corretamente. A média estadual de 5,19% também corresponde ao valor retornado (5,1946%)."
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "id": "GT197",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "faixa_idade",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 5,
+    "rows": [
+      [
+        "0–14",
+        454693,
+        454693
+      ],
+      [
+        "15–19",
+        8065587,
+        8065587
+      ],
+      [
+        "20–34",
+        28348816,
+        28348816
+      ],
+      [
+        "35–49",
+        4940962,
+        4940962
+      ],
+      [
+        "50+",
+        17862,
+        17862
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta as cinco faixas etárias solicitadas e os valores correspondem aos resultados da execução: 454.693, 8.065.587, 28.348.816, 4.940.962 e 17.862 AIHs. “0–14” equivale a “menores de 15”; as demais faixas também correspondem às pedidas. O SQL retorna essas mesmas cinco faixas e valores; a coluna auxiliar _base não altera os resultados solicitados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As cinco faixas e suas contagens correspondem exatamente às linhas retornadas pela execução SQL. A consulta agrupa AIHs cujo diagnóstico principal está rotulado no capítulo XV da CID-10, correspondente ao filtro usado, por cortes de idade compatíveis com as faixas apresentadas."
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "id": "GT078",
+  "system": "health-system-chatbot",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "faixa_etaria",
+      "cid",
+      "diagnostico",
+      "internacoes"
+    ],
+    "row_count": 30,
+    "rows": [
+      [
+        "18 a 64 anos",
+        "O800",
+        "Parto espontaneo cefalico",
+        11925481
+      ],
+      [
+        "18 a 64 anos",
+        "O809",
+        "Parto unico espontaneo NE",
+        3026140
+      ],
+      [
+        "18 a 64 anos",
+        "Z302",
+        "Esterilizacao",
+        2101812
+      ],
+      [
+        "18 a 64 anos",
+        "O829",
+        "Parto p/cesariana NE",
+        1601452
+      ],
+      [
+        "18 a 64 anos",
+        "O821",
+        "Parto p/cesariana de emergencia",
+        1566789
+      ],
+      [
+        "18 a 64 anos",
+        "N390",
+        "Infecc do trato urinario de localiz NE",
+        1333748
+      ],
+      [
+        "18 a 64 anos",
+        "O820",
+        "Parto p/cesariana eletiva",
+        1291337
+      ],
+      [
+        "18 a 64 anos",
+        "J189",
+        "Pneumonia NE",
+        1266812
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "truncamento",
+  "reason": "A resposta informa corretamente os três principais motivos de cada faixa etária, com nomes e contagens sustentados pelos resultados. Porém, a pergunta solicita os dez principais de cada faixa, e os sete restantes de cada grupo foram omitidos. A consulta retornou 30 linhas cujos diagnósticos e valores correspondem aos esperados; as colunas auxiliares e os rótulos alternativos das faixas não alteram essa equivalência.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os nomes, as faixas etárias e as contagens apresentadas correspondem às linhas retornadas pela consulta. A interpretação de “acima de 64 anos” como 65 anos ou mais também corresponde ao agrupamento usado. A referência ao período de 2008 a 2025 é compatível com a cobertura da base e com a ausência de filtro temporal. A resposta apresenta apenas os três primeiros motivos de cada faixa, embora o pedido solicitasse dez; isso é falta de cobertura, não alucinação."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta informa corretamente os três principais motivos e suas contagens em cada faixa etária, mas a pergunta pede os 10 de cada grupo, então faltam sete por faixa. A consulta executada retorna os 30 resultados esperados; os códigos CID são colunas auxiliares e não alteram os motivos nem os valores pedidos. A afirmação de que a base cobre 2008 a 2025 não é sustentada pelos resultados apresentados.",
+    "review": {
+      "label": "Partially Correct",
+      "complete": false,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": true,
+      "sql_equivalent_representation": true,
+      "cause": "truncamento",
+      "reason": "A resposta informa corretamente os três principais motivos de cada faixa etária, com nomes e contagens sustentados pelos resultados. Porém, a pergunta solicita os dez principais de cada faixa, e os sete restantes de cada grupo foram omitidos. A consulta retornou 30 linhas cujos diagnósticos e valores correspondem aos esperados; as colunas auxiliares e os rótulos alternativos das faixas não alteram essa equivalência."
+    }
+  }
+}

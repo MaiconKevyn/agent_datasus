@@ -1,0 +1,55 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 268.385.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (saida): 2008–2025.",
+    "Ano de saída = 2017",
+    "CID principal (código) = J189 (Pneumonia não especificada)",
+    "Descrições dos diagnósticos: DATASUS CID-10 V2008."
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE year(i.DT_SAIDA) = ? AND lower(strip_accents(i.DIAG_PRINC)) = lower(strip_accents(?))\nLIMIT 30001",
+  "params": [
+    2017,
+    "J189"
+  ],
+  "rows": [
+    [
+      268385
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.34795,
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.919130124966614,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8217,
+        "input_tokens_details": {
+          "cache_write_tokens": 37,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 37
+          },
+          "cached_tokens": 8177
+        },
+        "output_tokens": 189,
+        "output_tokens_details": {
+          "reasoning_tokens": 57
+        },
+        "total_tokens": 8406
+      }
+    }
+  ],
+  "wall_seconds": 7.125801458954811,
+  "system": "agent_datasus",
+  "id": "NI17",
+  "question": "Quantas internações terminaram em 2017 com diagnóstico principal exatamente J189, em todo o Brasil?"
+}

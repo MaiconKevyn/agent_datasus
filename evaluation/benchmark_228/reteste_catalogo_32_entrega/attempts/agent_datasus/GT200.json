@@ -1,0 +1,131 @@
+{
+  "state": "respondido",
+  "answer": "Tipo registrado de UTI, conforme o cadastro da marca de UTI: UTI Doador — Internações (AIHs): 51.976, Percentual do total de AIHs no recorte (%): 0,35.\nTipo registrado de UTI, conforme o cadastro da marca de UTI: UTI adulto - tipo I — Internações (AIHs): 319.858, Percentual do total de AIHs no recorte (%): 2,16.\nTipo registrado de UTI, conforme o cadastro da marca de UTI: UTI adulto - tipo II — Internações (AIHs): 9.001.779, Percentual do total de AIHs no recorte (%): 60,84.\nTipo registrado de UTI, conforme o cadastro da marca de UTI: UTI adulto - tipo II COVID 19 — Internações (AIHs): 477.515, Percentual do total de AIHs no recorte (%): 3,23.\nTipo registrado de UTI, conforme o cadastro da marca de UTI: UTI adulto - tipo III — Internações (AIHs): 1.764.054, Percentual do total de AIHs no recorte (%): 11,92.\nTipo registrado de UTI, conforme o cadastro da marca de UTI: UTI coronariana tipo II - UCO tipo II — Internações (AIHs): 209.764, Percentual do total de AIHs no recorte (%): 1,42.\nTipo registrado de UTI, conforme o cadastro da marca de UTI: UTI coronariana tipo III - UCO tipo III — Internações (AIHs): 23.708, Percentual do total de AIHs no recorte (%): 0,16.\nTipo registrado de UTI, conforme o cadastro da marca de UTI: UTI de queimados — Internações (AIHs): 36.012, Percentual do total de AIHs no recorte (%): 0,24.\nTipo registrado de UTI, conforme o cadastro da marca de UTI: UTI infantil - tipo I — Internações (AIHs): 30.649, Percentual do total de AIHs no recorte (%): 0,21.\nTipo registrado de UTI, conforme o cadastro da marca de UTI: UTI infantil - tipo II — Internações (AIHs): 821.093, Percentual do total de AIHs no recorte (%): 5,55.\nTipo registrado de UTI, conforme o cadastro da marca de UTI: UTI infantil - tipo III — Internações (AIHs): 296.712, Percentual do total de AIHs no recorte (%): 2,01.\nTipo registrado de UTI, conforme o cadastro da marca de UTI: UTI neonatal - tipo I — Internações (AIHs): 14.861, Percentual do total de AIHs no recorte (%): 0,10.\nTipo registrado de UTI, conforme o cadastro da marca de UTI: UTI neonatal - tipo II — Internações (AIHs): 1.430.221, Percentual do total de AIHs no recorte (%): 9,67.\nTipo registrado de UTI, conforme o cadastro da marca de UTI: UTI neonatal - tipo III — Internações (AIHs): 246.761, Percentual do total de AIHs no recorte (%): 1,67.\nTipo registrado de UTI, conforme o cadastro da marca de UTI: UTI pediátrica - tipo II COVID 19 — Internações (AIHs): 5.264, Percentual do total de AIHs no recorte (%): 0,04.\nTipo registrado de UTI, conforme o cadastro da marca de UTI: Utilizou mais de um tipo de UTI — Internações (AIHs): 65.263, Percentual do total de AIHs no recorte (%): 0,44.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Internação com utilização de UTI = true"
+  ],
+  "sql": "SELECT mu.DESCRICAO AS tipo_uti, count(*) AS aihs, 100.0 * count(*) / nullif(sum(count(*)) over (), 0) AS percentual_aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN marca_uti mu ON mu.MARCA_UTI = i.MARCA_UTI\nWHERE (i.MARCA_UTI > 0) = ?\nGROUP BY 1\nORDER BY tipo_uti ASC NULLS LAST\nLIMIT 30001",
+  "params": [
+    true
+  ],
+  "rows": [
+    [
+      "UTI Doador",
+      51976,
+      0.35129623959733675
+    ],
+    [
+      "UTI adulto - tipo I",
+      319858,
+      2.161861486169096
+    ],
+    [
+      "UTI adulto - tipo II",
+      9001779,
+      60.84137125570022
+    ],
+    [
+      "UTI adulto - tipo II COVID 19",
+      477515,
+      3.2274361984631805
+    ],
+    [
+      "UTI adulto - tipo III",
+      1764054,
+      11.922917051074348
+    ],
+    [
+      "UTI coronariana tipo II - UCO tipo II",
+      209764,
+      1.4177563568357654
+    ],
+    [
+      "UTI coronariana tipo III - UCO tipo III",
+      23708,
+      0.1602380184772522
+    ],
+    [
+      "UTI de queimados",
+      36012,
+      0.24339849508194727
+    ],
+    [
+      "UTI infantil - tipo I",
+      30649,
+      0.20715096289477403
+    ],
+    [
+      "UTI infantil - tipo II",
+      821093,
+      5.549616808905957
+    ],
+    [
+      "UTI infantil - tipo III",
+      296712,
+      2.0054219224912457
+    ],
+    [
+      "UTI neonatal - tipo I",
+      14861,
+      0.10044277006033596
+    ],
+    [
+      "UTI neonatal - tipo II",
+      1430221,
+      9.666601106147887
+    ],
+    [
+      "UTI neonatal - tipo III",
+      246761,
+      1.6678122860412192
+    ],
+    [
+      "UTI pediátrica - tipo II COVID 19",
+      5264,
+      0.03557840936663808
+    ],
+    [
+      "Utilizou mais de um tipo de UTI",
+      65263,
+      0.4411006326928003
+    ]
+  ],
+  "columns": [
+    "tipo_uti",
+    "aihs",
+    "percentual_aihs"
+  ],
+  "sql_seconds": 0.17852,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.650036375038326,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 6475,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 6472
+        },
+        "output_tokens": 360,
+        "output_tokens_details": {
+          "reasoning_tokens": 243
+        },
+        "total_tokens": 6835
+      }
+    }
+  ],
+  "wall_seconds": 5.911253208993003,
+  "system": "agent_datasus",
+  "id": "GT200",
+  "question": "Qual a distribuição de internações por tipo de UTI registrada?"
+}

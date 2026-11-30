@@ -1,0 +1,49 @@
+{
+  "id": "GT156",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        12573952,
+        12573952
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 12573952,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 12.573.952 internações de pacientes com 80 anos ou mais, correspondendo ao resultado da execução e ao esperado. O SQL conta as internações com IDADE ≥ 80; a coluna auxiliar _base não altera o valor solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta conta linhas da tabela internacao com IDADE >= 80. Como cada linha representa uma AIH, o total informado, 12.573.952, corresponde ao resultado da execução. O catálogo confirma que IDADE é registrada em anos completos."
+  }
+}

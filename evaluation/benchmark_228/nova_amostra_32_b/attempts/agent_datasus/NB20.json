@@ -1,0 +1,66 @@
+{
+  "state": "respondido",
+  "answer": "UF do hospital: AP — Saídas hospitalares registradas (AIHs com data de saída): 2.256.\nUF do hospital: MA — Saídas hospitalares registradas (AIHs com data de saída): 2.152.\nUF do hospital: TO — Saídas hospitalares registradas (AIHs com data de saída): 871.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (saida): 2008–2025.",
+    "Ano de saída = 2018",
+    "UF de residência = PA",
+    "UF do hospital diferente do campo UF de residência",
+    "Ranking solicitado: 3 grupos por Saídas hospitalares registradas (AIHs com data de saída)."
+  ],
+  "sql": "SELECT mh.SG_UF AS uf_hosp, count(i.DT_SAIDA) AS altas, count(*) AS _base\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nLEFT JOIN hospital h ON h.CNES = i.CNES\nLEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END\nWHERE year(i.DT_SAIDA) = ? AND lower(strip_accents(mr.SG_UF)) = lower(strip_accents(?)) AND mh.SG_UF <> mr.SG_UF\nGROUP BY 1\nORDER BY altas DESC NULLS LAST, uf_hosp ASC NULLS LAST\nLIMIT 3",
+  "params": [
+    2018,
+    "PA"
+  ],
+  "rows": [
+    [
+      "AP",
+      2256
+    ],
+    [
+      "MA",
+      2152
+    ],
+    [
+      "TO",
+      871
+    ]
+  ],
+  "columns": [
+    "uf_hosp",
+    "altas"
+  ],
+  "sql_seconds": 0.17628,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.9128145000431687,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8408,
+        "input_tokens_details": {
+          "cache_write_tokens": 61,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 61
+          },
+          "cached_tokens": 8344
+        },
+        "output_tokens": 160,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 8568
+      }
+    }
+  ],
+  "wall_seconds": 4.09171883307863,
+  "system": "agent_datasus",
+  "id": "NB20",
+  "question": "Considerando as altas de 2018 de residentes do Pará, quais três UFs fora do Pará receberam mais dessas internações? Informe destino e volume; desempate por sigla. Inclua todas as regiões administrativas no DF."
+}

@@ -1,0 +1,53 @@
+{
+  "id": "GT035",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid_principal",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        "O800",
+        13546739,
+        13546739
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "rotulo",
+  "reason": "A resposta identifica corretamente O800 (Parto espontâneo cefálico), com 13.546.739 internações, conforme o resultado esperado; não há empate a listar. O SQL executado encontra o código e a contagem, mas não retorna a descrição do diagnóstico, solicitada na resposta de referência. Portanto, não calcula integralmente todas as colunas pedidas.",
+  "projection_match": [
+    "codigo_diagnostico",
+    "total"
+  ],
+  "representation_only": false,
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O diagnóstico O800 e a contagem de 13.546.739 AIHs correspondem à única linha retornada pela execução, que agrupou todas as internações por DIAG_PRINC e selecionou o maior grupo. A descrição apresentada também é compatível com o contexto fornecido, que identifica “parto espontâneo cefálico” como diagnóstico, não procedimento."
+  }
+}

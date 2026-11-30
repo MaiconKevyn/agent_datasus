@@ -1,0 +1,76 @@
+{
+  "state": "respondido",
+  "answer": "Faixas contíguas de idade definidas por cortes_idade: 0–14 — Internações (AIHs): 454.693, Percentual do total de AIHs no recorte (%): 1,09.\nFaixas contíguas de idade definidas por cortes_idade: 15–19 — Internações (AIHs): 8.065.587, Percentual do total de AIHs no recorte (%): 19,28.\nFaixas contíguas de idade definidas por cortes_idade: 20–34 — Internações (AIHs): 28.348.816, Percentual do total de AIHs no recorte (%): 67,77.\nFaixas contíguas de idade definidas por cortes_idade: 35–49 — Internações (AIHs): 4.940.962, Percentual do total de AIHs no recorte (%): 11,81.\nFaixas contíguas de idade definidas por cortes_idade: 50+ — Internações (AIHs): 17.862, Percentual do total de AIHs no recorte (%): 0,04.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Capítulo do diagnóstico principal = O"
+  ],
+  "sql": "SELECT CASE WHEN i.IDADE IS NULL THEN NULL WHEN i.IDADE < 15 THEN '0–14' WHEN i.IDADE < 20 THEN '15–19' WHEN i.IDADE < 35 THEN '20–34' WHEN i.IDADE < 50 THEN '35–49' ELSE '50+' END AS faixa_idade, count(*) AS aihs, 100.0 * count(*) / nullif(sum(count(*)) over (), 0) AS percentual_aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN (SELECT CID, DS_CAPITULO FROM cid UNION ALL SELECT m.CID, m.DS_CAPITULO FROM cid_manuais m ANTI JOIN cid USING (CID)) cd ON cd.CID = i.DIAG_PRINC\nWHERE lower(strip_accents(cd.DS_CAPITULO)) = lower(strip_accents(?))\nGROUP BY 1\nORDER BY faixa_idade ASC NULLS LAST\nLIMIT 30001",
+  "params": [
+    "XV. Gravidez, parto e puerpério"
+  ],
+  "rows": [
+    [
+      "0–14",
+      454693,
+      1.0870562055201407
+    ],
+    [
+      "15–19",
+      8065587,
+      19.282782887602348
+    ],
+    [
+      "20–34",
+      28348816,
+      67.77486425335039
+    ],
+    [
+      "35–49",
+      4940962,
+      11.812593119619622
+    ],
+    [
+      "50+",
+      17862,
+      0.04270353390749528
+    ]
+  ],
+  "columns": [
+    "faixa_idade",
+    "aihs",
+    "percentual_aihs"
+  ],
+  "sql_seconds": 0.7574099999999999,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.3479215829866007,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5663,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5660
+        },
+        "output_tokens": 281,
+        "output_tokens_details": {
+          "reasoning_tokens": 153
+        },
+        "total_tokens": 5944
+      }
+    }
+  ],
+  "wall_seconds": 4.616150749963708,
+  "system": "agent_datasus",
+  "id": "GT197",
+  "question": "Como as internações com diagnóstico principal do capítulo O da CID-10 se distribuem por faixa etária: menores de 15, 15–19, 20–34, 35–49 e 50 anos ou mais?"
+}

@@ -1,0 +1,77 @@
+{
+  "state": "respondido",
+  "answer": "Município de residência: São Paulo · UF de residência: SP — Internações (AIHs): 1.854.412.\nMunicípio de residência: Rio de Janeiro · UF de residência: RJ — Internações (AIHs): 932.469.\nMunicípio de residência: Brasília · UF de residência: DF — Internações (AIHs): 617.964.\nMunicípio de residência: Manaus · UF de residência: AM — Internações (AIHs): 560.836.\nMunicípio de residência: Salvador · UF de residência: BA — Internações (AIHs): 511.551.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Código da especialidade do leito na AIH = 2",
+    "Ranking solicitado: 5 grupos por Internações (AIHs)."
+  ],
+  "sql": "SELECT mr.NO_MUNICIPIO AS municipio_res, mr.SG_UF AS uf_res, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nWHERE i.ESPEC = ?\nGROUP BY 1, 2\nORDER BY aihs DESC NULLS LAST, municipio_res ASC NULLS LAST, uf_res ASC NULLS LAST\nLIMIT 5",
+  "params": [
+    2
+  ],
+  "rows": [
+    [
+      "São Paulo",
+      "SP",
+      1854412
+    ],
+    [
+      "Rio de Janeiro",
+      "RJ",
+      932469
+    ],
+    [
+      "Brasília",
+      "DF",
+      617964
+    ],
+    [
+      "Manaus",
+      "AM",
+      560836
+    ],
+    [
+      "Salvador",
+      "BA",
+      511551
+    ]
+  ],
+  "columns": [
+    "municipio_res",
+    "uf_res",
+    "aihs"
+  ],
+  "sql_seconds": 1.1642000000000001,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.16552691697143,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5968,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5965
+        },
+        "output_tokens": 110,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 6078
+      }
+    }
+  ],
+  "wall_seconds": 4.517481709015556,
+  "system": "agent_datasus",
+  "id": "GT019",
+  "question": "Quais são os cinco municípios de residência dos pacientes com mais internações classificadas como leito obstétrico?"
+}

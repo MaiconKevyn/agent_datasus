@@ -1,0 +1,99 @@
+{
+  "state": "respondido",
+  "answer": "Estabelecimento (nome): HOSPITAL DA RESTAURACAO · CNES do estabelecimento: 0000655 — AIHs com óbito: 59.978.\nEstabelecimento (nome): HOSPITAL DE BASE DE SAO JOSE DO RIO PRETO · CNES do estabelecimento: 2077396 — AIHs com óbito: 42.062.\nEstabelecimento (nome): INSTITUTO DO CANCER DO ESTADO DE SAO PAULO · CNES do estabelecimento: 6123740 — AIHs com óbito: 39.888.\nEstabelecimento (nome): HGNI HOSPITAL GERAL DE NOVA IGUACU · CNES do estabelecimento: 2798662 — AIHs com óbito: 38.185.\nEstabelecimento (nome): HOSPITAL NOSSA SENHORA DA CONCEICAO · CNES do estabelecimento: 2237571 — AIHs com óbito: 38.183.\nEstabelecimento (nome): HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO · CNES do estabelecimento: 2078015 — AIHs com óbito: 37.063.\nEstabelecimento (nome): SANTA CASA DE BELO HORIZONTE · CNES do estabelecimento: 0027014 — AIHs com óbito: 36.918.\nEstabelecimento (nome): HOSP STA MARCELINA SAO PAULO · CNES do estabelecimento: 2077477 — AIHs com óbito: 36.647.\nEstabelecimento (nome): HGF HOSPITAL GERAL DE FORTALEZA · CNES do estabelecimento: 2497654 — AIHs com óbito: 36.544.\nEstabelecimento (nome): HOSPITAL GERAL DO ESTADO DR OSVALDO BRANDAO VILELA · CNES do estabelecimento: 2006510 — AIHs com óbito: 34.095.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Ranking solicitado: 10 grupos por AIHs com óbito."
+  ],
+  "sql": "SELECT h.NO_HOSPITAL AS hospital, i.CNES AS cnes, CASE WHEN count(i.MORTE) > 0 THEN count(*) FILTER (WHERE i.MORTE) END AS obitos, count(*) AS _base, count(i.MORTE) AS _validos_obitos\nFROM internacao i\nLEFT JOIN hospital h ON h.CNES = i.CNES\nGROUP BY 1, 2\nORDER BY obitos DESC NULLS LAST, hospital ASC NULLS LAST, cnes ASC NULLS LAST\nLIMIT 10",
+  "params": [],
+  "rows": [
+    [
+      "HOSPITAL DA RESTAURACAO",
+      "0000655",
+      59978
+    ],
+    [
+      "HOSPITAL DE BASE DE SAO JOSE DO RIO PRETO",
+      "2077396",
+      42062
+    ],
+    [
+      "INSTITUTO DO CANCER DO ESTADO DE SAO PAULO",
+      "6123740",
+      39888
+    ],
+    [
+      "HGNI HOSPITAL GERAL DE NOVA IGUACU",
+      "2798662",
+      38185
+    ],
+    [
+      "HOSPITAL NOSSA SENHORA DA CONCEICAO",
+      "2237571",
+      38183
+    ],
+    [
+      "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+      "2078015",
+      37063
+    ],
+    [
+      "SANTA CASA DE BELO HORIZONTE",
+      "0027014",
+      36918
+    ],
+    [
+      "HOSP STA MARCELINA SAO PAULO",
+      "2077477",
+      36647
+    ],
+    [
+      "HGF HOSPITAL GERAL DE FORTALEZA",
+      "2497654",
+      36544
+    ],
+    [
+      "HOSPITAL GERAL DO ESTADO DR OSVALDO BRANDAO VILELA",
+      "2006510",
+      34095
+    ]
+  ],
+  "columns": [
+    "hospital",
+    "cnes",
+    "obitos"
+  ],
+  "sql_seconds": 2.11627,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.065537584014237,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5629,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5626
+        },
+        "output_tokens": 132,
+        "output_tokens_details": {
+          "reasoning_tokens": 34
+        },
+        "total_tokens": 5761
+      }
+    }
+  ],
+  "wall_seconds": 5.751785749976989,
+  "system": "agent_datasus",
+  "id": "GT186",
+  "question": "Quais sao os 10 hospitais com maior numero absoluto de mortes?"
+}

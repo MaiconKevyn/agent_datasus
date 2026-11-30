@@ -1,0 +1,83 @@
+{
+  "id": "GT216",
+  "system": "health-system-chatbot",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano",
+      "proporcao_anual",
+      "media_movel_simples_ate_3_anos"
+    ],
+    "row_count": 16,
+    "rows": [
+      [
+        2008,
+        0.042845543074528404,
+        0.042845543074528404
+      ],
+      [
+        2009,
+        0.044841276378432694,
+        0.04384340972648055
+      ],
+      [
+        2010,
+        0.04596595401193102,
+        0.04455092448829737
+      ],
+      [
+        2011,
+        0.04621650710130349,
+        0.04567457916388907
+      ],
+      [
+        2012,
+        0.04604373449560415,
+        0.04607539853627956
+      ],
+      [
+        2013,
+        0.04786988764898309,
+        0.04671004308196358
+      ],
+      [
+        2014,
+        0.04716770083950501,
+        0.04702710766136408
+      ],
+      [
+        2015,
+        0.04801781713741151,
+        0.047685135208633204
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente 4,28% em 2008, o pico de 6,71% em 2022 e 6,35% em 2023, além de descrever corretamente a janela de até três anos e o recorte por residência. Porém, omite os valores dos demais anos solicitados. O SQL calcula a média móvel das proporções anuais; seus resultados em fração correspondem aos valores em percentual quando multiplicados por 100.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os percentuais informados correspondem aos resultados da consulta: 4,28% em 2008, média móvel máxima de 6,71% em 2022 e 6,35% em 2023. A janela usa o ano corrente e até os dois anteriores, e o recorte por residência no RS é compatível com o filtro aplicado."
+  }
+}

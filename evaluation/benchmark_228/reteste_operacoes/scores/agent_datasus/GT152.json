@@ -1,0 +1,51 @@
+{
+  "id": "GT152",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "valor_mediano",
+      "_base",
+      "_validos_valor_mediano"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        572.1400000000001,
+        211824495,
+        211824495
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 572.1400000000001,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa a mediana de R$ 572,14 para as AIHs com valor total informado, correspondente ao resultado executado (572,1400000000001). O SQL calcula a mediana de VAL_TOT excluindo valores nulos, conforme solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A mediana calculada é 572,1400000000001, arredondada corretamente para R$ 572,14. O catálogo confirma que VAL_TOT é o valor total da AIH em reais, e a execução mostra 211.824.495 valores não nulos. A unidade de análise como AIHs também é compatível com o grão da tabela."
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "pergunta": "Dos hospitais do município de Goiânia (GO) que registraram saídas em janeiro de 2020, quantos também registraram pelo menos uma saída em cada um dos outros onze meses daquele ano?",
+  "segundos": 5.061438542092219,
+  "estado": "respondido",
+  "resposta": "Hospitais em Goiânia com saídas em cada mês de 2020: 33. Interpreto “hospitais do município de Goiânia” como estabelecimentos localizados em Goiânia, não como hospitais que atendem residentes de Goiânia. Uma saída em cada mês significa ao menos uma AIH com DT_SAIDA naquele mês; cada CNES é contado uma única vez.",
+  "turno": "2e66985b887b4da0b7847bd45e232fef",
+  "contexto": [
+    "Interpreto “hospitais do município de Goiânia” como estabelecimentos localizados em Goiânia, não como hospitais que atendem residentes de Goiânia.",
+    "Uma saída em cada mês significa ao menos uma AIH com DT_SAIDA naquele mês; cada CNES é contado uma única vez."
+  ],
+  "consulta": {
+    "linhas": [
+      [
+        33
+      ]
+    ],
+    "colunas": [
+      "hospitais"
+    ],
+    "rotulos": [
+      "hospitais"
+    ],
+    "sql": "SELECT COUNT(*) AS hospitais\nFROM (\n    SELECT i.CNES\n    FROM internacao i\n    JOIN hospital h ON i.CNES = h.CNES\n    JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\n    WHERE m.CO_MUNICIPIO_6D = 520870\n      AND year(i.DT_SAIDA) = 2020\n      AND month(i.DT_SAIDA) BETWEEN 1 AND 12\n    GROUP BY i.CNES\n    HAVING COUNT(DISTINCT month(i.DT_SAIDA)) = 12\n) AS hospitais_com_saidas_todos_os_meses;",
+    "parametros": [],
+    "truncado": false
+  },
+  "opcoes": [],
+  "metricas": {
+    "modelo_ms": 4862.91,
+    "chamadas": 1,
+    "sql_ms": 195.79,
+    "total_ms": 5059.74,
+    "app_ms": 1.04
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "GT072",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        21272224,
+        21272224
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa o total combinado de 21.272.224 internações. Esse valor corresponde à soma dos resultados esperados para MA (7.794.187) e RS (13.478.037), e o SQL filtra residentes nos dois estados antes de contar as internações.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O total de 21.272.224 corresponde diretamente ao resultado da consulta. O filtro usa a UF de residência do paciente (MUNIC_RES), conforme solicitado. A unidade AIH também é consistente com a granularidade da tabela."
+  }
+}

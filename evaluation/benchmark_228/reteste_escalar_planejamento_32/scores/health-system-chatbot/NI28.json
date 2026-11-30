@@ -1,0 +1,58 @@
+{
+  "id": "NI28",
+  "system": "health-system-chatbot",
+  "category": "Procedimento",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_procedimento",
+      "nome_procedimento",
+      "quantidade_linhas"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        "0310010039",
+        "PARTO NORMAL",
+        17180
+      ],
+      [
+        "0411010034",
+        "PARTO CESARIANO",
+        5705
+      ],
+      [
+        "0411020013",
+        "CURETAGEM POS-ABORTAMENTO / PUERPERAL",
+        3321
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa os três códigos e suas quantidades, na ordem correta: 0310010039 — 17.180; 0411010034 — 5.705; 0411020013 — 3.321. Os valores coincidem com os resultados obtidos. A explicação sobre contar linhas de procedimentos e usar o local do atendimento também é compatível com a consulta.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os três códigos, nomes e contagens correspondem às linhas retornadas pela execução, na ordem indicada. A observação de que se contam linhas de procedimentos, inclusive repetições por internação, é consistente com a granularidade e os metadados de internacao_procedimento. O SQL filtra altas de 2015 e hospitais em Sergipe pelo local de atendimento."
+  }
+}

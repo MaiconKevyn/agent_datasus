@@ -1,0 +1,101 @@
+{
+  "id": "GT119",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "especialidade",
+      "sexo",
+      "uti_valor_medio",
+      "_base",
+      "_validos_uti_valor_medio"
+    ],
+    "row_count": 32,
+    "rows": [
+      [
+        "Cirúrgico",
+        "Feminino",
+        217.3392425189369,
+        34030646,
+        34030646
+      ],
+      [
+        "Cirúrgico",
+        "Masculino",
+        316.23362384480333,
+        33923239,
+        33923239
+      ],
+      [
+        "Clínico",
+        "Feminino",
+        364.1824425831576,
+        38647833,
+        38647833
+      ],
+      [
+        "Clínico",
+        "Masculino",
+        459.4026163824873,
+        37994858,
+        37994858
+      ],
+      [
+        "Crônicos",
+        "Feminino",
+        0.0,
+        181457,
+        181457
+      ],
+      [
+        "Crônicos",
+        "Masculino",
+        0.0,
+        222745,
+        222745
+      ],
+      [
+        "Leito dia / AIDS",
+        "Feminino",
+        0.3928337528218169,
+        38539,
+        38539
+      ],
+      [
+        "Leito dia / AIDS",
+        "Masculino",
+        0.10572099469663128,
+        87303,
+        87303
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Incorrect",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta lista médias que correspondem ao resultado da execução, mas o SQL filtra apenas VAL_UTI IS NOT NULL e inclui valores zero. A referência exige VAL_UTI > 0. Por isso, as médias divergem: por exemplo, Cirúrgico/Feminino aparece como R$ 217,34, enquanto o valor esperado é R$ 2.799,32; Clínico/Masculino aparece como R$ 459,40, em vez de R$ 5.150,81. Embora a resposta cubra as combinações apresentadas e seja fiel à execução, não calcula o recorte solicitado pela referência.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os 32 rótulos e valores apresentados correspondem às linhas do resultado SQL, com arredondamento para duas casas decimais. Os nomes das especialidades seguem o domínio de internacao.ESPEC informado no catálogo, e os sexos coincidem com os rótulos da dimensão. A consulta calcula a média de VAL_UTI para i.VAL_UTI IS NOT NULL, como descreve a resposta."
+  }
+}

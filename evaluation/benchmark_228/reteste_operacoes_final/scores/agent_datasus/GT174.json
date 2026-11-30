@@ -1,0 +1,83 @@
+{
+  "id": "GT174",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "capitulo_cid",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "XV. Gravidez, parto e puerpério",
+        41827920,
+        41827920
+      ],
+      [
+        "X. Doenças do aparelho respiratório",
+        22409110,
+        22409110
+      ],
+      [
+        "XIX. Lesões, envenenamento e outras consequências de causas externas",
+        20987126,
+        20987126
+      ],
+      [
+        "IX. Doenças do aparelho circulatório",
+        20838983,
+        20838983
+      ],
+      [
+        "XI. Doenças do aparelho digestivo",
+        20304448,
+        20304448
+      ],
+      [
+        "I. Algumas doenças infecciosas e parasitárias",
+        16650558,
+        16650558
+      ],
+      [
+        "XIV. Doenças do aparelho geniturinário",
+        14818424,
+        14818424
+      ],
+      [
+        "II. Neoplasias [tumores]",
+        14187103,
+        14187103
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os dez capítulos CID-10 mais frequentes pelo diagnóstico principal, com os nomes e valores corretos e na ordem esperada. Os valores correspondem à contagem de AIHs indicada no contexto. O SQL calcula a contagem por capítulo e retorna os dez maiores; a coluna auxiliar não altera o resultado solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez rótulos e as contagens apresentados coincidem com as linhas retornadas pela consulta, na mesma ordem. A contagem de AIHs corresponde a COUNT(*) sobre internacao, cuja linha representa uma AIH. A prévia de replay truncada não contradiz as linhas restantes, que também constam no resultado nativo completo."
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "GT165",
+  "original": {
+    "id": "GT165",
+    "difficulty": "easy",
+    "question": "Qual o maior PIB per capita registrado na tabela socioeconomica?",
+    "query": "SELECT MAX(\"VL_PIB_PERCAPITA\") AS maior_pib_per_capita FROM socioeconomico WHERE \"VL_PIB_PERCAPITA\" IS NOT NULL;",
+    "tables": [
+      "socioeconomico"
+    ],
+    "notes": "Tema: socioeconomico. Metrica: max. Denominador/escopo: registros com PIB per capita informado. Calcula o maior VL_PIB_PERCAPITA informado.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": true,
+    "columns": [
+      "maior_pib_per_capita"
+    ],
+    "rows": [
+      [
+        828980747.0
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.0034308750182390213
+  },
+  "candidate": {
+    "question": "Qual o maior PIB per capita registrado na tabela socioeconomica?",
+    "sql": "SELECT MAX(VL_PIB_PERCAPITA) AS pib_per_capita FROM socioeconomico",
+    "category": "socioeconomico",
+    "prior_reason": "socioeconomico tem dados."
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Qual o maior PIB per capita registrado na tabela socioeconomica?",
+    "reason": "A consulta calcula o máximo de VL_PIB_PERCAPITA; MAX ignora valores NULL, correspondendo ao escopo da pergunta. O catálogo não informa limites de plausibilidade para esse indicador."
+  },
+  "status": "Corrected",
+  "question": "Qual o maior PIB per capita registrado na tabela socioeconomica?",
+  "sql": "SELECT MAX(VL_PIB_PERCAPITA) AS pib_per_capita FROM socioeconomico",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "pib_per_capita"
+    ],
+    "rows": [
+      [
+        828980747.0
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.0019917089957743883
+  },
+  "difficulty": "easy",
+  "category": "socioeconomico",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta pede o maior valor registrado na própria tabela socioeconomico, e MAX(VL_PIB_PERCAPITA) retorna exatamente esse máximo. A consulta usa a tabela e a coluna corretas, sem joins que possam duplicar registros nem filtros ou denominadores não solicitados. O resultado é o máximo cadastrado, sem interpretação adicional."
+  }
+}

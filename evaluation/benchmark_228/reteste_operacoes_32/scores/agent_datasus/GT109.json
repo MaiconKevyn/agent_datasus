@@ -1,0 +1,49 @@
+{
+  "id": "GT109",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        8934410,
+        8934410
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 8934410,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 8.934.410 internações, igual ao resultado esperado. Como a idade é registrada em anos completos, IDADE = 0 corresponde a IDADE < 1. A coluna auxiliar duplicada no resultado não altera o valor solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A execução retorna 8.934.410 linhas com IDADE = 0. O catálogo informa que a idade está em anos completos e que menores de 1 ano têm IDADE = 0; a base tem uma linha por AIH, portanto o número informado como internações (AIHs) é sustentado."
+  }
+}

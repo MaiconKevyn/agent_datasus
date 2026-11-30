@@ -3,7 +3,7 @@ from typing import Any
 SQL_SCHEMA: dict[str, Any] = {
     "type": "object",
     "additionalProperties": False,
-    "required": ["answerable", "esclarecer_geografia", "reasoning", "sql", "assumptions", "refusal", "escalar"],
+    "required": ["answerable", "esclarecer_geografia", "reasoning", "sql", "assumptions", "refusal", "escalar", "precisao_decimal"],
     "properties": {
         "esclarecer_geografia": {
             "type": "boolean",
@@ -29,6 +29,19 @@ SQL_SCHEMA: dict[str, Any] = {
         "refusal": {
             "type": "string",
             "description": "Se answerable=false, explique o que falta na base. Senão, vazio.",
+        },
+        "precisao_decimal": {
+            "type": "array",
+            "description": "Precisão de apresentação pedida pelo usuário, inclusive em seguimentos. "
+                           "Use o alias exato de cada medida afetada e o número de casas decimais. "
+                           "Use [] se não houver pedido. Preserve identificadores e colunas de agrupamento.",
+            "items": {
+                "type": "object", "additionalProperties": False, "required": ["coluna", "casas"],
+                "properties": {
+                    "coluna": {"type": "string"},
+                    "casas": {"type": "integer", "minimum": 0, "maximum": 100},
+                },
+            },
         },
         "escalar": {
             "description": "Use null para análises, explicações, comparações narrativas, gráficos, tabelas ou pedidos compostos. Para pedido inteiramente respondido por um único número, declare a coluna, a unidade do número retornado e um rótulo curto em português com medida, período e recortes, distinguindo residência e atendimento. Nunca antecipe o valor. Se houver ressalvas, registre em assumptions.",

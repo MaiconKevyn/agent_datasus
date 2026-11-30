@@ -1,0 +1,110 @@
+{
+  "id": "GT217",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "capitulo_cid",
+      "valor_medio",
+      "aihs",
+      "_base",
+      "_validos_valor_medio",
+      "referencia"
+    ],
+    "row_count": 9,
+    "rows": [
+      [
+        "XVI. Algumas afecções originadas no período perinatal",
+        4577.345251098195,
+        4904104,
+        4904104,
+        4904104,
+        1601.5774033677367
+      ],
+      [
+        "XVII. Malformações congênitas, deformidades e anomalias cromossômicas",
+        4165.728344543585,
+        1479687,
+        1479687,
+        1479687,
+        1601.5774033677367
+      ],
+      [
+        "IX. Doenças do aparelho circulatório",
+        3115.713846140651,
+        20838983,
+        20838983,
+        20838983,
+        1601.5774033677367
+      ],
+      [
+        "I. Algumas doenças infecciosas e parasitárias",
+        2737.361635948377,
+        16650558,
+        16650558,
+        16650558,
+        1601.5774033677367
+      ],
+      [
+        "VIII. Doenças do ouvido e da apófise mastóide",
+        2555.036336956472,
+        360225,
+        360225,
+        360225,
+        1601.5774033677367
+      ],
+      [
+        "VI. Doenças do sistema nervoso",
+        2221.2515649360557,
+        3472350,
+        3472350,
+        3472350,
+        1601.5774033677367
+      ],
+      [
+        "II. Neoplasias [tumores]",
+        2180.5096431465404,
+        14187103,
+        14187103,
+        14187103,
+        1601.5774033677367
+      ],
+      [
+        "XIII. Doenças do sistema osteomuscular e do tecido conjuntivo",
+        1843.649040427507,
+        3858911,
+        3858911,
+        3858911,
+        1601.5774033677367
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta lista os nove capítulos que atendem aos critérios, com médias e números de internações correspondentes aos resultados esperados. Também informa a média geral de R$ 1.601,58; todos os capítulos listados estão acima dela. O SQL retorna os mesmos capítulos e valores pedidos, embora inclua colunas auxiliares e médias sem arredondamento.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os rótulos, valores médios, contagens e referência informados correspondem à execução. Todos os grupos listados têm mais de 100.000 AIHs e média superior à referência geral de R$ 1.601,58. A amostra de replay omite o último grupo, mas a execução nativa o apresenta; portanto, a linha sobre transtornos mentais está sustentada."
+  }
+}

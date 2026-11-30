@@ -1,0 +1,144 @@
+{
+  "id": "GT221",
+  "original": {
+    "id": "GT221",
+    "difficulty": "hard",
+    "question": "Quais sao os 5 hospitais por estado MA e RS com maior taxa de mortalidade em internacoes com UTI, considerando mais de 500 internacoes em UTI?",
+    "query": "WITH agg AS (SELECT mh.\"SG_UF\" AS uf_hospital, i.\"CNES\", COALESCE(h.\"NO_HOSPITAL\", 'Sem nome cadastrado') AS hospital, COUNT(*) AS total_uti, SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) AS mortes_uti, ROUND(SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade_uti FROM internacoes i JOIN hospital h ON i.\"CNES\" = h.\"CNES\" JOIN municipios mh ON h.\"MUNIC_MOV\" = mh.\"CO_MUNICIPIO_6D\" WHERE mh.\"SG_UF\" IN ('MA', 'RS') AND i.\"MARCA_UTI\" <> 0 GROUP BY mh.\"SG_UF\", i.\"CNES\", h.\"NO_HOSPITAL\" HAVING COUNT(*) > 500), ranked AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY uf_hospital ORDER BY taxa_mortalidade_uti DESC, total_uti DESC) AS rn FROM agg) SELECT uf_hospital, \"CNES\", hospital, total_uti, mortes_uti, taxa_mortalidade_uti FROM ranked WHERE rn <= 5 ORDER BY uf_hospital, rn;",
+    "tables": [
+      "internacoes",
+      "hospital",
+      "municipios"
+    ],
+    "notes": "Tema: UTI. Metrica: top_n_per_state_uti_mortality. Denominador/escopo: hospitais MA/RS com >500 UTI. Usa local do hospital e janela por UF.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...* 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade_uti FROM internacoes i JOIN hospital h ON i.\"CNES\" = h.\"CNES\" JOIN...\n                                                                          ^",
+    "seconds": 0.0008175830007530749,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais sao os 5 hospitais por estado MA e RS com maior taxa de mortalidade em internacoes com UTI, considerando mais de 500 internacoes em UTI?",
+    "sql": "SELECT uf, hospital, taxa_mortalidade FROM (\n  SELECT m.SG_UF AS uf, h.NO_HOSPITAL AS hospital, ROUND(100.0 * AVG(i.MORTE::INT), 4) AS taxa_mortalidade\n  FROM internacao i JOIN hospital h ON i.CNES = h.CNES JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\n  WHERE m.SG_UF IN ('MA', 'RS') AND i.MARCA_UTI > 0 GROUP BY 1, h.CNES, 2 HAVING COUNT(*) > 500)\nQUALIFY ROW_NUMBER() OVER (PARTITION BY uf ORDER BY taxa_mortalidade DESC) <= 5\nORDER BY uf, taxa_mortalidade DESC",
+    "category": "hospital",
+    "prior_reason": "hospital tem UF. UTI = MARCA_UTI > 0."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais são os 5 hospitais localizados nos estados do MA e do RS com as maiores taxas de óbito durante internações em que houve uso de UTI? Considere apenas hospitais com mais de 500 dessas internações; classifique cada hospital pela UF do estabelecimento.",
+    "sql": "WITH agg AS (\n  SELECT\n    m.SG_UF AS uf,\n    i.CNES,\n    h.NO_HOSPITAL AS hospital,\n    COUNT(*) AS total_uti,\n    COUNT(*) FILTER (WHERE i.MORTE = TRUE) AS mortes_uti,\n    ROUND(100.0 * COUNT(*) FILTER (WHERE i.MORTE = TRUE) / COUNT(*), 2) AS taxa_mortalidade\n  FROM internacao i\n  JOIN hospital h ON i.CNES = h.CNES\n  JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\n  WHERE m.SG_UF IN ('MA', 'RS')\n    AND i.MARCA_UTI > 0\n  GROUP BY m.SG_UF, i.CNES, h.NO_HOSPITAL\n  HAVING COUNT(*) > 500\n), ranked AS (\n  SELECT *, ROW_NUMBER() OVER (\n    PARTITION BY uf\n    ORDER BY taxa_mortalidade DESC, total_uti DESC, CNES\n  ) AS rn\n  FROM agg\n)\nSELECT uf, CNES, hospital, total_uti, mortes_uti, taxa_mortalidade\nFROM ranked\nWHERE rn <= 5\nORDER BY uf, rn;",
+    "reason": "A candidata usa corretamente MARCA_UTI > 0 e calcula a proporção de óbitos entre internações com UTI, mas não explicita que a UF é a do estabelecimento e omite contagens úteis para interpretar a taxa. A consulta ajustada retorna essas contagens e torna o desempate reproduzível por volume e CNES. O município usado é o do hospital, conforme a intenção original.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Quais são os 5 hospitais localizados nos estados do MA e do RS com as maiores taxas de óbito durante internações em que houve uso de UTI? Considere apenas hospitais com mais de 500 dessas internações; classifique cada hospital pela UF do estabelecimento.",
+      "reason": "A pergunta preserva a intenção original e explicita corretamente que a UF é a do estabelecimento. O SQL conta AIHs, considera uso de UTI por MARCA_UTI > 0 e calcula óbitos sobre internações com UTI por hospital. O filtro de mais de 500 internações e a classificação dos cinco primeiros por UF estão adequados; o desempate por volume e CNES torna a ordenação determinística."
+    }
+  },
+  "status": "Corrected",
+  "question": "Quais são os 5 hospitais localizados nos estados do MA e do RS com as maiores taxas de óbito durante internações em que houve uso de UTI? Considere apenas hospitais com mais de 500 dessas internações; classifique cada hospital pela UF do estabelecimento.",
+  "sql": "WITH agg AS (\n  SELECT\n    m.SG_UF AS uf,\n    i.CNES,\n    h.NO_HOSPITAL AS hospital,\n    COUNT(*) AS total_uti,\n    COUNT(*) FILTER (WHERE i.MORTE = TRUE) AS mortes_uti,\n    ROUND(100.0 * COUNT(*) FILTER (WHERE i.MORTE = TRUE) / COUNT(*), 2) AS taxa_mortalidade\n  FROM internacao i\n  JOIN hospital h ON i.CNES = h.CNES\n  JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\n  WHERE m.SG_UF IN ('MA', 'RS')\n    AND i.MARCA_UTI > 0\n  GROUP BY m.SG_UF, i.CNES, h.NO_HOSPITAL\n  HAVING COUNT(*) > 500\n), ranked AS (\n  SELECT *, ROW_NUMBER() OVER (\n    PARTITION BY uf\n    ORDER BY taxa_mortalidade DESC, total_uti DESC, CNES\n  ) AS rn\n  FROM agg\n)\nSELECT uf, CNES, hospital, total_uti, mortes_uti, taxa_mortalidade\nFROM ranked\nWHERE rn <= 5\nORDER BY uf, rn;",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "uf",
+      "CNES",
+      "hospital",
+      "total_uti",
+      "mortes_uti",
+      "taxa_mortalidade"
+    ],
+    "rows": [
+      [
+        "MA",
+        "9161449",
+        "HOSPITAL DE CUIDADOS INTENSIVOS HCI",
+        2448,
+        1503,
+        61.4
+      ],
+      [
+        "MA",
+        "9065768",
+        "HOSPITAL MACRORREGIONAL DRA RUTH NOLETO",
+        3302,
+        1568,
+        47.49
+      ],
+      [
+        "MA",
+        "2308800",
+        "HOSPITAL DA CIDADE DR JACKSON LAGO",
+        12949,
+        6111,
+        47.19
+      ],
+      [
+        "MA",
+        "3388301",
+        "COMPLEXO HOSPITALAR GENTIL FILHO",
+        9779,
+        4511,
+        46.13
+      ],
+      [
+        "MA",
+        "2531208",
+        "INCOR SANTA MONICA",
+        984,
+        448,
+        45.53
+      ],
+      [
+        "RS",
+        "2693801",
+        "ASSOCIACAO HOSPITALAR VILA NOVA",
+        21972,
+        11802,
+        53.71
+      ],
+      [
+        "RS",
+        "2257815",
+        "HOSPITAL SAO VICENTE DE PAULO",
+        1208,
+        563,
+        46.61
+      ],
+      [
+        "RS",
+        "2263858",
+        "HOSPITAL DE CARIDADE SAO VICENTE DE PAULO",
+        7669,
+        3561,
+        46.43
+      ],
+      [
+        "RS",
+        "0181927",
+        "HOSPITAL REGIONAL NELSON CORNETET",
+        1441,
+        643,
+        44.62
+      ],
+      [
+        "RS",
+        "2257548",
+        "HOSPITAL NOSSA SENHORA APARECIDA DE CAMAQUA",
+        1746,
+        733,
+        41.98
+      ]
+    ],
+    "truncated": false,
+    "seconds": 2.0889931250130758
+  },
+  "difficulty": "hard",
+  "category": "hospital",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta reformulada preserva o escopo original: seleciona hospitais nos estados MA e RS, define a UF pelo município do estabelecimento, mede óbitos entre internações com uso de UTI (MARCA_UTI > 0), exige mais de 500 dessas internações e retorna os cinco maiores por estado. A unidade contada é a internação/AIH, não pessoas únicas; os joins usados não multiplicam internações, e a limitação conhecida de cobertura geográfica do join com municípios afeta o DF, não MA ou RS. Há uma ressalva no resultado fornecido: ele declara row_count 10, mas apresenta apenas cinco linhas, todas de MA, portanto não permite conferir os cinco hospitais de RS. Além disso, o ranking ordena pela taxa arredondada, o que pode desempatar incorretamente taxas reais muito próximas."
+  }
+}

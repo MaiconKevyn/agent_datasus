@@ -1,0 +1,141 @@
+{
+  "state": "answerable",
+  "answer": "Os cinco procedimentos mais realizados por sexo foram:\n\n**Feminino**\n1. Parto normal — 17.712.676\n2. Parto cesariano — 11.425.182\n3. Tratamento de pneumonias ou influenza (gripe) — 5.730.851\n4. Tratamento de intercorrências clínicas na gravidez — 3.641.746\n5. Curetagem pós-abortamento / puerperal — 3.096.343\n\n**Masculino**\n1. Tratamento de pneumonias ou influenza (gripe) — 6.231.654\n2. Tratamento em psiquiatria (por dia) — 2.789.695\n3. Tratamento c/ cirurgias múltiplas — 2.530.770\n4. Tratamento de outras doenças bacterianas — 2.418.076\n5. Tratamento de doenças infecciosas intestinais — 2.271.853",
+  "sql": "WITH contagem AS ( SELECT s.DESCRICAO AS sexo, p.NOME_PROC AS procedimento, COUNT(*) AS total_realizacoes FROM internacao_procedimento ip JOIN internacao i ON ip.N_AIH = i.N_AIH JOIN sexo s ON i.SEXO = s.SEXO JOIN procedimentos p ON ip.PROC_REA = p.PROC_REA GROUP BY s.DESCRICAO, p.NOME_PROC ), ranking AS ( SELECT sexo, procedimento, total_realizacoes, ROW_NUMBER() OVER ( PARTITION BY sexo ORDER BY total_realizacoes DESC, procedimento ) AS posicao FROM contagem ) SELECT sexo, posicao, procedimento, total_realizacoes FROM ranking WHERE posicao <= 5 ORDER BY sexo, posicao;",
+  "rows": [
+    {
+      "sexo": "Feminino",
+      "posicao": 1,
+      "procedimento": "PARTO NORMAL",
+      "total_realizacoes": 17712676
+    },
+    {
+      "sexo": "Feminino",
+      "posicao": 2,
+      "procedimento": "PARTO CESARIANO",
+      "total_realizacoes": 11425182
+    },
+    {
+      "sexo": "Feminino",
+      "posicao": 3,
+      "procedimento": "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+      "total_realizacoes": 5730851
+    },
+    {
+      "sexo": "Feminino",
+      "posicao": 4,
+      "procedimento": "TRATAMENTO DE INTERCORRENCIAS CLINICAS NA GRAVIDEZ",
+      "total_realizacoes": 3641746
+    },
+    {
+      "sexo": "Feminino",
+      "posicao": 5,
+      "procedimento": "CURETAGEM POS-ABORTAMENTO / PUERPERAL",
+      "total_realizacoes": 3096343
+    },
+    {
+      "sexo": "Masculino",
+      "posicao": 1,
+      "procedimento": "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+      "total_realizacoes": 6231654
+    },
+    {
+      "sexo": "Masculino",
+      "posicao": 2,
+      "procedimento": "TRATAMENTO EM PSIQUIATRIA (POR DIA)",
+      "total_realizacoes": 2789695
+    },
+    {
+      "sexo": "Masculino",
+      "posicao": 3,
+      "procedimento": "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+      "total_realizacoes": 2530770
+    },
+    {
+      "sexo": "Masculino",
+      "posicao": 4,
+      "procedimento": "TRATAMENTO DE OUTRAS DOENCAS BACTERIANAS",
+      "total_realizacoes": 2418076
+    },
+    {
+      "sexo": "Masculino",
+      "posicao": 5,
+      "procedimento": "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+      "total_realizacoes": 2271853
+    }
+  ],
+  "error": null,
+  "sql_seconds": 21.208757162094116,
+  "executed": true,
+  "kind": "answered",
+  "latency": 30.77932204201352,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8664,
+        "completion_tokens": 412,
+        "total_tokens": 9076,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 19,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 109,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 9091,
+        "completion_tokens": 405,
+        "total_tokens": 9496,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 446,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 122,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 722,
+        "completion_tokens": 211,
+        "total_tokens": 933,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 31.98836204095278,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT081",
+  "question": "Quais são os 5 procedimentos mais realizados para cada sexo?"
+}

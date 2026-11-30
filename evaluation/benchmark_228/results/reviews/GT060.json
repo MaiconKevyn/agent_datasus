@@ -1,0 +1,50 @@
+{
+  "id": "GT060",
+  "original": {
+    "id": "GT060",
+    "difficulty": "easy",
+    "question": "Qual a média de valor gasto por internação?",
+    "query": "SELECT AVG(\"VAL_TOT\") AS media_valor_internacao FROM internacoes;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Simple aggregation - average total cost per admission. Result: ~R$ 2,860.14",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT AVG(\"VAL_TOT\") AS media_valor_internacao FROM internacoes;\n                                                             ^",
+    "seconds": 0.0012895839754492044,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual a média de valor gasto por internação?",
+    "sql": "SELECT AVG(\"VAL_TOT\") AS media_valor_internacao FROM internacao",
+    "category": "agregacao_simples",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Qual foi o valor médio nominal total das AIHs por internação no período coberto pela base?",
+    "reason": "A média de VAL_TOT por linha corresponde ao valor total médio por AIH, e cada linha da tabela internacao representa uma internação. O SQL candidato está correto. O valor executado (~R$ 1.601,58) difere da estimativa nas notas originais (~R$ 2.860,14); essa estimativa não justifica alterar a consulta. Os valores são nominais, não deflacionados."
+  },
+  "status": "Corrected",
+  "question": "Qual foi o valor médio nominal total das AIHs por internação no período coberto pela base?",
+  "sql": "SELECT AVG(\"VAL_TOT\") AS media_valor_internacao FROM internacao",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "media_valor_internacao"
+    ],
+    "rows": [
+      [
+        1601.5774033675011
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.09753895900212228
+  },
+  "difficulty": "easy",
+  "category": "agregacao_simples"
+}

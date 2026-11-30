@@ -1,0 +1,92 @@
+{
+  "id": "GT213",
+  "system": "health-system-chatbot",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "faixa_etaria",
+      "carater_internacao",
+      "internacoes",
+      "taxa_mortalidade_pct"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "Menores de 18",
+        "Urgência",
+        33085473,
+        1.28
+      ],
+      [
+        "Menores de 18",
+        "Eletivo",
+        6253221,
+        0.55
+      ],
+      [
+        "18-39",
+        "Urgência",
+        60450294,
+        0.95
+      ],
+      [
+        "18-39",
+        "Eletivo",
+        11762067,
+        0.42
+      ],
+      [
+        "40-59",
+        "Urgência",
+        30291208,
+        5.67
+      ],
+      [
+        "40-59",
+        "Eletivo",
+        14132750,
+        1.19
+      ],
+      [
+        "60-79",
+        "Urgência",
+        30963315,
+        11.49
+      ],
+      [
+        "60-79",
+        "Eletivo",
+        10474315,
+        2.97
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": true,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente as taxas de urgência e eletivas em todas as faixas etárias, e as taxas de urgência são maiores em todas elas. Porém, a afirmação de que a diferença cresce com a idade não é correta: a diferença cai de 0,73 ponto percentual em menores de 18 anos para 0,53 ponto em 18–39 anos, antes de aumentar nas faixas seguintes. O SQL calcula as taxas pedidas; as diferenças de rótulo e ordenação não alteram a comparação.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": false,
+    "reason": "As taxas informadas, a afirmação de que urgência supera eletivas em todas as faixas e a nota sobre a cobertura temporal são sustentadas pela execução ou pelo catálogo. Porém, a diferença não cresce continuamente com a idade: cai de 0,73 ponto percentual em menores de 18 anos para 0,53 ponto em 18–39 anos, antes de aumentar nas faixas seguintes."
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "state": "respondido",
+  "answer": "Códigos distintos de municípios no cadastro: 224.",
+  "context": [
+    "Unidade de análise: registros do cadastro de municípios.",
+    "UF = PI"
+  ],
+  "sql": "SELECT count(distinct d.CO_MUNICIPIO_6D) AS codigos_cadastrais_distintos, count(*) AS _base\nFROM municipios d\nWHERE lower(strip_accents(d.SG_UF)) = lower(strip_accents(?))\nLIMIT 30001",
+  "params": [
+    "PI"
+  ],
+  "rows": [
+    [
+      224
+    ]
+  ],
+  "columns": [
+    "codigos_cadastrais_distintos"
+  ],
+  "sql_seconds": 0.00239,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.009942999924533,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8389,
+        "input_tokens_details": {
+          "cache_write_tokens": 8386,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 8386
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 159,
+        "output_tokens_details": {
+          "reasoning_tokens": 38
+        },
+        "total_tokens": 8548
+      }
+    }
+  ],
+  "wall_seconds": 3.1488606670172885,
+  "system": "agent_datasus",
+  "id": "NI21",
+  "question": "Quantos municípios do Piauí constam no cadastro de municípios do banco, contando uma vez cada código?"
+}

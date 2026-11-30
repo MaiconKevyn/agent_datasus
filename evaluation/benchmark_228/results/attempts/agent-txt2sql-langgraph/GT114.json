@@ -1,0 +1,59 @@
+{
+  "state": "technical_error",
+  "answer": "Nao foi possivel executar a consulta SQL: (_duckdb.CatalogException) Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... AS metodo_contraceptivo, COUNT(*) AS total_internacoes FROM main.internacoes AS i LEFT JOIN main.contraceptivos AS c...\n                                                                        ^\n[SQL: EXPLAIN SELECT CASE WHEN i.CONTRACEP1 IS NULL OR i.CONTRACEP1 = 0 THEN 'Sem informação' WHEN c.DESCRICAO IS NOT NULL THEN c.DESCRICAO ELSE 'Código sem descrição' END AS metodo_contraceptivo, COUNT(*) AS total_internacoes FROM main.internacoes AS i LEFT JOIN main.contraceptivos AS c ON i.CONTRACEP1 = c.CONTRACEPTIVO WHERE i.ESPEC = 2 GROUP BY 1 ORDER BY total_internacoes DESC, metodo_contraceptivo;]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+  "sql": "SELECT CASE WHEN i.CONTRACEP1 IS NULL OR i.CONTRACEP1 = 0 THEN 'Sem informação' WHEN c.DESCRICAO IS NOT NULL THEN c.DESCRICAO ELSE 'Código sem descrição' END AS metodo_contraceptivo, COUNT(*) AS total_internacoes FROM main.internacoes AS i LEFT JOIN main.contraceptivos AS c ON i.CONTRACEP1 = c.CONTRACEPTIVO WHERE i.ESPEC = 2 GROUP BY 1 ORDER BY total_internacoes DESC, metodo_contraceptivo;",
+  "rows": [],
+  "error": "(_duckdb.CatalogException) Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... AS metodo_contraceptivo, COUNT(*) AS total_internacoes FROM main.internacoes AS i LEFT JOIN main.contraceptivos AS c...\n                                                                        ^\n[SQL: EXPLAIN SELECT CASE WHEN i.CONTRACEP1 IS NULL OR i.CONTRACEP1 = 0 THEN 'Sem informação' WHEN c.DESCRICAO IS NOT NULL THEN c.DESCRICAO ELSE 'Código sem descrição' END AS metodo_contraceptivo, COUNT(*) AS total_internacoes FROM main.internacoes AS i LEFT JOIN main.contraceptivos AS c ON i.CONTRACEP1 = c.CONTRACEPTIVO WHERE i.ESPEC = 2 GROUP BY 1 ORDER BY total_internacoes DESC, metodo_contraceptivo;]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+  "sql_seconds": 0.003612995147705078,
+  "executed": false,
+  "kind": "error",
+  "latency": 5.42181625001831,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8684,
+        "completion_tokens": 228,
+        "total_tokens": 8912,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 39,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 9016,
+        "completion_tokens": 358,
+        "total_tokens": 9374,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 371,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 155,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 6.352095249982085,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT114",
+  "question": "Qual a distribuição dos métodos contraceptivos registrados no campo CONTRACEP1 por internação obstétrica (ESPEC = 2), incluindo os casos sem informação?"
+}

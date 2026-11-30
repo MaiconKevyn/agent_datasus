@@ -1,0 +1,61 @@
+{
+  "id": "GT049",
+  "original": {
+    "id": "GT049",
+    "difficulty": "hard",
+    "question": "Qual a taxa de mortalidade no estado do Rio Grande do Sul em 2021?",
+    "query": "SELECT COUNT(*) AS total_internacoes, SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS taxa_mortalidade FROM internacoes i JOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\" WHERE mu.\"SG_UF\" = 'RS' AND EXTRACT(YEAR FROM \"DT_INTER\") = 2021;",
+    "tables": [
+      "internacoes",
+      "municipios"
+    ],
+    "notes": "CRITICAL: mortes table absorbed, dado_ibge removed. Filter state via municipios.SG_UF = 'RS'. Use MORTE boolean with CASE WHEN for rate. Result: ~7.84%",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS taxa_mortalidade FROM internacoes i JOIN municipios mu ON i.\"MUNIC_RES\" = mu....\n                                                                          ^",
+    "seconds": 0.0006585830124095082,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual a taxa de mortalidade no estado do Rio Grande do Sul em 2021?",
+    "sql": "SELECT ROUND(SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS taxa_mortalidade FROM internacao i JOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\" WHERE mu.\"SG_UF\" = 'RS' AND year(DT_SAIDA) = 2021",
+    "category": "taxa",
+    "prior_reason": "'No estado do RS' aceita residência ou local do atendimento."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual foi a taxa de mortalidade das internações de pacientes residentes no Rio Grande do Sul, com entrada no hospital em 2021?",
+    "sql": "SELECT ROUND(SUM(CASE WHEN i.MORTE THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS taxa_mortalidade FROM internacao i JOIN municipios mu ON i.MUNIC_RES = mu.CO_MUNICIPIO_6D WHERE mu.SG_UF = 'RS' AND year(i.DT_INTER) = 2021",
+    "reason": "A consulta candidata usa DT_SAIDA, mas a intenção original seleciona internações pela data de entrada (DT_INTER); o SQL foi ajustado para preservar esse recorte. «No estado» também não distingue residência de local do atendimento: a consulta original usa MUNIC_RES, então a pergunta explicita residência do paciente. A taxa é calculada sobre AIHs, a granularidade da tabela.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Qual foi a taxa de mortalidade das internações de pacientes residentes no Rio Grande do Sul, com entrada no hospital em 2021?",
+      "reason": "A redação explicita as convenções usadas pela consulta original: estado definido pela residência do paciente e período pela data de entrada. O SQL calcula a proporção de AIHs com MORTE = true entre as internações de residentes no RS iniciadas em 2021; a junção e os filtros são adequados."
+    }
+  },
+  "status": "Corrected",
+  "question": "Qual foi a taxa de mortalidade das internações de pacientes residentes no Rio Grande do Sul, com entrada no hospital em 2021?",
+  "sql": "SELECT ROUND(SUM(CASE WHEN i.MORTE THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS taxa_mortalidade FROM internacao i JOIN municipios mu ON i.MUNIC_RES = mu.CO_MUNICIPIO_6D WHERE mu.SG_UF = 'RS' AND year(i.DT_INTER) = 2021",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "taxa_mortalidade"
+    ],
+    "rows": [
+      [
+        7.84
+      ]
+    ],
+    "truncated": false,
+    "seconds": 1.597677375015337
+  },
+  "difficulty": "hard",
+  "category": "taxa",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta final esclarece uma interpretação razoável da original: residência no RS e ano pela data de entrada. O SQL aplica esses filtros e usa MORTE, que indica óbito durante a internação, com a proporção de óbitos sobre todas as internações elegíveis como denominador. A unidade é internação, não pessoa única; a junção com municipios não causa perda relevante para o RS."
+  }
+}

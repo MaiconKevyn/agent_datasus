@@ -1,0 +1,49 @@
+{
+  "id": "GT159",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        0,
+        0
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 0,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta informa 0 internações, que coincide com o resultado esperado para o total de valores nulos. Porém, o SQL executado filtra por `(VAL_TOT IS NOT NULL) IS NULL`, condição que não calcula a quantidade de valores nulos; a coincidência do resultado não torna a consulta semanticamente correta.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A execução mostra resultado sem linhas e replay com contagem 0; a resposta relata esse resultado. A consulta não testa corretamente se VAL_TOT é nulo, então o 0 não comprova a quantidade de valores nulos, mas isso não torna a descrição do resultado da execução infiel."
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "id": "GT234",
+  "original": {
+    "id": "GT234",
+    "difficulty": "hard",
+    "question": "Quais capitulos CID concentram mais internacoes de alto custo acima do percentil 99 do valor total?",
+    "query": "WITH limite AS (SELECT QUANTILE_CONT(\"VAL_TOT\", 0.99) AS p99_valor FROM internacoes WHERE \"VAL_TOT\" IS NOT NULL), alto_custo AS (SELECT i.\"DIAG_PRINC\", i.\"VAL_TOT\" FROM internacoes i, limite l WHERE i.\"VAL_TOT\" > l.p99_valor) SELECT c.\"DS_CAPITULO\" AS capitulo_cid, COUNT(*) AS internacoes_alto_custo, ROUND(SUM(a.\"VAL_TOT\"), 2) AS custo_total_alto_custo FROM alto_custo a JOIN cid c ON a.\"DIAG_PRINC\" = c.\"CID\" GROUP BY c.\"DS_CAPITULO\" ORDER BY internacoes_alto_custo DESC LIMIT 10;",
+    "tables": [
+      "internacoes",
+      "cid"
+    ],
+    "notes": "Tema: custos. Metrica: high_cost_outliers. Denominador/escopo: internacoes acima do P99 de VAL_TOT. Calcula P99 de VAL_TOT e agrega internacoes de alto custo por capitulo CID.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... NULL), alto_custo AS (SELECT i.\"DIAG_PRINC\", i.\"VAL_TOT\" FROM internacoes i, limite l WHERE i.\"VAL_TOT\" > l.p99_valor...\n                                                                          ^",
+    "seconds": 0.0010593750048428774,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais capitulos CID concentram mais internacoes de alto custo acima do percentil 99 do valor total?",
+    "sql": "WITH limite AS (SELECT QUANTILE_CONT(\"VAL_TOT\", 0.99) AS p99_valor FROM internacao WHERE \"VAL_TOT\" IS NOT NULL), alto_custo AS (SELECT i.\"DIAG_PRINC\", i.\"VAL_TOT\" FROM internacao i, limite l WHERE i.\"VAL_TOT\" > l.p99_valor) SELECT c.\"DS_CAPITULO\" AS capitulo_cid, COUNT(*) AS internacoes_alto_custo, ROUND(SUM(a.\"VAL_TOT\"), 2) AS custo_total_alto_custo FROM alto_custo a LEFT JOIN cid c ON a.\"DIAG_PRINC\" = c.\"CID\" GROUP BY c.\"DS_CAPITULO\" ORDER BY internacoes_alto_custo DESC",
+    "category": "agregacao_complexa",
+    "prior_reason": "Capítulo completado por cid_manuais; aceita as duas."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais são os 10 capítulos CID com mais internações de alto custo, considerando internações com valor total acima do percentil 99 do valor total?",
+    "sql": "WITH limite AS (SELECT QUANTILE_CONT(VAL_TOT, 0.99) AS p99_valor FROM internacao WHERE VAL_TOT IS NOT NULL), cid_completo AS (SELECT CID, DS_CAPITULO FROM cid UNION ALL SELECT CID, DS_CAPITULO FROM cid_manuais), alto_custo AS (SELECT i.DIAG_PRINC, i.VAL_TOT FROM internacao i CROSS JOIN limite l WHERE i.VAL_TOT IS NOT NULL AND i.VAL_TOT > l.p99_valor) SELECT c.DS_CAPITULO AS capitulo_cid, COUNT(*) AS internacoes_alto_custo, ROUND(SUM(a.VAL_TOT), 2) AS custo_total_alto_custo FROM alto_custo a LEFT JOIN cid_completo c ON a.DIAG_PRINC = c.CID GROUP BY c.DS_CAPITULO ORDER BY internacoes_alto_custo DESC LIMIT 10",
+    "reason": "A candidata removeu o limite de 10 resultados do SQL original, então a pergunta explicita os 10 capítulos. O LEFT JOIN apenas com cid deixa sem capítulo os diagnósticos principais que só existem em cid_manuais; a junção com a dimensão complementada evita essa omissão. O limiar continua sendo o percentil 99 do VAL_TOT no conjunto de internações com valor informado, e a contagem é de AIHs.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Quais são os 10 capítulos CID com mais internações de alto custo, considerando internações com valor total acima do percentil 99 do valor total?",
+      "reason": "A consulta calcula o percentil 99 sobre o valor total das AIHs e agrupa as que o excedem pelo capítulo do diagnóstico principal. O uso de cid_manuais complementa os códigos ausentes de cid; o LEFT JOIN preserva eventuais AIHs sem correspondência. A contagem está na granularidade de internação, e o limite de 10 corresponde ao pedido."
+    }
+  },
+  "status": "Corrected",
+  "question": "Quais são os 10 capítulos CID com mais internações de alto custo, considerando internações com valor total acima do percentil 99 do valor total?",
+  "sql": "WITH limite AS (SELECT QUANTILE_CONT(VAL_TOT, 0.99) AS p99_valor FROM internacao WHERE VAL_TOT IS NOT NULL), cid_completo AS (SELECT CID, DS_CAPITULO FROM cid UNION ALL SELECT CID, DS_CAPITULO FROM cid_manuais), alto_custo AS (SELECT i.DIAG_PRINC, i.VAL_TOT FROM internacao i CROSS JOIN limite l WHERE i.VAL_TOT IS NOT NULL AND i.VAL_TOT > l.p99_valor) SELECT c.DS_CAPITULO AS capitulo_cid, COUNT(*) AS internacoes_alto_custo, ROUND(SUM(a.VAL_TOT), 2) AS custo_total_alto_custo FROM alto_custo a LEFT JOIN cid_completo c ON a.DIAG_PRINC = c.CID GROUP BY c.DS_CAPITULO ORDER BY internacoes_alto_custo DESC LIMIT 10",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "capitulo_cid",
+      "internacoes_alto_custo",
+      "custo_total_alto_custo"
+    ],
+    "rows": [
+      [
+        "I. Algumas doenças infecciosas e parasitárias",
+        501318,
+        21715125286.86
+      ],
+      [
+        "IX. Doenças do aparelho circulatório",
+        443207,
+        15460087944.05
+      ],
+      [
+        "XVI. Algumas afecções originadas no período perinatal",
+        280884,
+        10777235154.1
+      ],
+      [
+        "X. Doenças do aparelho respiratório",
+        232159,
+        8603000412.1
+      ],
+      [
+        "XIX. Lesões, envenenamento e outras consequências de causas externas",
+        120541,
+        4225420670.74
+      ],
+      [
+        "XIV. Doenças do aparelho geniturinário",
+        113983,
+        4545675015.52
+      ],
+      [
+        "XI. Doenças do aparelho digestivo",
+        89112,
+        4854756138.76
+      ],
+      [
+        "II. Neoplasias [tumores]",
+        86820,
+        3239240846.91
+      ],
+      [
+        "XVII. Malformações congênitas, deformidades e anomalias cromossômicas",
+        78076,
+        3037301047.7
+      ],
+      [
+        "VI. Doenças do sistema nervoso",
+        55785,
+        2976646352.82
+      ]
+    ],
+    "truncated": false,
+    "seconds": 27.46811254095519
+  },
+  "difficulty": "hard",
+  "category": "agregacao_complexa",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta final preserva a intenção da original e torna explícito o recorte de alto custo: internações com VAL_TOT acima do percentil 99 calculado sobre os valores não nulos de toda a base. O SQL conta internações — uma linha por AIH —, atribui cada uma ao capítulo do diagnóstico principal e soma VAL_TOT nesse mesmo recorte. O complemento cid_manuais cobre códigos ausentes de cid, sem duplicar códigos; não há joins que multipliquem internações. Portanto, a unidade, o denominador do percentil e o período correspondem ao escopo pedido."
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "NI08",
+  "system": "text-to-sql-chatbot",
+  "category": "Assistência",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano",
+      "diferenca_mortalidade_pontos_percentuais"
+    ],
+    "row_count": 4,
+    "rows": [
+      [
+        2016,
+        19.27
+      ],
+      [
+        2017,
+        18.49
+      ],
+      [
+        2018,
+        18.17
+      ],
+      [
+        2019,
+        17.51
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa as diferenças solicitadas para todos os anos: 19,27 p.p. em 2016, 18,49 em 2017, 18,17 em 2018 e 17,51 em 2019. Os valores coincidem com os resultados da execução, e a conclusão de que a diferença diminuiu ao longo do período é sustentada por eles. O SQL calcula a diferença entre as taxas de mortalidade de AIHs com e sem UTI; o nome da coluna é apenas diferente.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os quatro valores em pontos percentuais correspondem exatamente às linhas retornadas pela execução SQL, que calcula a taxa de mortalidade com UTI menos a taxa sem UTI por ano de alta. A afirmação de que a diferença diminuiu também é sustentada pelos valores, que caem em cada ano de 2016 a 2019."
+  }
+}

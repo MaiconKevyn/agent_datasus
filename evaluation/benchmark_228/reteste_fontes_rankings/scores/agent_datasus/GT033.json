@@ -1,0 +1,51 @@
+{
+  "id": "GT033",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "idade_media",
+      "_base",
+      "_validos_idade_media"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        39.83804216315965,
+        211824495,
+        211824495
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 39.83804216315965,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 39,84 anos, arredondamento da média calculada de 39,83804216315965. A consulta calcula a média de IDADE; o AVG ignora valores nulos, e a execução mostra 211.824.495 registros e 211.824.495 idades válidas.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A média calculada é 39,838 anos, arredondada corretamente para 39,84. O resultado informa 211.824.495 linhas e o catálogo confirma que cada linha da tabela internacao corresponde a uma AIH; todas as linhas têm idade válida. O intervalo de entrada de 2008–2025 também é compatível com o catálogo."
+  }
+}

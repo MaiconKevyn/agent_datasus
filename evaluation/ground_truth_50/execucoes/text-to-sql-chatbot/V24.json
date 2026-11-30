@@ -1,0 +1,22 @@
+{
+  "state": "answered",
+  "answer": "AIHs com código de instrução maior que zero ausente do cadastro, alta em maio de 2012: 0. “Encerradas em maio de 2012” significa alta (DT_SAIDA) nesse mês. “Código que não aparece no cadastro” significa que o código INSTRU não tem correspondência na dimensão instrucao.",
+  "context": [
+    "“Encerradas em maio de 2012” significa alta (DT_SAIDA) nesse mês.",
+    "“Código que não aparece no cadastro” significa que o código INSTRU não tem correspondência na dimensão instrucao."
+  ],
+  "sql": "SELECT COUNT(*) AS total_aih\nFROM internacao i\nLEFT JOIN instrucao d ON i.INSTRU = d.INSTRU\nWHERE year(i.DT_SAIDA) = 2012\n  AND month(i.DT_SAIDA) = 5\n  AND i.INSTRU > 0\n  AND d.INSTRU IS NULL;",
+  "rows": [
+    [
+      0
+    ]
+  ],
+  "columns": [
+    "total_aih"
+  ],
+  "truncated": false,
+  "error": null,
+  "id": "V24",
+  "pergunta": "Entre as AIHs encerradas em maio de 2012, quantas tinham um código de instrução maior que zero que não aparece no cadastro de graus de instrução?",
+  "segundos": 3.5073471670039
+}

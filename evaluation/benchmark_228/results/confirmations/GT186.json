@@ -1,0 +1,93 @@
+{
+  "id": "GT186",
+  "original": {
+    "id": "GT186",
+    "difficulty": "medium",
+    "question": "Quais sao os 10 hospitais com maior numero absoluto de mortes?",
+    "query": "SELECT i.\"CNES\", COALESCE(h.\"NO_HOSPITAL\", 'Sem nome cadastrado') AS hospital, COUNT(*) AS total_mortes FROM internacoes i JOIN hospital h ON i.\"CNES\" = h.\"CNES\" WHERE i.\"MORTE\" = true GROUP BY i.\"CNES\", h.\"NO_HOSPITAL\" ORDER BY total_mortes DESC LIMIT 10;",
+    "tables": [
+      "internacoes",
+      "hospital"
+    ],
+    "notes": "Tema: mortalidade hospitalar. Metrica: top_n_deaths. Denominador/escopo: mortes por hospital. Ranqueia hospitais por contagem de MORTE=true.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... nome cadastrado') AS hospital, COUNT(*) AS total_mortes FROM internacoes i JOIN hospital h ON i.\"CNES\" = h.\"CNES\" WHERE...\n                                                                         ^",
+    "seconds": 0.0006857499829493463,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais sao os 10 hospitais com maior numero absoluto de mortes?",
+    "sql": "SELECT h.NO_HOSPITAL AS hospital, COUNT(*) AS mortes FROM internacao i JOIN hospital h ON i.CNES = h.CNES\nWHERE i.MORTE GROUP BY h.CNES, 1 ORDER BY mortes DESC LIMIT 10",
+    "category": "hospital",
+    "prior_reason": "hospital tem dados."
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Quais sao os 10 hospitais com maior numero absoluto de mortes?",
+    "reason": "A consulta conta as AIHs com MORTE = true por CNES e nome do hospital, sem multiplicar nem excluir internações: todas as internações têm correspondência em hospital.CNES. O agrupamento por CNES distingue estabelecimentos, e a ordenação descendente seleciona os maiores totais."
+  },
+  "status": "Corrected",
+  "question": "Quais sao os 10 hospitais com maior numero absoluto de mortes?",
+  "sql": "SELECT h.NO_HOSPITAL AS hospital, COUNT(*) AS mortes FROM internacao i JOIN hospital h ON i.CNES = h.CNES\nWHERE i.MORTE GROUP BY h.CNES, 1 ORDER BY mortes DESC LIMIT 10",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "hospital",
+      "mortes"
+    ],
+    "rows": [
+      [
+        "HOSPITAL DA RESTAURACAO",
+        59978
+      ],
+      [
+        "HOSPITAL DE BASE DE SAO JOSE DO RIO PRETO",
+        42062
+      ],
+      [
+        "INSTITUTO DO CANCER DO ESTADO DE SAO PAULO",
+        39888
+      ],
+      [
+        "HGNI HOSPITAL GERAL DE NOVA IGUACU",
+        38185
+      ],
+      [
+        "HOSPITAL NOSSA SENHORA DA CONCEICAO",
+        38183
+      ],
+      [
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        37063
+      ],
+      [
+        "SANTA CASA DE BELO HORIZONTE",
+        36918
+      ],
+      [
+        "HOSP STA MARCELINA SAO PAULO",
+        36647
+      ],
+      [
+        "HGF HOSPITAL GERAL DE FORTALEZA",
+        36544
+      ],
+      [
+        "HOSPITAL GERAL DO ESTADO DR OSVALDO BRANDAO VILELA",
+        34095
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.29523745796177536
+  },
+  "difficulty": "medium",
+  "category": "hospital",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta e a SQL são semanticamente consistentes: MORTE conta óbitos ocorridos durante a internação, o vínculo por CNES cobre 100% das internações e o agrupamento por CNES distingue os hospitais; COUNT(*) conta AIHs com óbito, sem duplicação no join. A unidade é internação/AIH, não pessoas únicas. O resultado abrange todo o período disponível (2008–2025), cujo fim de 2025 está incompleto; isso limita a interpretação temporal, mas não contradiz o pedido sem recorte de período. A listagem mostra apenas 5 linhas apesar de row_count 10, o que pode ser uma prévia truncada, não um problema demonstrado na SQL."
+  }
+}

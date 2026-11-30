@@ -1,0 +1,198 @@
+{
+  "state": "answered",
+  "answer": "O custo médio de UTI variou conforme a especialidade do leito e o sexo. Os maiores valores foram em **“Não documentado”**: R$ 13.588,50 para pacientes do sexo feminino e R$ 13.345,59 para o masculino. Entre as especialidades identificadas, o maior custo médio foi em **Pediátrico** para mulheres (R$ 6.077,34) e em **Reabilitação** para homens (R$ 6.763,90); os menores foram em **Obstétrico** para mulheres (R$ 1.541,82) e **Leito dia / AIDS** para homens (R$ 1.025,53). Os valores são nominais, sem correção inflacionária. A análise considera como valor de UTI registrado apenas valores positivos.",
+  "sql": "SELECT\n  i.ESPEC AS codigo_especialidade,\n  CASE i.ESPEC\n    WHEN 1 THEN 'Cirúrgico'\n    WHEN 2 THEN 'Obstétrico'\n    WHEN 3 THEN 'Clínico'\n    WHEN 4 THEN 'Crônicos'\n    WHEN 5 THEN 'Psiquiatria'\n    WHEN 6 THEN 'Pneumologia sanitária'\n    WHEN 7 THEN 'Pediátrico'\n    WHEN 8 THEN 'Reabilitação'\n    WHEN 9 THEN 'Leito dia / cirúrgico'\n    WHEN 10 THEN 'Leito dia / AIDS'\n    WHEN 11 THEN 'Leito dia / fibrose cística'\n    WHEN 12 THEN 'Leito dia / intercorrência pós-transplante'\n    WHEN 13 THEN 'Leito dia / geriatria'\n    WHEN 14 THEN 'Leito dia / saúde mental'\n    WHEN 17 THEN 'Não documentado'\n    WHEN 87 THEN 'Saúde mental (longa permanência)'\n  END AS especialidade_leito,\n  s.DESCRICAO AS sexo,\n  ROUND(AVG(i.VAL_UTI), 2) AS custo_medio_uti\nFROM internacao i\nJOIN sexo s ON i.SEXO = s.SEXO\nWHERE i.VAL_UTI > 0\nGROUP BY i.ESPEC, especialidade_leito, s.DESCRICAO\nORDER BY especialidade_leito, s.DESCRICAO",
+  "rows": [
+    {
+      "codigo_especialidade": 1,
+      "especialidade_leito": "Cirúrgico",
+      "sexo": "Feminino",
+      "custo_medio_uti": 2799.32
+    },
+    {
+      "codigo_especialidade": 1,
+      "especialidade_leito": "Cirúrgico",
+      "sexo": "Masculino",
+      "custo_medio_uti": 3053.92
+    },
+    {
+      "codigo_especialidade": 3,
+      "especialidade_leito": "Clínico",
+      "sexo": "Feminino",
+      "custo_medio_uti": 5016.91
+    },
+    {
+      "codigo_especialidade": 3,
+      "especialidade_leito": "Clínico",
+      "sexo": "Masculino",
+      "custo_medio_uti": 5150.81
+    },
+    {
+      "codigo_especialidade": 10,
+      "especialidade_leito": "Leito dia / AIDS",
+      "sexo": "Feminino",
+      "custo_medio_uti": 2523.24
+    },
+    {
+      "codigo_especialidade": 10,
+      "especialidade_leito": "Leito dia / AIDS",
+      "sexo": "Masculino",
+      "custo_medio_uti": 1025.53
+    },
+    {
+      "codigo_especialidade": 9,
+      "especialidade_leito": "Leito dia / cirúrgico",
+      "sexo": "Feminino",
+      "custo_medio_uti": 1725.15
+    },
+    {
+      "codigo_especialidade": 9,
+      "especialidade_leito": "Leito dia / cirúrgico",
+      "sexo": "Masculino",
+      "custo_medio_uti": 1238.66
+    },
+    {
+      "codigo_especialidade": 11,
+      "especialidade_leito": "Leito dia / fibrose cística",
+      "sexo": "Feminino",
+      "custo_medio_uti": 2211.99
+    },
+    {
+      "codigo_especialidade": 11,
+      "especialidade_leito": "Leito dia / fibrose cística",
+      "sexo": "Masculino",
+      "custo_medio_uti": 1317.59
+    },
+    {
+      "codigo_especialidade": 12,
+      "especialidade_leito": "Leito dia / intercorrência pós-transplante",
+      "sexo": "Feminino",
+      "custo_medio_uti": 3557.37
+    },
+    {
+      "codigo_especialidade": 12,
+      "especialidade_leito": "Leito dia / intercorrência pós-transplante",
+      "sexo": "Masculino",
+      "custo_medio_uti": 3333.94
+    },
+    {
+      "codigo_especialidade": 17,
+      "especialidade_leito": "Não documentado",
+      "sexo": "Feminino",
+      "custo_medio_uti": 13588.5
+    },
+    {
+      "codigo_especialidade": 17,
+      "especialidade_leito": "Não documentado",
+      "sexo": "Masculino",
+      "custo_medio_uti": 13345.59
+    },
+    {
+      "codigo_especialidade": 2,
+      "especialidade_leito": "Obstétrico",
+      "sexo": "Feminino",
+      "custo_medio_uti": 1541.82
+    },
+    {
+      "codigo_especialidade": 2,
+      "especialidade_leito": "Obstétrico",
+      "sexo": "Masculino",
+      "custo_medio_uti": 4025.54
+    },
+    {
+      "codigo_especialidade": 7,
+      "especialidade_leito": "Pediátrico",
+      "sexo": "Feminino",
+      "custo_medio_uti": 6077.34
+    },
+    {
+      "codigo_especialidade": 7,
+      "especialidade_leito": "Pediátrico",
+      "sexo": "Masculino",
+      "custo_medio_uti": 5800.07
+    },
+    {
+      "codigo_especialidade": 6,
+      "especialidade_leito": "Pneumologia sanitária",
+      "sexo": "Feminino",
+      "custo_medio_uti": 4635.09
+    },
+    {
+      "codigo_especialidade": 6,
+      "especialidade_leito": "Pneumologia sanitária",
+      "sexo": "Masculino",
+      "custo_medio_uti": 5329.95
+    },
+    {
+      "codigo_especialidade": 8,
+      "especialidade_leito": "Reabilitação",
+      "sexo": "Feminino",
+      "custo_medio_uti": 5175.74
+    },
+    {
+      "codigo_especialidade": 8,
+      "especialidade_leito": "Reabilitação",
+      "sexo": "Masculino",
+      "custo_medio_uti": 6763.9
+    }
+  ],
+  "columns": [
+    "codigo_especialidade",
+    "especialidade_leito",
+    "sexo",
+    "custo_medio_uti"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.28631383390165865,
+  "executed": true,
+  "kind": "answered",
+  "latency": 8.035841875011101,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12720,
+        "completion_tokens": 696,
+        "total_tokens": 13416,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 428,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 147,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 1149,
+        "completion_tokens": 179,
+        "total_tokens": 1328,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1146,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 8.679174834047444,
+  "system": "health-system-chatbot",
+  "id": "GT119",
+  "question": "Qual o custo médio de UTI por especialidade do leito registrada na AIH e sexo do paciente, considerando apenas internações com valor de UTI registrado?"
+}

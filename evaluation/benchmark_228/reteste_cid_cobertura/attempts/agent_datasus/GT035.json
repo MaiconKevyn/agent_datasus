@@ -1,0 +1,56 @@
+{
+  "state": "respondido",
+  "answer": "CID principal (código): O800 (Parto espontâneo cefálico) — Internações (AIHs): 13.546.739.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Ranking solicitado: 1 grupos por Internações (AIHs).",
+    "Empates no limite do ranking estão incluídos.",
+    "Descrições dos diagnósticos: DATASUS CID-10 V2008."
+  ],
+  "sql": "SELECT * FROM (\nSELECT i.DIAG_PRINC AS cid_principal, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nGROUP BY 1\n) AS grupos\nQUALIFY rank() OVER (ORDER BY aihs DESC NULLS LAST) <= ?\nORDER BY aihs DESC NULLS LAST, cid_principal ASC NULLS LAST\nLIMIT 51",
+  "params": [
+    1
+  ],
+  "rows": [
+    [
+      "O800",
+      13546739
+    ]
+  ],
+  "columns": [
+    "cid_principal",
+    "aihs"
+  ],
+  "sql_seconds": 0.25148,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.1778391250409186,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5030,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5027
+        },
+        "output_tokens": 169,
+        "output_tokens_details": {
+          "reasoning_tokens": 74
+        },
+        "total_tokens": 5199
+      }
+    }
+  ],
+  "wall_seconds": 3.3508211249718443,
+  "system": "agent_datasus",
+  "id": "GT035",
+  "question": "Qual é o diagnóstico principal mais comum entre as internações hospitalares do SUS? Em caso de empate, liste todos os diagnósticos empatados."
+}

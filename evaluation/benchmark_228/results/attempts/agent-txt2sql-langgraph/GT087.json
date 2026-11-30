@@ -1,0 +1,333 @@
+{
+  "state": "answerable",
+  "answer": "A taxa de mortalidade por ano de internação foi:\n\n| Ano | MA | RS |\n|---|---:|---:|\n| 2008 | 1,36% | 4,33% |\n| 2009 | 1,44% | 4,49% |\n| 2010 | 1,42% | 4,60% |\n| 2011 | 1,58% | 4,62% |\n| 2012 | 1,90% | 4,62% |\n| 2013 | 2,11% | 4,80% |\n| 2014 | 2,20% | 4,71% |\n| 2015 | 2,35% | 4,81% |\n| 2016 | 2,50% | 5,12% |\n| 2017 | 2,42% | 5,06% |\n\nNo período apresentado, as taxas foram maiores no RS em todos os anos. Em ambas as UFs, houve aumento geral entre 2008 e 2017, com leve recuo em 2017.",
+  "sql": "SELECT m.SG_UF AS uf_residencia, EXTRACT(YEAR FROM i.DT_INTER) AS ano_internacao, COUNT(*) AS total_internacoes, COUNT(*) FILTER (WHERE i.MORTE = TRUE) AS obitos, 100.0 * COUNT(*) FILTER (WHERE i.MORTE = TRUE) / COUNT(*) AS taxa_mortalidade_percentual FROM internacao AS i JOIN municipios AS m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D WHERE m.SG_UF IN ('MA', 'RS') GROUP BY m.SG_UF, EXTRACT(YEAR FROM i.DT_INTER) ORDER BY ano_internacao, uf_residencia;",
+  "rows": [
+    {
+      "uf_residencia": "MA",
+      "ano_internacao": 2008,
+      "total_internacoes": 341139,
+      "obitos": 4643,
+      "taxa_mortalidade_percentual": 1.3610287888514652
+    },
+    {
+      "uf_residencia": "RS",
+      "ano_internacao": 2008,
+      "total_internacoes": 719196,
+      "obitos": 31107,
+      "taxa_mortalidade_percentual": 4.32524652528657
+    },
+    {
+      "uf_residencia": "MA",
+      "ano_internacao": 2009,
+      "total_internacoes": 377322,
+      "obitos": 5431,
+      "taxa_mortalidade_percentual": 1.4393541855497427
+    },
+    {
+      "uf_residencia": "RS",
+      "ano_internacao": 2009,
+      "total_internacoes": 729539,
+      "obitos": 32722,
+      "taxa_mortalidade_percentual": 4.485298249990747
+    },
+    {
+      "uf_residencia": "MA",
+      "ano_internacao": 2010,
+      "total_internacoes": 404975,
+      "obitos": 5767,
+      "taxa_mortalidade_percentual": 1.4240385208963515
+    },
+    {
+      "uf_residencia": "RS",
+      "ano_internacao": 2010,
+      "total_internacoes": 722677,
+      "obitos": 33223,
+      "taxa_mortalidade_percentual": 4.597212862731206
+    },
+    {
+      "uf_residencia": "MA",
+      "ano_internacao": 2011,
+      "total_internacoes": 412163,
+      "obitos": 6514,
+      "taxa_mortalidade_percentual": 1.5804426889361733
+    },
+    {
+      "uf_residencia": "RS",
+      "ano_internacao": 2011,
+      "total_internacoes": 710975,
+      "obitos": 32864,
+      "taxa_mortalidade_percentual": 4.622384753331692
+    },
+    {
+      "uf_residencia": "MA",
+      "ano_internacao": 2012,
+      "total_internacoes": 396930,
+      "obitos": 7552,
+      "taxa_mortalidade_percentual": 1.9026024739878569
+    },
+    {
+      "uf_residencia": "RS",
+      "ano_internacao": 2012,
+      "total_internacoes": 723531,
+      "obitos": 33394,
+      "taxa_mortalidade_percentual": 4.615420762897513
+    },
+    {
+      "uf_residencia": "MA",
+      "ano_internacao": 2013,
+      "total_internacoes": 419699,
+      "obitos": 8849,
+      "taxa_mortalidade_percentual": 2.1084157932232386
+    },
+    {
+      "uf_residencia": "RS",
+      "ano_internacao": 2013,
+      "total_internacoes": 738183,
+      "obitos": 35410,
+      "taxa_mortalidade_percentual": 4.796913502478382
+    },
+    {
+      "uf_residencia": "MA",
+      "ano_internacao": 2014,
+      "total_internacoes": 423596,
+      "obitos": 9339,
+      "taxa_mortalidade_percentual": 2.2046950396132163
+    },
+    {
+      "uf_residencia": "RS",
+      "ano_internacao": 2014,
+      "total_internacoes": 764249,
+      "obitos": 35973,
+      "taxa_mortalidade_percentual": 4.706973774254203
+    },
+    {
+      "uf_residencia": "MA",
+      "ano_internacao": 2015,
+      "total_internacoes": 426330,
+      "obitos": 10015,
+      "taxa_mortalidade_percentual": 2.3491192268899677
+    },
+    {
+      "uf_residencia": "RS",
+      "ano_internacao": 2015,
+      "total_internacoes": 759829,
+      "obitos": 36540,
+      "taxa_mortalidade_percentual": 4.808976756612343
+    },
+    {
+      "uf_residencia": "MA",
+      "ano_internacao": 2016,
+      "total_internacoes": 409604,
+      "obitos": 10224,
+      "taxa_mortalidade_percentual": 2.4960693743225164
+    },
+    {
+      "uf_residencia": "RS",
+      "ano_internacao": 2016,
+      "total_internacoes": 750360,
+      "obitos": 38450,
+      "taxa_mortalidade_percentual": 5.124207047283971
+    },
+    {
+      "uf_residencia": "MA",
+      "ano_internacao": 2017,
+      "total_internacoes": 438308,
+      "obitos": 10592,
+      "taxa_mortalidade_percentual": 2.416565520136525
+    },
+    {
+      "uf_residencia": "RS",
+      "ano_internacao": 2017,
+      "total_internacoes": 753112,
+      "obitos": 38119,
+      "taxa_mortalidade_percentual": 5.061531352574384
+    },
+    {
+      "uf_residencia": "MA",
+      "ano_internacao": 2018,
+      "total_internacoes": 471053,
+      "obitos": 11004,
+      "taxa_mortalidade_percentual": 2.336042865664798
+    },
+    {
+      "uf_residencia": "RS",
+      "ano_internacao": 2018,
+      "total_internacoes": 747394,
+      "obitos": 39044,
+      "taxa_mortalidade_percentual": 5.224018389229777
+    },
+    {
+      "uf_residencia": "MA",
+      "ano_internacao": 2019,
+      "total_internacoes": 463173,
+      "obitos": 11346,
+      "taxa_mortalidade_percentual": 2.449624654286843
+    },
+    {
+      "uf_residencia": "RS",
+      "ano_internacao": 2019,
+      "total_internacoes": 769415,
+      "obitos": 39792,
+      "taxa_mortalidade_percentual": 5.171721372731231
+    },
+    {
+      "uf_residencia": "MA",
+      "ano_internacao": 2020,
+      "total_internacoes": 395167,
+      "obitos": 14778,
+      "taxa_mortalidade_percentual": 3.739684740881703
+    },
+    {
+      "uf_residencia": "RS",
+      "ano_internacao": 2020,
+      "total_internacoes": 664747,
+      "obitos": 42609,
+      "taxa_mortalidade_percentual": 6.409807039369865
+    },
+    {
+      "uf_residencia": "MA",
+      "ano_internacao": 2021,
+      "total_internacoes": 456436,
+      "obitos": 17704,
+      "taxa_mortalidade_percentual": 3.878747513342506
+    },
+    {
+      "uf_residencia": "RS",
+      "ano_internacao": 2021,
+      "total_internacoes": 719533,
+      "obitos": 56408,
+      "taxa_mortalidade_percentual": 7.839529250222019
+    },
+    {
+      "uf_residencia": "MA",
+      "ano_internacao": 2022,
+      "total_internacoes": 482349,
+      "obitos": 14015,
+      "taxa_mortalidade_percentual": 2.9055725211413312
+    },
+    {
+      "uf_residencia": "RS",
+      "ano_internacao": 2022,
+      "total_internacoes": 772181,
+      "obitos": 45561,
+      "taxa_mortalidade_percentual": 5.900300577196279
+    },
+    {
+      "uf_residencia": "MA",
+      "ano_internacao": 2023,
+      "total_internacoes": 486435,
+      "obitos": 14150,
+      "taxa_mortalidade_percentual": 2.908918971702283
+    },
+    {
+      "uf_residencia": "RS",
+      "ano_internacao": 2023,
+      "total_internacoes": 799640,
+      "obitos": 42072,
+      "taxa_mortalidade_percentual": 5.261367615426942
+    },
+    {
+      "uf_residencia": "MA",
+      "ano_internacao": 2024,
+      "total_internacoes": 501652,
+      "obitos": 14726,
+      "taxa_mortalidade_percentual": 2.9355011043512236
+    },
+    {
+      "uf_residencia": "RS",
+      "ano_internacao": 2024,
+      "total_internacoes": 829228,
+      "obitos": 45470,
+      "taxa_mortalidade_percentual": 5.483413488208309
+    },
+    {
+      "uf_residencia": "MA",
+      "ano_internacao": 2025,
+      "total_internacoes": 487856,
+      "obitos": 14312,
+      "taxa_mortalidade_percentual": 2.9336525532124234
+    },
+    {
+      "uf_residencia": "RS",
+      "ano_internacao": 2025,
+      "total_internacoes": 804248,
+      "obitos": 41375,
+      "taxa_mortalidade_percentual": 5.144557400204912
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.3314049243927002,
+  "executed": true,
+  "kind": "answered",
+  "latency": 9.010681750020012,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8678,
+        "completion_tokens": 292,
+        "total_tokens": 8970,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 33,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 9077,
+        "completion_tokens": 402,
+        "total_tokens": 9479,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 432,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 158,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 1401,
+        "completion_tokens": 243,
+        "total_tokens": 1644,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1398,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 10.003015166032128,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT087",
+  "question": "Qual a evolução anual da taxa de mortalidade por UF de residência do paciente (MA e RS), considerando o ano de internação?"
+}

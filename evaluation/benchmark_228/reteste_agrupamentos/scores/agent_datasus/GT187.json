@@ -1,0 +1,56 @@
+{
+  "id": "GT187",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf_res",
+      "valor_total",
+      "_base",
+      "_validos_valor_total"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "MA",
+        7780473718.57894,
+        7794187,
+        7794187
+      ],
+      [
+        "RS",
+        23982815639.138695,
+        13478037,
+        13478037
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": true,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "agregacao",
+  "reason": "A resposta apresenta valores para MA e RS, mas diverge dos totais esperados: informa R$ 7.780.473.718,58 para MA, em vez de R$ 7.780.473.718,55, e R$ 23.982.815.639,14 para RS, em vez de R$ 23.982.815.639,20. Os valores da resposta correspondem aos resultados da execução arredondados para centavos; a diferença decorre do cálculo sem o cast para duas casas decimais antes da soma usado na referência. O SQL executado, portanto, não reproduz exatamente essa agregação.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores informados correspondem às somas de VAL_TOT retornadas pela execução para MA e RS, arredondadas para centavos. A consulta usa a UF de residência (MUNIC_RES), conforme indicado na resposta. O contexto identifica corretamente a unidade como AIHs; os anos disponíveis também são compatíveis com os metadados da base."
+  }
+}

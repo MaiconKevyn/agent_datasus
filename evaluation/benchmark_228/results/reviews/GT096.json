@@ -1,0 +1,64 @@
+{
+  "id": "GT096",
+  "original": {
+    "id": "GT096",
+    "difficulty": "easy",
+    "question": "Quantos tipos de vínculo previdenciário existem?",
+    "query": "SELECT COUNT(*) AS total_vinculos FROM vincprev;",
+    "tables": [
+      "vincprev"
+    ],
+    "notes": "Simple count of lookup table. Result: 7 types (Aposentado, Empregado, etc.).",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": true,
+    "columns": [
+      "total_vinculos"
+    ],
+    "rows": [
+      [
+        6
+      ]
+    ],
+    "truncated": false,
+    "seconds": 3.1484652910148725
+  },
+  "candidate": {
+    "question": "Quantos tipos de vínculo previdenciário existem?",
+    "sql": "SELECT COUNT(*) AS total_vinculos FROM vincprev",
+    "category": "agregacao_simples",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quantos tipos de vínculo previdenciário estão listados na dimensão?",
+    "sql": "SELECT COUNT(*) AS total_vinculos FROM vincprev;",
+    "reason": "A consulta candidata é executável e conta corretamente as 6 linhas da dimensão. Porém, a dimensão lista apenas os vínculos codificados de 1 a 6; o fato também contém o código 0, que significa não informado e não é um tipo de vínculo listado. A redação foi ajustada para deixar claro que a pergunta se refere à dimensão, sem alterar a intenção de contar os tipos nela disponíveis.",
+    "second_review": {
+      "status": "Corrected",
+      "question": "Quantos tipos de vínculo previdenciário estão listados na dimensão?",
+      "sql": "SELECT COUNT(*) AS total_vinculos FROM vincprev;",
+      "reason": "A pergunta trata da quantidade de registros na dimensão, não dos vínculos observados nas internações. A dimensão contém 6 tipos; o valor 7 indicado nas notas originais não corresponde ao catálogo. A redação candidata preserva a intenção e o SQL conta corretamente os registros."
+    }
+  },
+  "status": "Corrected",
+  "question": "Quantos tipos de vínculo previdenciário estão listados na dimensão?",
+  "sql": "SELECT COUNT(*) AS total_vinculos FROM vincprev;",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "total_vinculos"
+    ],
+    "rows": [
+      [
+        6
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.00042633299017325044
+  },
+  "difficulty": "easy",
+  "category": "agregacao_simples"
+}

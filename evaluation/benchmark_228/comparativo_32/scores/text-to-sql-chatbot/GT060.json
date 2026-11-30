@@ -1,0 +1,47 @@
+{
+  "id": "GT060",
+  "system": "text-to-sql-chatbot",
+  "category": "agregacao_simples",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "valor_medio_nominal_total"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1601.577403367582
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1601.5774033675011,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa R$ 1.601,58, arredondamento adequado da média esperada de R$ 1.601,5774, e esclarece que os valores são nominais, sem ajuste pela inflação. O SQL calcula a média de VAL_TOT em toda a tabela, conforme solicitado; a pequena diferença decimal em relação ao resultado esperado não altera o valor apresentado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A média calculada pela execução é R$ 1.601,5774, que arredondada a centavos resulta em R$ 1.601,58. O catálogo informa que VAL_TOT é nominal e não deflacionado; portanto, a ressalva sobre inflação está fundamentada."
+  }
+}

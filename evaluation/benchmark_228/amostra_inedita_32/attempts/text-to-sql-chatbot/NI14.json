@@ -1,0 +1,67 @@
+{
+  "state": "answered",
+  "answer": "Em 2017, ocorreram **60.314 altas** em hospitais de Curitiba entre pacientes que residiam em outro município. Curitiba se refere ao local do hospital, e não ao município de residência.",
+  "sql": "SELECT COUNT(*) AS altas\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nWHERE year(i.DT_SAIDA) = 2017\n  AND h.MUNIC_MOV = 410690\n  AND i.MUNIC_RES <> h.MUNIC_MOV",
+  "rows": [
+    [
+      60314
+    ]
+  ],
+  "columns": [
+    "altas"
+  ],
+  "sql_seconds": 0.19645950000267476,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 12.043029999942519,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12723,
+        "completion_tokens": 300,
+        "total_tokens": 13023,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 431,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 84,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 498,
+        "completion_tokens": 44,
+        "total_tokens": 542,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 12.600736541906372,
+  "system": "text-to-sql-chatbot",
+  "id": "NI14",
+  "question": "Em 2017, quantas altas ocorreram em hospitais de Curitiba entre pacientes que residiam em outro município?"
+}

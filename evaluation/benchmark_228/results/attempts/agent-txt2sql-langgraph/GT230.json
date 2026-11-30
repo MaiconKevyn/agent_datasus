@@ -1,0 +1,261 @@
+{
+  "state": "answerable",
+  "answer": "O custo médio diário por especialidade e desfecho foi calculado como o custo total da AIH dividido pelos dias-calendário de internação, incluindo as datas de entrada e saída. A amostra dos resultados é:\n\n| Especialidade | Desfecho | Internações | Custo médio por dia |\n|---|---:|---:|---:|\n| Buco maxilo facial | Sem óbito | 66.544.303 | R$ 493,79 |\n| Buco maxilo facial | Óbito | 1.409.582 | R$ 1.330,02 |\n| Cardiologia | Sem óbito | 37.811.332 | R$ 195,96 |\n| Cardiologia | Óbito | 11.108 | R$ 512,87 |\n| Cirurgia geral | Sem óbito | 69.401.186 | R$ 151,42 |\n| Cirurgia geral | Óbito | 7.241.505 | R$ 487,24 |\n| Cirúrgico/diagnóstico/terapêutico | Sem óbito | 22.282.944 | R$ 173,70 |\n| Cirúrgico/diagnóstico/terapêutico | Óbito | 353.963 | R$ 927,94 |\n| Endocrinologia | Sem óbito | 308.622 | R$ 189,95 |\n| Endocrinologia | Óbito | 95.580 | R$ 85,21 |\n| Gastroenterologia | Sem óbito | 3.115.973 | R$ 89,93 |\n| Gastroenterologia | Óbito | 5.303 | R$ 48,87 |\n| Ginecologia | Sem óbito | 112.616 | R$ 149,76 |\n| Ginecologia | Óbito | 7.743 | R$ 230,07 |\n| Nefrologia/urologia | Sem óbito | 286.849 | R$ 47,43 |\n| Nefrologia/urologia | Óbito | 649 | R$ 65,11 |\n| Neurocirurgia | Sem óbito | 2.020.359 | R$ 532,80 |\n| Neurocirurgia | Óbito | 2.554 | R$ 742,49 |\n| Obstetrícia cirúrgica | Sem óbito | 125.769 | R$ 12,77 |\n| Obstetrícia cirúrgica | Óbito | 73 | R$ 58,06 |\n\nO resultado contém 30 grupos; a tabela mostra as linhas disponíveis na amostra.",
+  "sql": "SELECT e.DESCRICAO AS especialidade, i.MORTE AS obito_durante_internacao, COUNT(*) AS quantidade_internacoes, AVG(i.VAL_TOT / (DATE_DIFF('day', i.DT_INTER, i.DT_SAIDA) + 1)) AS custo_medio_por_dia_calendario FROM internacao AS i JOIN especialidade AS e ON i.ESPEC = e.ESPEC WHERE i.DT_INTER IS NOT NULL AND i.DT_SAIDA IS NOT NULL AND DATE_DIFF('day', i.DT_INTER, i.DT_SAIDA) >= 0 GROUP BY e.DESCRICAO, i.MORTE ORDER BY e.DESCRICAO, i.MORTE;",
+  "rows": [
+    {
+      "especialidade": "BUCO MAXILO FACIAL",
+      "obito_durante_internacao": false,
+      "quantidade_internacoes": 66544303,
+      "custo_medio_por_dia_calendario": 493.7853341188026
+    },
+    {
+      "especialidade": "BUCO MAXILO FACIAL",
+      "obito_durante_internacao": true,
+      "quantidade_internacoes": 1409582,
+      "custo_medio_por_dia_calendario": 1330.0213469615674
+    },
+    {
+      "especialidade": "CARDIOLOGIA",
+      "obito_durante_internacao": false,
+      "quantidade_internacoes": 37811332,
+      "custo_medio_por_dia_calendario": 195.95565103565409
+    },
+    {
+      "especialidade": "CARDIOLOGIA",
+      "obito_durante_internacao": true,
+      "quantidade_internacoes": 11108,
+      "custo_medio_por_dia_calendario": 512.869035263829
+    },
+    {
+      "especialidade": "CIRURGIA GERAL",
+      "obito_durante_internacao": false,
+      "quantidade_internacoes": 69401186,
+      "custo_medio_por_dia_calendario": 151.4180659734718
+    },
+    {
+      "especialidade": "CIRURGIA GERAL",
+      "obito_durante_internacao": true,
+      "quantidade_internacoes": 7241505,
+      "custo_medio_por_dia_calendario": 487.2370728991071
+    },
+    {
+      "especialidade": "CIRURGICO/DIAGNOSTICO/TERAPEUTICO",
+      "obito_durante_internacao": false,
+      "quantidade_internacoes": 22282944,
+      "custo_medio_por_dia_calendario": 173.70331883696284
+    },
+    {
+      "especialidade": "CIRURGICO/DIAGNOSTICO/TERAPEUTICO",
+      "obito_durante_internacao": true,
+      "quantidade_internacoes": 353963,
+      "custo_medio_por_dia_calendario": 927.9360754320109
+    },
+    {
+      "especialidade": "ENDOCRINOLOGIA",
+      "obito_durante_internacao": false,
+      "quantidade_internacoes": 308622,
+      "custo_medio_por_dia_calendario": 189.9451373984808
+    },
+    {
+      "especialidade": "ENDOCRINOLOGIA",
+      "obito_durante_internacao": true,
+      "quantidade_internacoes": 95580,
+      "custo_medio_por_dia_calendario": 85.20706652842546
+    },
+    {
+      "especialidade": "GASTROENTEROLOGIA",
+      "obito_durante_internacao": false,
+      "quantidade_internacoes": 3115973,
+      "custo_medio_por_dia_calendario": 89.93244115536797
+    },
+    {
+      "especialidade": "GASTROENTEROLOGIA",
+      "obito_durante_internacao": true,
+      "quantidade_internacoes": 5303,
+      "custo_medio_por_dia_calendario": 48.86584581261712
+    },
+    {
+      "especialidade": "GINECOLOGIA",
+      "obito_durante_internacao": false,
+      "quantidade_internacoes": 112616,
+      "custo_medio_por_dia_calendario": 149.75986765722115
+    },
+    {
+      "especialidade": "GINECOLOGIA",
+      "obito_durante_internacao": true,
+      "quantidade_internacoes": 7743,
+      "custo_medio_por_dia_calendario": 230.07204907475625
+    },
+    {
+      "especialidade": "NEFROLOGIAUROLOGIA",
+      "obito_durante_internacao": false,
+      "quantidade_internacoes": 286849,
+      "custo_medio_por_dia_calendario": 47.428783018057324
+    },
+    {
+      "especialidade": "NEFROLOGIAUROLOGIA",
+      "obito_durante_internacao": true,
+      "quantidade_internacoes": 649,
+      "custo_medio_por_dia_calendario": 65.11441656618416
+    },
+    {
+      "especialidade": "NEUROCIRURGIA",
+      "obito_durante_internacao": false,
+      "quantidade_internacoes": 2020359,
+      "custo_medio_por_dia_calendario": 532.8004936643215
+    },
+    {
+      "especialidade": "NEUROCIRURGIA",
+      "obito_durante_internacao": true,
+      "quantidade_internacoes": 2554,
+      "custo_medio_por_dia_calendario": 742.4894174445449
+    },
+    {
+      "especialidade": "OBSTETRICIA CIRURGICA",
+      "obito_durante_internacao": false,
+      "quantidade_internacoes": 125769,
+      "custo_medio_por_dia_calendario": 12.768112377974553
+    },
+    {
+      "especialidade": "OBSTETRICIA CIRURGICA",
+      "obito_durante_internacao": true,
+      "quantidade_internacoes": 73,
+      "custo_medio_por_dia_calendario": 58.06442932992799
+    },
+    {
+      "especialidade": "OFTALMOLOGIA",
+      "obito_durante_internacao": false,
+      "quantidade_internacoes": 104,
+      "custo_medio_por_dia_calendario": 66.62465605431315
+    },
+    {
+      "especialidade": "OFTALMOLOGIA",
+      "obito_durante_internacao": true,
+      "quantidade_internacoes": 3,
+      "custo_medio_por_dia_calendario": 283.41088468720824
+    },
+    {
+      "especialidade": "ONCOLOGIA",
+      "obito_durante_internacao": false,
+      "quantidade_internacoes": 109942,
+      "custo_medio_por_dia_calendario": 117.11139008447665
+    },
+    {
+      "especialidade": "ONCOLOGIA",
+      "obito_durante_internacao": true,
+      "quantidade_internacoes": 359,
+      "custo_medio_por_dia_calendario": 677.2161514086741
+    },
+    {
+      "especialidade": "ORTOPEDIATRAUMATOLOGIA",
+      "obito_durante_internacao": false,
+      "quantidade_internacoes": 8475,
+      "custo_medio_por_dia_calendario": 20.863815513478954
+    },
+    {
+      "especialidade": "ORTOPEDIATRAUMATOLOGIA",
+      "obito_durante_internacao": true,
+      "quantidade_internacoes": 1,
+      "custo_medio_por_dia_calendario": 35.03
+    },
+    {
+      "especialidade": "OTORRINOLARINGOLOGIA",
+      "obito_durante_internacao": false,
+      "quantidade_internacoes": 248929,
+      "custo_medio_por_dia_calendario": 24.14595715591524
+    },
+    {
+      "especialidade": "OTORRINOLARINGOLOGIA",
+      "obito_durante_internacao": true,
+      "quantidade_internacoes": 46,
+      "custo_medio_por_dia_calendario": 30.0181823879324
+    },
+    {
+      "especialidade": "SAUDE MENTAL",
+      "obito_durante_internacao": false,
+      "quantidade_internacoes": 314791,
+      "custo_medio_por_dia_calendario": 0.0
+    },
+    {
+      "especialidade": "SAUDE MENTAL",
+      "obito_durante_internacao": true,
+      "quantidade_internacoes": 1014,
+      "custo_medio_por_dia_calendario": 0.0
+    }
+  ],
+  "error": null,
+  "sql_seconds": 1.8663523197174072,
+  "executed": true,
+  "kind": "answered",
+  "latency": 12.59279412496835,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8717,
+        "completion_tokens": 412,
+        "total_tokens": 9129,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 72,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 90,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 9139,
+        "completion_tokens": 458,
+        "total_tokens": 9597,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 494,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 183,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 1487,
+        "completion_tokens": 555,
+        "total_tokens": 2042,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1484,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 13.58650541602401,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT230",
+  "question": "Qual é o custo médio por dia-calendário de internação, calculado pela média do custo total por dia de cada AIH, por especialidade do leito conforme a classificação da AIH e por desfecho (óbito ou não durante a internação)? Inclua a quantidade de internações em cada grupo."
+}

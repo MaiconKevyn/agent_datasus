@@ -1,0 +1,47 @@
+{
+  "id": "NI11",
+  "system": "health-system-chatbot",
+  "category": "Financeiro",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs_uso_uti_com_valor_zero"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        0
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 0,
+    "literal_found": false
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta afirma que nenhuma AIH atende aos critérios. O SQL filtra altas em 2019, uso de UTI (MARCA_UTI > 0) e valor de UTI igual a zero; o resultado é 0, sustentando integralmente a conclusão.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta conta as AIHs com alta em 2019 que têm MARCA_UTI > 0 e VAL_UTI = 0; a execução retornou 0. A resposta expressa fielmente esse resultado."
+  }
+}

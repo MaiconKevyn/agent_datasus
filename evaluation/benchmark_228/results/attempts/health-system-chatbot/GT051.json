@@ -1,0 +1,115 @@
+{
+  "state": "answered",
+  "answer": "São Paulo lidera com 10.422.020 internações registradas, seguido por Rio de Janeiro (3.969.784) e Brasília (2.910.843). Completam os dez municípios Salvador (2.576.301), Fortaleza (2.529.412), Belo Horizonte (2.456.799), Curitiba (2.034.729), Manaus (1.941.940), Recife (1.875.925) e Porto Alegre (1.786.945).\n\nOs números correspondem a internações de pacientes agrupadas pelo município de residência — não a pacientes únicos — e as regiões administrativas do Distrito Federal foram agrupadas com Brasília.",
+  "sql": "SELECT\n  COALESCE(m.NO_MUNICIPIO, 'Brasília') AS municipio,\n  COALESCE(m.SG_UF, 'DF') AS uf,\n  COUNT(*) AS internacoes\nFROM internacao i\nLEFT JOIN municipios m\n  ON m.CO_MUNICIPIO_6D = CASE\n    WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010\n    ELSE i.MUNIC_RES\n  END\nGROUP BY 1, 2\nORDER BY internacoes DESC\nLIMIT 10",
+  "rows": [
+    {
+      "municipio": "São Paulo",
+      "uf": "SP",
+      "internacoes": 10422020
+    },
+    {
+      "municipio": "Rio de Janeiro",
+      "uf": "RJ",
+      "internacoes": 3969784
+    },
+    {
+      "municipio": "Brasília",
+      "uf": "DF",
+      "internacoes": 2910843
+    },
+    {
+      "municipio": "Salvador",
+      "uf": "BA",
+      "internacoes": 2576301
+    },
+    {
+      "municipio": "Fortaleza",
+      "uf": "CE",
+      "internacoes": 2529412
+    },
+    {
+      "municipio": "Belo Horizonte",
+      "uf": "MG",
+      "internacoes": 2456799
+    },
+    {
+      "municipio": "Curitiba",
+      "uf": "PR",
+      "internacoes": 2034729
+    },
+    {
+      "municipio": "Manaus",
+      "uf": "AM",
+      "internacoes": 1941940
+    },
+    {
+      "municipio": "Recife",
+      "uf": "PE",
+      "internacoes": 1875925
+    },
+    {
+      "municipio": "Porto Alegre",
+      "uf": "RS",
+      "internacoes": 1786945
+    }
+  ],
+  "columns": [
+    "municipio",
+    "uf",
+    "internacoes"
+  ],
+  "attempts": 1,
+  "sql_seconds": 1.4405286249821074,
+  "executed": true,
+  "kind": "answered",
+  "latency": 8.429710916010663,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12457,
+        "completion_tokens": 467,
+        "total_tokens": 12924,
+        "prompt_tokens_details": {
+          "cached_tokens": 12454,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 186,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 675,
+        "completion_tokens": 140,
+        "total_tokens": 815,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 9.060371084022336,
+  "system": "health-system-chatbot",
+  "id": "GT051",
+  "question": "Quais são os 10 municípios de residência dos pacientes com mais internações? Considere as regiões administrativas do Distrito Federal como Brasília."
+}

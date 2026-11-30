@@ -1,0 +1,137 @@
+{
+  "state": "answered",
+  "answer": "As internações com uso de UTI aumentaram de 472.825 em 2008 para 1.262.640 em 2024. O crescimento foi contínuo até 2021, quando chegaram a 1.183.405; houve recuo em 2022 e nova alta até 2024. Em 2025, foram registradas 1.211.282 internações, mas esse total não deve ser interpretado como queda: os dados do ano estão incompletos. Considerou-se uso de UTI quando `MARCA_UTI > 0`.",
+  "sql": "SELECT year(DT_INTER) AS ano_admissao,\n       COUNT(*) AS internacoes_com_uti\nFROM internacao\nWHERE MARCA_UTI > 0\nGROUP BY 1\nORDER BY 1\nLIMIT 10000",
+  "rows": [
+    [
+      2008,
+      472825
+    ],
+    [
+      2009,
+      513958
+    ],
+    [
+      2010,
+      554192
+    ],
+    [
+      2011,
+      587204
+    ],
+    [
+      2012,
+      615975
+    ],
+    [
+      2013,
+      645117
+    ],
+    [
+      2014,
+      681680
+    ],
+    [
+      2015,
+      702906
+    ],
+    [
+      2016,
+      724642
+    ],
+    [
+      2017,
+      764700
+    ],
+    [
+      2018,
+      799542
+    ],
+    [
+      2019,
+      854889
+    ],
+    [
+      2020,
+      960622
+    ],
+    [
+      2021,
+      1183405
+    ],
+    [
+      2022,
+      1080112
+    ],
+    [
+      2023,
+      1179799
+    ],
+    [
+      2024,
+      1262640
+    ],
+    [
+      2025,
+      1211282
+    ]
+  ],
+  "columns": [
+    "ano_admissao",
+    "internacoes_com_uti"
+  ],
+  "sql_seconds": 0.15001179196406156,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.4145368749741465,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12321,
+        "completion_tokens": 383,
+        "total_tokens": 12704,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 29,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 98,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 644,
+        "completion_tokens": 124,
+        "total_tokens": 768,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 6.004267790995073,
+  "system": "text-to-sql-chatbot",
+  "id": "GT183",
+  "question": "Qual foi a evolução anual das internações com uso de UTI, agrupadas pelo ano de admissão?"
+}

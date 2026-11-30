@@ -1,0 +1,50 @@
+{
+  "id": "GT107",
+  "original": {
+    "id": "GT107",
+    "difficulty": "medium",
+    "question": "Quantas internações psiquiátricas resultaram em óbito?",
+    "query": "SELECT COUNT(*) AS psiquiatria_obitos FROM internacoes WHERE \"ESPEC\" = 5 AND \"MORTE\" = true;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "CRITICAL: ESPEC=5 is PSIQUIATRIA (not 6). MORTE boolean absorbed from mortes table. 2 conditions. Result: 1,118 deaths.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT COUNT(*) AS psiquiatria_obitos FROM internacoes WHERE \"ESPEC\" = 5 AND \"MORTE\" = true;\n                                                   ^",
+    "seconds": 0.0007021669880487025,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantas internações psiquiátricas resultaram em óbito?",
+    "sql": "SELECT COUNT(*) AS psiquiatria_obitos FROM internacao WHERE \"ESPEC\" = 5 AND \"MORTE\" = true",
+    "category": "filtro",
+    "prior_reason": "'Psiquiátricas' aceita leito psiquiátrico (5), leitos de saúde mental (5, 14, 87) ou capítulo F."
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Quantas internações com especialidade do leito registrada como Psiquiatria resultaram em óbito?",
+    "reason": "A consulta conta internações (uma linha por AIH) com ESPEC = 5, que no catálogo corresponde a Psiquiatria, e MORTE = true. A redação esclarece o sentido de “psiquiátricas” sem ampliar o construto para outros códigos de saúde mental. O resultado executado é 5.303."
+  },
+  "status": "Corrected",
+  "question": "Quantas internações com especialidade do leito registrada como Psiquiatria resultaram em óbito?",
+  "sql": "SELECT COUNT(*) AS psiquiatria_obitos FROM internacao WHERE \"ESPEC\" = 5 AND \"MORTE\" = true",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "psiquiatria_obitos"
+    ],
+    "rows": [
+      [
+        5303
+      ]
+    ],
+    "truncated": false,
+    "seconds": 2.0946551249944605
+  },
+  "difficulty": "medium",
+  "category": "filtro"
+}

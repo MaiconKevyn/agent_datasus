@@ -1,0 +1,111 @@
+{
+  "state": "respondido",
+  "answer": "Especialidade: BUCO MAXILO FACIAL — Valor médio por AIH (R$): 2.168,90.\nEspecialidade: CARDIOLOGIA — Valor médio por AIH (R$): 609,98.\nEspecialidade: CIRURGIA GERAL — Valor médio por AIH (R$): 1.499,25.\nEspecialidade: CIRURGICO/DIAGNOSTICO/TERAPEUTICO — Valor médio por AIH (R$): 1.876,69.\nEspecialidade: ENDOCRINOLOGIA — Valor médio por AIH (R$): 7.351,48.\nOs demais grupos exibidos estão nos detalhes da consulta.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025."
+  ],
+  "sql": "SELECT es.DESCRICAO AS especialidade, avg(i.VAL_TOT) AS valor_medio, count(*) AS _base, count(i.VAL_TOT) AS _validos_valor_medio\nFROM internacao i\nLEFT JOIN especialidade es ON es.ESPEC = i.ESPEC\nGROUP BY 1\nORDER BY especialidade ASC NULLS LAST\nLIMIT 51",
+  "params": [],
+  "rows": [
+    [
+      "BUCO MAXILO FACIAL",
+      2168.901969197028
+    ],
+    [
+      "CARDIOLOGIA",
+      609.9760208834307
+    ],
+    [
+      "CIRURGIA GERAL",
+      1499.246422683782
+    ],
+    [
+      "CIRURGICO/DIAGNOSTICO/TERAPEUTICO",
+      1876.6941099676806
+    ],
+    [
+      "ENDOCRINOLOGIA",
+      7351.48021434819
+    ],
+    [
+      "GASTROENTEROLOGIA",
+      2047.7345844683048
+    ],
+    [
+      "GINECOLOGIA",
+      2948.3100806754
+    ],
+    [
+      "NEFROLOGIAUROLOGIA",
+      629.4035468767214
+    ],
+    [
+      "NEUROCIRURGIA",
+      556.1751073288343
+    ],
+    [
+      "OBSTETRICIA CIRURGICA",
+      152.97951812593604
+    ],
+    [
+      "OFTALMOLOGIA",
+      1282.1157009345795
+    ],
+    [
+      "ONCOLOGIA",
+      1012.1775385535441
+    ],
+    [
+      "ORTOPEDIATRAUMATOLOGIA",
+      63.743983010854066
+    ],
+    [
+      "OTORRINOLARINGOLOGIA",
+      690.8900916959658
+    ],
+    [
+      "SAUDE MENTAL",
+      0.0
+    ],
+    [
+      null,
+      28701.56190560683
+    ]
+  ],
+  "columns": [
+    "especialidade",
+    "valor_medio"
+  ],
+  "sql_seconds": 1.2349100000000002,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.2451318750390783,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 2357,
+        "input_tokens_details": {
+          "cache_write_tokens": 34,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 34
+          },
+          "cached_tokens": 2320
+        },
+        "output_tokens": 120,
+        "output_tokens_details": {
+          "reasoning_tokens": 55
+        },
+        "total_tokens": 2477
+      }
+    }
+  ],
+  "wall_seconds": 4.326991458015982,
+  "system": "agent_datasus",
+  "id": "GT106",
+  "question": "Qual é o custo médio das internações por especialidade do leito registrada na AIH?"
+}

@@ -1,0 +1,46 @@
+{
+  "state": "sem_registros",
+  "answer": "Nenhum registro corresponde aos filtros utilizados. Internações (AIHs): 0.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Valor total da AIH informado sem informação"
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE (i.VAL_TOT IS NOT NULL) IS NULL\nLIMIT 51",
+  "params": [],
+  "rows": [],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.0011200000000000001,
+  "executed": true,
+  "kind": "answered",
+  "latency": 1.7594270420377143,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 4455,
+        "input_tokens_details": {
+          "cache_write_tokens": 26,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 26
+          },
+          "cached_tokens": 4426
+        },
+        "output_tokens": 98,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 4553
+      }
+    }
+  ],
+  "wall_seconds": 3.3010843750089407,
+  "system": "agent_datasus",
+  "id": "GT159",
+  "question": "Quantas internações estão com valor total nulo?"
+}

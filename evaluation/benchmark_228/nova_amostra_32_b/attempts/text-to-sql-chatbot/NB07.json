@@ -1,0 +1,46 @@
+{
+  "state": "answered",
+  "answer": "Percentual de internações com raça/cor sem informação (código 99), altas em 2011, idade de 18 a 24 anos: 35,56%.",
+  "sql": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE RACA_COR = 99) / COUNT(*), 2) AS percentual_sem_informacao\nFROM internacao\nWHERE year(DT_SAIDA) = 2011\n  AND IDADE BETWEEN 18 AND 24",
+  "rows": [
+    [
+      35.56
+    ]
+  ],
+  "columns": [
+    "percentual_sem_informacao"
+  ],
+  "sql_seconds": 0.2874894170090556,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.5218089160043746,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12872,
+        "completion_tokens": 340,
+        "total_tokens": 13212,
+        "prompt_tokens_details": {
+          "cached_tokens": 12574,
+          "cache_write_tokens": 295,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 50,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 4.140837833983824,
+  "system": "text-to-sql-chatbot",
+  "id": "NB07",
+  "question": "Das internações com saída em 2011 e idade registrada de 18 a 24 anos completos, que percentual tem raça/cor sem informação (código 99)?"
+}

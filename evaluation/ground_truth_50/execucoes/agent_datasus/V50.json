@@ -1,0 +1,28 @@
+{
+  "state": "respondido",
+  "answer": "Os três municípios do Tocantins com maior soma de médicos e enfermeiros em 2021 foram Palmas, com 2.327; Araguaína, com 1.240; e Gurupi, com 523.",
+  "context": [],
+  "sql": "SELECT m.NO_MUNICIPIO AS municipio,\n       s.QT_MEDICOS + s.QT_ENFERMEIROS AS soma_medicos_e_enfermeiros\nFROM socioeconomico s\nJOIN municipios m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D\nWHERE s.NU_ANO = 2021\n  AND m.SG_UF = 'TO'\n  AND s.QT_MEDICOS IS NOT NULL\n  AND s.QT_ENFERMEIROS IS NOT NULL\nORDER BY soma_medicos_e_enfermeiros DESC, s.CO_MUNICIPIO_6D ASC\nLIMIT 3;",
+  "rows": [
+    [
+      "Palmas",
+      2327
+    ],
+    [
+      "Araguaína",
+      1240
+    ],
+    [
+      "Gurupi",
+      523
+    ]
+  ],
+  "columns": [
+    "municipio",
+    "soma_medicos_e_enfermeiros"
+  ],
+  "truncated": false,
+  "id": "V50",
+  "pergunta": "Segundo os indicadores municipais de 2021, quais os três municípios do Tocantins com maior soma de médicos e enfermeiros em números absolutos? Informe o nome e a soma, exclua registros se uma das duas quantidades faltar e desempate pelo menor código municipal.",
+  "segundos": 12.441646167077124
+}

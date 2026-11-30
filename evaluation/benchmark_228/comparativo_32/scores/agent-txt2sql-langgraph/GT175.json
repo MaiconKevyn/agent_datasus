@@ -1,0 +1,56 @@
+{
+  "id": "GT175",
+  "system": "agent-txt2sql-langgraph",
+  "category": "taxa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "obitos",
+      "total_internacoes",
+      "taxa_mortalidade_percentual"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "Feminino",
+        4223052,
+        123759548,
+        3.412303994516851
+      ],
+      [
+        "Masculino",
+        4907689,
+        88064947,
+        5.572806397078738
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa as taxas por sexo: 5,57% para homens, com 4.907.689 óbitos em 88.064.947 internações, e 3,41% para mulheres, com 4.223.052 óbitos em 123.759.548 internações. Valores e rótulos correspondem ao resultado executado; as colunas adicionais do resultado são apenas auxiliares. O SQL calcula a taxa solicitada, embora ordene os sexos de modo diferente.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os números de óbitos e internações correspondem ao resultado da consulta; as taxas apresentadas são os percentuais arredondados das divisões verificáveis. Os rótulos de sexo também são sustentados pela dimensão e pelos dados."
+  }
+}

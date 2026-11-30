@@ -1,0 +1,110 @@
+{
+  "id": "GT227",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "faixa_idade",
+      "procedimento",
+      "codigo_proc",
+      "aihs_distintas",
+      "_base"
+    ],
+    "row_count": 18,
+    "rows": [
+      [
+        "Feminino",
+        "0–17",
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        "0303140151",
+        2274193,
+        2274193
+      ],
+      [
+        "Feminino",
+        "0–17",
+        "PARTO NORMAL",
+        "0310010039",
+        2120493,
+        2120493
+      ],
+      [
+        "Feminino",
+        "0–17",
+        "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+        "0303010061",
+        1267067,
+        1267067
+      ],
+      [
+        "Feminino",
+        "18–64",
+        "PARTO NORMAL",
+        "0310010039",
+        15592060,
+        15592060
+      ],
+      [
+        "Feminino",
+        "18–64",
+        "PARTO CESARIANO",
+        "0411010034",
+        10441176,
+        10441177
+      ],
+      [
+        "Feminino",
+        "18–64",
+        "TRATAMENTO DE INTERCORRENCIAS CLINICAS NA GRAVIDEZ",
+        "0303100044",
+        3277093,
+        3277093
+      ],
+      [
+        "Feminino",
+        "65+",
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        "0303140151",
+        2017122,
+        2017122
+      ],
+      [
+        "Feminino",
+        "65+",
+        "TRATAMENTO DE INSUFICIENCIA CARDIACA",
+        "0303060212",
+        1254740,
+        1254740
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os três procedimentos para cada uma das seis combinações de sexo e faixa etária, com contagens de AIHs distintas que correspondem aos resultados obtidos. As faixas 0–17, 18–64 e 65+ representam os cortes solicitados; os códigos de procedimento adicionais também são sustentados pela execução.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As 18 combinações de sexo, faixa etária, procedimento, código e contagem apresentadas coincidem com os resultados nativos da execução. A contagem usa AIHs distintas por procedimento, conforme solicitado. A execução aplica as faixas de idade indicadas e os rótulos de sexo são compatíveis com a dimensão fornecida."
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "state": "answered",
+  "answer": "Os quatro códigos completos de diagnóstico principal mais frequentes foram: **I638 — 13.817 internações; I639 — 2.208; I635 — 2.044; e I630 — 1.186**. A categoria I63 foi interpretada como abrangendo todos os códigos que começam por I63, e cada internação corresponde a uma AIH.",
+  "sql": "SELECT i.DIAG_PRINC AS codigo_cid,\n       COUNT(*) AS quantidade\nFROM internacao i\nWHERE year(i.DT_SAIDA) = 2020\n  AND i.DIAG_PRINC LIKE 'I63%'\nGROUP BY i.DIAG_PRINC\nORDER BY quantidade DESC, codigo_cid ASC\nLIMIT 4",
+  "rows": [
+    [
+      "I638",
+      13817
+    ],
+    [
+      "I639",
+      2208
+    ],
+    [
+      "I635",
+      2044
+    ],
+    [
+      "I630",
+      1186
+    ]
+  ],
+  "columns": [
+    "codigo_cid",
+    "quantidade"
+  ],
+  "sql_seconds": 0.28427087503951043,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 7.994592125061899,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12948,
+        "completion_tokens": 226,
+        "total_tokens": 13174,
+        "prompt_tokens_details": {
+          "cached_tokens": 12508,
+          "cache_write_tokens": 437,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 563,
+        "completion_tokens": 81,
+        "total_tokens": 644,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 8.608410625020042,
+  "system": "text-to-sql-chatbot",
+  "id": "NI20",
+  "question": "Entre as internações com alta em 2020 e diagnóstico principal da categoria I63, quais foram os quatro códigos completos de diagnóstico principal mais frequentes? Informe código e quantidade, usando ordem de código para desempatar."
+}

@@ -1,0 +1,59 @@
+{
+  "id": "GT093",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf_res",
+      "ano_entrada",
+      "obitos",
+      "_base",
+      "_validos_obitos"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "MA",
+        2021,
+        17704,
+        456436,
+        456436
+      ],
+      [
+        "RS",
+        2021,
+        56408,
+        719533,
+        719533
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta identifica 2021 como o ano com mais óbitos em ambas as UFs: MA, com 17.704 AIHs com óbito, e RS, com 56.408. Os valores correspondem aos resultados esperados. O SQL calcula os óbitos por ano e UF de residência, seleciona o primeiro lugar incluindo empates e retorna as mesmas entidades e valores solicitados; as colunas adicionais são auxiliares.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dois anos e as contagens de AIHs com óbito correspondem às linhas retornadas pela execução: MA, 2021, 17.704; RS, 2021, 56.408. A resposta informa que o critério é ano de entrada, consistente com year(DT_INTER) na consulta. O contexto identifica a unidade como AIHs, e não há afirmação factual sem sustentação."
+  }
+}

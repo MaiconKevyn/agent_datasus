@@ -1,0 +1,67 @@
+{
+  "state": "answered",
+  "answer": "12,14% das altas em 2020 de residentes de Goiás foram atendidas em hospitais do Distrito Federal, considerando todas as regiões administrativas. O recorte geográfico é pelo local do hospital, não pela residência.",
+  "sql": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE m_atend.SG_UF = 'DF' OR h.MUNIC_MOV BETWEEN 530000 AND 539999) / NULLIF(COUNT(*), 0), 2) AS percentual_atendido_no_df\nFROM internacao i\nJOIN municipios m_res ON i.MUNIC_RES = m_res.CO_MUNICIPIO_6D\nJOIN hospital h ON i.CNES = h.CNES\nLEFT JOIN municipios m_atend ON h.MUNIC_MOV = m_atend.CO_MUNICIPIO_6D\nWHERE year(i.DT_SAIDA) = 2020\n  AND m_res.SG_UF = 'GO'",
+  "rows": [
+    [
+      12.14
+    ]
+  ],
+  "columns": [
+    "percentual_atendido_no_df"
+  ],
+  "sql_seconds": 0.39136708399746567,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 8.423942749970593,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12438,
+        "completion_tokens": 485,
+        "total_tokens": 12923,
+        "prompt_tokens_details": {
+          "cached_tokens": 12435,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 166,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 612,
+        "completion_tokens": 47,
+        "total_tokens": 659,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 8.971684083924629,
+  "system": "text-to-sql-chatbot",
+  "id": "NI16",
+  "question": "Entre as altas de 2020 de residentes de Goiás, qual percentual foi atendido em hospital do Distrito Federal? Considere todas as regiões administrativas do DF."
+}

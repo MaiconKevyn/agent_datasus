@@ -1,0 +1,28 @@
+{
+  "id": "GT185",
+  "system": "agent-txt2sql-langgraph",
+  "category": "hospital",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": false,
+  "replay_ok": false,
+  "replay": {
+    "columns": null,
+    "row_count": 0,
+    "rows": [],
+    "truncated": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...SPITAL AS hospital, COUNT(*) AS total_internacoes_uti FROM main.internacoes AS i JOIN main.hospital AS h ON i.CNES...\n                                                                      ^"
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Execution Error",
+  "complete": false,
+  "faithful": null,
+  "hallucination": null,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "execucao",
+  "reason": "(_duckdb.CatalogException) Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...SPITAL AS hospital, COUNT(*) AS total_internacoes_uti FROM main.internacoes AS i JOIN main.hospital AS h ON i.CNES...\n                                                                      ^\n[SQL: EXPLAIN SELECT h.CNES, h.NO_HOSPITAL AS hospital, COUNT(*) AS total_internacoes_uti FROM main.internacoes AS i JOIN main.hospital AS h ON i.CNES = h.CNES WHERE i.VAL_UTI > 0 GROUP BY h.CNES, h.NO_HOSPITAL ORDER BY total_internacoes_uti DESC LIMIT 10;]\n(Background on this error at: https://sqlalche.me/e/20/f405)"
+}

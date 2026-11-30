@@ -1,0 +1,50 @@
+{
+  "id": "GT151",
+  "original": {
+    "id": "GT151",
+    "difficulty": "easy",
+    "question": "Qual a mediana da idade dos pacientes internados?",
+    "query": "SELECT MEDIAN(\"IDADE\") AS idade_mediana FROM internacoes WHERE \"IDADE\" IS NOT NULL;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Tema: perfil demografico. Metrica: median. Denominador/escopo: internacoes com IDADE nao nula. Calcula mediana de IDADE excluindo nulos.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT MEDIAN(\"IDADE\") AS idade_mediana FROM internacoes WHERE \"IDADE\" IS NOT NULL;\n                                                     ^",
+    "seconds": 0.0006416670512408018,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual a mediana da idade dos pacientes internados?",
+    "sql": "SELECT MEDIAN(\"IDADE\") AS idade_mediana FROM internacao WHERE \"IDADE\" IS NOT NULL",
+    "category": "filtro",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual é a mediana da idade registrada nas internações do SUS?",
+    "reason": "A consulta usa a tabela correta (`internacao`) e `IDADE`, que o catálogo define como idade em anos completos. Como cada linha representa uma AIH e não há identificador para deduplicar pacientes, a pergunta foi ajustada para explicitar que a mediana se refere às internações, não a pacientes únicos."
+  },
+  "status": "Corrected",
+  "question": "Qual é a mediana da idade registrada nas internações do SUS?",
+  "sql": "SELECT MEDIAN(\"IDADE\") AS idade_mediana FROM internacao WHERE \"IDADE\" IS NOT NULL",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "idade_mediana"
+    ],
+    "rows": [
+      [
+        37.0
+      ]
+    ],
+    "truncated": false,
+    "seconds": 2.380528583016712
+  },
+  "difficulty": "easy",
+  "category": "filtro"
+}

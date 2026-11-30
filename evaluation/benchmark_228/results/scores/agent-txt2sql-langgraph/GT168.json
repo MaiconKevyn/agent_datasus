@@ -1,0 +1,28 @@
+{
+  "id": "GT168",
+  "system": "agent-txt2sql-langgraph",
+  "category": "armadilha",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": false,
+  "replay_ok": false,
+  "replay": {
+    "columns": null,
+    "row_count": 0,
+    "rows": [],
+    "truncated": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...(*) / NULLIF(t.total_internacoes, 0) AS percentual_total FROM main.internacoes AS i JOIN main.sexo AS s ON i.SEXO = s...\n                                                                         ^"
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Execution Error",
+  "complete": false,
+  "faithful": null,
+  "hallucination": null,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "execucao",
+  "reason": "(_duckdb.CatalogException) Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... WITH total AS ( SELECT COUNT(*) AS total_internacoes FROM main.internacoes ) SELECT s.DESCRICAO AS sexo, COUNT(*)...\n                                                                      ^\n[SQL: EXPLAIN WITH total AS ( SELECT COUNT(*) AS total_internacoes FROM main.internacoes ) SELECT s.DESCRICAO AS sexo, COUNT(*) AS numero_internacoes, 100.0 * COUNT(*) / NULLIF(t.total_internacoes, 0) AS percentual_total FROM main.internacoes AS i JOIN main.sexo AS s ON i.SEXO = s.SEXO CROSS JOIN total AS t GROUP BY s.DESCRICAO, t.total_internacoes ORDER BY numero_internacoes DESC;]\n(Background on this error at: https://sqlalche.me/e/20/f405)"
+}

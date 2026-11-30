@@ -1,0 +1,101 @@
+{
+  "id": "GT190",
+  "system": "agent_datasus",
+  "category": "socioeconomico",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio",
+      "uf",
+      "maior_taxa_infantil",
+      "_base",
+      "_validos_maior_taxa_infantil"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "Rio da Conceição",
+        "TO",
+        96.77,
+        1,
+        1
+      ],
+      [
+        "Mirim Doce",
+        "SC",
+        95.24,
+        1,
+        1
+      ],
+      [
+        "Capão Alto",
+        "SC",
+        90.91,
+        1,
+        1
+      ],
+      [
+        "Coronel Pilar",
+        "RS",
+        90.91,
+        1,
+        1
+      ],
+      [
+        "Cruzália",
+        "SP",
+        90.91,
+        1,
+        1
+      ],
+      [
+        "Porto Vera Cruz",
+        "RS",
+        90.91,
+        1,
+        1
+      ],
+      [
+        "Maurilândia do Tocantins",
+        "TO",
+        83.33,
+        1,
+        1
+      ],
+      [
+        "Presidente Kubitschek",
+        "MG",
+        83.33,
+        1,
+        1
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 10 municípios, UFs e taxas esperados para 2021. As taxas e os pares município–UF correspondem aos resultados, inclusive nos empates. O SQL agrupa por município e UF e calcula o máximo, mas cada grupo retornado tem apenas um registro válido; assim, nesta execução, os resultados correspondem aos da consulta de referência.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez municípios, UFs e valores apresentados correspondem às linhas retornadas pela consulta, inclusive as duas últimas linhas, que estão sustentadas pelo resultado completo indicado por native_row_count. O ano do indicador é 2021, e a unidade de mortalidade infantil por mil nascidos vivos é compatível com o metadado VL_MORT_INFANTIL. A consulta ordena as taxas em ordem decrescente e retorna os dez primeiros grupos."
+  }
+}

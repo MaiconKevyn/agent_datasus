@@ -1,0 +1,47 @@
+{
+  "id": "GT107",
+  "system": "agent-txt2sql-langgraph",
+  "category": "filtro",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "total_internacoes_com_obito"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        0
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": {
+    "expected": 5303,
+    "literal_found": false
+  },
+  "label": "Incorrect",
+  "complete": true,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta cobre a pergunta, mas informa zero óbitos, enquanto o resultado esperado é 5.303. O SQL filtra pela descrição da tabela de especialidades com ILIKE '%Psiquiatria%', em vez do critério de referência ESPEC = 5; portanto, não calcula o conjunto esperado. A afirmação de zero é fiel ao resultado obtido por essa consulta, embora a conclusão esteja errada em relação à pergunta.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": false,
+    "reason": "A consulta retorna zero, mas associa internacao.ESPEC à dimensão especialidade, cujo catálogo informa que usa uma codificação diferente e não deve ser juntada a essa coluna. Portanto, o resultado não sustenta a afirmação de que nenhuma internação classificada como Psiquiatria no domínio correto de ESPEC resultou em óbito. Os dados fornecidos não permitem confirmar nem contradizer diretamente essa contagem."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "state": "respondido",
+  "answer": "Há **29 nomes de municípios** escritos exatamente da mesma forma em três ou mais UFs distintas.",
+  "context": [],
+  "sql": "WITH nomes_mult_uf AS (\n    SELECT NO_MUNICIPIO\n    FROM municipios\n    GROUP BY NO_MUNICIPIO\n    HAVING COUNT(DISTINCT SG_UF) >= 3\n)\nSELECT COUNT(*) AS nomes_em_tres_ou_mais_ufs\nFROM nomes_mult_uf;",
+  "rows": [
+    [
+      29
+    ]
+  ],
+  "columns": [
+    "nomes_em_tres_ou_mais_ufs"
+  ],
+  "truncated": false,
+  "id": "V36",
+  "pergunta": "No cadastro de municípios, quantos nomes escritos exatamente da mesma forma aparecem em três ou mais UFs distintas? Conte nomes diferentes, respeitando a grafia cadastrada.",
+  "segundos": 7.577554916962981
+}

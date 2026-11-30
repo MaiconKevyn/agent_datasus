@@ -1,0 +1,49 @@
+{
+  "id": "GT042",
+  "system": "agent_datasus",
+  "category": "temporal",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        7655591,
+        7655591
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 7655591,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 7.655.591 internações, correspondendo ao total esperado para pacientes com mais de 70 anos, considerando a data de entrada nos meses de junho a agosto. O filtro IDADE >= 71 equivale a idade > 70 em anos completos, e a unidade de análise é AIH.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A resposta informa 7.655.591 AIHs, exatamente o valor retornado pela execução. O filtro corresponde a idade registrada de pelo menos 71 anos (mais de 70) e mês de entrada 6, 7 ou 8, conforme o pedido. A unidade AIH também está respaldada pelo contexto e pelo catálogo."
+  }
+}

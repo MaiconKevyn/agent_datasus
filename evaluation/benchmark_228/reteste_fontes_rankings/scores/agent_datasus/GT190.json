@@ -1,0 +1,101 @@
+{
+  "id": "GT190",
+  "system": "agent_datasus",
+  "category": "socioeconomico",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio",
+      "uf",
+      "maior_taxa_infantil",
+      "_base",
+      "_validos_maior_taxa_infantil"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "Rio da Conceição",
+        "TO",
+        96.77,
+        1,
+        1
+      ],
+      [
+        "Mirim Doce",
+        "SC",
+        95.24,
+        1,
+        1
+      ],
+      [
+        "Capão Alto",
+        "SC",
+        90.91,
+        1,
+        1
+      ],
+      [
+        "Coronel Pilar",
+        "RS",
+        90.91,
+        1,
+        1
+      ],
+      [
+        "Cruzália",
+        "SP",
+        90.91,
+        1,
+        1
+      ],
+      [
+        "Porto Vera Cruz",
+        "RS",
+        90.91,
+        1,
+        1
+      ],
+      [
+        "Maurilândia do Tocantins",
+        "TO",
+        83.33,
+        1,
+        1
+      ],
+      [
+        "Presidente Kubitschek",
+        "MG",
+        83.33,
+        1,
+        1
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 10 municípios esperados, com UFs e taxas corretas. A ordem entre municípios empatados pode variar. O SQL retorna os mesmos municípios e valores; as colunas auxiliares não alteram os itens solicitados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez municípios, UFs e valores apresentados correspondem às linhas retornadas pela consulta, inclusive as duas últimas, que estão confirmadas pela contagem e pela ordenação da consulta apesar de não aparecerem na amostra de replay. O ano de 2021 e a unidade por mil nascidos vivos são coerentes com o recorte e com o indicador descritos no contexto."
+  }
+}

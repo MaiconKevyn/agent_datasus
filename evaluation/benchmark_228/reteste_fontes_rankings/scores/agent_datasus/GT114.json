@@ -1,0 +1,92 @@
+{
+  "id": "GT114",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "contraceptivo",
+      "aihs",
+      "percentual_aihs",
+      "_base"
+    ],
+    "row_count": 13,
+    "rows": [
+      [
+        "Billings",
+        3256,
+        0.008608646084176483,
+        3256
+      ],
+      [
+        "Cinto térmico",
+        1723,
+        0.004555496683979141,
+        1723
+      ],
+      [
+        "Coito interrompido",
+        37108,
+        0.09811106845565754,
+        37108
+      ],
+      [
+        "DIU",
+        24195,
+        0.06396996069000307,
+        24195
+      ],
+      [
+        "Diafragma",
+        6754,
+        0.017857123971906624,
+        6754
+      ],
+      [
+        "Espermicida",
+        2799,
+        0.007400368670027634,
+        2799
+      ],
+      [
+        "Hormônio injetável",
+        22155,
+        0.058576337222030095,
+        22155
+      ],
+      [
+        "Hormônio oral",
+        316376,
+        0.8364769697565784,
+        316376
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 13 métodos, incluindo “Sem informação”, com contagens correspondentes aos resultados esperados. Os percentuais também são compatíveis com o total de internações do recorte, arredondados a duas casas. O SQL agrupa os registros sem descrição como NULL em vez de exibir o rótulo “SEM INFORMACAO”, mas a linha NULL contém os mesmos 37.020.978 casos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": false,
+    "reason": "As contagens e os percentuais apresentados correspondem ao resultado da consulta, com percentuais arredondados a duas casas; ESPEC = 2 também é o recorte obstétrico conforme o catálogo. Porém, a linha retornada com rótulo nulo no LEFT JOIN foi chamada de “Sem informação”. O resultado só comprova que não houve rótulo correspondente na dimensão; não permite distinguir valores ausentes de códigos sem correspondência. Portanto, essa classificação não está fundamentada pelos dados fornecidos."
+  }
+}

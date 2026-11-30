@@ -1,0 +1,75 @@
+{
+  "id": "GT171",
+  "original": {
+    "id": "GT171",
+    "difficulty": "medium",
+    "question": "Qual a taxa de mortalidade por complexidade assistencial?",
+    "query": "SELECT c.\"DESCRICAO\" AS complexidade, COUNT(*) AS total_internacoes, SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM internacoes i JOIN complexidade c ON i.\"COMPLEX\" = c.\"COMPLEX\" GROUP BY c.\"DESCRICAO\" ORDER BY taxa_mortalidade DESC;",
+    "tables": [
+      "internacoes",
+      "complexidade"
+    ],
+    "notes": "Tema: mortalidade hospitalar. Metrica: mortality_rate. Denominador/escopo: internacoes por complexidade. Numerador MORTE=true; denominador total da complexidade.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM internacoes i JOIN complexidade c ON i.\"COMPLEX\" = c.\"COMPLEX...\n                                                                        ^",
+    "seconds": 0.0007169579621404409,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual a taxa de mortalidade por complexidade assistencial?",
+    "sql": "SELECT c.\"DESCRICAO\" AS complexidade, COUNT(*) AS total_internacoes, SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM internacao i JOIN complexidade c ON i.\"COMPLEX\" = c.\"COMPLEX\" GROUP BY c.\"DESCRICAO\" ORDER BY taxa_mortalidade DESC",
+    "category": "taxa",
+    "prior_reason": "Mesmo caso do gt_gt170; pergunta pede a taxa."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual foi a taxa de mortalidade hospitalar entre as internações do SUS, por complexidade assistencial registrada?",
+    "sql": "SELECT COALESCE(c.\"DESCRICAO\", 'Complexidade não classificada') AS complexidade, COUNT(*) AS total_internacoes, SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM internacao i LEFT JOIN complexidade c ON i.\"COMPLEX\" = c.\"COMPLEX\" GROUP BY COALESCE(c.\"DESCRICAO\", 'Complexidade não classificada') ORDER BY taxa_mortalidade DESC",
+    "reason": "A consulta candidata calcula corretamente a proporção de óbitos durante a internação, mas o INNER JOIN exclui 12 registros com COMPLEX = 0, código ausente da dimensão. O LEFT JOIN preserva essas internações e as identifica como não classificadas.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Qual foi a taxa de mortalidade hospitalar entre as internações do SUS, por complexidade assistencial registrada?",
+      "reason": "A consulta calcula, para cada complexidade registrada, a proporção de AIHs com MORTE=true sobre o total de AIHs. O LEFT JOIN preserva as 12 internações sem complexidade classificada, sem excluir registros nem multiplicar linhas."
+    }
+  },
+  "status": "Corrected",
+  "question": "Qual foi a taxa de mortalidade hospitalar entre as internações do SUS, por complexidade assistencial registrada?",
+  "sql": "SELECT COALESCE(c.\"DESCRICAO\", 'Complexidade não classificada') AS complexidade, COUNT(*) AS total_internacoes, SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM internacao i LEFT JOIN complexidade c ON i.\"COMPLEX\" = c.\"COMPLEX\" GROUP BY COALESCE(c.\"DESCRICAO\", 'Complexidade não classificada') ORDER BY taxa_mortalidade DESC",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "complexidade",
+      "total_internacoes",
+      "total_mortes",
+      "taxa_mortalidade"
+    ],
+    "rows": [
+      [
+        "Média complexidade",
+        197160052,
+        8599881,
+        4.36
+      ],
+      [
+        "Alta complexidade",
+        14664431,
+        530860,
+        3.62
+      ],
+      [
+        "Complexidade não classificada",
+        12,
+        0,
+        0.0
+      ]
+    ],
+    "truncated": false,
+    "seconds": 2.4959283750504255
+  },
+  "difficulty": "medium",
+  "category": "taxa"
+}

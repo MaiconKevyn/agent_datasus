@@ -1,0 +1,32 @@
+{
+  "pergunta": "Nas internações com saída em agosto de 2014 e pelo menos uma diária de acompanhante, qual foi a mediana das diárias de acompanhante por AIH?",
+  "segundos": 3.0977728749858215,
+  "estado": "respondido",
+  "resposta": "Mediana de diárias de acompanhante por AIH — altas em agosto de 2014, com pelo menos uma diária: 3 dias.",
+  "turno": "59b73ae4c5b84a47a667730be98b9faa",
+  "contexto": [],
+  "consulta": {
+    "linhas": [
+      [
+        3.0
+      ]
+    ],
+    "colunas": [
+      "mediana_diarias_acompanhante"
+    ],
+    "rotulos": [
+      "mediana_diarias_acompanhante"
+    ],
+    "sql": "SELECT median(DIAR_ACOM) AS mediana_diarias_acompanhante\nFROM internacao\nWHERE DT_SAIDA >= DATE '2014-08-01'\n  AND DT_SAIDA < DATE '2014-09-01'\n  AND DIAR_ACOM >= 1;",
+    "parametros": [],
+    "truncado": false
+  },
+  "opcoes": [],
+  "metricas": {
+    "modelo_ms": 2936.12,
+    "chamadas": 1,
+    "sql_ms": 160.3,
+    "total_ms": 3096.58,
+    "app_ms": 0.16
+  }
+}

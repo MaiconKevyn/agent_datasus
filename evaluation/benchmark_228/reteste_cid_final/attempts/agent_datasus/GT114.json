@@ -1,0 +1,102 @@
+{
+  "state": "respondido",
+  "answer": "Método contraceptivo registrado em CONTRACEP1: Billings — Percentual do total de AIHs no recorte (%): 0,01.\nMétodo contraceptivo registrado em CONTRACEP1: Cinto térmico — Percentual do total de AIHs no recorte (%): 0,00.\nMétodo contraceptivo registrado em CONTRACEP1: Coito interrompido — Percentual do total de AIHs no recorte (%): 0,10.\nMétodo contraceptivo registrado em CONTRACEP1: DIU — Percentual do total de AIHs no recorte (%): 0,06.\nMétodo contraceptivo registrado em CONTRACEP1: Diafragma — Percentual do total de AIHs no recorte (%): 0,02.\nMétodo contraceptivo registrado em CONTRACEP1: Espermicida — Percentual do total de AIHs no recorte (%): 0,01.\nMétodo contraceptivo registrado em CONTRACEP1: Hormônio injetável — Percentual do total de AIHs no recorte (%): 0,06.\nMétodo contraceptivo registrado em CONTRACEP1: Hormônio oral — Percentual do total de AIHs no recorte (%): 0,84.\nMétodo contraceptivo registrado em CONTRACEP1: LAM — Percentual do total de AIHs no recorte (%): 0,08.\nMétodo contraceptivo registrado em CONTRACEP1: Ogino Knaus — Percentual do total de AIHs no recorte (%): 0,01.\nMétodo contraceptivo registrado em CONTRACEP1: Preservativo — Percentual do total de AIHs no recorte (%): 0,93.\nMétodo contraceptivo registrado em CONTRACEP1: Temperatura basal — Percentual do total de AIHs no recorte (%): 0,00.\nMétodo contraceptivo registrado em CONTRACEP1: Sem informação — Percentual do total de AIHs no recorte (%): 97,88.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Especialidade do leito da AIH = 2"
+  ],
+  "sql": "SELECT ct.DESCRICAO AS contraceptivo, 100.0 * count(*) / nullif(sum(count(*)) over (), 0) AS percentual_aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN contraceptivos ct ON ct.CONTRACEPTIVO = i.CONTRACEP1\nWHERE i.ESPEC = ?\nGROUP BY 1\nORDER BY contraceptivo ASC NULLS LAST\nLIMIT 51",
+  "params": [
+    2
+  ],
+  "rows": [
+    [
+      "Billings",
+      0.008608646084176483
+    ],
+    [
+      "Cinto térmico",
+      0.004555496683979141
+    ],
+    [
+      "Coito interrompido",
+      0.09811106845565754
+    ],
+    [
+      "DIU",
+      0.06396996069000307
+    ],
+    [
+      "Diafragma",
+      0.017857123971906624
+    ],
+    [
+      "Espermicida",
+      0.007400368670027634
+    ],
+    [
+      "Hormônio injetável",
+      0.058576337222030095
+    ],
+    [
+      "Hormônio oral",
+      0.8364769697565784
+    ],
+    [
+      "LAM",
+      0.07911969719563307
+    ],
+    [
+      "Ogino Knaus",
+      0.01337301348088595
+    ],
+    [
+      "Preservativo",
+      0.9287343703896417
+    ],
+    [
+      "Temperatura basal",
+      0.0022288355801476584
+    ],
+    [
+      null,
+      97.88098811181933
+    ]
+  ],
+  "columns": [
+    "contraceptivo",
+    "percentual_aihs"
+  ],
+  "sql_seconds": 0.24702000000000002,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.4862426669569686,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 4915,
+        "input_tokens_details": {
+          "cache_write_tokens": 48,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 48
+          },
+          "cached_tokens": 4864
+        },
+        "output_tokens": 109,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 5024
+      }
+    }
+  ],
+  "wall_seconds": 3.7358234580024146,
+  "system": "agent_datasus",
+  "id": "GT114",
+  "question": "Qual a distribuição dos métodos contraceptivos registrados no campo CONTRACEP1 por internação obstétrica (ESPEC = 2), incluindo os casos sem informação?"
+}

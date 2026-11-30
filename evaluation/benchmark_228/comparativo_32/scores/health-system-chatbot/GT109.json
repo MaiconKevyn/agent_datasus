@@ -1,0 +1,47 @@
+{
+  "id": "GT109",
+  "system": "health-system-chatbot",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "internacoes"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        8934410
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 8934410,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta fornece o total esperado de 8.934.410 e responde à pergunta. Porém, a execução contou registros com IDADE = 0, enquanto a referência conta IDADE < 1; o resultado coincidente não comprova que os filtros sejam equivalentes. Assim, o SQL não calcula necessariamente o escopo pedido, e a interpretação do total como todas as internações de bebês com menos de 1 ano não é sustentada pela execução disponível.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta retorna 8.934.410 linhas com IDADE = 0. O catálogo confirma que IDADE está em anos completos e que menores de 1 ano têm IDADE = 0. Como cada linha de internacao corresponde a uma AIH, o resultado sustenta a contagem de internações informada."
+  }
+}

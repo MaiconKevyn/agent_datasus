@@ -1,0 +1,74 @@
+{
+  "id": "GT178",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "raca",
+      "aihs",
+      "percentual_aihs",
+      "_base"
+    ],
+    "row_count": 5,
+    "rows": [
+      [
+        "Amarela",
+        2680163,
+        1.6411001366628748,
+        2680163
+      ],
+      [
+        "Branca",
+        70083044,
+        42.912797873170504,
+        70083044
+      ],
+      [
+        "Indígena",
+        588244,
+        0.36018977532005186,
+        588244
+      ],
+      [
+        "Parda",
+        81997213,
+        50.208005058003884,
+        81997213
+      ],
+      [
+        "Preta",
+        7966355,
+        4.87790715684269,
+        7966355
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta as cinco categorias e seus totais e percentuais, todos correspondentes ao resultado: Parda 81.997.213 (50,21%), Branca 70.083.044 (42,91%), Preta 7.966.355 (4,88%), Amarela 2.680.163 (1,64%) e Indígena 588.244 (0,36%). O SQL calcula essas mesmas categorias, totais e proporções; as casas decimais adicionais no resultado são compatíveis com o arredondamento exibido na resposta.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os cinco rótulos e as contagens correspondem às linhas executadas; os percentuais arredondados a duas casas também conferem com os valores retornados. O filtro seleciona as categorias 1–5, excluindo a raça/cor sem informação, e o denominador é o total dessas categorias, como indicado por “total de AIHs no recorte”."
+  }
+}

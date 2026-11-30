@@ -1,0 +1,78 @@
+{
+  "id": "GT173",
+  "system": "health-system-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid",
+      "diagnostico",
+      "internacoes"
+    ],
+    "row_count": 7,
+    "rows": [
+      [
+        "I219",
+        "Infarto agudo do miocardio NE",
+        1456345
+      ],
+      [
+        "I210",
+        "Infarto agudo transmural parede ant miocard",
+        284308
+      ],
+      [
+        "I214",
+        "Infarto agudo subendocardico do miocardio",
+        103792
+      ],
+      [
+        "I211",
+        "Infarto agudo transmural parede inf miocard",
+        87839
+      ],
+      [
+        "I213",
+        "Infarto agudo transmural miocardio loc NE",
+        79753
+      ],
+      [
+        "I212",
+        "Infarto agudo transmural miocardio outr loc",
+        31095
+      ],
+      [
+        "I21",
+        "Infarto agudo do miocardio",
+        20153
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta lista os sete CIDs encontrados, com descrições e contagens correspondentes aos resultados: I219 (1.456.345), I210 (284.308), I214 (103.792), I211 (87.839), I213 (79.753), I212 (31.095) e I21 (20.153). Esclarece corretamente que o resultado contém sete CIDs, embora a pergunta peça os dez mais frequentes. O SQL usa o filtro de diagnóstico principal I21% e calcula as contagens solicitadas; os nomes das colunas e a junção adicional não alteram os resultados exibidos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Todos os sete CIDs, suas contagens e a ordem apresentada correspondem às linhas retornadas pela consulta. O filtro `I21%` sustenta que foram considerados diagnósticos principais da categoria I21 e subcategorias; a consulta retornou sete resultados, embora o pedido fosse por dez."
+  }
+}

@@ -1,0 +1,149 @@
+[
+  {
+    "state": "answered",
+    "answer": "Internações de urgência iniciadas em agosto de 2019, residentes em Londrina (PR): 2.285. Interpretei Londrina como município de residência dos pacientes, não como local do hospital. Usei DT_INTER porque a pergunta especifica internações iniciadas em agosto.",
+    "history_used": 0,
+    "history_turns": [],
+    "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao i\nJOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D\nWHERE strip_accents(m.NO_MUNICIPIO) = strip_accents('Londrina')\n  AND m.SG_UF = 'PR'\n  AND i.CAR_INT = 2\n  AND i.DT_INTER >= DATE '2019-08-01'\n  AND i.DT_INTER < DATE '2019-09-01';",
+    "assumptions": [
+      "Interpretei Londrina como município de residência dos pacientes, não como local do hospital.",
+      "Usei DT_INTER porque a pergunta especifica internações iniciadas em agosto."
+    ],
+    "result": {
+      "columns": [
+        "internacoes"
+      ],
+      "rows": [
+        [
+          2285
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.135,
+      "truncated": false
+    },
+    "question": "Para Londrina, no Paraná, preciso do volume de internações de urgência iniciadas em agosto de 2019. Qual foi?",
+    "seconds": 4.937306916923262
+  },
+  {
+    "state": "answered",
+    "answer": "Internações de urgência atendidas em Londrina/PR, iniciadas em agosto de 2019: 3.485. Londrina, Paraná, refere-se ao município do hospital onde ocorreu o atendimento, não ao município de residência do paciente. Mantive agosto de 2019 pela data de entrada (DT_INTER), conforme o pedido original por internações iniciadas nesse mês.",
+    "history_used": 1,
+    "history_turns": [
+      "Para Londrina, no Paraná, preciso do volume de internações de urgência iniciadas em agosto de 2019. Qual foi?"
+    ],
+    "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE strip_accents(m.NO_MUNICIPIO) = strip_accents('Londrina')\n  AND m.SG_UF = 'PR'\n  AND i.CAR_INT = 2\n  AND i.DT_INTER >= DATE '2019-08-01'\n  AND i.DT_INTER < DATE '2019-09-01';",
+    "continuity": {
+      "kind": "acompanhamento",
+      "kept": [
+        "cidade: Londrina/PR, agora aplicada ao município do hospital atendente",
+        "caráter de urgência: CAR_INT = 2",
+        "período de início: DT_INTER em agosto de 2019"
+      ],
+      "dropped": [
+        "município de residência: substituído pela cidade do hospital que atendeu, conforme esclarecimento"
+      ]
+    },
+    "assumptions": [
+      "Londrina, Paraná, refere-se ao município do hospital onde ocorreu o atendimento, não ao município de residência do paciente.",
+      "Mantive agosto de 2019 pela data de entrada (DT_INTER), conforme o pedido original por internações iniciadas nesse mês."
+    ],
+    "result": {
+      "columns": [
+        "internacoes"
+      ],
+      "rows": [
+        [
+          3485
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.731,
+      "truncated": false
+    },
+    "question": "Quero pela cidade do hospital que atendeu.",
+    "seconds": 6.259881957899779
+  },
+  {
+    "state": "answered",
+    "answer": "Internações de mulheres atendidas em Londrina (PR), iniciadas em agosto de 2019: 1.844. Interpretei “dentro desse total” como o total definido anteriormente: internações de urgência iniciadas em agosto de 2019 em hospitais de Londrina, Paraná. Apliquei o sexo feminino conforme o código existente no fato (SEXO = 3).",
+    "history_used": 2,
+    "history_turns": [
+      "Para Londrina, no Paraná, preciso do volume de internações de urgência iniciadas em agosto de 2019. Qual foi?",
+      "Quero pela cidade do hospital que atendeu."
+    ],
+    "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE strip_accents(m.NO_MUNICIPIO) = strip_accents('Londrina')\n  AND m.SG_UF = 'PR'\n  AND i.CAR_INT = 2\n  AND i.DT_INTER >= DATE '2019-08-01'\n  AND i.DT_INTER < DATE '2019-09-01'\n  AND i.SEXO = 3;",
+    "continuity": {
+      "kind": "acompanhamento",
+      "kept": [
+        "Local do atendimento: município do hospital em Londrina (PR), usando hospital.MUNIC_MOV.",
+        "Caráter de urgência: internacao.CAR_INT = 2.",
+        "Internações iniciadas em agosto de 2019: internacao.DT_INTER de 2019-08-01 até antes de 2019-09-01."
+      ],
+      "dropped": []
+    },
+    "assumptions": [
+      "Interpretei “dentro desse total” como o total definido anteriormente: internações de urgência iniciadas em agosto de 2019 em hospitais de Londrina, Paraná.",
+      "Apliquei o sexo feminino conforme o código existente no fato (SEXO = 3)."
+    ],
+    "result": {
+      "columns": [
+        "internacoes"
+      ],
+      "rows": [
+        [
+          1844
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.21,
+      "truncated": false
+    },
+    "question": "Dentro desse total, conte só as mulheres.",
+    "seconds": 4.967799999983981
+  },
+  {
+    "state": "answered",
+    "answer": "Internações de urgência de mulheres atendidas em Londrina (PR), iniciadas em agosto de 2018: 1.773. “Agosto do ano anterior” significa agosto de 2018, em relação ao recorte anterior de agosto de 2019. Mantive a data de entrada (DT_INTER), pois a pergunta original especificou internações iniciadas. “Mulheres” corresponde a SEXO = 3 no fato.",
+    "history_used": 3,
+    "history_turns": [
+      "Para Londrina, no Paraná, preciso do volume de internações de urgência iniciadas em agosto de 2019. Qual foi?",
+      "Quero pela cidade do hospital que atendeu.",
+      "Dentro desse total, conte só as mulheres."
+    ],
+    "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE strip_accents(m.NO_MUNICIPIO) = strip_accents('Londrina')\n  AND m.SG_UF = 'PR'\n  AND i.CAR_INT = 2\n  AND i.DT_INTER >= DATE '2018-08-01'\n  AND i.DT_INTER < DATE '2018-09-01'\n  AND i.SEXO = 3;",
+    "continuity": {
+      "kind": "acompanhamento",
+      "kept": [
+        "Cidade do hospital de atendimento: Londrina, por hospital.MUNIC_MOV e municípios.",
+        "UF do hospital: PR.",
+        "Internações de urgência: CAR_INT = 2.",
+        "Somente mulheres: SEXO = 3.",
+        "Internações iniciadas no mês: usar DT_INTER."
+      ],
+      "dropped": [
+        "Agosto de 2019: alterado para agosto de 2018, o ano anterior."
+      ]
+    },
+    "assumptions": [
+      "“Agosto do ano anterior” significa agosto de 2018, em relação ao recorte anterior de agosto de 2019.",
+      "Mantive a data de entrada (DT_INTER), pois a pergunta original especificou internações iniciadas.",
+      "“Mulheres” corresponde a SEXO = 3 no fato."
+    ],
+    "result": {
+      "columns": [
+        "internacoes"
+      ],
+      "rows": [
+        [
+          1773
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.169,
+      "truncated": false
+    },
+    "question": "Consegue repetir esse último recorte em agosto do ano anterior?",
+    "seconds": 5.199320083018392
+  }
+]

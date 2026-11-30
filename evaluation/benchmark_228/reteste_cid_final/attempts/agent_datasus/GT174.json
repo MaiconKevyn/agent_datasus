@@ -1,0 +1,88 @@
+{
+  "state": "respondido",
+  "answer": "Capítulo do diagnóstico principal: XV. Gravidez, parto e puerpério — Internações (AIHs): 41.827.920.\nCapítulo do diagnóstico principal: X. Doenças do aparelho respiratório — Internações (AIHs): 22.409.110.\nCapítulo do diagnóstico principal: XIX. Lesões, envenenamento e outras consequências de causas externas — Internações (AIHs): 20.987.126.\nCapítulo do diagnóstico principal: IX. Doenças do aparelho circulatório — Internações (AIHs): 20.838.983.\nCapítulo do diagnóstico principal: XI. Doenças do aparelho digestivo — Internações (AIHs): 20.304.448.\nCapítulo do diagnóstico principal: I. Algumas doenças infecciosas e parasitárias — Internações (AIHs): 16.650.558.\nCapítulo do diagnóstico principal: XIV. Doenças do aparelho geniturinário — Internações (AIHs): 14.818.424.\nCapítulo do diagnóstico principal: II. Neoplasias [tumores] — Internações (AIHs): 14.187.103.\nCapítulo do diagnóstico principal: XVI. Algumas afecções originadas no período perinatal — Internações (AIHs): 4.904.104.\nCapítulo do diagnóstico principal: XXI. Fatores que influenciam o estado de saúde — Internações (AIHs): 4.872.336.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Ranking solicitado: 10 grupos por Internações (AIHs)."
+  ],
+  "sql": "SELECT cd.DS_CAPITULO AS capitulo_cid, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN (SELECT CID, DS_CAPITULO FROM cid UNION ALL SELECT m.CID, m.DS_CAPITULO FROM cid_manuais m ANTI JOIN cid USING (CID)) cd ON cd.CID = i.DIAG_PRINC\nGROUP BY 1\nORDER BY aihs DESC NULLS LAST, capitulo_cid ASC NULLS LAST\nLIMIT 10",
+  "params": [],
+  "rows": [
+    [
+      "XV. Gravidez, parto e puerpério",
+      41827920
+    ],
+    [
+      "X. Doenças do aparelho respiratório",
+      22409110
+    ],
+    [
+      "XIX. Lesões, envenenamento e outras consequências de causas externas",
+      20987126
+    ],
+    [
+      "IX. Doenças do aparelho circulatório",
+      20838983
+    ],
+    [
+      "XI. Doenças do aparelho digestivo",
+      20304448
+    ],
+    [
+      "I. Algumas doenças infecciosas e parasitárias",
+      16650558
+    ],
+    [
+      "XIV. Doenças do aparelho geniturinário",
+      14818424
+    ],
+    [
+      "II. Neoplasias [tumores]",
+      14187103
+    ],
+    [
+      "XVI. Algumas afecções originadas no período perinatal",
+      4904104
+    ],
+    [
+      "XXI. Fatores que influenciam o estado de saúde",
+      4872336
+    ]
+  ],
+  "columns": [
+    "capitulo_cid",
+    "aihs"
+  ],
+  "sql_seconds": 1.69407,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.6488227079971693,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 4901,
+        "input_tokens_details": {
+          "cache_write_tokens": 34,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 34
+          },
+          "cached_tokens": 4864
+        },
+        "output_tokens": 94,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 4995
+      }
+    }
+  ],
+  "wall_seconds": 4.859074709005654,
+  "system": "agent_datasus",
+  "id": "GT174",
+  "question": "Quais são os dez capítulos CID-10 do diagnóstico principal com maior número de internações?"
+}

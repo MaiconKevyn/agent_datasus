@@ -1,0 +1,407 @@
+﻿id,classe,pergunta,familia,diagnostico,mudanca_a_validar,texto,parecer,estado,sql,parametros,linhas_entregues,linhas_referencia,sql_referencia
+GT019,Execution Error,Quais são os cinco municípios de residência dos pacientes com mais internações classificadas como leito obstétrico?,Plano e identidade geográfica,O planejamento terminou sem SQL executável. A operação combina leito obstétrico e ranking por município de residência. O log desta versão não expõe a validação exata que falhou.,Resolver código ou nome do leito e completar automaticamente a identidade do município com UF antes do ranking.,Não foi possível validar o plano analítico retornado pelo modelo.,Não foi possível validar o plano analítico retornado pelo modelo.,erro,,,0,5,"SELECT m.SG_UF AS uf, m.NO_MUNICIPIO AS municipio, COUNT(*) AS total_internacoes
+FROM internacao i JOIN municipios m
+  ON m.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END
+WHERE i.ESPEC = 2 GROUP BY m.CO_MUNICIPIO_6D, 1, 2 ORDER BY total_internacoes DESC LIMIT 5"
+GT027,Incorrect,Quantas internações obstétricas utilizaram UTI?,Código usado como descrição,O SQL compara a descrição textual do leito ao valor literal 2. Isso elimina as AIHs obstétricas antes de calcular a medida ou a distribuição.,Normalizar filtros numéricos de especialidade para o código do leito antes de compilar.,Nenhum registro corresponde aos filtros utilizados. Internações (AIHs): 0.,"A resposta informa 0 internações, mas o resultado esperado é 168889. O SQL compara o rótulo textual “Obstétrico” com o parâmetro “2”, em vez de filtrar diretamente ESPEC = 2; por isso, a consulta não calcula o pedido. A resposta relata corretamente o resultado da consulta executada, mas esse resultado vem do filtro incorreto.",sem_registros,"SELECT count(*) AS aihs, count(*) AS _base
+FROM internacao i
+WHERE lower(strip_accents(CASE i.ESPEC WHEN 1 THEN 'Cirúrgico' WHEN 2 THEN 'Obstétrico' WHEN 3 THEN 'Clínico' WHEN 4 THEN 'Crônicos' WHEN 5 THEN 'Psiquiatria' WHEN 6 THEN 'Pneumologia sanitária' WHEN 7 THEN 'Pediátrico' WHEN 8 THEN 'Reabilitação' WHEN 9 THEN 'Leito dia / cirúrgico' WHEN 10 THEN 'Leito dia / AIDS' WHEN 11 THEN 'Leito dia / fibrose cística' WHEN 12 THEN 'Leito dia / intercorrência pós-transplante' WHEN 13 THEN 'Leito dia / geriatria' WHEN 14 THEN 'Leito dia / saúde mental' WHEN 17 THEN 'Não documentado' WHEN 87 THEN 'Saúde mental (longa permanência)' ELSE 'Código ' || cast(i.ESPEC as varchar) END)) = lower(strip_accents(?)) AND (i.MARCA_UTI > 0) = ?
+LIMIT 51","['2', True]",0,1,"SELECT COUNT(*) AS obstetricos_uti FROM internacao WHERE ""ESPEC"" = 2 AND MARCA_UTI > 0"
+GT047,Unanswered,Quantas internações por doença respiratória ocorrem no inverno (junho a agosto)? Considere a data de internação (entrada).,Terminologia do catálogo,O agente reconhece os meses mas pede uma definição de doença respiratória. A referência utiliza como diagnóstico principal o capítulo respiratório J.,Vincular o conceito ao capítulo correspondente e manter meses e data de entrada.,"Não é possível definir “doença respiratória” com precisão a partir da pergunta. Informe se deseja usar capítulos CID, categorias CID ou códigos/diagnósticos específicos; o período de inverno será aplicado aos meses de entrada de junho a agosto, em todos os anos disponíveis.","Não é possível definir “doença respiratória” com precisão a partir da pergunta. Informe se deseja usar capítulos CID, categorias CID ou códigos/diagnósticos específicos; o período de inverno será aplicado aos meses de entrada de junho a agosto, em todos os anos disponíveis.",insuficiente,,,0,1,"SELECT COUNT(*) AS internacoes_respiratorias_inverno FROM internacao WHERE ""DIAG_PRINC"" LIKE 'J%' AND EXTRACT(MONTH FROM ""DT_INTER"") IN (6, 7, 8)"
+GT051,Unanswered,Quais são os 10 municípios de residência dos pacientes com mais internações? Considere as regiões administrativas do Distrito Federal como Brasília.,Identidade geográfica,O pedido exige somar as regiões administrativas do DF em Brasília. O vínculo municipal por código literal deixa registros sem correspondência.,"Aplicar a correspondência do DF ao município da dimensão, preservando em separado o código de residência original.",Não é possível agrupar as regiões administrativas do Distrito Federal como “Brasília” com as operações disponíveis.,Não é possível agrupar as regiões administrativas do Distrito Federal como “Brasília” com as operações disponíveis.,fora,,,0,10,"SELECT m.SG_UF AS uf, m.NO_MUNICIPIO AS municipio, COUNT(*) AS total_internacoes
+FROM internacao i
+JOIN municipios m
+  ON m.CO_MUNICIPIO_6D = CASE
+    WHEN i.MUNIC_RES BETWEEN 530000 AND 530099 THEN 530010
+    ELSE i.MUNIC_RES
+  END
+GROUP BY m.SG_UF, m.NO_MUNICIPIO
+ORDER BY total_internacoes DESC
+LIMIT 10;"
+GT063,Partially Correct,Qual a média de dias internados por idade?,Limite de entrega,A referência tem 130 idades. O limite corta grupos após a agregação.,"Entregar todas as idades em tabela paginada ou arquivo e conferir quantidade, rótulos e médias.","Idade registrada em anos completos no SIHRD9: 0 — Permanência média (dias): 8,37.
+Idade registrada em anos completos no SIHRD9: 1 — Permanência média (dias): 4,51.
+Idade registrada em anos completos no SIHRD9: 2 — Permanência média (dias): 3,92.
+Idade registrada em anos completos no SIHRD9: 3 — Permanência média (dias): 3,66.
+Idade registrada em anos completos no SIHRD9: 4 — Permanência média (dias): 3,49.
+Idade registrada em anos completos no SIHRD9: 5 — Permanência média (dias): 3,37.
+Idade registrada em anos completos no SIHRD9: 6 — Permanência média (dias): 3,36.
+Idade registrada em anos completos no SIHRD9: 7 — Permanência média (dias): 3,41.
+Idade registrada em anos completos no SIHRD9: 8 — Permanência média (dias): 3,49.
+Idade registrada em anos completos no SIHRD9: 9 — Permanência média (dias): 3,57.
+Idade registrada em anos completos no SIHRD9: 10 — Permanência média (dias): 3,67.
+Idade registrada em anos completos no SIHRD9: 11 — Permanência média (dias): 3,76.
+Idade registrada em anos completos no SIHRD9: 12 — Permanência média (dias): 3,86.
+Idade registrada em anos completos no SIHRD9: 13 — Permanência média (dias): 3,87.
+Idade registrada em anos completos no SIHRD9: 14 — Permanência média (dias): 3,71.
+Idade registrada em anos completos no SIHRD9: 15 — Permanência média (dias): 3,47.
+Idade registrada em anos completos no SIHRD9: 16 — Permanência média (dias): 3,31.
+Idade registrada em anos completos no SIHRD9: 17 — Permanência média (dias): 3,25.
+Idade registrada em anos completos no SIHRD9: 18 — Permanência média (dias): 3,23.
+Idade registrada em anos completos no SIHRD9: 19 — Permanência média (dias): 3,24.
+Idade registrada em anos completos no SIHRD9: 20 — Permanência média (dias): 3,26.
+Idade registrada em anos completos no SIHRD9: 21 — Permanência média (dias): 3,28.
+Idade registrada em anos completos no SIHRD9: 22 — Permanência média (dias): 3,30.
+Idade registrada em anos completos no SIHRD9: 23 — Permanência média (dias): 3,34.
+Idade registrada em anos completos no SIHRD9: 24 — Permanência média (dias): 3,38.
+Idade registrada em anos completos no SIHRD9: 25 — Permanência média (dias): 3,41.
+Idade registrada em anos completos no SIHRD9: 26 — Permanência média (dias): 3,45.
+Idade registrada em anos completos no SIHRD9: 27 — Permanência média (dias): 3,51.
+Idade registrada em anos completos no SIHRD9: 28 — Permanência média (dias): 3,56.
+Idade registrada em anos completos no SIHRD9: 29 — Permanência média (dias): 3,63.
+Idade registrada em anos completos no SIHRD9: 30 — Permanência média (dias): 3,72.
+Idade registrada em anos completos no SIHRD9: 31 — Permanência média (dias): 3,79.
+Idade registrada em anos completos no SIHRD9: 32 — Permanência média (dias): 3,89.
+Idade registrada em anos completos no SIHRD9: 33 — Permanência média (dias): 3,97.
+Idade registrada em anos completos no SIHRD9: 34 — Permanência média (dias): 4,07.
+Idade registrada em anos completos no SIHRD9: 35 — Permanência média (dias): 4,17.
+Idade registrada em anos completos no SIHRD9: 36 — Permanência média (dias): 4,27.
+Idade registrada em anos completos no SIHRD9: 37 — Permanência média (dias): 4,39.
+Idade registrada em anos completos no SIHRD9: 38 — Permanência média (dias): 4,50.
+Idade registrada em anos completos no SIHRD9: 39 — Permanência média (dias): 4,61.
+Idade registrada em anos completos no SIHRD9: 40 — Permanência média (dias): 4,76.
+Idade registrada em anos completos no SIHRD9: 41 — Permanência média (dias): 4,88.
+Idade registrada em anos completos no SIHRD9: 42 — Permanência média (dias): 5,00.
+Idade registrada em anos completos no SIHRD9: 43 — Permanência média (dias): 5,13.
+Idade registrada em anos completos no SIHRD9: 44 — Permanência média (dias): 5,23.
+Idade registrada em anos completos no SIHRD9: 45 — Permanência média (dias): 5,31.
+Idade registrada em anos completos no SIHRD9: 46 — Permanência média (dias): 5,38.
+Idade registrada em anos completos no SIHRD9: 47 — Permanência média (dias): 5,45.
+Idade registrada em anos completos no SIHRD9: 48 — Permanência média (dias): 5,51.
+Idade registrada em anos completos no SIHRD9: 49 — Permanência média (dias): 5,56.
+Exibição limitada a 50 grupos após agregação e ordenação.","A resposta apresenta médias corretas para as idades de 0 a 49, mas não cobre todas as 130 idades solicitadas. O contexto informa limite de exibição de 50 grupos; ainda assim, os grupos exibidos não correspondem aos 50 primeiros da ordenação de referência, que está em ordem decrescente pela média. O SQL calcula a média por idade, embora ordene por idade crescente.",respondido,"SELECT i.IDADE AS idade, avg(i.DIAS_PERM) AS media_dias, count(*) AS _base, count(i.DIAS_PERM) AS _validos_media_dias
+FROM internacao i
+GROUP BY 1
+ORDER BY idade ASC NULLS LAST
+LIMIT 51",[],50,130,"SELECT ""IDADE"", AVG(""DIAS_PERM"") AS media_dias_internados FROM internacao GROUP BY ""IDADE"" ORDER BY media_dias_internados DESC"
+GT068,Execution Error,"Quais são os 10 procedimentos mais comuns entre as internações, contando cada internação uma única vez por procedimento?",Memória de execução,Contar AIHs distintas por procedimento na tabela com mais de 216 milhões de linhas excede a memória da consulta.,Validar deduplicação exata em partições por código e AIH antes de consolidar o top 10.,A consulta excedeu a memória disponível para o DuckDB.,A consulta excedeu a memória disponível para o DuckDB.,erro,,,0,10,"SELECT COALESCE(p.NOME_PROC, pm.NOME_PROC, ip.PROC_REA) AS procedimento, COUNT(DISTINCT ip.N_AIH) AS total_internacoes FROM internacao_procedimento ip LEFT JOIN procedimentos p ON ip.PROC_REA = p.PROC_REA LEFT JOIN procedimentos_manuais pm ON ip.PROC_REA = pm.PROC_REA GROUP BY ip.PROC_REA, COALESCE(p.NOME_PROC, pm.NOME_PROC, ip.PROC_REA) ORDER BY total_internacoes DESC LIMIT 10;"
+GT077,Execution Error,"Qual é a média de dias de internação por município de residência do paciente? Apresente os municípios separadamente, sem agrupar municípios de mesmo nome.",Plano e identidade geográfica,"A combinação de nome, UF e código bruto requer identificação explícita de municípios homônimos. A tentativa falhou na validação; a saída integral teria 5.588 linhas.",Completar as chaves do plano e disponibilizar o resultado extenso por páginas ou arquivo.,Não foi possível validar o plano analítico retornado pelo modelo.,Não foi possível validar o plano analítico retornado pelo modelo.,erro,,,0,5588,"SELECT i.""MUNIC_RES"" AS codigo_municipio_residencia, mu.""NO_MUNICIPIO"" AS municipio, mu.""SG_UF"" AS uf, AVG(i.""DIAS_PERM"") AS media_dias_internacao FROM internacao i LEFT JOIN municipios mu ON i.""MUNIC_RES"" = mu.""CO_MUNICIPIO_6D"" GROUP BY i.""MUNIC_RES"", mu.""NO_MUNICIPIO"", mu.""SG_UF"" ORDER BY media_dias_internacao DESC;"
+GT081,Execution Error,"Para cada sexo, quais são os cinco procedimentos registrados no maior número de internações? Conte cada internação uma única vez por procedimento.",Memória de execução,O ranking exige contar AIHs distintas em grupos de procedimentos após relacioná-los às internações. O DuckDB registrou esgotamento da memória.,"Deduplicar pares AIH–procedimento em partições exatas, aplicar os recortes demográficos e só então classificar.",A consulta excedeu a memória disponível para o DuckDB.,A consulta excedeu a memória disponível para o DuckDB.,erro,,,0,10,"WITH procedimentos_dim AS (
+  SELECT PROC_REA, NOME_PROC FROM procedimentos
+  UNION ALL
+  SELECT PROC_REA, NOME_PROC FROM procedimentos_manuais
+), contagens AS (
+  SELECT
+    CASE WHEN i.SEXO = 1 THEN 'Masculino' ELSE 'Feminino' END AS sexo,
+    ip.PROC_REA,
+    p.NOME_PROC AS procedimento,
+    COUNT(DISTINCT ip.N_AIH) AS total
+  FROM internacao_procedimento ip
+  JOIN internacao i ON i.N_AIH = ip.N_AIH
+  JOIN procedimentos_dim p ON p.PROC_REA = ip.PROC_REA
+  GROUP BY i.SEXO, ip.PROC_REA, p.NOME_PROC
+), ranqueados AS (
+  SELECT *, ROW_NUMBER() OVER (
+    PARTITION BY sexo ORDER BY total DESC, procedimento, PROC_REA
+  ) AS rn
+  FROM contagens
+)
+SELECT sexo, procedimento, total
+FROM ranqueados
+WHERE rn <= 5
+ORDER BY sexo, rn;"
+GT089,Incorrect,"Quais são os 10 hospitais com maior percentual de óbitos durante internações em leitos obstétricos, entre os hospitais com mais de 500 internações obstétricas?",Código usado como descrição,O SQL compara a descrição textual do leito ao valor literal 2. Isso elimina as AIHs obstétricas antes de calcular a medida ou a distribuição.,Normalizar filtros numéricos de especialidade para o código do leito antes de compilar.,Nenhum registro corresponde aos filtros utilizados.,"A resposta afirma que não há registros, mas a consulta de referência retorna 10 hospitais, com taxas de óbitos de 0,9915% a 0,4615%. O SQL efetivamente executado compara o rótulo textual “Obstétrico” ao parâmetro “2”, por isso não seleciona os registros solicitados e retorna zero linhas. A resposta descreve fielmente esse resultado da execução, mas a conclusão contradiz os dados esperados para a pergunta.",sem_registros,"SELECT h.NO_HOSPITAL AS hospital, i.CNES AS cnes, 100.0 * count(*) FILTER (WHERE i.MORTE) / nullif(count(i.MORTE), 0) AS mortalidade, count(*) AS _base, count(i.MORTE) AS _validos_mortalidade
+FROM internacao i
+LEFT JOIN hospital h ON h.CNES = i.CNES
+WHERE lower(strip_accents(CASE i.ESPEC WHEN 1 THEN 'Cirúrgico' WHEN 2 THEN 'Obstétrico' WHEN 3 THEN 'Clínico' WHEN 4 THEN 'Crônicos' WHEN 5 THEN 'Psiquiatria' WHEN 6 THEN 'Pneumologia sanitária' WHEN 7 THEN 'Pediátrico' WHEN 8 THEN 'Reabilitação' WHEN 9 THEN 'Leito dia / cirúrgico' WHEN 10 THEN 'Leito dia / AIDS' WHEN 11 THEN 'Leito dia / fibrose cística' WHEN 12 THEN 'Leito dia / intercorrência pós-transplante' WHEN 13 THEN 'Leito dia / geriatria' WHEN 14 THEN 'Leito dia / saúde mental' WHEN 17 THEN 'Não documentado' WHEN 87 THEN 'Saúde mental (longa permanência)' ELSE 'Código ' || cast(i.ESPEC as varchar) END)) = lower(strip_accents(?))
+GROUP BY 1, 2
+HAVING count(*) >= ?
+ORDER BY mortalidade DESC NULLS LAST, hospital ASC NULLS LAST, cnes ASC NULLS LAST
+LIMIT 10","['2', 501]",0,10,"SELECT h.NO_HOSPITAL AS hospital, ROUND(100.0 * AVG(i.MORTE::INT), 4) AS taxa_mortalidade
+FROM internacao i JOIN hospital h ON i.CNES = h.CNES
+WHERE i.ESPEC = 2 GROUP BY h.CNES, 1 HAVING COUNT(*) > 500 ORDER BY taxa_mortalidade DESC LIMIT 10"
+GT111,Unanswered,Quantos hospitais registraram internações mas nunca tiveram nenhum óbito registrado?,Comparação entre agregações,Para contar hospitais sem nenhum óbito é necessário verificar todos os desfechos de cada hospital e contar os grupos sem óbito.,Representar ausência de evento por grupo e contagem subsequente dos grupos elegíveis; validar desfechos nulos.,O catálogo não permite identificar hospitais sem nenhum óbito em todo o período; filtrar internações sem óbito incluiria hospitais que também registraram óbitos.,O catálogo não permite identificar hospitais sem nenhum óbito em todo o período; filtrar internações sem óbito incluiria hospitais que também registraram óbitos.,fora,,,0,1,"SELECT COUNT(*) AS hospitais_sem_obito FROM (SELECT DISTINCT i.""CNES"" FROM internacao i WHERE NOT EXISTS (SELECT 1 FROM internacao d WHERE d.""CNES"" = i.""CNES"" AND d.""MORTE"" = true)) sub"
+GT113,Unanswered,"Quais são os 10 municípios do RS com taxa de mortalidade acima da média estadual, considerando internações de pacientes residentes em cada município, apenas municípios com mais de 500 internações e todo o período disponível na base? A mortalidade corresponde a óbitos durante a internação.",Comparação entre agregações,"A referência compara a taxa municipal à taxa estadual ponderada por internações, calculada antes de excluir municípios pequenos. O plano só aceita um nível de agregação para a taxa.",Modelar a população do denominador estadual separadamente e aplicar o mínimo municipal apenas no resultado local.,"O catálogo não permite calcular e comparar a média estadual das taxas municipais de mortalidade, mantendo o corte de mais de 500 internações por município e o ranking dos 10 municípios. Seria necessário calcular essa média entre municípios e então filtrar os que a superam.","O catálogo não permite calcular e comparar a média estadual das taxas municipais de mortalidade, mantendo o corte de mais de 500 internações por município e o ranking dos 10 municípios. Seria necessário calcular essa média entre municípios e então filtrar os que a superam.",fora,,,0,10,"WITH internacoes_rs AS (
+    SELECT i.N_AIH, i.MORTE, i.MUNIC_RES, mu.NO_MUNICIPIO
+    FROM internacao i
+    JOIN municipios mu ON i.MUNIC_RES = mu.CO_MUNICIPIO_6D
+    WHERE mu.SG_UF = 'RS'
+), media_rs AS (
+    SELECT SUM(CASE WHEN MORTE THEN 1 ELSE 0 END) * 100.0 / COUNT(*) AS taxa_media
+    FROM internacoes_rs
+), por_municipio AS (
+    SELECT MUNIC_RES, NO_MUNICIPIO AS nome,
+           COUNT(*) AS total_internacoes,
+           SUM(CASE WHEN MORTE THEN 1 ELSE 0 END) * 100.0 / COUNT(*) AS taxa_mortalidade
+    FROM internacoes_rs
+    GROUP BY MUNIC_RES, NO_MUNICIPIO
+    HAVING COUNT(*) > 500
+)
+SELECT pm.nome, pm.total_internacoes,
+       ROUND(pm.taxa_mortalidade, 2) AS taxa_mortalidade
+FROM por_municipio pm
+CROSS JOIN media_rs mr
+WHERE pm.taxa_mortalidade > mr.taxa_media
+ORDER BY pm.taxa_mortalidade DESC
+LIMIT 10;"
+GT114,Incorrect,"Qual a distribuição dos métodos contraceptivos registrados no campo CONTRACEP1 por internação obstétrica (ESPEC = 2), incluindo os casos sem informação?",Código usado como descrição,O SQL compara a descrição textual do leito ao valor literal 2. Isso elimina as AIHs obstétricas antes de calcular a medida ou a distribuição.,Normalizar filtros numéricos de especialidade para o código do leito antes de compilar.,Nenhum registro corresponde aos filtros utilizados.,"A resposta não fornece a distribuição pedida. O SQL retorna zero linhas porque compara a descrição textual da especialidade com o parâmetro ""2"", em vez de filtrar diretamente ESPEC = 2. Assim, a conclusão não responde ao escopo solicitado; o resultado esperado contém 13 categorias, incluindo SEM INFORMACAO (37.020.978 internações). A afirmação de que a consulta executada não encontrou registros é sustentada pelo resultado obtido.",sem_registros,"SELECT ct.DESCRICAO AS contraceptivo, count(*) AS aihs, count(*) AS _base
+FROM internacao i
+LEFT JOIN contraceptivos ct ON ct.CONTRACEPTIVO = i.CONTRACEP1
+WHERE lower(strip_accents(CASE i.ESPEC WHEN 1 THEN 'Cirúrgico' WHEN 2 THEN 'Obstétrico' WHEN 3 THEN 'Clínico' WHEN 4 THEN 'Crônicos' WHEN 5 THEN 'Psiquiatria' WHEN 6 THEN 'Pneumologia sanitária' WHEN 7 THEN 'Pediátrico' WHEN 8 THEN 'Reabilitação' WHEN 9 THEN 'Leito dia / cirúrgico' WHEN 10 THEN 'Leito dia / AIDS' WHEN 11 THEN 'Leito dia / fibrose cística' WHEN 12 THEN 'Leito dia / intercorrência pós-transplante' WHEN 13 THEN 'Leito dia / geriatria' WHEN 14 THEN 'Leito dia / saúde mental' WHEN 17 THEN 'Não documentado' WHEN 87 THEN 'Saúde mental (longa permanência)' ELSE 'Código ' || cast(i.ESPEC as varchar) END)) = lower(strip_accents(?))
+GROUP BY 1
+ORDER BY contraceptivo ASC NULLS LAST
+LIMIT 51",['2'],0,13,"SELECT COALESCE(c.""DESCRICAO"", 'SEM INFORMACAO') AS metodo_contraceptivo, COUNT(*) AS total_internacoes FROM internacao i LEFT JOIN contraceptivos c ON i.""CONTRACEP1"" = c.""CONTRACEPTIVO"" WHERE i.""ESPEC"" = 2 GROUP BY COALESCE(c.""DESCRICAO"", 'SEM INFORMACAO') ORDER BY total_internacoes DESC"
+GT116,Unanswered,"Quais são os 10 diagnósticos principais com maior crescimento absoluto no número de internações iniciadas nos períodos de 2008–2012 e 2019–2023, considerando apenas diagnósticos com mais de 1.000 internações no primeiro período?",Comparação entre períodos,"O pedido exige somar admissões por diagnóstico em dois intervalos e ordenar a diferença, com elegibilidade baseada no primeiro intervalo.","Implementar medidas condicionadas por período e testar limites, empates e diagnósticos ausentes.","O catálogo não permite calcular nem ordenar diagnósticos pela diferença absoluta de internações entre dois períodos, mantendo o critério de mais de 1.000 internações no primeiro período.","O catálogo não permite calcular nem ordenar diagnósticos pela diferença absoluta de internações entre dois períodos, mantendo o critério de mais de 1.000 internações no primeiro período.",fora,,,0,10,"WITH p1 AS (SELECT DIAG_PRINC, COUNT(*) AS n1 FROM internacao WHERE year(DT_INTER) BETWEEN 2008 AND 2012 GROUP BY DIAG_PRINC), p2 AS (SELECT DIAG_PRINC, COUNT(*) AS n2 FROM internacao WHERE year(DT_INTER) BETWEEN 2019 AND 2023 GROUP BY DIAG_PRINC), diagnosticos AS (SELECT CID, DESCRICAO FROM cid UNION ALL SELECT CID, DESCRICAO FROM cid_manuais) SELECT d.DESCRICAO, p1.n1 AS periodo_2008_2012, COALESCE(p2.n2, 0) AS periodo_2019_2023, (COALESCE(p2.n2, 0) - p1.n1) AS crescimento_absoluto FROM p1 LEFT JOIN p2 ON p1.DIAG_PRINC = p2.DIAG_PRINC LEFT JOIN diagnosticos d ON p1.DIAG_PRINC = d.CID WHERE p1.n1 > 1000 ORDER BY crescimento_absoluto DESC LIMIT 10"
+GT118,Unanswered,"Entre os hospitais com mais de 1.000 internações e nenhuma internação com uso de UTI, quais são os dez com maior volume de internações?",Comparação entre agregações,A elegibilidade exige mais de mil internações totais e zero internações com UTI por hospital. Filtrar apenas linhas sem UTI altera essa população.,Aplicar filtros sobre contagens condicionais após agrupar o hospital.,"O catálogo não permite identificar hospitais sem nenhuma internação com UTI e, simultaneamente, aplicar o mínimo de 1.000 internações ao total de cada hospital.","O catálogo não permite identificar hospitais sem nenhuma internação com UTI e, simultaneamente, aplicar o mínimo de 1.000 internações ao total de cada hospital.",fora,,,0,10,"SELECT ""CNES"", COUNT(*) AS total_internacoes FROM internacao GROUP BY ""CNES"" HAVING COUNT(*) > 1000 AND SUM(CASE WHEN MARCA_UTI > 0 THEN 1 ELSE 0 END) = 0 ORDER BY total_internacoes DESC LIMIT 10"
+GT121,Unanswered,"Considerando as internações SUS por município de residência, quais municípios dos estados do MA e RS, cada um com mais de 500 internações, aparecem simultaneamente entre os 20 primeiros no volume de internações e na taxa de óbitos durante a internação? Faça as classificações em conjunto para os dois estados; em caso de empate, desempate pelo nome do município e, depois, pela sigla da UF.",Interseção de rankings,"É necessário construir dois rankings sobre o mesmo conjunto de municípios elegíveis, com os desempates solicitados, e intersectá-los.","Permitir dois critérios independentes de posição, preservando as chaves municipais e a população compartilhada.",O catálogo não permite calcular a interseção de dois rankings municipais independentes — um por volume de internações e outro por mortalidade — nem aplicar o desempate solicitado por município e UF.,O catálogo não permite calcular a interseção de dois rankings municipais independentes — um por volume de internações e outro por mortalidade — nem aplicar o desempate solicitado por município e UF.,fora,,,0,3,"WITH municipio AS (
+    SELECT
+        mu.CO_MUNICIPIO_6D AS codigo,
+        mu.NO_MUNICIPIO AS nome,
+        mu.SG_UF AS uf,
+        COUNT(*) AS internacoes,
+        SUM(CASE WHEN i.MORTE THEN 1 ELSE 0 END) * 1.0 / COUNT(*) AS taxa_obitos
+    FROM internacao i
+    JOIN municipios mu ON i.MUNIC_RES = mu.CO_MUNICIPIO_6D
+    WHERE mu.SG_UF IN ('MA', 'RS')
+    GROUP BY mu.CO_MUNICIPIO_6D, mu.NO_MUNICIPIO, mu.SG_UF
+    HAVING COUNT(*) > 500
+), top_volume AS (
+    SELECT codigo, nome, uf
+    FROM municipio
+    ORDER BY internacoes DESC, nome, uf
+    LIMIT 20
+), top_mortalidade AS (
+    SELECT codigo, nome, uf
+    FROM municipio
+    ORDER BY taxa_obitos DESC, nome, uf
+    LIMIT 20
+)
+SELECT tv.nome, tv.uf
+FROM top_volume tv
+JOIN top_mortalidade tm ON tv.codigo = tm.codigo
+ORDER BY tv.nome, tv.uf;"
+GT126,Unanswered,Como se distribuem os hospitais em quartis de volume de internações? Mostre o número de hospitais e o intervalo de internações por quartil.,Quartis e janelas,Os quartis são calculados sobre hospitais após agregar seu volume. Há ainda uma segunda agregação por quartil.,Introduzir NTILE sobre uma tabela agregada e resumir os volumes dentro de cada quartil.,O catálogo não permite classificar hospitais em quartis de volume nem retornar o intervalo de internações de cada quartil.,O catálogo não permite classificar hospitais em quartis de volume nem retornar o intervalo de internações de cada quartil.,fora,,,0,4,"SELECT ntile_grupo, COUNT(*) AS total_hospitais, MIN(total_internacoes) AS min_internacoes, MAX(total_internacoes) AS max_internacoes, ROUND(AVG(total_internacoes), 0) AS media_internacoes FROM (SELECT ""CNES"", total_internacoes, NTILE(4) OVER (ORDER BY total_internacoes) AS ntile_grupo FROM (SELECT ""CNES"", COUNT(*) AS total_internacoes FROM internacao GROUP BY ""CNES"") sub) ranked GROUP BY ntile_grupo ORDER BY ntile_grupo"
+GT127,Unanswered,"Quais são os 10 diagnósticos principais com maior queda absoluta no número de internações SUS, contando as internações pela data de entrada, entre 2008–2012 e 2019–2023? Considere apenas diagnósticos com mais de 1.000 internações no primeiro período; diagnósticos sem internações no segundo período contam como zero.",Comparação entre períodos,A queda por diagnóstico precisa incluir ausência no segundo intervalo como zero e usar o volume do primeiro para elegibilidade.,"Alinhar as chaves dos períodos, preencher somente a contagem ausente com zero e ordenar a queda.",O catálogo não permite calcular nem ranquear a diferença absoluta de internações entre dois períodos.,O catálogo não permite calcular nem ranquear a diferença absoluta de internações entre dois períodos.,fora,,,0,10,"WITH p1 AS (SELECT DIAG_PRINC, COUNT(*) AS n1 FROM internacao WHERE year(DT_INTER) BETWEEN 2008 AND 2012 GROUP BY DIAG_PRINC), p2 AS (SELECT DIAG_PRINC, COUNT(*) AS n2 FROM internacao WHERE year(DT_INTER) BETWEEN 2019 AND 2023 GROUP BY DIAG_PRINC) SELECT c.DESCRICAO, p1.n1 AS periodo_2008_2012, COALESCE(p2.n2, 0) AS periodo_2019_2023, p1.n1 - COALESCE(p2.n2, 0) AS queda_absoluta FROM p1 LEFT JOIN p2 ON p1.DIAG_PRINC = p2.DIAG_PRINC LEFT JOIN cid c ON p1.DIAG_PRINC = c.CID WHERE p1.n1 > 1000 ORDER BY queda_absoluta DESC, p1.DIAG_PRINC LIMIT 10"
+GT129,Partially Correct,Quais códigos distintos de diagnóstico principal aparecem nas internações com óbito registrado?,Limite de entrega,A lista completa contém 8.571 códigos distintos nas AIHs com óbito; o limite da aplicação só entrega uma fração.,Oferecer listagem paginada/exportável com contagem total e validação das chaves.,"CID principal (código): A00 (Cólera) — Internações (AIHs): 13.
+CID principal (código): A000 (Cólera devida a Vibrio cholerae 01, biótipo cholerae) — Internações (AIHs): 312.
+CID principal (código): A001 (Cólera devida a Vibrio cholerae 01, biótipo El Tor) — Internações (AIHs): 14.
+CID principal (código): A009 (Cólera não especificada) — Internações (AIHs): 189.
+CID principal (código): A01 (Febres tifóide e paratifóide) — Internações (AIHs): 1.
+CID principal (código): A010 (Febre tifóide) — Internações (AIHs): 46.
+CID principal (código): A011 (Febre paratifóide A) — Internações (AIHs): 12.
+CID principal (código): A012 (Febre paratifóide B) — Internações (AIHs): 5.
+CID principal (código): A013 (Febre paratifóide C) — Internações (AIHs): 3.
+CID principal (código): A014 (Febre paratifóide não especificada) — Internações (AIHs): 23.
+CID principal (código): A02 (Outras infecções por Salmonella) — Internações (AIHs): 2.
+CID principal (código): A020 (Enterite por salmonela) — Internações (AIHs): 155.
+CID principal (código): A021 (Septicemia por salmonela) — Internações (AIHs): 127.
+CID principal (código): A022 (Infecções localizadas por salmonela) — Internações (AIHs): 35.
+CID principal (código): A028 (Outras infecções especificadas por salmonela) — Internações (AIHs): 102.
+CID principal (código): A029 (Infecção não especificada por salmonela) — Internações (AIHs): 65.
+CID principal (código): A03 (Shiguelose) — Internações (AIHs): 1.
+CID principal (código): A030 (Shiguelose devida a Shigella dysenteriae) — Internações (AIHs): 2.
+CID principal (código): A031 (Shiguelose devida a Shigella flexneri) — Internações (AIHs): 1.
+CID principal (código): A032 (Shiguelose devida a Shigella boydii) — Internações (AIHs): 1.
+CID principal (código): A033 (Shiguelose devida a Shigella sonnei) — Internações (AIHs): 1.
+CID principal (código): A038 (Outras shigueloses) — Internações (AIHs): 14.
+CID principal (código): A039 (Shiguelose não especificada) — Internações (AIHs): 33.
+CID principal (código): A04 (Outras infecções intestinais bacterianas) — Internações (AIHs): 37.
+CID principal (código): A040 (Infecção por Escherichia coli enteropatogênica) — Internações (AIHs): 63.
+CID principal (código): A041 (Infecção por Escherichia coli enterotoxigênica) — Internações (AIHs): 51.
+CID principal (código): A042 (Infecção por Escherichia coli enteroinvasiva) — Internações (AIHs): 18.
+CID principal (código): A043 (Infecção por Escherichia coli enterohemorrágica) — Internações (AIHs): 7.
+CID principal (código): A044 (Outras infecções intestinais por Escherichia coli) — Internações (AIHs): 99.
+CID principal (código): A045 (Enterite por Campylobacter) — Internações (AIHs): 10.
+CID principal (código): A046 (Enterite devida a Yersinia enterocolítica) — Internações (AIHs): 25.
+CID principal (código): A047 (Enterocolite devida a Clostridium difficile) — Internações (AIHs): 136.
+CID principal (código): A048 (Outras infecções bacterianas intestinais especificadas) — Internações (AIHs): 938.
+CID principal (código): A049 (Infecção intestinal bacteriana não especificada) — Internações (AIHs): 5.597.
+CID principal (código): A05 (Outras intoxicações alimentares bacterianas, não classificadas em outra parte) — Internações (AIHs): 1.
+CID principal (código): A050 (Intoxicação alimentar estafilocócica) — Internações (AIHs): 44.
+CID principal (código): A051 (Botulismo) — Internações (AIHs): 5.
+CID principal (código): A052 (Intoxicação alimentar devida a Clostridium perfringens [Clostridium welchii]) — Internações (AIHs): 4.
+CID principal (código): A053 (Intoxicação alimentar devida a Vibrio parahemolyticus) — Internações (AIHs): 4.
+CID principal (código): A054 (Intoxicação alimentar devida a Bacillus cereus) — Internações (AIHs): 3.
+CID principal (código): A058 (Outras intoxicações alimentares bacterianas especificadas) — Internações (AIHs): 57.
+CID principal (código): A059 (Intoxicação alimentar bacteriana não especificada) — Internações (AIHs): 210.
+CID principal (código): A06 (Amebíase) — Internações (AIHs): 1.
+CID principal (código): A060 (Disenteria amebiana aguda) — Internações (AIHs): 99.
+CID principal (código): A061 (Amebíase intestinal crônica) — Internações (AIHs): 13.
+CID principal (código): A062 (Colite amebiana não-disentérica) — Internações (AIHs): 18.
+CID principal (código): A063 (Ameboma intestinal) — Internações (AIHs): 12.
+CID principal (código): A064 (Abscesso amebiano do fígado) — Internações (AIHs): 20.
+CID principal (código): A065 (Abscesso amebiano do pulmão) — Internações (AIHs): 14.
+CID principal (código): A066 (Abscesso amebiano do cérebro) — Internações (AIHs): 29.
+Exibição limitada a 50 grupos após agregação e ordenação.","A resposta lista corretamente os primeiros 50 códigos e suas contagens, conforme os resultados executados, e informa que a exibição foi limitada. Porém, a pergunta pede todos os códigos distintos: a referência retorna 8.571 códigos, e a resposta apresenta apenas 50. Além disso, o SQL executado não exclui diagnósticos nulos, vazios ou códigos '0'/'0000', como faz a referência.",respondido,"SELECT i.DIAG_PRINC AS cid_principal, count(*) AS aihs, count(*) AS _base
+FROM internacao i
+WHERE i.MORTE = ?
+GROUP BY 1
+ORDER BY cid_principal ASC NULLS LAST
+LIMIT 51",[True],50,8571,"SELECT DISTINCT DIAG_PRINC AS cid FROM internacao WHERE MORTE AND DIAG_PRINC IS NOT NULL AND TRIM(DIAG_PRINC) NOT IN ('','0','0000') ORDER BY cid"
+GT132,Unanswered,"Quais são os 3 hospitais com maior valor médio de serviços hospitalares (VAL_SH) por internação em cada um dos estados do Maranhão e do Rio Grande do Sul, considerando hospitais com mais de 500 internações com VAL_SH informado? O estado é o do município onde o estabelecimento está localizado.",Medida indisponível,"A consulta requer valor de serviço hospitalar (VAL_SH), com elegibilidade baseada em AIHs que têm esse valor. A versão em questão não representou a medida.","Usar média do campo específico, filtrar informados e aplicar o mínimo antes de classificar por UF.",O extrato não disponibiliza o valor de serviços hospitalares (VAL_SH) como medida; não é possível calcular sua média por internação nem fazer esse ranking.,O extrato não disponibiliza o valor de serviços hospitalares (VAL_SH) como medida; não é possível calcular sua média por internação nem fazer esse ranking.,fora,,,0,6,"SELECT uf, hospital, media_val_sh
+FROM (
+  SELECT m.SG_UF AS uf,
+         h.NO_HOSPITAL AS hospital,
+         h.CNES,
+         ROUND(AVG(i.VAL_SH), 2) AS media_val_sh,
+         ROW_NUMBER() OVER (
+           PARTITION BY m.SG_UF
+           ORDER BY AVG(i.VAL_SH) DESC
+         ) AS rn
+  FROM internacao i
+  JOIN hospital h ON i.CNES = h.CNES
+  JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D
+  WHERE m.SG_UF IN ('MA', 'RS')
+    AND i.VAL_SH IS NOT NULL
+  GROUP BY m.SG_UF, h.CNES, h.NO_HOSPITAL
+  HAVING COUNT(*) > 500
+) ranked
+WHERE rn <= 3
+ORDER BY uf, media_val_sh DESC"
+GT174,Partially Correct,Quais são os dez capítulos CID-10 do diagnóstico principal com maior número de internações?,Dicionários suplementares,"O agrupamento por capítulo usa a tabela CID principal e perde códigos exclusivos do cadastro suplementar, alterando totais de capítulos.",Incluir os CIDs suplementares com precedência da chave principal para evitar duplicação.,"Capítulo do diagnóstico principal: XV. Gravidez, parto e puerpério — Internações (AIHs): 41.827.920.
+Capítulo do diagnóstico principal: X. Doenças do aparelho respiratório — Internações (AIHs): 22.409.110.
+Capítulo do diagnóstico principal: XIX. Lesões, envenenamento e outras consequências de causas externas — Internações (AIHs): 20.987.126.
+Capítulo do diagnóstico principal: IX. Doenças do aparelho circulatório — Internações (AIHs): 20.838.983.
+Capítulo do diagnóstico principal: XI. Doenças do aparelho digestivo — Internações (AIHs): 20.304.448.
+Capítulo do diagnóstico principal: I. Algumas doenças infecciosas e parasitárias — Internações (AIHs): 16.650.558.
+Capítulo do diagnóstico principal: XIV. Doenças do aparelho geniturinário — Internações (AIHs): 14.817.348.
+Capítulo do diagnóstico principal: II. Neoplasias [tumores] — Internações (AIHs): 14.187.094.
+Capítulo do diagnóstico principal: XVI. Algumas afecções originadas no período perinatal — Internações (AIHs): 4.904.104.
+Capítulo do diagnóstico principal: XXI. Fatores que influenciam o estado de saúde — Internações (AIHs): 4.872.336.","A resposta lista os dez capítulos solicitados, e os valores apresentados correspondem ao resultado da execução. Porém, dois totais divergem do esperado: XIV aparece como 14.817.348, em vez de 14.818.424, e II como 14.187.094, em vez de 14.187.103. O SQL não faz o join com cid_manuais nem usa o fallback previsto na referência; portanto, não calcula integralmente a classificação solicitada.",respondido,"SELECT cd.DS_CAPITULO AS capitulo_cid, count(*) AS aihs, count(*) AS _base
+FROM internacao i
+LEFT JOIN cid cd ON cd.CID = i.DIAG_PRINC
+GROUP BY 1
+ORDER BY aihs DESC NULLS LAST, capitulo_cid ASC NULLS LAST
+LIMIT 10",[],10,10,"SELECT COALESCE(c.DS_CAPITULO, cm.DS_CAPITULO) AS capitulo_cid, COUNT(*) AS total_internacoes
+FROM internacao i
+LEFT JOIN cid c ON i.DIAG_PRINC = c.CID
+LEFT JOIN cid_manuais cm ON i.DIAG_PRINC = cm.CID
+GROUP BY 1
+ORDER BY 2 DESC
+LIMIT 10;"
+GT197,Incorrect,"Como as internações com diagnóstico principal do capítulo O da CID-10 se distribuem por faixa etária: menores de 15, 15–19, 20–34, 35–49 e 50 anos ou mais?",Código usado como descrição,"O parâmetro O foi comparado ao título completo do capítulo, deixando a distribuição etária vazia.","Resolver a letra contra o cadastro antes de filtrar o capítulo. Se houver mais de um capítulo, pedir o título.",Nenhum registro corresponde aos filtros utilizados.,"A resposta não apresenta a distribuição solicitada e conclui que não há registros. A execução realmente retornou zero linhas, mas o SQL filtra a descrição do capítulo (`DS_CAPITULO`) pelo valor `O`, em vez de filtrar o diagnóstico principal pelo prefixo `O`. A consulta de referência retorna cinco faixas, com 454.693, 8.065.587, 28.348.816, 4.940.962 e 17.862 internações, respectivamente.",sem_registros,"SELECT CASE WHEN i.IDADE IS NULL THEN NULL WHEN i.IDADE < 15 THEN '0–14' WHEN i.IDADE < 20 THEN '15–19' WHEN i.IDADE < 35 THEN '20–34' WHEN i.IDADE < 50 THEN '35–49' ELSE '50+' END AS faixa_idade, count(*) AS aihs, count(*) AS _base
+FROM internacao i
+LEFT JOIN cid cd ON cd.CID = i.DIAG_PRINC
+WHERE lower(strip_accents(cd.DS_CAPITULO)) = lower(strip_accents(?))
+GROUP BY 1
+ORDER BY faixa_idade ASC NULLS LAST
+LIMIT 51",['O'],0,5,"SELECT CASE WHEN ""IDADE"" < 15 THEN '<15' WHEN ""IDADE"" BETWEEN 15 AND 19 THEN '15-19' WHEN ""IDADE"" BETWEEN 20 AND 34 THEN '20-34' WHEN ""IDADE"" BETWEEN 35 AND 49 THEN '35-49' ELSE '50+' END AS faixa_etaria, COUNT(*) AS total_obstetricas FROM internacao WHERE ""DIAG_PRINC"" LIKE 'O%' AND ""IDADE"" IS NOT NULL GROUP BY faixa_etaria ORDER BY MIN(CASE WHEN ""IDADE"" < 15 THEN 1 WHEN ""IDADE"" BETWEEN 15 AND 19 THEN 2 WHEN ""IDADE"" BETWEEN 20 AND 34 THEN 3 WHEN ""IDADE"" BETWEEN 35 AND 49 THEN 4 ELSE 5 END)"
+GT205,Unanswered,"Quais municípios do RS de residência dos pacientes têm taxa de uso de UTI acima da média estadual, considerando apenas municípios com mais de 1.000 internações de residentes?",Comparação entre agregações,A taxa de uso de UTI municipal deve ser comparada à referência estadual calculada com todas as AIHs de residentes. A saída esperada contém 114 municípios.,"Calcular numerador/denominador por município e estado, aplicar o corte local e paginar a lista.","O catálogo não permite calcular a taxa de uso de UTI por município e compará-la com a média estadual, mantendo o denominador de internações de cada município. Também não oferece uma operação para filtrar municípios pelo resultado dessa comparação.","O catálogo não permite calcular a taxa de uso de UTI por município e compará-la com a média estadual, mantendo o denominador de internações de cada município. Também não oferece uma operação para filtrar municípios pelo resultado dessa comparação.",fora,,,0,114,"WITH rs AS (SELECT m.""NO_MUNICIPIO"" AS municipio, COUNT(*) AS total_internacoes, SUM(CASE WHEN i.""MARCA_UTI"" <> 0 THEN 1 ELSE 0 END) AS internacoes_uti FROM internacao i LEFT JOIN municipios m ON i.""MUNIC_RES"" = m.""CO_MUNICIPIO_6D"" WHERE m.""SG_UF"" = 'RS' GROUP BY m.""NO_MUNICIPIO""), media AS (SELECT SUM(internacoes_uti) * 100.0 / NULLIF(SUM(total_internacoes), 0) AS taxa_media_rs FROM rs) SELECT rs.municipio, rs.total_internacoes, rs.internacoes_uti, ROUND(rs.internacoes_uti * 100.0 / NULLIF(rs.total_internacoes, 0), 2) AS taxa_uti FROM rs, media WHERE rs.total_internacoes > 1000 AND rs.internacoes_uti * 100.0 / NULLIF(rs.total_internacoes, 0) > media.taxa_media_rs ORDER BY taxa_uti DESC"
+GT210,Partially Correct,"Para cada capítulo CID do diagnóstico principal com internações e procedimentos registrados, qual procedimento realizado aparece mais vezes nas linhas de procedimentos? Inclua todos os procedimentos empatados na primeira posição de cada capítulo.",Dicionários suplementares,As dimensões de diagnósticos e procedimentos não cobrem todos os códigos observados. Um grupo sem rótulo altera o resultado do ranking por capítulo.,"Combinar os dicionários regulares e suplementares por chave, verificar ausências remanescentes e manter os empates.","Capítulo do diagnóstico principal: I. Algumas doenças infecciosas e parasitárias · Nome do procedimento: TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS · Código do procedimento: 0303010061 — Registros de procedimento: 4.731.121.
+Capítulo do diagnóstico principal: II. Neoplasias [tumores] · Nome do procedimento: TRATAMENTO CLINICO DE PACIENTE ONCOLOGICO · Código do procedimento: 0304100021 — Registros de procedimento: 2.092.421.
+Capítulo do diagnóstico principal: III. Doenças do sangue e dos órgãos hematopoéticos · Nome do procedimento: TRATAMENTO DE ANEMIA APLASTICA E OUTRAS ANEMIAS · Código do procedimento: 0303020032 — Registros de procedimento: 539.512.
+Capítulo do diagnóstico principal: IV. Doenças endócrinas, nutricionais e metabólicas · Nome do procedimento: TRATAMENTO DE DIABETES MELLITUS · Código do procedimento: 0303030038 — Registros de procedimento: 1.807.168.
+Capítulo do diagnóstico principal: IX. Doenças do aparelho circulatório · Nome do procedimento: TRATAMENTO DE INSUFICIENCIA CARDIACA · Código do procedimento: 0303060212 — Registros de procedimento: 4.019.464.
+Capítulo do diagnóstico principal: V. Transtornos mentais e comportamentais · Nome do procedimento: TRATAMENTO EM PSIQUIATRIA (POR DIA) · Código do procedimento: 0303170093 — Registros de procedimento: 4.281.276.
+Capítulo do diagnóstico principal: VI. Doenças do sistema nervoso · Nome do procedimento: TRATAMENTO DE CRISES EPILETICAS NAO CONTROLADAS · Código do procedimento: 0303040165 — Registros de procedimento: 765.412.
+Capítulo do diagnóstico principal: VII. Doenças do olho e anexos · Nome do procedimento: FACOEMULSIFICACAO C/ IMPLANTE DE LENTE INTRA-OCULAR DOBRAVEL · Código do procedimento: 0405050372 — Registros de procedimento: 622.245.
+Capítulo do diagnóstico principal: VIII. Doenças do ouvido e da apófise mastóide · Nome do procedimento: TRATAMENTO DE DOENCA DO OUVIDO EXTERNO MEDIO E DA MASTOIDE · Código do procedimento: 0303140070 — Registros de procedimento: 148.861.
+Capítulo do diagnóstico principal: X. Doenças do aparelho respiratório · Nome do procedimento: TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE) · Código do procedimento: 0303140151 — Registros de procedimento: 11.696.513.
+Capítulo do diagnóstico principal: XI. Doenças do aparelho digestivo · Nome do procedimento: COLECISTECTOMIA · Código do procedimento: 0407030026 — Registros de procedimento: 2.204.914.
+Capítulo do diagnóstico principal: XII. Doenças da pele e do tecido subcutâneo · Nome do procedimento: EXTIRPACAO E SUPRESSAO DE LESAO DE PELE E DE TECIDO CELULAR SUBCUTANEO · Código do procedimento: 0401020100 — Registros de procedimento: 666.814.
+Capítulo do diagnóstico principal: XIII. Doenças do sistema osteomuscular e do tecido conjuntivo · Nome do procedimento: TRATAMENTO C/ CIRURGIAS MULTIPLAS · Código do procedimento: 0415010012 — Registros de procedimento: 347.487.
+Capítulo do diagnóstico principal: XIV. Doenças do aparelho geniturinário · Nome do procedimento: TRATAMENTO DE OUTRAS DOENCAS DO APARELHO URINARIO · Código do procedimento: 0303150050 — Registros de procedimento: 2.541.301.
+Capítulo do diagnóstico principal: XIX. Lesões, envenenamento e outras consequências de causas externas · Nome do procedimento: TRATAMENTO DE TRAUMATISMOS DE LOCALIZACAO ESPECIFICADA / NAO ESPECIFICADA · Código do procedimento: 0308010019 — Registros de procedimento: 2.047.323.
+Capítulo do diagnóstico principal: XV. Gravidez, parto e puerpério · Nome do procedimento: PARTO NORMAL · Código do procedimento: 0310010039 — Registros de procedimento: 17.638.613.
+Capítulo do diagnóstico principal: XVI. Algumas afecções originadas no período perinatal · Nome do procedimento: TRATAMENTO DE OUTROS TRANSTORNOS ORIGINADOS NO PERIODO PERINATAL · Código do procedimento: 0303160039 — Registros de procedimento: 1.413.521.
+Capítulo do diagnóstico principal: XVII. Malformações congênitas, deformidades e anomalias cromossômicas · Nome do procedimento: TRATAMENTO C/ CIRURGIAS MULTIPLAS · Código do procedimento: 0415010012 — Registros de procedimento: 143.582.
+Capítulo do diagnóstico principal: XVIII. Sintomas, sinais e achados anormais · Nome do procedimento: DIAGNOSTICO E/OU ATENDIMENTO DE URGENCIA EM CLINICA MEDICA · Código do procedimento: 0301060088 — Registros de procedimento: 619.199.
+Capítulo do diagnóstico principal: XX. Causas externas de morbidade e de mortalidade · Nome do procedimento: DIAGNOSTICO E/OU ATENDIMENTO DE URGENCIA EM CLINICA MEDICA · Código do procedimento: 0301060088 — Registros de procedimento: 5.887.
+Capítulo do diagnóstico principal: XXI. Fatores que influenciam o estado de saúde · Nome do procedimento: LAQUEADURA TUBARIA · Código do procedimento: 0409060186 — Registros de procedimento: 884.555.
+Capítulo do diagnóstico principal: XXII. Códigos para propósitos especiais · Nome do procedimento: TRATAMENTO DE INFECCAO PELO CORONAVIRUS ? COVID 19 · Código do procedimento: 0303010223 — Registros de procedimento: 1.262.
+Capítulo do diagnóstico principal: Sem informação · Nome do procedimento: TRATAMENTO DE INSUFICIENCIA RENAL CRONICA · Código do procedimento: 0305020056 — Registros de procedimento: 596.","A resposta lista os procedimentos líderes exibidos na execução e seus valores correspondem a esses resultados. Porém, inclui uma categoria «Sem informação» que não consta no resultado esperado e há divergências em contagens: capítulo II, 2.092.421 em vez de 2.092.425; XIV, 2.541.301 em vez de 2.541.318; e XXII, 1.262 em vez de 1.413. O SQL efetivo não incorpora as tabelas manuais de CID e procedimentos usadas pela referência, portanto não cobre o mesmo escopo.",respondido,"SELECT * FROM (
+SELECT cd.DS_CAPITULO AS capitulo_cid, pr.NOME_PROC AS procedimento, p.PROC_REA AS codigo_proc, count(*) AS vinculos, count(*) AS _base
+FROM internacao_procedimento p
+LEFT JOIN internacao i ON i.N_AIH = p.N_AIH
+LEFT JOIN cid cd ON cd.CID = i.DIAG_PRINC
+LEFT JOIN procedimentos pr ON pr.PROC_REA = p.PROC_REA
+GROUP BY 1, 2, 3
+) AS grupos
+QUALIFY rank() OVER (PARTITION BY capitulo_cid ORDER BY vinculos DESC NULLS LAST) <= ?
+ORDER BY capitulo_cid, vinculos DESC NULLS LAST, capitulo_cid ASC NULLS LAST, procedimento ASC NULLS LAST, codigo_proc ASC NULLS LAST
+LIMIT 51",[1],23,22,"WITH procedimentos_completos AS (
+  SELECT PROC_REA, NOME_PROC FROM procedimentos
+  UNION ALL
+  SELECT PROC_REA, NOME_PROC FROM procedimentos_manuais
+),
+cids_completos AS (
+  SELECT CID, DS_CAPITULO FROM cid
+  UNION ALL
+  SELECT CID, DS_CAPITULO FROM cid_manuais
+),
+agg AS (
+  SELECT c.DS_CAPITULO AS capitulo_cid,
+         ip.PROC_REA AS codigo_procedimento,
+         p.NOME_PROC AS procedimento,
+         COUNT(*) AS total_linhas_procedimento
+  FROM internacao_procedimento ip
+  JOIN internacao i ON ip.N_AIH = i.N_AIH
+  JOIN cids_completos c ON i.DIAG_PRINC = c.CID
+  JOIN procedimentos_completos p ON ip.PROC_REA = p.PROC_REA
+  GROUP BY c.DS_CAPITULO, ip.PROC_REA, p.NOME_PROC
+),
+ranked AS (
+  SELECT *, RANK() OVER (
+    PARTITION BY capitulo_cid
+    ORDER BY total_linhas_procedimento DESC
+  ) AS posicao
+  FROM agg
+)
+SELECT capitulo_cid, codigo_procedimento, procedimento, total_linhas_procedimento
+FROM ranked
+WHERE posicao = 1
+ORDER BY total_linhas_procedimento DESC, capitulo_cid, codigo_procedimento"
+GT211,Unanswered,"Qual percentual das internações ocorridas em cada ano de 2019 a 2023 corresponde a cada capítulo CID, considerando o ano da data de internação?",Denominador por período,O percentual pedido usa o total de cada ano. A versão inicial do percentual agrupado usa um denominador global.,Particionar o denominador por ano e disponibilizar os 105 pares ano/capítulo.,"O catálogo calcula percentual_aihs sobre o recorte inteiro, mas não permite calcular o percentual de cada capítulo CID dentro de cada ano separadamente.","O catálogo calcula percentual_aihs sobre o recorte inteiro, mas não permite calcular o percentual de cada capítulo CID dentro de cada ano separadamente.",fora,,,0,105,"WITH agg AS (SELECT year(i.DT_INTER) AS ano, COALESCE(c.DS_CAPITULO, cm.DS_CAPITULO) AS capitulo_cid, COUNT(*) AS total_internacoes FROM internacao i LEFT JOIN cid c ON i.DIAG_PRINC = c.CID LEFT JOIN cid_manuais cm ON i.DIAG_PRINC = cm.CID WHERE year(i.DT_INTER) BETWEEN 2019 AND 2023 GROUP BY ano, capitulo_cid) SELECT ano, capitulo_cid, total_internacoes, ROUND(total_internacoes * 100.0 / SUM(total_internacoes) OVER (PARTITION BY ano), 2) AS percentual_no_ano FROM agg ORDER BY ano, percentual_no_ano DESC"
+GT213,Unanswered,"Como a taxa de mortalidade compara internações de urgência e eletivas por faixa etária (menores de 18, 18-39, 40-59, 60-79, 80 ou mais)?",Terminologia do catálogo,O agente pediu código para urgência/eletiva embora ambas correspondam a rótulos do caráter da internação.,Resolver variantes de gênero e acentuação do rótulo cadastral e conferir as taxas por faixa e caráter.,"No extrato, urgência e eletiva são categorias do caráter da internação. Você quer comparar essas duas categorias conforme os rótulos do campo caráter, ou tem códigos específicos em mente?","No extrato, urgência e eletiva são categorias do caráter da internação. Você quer comparar essas duas categorias conforme os rótulos do campo caráter, ou tem códigos específicos em mente?",esclarecer,,,0,10,"WITH base AS (SELECT CASE WHEN ""IDADE"" < 18 THEN '<18' WHEN ""IDADE"" BETWEEN 18 AND 39 THEN '18-39' WHEN ""IDADE"" BETWEEN 40 AND 59 THEN '40-59' WHEN ""IDADE"" BETWEEN 60 AND 79 THEN '60-79' ELSE '80+' END AS faixa_etaria, CASE WHEN ""IDADE"" < 18 THEN 1 WHEN ""IDADE"" BETWEEN 18 AND 39 THEN 2 WHEN ""IDADE"" BETWEEN 40 AND 59 THEN 3 WHEN ""IDADE"" BETWEEN 60 AND 79 THEN 4 ELSE 5 END AS ordem, CASE WHEN ""CAR_INT"" = 1 THEN 'eletiva' WHEN ""CAR_INT"" = 2 THEN 'urgencia' ELSE 'outros' END AS carater, ""MORTE"" FROM internacao WHERE ""IDADE"" IS NOT NULL AND ""CAR_INT"" IN (1, 2)) SELECT faixa_etaria, carater, COUNT(*) AS total_internacoes, SUM(CASE WHEN ""MORTE"" = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN ""MORTE"" = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM base GROUP BY faixa_etaria, ordem, carater ORDER BY ordem, carater"
+GT216,Unanswered,"Qual é, de 2008 a 2023, a média móvel simples de até três anos da proporção anual de internações encerradas por óbito entre as internações de residentes no Rio Grande do Sul, agrupadas pelo ano da alta?",Quartis e janelas,"A média móvel opera sobre proporções anuais de alta, com janelas iniciais de um e dois anos. A consulta tipada não representa a segunda etapa.","Agregar por ano de saída e aplicar janela móvel ordenada, com validação explícita de anos ausentes.","O catálogo não permite calcular média móvel simples; ele pode consultar as proporções anuais, mas não aplicar essa transformação.","O catálogo não permite calcular média móvel simples; ele pode consultar as proporções anuais, mas não aplicar essa transformação.",fora,,,0,16,"WITH anual AS (SELECT year(i.DT_SAIDA) AS ano, COUNT(*) AS total_internacoes, SUM(CASE WHEN i.""MORTE"" = true THEN 1 ELSE 0 END) AS total_mortes FROM internacao i LEFT JOIN municipios m ON i.""MUNIC_RES"" = m.""CO_MUNICIPIO_6D"" WHERE m.""SG_UF"" = 'RS' AND year(i.DT_SAIDA) BETWEEN 2008 AND 2023 GROUP BY ano), taxas AS (SELECT ano, total_internacoes, total_mortes, total_mortes * 100.0 / NULLIF(total_internacoes, 0) AS taxa_mortalidade FROM anual) SELECT ano, ROUND(AVG(taxa_mortalidade) OVER (ORDER BY ano ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), 2) AS media_movel_3_anos_taxa_mortalidade FROM taxas ORDER BY ano"
+GT225,Incorrect,"Qual a taxa de óbito durante a internação, por sexo e faixa etária (0–39, 40–59, 60–79 e 80 anos ou mais), entre as internações cujo diagnóstico principal esteja codificado como B34.2 ou B97.2?",Código usado como descrição,Os CIDs fornecidos continham ponto e foram comparados literalmente aos códigos armazenados sem ponto.,"Normalizar códigos equivalentes antes de gerar o predicado e preservar sexo, idade e denominador.",Nenhum registro corresponde aos filtros utilizados.,"A resposta afirma que não há registros, mas o resultado esperado contém oito combinações de sexo e faixa etária, com taxas de óbito. O SQL filtra pelos códigos com ponto (B34.2 e B97.2), enquanto os dados de referência usam B342 e B972; por isso, a consulta retornou zero linhas. A afirmação reproduz o resultado da execução, mas não responde corretamente ao pedido.",sem_registros,"SELECT sx.DESCRICAO AS sexo, CASE WHEN i.IDADE IS NULL THEN NULL WHEN i.IDADE < 40 THEN '0–39' WHEN i.IDADE < 60 THEN '40–59' WHEN i.IDADE < 80 THEN '60–79' ELSE '80+' END AS faixa_idade, 100.0 * count(*) FILTER (WHERE i.MORTE) / nullif(count(i.MORTE), 0) AS mortalidade, count(*) AS _base, count(i.MORTE) AS _validos_mortalidade
+FROM internacao i
+LEFT JOIN sexo sx ON sx.SEXO = i.SEXO
+WHERE lower(strip_accents(i.DIAG_PRINC)) IN (lower(strip_accents(?)), lower(strip_accents(?)))
+GROUP BY 1, 2
+ORDER BY sexo ASC NULLS LAST, faixa_idade ASC NULLS LAST
+LIMIT 51","['B34.2', 'B97.2']",0,8,"WITH base AS (SELECT s.""DESCRICAO"" AS sexo, CASE WHEN i.""IDADE"" < 40 THEN '00-39' WHEN i.""IDADE"" BETWEEN 40 AND 59 THEN '40-59' WHEN i.""IDADE"" BETWEEN 60 AND 79 THEN '60-79' ELSE '80+' END AS faixa_etaria, CASE WHEN i.""IDADE"" < 40 THEN 1 WHEN i.""IDADE"" BETWEEN 40 AND 59 THEN 2 WHEN i.""IDADE"" BETWEEN 60 AND 79 THEN 3 ELSE 4 END AS ordem, i.""MORTE"" FROM internacao i JOIN sexo s ON i.""SEXO"" = s.""SEXO"" WHERE i.""DIAG_PRINC"" IN ('B342', 'B972') AND i.""IDADE"" IS NOT NULL) SELECT sexo, faixa_etaria, COUNT(*) AS total_internacoes, SUM(CASE WHEN ""MORTE"" = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN ""MORTE"" = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM base GROUP BY sexo, faixa_etaria, ordem ORDER BY sexo, ordem"
+GT227,Execution Error,"Quais são os três procedimentos com maior número de internações para cada combinação de sexo e faixa etária (menor de 18 anos, 18 a 64 anos e 65 anos ou mais)? Conte cada AIH uma única vez por procedimento.",Memória de execução,O ranking exige contar AIHs distintas em grupos de procedimentos após relacioná-los às internações. O DuckDB registrou esgotamento da memória.,"Deduplicar pares AIH–procedimento em partições exatas, aplicar os recortes demográficos e só então classificar.",A consulta excedeu a memória disponível para o DuckDB.,A consulta excedeu a memória disponível para o DuckDB.,erro,,,0,18,"WITH base AS (
+  SELECT
+    s.DESCRICAO AS sexo,
+    CASE
+      WHEN i.IDADE < 18 THEN '<18'
+      WHEN i.IDADE <= 64 THEN '18-64'
+      ELSE '65+'
+    END AS faixa_etaria,
+    ip.PROC_REA,
+    COALESCE(p.NOME_PROC, pm.NOME_PROC, ip.PROC_REA) AS procedimento,
+    COUNT(DISTINCT i.N_AIH) AS total_internacoes
+  FROM internacao_procedimento ip
+  JOIN internacao i ON i.N_AIH = ip.N_AIH
+  JOIN sexo s ON i.SEXO = s.SEXO
+  LEFT JOIN procedimentos p ON ip.PROC_REA = p.PROC_REA
+  LEFT JOIN procedimentos_manuais pm ON ip.PROC_REA = pm.PROC_REA
+  GROUP BY 1, 2, 3, 4
+), ranked AS (
+  SELECT *, ROW_NUMBER() OVER (
+    PARTITION BY sexo, faixa_etaria
+    ORDER BY total_internacoes DESC, PROC_REA
+  ) AS rn
+  FROM base
+)
+SELECT sexo, faixa_etaria, procedimento, total_internacoes
+FROM ranked
+WHERE rn <= 3
+ORDER BY sexo, faixa_etaria, rn;"
+GT230,Unanswered,"Qual é o custo médio por dia-calendário de internação, calculado pela média do custo total por dia de cada AIH, por especialidade do leito conforme a classificação da AIH e por desfecho (óbito ou não durante a internação)? Inclua a quantidade de internações em cada grupo.",Medida indisponível,"A referência calcula primeiro o valor por dia-calendário inclusivo de cada AIH, depois a média dessas razões. Somar custos e dias separadamente muda a medida.",Expor a razão por AIH com tratamento de datas inválidas e agregar por especialidade e desfecho.,"O extrato não permite calcular a média do custo total dividido pelos dias de cada AIH. Ele oferece valor médio e permanência média separadamente, mas não a média da razão por AIH solicitada.","O extrato não permite calcular a média do custo total dividido pelos dias de cada AIH. Ele oferece valor médio e permanência média separadamente, mas não a média da razão por AIH solicitada.",fora,,,0,32,"SELECT i.ESPEC AS espec,
+       CASE i.ESPEC
+         WHEN 1 THEN 'Cirúrgico'
+         WHEN 2 THEN 'Obstétrico'
+         WHEN 3 THEN 'Clínico'
+         WHEN 4 THEN 'Crônicos'
+         WHEN 5 THEN 'Psiquiatria'
+         WHEN 6 THEN 'Pneumologia sanitária'
+         WHEN 7 THEN 'Pediátrico'
+         WHEN 8 THEN 'Reabilitação'
+         WHEN 9 THEN 'Leito dia/cirúrgico'
+         WHEN 10 THEN 'Leito dia/AIDS'
+         WHEN 11 THEN 'Leito dia/fibrose cística'
+         WHEN 12 THEN 'Leito dia/intercorrência pós-transplante'
+         WHEN 13 THEN 'Leito dia/geriatria'
+         WHEN 14 THEN 'Leito dia/saúde mental'
+         WHEN 17 THEN 'Não documentado'
+         WHEN 87 THEN 'Saúde mental (longa permanência)'
+       END AS especialidade,
+       CASE WHEN i.MORTE THEN 'obito' ELSE 'sem_obito' END AS desfecho,
+       COUNT(*) AS total_internacoes,
+       ROUND(AVG(i.VAL_TOT / (date_diff('day', i.DT_INTER, i.DT_SAIDA) + 1)), 2) AS custo_medio_por_dia_calendario
+FROM internacao i
+WHERE i.VAL_TOT IS NOT NULL
+  AND date_diff('day', i.DT_INTER, i.DT_SAIDA) >= 0
+GROUP BY i.ESPEC, especialidade, desfecho
+ORDER BY custo_medio_por_dia_calendario DESC"

@@ -1,0 +1,98 @@
+{
+  "id": "GT223",
+  "original": {
+    "id": "GT223",
+    "difficulty": "hard",
+    "question": "Como a taxa de internacao por mil habitantes em 2021 varia por quintil de PIB per capita?",
+    "query": "WITH mun AS (SELECT s.\"CO_MUNICIPIO_6D\", s.\"VL_PIB_PERCAPITA\", s.\"QT_POPULACAO\", NTILE(5) OVER (ORDER BY s.\"VL_PIB_PERCAPITA\") AS quintil_pib FROM socioeconomico s WHERE s.\"NU_ANO\" = 2021 AND s.\"VL_PIB_PERCAPITA\" IS NOT NULL AND s.\"QT_POPULACAO\" > 0), adm AS (SELECT \"MUNIC_RES\" AS municipio_codigo, COUNT(*) AS total_internacoes FROM internacoes WHERE EXTRACT(YEAR FROM \"DT_INTER\") = 2021 GROUP BY \"MUNIC_RES\") SELECT quintil_pib, COUNT(*) AS municipios, SUM(COALESCE(adm.total_internacoes, 0)) AS total_internacoes, SUM(mun.\"QT_POPULACAO\") AS populacao, ROUND(SUM(COALESCE(adm.total_internacoes, 0)) * 1000.0 / NULLIF(SUM(mun.\"QT_POPULACAO\"), 0), 2) AS internacoes_por_mil FROM mun LEFT JOIN adm ON mun.\"CO_MUNICIPIO_6D\" = adm.municipio_codigo GROUP BY quintil_pib ORDER BY quintil_pib;",
+    "tables": [
+      "socioeconomico",
+      "internacoes"
+    ],
+    "notes": "Tema: socioeconomico. Metrica: rate_by_quintile. Denominador/escopo: municipios com PIB e populacao em 2021. Usa NTILE para quintis de PIB per capita e taxa populacional ponderada.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...\" AS municipio_codigo, COUNT(*) AS total_internacoes FROM internacoes WHERE EXTRACT(YEAR FROM \"DT_INTER\") = 2021 GROUP...\n                                                                     ^",
+    "seconds": 0.0017539170221425593,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Como a taxa de internacao por mil habitantes em 2021 varia por quintil de PIB per capita?",
+    "sql": "WITH mun AS (SELECT s.\"CO_MUNICIPIO_6D\", s.\"VL_PIB_PERCAPITA\", s.\"QT_POPULACAO\", NTILE(5) OVER (ORDER BY s.\"VL_PIB_PERCAPITA\") AS quintil_pib FROM socioeconomico s WHERE s.\"NU_ANO\" = 2021 AND s.\"VL_PIB_PERCAPITA\" IS NOT NULL AND s.\"QT_POPULACAO\" > 0), adm AS (SELECT \"MUNIC_RES\" AS municipio_codigo, COUNT(*) AS total_internacoes FROM internacao WHERE EXTRACT(YEAR FROM \"DT_INTER\") = 2021 GROUP BY \"MUNIC_RES\") SELECT quintil_pib, COUNT(*) AS municipios, SUM(COALESCE(adm.total_internacoes, 0)) AS total_internacoes, SUM(mun.\"QT_POPULACAO\") AS populacao, ROUND(SUM(COALESCE(adm.total_internacoes, 0)) * 1000.0 / NULLIF(SUM(mun.\"QT_POPULACAO\"), 0), 2) AS internacoes_por_mil FROM mun LEFT JOIN adm ON mun.\"CO_MUNICIPIO_6D\" = adm.municipio_codigo GROUP BY quintil_pib ORDER BY quintil_pib;",
+    "category": "outros",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Como varia, por quintil de PIB per capita de 2021, a taxa de AIHs por mil habitantes entre os municípios com PIB per capita e população disponíveis nesse ano? Considere as internações iniciadas em 2021 e o município de residência do paciente.",
+    "sql": "WITH mun AS (SELECT s.\"CO_MUNICIPIO_6D\", s.\"VL_PIB_PERCAPITA\", s.\"QT_POPULACAO\", NTILE(5) OVER (ORDER BY s.\"VL_PIB_PERCAPITA\", s.\"CO_MUNICIPIO_6D\") AS quintil_pib FROM socioeconomico s WHERE s.\"NU_ANO\" = 2021 AND s.\"VL_PIB_PERCAPITA\" IS NOT NULL AND s.\"QT_POPULACAO\" > 0), adm AS (SELECT \"MUNIC_RES\" AS municipio_codigo, COUNT(*) AS total_internacoes FROM internacao WHERE year(\"DT_INTER\") = 2021 GROUP BY \"MUNIC_RES\") SELECT quintil_pib, COUNT(*) AS municipios, SUM(COALESCE(adm.total_internacoes, 0)) AS total_internacoes, SUM(mun.\"QT_POPULACAO\") AS populacao, ROUND(SUM(COALESCE(adm.total_internacoes, 0)) * 1000.0 / NULLIF(SUM(mun.\"QT_POPULACAO\"), 0), 2) AS internacoes_por_mil FROM mun LEFT JOIN adm ON mun.\"CO_MUNICIPIO_6D\" = adm.municipio_codigo GROUP BY quintil_pib ORDER BY quintil_pib;",
+    "reason": "A intenção e a métrica são compatíveis com a contagem de AIHs por população municipal, mas a pergunta original não especificava se o ano se refere à admissão ou à alta, nem se o município é o de residência ou o do hospital. O texto final explicita admissão e residência, conforme os campos usados pela consulta. Acrescentei o código municipal como desempate na ordenação dos quintis para tornar a atribuição determinística quando municípios têm o mesmo PIB per capita.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Como varia, por quintil de PIB per capita de 2021, a taxa de AIHs por mil habitantes entre os municípios com PIB per capita e população disponíveis nesse ano? Considere as internações iniciadas em 2021 e o município de residência do paciente.",
+      "sql": null,
+      "reason": "A consulta calcula uma taxa agregada ponderada pela população em cada quintil, conta AIHs no grão de uma linha por internação e associa o município de residência. O recorte de início em 2021 e a população elegível estão explicitados na pergunta. O critério adicional pelo código municipal torna determinística a atribuição quando há empates no PIB."
+    }
+  },
+  "status": "Corrected",
+  "question": "Como varia, por quintil de PIB per capita de 2021, a taxa de AIHs por mil habitantes entre os municípios com PIB per capita e população disponíveis nesse ano? Considere as internações iniciadas em 2021 e o município de residência do paciente.",
+  "sql": "WITH mun AS (SELECT s.\"CO_MUNICIPIO_6D\", s.\"VL_PIB_PERCAPITA\", s.\"QT_POPULACAO\", NTILE(5) OVER (ORDER BY s.\"VL_PIB_PERCAPITA\", s.\"CO_MUNICIPIO_6D\") AS quintil_pib FROM socioeconomico s WHERE s.\"NU_ANO\" = 2021 AND s.\"VL_PIB_PERCAPITA\" IS NOT NULL AND s.\"QT_POPULACAO\" > 0), adm AS (SELECT \"MUNIC_RES\" AS municipio_codigo, COUNT(*) AS total_internacoes FROM internacao WHERE year(\"DT_INTER\") = 2021 GROUP BY \"MUNIC_RES\") SELECT quintil_pib, COUNT(*) AS municipios, SUM(COALESCE(adm.total_internacoes, 0)) AS total_internacoes, SUM(mun.\"QT_POPULACAO\") AS populacao, ROUND(SUM(COALESCE(adm.total_internacoes, 0)) * 1000.0 / NULLIF(SUM(mun.\"QT_POPULACAO\"), 0), 2) AS internacoes_por_mil FROM mun LEFT JOIN adm ON mun.\"CO_MUNICIPIO_6D\" = adm.municipio_codigo GROUP BY quintil_pib ORDER BY quintil_pib;",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "quintil_pib",
+      "municipios",
+      "total_internacoes",
+      "populacao",
+      "internacoes_por_mil"
+    ],
+    "rows": [
+      [
+        1,
+        1114,
+        276564,
+        5236111,
+        52.82
+      ],
+      [
+        2,
+        1114,
+        543566,
+        9664862,
+        56.24
+      ],
+      [
+        3,
+        1114,
+        907877,
+        15561823,
+        58.34
+      ],
+      [
+        4,
+        1114,
+        1524756,
+        24995075,
+        61.0
+      ],
+      [
+        5,
+        1114,
+        8313765,
+        157859768,
+        52.67
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.5098922079778276
+  },
+  "difficulty": "hard",
+  "category": "outros",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta esclarecida e o SQL são semanticamente consistentes: os quintis são formados pelo PIB per capita de 2021 entre municípios com PIB informado e população positiva; o numerador conta AIHs de internações iniciadas em 2021 (DT_INTER) por município de residência; e a taxa é o total de AIHs dividido pela população somada de cada quintil, por mil habitantes. O LEFT JOIN preserva municípios sem AIHs registradas, e o escopo explícito limita a análise aos municípios com dados socioeconômicos disponíveis. A métrica conta internações/AIHs, não pessoas únicas."
+  }
+}

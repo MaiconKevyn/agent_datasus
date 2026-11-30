@@ -1,0 +1,35 @@
+{
+  "pergunta": "Em quantos hospitais com pelo menos 100 AIHs encerradas em julho de 2022 o valor total nominal médio por AIH ficou acima de R$ 3.000?",
+  "segundos": 3.680423624929972,
+  "estado": "respondido",
+  "resposta": "Hospitais com média nominal de VAL_TOT por AIH acima de R$ 3.000 em julho de 2022 (mínimo de 100 AIHs encerradas): 287. Hospital é identificado pelo CNES; contam-se estabelecimentos, não municípios ou redes hospitalares. VAL_TOT é nominal, sem correção inflacionária.",
+  "turno": "993f5c8ed2b040f29df035c3dfc6a224",
+  "contexto": [
+    "Hospital é identificado pelo CNES; contam-se estabelecimentos, não municípios ou redes hospitalares.",
+    "VAL_TOT é nominal, sem correção inflacionária."
+  ],
+  "consulta": {
+    "linhas": [
+      [
+        287
+      ]
+    ],
+    "colunas": [
+      "hospitais"
+    ],
+    "rotulos": [
+      "hospitais"
+    ],
+    "sql": "WITH medias_por_hospital AS (\n    SELECT i.CNES,\n           COUNT(*) AS total_aihs,\n           AVG(i.VAL_TOT) AS valor_medio_nominal\n    FROM internacao i\n    WHERE year(i.DT_SAIDA) = 2022\n      AND month(i.DT_SAIDA) = 7\n    GROUP BY i.CNES\n    HAVING COUNT(*) >= 100\n)\nSELECT COUNT(*) AS hospitais\nFROM medias_por_hospital\nWHERE valor_medio_nominal > 3000;",
+    "parametros": [],
+    "truncado": false
+  },
+  "opcoes": [],
+  "metricas": {
+    "modelo_ms": 3209.13,
+    "chamadas": 1,
+    "sql_ms": 469.27,
+    "total_ms": 3678.65,
+    "app_ms": 0.25
+  }
+}

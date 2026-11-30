@@ -1,0 +1,83 @@
+{
+  "id": "GT114",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "contraceptivo",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 13,
+    "rows": [
+      [
+        "Billings",
+        3256,
+        3256
+      ],
+      [
+        "Cinto térmico",
+        1723,
+        1723
+      ],
+      [
+        "Coito interrompido",
+        37108,
+        37108
+      ],
+      [
+        "DIU",
+        24195,
+        24195
+      ],
+      [
+        "Diafragma",
+        6754,
+        6754
+      ],
+      [
+        "Espermicida",
+        2799,
+        2799
+      ],
+      [
+        "Hormônio injetável",
+        22155,
+        22155
+      ],
+      [
+        "Hormônio oral",
+        316376,
+        316376
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta inclui os 13 métodos/categorias e os totais correspondem aos resultados esperados, inclusive “Sem informação” com 37.020.978 internações. A consulta executada também cobre ESPEC = 2 e os valores exibidos confirmam cada contagem; o valor nulo representa a categoria sem informação solicitada.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": false,
+    "reason": "Os valores e as contagens apresentados correspondem ao resultado da consulta para ESPEC = 2, que o catálogo identifica como obstétrico. Porém, a linha sem rótulo (NULL após o LEFT JOIN) foi chamada de “Sem informação” sem evidência de que ela represente exclusivamente esse caso: ela também pode incluir códigos de CONTRACEP1 sem correspondência na dimensão. Assim, essa identificação é uma afirmação factual não sustentada, embora não esteja diretamente contradita pelos dados fornecidos."
+  }
+}

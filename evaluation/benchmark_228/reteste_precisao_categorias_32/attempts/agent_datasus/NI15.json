@@ -1,0 +1,69 @@
+{
+  "state": "respondido",
+  "answer": "Município de residência: Recife · Código municipal de residência (6 dígitos): 261160 — Internações (AIHs): 108.805.\nMunicípio de residência: Jaboatão dos Guararapes · Código municipal de residência (6 dígitos): 260790 — Internações (AIHs): 42.335.\nMunicípio de residência: Olinda · Código municipal de residência (6 dígitos): 260960 — Internações (AIHs): 27.514.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "UF de residência = PE",
+    "Ano de entrada = 2022",
+    "Ranking solicitado: 3 grupos por Internações (AIHs)."
+  ],
+  "sql": "SELECT mr_raw.NO_MUNICIPIO AS municipio_res, i.MUNIC_RES AS codigo_res, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nLEFT JOIN municipios mr_raw ON mr_raw.CO_MUNICIPIO_6D = i.MUNIC_RES\nWHERE lower(strip_accents(mr.SG_UF)) = lower(strip_accents(?)) AND year(i.DT_INTER) = ?\nGROUP BY 1, 2\nORDER BY aihs DESC NULLS LAST, codigo_res ASC NULLS LAST, municipio_res ASC NULLS LAST\nLIMIT 3",
+  "params": [
+    "PE",
+    2022
+  ],
+  "rows": [
+    [
+      "Recife",
+      261160,
+      108805
+    ],
+    [
+      "Jaboatão dos Guararapes",
+      260790,
+      42335
+    ],
+    [
+      "Olinda",
+      260960,
+      27514
+    ]
+  ],
+  "columns": [
+    "municipio_res",
+    "codigo_res",
+    "aihs"
+  ],
+  "sql_seconds": 0.13616,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.0619446251075715,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 9343,
+        "input_tokens_details": {
+          "cache_write_tokens": 9340,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 9340
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 142,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 9485
+      }
+    }
+  ],
+  "wall_seconds": 5.271463416982442,
+  "system": "agent_datasus",
+  "id": "NI15",
+  "question": "Quais os três municípios de residência de Pernambuco com mais internações iniciadas em 2022? Informe nome e quantidade; se houver empate, priorize o menor código municipal."
+}

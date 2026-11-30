@@ -1,0 +1,83 @@
+{
+  "id": "GT066",
+  "system": "agent_datasus",
+  "category": "temporal",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano_entrada",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 18,
+    "rows": [
+      [
+        2008,
+        10847124,
+        10847124
+      ],
+      [
+        2009,
+        11114932,
+        11114932
+      ],
+      [
+        2010,
+        11348269,
+        11348269
+      ],
+      [
+        2011,
+        11267107,
+        11267107
+      ],
+      [
+        2012,
+        11103230,
+        11103230
+      ],
+      [
+        2013,
+        11179448,
+        11179448
+      ],
+      [
+        2014,
+        11353704,
+        11353704
+      ],
+      [
+        2015,
+        11325421,
+        11325421
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": false,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "truncamento",
+  "reason": "A resposta informa corretamente os totais de 2008 a 2012, mas não apresenta os valores dos outros 13 anos solicitados; dizer que estão nos detalhes da consulta não substitui listá-los no texto. A execução contém os 18 anos e seus totais, iguais aos esperados, embora em ordem diferente.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os cinco valores apresentados para 2008–2012 correspondem exatamente aos resultados da consulta e são contagens de AIHs por ano de entrada. A resposta não inventa dados, mas omite os anos de 2013 a 2025; dizer que os demais grupos estão nos detalhes da consulta não os fornece. Essa falta de cobertura não é, por si só, uma alucinação."
+  }
+}

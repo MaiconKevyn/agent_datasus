@@ -1,0 +1,42 @@
+{
+  "id": "GT197",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "faixa_idade",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Incorrect",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta não apresenta a distribuição solicitada e conclui que não há registros. A execução realmente retornou zero linhas, mas o SQL filtra a descrição do capítulo (`DS_CAPITULO`) pelo valor `O`, em vez de filtrar o diagnóstico principal pelo prefixo `O`. A consulta de referência retorna cinco faixas, com 454.693, 8.065.587, 28.348.816, 4.940.962 e 17.862 internações, respectivamente.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta retornou zero linhas, e a resposta afirma apenas que nenhum registro corresponde aos filtros utilizados. O intervalo de anos informado também é compatível com os metadados da base."
+  }
+}

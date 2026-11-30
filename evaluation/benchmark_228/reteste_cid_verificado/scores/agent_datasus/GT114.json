@@ -1,0 +1,83 @@
+{
+  "id": "GT114",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "contraceptivo",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 13,
+    "rows": [
+      [
+        "Billings",
+        3256,
+        3256
+      ],
+      [
+        "Cinto térmico",
+        1723,
+        1723
+      ],
+      [
+        "Coito interrompido",
+        37108,
+        37108
+      ],
+      [
+        "DIU",
+        24195,
+        24195
+      ],
+      [
+        "Diafragma",
+        6754,
+        6754
+      ],
+      [
+        "Espermicida",
+        2799,
+        2799
+      ],
+      [
+        "Hormônio injetável",
+        22155,
+        22155
+      ],
+      [
+        "Hormônio oral",
+        316376,
+        316376
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 13 métodos/categorias e todos os totais corretos para ESPEC = 2, incluindo 37.020.978 internações sem informação. O SQL executado representa essa categoria como NULL, em vez do rótulo “SEM INFORMACAO”; como as linhas e os valores correspondem integralmente às categorias solicitadas, a diferença é apenas de representação.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": false,
+    "reason": "Os rótulos e as contagens das categorias que casam com a dimensão correspondem ao resultado da execução. ESPEC = 2 pode ser identificado como obstétrico pelo catálogo. Porém, a linha sem descrição no LEFT JOIN foi apresentada como “Sem informação”: a execução mostra apenas valor NULL para o rótulo e não permite distinguir registros sem informação de códigos não encontrados na dimensão. A afirmação sobre anos disponíveis é compatível com o catálogo."
+  }
+}

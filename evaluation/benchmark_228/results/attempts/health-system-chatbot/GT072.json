@@ -1,0 +1,72 @@
+{
+  "state": "answered",
+  "answer": "Foram registradas 7.794.187 internações de residentes no Maranhão e 13.478.037 no Rio Grande do Sul. Os locais correspondem ao estado de residência do paciente, e os totais abrangem todas as competências disponíveis, de 2008 a 2025.",
+  "sql": "SELECT COALESCE(m.SG_UF, CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 'DF' END) AS uf_residencia,\n       COUNT(*) AS total_internacoes\nFROM internacao i\nLEFT JOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D\nWHERE m.SG_UF IN ('MA', 'RS')\nGROUP BY 1\nORDER BY 1",
+  "rows": [
+    {
+      "uf_residencia": "MA",
+      "total_internacoes": 7794187
+    },
+    {
+      "uf_residencia": "RS",
+      "total_internacoes": 13478037
+    }
+  ],
+  "columns": [
+    "uf_residencia",
+    "total_internacoes"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.3578612499986775,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.704465750022791,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12757,
+        "completion_tokens": 235,
+        "total_tokens": 12992,
+        "prompt_tokens_details": {
+          "cached_tokens": 12754,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 542,
+        "completion_tokens": 63,
+        "total_tokens": 605,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 5.42262520903023,
+  "system": "health-system-chatbot",
+  "id": "GT072",
+  "question": "Qual o total de internações de residentes no Maranhão e no Rio Grande do Sul, considerando o estado de residência do paciente?"
+}

@@ -1,0 +1,88 @@
+﻿id,pergunta,resposta,semantica,equivalencia,motivo,sql,referencia
+GT043,Quantas internações tiveram diagnóstico principal e pelo menos um diagnóstico secundário registrado?,Internações (AIHs): 38.552.374.,False,True,"A resposta informa 38.552.374, valor que coincide com o resultado da execução e com o esperado. Porém, a consulta conta internações com diagnóstico secundário registrado sem verificar se há diagnóstico principal; portanto, não calcula integralmente o critério pedido. A SQL de referência também omite essa verificação.","SELECT count(*) AS aihs, count(*) AS _base
+FROM internacao i
+WHERE (coalesce(trim(i.DIAG_SECUN), '') NOT IN ('', '0000') OR coalesce(trim(i.DIAGSEC1), '') NOT IN ('', '0000') OR coalesce(trim(i.DIAGSEC2), '') NOT IN ('', '0000') OR coalesce(trim(i.DIAGSEC3), '') NOT IN ('', '0000') OR coalesce(trim(i.DIAGSEC4), '') NOT IN ('', '0000') OR coalesce(trim(i.DIAGSEC5), '') NOT IN ('', '0000') OR coalesce(trim(i.DIAGSEC6), '') NOT IN ('', '0000') OR coalesce(trim(i.DIAGSEC7), '') NOT IN ('', '0000') OR coalesce(trim(i.DIAGSEC8), '') NOT IN ('', '0000') OR coalesce(trim(i.DIAGSEC9), '') NOT IN ('', '0000')) = ?
+LIMIT 51","SELECT COUNT(*) AS com_ambos_diagnosticos
+FROM internacao
+WHERE DIAG_SECUN IS NOT NULL AND DIAG_SECUN NOT IN ('', '0000')
+   OR DIAGSEC1 IS NOT NULL AND DIAGSEC1 <> ''
+   OR DIAGSEC2 IS NOT NULL AND DIAGSEC2 <> ''
+   OR DIAGSEC3 IS NOT NULL AND DIAGSEC3 <> ''
+   OR DIAGSEC4 IS NOT NULL AND DIAGSEC4 <> ''
+   OR DIAGSEC5 IS NOT NULL AND DIAGSEC5 <> ''
+   OR DIAGSEC6 IS NOT NULL AND DIAGSEC6 <> ''
+   OR DIAGSEC7 IS NOT NULL AND DIAGSEC7 <> ''
+   OR DIAGSEC8 IS NOT NULL AND DIAGSEC8 <> ''
+   OR DIAGSEC9 IS NOT NULL AND DIAGSEC9 <> ''"
+GT047,Quantas internações por doença respiratória ocorrem no inverno (junho a agosto)? Considere a data de internação (entrada).,Internações (AIHs): 6.246.063.,False,True,"A resposta informa 6.246.063 internações, igual ao resultado esperado e ao obtido pela execução. O SQL conta AIHs com diagnóstico principal do capítulo J e entrada em junho, julho ou agosto, conforme o pedido.","SELECT count(*) AS aihs, count(*) AS _base
+FROM internacao i
+LEFT JOIN (SELECT CID, DS_CAPITULO FROM cid UNION ALL SELECT m.CID, m.DS_CAPITULO FROM cid_manuais m ANTI JOIN cid USING (CID)) cd ON cd.CID = i.DIAG_PRINC
+WHERE lower(strip_accents(cd.DS_CAPITULO)) = lower(strip_accents(?)) AND month(i.DT_INTER) IN (?, ?, ?)
+LIMIT 51","SELECT COUNT(*) AS internacoes_respiratorias_inverno FROM internacao WHERE ""DIAG_PRINC"" LIKE 'J%' AND EXTRACT(MONTH FROM ""DT_INTER"") IN (6, 7, 8)"
+GT209,"Para cada especialidade de leito registrada na AIH, qual hospital executante teve a maior taxa de mortalidade entre as combinações hospital-especialidade com mais de 1.000 internações? Inclua todos os hospitais empatados na maior taxa.","Especialidade do leito da AIH: Cirúrgico · Estabelecimento (nome): HOSPITAL SAO JOSE DE DOENCAS INFECCIOSAS · CNES do estabelecimento: 2561417 — Óbitos por 100 AIHs com desfecho informado (%): 29,59.
+Especialidade do leito da AIH: Clínico · Estabelecimento (nome): HOSPITAL DE APOIO DE BRASILIA HAB · CNES do estabelecimento: 2649527 — Óbitos por 100 AIHs com desfecho informado (%): 68,83.
+Especialidade do leito da AIH: Crônicos · Estabelecimento (nome): HOSPITAL DE CANCER DE PERNAMBUCO · CNES do estabelecimento: 0000582 — Óbitos por 100 AIHs com desfecho informado (%): 70,95.
+Especialidade do leito da AIH: Leito dia / AIDS · Estabelecimento (nome): CENTRO DE REFERENCIA EM MOLESTIAS INFECCIOSAS · CNES do estabelecimento: 0009695 — Óbitos por 100 AIHs com desfecho informado (%): 0,75.
+Especialidade do leito da AIH: Leito dia / cirúrgico · Estabelecimento (nome): HOSPITAL DAS CLINICAS FAEPA RIBEIRAO PRETO · CNES do estabelecimento: 2082187 — Óbitos por 100 AIHs com desfecho informado (%): 4,01.
+Especialidade do leito da AIH: Leito dia / geriatria · Estabelecimento (nome): HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO · CNES do estabelecimento: 2078015 — Óbitos por 100 AIHs com desfecho informado (%): 0,01.
+Especialidade do leito da AIH: Leito dia / intercorrência pós-transplante · Estabelecimento (nome): IMIP · CNES do estabelecimento: 0000434 — Óbitos por 100 AIHs com desfecho informado (%): 2,59.
+Especialidade do leito da AIH: Leito dia / saúde mental · Estabelecimento (nome): HOSPITAL DAS CLINICAS DA FACULDADE DE MEDICINA DE BOTUCATU · CNES do estabelecimento: 2748223 — Óbitos por 100 AIHs com desfecho informado (%): 0,13.
+Especialidade do leito da AIH: Não documentado · Estabelecimento (nome): HOSPITAL DE AMOR NOSSA SENHORA · CNES do estabelecimento: 9662561 — Óbitos por 100 AIHs com desfecho informado (%): 38,31.
+Especialidade do leito da AIH: Obstétrico · Estabelecimento (nome): HOSPITAL REGIONAL PUBLICO DA TRANSAMAZONICA · CNES do estabelecimento: 5597501 — Óbitos por 100 AIHs com desfecho informado (%): 0,82.
+Especialidade do leito da AIH: Pediátrico · Estabelecimento (nome): HOSPITAL REGIONAL DO SUDESTE DO PARA DR GERALDO VELOSO · CNES do estabelecimento: 5599504 — Óbitos por 100 AIHs com desfecho informado (%): 19,10.
+Especialidade do leito da AIH: Pneumologia sanitária · Estabelecimento (nome): HOSPITAL ESCOLA DR HELVIO AUTO · CNES do estabelecimento: 2720035 — Óbitos por 100 AIHs com desfecho informado (%): 11,93.
+Especialidade do leito da AIH: Psiquiatria · Estabelecimento (nome): SANTA CASA DE URUGUAIANA · CNES do estabelecimento: 2248190 — Óbitos por 100 AIHs com desfecho informado (%): 1,67.
+Especialidade do leito da AIH: Reabilitação · Estabelecimento (nome): HOSPITAL CLINICO DE CORREAS H C C · CNES do estabelecimento: 2275619 — Óbitos por 100 AIHs com desfecho informado (%): 6,24.
+Especialidade do leito da AIH: Saúde mental (longa permanência) · Estabelecimento (nome): HOSPITAL MUNICIPAL DR OSWALDO PREDILIANO SANTANA · CNES do estabelecimento: 2204649 — Óbitos por 100 AIHs com desfecho informado (%): 1,35.",False,True,"A resposta lista as 15 especialidades e, para cada uma, o hospital com maior taxa, incluindo nome, CNES e percentual; os dados correspondem aos resultados esperados e não há empates omitidos. Porém, o SQL calcula a taxa dividindo por count(i.MORTE), enquanto a referência usa o total de internações (count(*)). Embora, nas 15 linhas exibidas, os valores de _validos_mortalidade e _base sejam iguais e as taxas resultantes coincidam com as esperadas, o SQL não calcula a medida pedida corretamente em geral. As diferenças de representação — nomes/ordem das colunas e colunas auxiliares — não alteram os itens e valores solicitados nos resultados exibidos.","SELECT * FROM (
+SELECT CASE i.ESPEC WHEN 1 THEN 'Cirúrgico' WHEN 2 THEN 'Obstétrico' WHEN 3 THEN 'Clínico' WHEN 4 THEN 'Crônicos' WHEN 5 THEN 'Psiquiatria' WHEN 6 THEN 'Pneumologia sanitária' WHEN 7 THEN 'Pediátrico' WHEN 8 THEN 'Reabilitação' WHEN 9 THEN 'Leito dia / cirúrgico' WHEN 10 THEN 'Leito dia / AIDS' WHEN 11 THEN 'Leito dia / fibrose cística' WHEN 12 THEN 'Leito dia / intercorrência pós-transplante' WHEN 13 THEN 'Leito dia / geriatria' WHEN 14 THEN 'Leito dia / saúde mental' WHEN 17 THEN 'Não documentado' WHEN 87 THEN 'Saúde mental (longa permanência)' ELSE 'Código ' || cast(i.ESPEC as varchar) END AS especialidade, h.NO_HOSPITAL AS hospital, i.CNES AS cnes, 100.0 * count(*) FILTER (WHERE i.MORTE) / nullif(count(i.MORTE), 0) AS mortalidade, count(*) AS _base, count(i.MORTE) AS _validos_mortalidade
+FROM internacao i
+LEFT JOIN hospital h ON h.CNES = i.CNES
+GROUP BY 1, 2, 3
+HAVING count(*) >= ?
+) AS grupos
+QUALIFY rank() OVER (PARTITION BY especialidade ORDER BY mortalidade DESC NULLS LAST) <= ?
+ORDER BY especialidade, mortalidade DESC NULLS LAST, especialidade ASC NULLS LAST, hospital ASC NULLS LAST, cnes ASC NULLS LAST
+LIMIT 51","WITH agg AS (
+    SELECT
+        i.ESPEC AS codigo_especialidade,
+        CASE i.ESPEC
+            WHEN 1 THEN 'Cirúrgico'
+            WHEN 2 THEN 'Obstétrico'
+            WHEN 3 THEN 'Clínico'
+            WHEN 4 THEN 'Crônicos'
+            WHEN 5 THEN 'Psiquiatria'
+            WHEN 6 THEN 'Pneumologia sanitária'
+            WHEN 7 THEN 'Pediátrico'
+            WHEN 8 THEN 'Reabilitação'
+            WHEN 9 THEN 'Leito dia/cirúrgico'
+            WHEN 10 THEN 'Leito dia/AIDS'
+            WHEN 11 THEN 'Leito dia/fibrose cística'
+            WHEN 12 THEN 'Leito dia/intercorrência pós-transplante'
+            WHEN 13 THEN 'Leito dia/geriatria'
+            WHEN 14 THEN 'Leito dia/saúde mental'
+            WHEN 17 THEN 'Não documentado'
+            WHEN 87 THEN 'Saúde mental (longa permanência)'
+            ELSE 'Outro'
+        END AS especialidade,
+        i.CNES,
+        COALESCE(h.NO_HOSPITAL, 'Sem nome cadastrado') AS hospital,
+        COUNT(*) AS total_internacoes,
+        COUNT(*) FILTER (WHERE i.MORTE = TRUE) AS total_mortes
+    FROM internacao i
+    JOIN hospital h ON i.CNES = h.CNES
+    GROUP BY i.ESPEC, i.CNES, h.NO_HOSPITAL
+    HAVING COUNT(*) > 1000
+), ranked AS (
+    SELECT *,
+        total_mortes * 100.0 / total_internacoes AS taxa_mortalidade,
+        RANK() OVER (
+            PARTITION BY codigo_especialidade
+            ORDER BY total_mortes * 1.0 / total_internacoes DESC
+        ) AS posicao
+    FROM agg
+)
+SELECT especialidade, CNES, hospital, total_internacoes, total_mortes,
+       ROUND(taxa_mortalidade, 2) AS taxa_mortalidade
+FROM ranked
+WHERE posicao = 1
+ORDER BY taxa_mortalidade DESC;"

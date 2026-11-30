@@ -1,0 +1,57 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 26.807.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Ano de entrada = 2019",
+    "Município do hospital = Belo Horizonte",
+    "Município de residência igual ao campo Município do hospital",
+    "Caráter da internação = Eletivo"
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nLEFT JOIN hospital h ON h.CNES = i.CNES\nLEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END\nLEFT JOIN car_int ci ON ci.CAR_INT = i.CAR_INT\nWHERE year(i.DT_INTER) = ? AND lower(strip_accents(mh.NO_MUNICIPIO)) = lower(strip_accents(?)) AND (CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END) = (CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END) AND lower(strip_accents(ci.DESCRICAO)) = lower(strip_accents(?))\nLIMIT 30001",
+  "params": [
+    2019,
+    "Belo Horizonte",
+    "Eletivo"
+  ],
+  "rows": [
+    [
+      26807
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.2534,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.942548624938354,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8393,
+        "input_tokens_details": {
+          "cache_write_tokens": 46,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 46
+          },
+          "cached_tokens": 8344
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "reasoning_tokens": 170
+        },
+        "total_tokens": 8736
+      }
+    }
+  ],
+  "wall_seconds": 5.175445833010599,
+  "system": "agent_datasus",
+  "id": "NB19",
+  "question": "Nas internações iniciadas em 2019 em hospitais de Belo Horizonte, quantas eram simultaneamente de residentes do próprio município e de caráter eletivo?"
+}

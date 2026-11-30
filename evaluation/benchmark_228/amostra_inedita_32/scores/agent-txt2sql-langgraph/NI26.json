@@ -1,0 +1,61 @@
+{
+  "id": "NI26",
+  "system": "agent-txt2sql-langgraph",
+  "category": "Procedimento",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "total_aih"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        0
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": {
+    "expected": 4134900,
+    "literal_found": false
+  },
+  "label": "Incorrect",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta afirma que nenhuma AIH satisfaz o pedido, mas o resultado esperado é 4.134.900. O SQL filtra códigos iniciados por '4' (LIKE '4%'), não por '04', portanto não calcula o critério solicitado; seu resultado 0 não sustenta a afirmação sobre códigos iniciados por '04'.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O SQL retorna 0 AIHs distintas. A resposta afirma que nenhuma AIH satisfaz o filtro executado, portanto é fiel ao resultado, ainda que o filtro procure códigos iniciados por '4' e não por '04'."
+  },
+  "answer_reconciliation": {
+    "first_label": "Incorrect",
+    "first_reason": "A resposta afirma que nenhuma AIH atende ao critério, mas o resultado esperado é 4.134.900. O SQL filtrou códigos iniciados por «4» (`LIKE '4%'`), em vez de códigos iniciados por «04», como solicitado; portanto, não calcula a consulta de referência. A conclusão decorre do resultado dessa consulta incorreta, não de uma alegação inventada.",
+    "review": {
+      "label": "Incorrect",
+      "complete": false,
+      "faithful": false,
+      "hallucination": true,
+      "sql_semantic": false,
+      "sql_equivalent_representation": false,
+      "cause": "filtro",
+      "reason": "A resposta afirma que nenhuma AIH satisfaz o pedido, mas o resultado esperado é 4.134.900. O SQL filtra códigos iniciados por '4' (LIKE '4%'), não por '04', portanto não calcula o critério solicitado; seu resultado 0 não sustenta a afirmação sobre códigos iniciados por '04'."
+    }
+  }
+}

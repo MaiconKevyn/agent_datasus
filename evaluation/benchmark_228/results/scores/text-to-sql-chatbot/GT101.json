@@ -1,0 +1,47 @@
+{
+  "id": "GT101",
+  "system": "text-to-sql-chatbot",
+  "category": "agregacao_simples",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "maior_permanencia_dias"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        364
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 364,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 364 dias, valor máximo retornado pela consulta sobre DIAS_PERM. O SQL calcula corretamente esse máximo; a diferença no alias não altera o resultado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta retorna MAX(DIAS_PERM) = 364, e o catálogo informa que DIAS_PERM varia de 0 a 364 dias. A resposta está sustentada pelos dados."
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "GT120",
+  "original": {
+    "id": "GT120",
+    "difficulty": "hard",
+    "question": "Qual o total e o percentual de internações por doenças respiratórias (CID J%) em cada trimestre do ano no estado do RS?",
+    "query": "SELECT EXTRACT(QUARTER FROM i.\"DT_INTER\") AS trimestre, COUNT(*) AS total_respiratorio, ROUND(COUNT(*) * 100.0 / SUM(COUNT(*)) OVER (), 2) AS pct_anual FROM internacoes i JOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\" WHERE i.\"DIAG_PRINC\" LIKE 'J%' AND mu.\"SG_UF\" = 'RS' AND i.\"DT_INTER\" IS NOT NULL GROUP BY trimestre ORDER BY trimestre;",
+    "tables": [
+      "internacoes",
+      "municipios"
+    ],
+    "notes": "HARD: EXTRACT(QUARTER) + municipios join + window function SUM(...) OVER () for filtered-category percentage + LIKE filter on CID prefix. Result: 4 rows.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...(*) * 100.0 / SUM(COUNT(*)) OVER (), 2) AS pct_anual FROM internacoes i JOIN municipios mu ON i.\"MUNIC_RES\" = mu....\n                                                                     ^",
+    "seconds": 0.0008030000026337802,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual o total e o percentual de internações por doenças respiratórias (CID J%) em cada trimestre do ano no estado do RS? Considere a data de internação (entrada).",
+    "sql": "SELECT EXTRACT(QUARTER FROM i.\"DT_INTER\") AS trimestre, COUNT(*) AS total_respiratorio, ROUND(COUNT(*) * 100.0 / SUM(COUNT(*)) OVER (), 2) AS pct_anual FROM internacao i JOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\" WHERE i.\"DIAG_PRINC\" LIKE 'J%' AND mu.\"SG_UF\" = 'RS' AND i.\"DT_INTER\" IS NOT NULL GROUP BY trimestre ORDER BY trimestre",
+    "category": "agregacao_complexa",
+    "prior_reason": "Residência ou hospital; 'percentual' aceita a fatia anual de cada trimestre ou a fatia respiratória dentro do trimestre."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual o total e o percentual das internações por doenças respiratórias (diagnóstico principal CID-10 iniciado por J) em cada trimestre, entre pacientes residentes no estado do RS? Considere a data de entrada; o percentual de cada trimestre corresponde à sua participação no total anual dessas internações.",
+    "reason": "A consulta usa MUNIC_RES, portanto define o estado pela residência do paciente, e DT_INTER, a data de entrada. O denominador calcula a participação de cada trimestre no total anual de internações respiratórias, não o percentual de internações respiratórias entre todas as internações de cada trimestre. A redação explicita essas convenções; o SQL candidato corresponde a elas."
+  },
+  "status": "Invalid",
+  "question": "Qual o total e o percentual das internações por doenças respiratórias (diagnóstico principal CID-10 iniciado por J) em cada trimestre, entre pacientes residentes no estado do RS? Considere a data de entrada; o percentual de cada trimestre corresponde à sua participação no total anual dessas internações.",
+  "sql": "SELECT EXTRACT(QUARTER FROM i.\"DT_INTER\") AS trimestre, COUNT(*) AS total_respiratorio, ROUND(COUNT(*) * 100.0 / SUM(COUNT(*)) OVER (), 2) AS pct_anual FROM internacao i JOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\" WHERE i.\"DIAG_PRINC\" LIKE 'J%' AND mu.\"SG_UF\" = 'RS' AND i.\"DT_INTER\" IS NOT NULL GROUP BY trimestre ORDER BY trimestre",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "trimestre",
+      "total_respiratorio",
+      "pct_anual"
+    ],
+    "rows": [
+      [
+        1,
+        315330,
+        18.04
+      ],
+      [
+        2,
+        493376,
+        28.23
+      ],
+      [
+        3,
+        547749,
+        31.34
+      ],
+      [
+        4,
+        391036,
+        22.38
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.6463801250210963
+  },
+  "difficulty": "hard",
+  "category": "agregacao_complexa",
+  "confirmation": {
+    "ok": false,
+    "status": "Invalid",
+    "reason": "A pergunta especifica a participação de cada trimestre no total anual, mas o SQL agrupa somente por trimestre e calcula o percentual sobre todas as internações do período inteiro, sem separar por ano. Assim, mistura anos e produz percentuais do total acumulado, não percentuais trimestrais de cada ano. A interpretação de RS como residência foi explicitada de forma razoável; o filtro pelo diagnóstico principal iniciado por J e o uso de DT_INTER também correspondem ao escopo declarado."
+  }
+}

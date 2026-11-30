@@ -1,0 +1,103 @@
+{
+  "state": "answered",
+  "answer": "Entre os hospitais dos estados do Maranhão (MA) e do Rio Grande do Sul (RS) com mais de 500 internações envolvendo UTI, as maiores taxas de óbito foram:\n\n| Hospital | UF | Internações com UTI | Taxa de óbito |\n|---|---:|---:|---:|\n| HOSPITAL DE CUIDADOS INTENSIVOS HCI | MA | 2.448 | 61,40% |\n| ASSOCIACAO HOSPITALAR VILA NOVA | RS | 21.972 | 53,71% |\n| HOSPITAL MACRORREGIONAL DRA RUTH NOLETO | MA | 3.302 | 47,49% |\n| HOSPITAL DA CIDADE DR JACKSON LAGO | MA | 12.949 | 47,19% |\n| HOSPITAL SAO VICENTE DE PAULO | RS | 1.208 | 46,61% |\n\nA UF indica a localização do estabelecimento. As taxas consideram todo o período disponível (2008–2025), mas 2025 está incompleto.",
+  "sql": "SELECT h.CNES AS cnes,\n       h.NO_HOSPITAL AS hospital,\n       m.SG_UF AS uf,\n       COUNT(*) AS internacoes_com_uti,\n       ROUND(100.0 * COUNT(*) FILTER (WHERE i.MORTE) / COUNT(*), 2) AS taxa_obito_pct\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nLEFT JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE i.MARCA_UTI > 0\n  AND m.SG_UF IN ('MA', 'RS')\nGROUP BY h.CNES, h.NO_HOSPITAL, m.SG_UF\nHAVING COUNT(*) > 500\nORDER BY taxa_obito_pct DESC\nLIMIT 5",
+  "rows": [
+    [
+      "9161449",
+      "HOSPITAL DE CUIDADOS INTENSIVOS HCI",
+      "MA",
+      2448,
+      61.4
+    ],
+    [
+      "2693801",
+      "ASSOCIACAO HOSPITALAR VILA NOVA",
+      "RS",
+      21972,
+      53.71
+    ],
+    [
+      "9065768",
+      "HOSPITAL MACRORREGIONAL DRA RUTH NOLETO",
+      "MA",
+      3302,
+      47.49
+    ],
+    [
+      "2308800",
+      "HOSPITAL DA CIDADE DR JACKSON LAGO",
+      "MA",
+      12949,
+      47.19
+    ],
+    [
+      "2257815",
+      "HOSPITAL SAO VICENTE DE PAULO",
+      "RS",
+      1208,
+      46.61
+    ]
+  ],
+  "columns": [
+    "cnes",
+    "hospital",
+    "uf",
+    "internacoes_com_uti",
+    "taxa_obito_pct"
+  ],
+  "sql_seconds": 0.16629700001794845,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 8.137683333014138,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12692,
+        "completion_tokens": 688,
+        "total_tokens": 13380,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 400,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 247,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 817,
+        "completion_tokens": 234,
+        "total_tokens": 1051,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 8.777922916982789,
+  "system": "text-to-sql-chatbot",
+  "id": "GT221",
+  "question": "Quais são os 5 hospitais localizados nos estados do MA e do RS com as maiores taxas de óbito durante internações em que houve uso de UTI? Considere apenas hospitais com mais de 500 dessas internações; classifique cada hospital pela UF do estabelecimento."
+}

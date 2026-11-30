@@ -1,0 +1,19 @@
+{
+  "state": "answered",
+  "answer": "AIHs encerradas em junho de 2022, em leitos obstétricos, com procedimentos dos prefixos 04 e 03: 0.",
+  "context": [],
+  "sql": "SELECT COUNT(*) AS total_aih\nFROM internacao i\nWHERE i.ESPEC = 2\n  AND year(i.DT_SAIDA) = 2022\n  AND month(i.DT_SAIDA) = 6\n  AND EXISTS (\n    SELECT 1\n    FROM internacao_procedimento ip\n    WHERE ip.N_AIH = i.N_AIH\n      AND ip.PROC_REA LIKE '04%'\n  )\n  AND EXISTS (\n    SELECT 1\n    FROM internacao_procedimento ip\n    WHERE ip.N_AIH = i.N_AIH\n      AND ip.PROC_REA LIKE '03%'\n  );",
+  "rows": [
+    [
+      0
+    ]
+  ],
+  "columns": [
+    "total_aih"
+  ],
+  "truncated": false,
+  "error": null,
+  "id": "V45",
+  "pergunta": "Quantas AIHs encerradas em junho de 2022 em leitos obstétricos tiveram algum procedimento com prefixo 04 e pelo menos um com prefixo 03 na mesma internação?",
+  "segundos": 4.438342374982312
+}

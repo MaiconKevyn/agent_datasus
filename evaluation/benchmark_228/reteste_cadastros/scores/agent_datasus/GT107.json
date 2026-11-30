@@ -1,0 +1,65 @@
+{
+  "id": "GT107",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "obitos",
+      "_base",
+      "_validos_obitos"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        null,
+        0,
+        0
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": {
+    "expected": 5303,
+    "literal_found": false
+  },
+  "label": "Incorrect",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "juncao",
+  "reason": "A resposta afirma que não houve internações, mas o resultado esperado para a condição solicitada é 5.303 óbitos. A consulta executada associou internacao.ESPEC à dimensão especialidade, associação que o contexto informa não ser adequada; por isso, o resultado vazio não responde corretamente à pergunta.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta retornou zero linhas para o filtro aplicado, e a evidência de replay confirma base igual a 0. Assim, dizer que nenhum registro corresponde aos filtros utilizados é fiel ao resultado. Embora o catálogo avise que internacao.ESPEC não deve ser associado à dimensão especialidade, isso afeta a adequação do filtro à pergunta, não a fidelidade da resposta ao resultado da consulta."
+  },
+  "answer_reconciliation": {
+    "first_label": "Incorrect",
+    "first_reason": "A resposta dá a entender que houve zero internações, mas o resultado esperado para a pergunta é 5303. O SQL executado retornou base zero ao filtrar pela descrição da especialidade; esse resultado não corresponde ao SQL de referência, que filtra ESPEC = 5 e MORTE = true. A afirmação é fiel ao resultado executado, mas contradiz o valor esperado.",
+    "review": {
+      "label": "Incorrect",
+      "complete": false,
+      "faithful": false,
+      "hallucination": true,
+      "sql_semantic": false,
+      "sql_equivalent_representation": false,
+      "cause": "juncao",
+      "reason": "A resposta afirma que não houve internações, mas o resultado esperado para a condição solicitada é 5.303 óbitos. A consulta executada associou internacao.ESPEC à dimensão especialidade, associação que o contexto informa não ser adequada; por isso, o resultado vazio não responde corretamente à pergunta."
+    }
+  }
+}

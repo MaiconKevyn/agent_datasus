@@ -1,0 +1,92 @@
+{
+  "id": "GT114",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "contraceptivo",
+      "aihs",
+      "percentual_aihs",
+      "_base"
+    ],
+    "row_count": 13,
+    "rows": [
+      [
+        "Billings",
+        3256,
+        0.008608646084176483,
+        3256
+      ],
+      [
+        "Cinto térmico",
+        1723,
+        0.004555496683979141,
+        1723
+      ],
+      [
+        "Coito interrompido",
+        37108,
+        0.09811106845565754,
+        37108
+      ],
+      [
+        "DIU",
+        24195,
+        0.06396996069000307,
+        24195
+      ],
+      [
+        "Diafragma",
+        6754,
+        0.017857123971906624,
+        6754
+      ],
+      [
+        "Espermicida",
+        2799,
+        0.007400368670027634,
+        2799
+      ],
+      [
+        "Hormônio injetável",
+        22155,
+        0.058576337222030095,
+        22155
+      ],
+      [
+        "Hormônio oral",
+        316376,
+        0.8364769697565784,
+        316376
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 13 métodos, incluindo «Sem informação», com contagens iguais às esperadas. Os percentuais também correspondem às contagens, arredondadas a duas casas decimais. O SQL retorna a categoria sem informação como NULL, mas seus 13 valores correspondem integralmente aos da referência.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": false,
+    "reason": "As contagens e os percentuais arredondados correspondem ao resultado da consulta. Porém, a linha sem rótulo no resultado (NULL após o LEFT JOIN) é apresentada como “Sem informação”; os dados fornecidos não confirmam que esse valor corresponda especificamente a essa categoria."
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 163.384.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Ano de entrada = 2019",
+    "CID principal (código) = I64 (Acidente vascular cerebral, não especificado como hemorrágico ou isquêmico)",
+    "Descrições dos diagnósticos: DATASUS CID-10 V2008."
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE year(i.DT_INTER) = ? AND lower(strip_accents(i.DIAG_PRINC)) = lower(strip_accents(?))\nLIMIT 51",
+  "params": [
+    2019,
+    "I64"
+  ],
+  "rows": [
+    [
+      163384
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.35029000000000005,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.573769125039689,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5111,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5108
+        },
+        "output_tokens": 297,
+        "output_tokens_details": {
+          "reasoning_tokens": 174
+        },
+        "total_tokens": 5408
+      }
+    }
+  ],
+  "wall_seconds": 5.9956205419730395,
+  "system": "agent_datasus",
+  "id": "termo_com_periodo",
+  "question": "Em 2019, quantas admissões tiveram acidente vascular cerebral inespecífico como diagnóstico principal? Use o ano da entrada."
+}

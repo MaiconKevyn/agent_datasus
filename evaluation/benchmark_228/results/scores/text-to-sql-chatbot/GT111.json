@@ -1,0 +1,47 @@
+{
+  "id": "GT111",
+  "system": "text-to-sql-chatbot",
+  "category": "filtro",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "hospitais_sem_obitos_registrados"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1052
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1052,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 1.052 hospitais, igual ao resultado obtido (1052), e esclarece corretamente que são hospitais com internações e sem óbitos registrados. O período de 2008–2025 é compatível com a ressalva sobre o período disponível; hospitais sem internações não entram na contagem.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O SQL conta os CNES com internações e zero registros com MORTE verdadeira; o resultado da execução é 1.052. Portanto, o número e a exclusão implícita de hospitais sem internações são sustentados pela consulta. O intervalo 2008–2025 é compatível com a cobertura da base descrita no catálogo."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "NI06",
+  "system": "agent-txt2sql-langgraph",
+  "category": "Assistência",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "percentual_com_uso_uti"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        14.928059614294142
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 14.93,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta cobre o percentual solicitado: o resultado obtido é 14,928..., que arredondado a duas casas decimais corresponde a 14,93%. Porém, o SQL filtra MARCA_UTI <> 0, enquanto a referência define uso de UTI como MARCA_UTI > 0. Sem comprovação de que o marcador nunca assume valores negativos, não se pode considerar os filtros equivalentes apenas porque os percentuais coincidem após arredondamento.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O percentual informado (14,93%) corresponde ao resultado da consulta (14,9280596%), que filtra internações com idade >= 75 e data de entrada em 2022 e considera uso de UTI quando MARCA_UTI é diferente de zero. A afirmação descreve fielmente esse resultado."
+  }
+}

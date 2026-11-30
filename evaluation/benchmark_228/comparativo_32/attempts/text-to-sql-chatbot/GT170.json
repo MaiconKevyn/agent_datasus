@@ -1,0 +1,81 @@
+{
+  "state": "answered",
+  "answer": "Foram registradas 197.160.052 internações de média complexidade, 14.664.431 de alta complexidade e 12 sem classificação. Essa interpretação considera “sem classificação” os registros com código de complexidade 0.",
+  "sql": "SELECT i.COMPLEX AS codigo_complexidade,\n       COALESCE(c.DESCRICAO, 'Sem classificação') AS complexidade,\n       COUNT(*) AS internacoes\nFROM internacao i\nLEFT JOIN complexidade c ON i.COMPLEX = c.COMPLEX\nGROUP BY i.COMPLEX, c.DESCRICAO\nORDER BY i.COMPLEX\nLIMIT 10000",
+  "rows": [
+    [
+      0,
+      "Sem classificação",
+      12
+    ],
+    [
+      2,
+      "Média complexidade",
+      197160052
+    ],
+    [
+      3,
+      "Alta complexidade",
+      14664431
+    ]
+  ],
+  "columns": [
+    "codigo_complexidade",
+    "complexidade",
+    "internacoes"
+  ],
+  "sql_seconds": 0.7479920409386978,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.0544481669785455,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12601,
+        "completion_tokens": 220,
+        "total_tokens": 12821,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 309,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 553,
+        "completion_tokens": 53,
+        "total_tokens": 606,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 5.616856457898393,
+  "system": "text-to-sql-chatbot",
+  "id": "GT170",
+  "question": "Qual a quantidade de internações do SUS por complexidade assistencial registrada, incluindo os registros sem classificação?"
+}

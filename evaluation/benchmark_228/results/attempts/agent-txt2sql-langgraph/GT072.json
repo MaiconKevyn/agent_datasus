@@ -1,0 +1,89 @@
+{
+  "state": "answerable",
+  "answer": "Foram registradas **7.794.187 internações** de residentes no Maranhão e **13.478.037** de residentes no Rio Grande do Sul.",
+  "sql": "SELECT m.SG_UF AS estado_residencia, COUNT(*) AS total_internacoes FROM internacao i JOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D WHERE m.SG_UF IN ('MA', 'RS') GROUP BY m.SG_UF ORDER BY m.SG_UF;",
+  "rows": [
+    {
+      "estado_residencia": "MA",
+      "total_internacoes": 7794187
+    },
+    {
+      "estado_residencia": "RS",
+      "total_internacoes": 13478037
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.21700596809387207,
+  "executed": true,
+  "kind": "answered",
+  "latency": 6.314766750030685,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8676,
+        "completion_tokens": 154,
+        "total_tokens": 8830,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 31,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8924,
+        "completion_tokens": 303,
+        "total_tokens": 9227,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 279,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 148,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 236,
+        "completion_tokens": 36,
+        "total_tokens": 272,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 7.324222000024747,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT072",
+  "question": "Qual o total de internações de residentes no Maranhão e no Rio Grande do Sul, considerando o estado de residência do paciente?"
+}

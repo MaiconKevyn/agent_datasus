@@ -1,0 +1,58 @@
+{
+  "id": "GT215",
+  "original": {
+    "id": "GT215",
+    "difficulty": "hard",
+    "question": "Quais municipios tiveram crescimento de internacoes em todos os anos de 2019 a 2021?",
+    "query": "WITH anual AS (SELECT m.\"NO_MUNICIPIO\" AS municipio, m.\"SG_UF\" AS uf, EXTRACT(YEAR FROM i.\"DT_INTER\") AS ano, COUNT(*) AS total_internacoes FROM internacoes i LEFT JOIN municipios m ON i.\"MUNIC_RES\" = m.\"CO_MUNICIPIO_6D\" WHERE EXTRACT(YEAR FROM i.\"DT_INTER\") BETWEEN 2019 AND 2021 GROUP BY m.\"NO_MUNICIPIO\", m.\"SG_UF\", ano), piv AS (SELECT municipio, uf, SUM(CASE WHEN ano = 2019 THEN total_internacoes ELSE 0 END) AS total_2019, SUM(CASE WHEN ano = 2020 THEN total_internacoes ELSE 0 END) AS total_2020, SUM(CASE WHEN ano = 2021 THEN total_internacoes ELSE 0 END) AS total_2021 FROM anual GROUP BY municipio, uf) SELECT municipio, uf, total_2019, total_2020, total_2021 FROM piv WHERE total_2020 > total_2019 AND total_2021 > total_2020 ORDER BY total_2021 DESC LIMIT 10;",
+    "tables": [
+      "internacoes",
+      "municipios"
+    ],
+    "notes": "Tema: temporal. Metrica: monotonic_growth. Denominador/escopo: municipios 2019-2021. Usa pivot por ano para selecionar municipios com crescimento em 2020 e 2021.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... FROM i.\"DT_INTER\") AS ano, COUNT(*) AS total_internacoes FROM internacoes i LEFT JOIN municipios m ON i.\"MUNIC_RES\" =...\n                                                                          ^",
+    "seconds": 0.0007472920115105808,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantos municípios de residência tiveram aumento de internações de 2019 para 2020 e também de 2020 para 2021?",
+    "sql": "WITH a AS (\n  SELECT CASE WHEN MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE MUNIC_RES END AS cod,\n         COUNT(*) FILTER (WHERE year(DT_SAIDA) = 2019) AS y19,\n         COUNT(*) FILTER (WHERE year(DT_SAIDA) = 2020) AS y20,\n         COUNT(*) FILTER (WHERE year(DT_SAIDA) = 2021) AS y21\n  FROM internacao WHERE year(DT_SAIDA) BETWEEN 2019 AND 2021 GROUP BY 1)\nSELECT COUNT(*) AS municipios FROM a WHERE y20 > y19 AND y21 > y20",
+    "category": "agregacao_complexa",
+    "prior_reason": "Lista com mais de 300 municípios; reescrita para contagem. Agrupa pelo código (DF mapeado para Brasília)."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais municípios de residência tiveram aumento no número de internações do SUS em cada ano, de 2019 para 2020 e de 2020 para 2021, considerando o ano da alta? Agrupe os códigos de regiões administrativas do Distrito Federal como Brasília.",
+    "sql": "WITH anual AS (\n  SELECT\n    CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END AS cod_municipio,\n    year(i.DT_SAIDA) AS ano,\n    COUNT(*) AS total\n  FROM internacao i\n  WHERE year(i.DT_SAIDA) BETWEEN 2019 AND 2021\n  GROUP BY 1, 2\n), piv AS (\n  SELECT\n    cod_municipio,\n    COUNT(*) FILTER (WHERE ano = 2019) AS total_2019,\n    COUNT(*) FILTER (WHERE ano = 2020) AS total_2020,\n    COUNT(*) FILTER (WHERE ano = 2021) AS total_2021\n  FROM anual\n  GROUP BY cod_municipio\n)\nSELECT\n  m.NO_MUNICIPIO AS municipio,\n  m.SG_UF AS uf,\n  p.total_2019,\n  p.total_2020,\n  p.total_2021\nFROM piv p\nLEFT JOIN municipios m ON m.CO_MUNICIPIO_6D = p.cod_municipio\nWHERE p.total_2020 > p.total_2019\n  AND p.total_2021 > p.total_2020\nORDER BY p.total_2021 DESC",
+    "reason": "A intenção original pede a lista dos municípios, mas a candidata foi alterada para retornar apenas uma contagem. A consulta substituta restaura a lista e remove o limite arbitrário de 10 resultados. A pergunta explicita a convenção temporal da alta e a consolidação dos códigos de regiões administrativas do DF em Brasília, mantidas pela consulta.",
+    "second_review": {
+      "status": "Corrected",
+      "question": "Quais municípios de residência tiveram aumento no número de internações do SUS em cada ano, de 2019 para 2020 e de 2020 para 2021, considerando o ano de entrada na internação? Códigos de residência sem município correspondente na dimensão devem ser apresentados pelo código.",
+      "sql": "WITH anual AS (\n  SELECT\n    i.MUNIC_RES AS cod_municipio,\n    year(i.DT_INTER) AS ano,\n    COUNT(*) AS total\n  FROM internacao i\n  WHERE year(i.DT_INTER) BETWEEN 2019 AND 2021\n  GROUP BY i.MUNIC_RES, year(i.DT_INTER)\n), piv AS (\n  SELECT\n    cod_municipio,\n    SUM(CASE WHEN ano = 2019 THEN total ELSE 0 END) AS total_2019,\n    SUM(CASE WHEN ano = 2020 THEN total ELSE 0 END) AS total_2020,\n    SUM(CASE WHEN ano = 2021 THEN total ELSE 0 END) AS total_2021\n  FROM anual\n  GROUP BY cod_municipio\n)\nSELECT\n  p.cod_municipio,\n  m.NO_MUNICIPIO AS municipio,\n  m.SG_UF AS uf,\n  p.total_2019,\n  p.total_2020,\n  p.total_2021\nFROM piv p\nLEFT JOIN municipios m ON m.CO_MUNICIPIO_6D = p.cod_municipio\nWHERE p.total_2020 > p.total_2019\n  AND p.total_2021 > p.total_2020\nORDER BY p.total_2021 DESC",
+      "reason": "A consulta candidata mudou a convenção temporal usada na consulta original: trocou o ano de entrada (DT_INTER) pelo ano da alta (DT_SAIDA). Também agrupou códigos de regiões administrativas do DF como Brasília, alterando a granularidade municipal sem solicitação. Além disso, o pivô usa COUNT(*) em vez de somar as internações anuais; assim, conta anos presentes, não internações, e não mede crescimento. A versão corrigida preserva o ano de entrada da consulta original, conta AIHs por município de residência e mantém os códigos sem correspondência na dimensão identificáveis."
+    }
+  },
+  "status": "Unverifiable",
+  "question": "Quais municípios de residência tiveram aumento no número de internações do SUS em cada ano, de 2019 para 2020 e de 2020 para 2021, considerando o ano da alta? Agrupe os códigos de regiões administrativas do Distrito Federal como Brasília.",
+  "sql": "WITH anual AS (\n  SELECT\n    CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END AS cod_municipio,\n    year(i.DT_SAIDA) AS ano,\n    COUNT(*) AS total\n  FROM internacao i\n  WHERE year(i.DT_SAIDA) BETWEEN 2019 AND 2021\n  GROUP BY 1, 2\n), piv AS (\n  SELECT\n    cod_municipio,\n    COUNT(*) FILTER (WHERE ano = 2019) AS total_2019,\n    COUNT(*) FILTER (WHERE ano = 2020) AS total_2020,\n    COUNT(*) FILTER (WHERE ano = 2021) AS total_2021\n  FROM anual\n  GROUP BY cod_municipio\n)\nSELECT\n  m.NO_MUNICIPIO AS municipio,\n  m.SG_UF AS uf,\n  p.total_2019,\n  p.total_2020,\n  p.total_2021\nFROM piv p\nLEFT JOIN municipios m ON m.CO_MUNICIPIO_6D = p.cod_municipio\nWHERE p.total_2020 > p.total_2019\n  AND p.total_2021 > p.total_2020\nORDER BY p.total_2021 DESC",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "municipio",
+      "uf",
+      "total_2019",
+      "total_2020",
+      "total_2021"
+    ],
+    "rows": [],
+    "truncated": false,
+    "seconds": 0.640696750022471
+  },
+  "difficulty": "hard",
+  "category": "agregacao_complexa"
+}

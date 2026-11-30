@@ -1,0 +1,51 @@
+{
+  "id": "GT017",
+  "system": "agent_datasus",
+  "category": "agregacao_simples",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "media_dias",
+      "_base",
+      "_validos_media_dias"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        4.919910032123528,
+        211824495,
+        211824495
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 4.919910032123528,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 4,92 dias, arredondamento adequado da média obtida de 4,919910032123528 dias para as 211.824.495 internações registradas. O SQL calcula a média de DIAS_PERM sem filtro adicional.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A média calculada de DIAS_PERM é 4,919910..., arredondada corretamente para 4,92 dias. A execução confirma 211.824.495 AIHs e valores válidos para todas elas; o catálogo identifica cada linha como uma AIH. A nota sobre os anos disponíveis também é compatível com o período da base."
+  }
+}

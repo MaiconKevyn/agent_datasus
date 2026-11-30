@@ -1,0 +1,67 @@
+{
+  "state": "answered",
+  "answer": "Há 163.315.019 internações com raça/cor identificada, excluindo as registradas como “sem informação”.",
+  "sql": "SELECT COUNT(*) AS internacoes_com_raca_cor_identificada\nFROM internacao\nWHERE RACA_COR IN (1, 2, 3, 4, 5)",
+  "rows": [
+    [
+      163315019
+    ]
+  ],
+  "columns": [
+    "internacoes_com_raca_cor_identificada"
+  ],
+  "sql_seconds": 0.11312287498731166,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.957134625001345,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12315,
+        "completion_tokens": 227,
+        "total_tokens": 12542,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 23,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 60,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 429,
+        "completion_tokens": 29,
+        "total_tokens": 458,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 4.598152959020808,
+  "system": "text-to-sql-chatbot",
+  "id": "GT055",
+  "question": "Quantas internações possuem raça/cor identificada, excluindo sem informação?"
+}

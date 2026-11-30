@@ -1,0 +1,46 @@
+{
+  "state": "answered",
+  "answer": "Regiões de saúde com nome informado no cadastro de municípios de Alagoas: 10. “Nome informado” significa que NO_REGIAO_SAUDE não é NULL nem string vazia.",
+  "sql": "SELECT COUNT(DISTINCT NO_REGIAO_SAUDE) AS regioes_de_saude\nFROM municipios\nWHERE SG_UF = 'AL'\n  AND NO_REGIAO_SAUDE IS NOT NULL\n  AND NO_REGIAO_SAUDE <> ''",
+  "rows": [
+    [
+      10
+    ]
+  ],
+  "columns": [
+    "regioes_de_saude"
+  ],
+  "sql_seconds": 0.001553833018988371,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.0891289580613375,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 13048,
+        "completion_tokens": 334,
+        "total_tokens": 13382,
+        "prompt_tokens_details": {
+          "cached_tokens": 12508,
+          "cache_write_tokens": 537,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 74,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 4.690174708026461,
+  "system": "text-to-sql-chatbot",
+  "id": "NI23",
+  "question": "No cadastro de municípios de Alagoas, quantas regiões de saúde diferentes têm nome informado?"
+}

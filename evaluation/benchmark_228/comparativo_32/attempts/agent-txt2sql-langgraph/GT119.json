@@ -1,0 +1,181 @@
+{
+  "state": "answerable",
+  "answer": "O custo médio de UTI varia conforme especialidade e sexo. Entre os resultados, os maiores valores são em **nefrologia/urologia**: **R$ 5.175,74** para mulheres e **R$ 6.763,90** para homens. Em **neurocirurgia**, os menores são **R$ 1.725,15** para mulheres e **R$ 1.238,66** para homens.\n\nOs valores consideram apenas internações com **VAL_UTI maior que zero**.",
+  "sql": "SELECT e.DESCRICAO AS especialidade, s.DESCRICAO AS sexo, AVG(i.VAL_UTI) AS custo_medio_uti FROM internacao AS i JOIN especialidade AS e ON i.ESPEC = e.ESPEC JOIN sexo AS s ON i.SEXO = s.SEXO WHERE i.VAL_UTI > 0 GROUP BY e.DESCRICAO, s.DESCRICAO ORDER BY e.DESCRICAO, s.DESCRICAO;",
+  "rows": [
+    {
+      "especialidade": "BUCO MAXILO FACIAL",
+      "sexo": "Feminino",
+      "custo_medio_uti": 2799.3187434244005
+    },
+    {
+      "especialidade": "BUCO MAXILO FACIAL",
+      "sexo": "Masculino",
+      "custo_medio_uti": 3053.9153985580565
+    },
+    {
+      "especialidade": "CARDIOLOGIA",
+      "sexo": "Feminino",
+      "custo_medio_uti": 1541.8153229995912
+    },
+    {
+      "especialidade": "CARDIOLOGIA",
+      "sexo": "Masculino",
+      "custo_medio_uti": 4025.54376208897
+    },
+    {
+      "especialidade": "CIRURGIA GERAL",
+      "sexo": "Feminino",
+      "custo_medio_uti": 5016.912318658134
+    },
+    {
+      "especialidade": "CIRURGIA GERAL",
+      "sexo": "Masculino",
+      "custo_medio_uti": 5150.811819932832
+    },
+    {
+      "especialidade": "CIRURGICO/DIAGNOSTICO/TERAPEUTICO",
+      "sexo": "Feminino",
+      "custo_medio_uti": 6077.343773779492
+    },
+    {
+      "especialidade": "CIRURGICO/DIAGNOSTICO/TERAPEUTICO",
+      "sexo": "Masculino",
+      "custo_medio_uti": 5800.070265297978
+    },
+    {
+      "especialidade": "GINECOLOGIA",
+      "sexo": "Feminino",
+      "custo_medio_uti": 4635.094671936755
+    },
+    {
+      "especialidade": "GINECOLOGIA",
+      "sexo": "Masculino",
+      "custo_medio_uti": 5329.946287158144
+    },
+    {
+      "especialidade": "NEFROLOGIAUROLOGIA",
+      "sexo": "Feminino",
+      "custo_medio_uti": 5175.737831325302
+    },
+    {
+      "especialidade": "NEFROLOGIAUROLOGIA",
+      "sexo": "Masculino",
+      "custo_medio_uti": 6763.9026020408155
+    },
+    {
+      "especialidade": "NEUROCIRURGIA",
+      "sexo": "Feminino",
+      "custo_medio_uti": 1725.1506363636365
+    },
+    {
+      "especialidade": "NEUROCIRURGIA",
+      "sexo": "Masculino",
+      "custo_medio_uti": 1238.6636241610738
+    },
+    {
+      "especialidade": "OBSTETRICIA CIRURGICA",
+      "sexo": "Feminino",
+      "custo_medio_uti": 2523.236666666666
+    },
+    {
+      "especialidade": "OBSTETRICIA CIRURGICA",
+      "sexo": "Masculino",
+      "custo_medio_uti": 1025.528888888889
+    },
+    {
+      "especialidade": "OFTALMOLOGIA",
+      "sexo": "Feminino",
+      "custo_medio_uti": 2211.985
+    },
+    {
+      "especialidade": "OFTALMOLOGIA",
+      "sexo": "Masculino",
+      "custo_medio_uti": 1317.5880000000002
+    },
+    {
+      "especialidade": "ONCOLOGIA",
+      "sexo": "Feminino",
+      "custo_medio_uti": 3557.3662430939235
+    },
+    {
+      "especialidade": "ONCOLOGIA",
+      "sexo": "Masculino",
+      "custo_medio_uti": 3333.9383606557394
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.3707582950592041,
+  "executed": true,
+  "kind": "answered",
+  "latency": 9.435945041943341,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8684,
+        "completion_tokens": 309,
+        "total_tokens": 8993,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 39,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 97,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 9009,
+        "completion_tokens": 481,
+        "total_tokens": 9490,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 364,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 266,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 1003,
+        "completion_tokens": 114,
+        "total_tokens": 1117,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 10.36122283397708,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT119",
+  "question": "Qual o custo médio de UTI por especialidade do leito registrada na AIH e sexo do paciente, considerando apenas internações com valor de UTI registrado?"
+}

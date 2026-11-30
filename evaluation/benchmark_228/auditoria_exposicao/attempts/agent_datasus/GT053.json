@@ -1,0 +1,49 @@
+{
+  "state": "respondido",
+  "answer": "Valor total das AIHs (R$): 339.253.324.658,65.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025."
+  ],
+  "sql": "SELECT cast(sum(cast(i.VAL_TOT as decimal(18,2))) as double) AS valor_total, count(*) AS _base, count(i.VAL_TOT) AS _validos_valor_total\nFROM internacao i\nLIMIT 30001",
+  "params": [],
+  "rows": [
+    [
+      339253324658.65
+    ]
+  ],
+  "columns": [
+    "valor_total"
+  ],
+  "sql_seconds": 0.54669,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.2795299580320716,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5624,
+        "input_tokens_details": {
+          "cache_write_tokens": 24,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 24
+          },
+          "cached_tokens": 5597
+        },
+        "output_tokens": 130,
+        "output_tokens_details": {
+          "reasoning_tokens": 37
+        },
+        "total_tokens": 5754
+      }
+    }
+  ],
+  "wall_seconds": 4.490510541945696,
+  "system": "agent_datasus",
+  "id": "GT053",
+  "question": "Qual o valor total gasto em internações?"
+}

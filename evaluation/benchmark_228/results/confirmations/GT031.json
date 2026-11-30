@@ -1,0 +1,64 @@
+{
+  "id": "GT031",
+  "original": {
+    "id": "GT031",
+    "difficulty": "easy",
+    "question": "Qual a latitude e longitude de Porto Alegre?",
+    "query": "SELECT latitude, longitude FROM municipios WHERE \"NO_MUNICIPIO\" = 'Porto Alegre';",
+    "tables": [
+      "municipios"
+    ],
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": true,
+    "columns": [
+      "latitude",
+      "longitude"
+    ],
+    "rows": [
+      [
+        -30.112199783325195,
+        -51.16339874267578
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.003308249986730516
+  },
+  "candidate": {
+    "question": "Qual a latitude e longitude de Porto Alegre?",
+    "sql": "SELECT latitude, longitude FROM municipios WHERE \"NO_MUNICIPIO\" = 'Porto Alegre'",
+    "category": "filtro",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Qual a latitude e longitude de Porto Alegre?",
+    "reason": "A consulta busca as coordenadas do município pelo nome na dimensão `municipios`. A correspondência retornada é única, e o SQL candidato corresponde à intenção original."
+  },
+  "status": "Valid",
+  "question": "Qual a latitude e longitude de Porto Alegre?",
+  "sql": "SELECT latitude, longitude FROM municipios WHERE \"NO_MUNICIPIO\" = 'Porto Alegre'",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "latitude",
+      "longitude"
+    ],
+    "rows": [
+      [
+        -30.112199783325195,
+        -51.16339874267578
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.0010174160124734044
+  },
+  "difficulty": "easy",
+  "category": "filtro",
+  "confirmation": {
+    "ok": true,
+    "reason": "A consulta corresponde à pergunta: retorna latitude e longitude da linha de Porto Alegre na dimensão `municipios`. O filtro usa o nome exato, com acentuação compatível, e retorna uma linha. Não há junções, alteração de denominador, recorte temporal nem perda de cobertura relevante; a pergunta pede as coordenadas cadastrais do município."
+  }
+}

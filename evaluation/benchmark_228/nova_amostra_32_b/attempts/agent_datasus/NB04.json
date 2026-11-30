@@ -1,0 +1,55 @@
+{
+  "state": "respondido",
+  "answer": "Quantidade de grupos (Data de entrada)\n20",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Data de entrada ≥ 2023-01-01",
+    "Data de entrada ≤ 2023-01-31"
+  ],
+  "sql": "WITH grupos AS (SELECT i.DT_INTER AS data_entrada, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE i.DT_INTER >= ? AND i.DT_INTER <= ?\nGROUP BY 1) SELECT count(*) AS quantidade FROM grupos WHERE aihs >= ?",
+  "params": [
+    "2023-01-01",
+    "2023-01-31",
+    35001
+  ],
+  "rows": [
+    [
+      20
+    ]
+  ],
+  "columns": [
+    "quantidade"
+  ],
+  "sql_seconds": 0.08117,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.555869583040476,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8394,
+        "input_tokens_details": {
+          "cache_write_tokens": 47,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 47
+          },
+          "cached_tokens": 8344
+        },
+        "output_tokens": 310,
+        "output_tokens_details": {
+          "reasoning_tokens": 117
+        },
+        "total_tokens": 8704
+      }
+    }
+  ],
+  "wall_seconds": 5.027272750041448,
+  "system": "agent_datasus",
+  "id": "NB04",
+  "question": "Em janeiro de 2023, quantos dias tiveram mais de 35 mil internações iniciadas no país? Conte os dias, não as AIHs."
+}

@@ -1,0 +1,112 @@
+{
+  "id": "GT230",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "especialidade",
+      "obito_registrado",
+      "custo_dia_calendario",
+      "aihs",
+      "_base",
+      "_validos_custo_dia_calendario"
+    ],
+    "row_count": 32,
+    "rows": [
+      [
+        "Cirúrgico",
+        false,
+        493.7853341188023,
+        66544303,
+        66544303,
+        66544303
+      ],
+      [
+        "Cirúrgico",
+        true,
+        1330.0213469615665,
+        1409582,
+        1409582,
+        1409582
+      ],
+      [
+        "Clínico",
+        false,
+        151.4180659734749,
+        69401186,
+        69401186,
+        69401186
+      ],
+      [
+        "Clínico",
+        true,
+        487.23707289910584,
+        7241505,
+        7241505,
+        7241505
+      ],
+      [
+        "Crônicos",
+        false,
+        189.94513739848114,
+        308622,
+        308622,
+        308622
+      ],
+      [
+        "Crônicos",
+        true,
+        85.20706652842551,
+        95580,
+        95580,
+        95580
+      ],
+      [
+        "Leito dia / AIDS",
+        false,
+        12.768112377974546,
+        125769,
+        125769,
+        125769
+      ],
+      [
+        "Leito dia / AIDS",
+        true,
+        58.06442932992799,
+        73,
+        73,
+        73
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": true,
+  "cause": "filtro",
+  "reason": "A resposta apresenta os 32 grupos, com especialidades, desfechos, médias arredondadas e quantidades correspondentes aos resultados esperados. O SQL executado também retorna os mesmos valores para os grupos, embora use rótulos de especialidade com pequenas diferenças de formatação e represente o desfecho como booleano. Porém, ele conta todas as AIHs com COUNT(*), sem aplicar ao total a mesma restrição de custo não nulo e datas válidas da referência; essa contagem pode divergir quando houver registros fora desses critérios.",
+  "projection_match": null,
+  "representation_only": true,
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os 32 grupos apresentados, seus rótulos, contagens e médias arredondadas correspondem às linhas retornadas pela execução SQL. A classificação de especialidade usa os códigos da AIH conforme os metadados; «óbito» corresponde ao campo MORTE. A média descrita é calculada por AIH como VAL_TOT dividido pelos dias-calendário entre entrada e saída, incluindo ambos os dias, tal como especificado na consulta."
+  }
+}

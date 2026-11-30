@@ -1,0 +1,286 @@
+{
+  "id": "GT230",
+  "original": {
+    "id": "GT230",
+    "difficulty": "hard",
+    "question": "Qual o custo medio por dia calendario de internacao por especialidade e desfecho de morte?",
+    "query": "SELECT e.\"DESCRICAO\" AS especialidade,\n       CASE WHEN i.\"MORTE\" = true THEN 'obito' ELSE 'sem_obito' END AS desfecho,\n       COUNT(*) AS total_internacoes,\n       ROUND(AVG(i.\"VAL_TOT\" / NULLIF(date_diff('day', i.\"DT_INTER\", i.\"DT_SAIDA\") + 1, 0)), 2) AS custo_medio_por_dia_calendario\nFROM internacoes i\nJOIN especialidade e ON i.\"ESPEC\" = e.\"ESPEC\"\nWHERE i.\"VAL_TOT\" IS NOT NULL\n  AND i.\"DT_INTER\" IS NOT NULL\n  AND i.\"DT_SAIDA\" IS NOT NULL\n  AND date_diff('day', i.\"DT_INTER\", i.\"DT_SAIDA\") >= 0\nGROUP BY e.\"DESCRICAO\", desfecho\nHAVING COUNT(*) > 1000\nORDER BY custo_medio_por_dia_calendario DESC\nLIMIT 20;",
+    "tables": [
+      "internacoes",
+      "especialidade"
+    ],
+    "notes": "Usa dias calendario calculados por DT_INTER/DT_SAIDA + 1 porque DIAS_PERM tem caveat de qualidade documentado.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 5: FROM internacoes i\n             ^",
+    "seconds": 0.000898083031643182,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual o custo medio por dia calendario de internacao por especialidade e desfecho de morte?",
+    "sql": "SELECT i.ESPEC AS espec, CASE i.ESPEC WHEN 1 THEN 'Cirúrgico' WHEN 2 THEN 'Obstétrico' WHEN 3 THEN 'Clínico' WHEN 4 THEN 'Crônicos' WHEN 5 THEN 'Psiquiatria' WHEN 6 THEN 'Pneumologia sanitária' WHEN 7 THEN 'Pediátrico' WHEN 8 THEN 'Reabilitação' WHEN 9 THEN 'Leito dia / cirúrgico' WHEN 10 THEN 'Leito dia / AIDS' WHEN 11 THEN 'Leito dia / fibrose cística' WHEN 12 THEN 'Leito dia / intercorrência pós-transplante' WHEN 13 THEN 'Leito dia / geriatria' WHEN 14 THEN 'Leito dia / saúde mental' WHEN 17 THEN 'Não documentado' WHEN 87 THEN 'Saúde mental (longa permanência)' END AS especialidade, CASE WHEN i.MORTE THEN 'obito' ELSE 'sem_obito' END AS desfecho,\n       ROUND(AVG(i.VAL_TOT / NULLIF(date_diff('day', i.DT_INTER, i.DT_SAIDA) + 1, 0)), 2) AS custo_medio_por_dia_calendario\nFROM internacao i\nWHERE date_diff('day', i.DT_INTER, i.DT_SAIDA) >= 0\nGROUP BY 1, 2, 3 HAVING COUNT(*) > 1000 ORDER BY custo_medio_por_dia_calendario DESC",
+    "category": "join_dimensao",
+    "prior_reason": "Mesmo problema do join ESPEC x especialidade."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual é o custo médio por dia-calendário de internação, calculado pela média do custo total por dia de cada AIH, por especialidade do leito conforme a classificação da AIH e por desfecho (óbito ou não durante a internação)? Inclua a quantidade de internações em cada grupo.",
+    "sql": "SELECT i.ESPEC AS espec,\n       CASE i.ESPEC\n         WHEN 1 THEN 'Cirúrgico'\n         WHEN 2 THEN 'Obstétrico'\n         WHEN 3 THEN 'Clínico'\n         WHEN 4 THEN 'Crônicos'\n         WHEN 5 THEN 'Psiquiatria'\n         WHEN 6 THEN 'Pneumologia sanitária'\n         WHEN 7 THEN 'Pediátrico'\n         WHEN 8 THEN 'Reabilitação'\n         WHEN 9 THEN 'Leito dia/cirúrgico'\n         WHEN 10 THEN 'Leito dia/AIDS'\n         WHEN 11 THEN 'Leito dia/fibrose cística'\n         WHEN 12 THEN 'Leito dia/intercorrência pós-transplante'\n         WHEN 13 THEN 'Leito dia/geriatria'\n         WHEN 14 THEN 'Leito dia/saúde mental'\n         WHEN 17 THEN 'Não documentado'\n         WHEN 87 THEN 'Saúde mental (longa permanência)'\n       END AS especialidade,\n       CASE WHEN i.MORTE THEN 'obito' ELSE 'sem_obito' END AS desfecho,\n       COUNT(*) AS total_internacoes,\n       ROUND(AVG(i.VAL_TOT / (date_diff('day', i.DT_INTER, i.DT_SAIDA) + 1)), 2) AS custo_medio_por_dia_calendario\nFROM internacao i\nWHERE i.VAL_TOT IS NOT NULL\n  AND date_diff('day', i.DT_INTER, i.DT_SAIDA) >= 0\nGROUP BY i.ESPEC, especialidade, desfecho\nORDER BY custo_medio_por_dia_calendario DESC",
+    "reason": "A candidata evita corretamente a junção inválida entre internacao.ESPEC e a dimensão especialidade: ESPEC usa o domínio da AIH, não o da tabela de especialidades do CNES. Porém, omite a contagem de internações solicitada no SQL original. Também removi o limiar arbitrário de 1.000 internações e acrescentei ao texto que a especialidade é a classificação do leito na AIH e que o desfecho é o óbito durante a internação.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Qual é o custo médio por dia-calendário de internação, calculado pela média do custo total por dia de cada AIH, por especialidade do leito conforme a classificação da AIH e por desfecho (óbito ou não durante a internação)? Inclua a quantidade de internações em cada grupo.",
+      "reason": "A consulta agrupa pela especialidade do leito com os rótulos correspondentes ao domínio de internacao.ESPEC, sem a junção incorreta com a dimensão especialidade. Calcula o custo médio diário por AIH com base nas datas de entrada e saída e conta internações, mantendo a granularidade correta. A retirada do limite de 20 grupos e do filtro arbitrário de mais de 1.000 internações preserva a intenção geral da pergunta."
+    }
+  },
+  "status": "Corrected",
+  "question": "Qual é o custo médio por dia-calendário de internação, calculado pela média do custo total por dia de cada AIH, por especialidade do leito conforme a classificação da AIH e por desfecho (óbito ou não durante a internação)? Inclua a quantidade de internações em cada grupo.",
+  "sql": "SELECT i.ESPEC AS espec,\n       CASE i.ESPEC\n         WHEN 1 THEN 'Cirúrgico'\n         WHEN 2 THEN 'Obstétrico'\n         WHEN 3 THEN 'Clínico'\n         WHEN 4 THEN 'Crônicos'\n         WHEN 5 THEN 'Psiquiatria'\n         WHEN 6 THEN 'Pneumologia sanitária'\n         WHEN 7 THEN 'Pediátrico'\n         WHEN 8 THEN 'Reabilitação'\n         WHEN 9 THEN 'Leito dia/cirúrgico'\n         WHEN 10 THEN 'Leito dia/AIDS'\n         WHEN 11 THEN 'Leito dia/fibrose cística'\n         WHEN 12 THEN 'Leito dia/intercorrência pós-transplante'\n         WHEN 13 THEN 'Leito dia/geriatria'\n         WHEN 14 THEN 'Leito dia/saúde mental'\n         WHEN 17 THEN 'Não documentado'\n         WHEN 87 THEN 'Saúde mental (longa permanência)'\n       END AS especialidade,\n       CASE WHEN i.MORTE THEN 'obito' ELSE 'sem_obito' END AS desfecho,\n       COUNT(*) AS total_internacoes,\n       ROUND(AVG(i.VAL_TOT / (date_diff('day', i.DT_INTER, i.DT_SAIDA) + 1)), 2) AS custo_medio_por_dia_calendario\nFROM internacao i\nWHERE i.VAL_TOT IS NOT NULL\n  AND date_diff('day', i.DT_INTER, i.DT_SAIDA) >= 0\nGROUP BY i.ESPEC, especialidade, desfecho\nORDER BY custo_medio_por_dia_calendario DESC",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "espec",
+      "especialidade",
+      "desfecho",
+      "total_internacoes",
+      "custo_medio_por_dia_calendario"
+    ],
+    "rows": [
+      [
+        17,
+        "Não documentado",
+        "obito",
+        1258,
+        3012.5
+      ],
+      [
+        17,
+        "Não documentado",
+        "sem_obito",
+        1560,
+        2861.5
+      ],
+      [
+        1,
+        "Cirúrgico",
+        "obito",
+        1409582,
+        1330.02
+      ],
+      [
+        7,
+        "Pediátrico",
+        "obito",
+        353963,
+        927.94
+      ],
+      [
+        9,
+        "Leito dia/cirúrgico",
+        "obito",
+        2554,
+        742.49
+      ],
+      [
+        12,
+        "Leito dia/intercorrência pós-transplante",
+        "obito",
+        359,
+        677.22
+      ],
+      [
+        9,
+        "Leito dia/cirúrgico",
+        "sem_obito",
+        2020359,
+        532.8
+      ],
+      [
+        2,
+        "Obstétrico",
+        "obito",
+        11108,
+        512.87
+      ],
+      [
+        1,
+        "Cirúrgico",
+        "sem_obito",
+        66544303,
+        493.79
+      ],
+      [
+        3,
+        "Clínico",
+        "obito",
+        7241505,
+        487.24
+      ],
+      [
+        11,
+        "Leito dia/fibrose cística",
+        "obito",
+        3,
+        283.41
+      ],
+      [
+        6,
+        "Pneumologia sanitária",
+        "obito",
+        7743,
+        230.07
+      ],
+      [
+        2,
+        "Obstétrico",
+        "sem_obito",
+        37811332,
+        195.96
+      ],
+      [
+        4,
+        "Crônicos",
+        "sem_obito",
+        308622,
+        189.95
+      ],
+      [
+        7,
+        "Pediátrico",
+        "sem_obito",
+        22282944,
+        173.7
+      ],
+      [
+        3,
+        "Clínico",
+        "sem_obito",
+        69401186,
+        151.42
+      ],
+      [
+        6,
+        "Pneumologia sanitária",
+        "sem_obito",
+        112616,
+        149.76
+      ],
+      [
+        12,
+        "Leito dia/intercorrência pós-transplante",
+        "sem_obito",
+        109942,
+        117.11
+      ],
+      [
+        5,
+        "Psiquiatria",
+        "sem_obito",
+        3115973,
+        89.93
+      ],
+      [
+        4,
+        "Crônicos",
+        "obito",
+        95580,
+        85.21
+      ],
+      [
+        11,
+        "Leito dia/fibrose cística",
+        "sem_obito",
+        104,
+        66.62
+      ],
+      [
+        8,
+        "Reabilitação",
+        "obito",
+        649,
+        65.11
+      ],
+      [
+        10,
+        "Leito dia/AIDS",
+        "obito",
+        73,
+        58.06
+      ],
+      [
+        5,
+        "Psiquiatria",
+        "obito",
+        5303,
+        48.87
+      ],
+      [
+        8,
+        "Reabilitação",
+        "sem_obito",
+        286849,
+        47.43
+      ],
+      [
+        13,
+        "Leito dia/geriatria",
+        "obito",
+        1,
+        35.03
+      ],
+      [
+        14,
+        "Leito dia/saúde mental",
+        "obito",
+        46,
+        30.02
+      ],
+      [
+        14,
+        "Leito dia/saúde mental",
+        "sem_obito",
+        248929,
+        24.15
+      ],
+      [
+        13,
+        "Leito dia/geriatria",
+        "sem_obito",
+        8475,
+        20.86
+      ],
+      [
+        10,
+        "Leito dia/AIDS",
+        "sem_obito",
+        125769,
+        12.77
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "sem_obito",
+        314791,
+        0.0
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        "obito",
+        1014,
+        0.0
+      ]
+    ],
+    "truncated": false,
+    "seconds": 22.059302249981556
+  },
+  "difficulty": "hard",
+  "category": "join_dimensao",
+  "confirmation": {
+    "ok": true,
+    "reason": "O SQL corresponde à interpretação explicitada na pergunta: calcula, para cada AIH, VAL_TOT dividido pelos dias-calendário inclusivos entre entrada e saída; depois tira a média desses custos diários e conta as internações por ESPEC segundo a classificação da AIH e por MORTE. A classificação é codificada corretamente sem juntar à dimensão incompatível `especialidade`, e não há joins que dupliquem internações. O resultado agrega o período disponível na base (2008–2025); os valores são nominais, sem ajuste inflacionário, e 2025 está incompleto."
+  }
+}

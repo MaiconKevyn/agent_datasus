@@ -1,0 +1,62 @@
+{
+  "id": "GT171",
+  "system": "agent_datasus",
+  "category": "taxa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "complexidade",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        "Alta complexidade",
+        3.6200518110794753,
+        14664431,
+        14664431
+      ],
+      [
+        "Média complexidade",
+        4.361878033994432,
+        197160052,
+        197160052
+      ],
+      [
+        null,
+        0.0,
+        12,
+        12
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa as taxas para as três categorias: alta complexidade, 3,62%; média complexidade, 4,36%; e sem informação, 0,00%. Os valores correspondem aos resultados esperados. Embora o SQL use count(i.MORTE) como denominador, a execução mostra que, em todas as categorias, _validos_mortalidade é igual a _base; portanto, isso não altera as taxas. A categoria nula no resultado corresponde à categoria não classificada, apresentada na resposta como “Sem informação”.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As taxas apresentadas correspondem ao resultado SQL, arredondadas a duas casas: 3,62% para alta complexidade, 4,36% para média complexidade e 0,00% para as 12 AIHs sem rótulo de complexidade. O denominador usado é o total de AIHs em cada grupo, e MORTE é um indicador de óbito durante a internação. O contexto informa o intervalo geral da base; não afirma uma cobertura temporal específica do subconjunto."
+  }
+}

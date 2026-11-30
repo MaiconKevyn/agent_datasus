@@ -1,0 +1,110 @@
+[
+  {
+    "state": "respondido",
+    "answer": "Saídas hospitalares registradas (AIHs com data de saída): 873.642.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "altas"
+      ],
+      "rotulos": [
+        "Saídas hospitalares registradas (AIHs com data de saída)"
+      ],
+      "linhas": [
+        [
+          873642
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(i.DT_SAIDA) AS altas, count(*) AS _base\nFROM internacao i\nWHERE (i.DT_SAIDA BETWEEN ? AND ?)\nLIMIT 30001",
+      "parametros": [
+        "2018-02-01",
+        "2018-02-28"
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (saida): 2008–2025.",
+      "Mês de saída (AAAA-MM) = 2018-02"
+    ],
+    "history_used": false,
+    "question": "Considerando o país inteiro, quantas AIHs tiveram saída hospitalar em fevereiro de 2018?",
+    "seconds": 3.0899627909529954
+  },
+  {
+    "state": "respondido",
+    "answer": "AIHs com óbito: 36.017.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "obitos"
+      ],
+      "rotulos": [
+        "AIHs com óbito"
+      ],
+      "linhas": [
+        [
+          36017
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT CASE WHEN count(i.MORTE) > 0 THEN count(*) FILTER (WHERE i.MORTE) END AS obitos, count(*) AS _base, count(i.MORTE) AS _validos_obitos\nFROM internacao i\nWHERE (i.DT_SAIDA BETWEEN ? AND ?)\nLIMIT 30001",
+      "parametros": [
+        "2018-02-01",
+        "2018-02-28"
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (saida): 2008–2025.",
+      "Mês de saída (AAAA-MM) = 2018-02"
+    ],
+    "history_used": true,
+    "question": "E quantas dessas terminaram em óbito na própria internação?",
+    "seconds": 2.0130772080738097
+  },
+  {
+    "state": "fora",
+    "answer": "O extrato não permite contar pessoas que morreram em casa nos 15 dias após a alta: não registra o local nem a data de óbitos após a saída, e não identifica pessoas únicas para vincular esses eventos às AIHs de fevereiro de 2018.",
+    "choices": [],
+    "result": null,
+    "context": [],
+    "history_used": true,
+    "question": "Para as que tiveram alta com vida nesse mesmo mês, quantas pessoas morreram em casa nos 15 dias seguintes?",
+    "seconds": 2.8117056669434533
+  },
+  {
+    "state": "respondido",
+    "answer": "Saídas hospitalares registradas (AIHs com data de saída): 837.625.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "altas"
+      ],
+      "rotulos": [
+        "Saídas hospitalares registradas (AIHs com data de saída)"
+      ],
+      "linhas": [
+        [
+          837625
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(i.DT_SAIDA) AS altas, count(*) AS _base\nFROM internacao i\nWHERE (i.DT_SAIDA BETWEEN ? AND ?) AND i.MORTE = ?\nLIMIT 30001",
+      "parametros": [
+        "2018-02-01",
+        "2018-02-28",
+        false
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (saida): 2008–2025.",
+      "Mês de saída (AAAA-MM) = 2018-02",
+      "Óbito na AIH = false"
+    ],
+    "history_used": true,
+    "question": "Então volte às saídas daquele fevereiro: quantas AIHs terminaram com o paciente vivo?",
+    "seconds": 2.6546427079010755
+  }
+]

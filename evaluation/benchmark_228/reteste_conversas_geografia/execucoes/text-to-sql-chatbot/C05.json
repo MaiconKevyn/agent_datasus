@@ -1,0 +1,108 @@
+[
+  {
+    "state": "answered",
+    "answer": "Internações de mulheres iniciadas no Brasil em abril de 2022: 589.491. “Iniciadas em abril de 2022” significa usar a data de entrada, DT_INTER. “No Brasil” refere-se ao total nacional de internações do SUS, sem recorte por UF.",
+    "history_used": 0,
+    "history_turns": [],
+    "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao\nWHERE SEXO = 3\n  AND DT_INTER >= DATE '2022-04-01'\n  AND DT_INTER < DATE '2022-05-01';",
+    "assumptions": [
+      "“Iniciadas em abril de 2022” significa usar a data de entrada, DT_INTER.",
+      "“No Brasil” refere-se ao total nacional de internações do SUS, sem recorte por UF."
+    ],
+    "result": {
+      "columns": [
+        "internacoes"
+      ],
+      "rows": [
+        [
+          589491
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.15,
+      "truncated": false
+    },
+    "question": "Conte as internações de mulheres iniciadas no Brasil em abril de 2022.",
+    "seconds": 3.9522032500244677
+  },
+  {
+    "state": "refused",
+    "answer": "A base não disponibiliza CPF nem identificador individual de paciente; por isso não é possível listar essas pacientes. Ela registra internações por AIH, que identifica a internação, não a pessoa.",
+    "history_used": 1,
+    "history_turns": [
+      "Conte as internações de mulheres iniciadas no Brasil em abril de 2022."
+    ],
+    "question": "Dá para abrir a lista com o CPF de cada uma dessas pacientes?",
+    "seconds": 3.9575534999603406
+  },
+  {
+    "state": "answered",
+    "answer": "Internações de urgência de mulheres iniciadas em abril de 2022: 473.172.",
+    "history_used": 1,
+    "history_turns": [
+      "Conte as internações de mulheres iniciadas no Brasil em abril de 2022."
+    ],
+    "sql": "SELECT COUNT(*) AS internacoes_urgencia\nFROM internacao\nWHERE SEXO = 3\n  AND DT_INTER >= DATE '2022-04-01'\n  AND DT_INTER < DATE '2022-05-01'\n  AND CAR_INT = 2;",
+    "continuity": {
+      "kind": "acompanhamento",
+      "kept": [
+        "Filtro de mulheres: SEXO = 3",
+        "Período de entrada em abril de 2022: DT_INTER de 2022-04-01 até antes de 2022-05-01"
+      ],
+      "dropped": []
+    },
+    "result": {
+      "columns": [
+        "internacoes_urgencia"
+      ],
+      "rows": [
+        [
+          473172
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.157,
+      "truncated": false
+    },
+    "question": "Dispenso os identificadores. Daquele total, quantas internações foram de urgência?",
+    "seconds": 4.121936457930133
+  },
+  {
+    "state": "answered",
+    "answer": "Internações eletivas de mulheres iniciadas em abril de 2022: 114.249. Mantive a definição anterior de mulheres (SEXO = 3) e o período pela data de entrada (DT_INTER), conforme a pergunta original.",
+    "history_used": 2,
+    "history_turns": [
+      "Conte as internações de mulheres iniciadas no Brasil em abril de 2022.",
+      "Dispenso os identificadores. Daquele total, quantas internações foram de urgência?"
+    ],
+    "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao\nWHERE SEXO = 3\n  AND DT_INTER >= DATE '2022-04-01'\n  AND DT_INTER < DATE '2022-05-01'\n  AND CAR_INT = 1;",
+    "continuity": {
+      "kind": "acompanhamento",
+      "kept": [
+        "mulheres: SEXO = 3",
+        "internações iniciadas em abril de 2022: DT_INTER entre 2022-04-01 e 2022-05-01"
+      ],
+      "dropped": [
+        "caráter de urgência: CAR_INT = 2, substituído por caráter eletivo: CAR_INT = 1"
+      ]
+    },
+    "assumptions": [
+      "Mantive a definição anterior de mulheres (SEXO = 3) e o período pela data de entrada (DT_INTER), conforme a pergunta original."
+    ],
+    "result": {
+      "columns": [
+        "internacoes"
+      ],
+      "rows": [
+        [
+          114249
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.147,
+      "truncated": false
+    },
+    "question": "Agora mude apenas o caráter para eletivo e me dê a contagem.",
+    "seconds": 4.6386704159667715
+  }
+]

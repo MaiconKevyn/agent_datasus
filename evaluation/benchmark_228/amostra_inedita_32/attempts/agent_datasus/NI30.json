@@ -1,0 +1,55 @@
+{
+  "state": "respondido",
+  "answer": "Leitos SUS informados: 4.312.",
+  "context": [
+    "Unidade de análise: registros município-ano.",
+    "Anos disponíveis (indicador): 2008, 2009, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2024.",
+    "Ano do indicador = 2019",
+    "UF do município = ES",
+    "Leitos SUS informados: há registros sem valor informado. O cálculo usa os valores disponíveis."
+  ],
+  "sql": "SELECT sum(s.QT_LEITOS_SUS) AS leitos, count(*) AS _base, count(s.QT_LEITOS_SUS) AS _validos_leitos\nFROM socioeconomico s\nLEFT JOIN municipios ms ON ms.CO_MUNICIPIO_6D = s.CO_MUNICIPIO_6D\nWHERE s.NU_ANO = ? AND lower(strip_accents(ms.SG_UF)) = lower(strip_accents(?))\nLIMIT 30001",
+  "params": [
+    2019,
+    "ES"
+  ],
+  "rows": [
+    [
+      4312
+    ]
+  ],
+  "columns": [
+    "leitos"
+  ],
+  "sql_seconds": 0.00292,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.4612859589979053,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 6970,
+        "input_tokens_details": {
+          "cache_write_tokens": 37,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 37
+          },
+          "cached_tokens": 6930
+        },
+        "output_tokens": 207,
+        "output_tokens_details": {
+          "reasoning_tokens": 84
+        },
+        "total_tokens": 7177
+      }
+    }
+  ],
+  "wall_seconds": 3.609697625041008,
+  "system": "agent_datasus",
+  "id": "NI30",
+  "question": "Somando os indicadores municipais de 2019 do Espírito Santo, quantos leitos SUS havia no estado?"
+}

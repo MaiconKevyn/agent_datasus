@@ -1,0 +1,67 @@
+{
+  "state": "answered",
+  "answer": "Ocorreram 7.655.591 internações de pacientes com mais de 70 anos entre junho e agosto, considerando a data de entrada. A contagem abrange todo o período disponível na base, de 2008 a 2025.",
+  "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao\nWHERE IDADE > 70\n  AND month(DT_INTER) IN (6, 7, 8)",
+  "rows": [
+    [
+      7655591
+    ]
+  ],
+  "columns": [
+    "internacoes"
+  ],
+  "sql_seconds": 0.33927949995268136,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.398287584073842,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12411,
+        "completion_tokens": 266,
+        "total_tokens": 12677,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 119,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 46,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 483,
+        "completion_tokens": 54,
+        "total_tokens": 537,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 4.965201791957952,
+  "system": "text-to-sql-chatbot",
+  "id": "GT042",
+  "question": "Quantas internações de pacientes com mais de 70 anos ocorreram no inverno (junho a agosto)? Considere a data de internação (entrada)."
+}

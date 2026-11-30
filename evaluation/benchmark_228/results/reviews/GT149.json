@@ -1,0 +1,50 @@
+{
+  "id": "GT149",
+  "original": {
+    "id": "GT149",
+    "difficulty": "easy",
+    "question": "Quantas internacoes tiveram permanencia registrada como zero dias?",
+    "query": "SELECT COUNT(*) AS internacoes_zero_dias FROM internacoes WHERE \"DIAS_PERM\" = 0;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Tema: permanencia. Metrica: count. Denominador/escopo: internacoes com DIAS_PERM=0. Conta registros com DIAS_PERM igual a zero.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT COUNT(*) AS internacoes_zero_dias FROM internacoes WHERE \"DIAS_PERM\" = 0;\n                                                      ^",
+    "seconds": 0.0005715000443160534,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantas internacoes tiveram permanencia registrada como zero dias?",
+    "sql": "SELECT COUNT(*) AS internacoes_zero_dias FROM internacao WHERE \"DIAS_PERM\" = 0",
+    "category": "filtro",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Quantas internações tiveram permanência registrada como zero dias?",
+    "reason": "A consulta conta as linhas de internacao com DIAS_PERM igual a zero. Cada linha representa uma AIH, e a redação corresponde a essa contagem."
+  },
+  "status": "Corrected",
+  "question": "Quantas internações tiveram permanência registrada como zero dias?",
+  "sql": "SELECT COUNT(*) AS internacoes_zero_dias FROM internacao WHERE \"DIAS_PERM\" = 0",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "internacoes_zero_dias"
+    ],
+    "rows": [
+      [
+        14336465
+      ]
+    ],
+    "truncated": false,
+    "seconds": 1.1483242500107735
+  },
+  "difficulty": "easy",
+  "category": "filtro"
+}

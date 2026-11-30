@@ -1,0 +1,93 @@
+{
+  "id": "GT089",
+  "original": {
+    "id": "GT089",
+    "difficulty": "hard",
+    "question": "Quais são os 10 hospitais com maior taxa de mortalidade obstétrica (com mais de 500 internações obstétricas)?",
+    "query": "SELECT h.\"CNES\", COUNT(*) AS total_obstetricos, SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS pct_mortalidade FROM internacoes i JOIN hospital h ON i.\"CNES\" = h.\"CNES\" WHERE i.\"ESPEC\" = 2 GROUP BY h.\"CNES\" HAVING COUNT(*) > 500 ORDER BY pct_mortalidade DESC LIMIT 10;",
+    "tables": [
+      "internacoes",
+      "hospital"
+    ],
+    "notes": "HARD: computed CASE WHEN mortality rate + JOIN hospital + HAVING + 2 conditions (ESPEC=2 obstetric + MORTE). Top CNES 2246872: 683 obstetric cases, 4 deaths, 0.59%.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS pct_mortalidade FROM internacoes i JOIN hospital h ON i.\"CNES\" = h.\"CNES\" WHERE...\n                                                                         ^",
+    "seconds": 0.0013472909922711551,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais são os 10 hospitais com maior taxa de mortalidade obstétrica (com mais de 500 internações obstétricas)?",
+    "sql": "SELECT h.NO_HOSPITAL AS hospital, ROUND(100.0 * AVG(i.MORTE::INT), 4) AS taxa_mortalidade\nFROM internacao i JOIN hospital h ON i.CNES = h.CNES\nWHERE i.ESPEC = 2 GROUP BY h.CNES, 1 HAVING COUNT(*) > 500 ORDER BY taxa_mortalidade DESC LIMIT 10",
+    "category": "hospital",
+    "prior_reason": "hospital tem dados. 'Obstétrica' = ESPEC 2 (convenção dos demais golds); capítulo O da CID aceito como alternativa."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais são os 10 hospitais com maior percentual de óbitos durante internações em leitos obstétricos, entre os hospitais com mais de 500 internações obstétricas?",
+    "reason": "A consulta corresponde ao construto indicado: considera leitos obstétricos (ESPEC = 2), calcula óbitos durante a internação sobre o total dessas internações por hospital e aplica o limite de mais de 500. A redação foi esclarecida porque “mortalidade obstétrica” poderia ser entendida como óbitos por causas maternas; MORTE registra óbito durante a internação, não sua causa."
+  },
+  "status": "Corrected",
+  "question": "Quais são os 10 hospitais com maior percentual de óbitos durante internações em leitos obstétricos, entre os hospitais com mais de 500 internações obstétricas?",
+  "sql": "SELECT h.NO_HOSPITAL AS hospital, ROUND(100.0 * AVG(i.MORTE::INT), 4) AS taxa_mortalidade\nFROM internacao i JOIN hospital h ON i.CNES = h.CNES\nWHERE i.ESPEC = 2 GROUP BY h.CNES, 1 HAVING COUNT(*) > 500 ORDER BY taxa_mortalidade DESC LIMIT 10",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "hospital",
+      "taxa_mortalidade"
+    ],
+    "rows": [
+      [
+        "HOSPITAL REGIONAL DO BAIXO AMAZONAS DO PA DR WALDEMAR PENNA",
+        0.9915
+      ],
+      [
+        "HOSPITAL REGIONAL DO SUDESTE DO PARA DR GERALDO VELOSO",
+        0.9579
+      ],
+      [
+        "HOSPITAL REGIONAL PUBLICO DA TRANSAMAZONICA",
+        0.817
+      ],
+      [
+        "UNIDADE HOSPITALAR DE CANUTAMA",
+        0.7711
+      ],
+      [
+        "SANTA CASA DE BOM SUCESSO",
+        0.625
+      ],
+      [
+        "HOSPITAL MUNICIPAL AUGUSTINHO GESUALD BLANC",
+        0.5908
+      ],
+      [
+        "HOSPITAL SANTA LUCIA CASCA",
+        0.5857
+      ],
+      [
+        "HOSPITAL GETUINAR DAVILA DO NASCIMENTO",
+        0.578
+      ],
+      [
+        "HOSPITAL DA COLONIA NOVA",
+        0.4907
+      ],
+      [
+        "HOSPITAL SANTO ANTONIO",
+        0.4615
+      ]
+    ],
+    "truncated": false,
+    "seconds": 3.9233692919951864
+  },
+  "difficulty": "hard",
+  "category": "hospital",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta reformulada esclarece que a métrica é o percentual de internações com óbito durante a internação, não uma taxa de causa específica de morte. O SQL é semanticamente consistente: ESPEC = 2 identifica leitos obstétricos; MORTE mede óbito durante a internação; AVG(MORTE::INT) × 100 calcula o percentual sobre as internações de cada CNES; e HAVING COUNT(*) > 500 aplica o limite pedido. O vínculo por CNES identifica o hospital onde ocorreu o atendimento. A unidade contada é internação, não pessoa única. O recorte usa toda a cobertura da base, 2008–2025; os dados de 2025 são incompletos, embora isso não contradiga um período explicitamente pedido, pois não há nenhum."
+  }
+}

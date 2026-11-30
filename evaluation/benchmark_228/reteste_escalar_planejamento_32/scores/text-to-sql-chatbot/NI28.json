@@ -1,0 +1,54 @@
+{
+  "id": "NI28",
+  "system": "text-to-sql-chatbot",
+  "category": "Procedimento",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_procedimento",
+      "quantidade_linhas"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        "0310010039",
+        17180
+      ],
+      [
+        "0411010034",
+        5705
+      ],
+      [
+        "0411020013",
+        3321
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa os três códigos e suas quantidades: 0310010039 com 17.180 linhas, 0411010034 com 5.705 e 0411020013 com 3.321. Os valores e a ordenação correspondem aos resultados esperados. O SQL calcula os procedimentos com mais registros para internações com alta em 2015 em hospitais de Sergipe, com desempate por código.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os três códigos e respectivas quantidades correspondem às linhas retornadas pela execução SQL, ordenadas por quantidade decrescente e código crescente em caso de empate. A explicação de que “hospitais de Sergipe” se refere ao local de atendimento é compatível com o filtro pela UF do município do estabelecimento. A contagem usa COUNT(*) em internacao_procedimento, portanto inclui linhas repetidas de uma mesma internação."
+  }
+}

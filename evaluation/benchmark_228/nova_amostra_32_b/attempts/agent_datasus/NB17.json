@@ -1,0 +1,56 @@
+{
+  "state": "respondido",
+  "answer": "Estabelecimentos distintos com AIH: 74.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Ano de entrada = 2012",
+    "Município de residência = Rio Branco",
+    "UF de residência = AC"
+  ],
+  "sql": "SELECT count(distinct i.CNES) AS hospitais, count(*) AS _base\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nWHERE year(i.DT_INTER) = ? AND lower(strip_accents(mr.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(mr.SG_UF)) = lower(strip_accents(?))\nLIMIT 30001",
+  "params": [
+    2012,
+    "Rio Branco",
+    "AC"
+  ],
+  "rows": [
+    [
+      74
+    ]
+  ],
+  "columns": [
+    "hospitais"
+  ],
+  "sql_seconds": 0.2726,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.476167540997267,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8393,
+        "input_tokens_details": {
+          "cache_write_tokens": 46,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 46
+          },
+          "cached_tokens": 8344
+        },
+        "output_tokens": 276,
+        "output_tokens_details": {
+          "reasoning_tokens": 127
+        },
+        "total_tokens": 8669
+      }
+    }
+  ],
+  "wall_seconds": 5.94581633398775,
+  "system": "agent_datasus",
+  "id": "NB17",
+  "question": "Quantos CNES diferentes receberam, em 2012, internações iniciadas por residentes de Rio Branco (AC)? Inclua hospitais de qualquer UF."
+}

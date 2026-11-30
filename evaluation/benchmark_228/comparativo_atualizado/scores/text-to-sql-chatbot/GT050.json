@@ -1,0 +1,47 @@
+{
+  "id": "GT050",
+  "system": "text-to-sql-chatbot",
+  "category": "taxa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "percentual_obitos"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1.75
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1.75,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 1,75%, igual ao resultado obtido, para internações com idade entre 30 e 45 anos, inclusive. O SQL calcula o percentual de óbitos nesse mesmo escopo; a diferença no nome da coluna não altera o resultado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O SQL filtra IDADE entre 30 e 45, inclusive, e calcula a porcentagem de internações com MORTE verdadeira sobre o total desse recorte. A execução retorna 1,75, coerente com a resposta. O catálogo confirma que IDADE está expressa em anos completos e que MORTE indica óbito durante a internação."
+  }
+}

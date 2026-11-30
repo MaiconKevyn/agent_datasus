@@ -1,0 +1,47 @@
+{
+  "id": "NI18",
+  "system": "agent-txt2sql-langgraph",
+  "category": "Diagnóstico",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "permanencia_media_dias"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        3.6018108512387688
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 3.6,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa permanência média de aproximadamente 3,6 dias. O resultado obtido foi 3,6018108512387688 dias, que arredonda para 3,6; o SQL filtra internações iniciadas em 2015 e diagnósticos que começam com K35, incluindo as subcategorias.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A execução retornou média de 3,6018108512387688 dias para o filtro aplicado (internações iniciadas em 2015, com DIAG_PRINC começando por K35). A resposta arredonda corretamente para aproximadamente 3,6 dias."
+  }
+}

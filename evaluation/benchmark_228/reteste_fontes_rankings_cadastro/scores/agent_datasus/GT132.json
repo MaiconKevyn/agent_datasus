@@ -1,0 +1,101 @@
+{
+  "id": "GT132",
+  "system": "agent_datasus",
+  "category": "hospital",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf_hosp",
+      "hospital",
+      "cnes",
+      "servico_hospitalar_medio",
+      "aihs",
+      "_base",
+      "_validos_servico_hospitalar_medio"
+    ],
+    "row_count": 6,
+    "rows": [
+      [
+        "MA",
+        "CLINICA SAO FRANCISCO",
+        "2455781",
+        3872.269429298803,
+        18854,
+        18854,
+        18854
+      ],
+      [
+        "MA",
+        "UTI GRAJAU",
+        "0145602",
+        3839.190936213991,
+        972,
+        972,
+        972
+      ],
+      [
+        "MA",
+        "CLINICA LA RAVARDIERE LTDA",
+        "2698056",
+        3259.428190578058,
+        28954,
+        28954,
+        28954
+      ],
+      [
+        "RS",
+        "INSTITUTO DE CARDIOLOGIA",
+        "2237849",
+        5167.941618569342,
+        109084,
+        109084,
+        109084
+      ],
+      [
+        "RS",
+        "HOSPITAL SANATORIO PARTENON",
+        "2237121",
+        3934.1267559781063,
+        3471,
+        3471,
+        3471
+      ],
+      [
+        "RS",
+        "HOSPITAL REGIONAL DE SANTA MARIA",
+        "9575936",
+        3030.6290313390405,
+        12987,
+        12987,
+        12987
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os três hospitais de cada estado, com nomes, UFs e médias corretos, arredondadas a duas casas decimais. Também informa as quantidades de internações, todas superiores a 500. O SQL calcula a média de VAL_SH informado por hospital e seleciona os três maiores em cada UF; o critério de pelo menos 501 internações equivale a mais de 500. Os valores não arredondados do resultado correspondem aos apresentados na resposta após arredondamento.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os seis hospitais, UFs, nomes, CNES, médias e contagens correspondem às linhas retornadas pela consulta. As contagens são de AIHs com VAL_SH informado, e todas excedem o mínimo de 500; a média foi apresentada arredondada para centavos."
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "id": "GT185",
+  "system": "health-system-chatbot",
+  "category": "hospital",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cnes",
+      "hospital",
+      "internacoes_em_uti"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "0013846",
+        "HOSPITAL DO ROCIO",
+        150919
+      ],
+      [
+        "0027014",
+        "SANTA CASA DE BELO HORIZONTE",
+        148080
+      ],
+      [
+        "2078015",
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        140982
+      ],
+      [
+        "2077396",
+        "HOSPITAL DE BASE DE SAO JOSE DO RIO PRETO",
+        110335
+      ],
+      [
+        "0013633",
+        "HOSPITAL ANGELINA CARON",
+        110198
+      ],
+      [
+        "0000434",
+        "IMIP",
+        90156
+      ],
+      [
+        "2071568",
+        "HC DA FMUSP INSTITUTO DO CORACAO INCOR SAO PAULO",
+        83320
+      ],
+      [
+        "2082187",
+        "HOSPITAL DAS CLINICAS FAEPA RIBEIRAO PRETO",
+        81403
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente os três primeiros hospitais e seus volumes — 150.919, 148.080 e 140.982 — e o intervalo entre o maior e o menor dos dez resultados, de 78.902 a 150.919. Porém, não identifica os outros sete hospitais, embora a pergunta solicite os dez. O SQL calcula a contagem de internações com MARCA_UTI > 0, agrupa por estabelecimento e retorna os dez maiores; a coluna adicional CNES não altera os hospitais nem os valores pedidos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As contagens e os nomes mencionados correspondem às linhas fornecidas; o intervalo de 78.902 a 150.919 é verificável entre os dez resultados. A consulta conta internações com MARCA_UTI > 0 e identifica cada estabelecimento pelo CNES, em conformidade com os metadados. A prévia resumida omite as duas últimas linhas, mas a lista completa está disponível nos resultados nativos."
+  }
+}

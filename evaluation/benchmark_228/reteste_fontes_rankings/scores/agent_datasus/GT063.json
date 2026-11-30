@@ -1,0 +1,92 @@
+{
+  "id": "GT063",
+  "system": "agent_datasus",
+  "category": "agregacao_simples",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "idade",
+      "media_dias",
+      "_base",
+      "_validos_media_dias"
+    ],
+    "row_count": 130,
+    "rows": [
+      [
+        0,
+        8.374347494686274,
+        8934410,
+        8934410
+      ],
+      [
+        1,
+        4.511565082338965,
+        5373762,
+        5373762
+      ],
+      [
+        2,
+        3.923093317614563,
+        2463297,
+        2463297
+      ],
+      [
+        3,
+        3.659732570893361,
+        2028575,
+        2028575
+      ],
+      [
+        4,
+        3.4909893854748604,
+        1790000,
+        1790000
+      ],
+      [
+        5,
+        3.367943659344247,
+        1608075,
+        1608075
+      ],
+      [
+        6,
+        3.3569242431091375,
+        1437955,
+        1437955
+      ],
+      [
+        7,
+        3.4064749252556075,
+        1300432,
+        1300432
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta a média de dias internados para os 130 grupos de idade. Os valores exibidos conferem com os resultados, arredondados a duas casas decimais; por exemplo, idade 0: 8,37 dias, idade 1: 4,51 e idade 88: 6,55. O SQL efetivamente calcula a média por idade. Embora a ordenação seja crescente, não foi solicitada uma ordem específica, e o resultado contém todos os grupos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As médias listadas coincidem com os resultados da consulta, arredondadas a duas casas decimais. A consulta retorna 130 grupos de idade, de 0 a 129, e a resposta informa esse total. O rótulo esclarece corretamente que IDADE está em anos completos, conforme o catálogo."
+  }
+}

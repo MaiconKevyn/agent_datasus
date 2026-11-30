@@ -1,0 +1,92 @@
+{
+  "id": "GT225",
+  "system": "text-to-sql-chatbot",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "faixa_etaria",
+      "internacoes",
+      "taxa_obito_pct"
+    ],
+    "row_count": 8,
+    "rows": [
+      [
+        "Feminino",
+        "0–39",
+        151054,
+        7.06
+      ],
+      [
+        "Feminino",
+        "40–59",
+        277215,
+        15.38
+      ],
+      [
+        "Feminino",
+        "60–79",
+        313843,
+        25.87
+      ],
+      [
+        "Feminino",
+        "80 anos ou mais",
+        115024,
+        35.15
+      ],
+      [
+        "Masculino",
+        "0–39",
+        180950,
+        8.1
+      ],
+      [
+        "Masculino",
+        "40–59",
+        368539,
+        16.27
+      ],
+      [
+        "Masculino",
+        "60–79",
+        358297,
+        28.86
+      ],
+      [
+        "Masculino",
+        "80 anos ou mais",
+        106866,
+        38.63
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente que as taxas aumentam com a idade, que são maiores entre os homens em todas as faixas e apresenta valores corretos para 0–39, 60–79 e 80 anos ou mais. Porém, omite as taxas de 40–59 anos: 15,38% para mulheres e 16,27% para homens. O SQL retorna as oito combinações e as taxas correspondem às solicitadas; as diferenças de rótulo e a coluna auxiliar de internações não alteram a representação dos resultados pedidos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As taxas e os grupos citados correspondem às linhas retornadas pela execução SQL. A consulta filtra os códigos exatos B342 e B972, agrupa por sexo e faixa etária e calcula a porcentagem de internações com MORTE = TRUE. A afirmação de que a taxa aumenta por faixa etária em ambos os sexos e é maior entre homens em cada faixa também é confirmada pelos valores apresentados."
+  }
+}

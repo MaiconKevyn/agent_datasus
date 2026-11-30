@@ -1,0 +1,63 @@
+{
+  "id": "NI20",
+  "system": "agent_datasus",
+  "category": "Diagnóstico",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid_principal",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 4,
+    "rows": [
+      [
+        "I63",
+        237,
+        237
+      ],
+      [
+        "I630",
+        1186,
+        1186
+      ],
+      [
+        "I631",
+        159,
+        159
+      ],
+      [
+        "I632",
+        369,
+        369
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "agregacao",
+  "reason": "A resposta informa quantidades que correspondem ao resultado da execução, incluindo I630: 1.186, I631: 159 e I632: 369. Porém, não apresenta os quatro códigos completos mais frequentes: o resultado esperado é I638: 13.817, I639: 2.208, I635: 2.044 e I630: 1.186. I63 não é um dos códigos completos solicitados. O SQL agrupa e limita por código em ordem crescente, em vez de ordenar pela quantidade decrescente e usar o código para desempatar.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os quatro códigos e suas quantidades correspondem às linhas retornadas pela execução. As descrições também estão respaldadas pelo contexto fornecido, que identifica a fonte como DATASUS CID-10 V2008. A ordem apresentada segue a ordem de código solicitada."
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "state": "answered",
+  "answer": "Foram 52.935 AIHs com mais de uma linha de procedimento realizado. “Entrada em 2019” foi considerada pelo ano da data de internação, e linhas repetidas do mesmo código foram incluídas.",
+  "sql": "SELECT COUNT(*) AS aihs_com_mais_de_uma_linha_de_procedimento\nFROM (\n    SELECT ip.N_AIH\n    FROM internacao_procedimento ip\n    JOIN internacao i ON i.N_AIH = ip.N_AIH\n    WHERE year(i.DT_INTER) = 2019\n    GROUP BY ip.N_AIH\n    HAVING COUNT(*) > 1\n) AS aihs_multilinha\nLIMIT 10000",
+  "rows": [
+    [
+      52935
+    ]
+  ],
+  "columns": [
+    "aihs_com_mais_de_uma_linha_de_procedimento"
+  ],
+  "sql_seconds": 0.721228374983184,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 12.108393916976638,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12784,
+        "completion_tokens": 377,
+        "total_tokens": 13161,
+        "prompt_tokens_details": {
+          "cached_tokens": 12781,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 134,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 557,
+        "completion_tokens": 48,
+        "total_tokens": 605,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 12.739871708094142,
+  "system": "text-to-sql-chatbot",
+  "id": "NI27",
+  "question": "Entre as AIHs com entrada em 2019, quantas tiveram mais de uma linha de procedimento realizado, mesmo quando o código se repetiu?"
+}

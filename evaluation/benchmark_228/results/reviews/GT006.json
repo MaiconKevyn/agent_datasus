@@ -1,0 +1,57 @@
+{
+  "id": "GT006",
+  "original": {
+    "id": "GT006",
+    "difficulty": "easy",
+    "question": "Quantos municípios têm dados socioeconômicos registrados?",
+    "query": "SELECT COUNT(DISTINCT \"CO_MUNICIPIO_6D\") AS total_municipios FROM socioeconomico;",
+    "tables": [
+      "socioeconomico"
+    ],
+    "notes": "CRITICAL: Use socioeconomico table (replaces dado_ibge). COUNT DISTINCT on CO_MUNICIPIO_6D to count municipalities. Result: ~5,570 municipalities",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": true,
+    "columns": [
+      "total_municipios"
+    ],
+    "rows": [
+      [
+        5570
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.004040875006467104
+  },
+  "candidate": {
+    "question": "Quantos municípios têm dados socioeconômicos registrados?",
+    "sql": "SELECT COUNT(DISTINCT CO_MUNICIPIO_6D) AS municipios FROM socioeconomico",
+    "category": "socioeconomico",
+    "prior_reason": "socioeconomico tem dados no sihrd9."
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Quantos municípios têm dados socioeconômicos registrados?",
+    "reason": "A consulta conta municípios distintos presentes em socioeconomico. A dimensão contém uma linha por município e ano; portanto, COUNT(DISTINCT CO_MUNICIPIO_6D) evita contar o mesmo município várias vezes. O resultado executado, 5.570, é consistente com o catálogo."
+  },
+  "status": "Corrected",
+  "question": "Quantos municípios têm dados socioeconômicos registrados?",
+  "sql": "SELECT COUNT(DISTINCT CO_MUNICIPIO_6D) AS municipios FROM socioeconomico",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "municipios"
+    ],
+    "rows": [
+      [
+        5570
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.0010942089720629156
+  },
+  "difficulty": "easy",
+  "category": "socioeconomico"
+}

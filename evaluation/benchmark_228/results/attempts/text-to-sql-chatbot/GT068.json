@@ -1,0 +1,116 @@
+{
+  "state": "answered",
+  "answer": "O procedimento mais comum foi **parto normal**, registrado em 17.714.531 internações distintas. Em seguida vêm tratamento de pneumonias ou influenza (11.962.505) e parto cesariano (11.426.853). Os demais procedimentos do top 10 tiveram entre 3.642.515 e 4.765.150 internações. A contagem considera o período disponível e cada internação uma única vez por procedimento.",
+  "sql": "SELECT ip.PROC_REA AS codigo_procedimento,\n       COALESCE(p.NOME_PROC, pm.NOME_PROC) AS procedimento,\n       COUNT(DISTINCT ip.N_AIH) AS internacoes\nFROM internacao_procedimento ip\nLEFT JOIN procedimentos p ON ip.PROC_REA = p.PROC_REA\nLEFT JOIN procedimentos_manuais pm ON ip.PROC_REA = pm.PROC_REA\nGROUP BY ip.PROC_REA, COALESCE(p.NOME_PROC, pm.NOME_PROC)\nORDER BY internacoes DESC\nLIMIT 10",
+  "rows": [
+    [
+      "0310010039",
+      "PARTO NORMAL",
+      17714531
+    ],
+    [
+      "0303140151",
+      "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+      11962505
+    ],
+    [
+      "0411010034",
+      "PARTO CESARIANO",
+      11426853
+    ],
+    [
+      "0303010061",
+      "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+      4765150
+    ],
+    [
+      "0303010037",
+      "TRATAMENTO DE OUTRAS DOENCAS BACTERIANAS",
+      4592711
+    ],
+    [
+      "0415010012",
+      "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+      4393964
+    ],
+    [
+      "0303140046",
+      "TRATAMENTO DAS DOENCAS CRONICAS DAS VIAS AEREAS INFERIORES",
+      4058453
+    ],
+    [
+      "0303060212",
+      "TRATAMENTO DE INSUFICIENCIA CARDIACA",
+      4041532
+    ],
+    [
+      "0301060088",
+      "DIAGNOSTICO E/OU ATENDIMENTO DE URGENCIA EM CLINICA MEDICA",
+      3735057
+    ],
+    [
+      "0303100044",
+      "TRATAMENTO DE INTERCORRENCIAS CLINICAS NA GRAVIDEZ",
+      3642515
+    ]
+  ],
+  "columns": [
+    "codigo_procedimento",
+    "procedimento",
+    "internacoes"
+  ],
+  "sql_seconds": 30.781254999979865,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 36.33386179100489,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12644,
+        "completion_tokens": 341,
+        "total_tokens": 12985,
+        "prompt_tokens_details": {
+          "cached_tokens": 12641,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 74,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 801,
+        "completion_tokens": 96,
+        "total_tokens": 897,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 37.196434499986935,
+  "system": "text-to-sql-chatbot",
+  "id": "GT068",
+  "question": "Quais são os 10 procedimentos mais comuns entre as internações, contando cada internação uma única vez por procedimento?"
+}

@@ -1,0 +1,102 @@
+{
+  "state": "answered",
+  "answer": "Entre as internações com vínculo previdenciário informado (código diferente de 0), predominam **Autônomo**, com 15.839 (71,45%), seguido de **Não segurado**, com 3.142 (14,17%), e **Empregado**, com 2.017 (9,10%). Desempregado representa 552 (2,49%), Aposentado 487 (2,20%) e Empregador 131 (0,59%).\n\nA distribuição considera apenas os registros com vínculo informado; esse campo está preenchido em cerca de **0,01% das internações**, portanto sua cobertura é muito baixa.",
+  "sql": "WITH distribuicao AS (\n    SELECT i.VINCPREV AS codigo_vinculo,\n           COALESCE(v.DESCRICAO, 'Código sem descrição') AS vinculo_previdenciario,\n           COUNT(*) AS internacoes\n    FROM internacao i\n    LEFT JOIN vincprev v ON i.VINCPREV = v.VINCPREV\n    WHERE i.VINCPREV <> 0\n    GROUP BY i.VINCPREV, v.DESCRICAO\n)\nSELECT codigo_vinculo,\n       vinculo_previdenciario,\n       internacoes,\n       ROUND(100.0 * internacoes / SUM(internacoes) OVER (), 2) AS percentual_dos_informados\nFROM distribuicao\nORDER BY internacoes DESC",
+  "rows": [
+    {
+      "codigo_vinculo": 1,
+      "vinculo_previdenciario": "Autônomo",
+      "internacoes": 15839,
+      "percentual_dos_informados": 71.45
+    },
+    {
+      "codigo_vinculo": 4,
+      "vinculo_previdenciario": "Não segurado",
+      "internacoes": 3142,
+      "percentual_dos_informados": 14.17
+    },
+    {
+      "codigo_vinculo": 5,
+      "vinculo_previdenciario": "Empregado",
+      "internacoes": 2017,
+      "percentual_dos_informados": 9.1
+    },
+    {
+      "codigo_vinculo": 2,
+      "vinculo_previdenciario": "Desempregado",
+      "internacoes": 552,
+      "percentual_dos_informados": 2.49
+    },
+    {
+      "codigo_vinculo": 3,
+      "vinculo_previdenciario": "Aposentado",
+      "internacoes": 487,
+      "percentual_dos_informados": 2.2
+    },
+    {
+      "codigo_vinculo": 6,
+      "vinculo_previdenciario": "Empregador",
+      "internacoes": 131,
+      "percentual_dos_informados": 0.59
+    }
+  ],
+  "columns": [
+    "codigo_vinculo",
+    "vinculo_previdenciario",
+    "internacoes",
+    "percentual_dos_informados"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.07368979201419279,
+  "executed": true,
+  "kind": "answered",
+  "latency": 6.924595165997744,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12312,
+        "completion_tokens": 495,
+        "total_tokens": 12807,
+        "prompt_tokens_details": {
+          "cached_tokens": 12309,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 148,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 712,
+        "completion_tokens": 137,
+        "total_tokens": 849,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 7.587865458976012,
+  "system": "health-system-chatbot",
+  "id": "GT192",
+  "question": "Qual a distribuição das internações por vínculo previdenciário informado?"
+}

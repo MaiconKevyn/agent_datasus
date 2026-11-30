@@ -1,0 +1,80 @@
+{
+  "id": "GT223",
+  "system": "agent_datasus",
+  "category": "outros",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "quantil",
+      "municipios",
+      "aihs",
+      "populacao",
+      "taxa"
+    ],
+    "row_count": 5,
+    "rows": [
+      [
+        1,
+        1114,
+        276564,
+        5236111,
+        52.81858998023533
+      ],
+      [
+        2,
+        1114,
+        543566,
+        9664862,
+        56.24146521698913
+      ],
+      [
+        3,
+        1114,
+        907877,
+        15561823,
+        58.34001581948336
+      ],
+      [
+        4,
+        1114,
+        1524756,
+        24995075,
+        61.00225744471661
+      ],
+      [
+        5,
+        1114,
+        8313765,
+        157859768,
+        52.66550879512252
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os cinco quintis e todos os valores solicitados: municípios, AIHs, população e taxa por mil habitantes. Os números coincidem com os resultados obtidos; as taxas estão arredondadas a duas casas decimais. O SQL calcula os quintis de PIB per capita de 2021 e conta internações iniciadas em 2021 por município de residência.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores da tabela correspondem às cinco linhas retornadas pela execução, com arredondamento das taxas para duas casas decimais. Os rótulos e contagens estão sustentados pelo resultado. O recorte usa internações iniciadas em 2021 e município de residência, conforme a consulta e o pedido; a população e o PIB per capita são os valores disponíveis para 2021."
+  }
+}

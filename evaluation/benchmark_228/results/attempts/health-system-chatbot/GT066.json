@@ -1,0 +1,136 @@
+{
+  "state": "answered",
+  "answer": "O total anual de internações variou de 10.531.843, em 2020, a 14.035.832, em 2024. Após uma queda em 2020, os registros cresceram até 2024 e recuaram para 13.733.489 em 2025. “Ano de entrada” foi interpretado como o ano da data de internação (DT_INTER), não da alta.",
+  "sql": "SELECT year(DT_INTER) AS ano,\n       COUNT(*) AS internacoes\nFROM internacao\nGROUP BY year(DT_INTER)\nORDER BY ano",
+  "rows": [
+    {
+      "ano": 2008,
+      "internacoes": 10847124
+    },
+    {
+      "ano": 2009,
+      "internacoes": 11114932
+    },
+    {
+      "ano": 2010,
+      "internacoes": 11348269
+    },
+    {
+      "ano": 2011,
+      "internacoes": 11267107
+    },
+    {
+      "ano": 2012,
+      "internacoes": 11103230
+    },
+    {
+      "ano": 2013,
+      "internacoes": 11179448
+    },
+    {
+      "ano": 2014,
+      "internacoes": 11353704
+    },
+    {
+      "ano": 2015,
+      "internacoes": 11325421
+    },
+    {
+      "ano": 2016,
+      "internacoes": 11256224
+    },
+    {
+      "ano": 2017,
+      "internacoes": 11522847
+    },
+    {
+      "ano": 2018,
+      "internacoes": 11857648
+    },
+    {
+      "ano": 2019,
+      "internacoes": 12185437
+    },
+    {
+      "ano": 2020,
+      "internacoes": 10531843
+    },
+    {
+      "ano": 2021,
+      "internacoes": 11566528
+    },
+    {
+      "ano": 2022,
+      "internacoes": 12363890
+    },
+    {
+      "ano": 2023,
+      "internacoes": 13231522
+    },
+    {
+      "ano": 2024,
+      "internacoes": 14035832
+    },
+    {
+      "ano": 2025,
+      "internacoes": 13733489
+    }
+  ],
+  "columns": [
+    "ano",
+    "internacoes"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.34512891701888293,
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.430461540992837,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12395,
+        "completion_tokens": 261,
+        "total_tokens": 12656,
+        "prompt_tokens_details": {
+          "cached_tokens": 12392,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 65,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 588,
+        "completion_tokens": 93,
+        "total_tokens": 681,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 6.123656916024629,
+  "system": "health-system-chatbot",
+  "id": "GT066",
+  "question": "Qual o total de internações por ano de entrada (data de internação)?"
+}

@@ -1,0 +1,92 @@
+{
+  "id": "GT200",
+  "system": "text-to-sql-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_tipo_uti",
+      "tipo_uti",
+      "internacoes",
+      "percentual"
+    ],
+    "row_count": 17,
+    "rows": [
+      [
+        0,
+        "Não utilizou UTI",
+        197029005,
+        93.02
+      ],
+      [
+        75,
+        "UTI adulto - tipo II",
+        9001779,
+        4.25
+      ],
+      [
+        76,
+        "UTI adulto - tipo III",
+        1764054,
+        0.83
+      ],
+      [
+        81,
+        "UTI neonatal - tipo II",
+        1430221,
+        0.68
+      ],
+      [
+        78,
+        "UTI infantil - tipo II",
+        821093,
+        0.39
+      ],
+      [
+        51,
+        "UTI adulto - tipo II COVID 19",
+        477515,
+        0.23
+      ],
+      [
+        74,
+        "UTI adulto - tipo I",
+        319858,
+        0.15
+      ],
+      [
+        79,
+        "UTI infantil - tipo III",
+        296712,
+        0.14
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "escopo",
+  "reason": "A resposta informa corretamente, com base na execução, que 197.029.005 internações não utilizaram UTI e cita os três tipos mais frequentes, com contagens compatíveis com os dados. Porém, não apresenta a distribuição completa dos 16 tipos de UTI solicitados e inclui “Não utilizou UTI”, que não faz parte do escopo da consulta de referência. O SQL também inclui o código 0, em vez de excluí-lo como faz a referência.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os números, percentuais e rótulos apresentados correspondem às linhas da execução. A afirmação de que a distribuição inclui todas as internações, inclusive “Não utilizou UTI”, também é sustentada pelo resultado e pelo denominador da consulta."
+  }
+}

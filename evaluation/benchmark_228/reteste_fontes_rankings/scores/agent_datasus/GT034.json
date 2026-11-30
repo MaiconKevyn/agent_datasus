@@ -1,0 +1,49 @@
+{
+  "id": "GT034",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        3235236,
+        3235236
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 3235236,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 3.235.236 internações, igual ao resultado esperado. O filtro DIAS_PERM >= 31 corresponde a DIAS_PERM > 30 para dias de permanência inteiros, conforme o contexto.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A contagem de 3.235.236 AIHs corresponde ao resultado da consulta, que filtra DIAS_PERM >= 31 — equivalente a mais de 30 dias. A unidade de análise como AIHs também é compatível com o catálogo. A afirmação contextual sobre os anos disponíveis não aparece na resposta."
+  }
+}

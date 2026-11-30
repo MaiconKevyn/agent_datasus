@@ -1,0 +1,101 @@
+{
+  "state": "answered",
+  "answer": "Três municípios do RS aparecem simultaneamente entre os 20 primeiros nas duas classificações; nenhum município do MA aparece. Bagé ficou em 20º no volume e 7º na taxa de óbitos (136.302 internações; 7,22%); São Leopoldo, em 14º e 12º (208.175; 6,88%); e Rio Grande, em 12º e 20º (241.710; 6,55%). As internações são classificadas por município de residência, e a taxa corresponde à proporção de internações com óbito.",
+  "sql": "WITH por_municipio AS (\n    SELECT\n        m.CO_MUNICIPIO_6D AS codigo_municipio,\n        m.NO_MUNICIPIO AS municipio,\n        m.SG_UF AS uf,\n        COUNT(*) AS internacoes,\n        COUNT(*) FILTER (WHERE i.MORTE) AS obitos,\n        100.0 * COUNT(*) FILTER (WHERE i.MORTE) / COUNT(*) AS taxa_obitos_pct\n    FROM internacao i\n    JOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D\n    WHERE m.SG_UF IN ('MA', 'RS')\n    GROUP BY m.CO_MUNICIPIO_6D, m.NO_MUNICIPIO, m.SG_UF\n    HAVING COUNT(*) > 500\n), classificados AS (\n    SELECT *,\n        ROW_NUMBER() OVER (\n            ORDER BY internacoes DESC, municipio, uf\n        ) AS posicao_volume,\n        ROW_NUMBER() OVER (\n            ORDER BY taxa_obitos_pct DESC, municipio, uf\n        ) AS posicao_taxa_obitos\n    FROM por_municipio\n)\nSELECT\n    codigo_municipio,\n    municipio,\n    uf,\n    internacoes,\n    obitos,\n    ROUND(taxa_obitos_pct, 2) AS taxa_obitos_pct,\n    posicao_volume,\n    posicao_taxa_obitos\nFROM classificados\nWHERE posicao_volume <= 20\n  AND posicao_taxa_obitos <= 20\nORDER BY posicao_volume, municipio, uf\nLIMIT 10000",
+  "rows": [
+    [
+      431560,
+      "Rio Grande",
+      "RS",
+      241710,
+      15837,
+      6.55,
+      12,
+      20
+    ],
+    [
+      431870,
+      "São Leopoldo",
+      "RS",
+      208175,
+      14329,
+      6.88,
+      14,
+      12
+    ],
+    [
+      430160,
+      "Bagé",
+      "RS",
+      136302,
+      9841,
+      7.22,
+      20,
+      7
+    ]
+  ],
+  "columns": [
+    "codigo_municipio",
+    "municipio",
+    "uf",
+    "internacoes",
+    "obitos",
+    "taxa_obitos_pct",
+    "posicao_volume",
+    "posicao_taxa_obitos"
+  ],
+  "sql_seconds": 0.41645324998535216,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 7.7337244580267,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12726,
+        "completion_tokens": 753,
+        "total_tokens": 13479,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 434,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 176,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 991,
+        "completion_tokens": 128,
+        "total_tokens": 1119,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 8.392593875003513,
+  "system": "text-to-sql-chatbot",
+  "id": "GT121",
+  "question": "Considerando as internações SUS por município de residência, quais municípios dos estados do MA e RS, cada um com mais de 500 internações, aparecem simultaneamente entre os 20 primeiros no volume de internações e na taxa de óbitos durante a internação? Faça as classificações em conjunto para os dois estados; em caso de empate, desempate pelo nome do município e, depois, pela sigla da UF."
+}

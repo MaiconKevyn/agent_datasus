@@ -1,0 +1,58 @@
+{
+  "id": "NI31",
+  "system": "text-to-sql-chatbot",
+  "category": "Indicadores",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio",
+      "nascidos_vivos",
+      "codigo_municipal"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        "Fortaleza",
+        36718,
+        230440
+      ],
+      [
+        "Caucaia",
+        5428,
+        230370
+      ],
+      [
+        "Maracanaú",
+        4420,
+        230765
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": true,
+  "cause": "filtro",
+  "reason": "A resposta informa corretamente os três municípios e valores: Fortaleza (36.718), Caucaia (5.428) e Maracanaú (4.420). O SQL retorna esses resultados, mas não exclui registros em que QT_NASCIDOS_VIVOS é NULL, como faz a referência; portanto, não implementa integralmente o filtro solicitado. A coluna adicional do código municipal não altera os pares de município e valor pedidos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os três municípios, nomes e números informados correspondem exatamente às linhas retornadas pela execução. A consulta ordena por número de nascidos vivos decrescente e, em caso de empate, por código municipal crescente."
+  }
+}

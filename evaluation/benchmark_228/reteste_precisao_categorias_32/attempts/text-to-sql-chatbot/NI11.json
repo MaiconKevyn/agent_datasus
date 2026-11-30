@@ -1,0 +1,46 @@
+{
+  "state": "answered",
+  "answer": "AIHs com uso de UTI e valor de UTI zero, alta em 2019: 0.",
+  "sql": "SELECT COUNT(*) AS aihs_com_uti_e_valor_uti_zero\nFROM internacao\nWHERE year(DT_SAIDA) = 2019\n  AND MARCA_UTI > 0\n  AND VAL_UTI = 0",
+  "rows": [
+    [
+      0
+    ]
+  ],
+  "columns": [
+    "aihs_com_uti_e_valor_uti_zero"
+  ],
+  "sql_seconds": 0.13152945798356086,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.194138374994509,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12615,
+        "completion_tokens": 244,
+        "total_tokens": 12859,
+        "prompt_tokens_details": {
+          "cached_tokens": 12574,
+          "cache_write_tokens": 38,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 3.873049790970981,
+  "system": "text-to-sql-chatbot",
+  "id": "NI11",
+  "question": "Das AIHs com alta em 2019, quantas registraram uso de UTI e valor de UTI igual a zero na mesma internação?"
+}

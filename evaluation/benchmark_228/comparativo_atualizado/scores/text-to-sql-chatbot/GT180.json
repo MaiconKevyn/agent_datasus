@@ -1,0 +1,74 @@
+{
+  "id": "GT180",
+  "system": "text-to-sql-chatbot",
+  "category": "temporal",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "mes",
+      "internacoes"
+    ],
+    "row_count": 12,
+    "rows": [
+      [
+        1,
+        1059726
+      ],
+      [
+        2,
+        978941
+      ],
+      [
+        3,
+        1172498
+      ],
+      [
+        4,
+        1082939
+      ],
+      [
+        5,
+        1185252
+      ],
+      [
+        6,
+        1117054
+      ],
+      [
+        7,
+        1120308
+      ],
+      [
+        8,
+        1167290
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente o menor total (fevereiro: 978.941), o maior (maio: 1.185.252) e o segundo maior (março: 1.172.498), e considera a data de entrada. Porém, a pergunta solicita o total de cada mês, e a resposta omite os demais valores mensais.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores citados correspondem ao resultado: fevereiro teve 978.941 internações, maio 1.185.252 e março 1.172.498. Fevereiro é o menor valor e maio, o maior entre os 12 meses. O SQL filtra por ano de DT_INTER, portanto o recorte usa a data de entrada, como afirmado."
+  }
+}

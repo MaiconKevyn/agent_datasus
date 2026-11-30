@@ -1,0 +1,83 @@
+{
+  "id": "GT183",
+  "system": "agent_datasus",
+  "category": "temporal",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano_entrada",
+      "uso_uti",
+      "_base"
+    ],
+    "row_count": 18,
+    "rows": [
+      [
+        2008,
+        472825,
+        10847124
+      ],
+      [
+        2009,
+        513958,
+        11114932
+      ],
+      [
+        2010,
+        554192,
+        11348269
+      ],
+      [
+        2011,
+        587204,
+        11267107
+      ],
+      [
+        2012,
+        615975,
+        11103230
+      ],
+      [
+        2013,
+        645117,
+        11179448
+      ],
+      [
+        2014,
+        681680,
+        11353704
+      ],
+      [
+        2015,
+        702906,
+        11325421
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 18 anos, de 2008 a 2025, com as respectivas contagens de internações com uso de UTI, todas iguais aos resultados esperados. O SQL calcula a contagem anual filtrada por MARCA_UTI > 0; a coluna adicional _base não altera os valores solicitados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os anos e as contagens apresentados correspondem exatamente às linhas retornadas pela consulta. O filtro MARCA_UTI > 0 representa uso de UTI conforme o catálogo, e o agrupamento por year(DT_INTER) corresponde ao ano de admissão."
+  }
+}

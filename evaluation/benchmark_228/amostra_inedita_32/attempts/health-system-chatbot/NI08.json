@@ -1,0 +1,80 @@
+{
+  "state": "answered",
+  "answer": "A diferença na mortalidade hospitalar foi de 19,27 pontos percentuais em 2016, 18,49 em 2017, 18,17 em 2018 e 17,51 em 2019 — uma redução ao longo do período. Considera-se mortalidade a proporção de AIHs com MORTE=TRUE em cada grupo, e AIHs com UTI são as que têm MARCA_UTI > 0.",
+  "sql": "SELECT year(DT_SAIDA) AS ano,\n       ROUND(\n         100.0 * COUNT(*) FILTER (WHERE MARCA_UTI > 0 AND MORTE)\n           / NULLIF(COUNT(*) FILTER (WHERE MARCA_UTI > 0), 0)\n         - 100.0 * COUNT(*) FILTER (WHERE MARCA_UTI = 0 AND MORTE)\n           / NULLIF(COUNT(*) FILTER (WHERE MARCA_UTI = 0), 0),\n         2\n       ) AS diferenca_mortalidade_pp\nFROM internacao\nWHERE year(DT_SAIDA) BETWEEN 2016 AND 2019\nGROUP BY ano\nORDER BY ano",
+  "rows": [
+    {
+      "ano": 2016,
+      "diferenca_mortalidade_pp": 19.27
+    },
+    {
+      "ano": 2017,
+      "diferenca_mortalidade_pp": 18.49
+    },
+    {
+      "ano": 2018,
+      "diferenca_mortalidade_pp": 18.17
+    },
+    {
+      "ano": 2019,
+      "diferenca_mortalidade_pp": 17.51
+    }
+  ],
+  "columns": [
+    "ano",
+    "diferenca_mortalidade_pp"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.44030662497971207,
+  "executed": true,
+  "kind": "answered",
+  "latency": 9.24894054105971,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12625,
+        "completion_tokens": 363,
+        "total_tokens": 12988,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 333,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 682,
+        "completion_tokens": 97,
+        "total_tokens": 779,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 9.91551049996633,
+  "system": "health-system-chatbot",
+  "id": "NI08",
+  "question": "Para cada ano de alta de 2016 a 2019, qual foi a diferença em pontos percentuais entre a mortalidade hospitalar das AIHs com UTI e a das AIHs sem UTI? Subtraia a taxa sem UTI da taxa com UTI."
+}

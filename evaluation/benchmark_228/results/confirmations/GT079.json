@@ -1,0 +1,99 @@
+{
+  "id": "GT079",
+  "original": {
+    "id": "GT079",
+    "difficulty": "hard",
+    "question": "Quais são os 10 procedimentos mais comuns nas cidades do RS?",
+    "query": "SELECT p.\"NOME_PROC\" AS procedimento, COUNT(a.\"N_AIH\") AS total_procedimentos FROM internacao_procedimento a JOIN procedimentos p ON a.\"PROC_REA\" = p.\"PROC_REA\" JOIN internacoes i ON a.\"N_AIH\" = i.\"N_AIH\" JOIN hospital h ON i.\"CNES\" = h.\"CNES\" JOIN municipios m ON h.\"MUNIC_MOV\" = m.\"CO_MUNICIPIO_6D\" WHERE m.\"SG_UF\" = 'RS' GROUP BY p.\"NOME_PROC\" ORDER BY total_procedimentos DESC LIMIT 10;",
+    "tables": [
+      "internacao_procedimento",
+      "procedimentos",
+      "internacoes",
+      "hospital",
+      "municipios"
+    ],
+    "notes": "5-table join. GROUP BY only NOME_PROC (top-10 global procedures in RS). Filter by hospital state via MUNIC_MOV. Top: TRATAMENTO DE PNEUMONIAS / PARTO NORMAL",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... a JOIN procedimentos p ON a.\"PROC_REA\" = p.\"PROC_REA\" JOIN internacoes i ON a.\"N_AIH\" = i.\"N_AIH\" JOIN hospital h ON...\n                                                                       ^",
+    "seconds": 0.000696416012942791,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais são os 10 procedimentos mais comuns nas cidades do RS?",
+    "sql": "SELECT p.NOME_PROC AS procedimento, COUNT(DISTINCT ip.N_AIH) AS total\nFROM internacao_procedimento ip JOIN internacao i ON i.N_AIH = ip.N_AIH\nJOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D JOIN procedimentos p ON ip.PROC_REA = p.PROC_REA\nWHERE m.SG_UF = 'RS' GROUP BY 1 ORDER BY total DESC LIMIT 10",
+    "category": "join_dimensao",
+    "prior_reason": "PROC_REA migrado. 'Nas cidades do RS' admite residência ou local do atendimento."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais são os 10 procedimentos mais frequentes nas internações realizadas em estabelecimentos localizados no Rio Grande do Sul?",
+    "sql": "SELECT COALESCE(p.NOME_PROC, pm.NOME_PROC, ip.PROC_REA) AS procedimento, COUNT(*) AS total FROM internacao_procedimento ip JOIN internacao i ON i.N_AIH = ip.N_AIH JOIN hospital h ON h.CNES = i.CNES LEFT JOIN municipios m ON m.CO_MUNICIPIO_6D = h.MUNIC_MOV LEFT JOIN procedimentos p ON p.PROC_REA = ip.PROC_REA LEFT JOIN procedimentos_manuais pm ON pm.PROC_REA = ip.PROC_REA WHERE m.SG_UF = 'RS' GROUP BY 1 ORDER BY total DESC LIMIT 10",
+    "reason": "A consulta candidata filtrava pelo município de residência, alterando a intenção expressa na consulta original, que usa o local do estabelecimento. Também trocava a contagem de linhas de procedimentos por AIHs distintas. A versão corrigida explicita o local da internação, preserva a contagem por linha e contempla códigos presentes apenas em procedimentos_manuais.",
+    "second_review": {
+      "status": "Corrected",
+      "question": "Quais são os 10 procedimentos mais frequentes nas internações (AIHs) realizadas em estabelecimentos localizados no Rio Grande do Sul?",
+      "sql": "SELECT COALESCE(p.NOME_PROC, pm.NOME_PROC, ip.PROC_REA) AS procedimento, COUNT(DISTINCT ip.N_AIH) AS total FROM internacao_procedimento ip JOIN internacao i ON i.N_AIH = ip.N_AIH JOIN hospital h ON h.CNES = i.CNES LEFT JOIN municipios m ON m.CO_MUNICIPIO_6D = h.MUNIC_MOV LEFT JOIN procedimentos p ON p.PROC_REA = ip.PROC_REA LEFT JOIN procedimentos_manuais pm ON pm.PROC_REA = ip.PROC_REA WHERE m.SG_UF = 'RS' GROUP BY 1 ORDER BY total DESC LIMIT 10",
+      "reason": "A redação candidata especifica corretamente que a localização é a do estabelecimento, não a residência do paciente. Porém, COUNT(*) conta linhas de procedimento, e algumas AIHs têm linhas repetidas do mesmo procedimento. Para medir a frequência por internação, cada AIH deve contar no máximo uma vez por procedimento. A consulta também contempla códigos das duas dimensões de procedimentos e mantém o código como rótulo de reserva quando não houver descrição."
+    }
+  },
+  "status": "Unverifiable",
+  "question": "Quais são os 10 procedimentos mais frequentes nas internações realizadas em estabelecimentos localizados no Rio Grande do Sul?",
+  "sql": "SELECT COALESCE(p.NOME_PROC, pm.NOME_PROC, ip.PROC_REA) AS procedimento, COUNT(*) AS total FROM internacao_procedimento ip JOIN internacao i ON i.N_AIH = ip.N_AIH JOIN hospital h ON h.CNES = i.CNES LEFT JOIN municipios m ON m.CO_MUNICIPIO_6D = h.MUNIC_MOV LEFT JOIN procedimentos p ON p.PROC_REA = ip.PROC_REA LEFT JOIN procedimentos_manuais pm ON pm.PROC_REA = ip.PROC_REA WHERE m.SG_UF = 'RS' GROUP BY 1 ORDER BY total DESC LIMIT 10",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "procedimento",
+      "total"
+    ],
+    "rows": [
+      [
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        844813
+      ],
+      [
+        "PARTO NORMAL",
+        777584
+      ],
+      [
+        "PARTO CESARIANO",
+        627723
+      ],
+      [
+        "TRATAMENTO DAS DOENCAS CRONICAS DAS VIAS AEREAS INFERIORES",
+        392556
+      ],
+      [
+        "TRATAMENTO DE OUTRAS DOENCAS BACTERIANAS",
+        383595
+      ],
+      [
+        "TRATAMENTO DE INSUFICIENCIA CARDIACA",
+        311581
+      ],
+      [
+        "TRATAMENTO DE ACIDENTE VASCULAR CEREBRAL - AVC (ISQUEMICO OU HEMORRAGICO AGUDO)",
+        286713
+      ],
+      [
+        "TRATAMENTO CLINICO DE PACIENTE ONCOLOGICO",
+        227160
+      ],
+      [
+        "TRATAMENTO DE INTERCORRENCIAS CLINICAS NA GRAVIDEZ",
+        198583
+      ],
+      [
+        "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+        183133
+      ]
+    ],
+    "truncated": false,
+    "seconds": 43.62825262499973
+  },
+  "difficulty": "hard",
+  "category": "join_dimensao"
+}

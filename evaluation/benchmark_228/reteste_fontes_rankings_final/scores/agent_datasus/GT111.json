@@ -1,0 +1,49 @@
+{
+  "id": "GT111",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "hospitais",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1052,
+        3061041
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1052,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 1.052 hospitais, igual ao resultado esperado e ao valor calculado pela consulta executada. A consulta conta hospitais distintos sem registro de óbito; a coluna auxiliar _base não altera o valor solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A execução retorna 1.052 hospitais distintos com CNES não nulo que não aparece em nenhuma internação com MORTE verdadeira. A resposta coincide com esse resultado."
+  }
+}

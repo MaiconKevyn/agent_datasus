@@ -1,0 +1,54 @@
+{
+  "id": "GT104",
+  "original": {
+    "id": "GT104",
+    "difficulty": "easy",
+    "question": "Quantas internações tiveram cobrança de serviço hospitalar?",
+    "query": "SELECT COUNT(*) AS total_com_sh FROM internacoes WHERE \"VAL_SH\" > 0;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Simple filter on VAL_SH (hospital services value). Result: ~18,381,977 admissions (~99.7% of total).",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT COUNT(*) AS total_com_sh FROM internacoes WHERE \"VAL_SH\" > 0;\n                                             ^",
+    "seconds": 0.0005927080055698752,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantas internações tiveram cobrança de serviço hospitalar?",
+    "sql": "SELECT COUNT(*) AS total_com_sh FROM internacao WHERE \"VAL_SH\" > 0",
+    "category": "filtro",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Quantas internações tiveram cobrança de serviço hospitalar?",
+    "reason": "VAL_SH representa o valor dos serviços hospitalares; filtrar por VAL_SH > 0 identifica internações com valor cobrado. A tabela internacao tem uma linha por AIH, então COUNT(*) conta internações sem multiplicação por junções. A nota original sobre o resultado é incompatível com a execução e não altera a semântica da consulta."
+  },
+  "status": "Corrected",
+  "question": "Quantas internações tiveram cobrança de serviço hospitalar?",
+  "sql": "SELECT COUNT(*) AS total_com_sh FROM internacao WHERE \"VAL_SH\" > 0",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "total_com_sh"
+    ],
+    "rows": [
+      [
+        211440122
+      ]
+    ],
+    "truncated": false,
+    "seconds": 2.646264458016958
+  },
+  "difficulty": "easy",
+  "category": "filtro",
+  "confirmation": {
+    "ok": true,
+    "reason": "A unidade de análise é a internação/AIH, com uma linha única por N_AIH; portanto, COUNT(*) conta internações sem duplicação. VAL_SH é o valor dos serviços hospitalares, e filtrar VAL_SH > 0 corresponde a contar internações com valor de serviço hospitalar lançado. O SQL usa tabela e coluna válidas e não acrescenta filtros ou perdas de cobertura."
+  }
+}

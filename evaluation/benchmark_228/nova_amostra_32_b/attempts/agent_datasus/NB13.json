@@ -1,0 +1,77 @@
+{
+  "state": "respondido",
+  "answer": "Valor de serviços hospitalares por AIH (R$; VAL_SH): 225.424,66 — Internações (AIHs): 1.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (saida): 2008–2025.",
+    "Mês de saída (AAAA-MM) = 2018-06",
+    "Ranking solicitado: 1 grupos por Valor de serviços hospitalares por AIH (R$; VAL_SH)."
+  ],
+  "sql": "SELECT i.VAL_SH AS valor_servico_hospitalar, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE (i.DT_SAIDA BETWEEN ? AND ?)\nGROUP BY 1\nORDER BY valor_servico_hospitalar DESC NULLS LAST\nLIMIT 1",
+  "params": [
+    "2018-06-01",
+    "2018-06-30"
+  ],
+  "rows": [
+    [
+      225424.65999999997,
+      1
+    ]
+  ],
+  "columns": [
+    "valor_servico_hospitalar",
+    "aihs"
+  ],
+  "sql_seconds": 0.13101,
+  "executed": true,
+  "kind": "answered",
+  "latency": 7.653632416971959,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8563,
+        "input_tokens_details": {
+          "cache_write_tokens": 97,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 97
+          },
+          "cached_tokens": 8463
+        },
+        "output_tokens": 214,
+        "output_tokens_details": {
+          "reasoning_tokens": 81
+        },
+        "total_tokens": 8777
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 10236,
+        "input_tokens_details": {
+          "cache_write_tokens": 1770,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 1770
+          },
+          "cached_tokens": 8463
+        },
+        "output_tokens": 489,
+        "output_tokens_details": {
+          "reasoning_tokens": 358
+        },
+        "total_tokens": 10725
+      }
+    }
+  ],
+  "wall_seconds": 8.882386457989924,
+  "system": "agent_datasus",
+  "id": "NB13",
+  "question": "Qual o maior valor nominal registrado só para serviços hospitalares em uma AIH com alta em junho de 2018?"
+}

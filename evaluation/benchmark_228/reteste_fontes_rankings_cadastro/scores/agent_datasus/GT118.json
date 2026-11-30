@@ -1,0 +1,92 @@
+{
+  "id": "GT118",
+  "system": "agent_datasus",
+  "category": "agregacao_simples",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "hospital",
+      "cnes",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "HRPL",
+        "0010529",
+        197493,
+        197493
+      ],
+      [
+        "PS E MATERNIDADE NAIR FONSECA LEITAO ARANTES",
+        "2082209",
+        171611,
+        171611
+      ],
+      [
+        "HOSPITAL SANTA LUCIA",
+        "2338114",
+        140128,
+        140128
+      ],
+      [
+        "HOSPITAL DE CARUARU JESUS NAZARENO",
+        "2351994",
+        128663,
+        128663
+      ],
+      [
+        "HOSPITAL MUNICIPAL SANTA INES",
+        "2772299",
+        125309,
+        125309
+      ],
+      [
+        "HOSPITAL NOSSA SENHORA DA GUIA",
+        "6303153",
+        122035,
+        122035
+      ],
+      [
+        "CASA DE SAUDE SANTO ANTONIO",
+        "2006340",
+        117395,
+        117395
+      ],
+      [
+        "HOSPITAL E CASA DE SAUDE DE RUSSAS",
+        "2328003",
+        115356,
+        115356
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os dez hospitais e seus volumes de internações, correspondendo aos resultados esperados: os CNES e valores listados coincidem integralmente, em ordem decrescente. O SQL calcula a contagem por estabelecimento, aplica o filtro de ausência de uso de UTI e exige pelo menos 1001 internações; a junção apenas acrescenta os nomes dos hospitais.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez nomes, códigos CNES e totais de AIHs apresentados coincidem com as linhas retornadas pela execução. O SQL seleciona estabelecimentos sem nenhuma AIH com MARCA_UTI > 0 e exige ao menos 1001 AIHs; os metadados confirmam que MARCA_UTI > 0 indica uso de UTI. A afirmação de que são os dez maiores também corresponde à ordenação decrescente e ao limite de dez."
+  }
+}

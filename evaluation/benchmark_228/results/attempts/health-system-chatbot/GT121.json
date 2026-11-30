@@ -1,0 +1,92 @@
+{
+  "state": "answered",
+  "answer": "Três municípios do RS aparecem simultaneamente entre os 20 primeiros nas duas classificações: Bagé, com 136.302 internações e taxa de óbitos de 7,22% (20º em volume e 7º em taxa); São Leopoldo, com 208.175 e 6,88% (14º e 12º); e Rio Grande, com 241.710 e 6,55% (12º e 20º). Não há municípios do MA entre os resultados apresentados.\n\nA taxa corresponde ao percentual de internações com óbito entre residentes de cada município; municípios sem correspondência na base municipal não foram incluídos.",
+  "sql": "WITH municipios_agregados AS (\n    SELECT\n        i.MUNIC_RES AS codigo_municipio,\n        m.NO_MUNICIPIO AS municipio,\n        m.SG_UF AS uf,\n        COUNT(*) AS internacoes,\n        100.0 * AVG(i.MORTE::INT) AS taxa_obito_pct\n    FROM internacao i\n    JOIN municipios m\n      ON i.MUNIC_RES = m.CO_MUNICIPIO_6D\n    WHERE m.SG_UF IN ('MA', 'RS')\n    GROUP BY i.MUNIC_RES, m.NO_MUNICIPIO, m.SG_UF\n    HAVING COUNT(*) > 500\n), classificacoes AS (\n    SELECT\n        *,\n        ROW_NUMBER() OVER (\n            ORDER BY internacoes DESC, municipio, uf\n        ) AS posicao_volume,\n        ROW_NUMBER() OVER (\n            ORDER BY taxa_obito_pct DESC, municipio, uf\n        ) AS posicao_taxa_obito\n    FROM municipios_agregados\n)\nSELECT\n    municipio,\n    uf,\n    internacoes,\n    ROUND(taxa_obito_pct, 2) AS taxa_obito_pct,\n    posicao_volume,\n    posicao_taxa_obito\nFROM classificacoes\nWHERE posicao_volume <= 20\n  AND posicao_taxa_obito <= 20\nORDER BY posicao_volume, municipio, uf",
+  "rows": [
+    {
+      "municipio": "Rio Grande",
+      "uf": "RS",
+      "internacoes": 241710,
+      "taxa_obito_pct": 6.55,
+      "posicao_volume": 12,
+      "posicao_taxa_obito": 20
+    },
+    {
+      "municipio": "São Leopoldo",
+      "uf": "RS",
+      "internacoes": 208175,
+      "taxa_obito_pct": 6.88,
+      "posicao_volume": 14,
+      "posicao_taxa_obito": 12
+    },
+    {
+      "municipio": "Bagé",
+      "uf": "RS",
+      "internacoes": 136302,
+      "taxa_obito_pct": 7.22,
+      "posicao_volume": 20,
+      "posicao_taxa_obito": 7
+    }
+  ],
+  "columns": [
+    "municipio",
+    "uf",
+    "internacoes",
+    "taxa_obito_pct",
+    "posicao_volume",
+    "posicao_taxa_obito"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.42266612499952316,
+  "executed": true,
+  "kind": "answered",
+  "latency": 7.881115125026554,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12726,
+        "completion_tokens": 659,
+        "total_tokens": 13385,
+        "prompt_tokens_details": {
+          "cached_tokens": 12723,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 164,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 887,
+        "completion_tokens": 139,
+        "total_tokens": 1026,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 8.568532040982973,
+  "system": "health-system-chatbot",
+  "id": "GT121",
+  "question": "Considerando as internações SUS por município de residência, quais municípios dos estados do MA e RS, cada um com mais de 500 internações, aparecem simultaneamente entre os 20 primeiros no volume de internações e na taxa de óbitos durante a internação? Faça as classificações em conjunto para os dois estados; em caso de empate, desempate pelo nome do município e, depois, pela sigla da UF."
+}

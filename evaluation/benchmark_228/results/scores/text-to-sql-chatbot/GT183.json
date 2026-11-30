@@ -1,0 +1,74 @@
+{
+  "id": "GT183",
+  "system": "text-to-sql-chatbot",
+  "category": "temporal",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano_admissao",
+      "internacoes_com_uti"
+    ],
+    "row_count": 18,
+    "rows": [
+      [
+        2008,
+        472825
+      ],
+      [
+        2009,
+        513958
+      ],
+      [
+        2010,
+        554192
+      ],
+      [
+        2011,
+        587204
+      ],
+      [
+        2012,
+        615975
+      ],
+      [
+        2013,
+        645117
+      ],
+      [
+        2014,
+        681680
+      ],
+      [
+        2015,
+        702906
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta descreve corretamente os valores de 2008 (472.825), 2021 (1.183.405), 2022 (1.080.112) e 2024 (1.262.640), além da tendência entre eles, mas não apresenta a evolução anual completa. Afirma que os dados de 2025 estão incompletos sem suporte nos dados disponíveis; o resultado mostra 1.211.282 internações, mas não informa a completude do ano. O SQL calcula corretamente a contagem anual com MARCA_UTI > 0, e seus resultados correspondem aos esperados.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": false,
+    "reason": "Os valores citados para 2008, 2021, 2024 e 2025, a definição de uso de UTI (MARCA_UTI > 0) e a descrição das variações anuais correspondem ao resultado da consulta. Porém, dizer que os dados de 2025 estão incompletos não é sustentado: a incompletude documentada no catálogo refere-se às altas de 2025, enquanto a consulta agrupa pelo ano de admissão (DT_INTER). O catálogo informa que o fim de 2025 é incompleto para a base em geral, mas não fornece evidência de que esse total específico por ano de admissão esteja incompleto. Essa ressalva é uma afirmação factual sem suporte."
+  }
+}

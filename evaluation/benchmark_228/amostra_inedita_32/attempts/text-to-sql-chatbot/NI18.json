@@ -1,0 +1,67 @@
+{
+  "state": "answered",
+  "answer": "A permanência média foi de **3,60 dias** nas internações iniciadas em 2015 com diagnóstico principal da categoria K35 e suas subcategorias.",
+  "sql": "SELECT ROUND(AVG(DIAS_PERM), 2) AS permanencia_media_dias\nFROM internacao\nWHERE year(DT_INTER) = 2015\n  AND DIAG_PRINC LIKE 'K35%'",
+  "rows": [
+    [
+      3.6
+    ]
+  ],
+  "columns": [
+    "permanencia_media_dias"
+  ],
+  "sql_seconds": 0.7466465419856831,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 6.195233459002338,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12707,
+        "completion_tokens": 273,
+        "total_tokens": 12980,
+        "prompt_tokens_details": {
+          "cached_tokens": 12704,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 79,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 451,
+        "completion_tokens": 37,
+        "total_tokens": 488,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 7.092325792065822,
+  "system": "text-to-sql-chatbot",
+  "id": "NI18",
+  "question": "Qual foi a permanência média em dias das internações iniciadas em 2015 com diagnóstico principal na categoria K35, incluindo suas subcategorias?"
+}

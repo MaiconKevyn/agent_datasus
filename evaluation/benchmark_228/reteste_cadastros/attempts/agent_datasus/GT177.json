@@ -1,0 +1,55 @@
+{
+  "state": "respondido",
+  "answer": "Sexo: Feminino — Valor médio por AIH (R$): 1.336,04.\nSexo: Masculino — Valor médio por AIH (R$): 1.974,74.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025."
+  ],
+  "sql": "SELECT sx.DESCRICAO AS sexo, avg(i.VAL_TOT) AS valor_medio, count(*) AS _base, count(i.VAL_TOT) AS _validos_valor_medio\nFROM internacao i\nLEFT JOIN sexo sx ON sx.SEXO = i.SEXO\nGROUP BY 1\nORDER BY sexo ASC NULLS LAST\nLIMIT 51",
+  "params": [],
+  "rows": [
+    [
+      "Feminino",
+      1336.0413861586226
+    ],
+    [
+      "Masculino",
+      1974.7408307169692
+    ]
+  ],
+  "columns": [
+    "sexo",
+    "valor_medio"
+  ],
+  "sql_seconds": 1.2333399999999999,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.042816583008971,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 3183,
+        "input_tokens_details": {
+          "cache_write_tokens": 25,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 25
+          },
+          "cached_tokens": 3155
+        },
+        "output_tokens": 62,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 3245
+      }
+    }
+  ],
+  "wall_seconds": 4.40128274995368,
+  "system": "agent_datasus",
+  "id": "GT177",
+  "question": "Qual o custo medio de internacao por sexo?"
+}

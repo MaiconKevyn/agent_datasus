@@ -1,0 +1,92 @@
+{
+  "id": "GT078",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "faixa_idade",
+      "cid_principal",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 30,
+    "rows": [
+      [
+        "0–17",
+        "J189",
+        1722176,
+        1722176
+      ],
+      [
+        "0–17",
+        "O800",
+        1621109,
+        1621109
+      ],
+      [
+        "0–17",
+        "A09",
+        1439779,
+        1439779
+      ],
+      [
+        "0–17",
+        "J459",
+        1107577,
+        1107577
+      ],
+      [
+        "0–17",
+        "P599",
+        926702,
+        926702
+      ],
+      [
+        "0–17",
+        "J180",
+        846119,
+        846119
+      ],
+      [
+        "0–17",
+        "P073",
+        677182,
+        677182
+      ],
+      [
+        "0–17",
+        "N47",
+        672701,
+        672701
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": null,
+  "hallucination": null,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 10 motivos para cada uma das três faixas etárias, com descrições e contagens que correspondem aos resultados esperados. As faixas 0–17, 18–64 e 65+ equivalem às solicitadas. O SQL agrupa por faixa etária e CID principal e conta as internações; embora retorne códigos em vez de descrições, os códigos exibidos na resposta correspondem aos motivos apresentados e aos valores esperados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": null,
+    "hallucination": null,
+    "material_contradiction": false,
+    "reason": "As faixas, os códigos CID e as contagens coincidem com o resultado da consulta, que retorna os 10 códigos mais frequentes em cada faixa etária. Porém, as descrições por extenso dos diagnósticos não aparecem no resultado nem nos metadados fornecidos; não é possível confirmar sua fidelidade com os dados disponíveis."
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "GT075",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf_res",
+      "obitos",
+      "_base",
+      "_validos_obitos"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "MA",
+        190961,
+        7794187,
+        7794187
+      ],
+      [
+        "RS",
+        700133,
+        13478037,
+        13478037
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa os dois estados e seus totais: MA, 190.961, e RS, 700.133. Os valores correspondem aos resultados esperados para o período de altas de 2008 a 2025. O SQL calcula os óbitos por UF de residência nesse período; as colunas auxiliares não alteram os valores solicitados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores informados correspondem às linhas da execução: MA, 190.961, e RS, 700.133. O filtro usa UF de residência e altas entre 2008 e 2025, conforme o pedido. A unidade AIH também é consistente com a base."
+  }
+}

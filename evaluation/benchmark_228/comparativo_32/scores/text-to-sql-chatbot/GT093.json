@@ -1,0 +1,53 @@
+{
+  "id": "GT093",
+  "system": "text-to-sql-chatbot",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf",
+      "ano",
+      "obitos"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "MA",
+        2021,
+        17671
+      ],
+      [
+        "RS",
+        2021,
+        56692
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "data",
+  "reason": "A resposta identifica corretamente 2021 como o ano de maior número de óbitos nos dois estados, mas os totais apresentados (17.671 no MA e 56.692 no RS) não correspondem aos resultados esperados: 17.704 e 56.408, respectivamente. Além disso, a consulta usa o ano da data de saída (DT_SAIDA), não o ano da data de internação (DT_INTER) solicitado. Portanto, o SQL não calcula exatamente o pedido.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os anos e as contagens informados correspondem às duas linhas retornadas pela execução: MA, 2021, 17.671; RS, 2021, 56.692. A consulta agrupa os óbitos por ano de DT_SAIDA e UF de residência. A observação de que DT_SAIDA é usada como aproximação do ano de internação descreve corretamente o critério aplicado, embora a consulta não use DT_INTER."
+  }
+}

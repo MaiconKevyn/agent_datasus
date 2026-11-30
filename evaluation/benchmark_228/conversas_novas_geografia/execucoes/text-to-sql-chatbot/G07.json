@@ -1,0 +1,103 @@
+[
+  {
+    "state": "answered",
+    "answer": "Óbitos durante a internação entre residentes do Espírito Santo, 2º trimestre de 2022: 2.427.",
+    "history_used": 0,
+    "history_turns": [],
+    "sql": "SELECT COUNT(*) FILTER (WHERE i.MORTE) AS obitos_na_internacao\nFROM internacao i\nJOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D\nWHERE m.SG_UF = 'ES'\n  AND year(i.DT_SAIDA) = 2022\n  AND month(i.DT_SAIDA) BETWEEN 4 AND 6;",
+    "result": {
+      "columns": [
+        "obitos_na_internacao"
+      ],
+      "rows": [
+        [
+          2427
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.177,
+      "truncated": false
+    },
+    "question": "Das internações de residentes do Espírito Santo com saída no segundo trimestre de 2022, quantas terminaram em óbito na internação?",
+    "seconds": 3.974821125040762
+  },
+  {
+    "state": "answered",
+    "answer": "Internações de residentes do Espírito Santo sem óbito, 2º trimestre de 2022: 64.589.",
+    "history_used": 1,
+    "history_turns": [
+      "Das internações de residentes do Espírito Santo com saída no segundo trimestre de 2022, quantas terminaram em óbito na internação?"
+    ],
+    "sql": "SELECT COUNT(*) AS internacoes_sem_obito\nFROM internacao i\nJOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D\nWHERE m.SG_UF = 'ES'\n  AND year(i.DT_SAIDA) = 2022\n  AND month(i.DT_SAIDA) BETWEEN 4 AND 6\n  AND i.MORTE = FALSE;",
+    "continuity": {
+      "kind": "acompanhamento",
+      "kept": [
+        "residência no Espírito Santo: municipios via internacao.MUNIC_RES",
+        "período de saída no segundo trimestre de 2022: year(DT_SAIDA) = 2022 e month(DT_SAIDA) entre 4 e 6"
+      ],
+      "dropped": [
+        "filtro de óbito: MORTE = TRUE; substituído pelo filtro de ausência de óbito, MORTE = FALSE"
+      ]
+    },
+    "result": {
+      "columns": [
+        "internacoes_sem_obito"
+      ],
+      "rows": [
+        [
+          64589
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.128,
+      "truncated": false
+    },
+    "question": "E no mesmo recorte de lugar e período, quantas terminaram sem óbito?",
+    "seconds": 4.116004999959841
+  },
+  {
+    "state": "refused",
+    "answer": "A base não possui registros de pressão arterial sistólica medida em casa uma semana após a alta.",
+    "history_used": 2,
+    "history_turns": [
+      "Das internações de residentes do Espírito Santo com saída no segundo trimestre de 2022, quantas terminaram em óbito na internação?",
+      "E no mesmo recorte de lugar e período, quantas terminaram sem óbito?"
+    ],
+    "question": "Qual foi a mediana da pressão arterial sistólica medida em casa uma semana depois dessas altas?",
+    "seconds": 4.047338541946374
+  },
+  {
+    "state": "answered",
+    "answer": "AIHs sem óbito de pessoas com 65 anos ou mais, residentes no Espírito Santo, com alta no 2º trimestre de 2022: 14.119.",
+    "history_used": 2,
+    "history_turns": [
+      "Das internações de residentes do Espírito Santo com saída no segundo trimestre de 2022, quantas terminaram em óbito na internação?",
+      "E no mesmo recorte de lugar e período, quantas terminaram sem óbito?"
+    ],
+    "sql": "SELECT COUNT(*) AS internacoes_sem_obito_65_mais\nFROM internacao i\nJOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D\nWHERE m.SG_UF = 'ES'\n  AND year(i.DT_SAIDA) = 2022\n  AND month(i.DT_SAIDA) BETWEEN 4 AND 6\n  AND i.MORTE = FALSE\n  AND i.IDADE >= 65;",
+    "continuity": {
+      "kind": "acompanhamento",
+      "kept": [
+        "geografia de residência: internacao.MUNIC_RES, UF = 'ES'",
+        "período de alta: segundo trimestre de 2022, por DT_SAIDA",
+        "grupo sem óbito: i.MORTE = FALSE"
+      ],
+      "dropped": []
+    },
+    "result": {
+      "columns": [
+        "internacoes_sem_obito_65_mais"
+      ],
+      "rows": [
+        [
+          14119
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.136,
+      "truncated": false
+    },
+    "question": "Volte ao grupo que saiu com vida: quantas dessas AIHs eram de pessoas com 65 anos ou mais?",
+    "seconds": 4.782311458024196
+  }
+]

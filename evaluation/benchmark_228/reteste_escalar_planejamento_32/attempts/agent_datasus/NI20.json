@@ -1,0 +1,70 @@
+{
+  "state": "respondido",
+  "answer": "CID principal (código): I638 (Outros infartos cerebrais) — Internações (AIHs): 13.817.\nCID principal (código): I639 (Infarto cerebral não especificado) — Internações (AIHs): 2.208.\nCID principal (código): I635 (Infarto cerebral devido a oclusão ou estenose não especificadas de artérias cerebrais) — Internações (AIHs): 2.044.\nCID principal (código): I630 (Infarto cerebral devido a trombose de artérias pré-cerebrais) — Internações (AIHs): 1.186.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (saida): 2008–2025.",
+    "Ano de saída = 2020",
+    "Categoria do CID principal (uma letra e dois dígitos) = I63",
+    "Ranking solicitado: 4 grupos por Internações (AIHs).",
+    "Descrições dos diagnósticos: DATASUS CID-10 V2008."
+  ],
+  "sql": "SELECT i.DIAG_PRINC AS cid_principal, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE year(i.DT_SAIDA) = ? AND upper(left(i.DIAG_PRINC, 3)) = ?\nGROUP BY 1\nORDER BY aihs DESC NULLS LAST, cid_principal ASC NULLS LAST\nLIMIT 4",
+  "params": [
+    2020,
+    "I63"
+  ],
+  "rows": [
+    [
+      "I638",
+      13817
+    ],
+    [
+      "I639",
+      2208
+    ],
+    [
+      "I635",
+      2044
+    ],
+    [
+      "I630",
+      1186
+    ]
+  ],
+  "columns": [
+    "cid_principal",
+    "aihs"
+  ],
+  "sql_seconds": 0.38277999999999995,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.854883832973428,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8239,
+        "input_tokens_details": {
+          "cache_write_tokens": 59,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 59
+          },
+          "cached_tokens": 8177
+        },
+        "output_tokens": 245,
+        "output_tokens_details": {
+          "reasoning_tokens": 102
+        },
+        "total_tokens": 8484
+      }
+    }
+  ],
+  "wall_seconds": 5.029717291006818,
+  "system": "agent_datasus",
+  "id": "NI20",
+  "question": "Entre as internações com alta em 2020 e diagnóstico principal da categoria I63, quais foram os quatro códigos completos de diagnóstico principal mais frequentes? Informe código e quantidade, usando ordem de código para desempatar."
+}

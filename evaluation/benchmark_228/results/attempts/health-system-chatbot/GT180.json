@@ -1,0 +1,112 @@
+{
+  "state": "answered",
+  "answer": "Em 2023, houve **13.270.522 internações**. O maior total foi em **maio (1.185.252)** e o menor em **fevereiro (978.941)**. O agrupamento considera o mês da data de entrada, conforme solicitado.",
+  "sql": "SELECT month(DT_INTER) AS mes,\n       COUNT(*) AS internacoes\nFROM internacao\nWHERE year(DT_INTER) = 2023\nGROUP BY month(DT_INTER)\nORDER BY mes",
+  "rows": [
+    {
+      "mes": 1,
+      "internacoes": 1059726
+    },
+    {
+      "mes": 2,
+      "internacoes": 978941
+    },
+    {
+      "mes": 3,
+      "internacoes": 1172498
+    },
+    {
+      "mes": 4,
+      "internacoes": 1082939
+    },
+    {
+      "mes": 5,
+      "internacoes": 1185252
+    },
+    {
+      "mes": 6,
+      "internacoes": 1117054
+    },
+    {
+      "mes": 7,
+      "internacoes": 1120308
+    },
+    {
+      "mes": 8,
+      "internacoes": 1167290
+    },
+    {
+      "mes": 9,
+      "internacoes": 1089849
+    },
+    {
+      "mes": 10,
+      "internacoes": 1125844
+    },
+    {
+      "mes": 11,
+      "internacoes": 1089637
+    },
+    {
+      "mes": 12,
+      "internacoes": 1042184
+    }
+  ],
+  "columns": [
+    "mes",
+    "internacoes"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.14565312495687976,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.8008368340088055,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12402,
+        "completion_tokens": 261,
+        "total_tokens": 12663,
+        "prompt_tokens_details": {
+          "cached_tokens": 12399,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 53,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 546,
+        "completion_tokens": 61,
+        "total_tokens": 607,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 5.493379916995764,
+  "system": "health-system-chatbot",
+  "id": "GT180",
+  "question": "Qual o total de internações por mês em 2023? Considere a data de internação (entrada)."
+}

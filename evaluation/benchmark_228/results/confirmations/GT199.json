@@ -1,0 +1,97 @@
+{
+  "id": "GT199",
+  "original": {
+    "id": "GT199",
+    "difficulty": "medium",
+    "question": "Quais procedimentos foram mais realizados em internacoes com UTI?",
+    "query": "SELECT p.\"NOME_PROC\" AS procedimento, COUNT(*) AS total_procedimentos FROM internacao_procedimento ip JOIN internacoes i ON ip.\"N_AIH\" = i.\"N_AIH\" JOIN procedimentos p ON ip.\"PROC_REA\" = p.\"PROC_REA\" WHERE i.\"MARCA_UTI\" <> 0 GROUP BY p.\"NOME_PROC\" ORDER BY total_procedimentos DESC LIMIT 10;",
+    "tables": [
+      "internacao_procedimento",
+      "internacoes",
+      "procedimentos"
+    ],
+    "notes": "Tema: procedimentos. Metrica: top_n. Denominador/escopo: procedimentos em internacoes UTI. Junta procedimentos a internacoes e filtra MARCA_UTI diferente de zero.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...*) AS total_procedimentos FROM internacao_procedimento ip JOIN internacoes i ON ip.\"N_AIH\" = i.\"N_AIH\" JOIN procedimentos...\n                                                                          ^",
+    "seconds": 0.0006763749988749623,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais procedimentos foram mais realizados em internacoes com UTI? Liste os 10 primeiros.",
+    "sql": "SELECT p.NOME_PROC AS procedimento, COUNT(DISTINCT ip.N_AIH) AS total\nFROM internacao_procedimento ip JOIN internacao i ON i.N_AIH = ip.N_AIH\nJOIN procedimentos p ON ip.PROC_REA = p.PROC_REA\nWHERE i.MARCA_UTI > 0 GROUP BY 1 ORDER BY total DESC LIMIT 10",
+    "category": "join_dimensao",
+    "prior_reason": "PROC_REA migrado."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais procedimentos tiveram mais registros em internações com UTI? Liste os 10 primeiros.",
+    "sql": "SELECT COALESCE(p.NOME_PROC, pm.NOME_PROC) AS procedimento, COUNT(*) AS total FROM internacao_procedimento ip JOIN internacao i ON i.N_AIH = ip.N_AIH LEFT JOIN procedimentos p ON p.PROC_REA = ip.PROC_REA LEFT JOIN procedimentos_manuais pm ON pm.PROC_REA = ip.PROC_REA WHERE i.MARCA_UTI > 0 GROUP BY 1 ORDER BY total DESC LIMIT 10",
+    "reason": "A candidata conta AIHs distintas, alterando a métrica da consulta original, que conta registros de procedimentos. O texto foi ajustado para explicitar essa métrica: linhas extras podem repetir o mesmo procedimento em internações longas. Também foi incluída a dimensão complementar, pois há códigos de procedimento que não constam em procedimentos; usar apenas essa tabela os excluiria. A junção com internacao usa a tabela e a chave canônicas.",
+    "second_review": {
+      "status": "Corrected",
+      "question": "Quais procedimentos foram mais realizados em internações com UTI? Liste os 10 primeiros.",
+      "sql": "SELECT COALESCE(p.NOME_PROC, pm.NOME_PROC) AS procedimento, COUNT(*) AS total FROM internacao_procedimento ip JOIN internacao i ON i.N_AIH = ip.N_AIH LEFT JOIN procedimentos p ON p.PROC_REA = ip.PROC_REA LEFT JOIN procedimentos_manuais pm ON pm.PROC_REA = ip.PROC_REA WHERE i.MARCA_UTI > 0 GROUP BY procedimento ORDER BY total DESC LIMIT 10;",
+      "reason": "O SQL candidato usa a tabela correta e filtra internações que utilizaram UTI. Corrigi a pergunta para preservar a intenção original de identificar procedimentos mais realizados, em vez de apenas registros. As dimensões de procedimentos precisam ser ligadas com LEFT JOIN para não excluir códigos existentes somente em procedimentos_manuais; COUNT(*) conta linhas de procedimento, não internações distintas. Uma mesma AIH pode repetir a linha do procedimento, conforme o catálogo."
+    }
+  },
+  "status": "Unverifiable",
+  "question": "Quais procedimentos tiveram mais registros em internações com UTI? Liste os 10 primeiros.",
+  "sql": "SELECT COALESCE(p.NOME_PROC, pm.NOME_PROC) AS procedimento, COUNT(*) AS total FROM internacao_procedimento ip JOIN internacao i ON i.N_AIH = ip.N_AIH LEFT JOIN procedimentos p ON p.PROC_REA = ip.PROC_REA LEFT JOIN procedimentos_manuais pm ON pm.PROC_REA = ip.PROC_REA WHERE i.MARCA_UTI > 0 GROUP BY 1 ORDER BY total DESC LIMIT 10",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "procedimento",
+      "total"
+    ],
+    "rows": [
+      [
+        "TRATAMENTO DE OUTRAS DOENCAS BACTERIANAS",
+        1161902
+      ],
+      [
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        698731
+      ],
+      [
+        "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+        652511
+      ],
+      [
+        "TRATAMENTO DE TRANSTORNOS RESPIRATORIOS E CARDIOVASCULARES ESPECIFICOS DO PERIODO NEONATAL",
+        571666
+      ],
+      [
+        "TRATAMENTO DE INFECCAO PELO CORONAVIRUS ? COVID 19",
+        514494
+      ],
+      [
+        "TRATAMENTO DE INSUFICIENCIA CARDIACA",
+        501838
+      ],
+      [
+        "TRATAMENTO DE ACIDENTE VASCULAR CEREBRAL - AVC (ISQUEMICO OU HEMORRAGICO AGUDO)",
+        457538
+      ],
+      [
+        "TRATAMENTO DE TRANSTORNOS RELACIONADOS C/ A DURACAO DA GESTACAO E C/ O CRESCIMENTO FETAL",
+        449611
+      ],
+      [
+        "TRATAMENTO DE INFARTO AGUDO DO MIOCARDIO",
+        417649
+      ],
+      [
+        "TRATAMENTO DE OUTRAS DOENCAS DO APARELHO RESPIRATORIO",
+        319396
+      ]
+    ],
+    "truncated": false,
+    "seconds": 3.6940347499912605
+  },
+  "difficulty": "medium",
+  "category": "join_dimensao"
+}

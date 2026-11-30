@@ -1,0 +1,57 @@
+{
+  "id": "GT137",
+  "original": {
+    "id": "GT137",
+    "difficulty": "easy",
+    "question": "Quantas internacoes de alta complexidade foram registradas?",
+    "query": "SELECT COUNT(*) AS total_alta_complexidade FROM internacoes WHERE \"COMPLEX\" = '03';",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Tema: carga assistencial. Metrica: count. Denominador/escopo: internacoes com COMPLEX=03. Conta internacoes de alta complexidade conforme codigo COMPLEX='03'.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT COUNT(*) AS total_alta_complexidade FROM internacoes WHERE \"COMPLEX\" = '03';\n                                                        ^",
+    "seconds": 0.0005923340213485062,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantas internacoes de alta complexidade foram registradas?",
+    "sql": "SELECT COUNT(*) AS total_alta_complexidade FROM internacao WHERE \"COMPLEX\" = '03'",
+    "category": "filtro",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quantas internações de alta complexidade foram registradas?",
+    "sql": "SELECT COUNT(*) AS total_alta_complexidade FROM internacao WHERE COMPLEX = 3",
+    "reason": "O construto e a contagem por internação estão corretos. No SIHRD9, COMPLEX é numérico e o código 3 representa alta complexidade; a comparação candidata com o texto '03' não corresponde ao tipo/domínio documentado.",
+    "second_review": {
+      "status": "Corrected",
+      "question": "Quantas internações de alta complexidade foram registradas?",
+      "sql": "SELECT COUNT(*) AS total_alta_complexidade FROM internacao WHERE COMPLEX = 3",
+      "reason": "O catálogo confirma que COMPLEX é numérico: 3 representa alta complexidade. A consulta candidata filtra esse código corretamente e a tabela tem uma linha por AIH; o SQL original usava tabela e código incompatíveis com o esquema vigente. A redação preserva a intenção."
+    }
+  },
+  "status": "Corrected",
+  "question": "Quantas internações de alta complexidade foram registradas?",
+  "sql": "SELECT COUNT(*) AS total_alta_complexidade FROM internacao WHERE COMPLEX = 3",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "total_alta_complexidade"
+    ],
+    "rows": [
+      [
+        14664431
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.19437695801025257
+  },
+  "difficulty": "easy",
+  "category": "filtro"
+}

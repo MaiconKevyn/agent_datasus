@@ -1,0 +1,101 @@
+{
+  "id": "GT113",
+  "system": "text-to-sql-chatbot",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_municipio",
+      "municipio",
+      "internacoes",
+      "taxa_mortalidade_pct",
+      "taxa_mortalidade_estadual_pct"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        431450,
+        "Pinheiro Machado",
+        12580,
+        7.73,
+        5.19
+      ],
+      [
+        431455,
+        "Pirapó",
+        2972,
+        7.64,
+        5.19
+      ],
+      [
+        431770,
+        "Santo Antônio das Missões",
+        10637,
+        7.56,
+        5.19
+      ],
+      [
+        431245,
+        "Morro Redondo",
+        6100,
+        7.56,
+        5.19
+      ],
+      [
+        432240,
+        "Uruguaiana",
+        118716,
+        7.33,
+        5.19
+      ],
+      [
+        431640,
+        "Rosário do Sul",
+        53202,
+        7.27,
+        5.19
+      ],
+      [
+        430160,
+        "Bagé",
+        136302,
+        7.22,
+        5.19
+      ],
+      [
+        430258,
+        "Bozano",
+        2322,
+        7.15,
+        5.19
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa a média estadual de 5,19% e lista os 10 municípios com suas taxas e totais de internações, em concordância com os resultados obtidos. Também esclarece que a média é ponderada pelas internações e que o período abrange toda a base disponível. O SQL calcula os mesmos municípios e valores pedidos; as colunas adicionais de código municipal e média estadual são auxiliares.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": false,
+    "reason": "Os nomes, taxas, contagens e a média estadual apresentados correspondem às linhas fornecidas pela execução; a ordenação e o recorte descrito também são compatíveis com o SQL. Porém, o texto afirma que cada município listado tem mais de 500 internações e, para vários deles, informa contagens abaixo de 12.580, apesar de o SQL exigir mais de 500; isso é sustentado pela execução. Não há evidência de erro substantivo. A ressalva genérica de que o período considera toda a base é compatível com o catálogo. Portanto, todas as afirmações factuais avaliáveis estão fundamentadas."
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "id": "GT200",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "tipo_uti",
+      "aihs",
+      "percentual_aihs",
+      "_base"
+    ],
+    "row_count": 16,
+    "rows": [
+      [
+        "UTI Doador",
+        51976,
+        0.35129623959733675,
+        51976
+      ],
+      [
+        "UTI adulto - tipo I",
+        319858,
+        2.161861486169096,
+        319858
+      ],
+      [
+        "UTI adulto - tipo II",
+        9001779,
+        60.84137125570022,
+        9001779
+      ],
+      [
+        "UTI adulto - tipo II COVID 19",
+        477515,
+        3.2274361984631805,
+        477515
+      ],
+      [
+        "UTI adulto - tipo III",
+        1764054,
+        11.922917051074348,
+        1764054
+      ],
+      [
+        "UTI coronariana tipo II - UCO tipo II",
+        209764,
+        1.4177563568357654,
+        209764
+      ],
+      [
+        "UTI coronariana tipo III - UCO tipo III",
+        23708,
+        0.1602380184772522,
+        23708
+      ],
+      [
+        "UTI de queimados",
+        36012,
+        0.24339849508194727,
+        36012
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta apresenta os 16 tipos de UTI e seus totais, correspondentes aos valores esperados; os percentuais também são compatíveis com o total. Porém, o SQL filtra MARCA_UTI > 0, enquanto a referência filtra MARCA_UTI <> 0. Esses filtros não são equivalentes em geral: o primeiro excluiria valores negativos, se existissem. A coincidência dos resultados exibidos não comprova que o SQL calcula o escopo solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os 16 rótulos, as contagens e os percentuais correspondem às linhas retornadas pela execução; os percentuais são calculados sobre as AIHs com MARCA_UTI > 0, como indica o filtro. A unidade AIH e o significado dos rótulos também são compatíveis com o catálogo."
+  }
+}

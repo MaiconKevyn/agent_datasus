@@ -1,0 +1,49 @@
+{
+  "id": "GT022",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "hospitais",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        6019,
+        208763454
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 6019,
+    "literal_found": true
+  },
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "O SQL conta 6.019 estabelecimentos distintos com pelo menos uma morte, conforme solicitado. Porém, a resposta diz apenas «Estabelecimentos distintos com AIH» e não informa que o critério contado é ter registrado ao menos uma morte.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta, com o filtro registrado, retorna 6.019 CNES distintos; a resposta apresenta esse resultado como estabelecimentos distintos com AIH."
+  }
+}

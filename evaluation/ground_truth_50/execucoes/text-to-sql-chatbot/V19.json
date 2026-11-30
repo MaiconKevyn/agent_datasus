@@ -1,0 +1,19 @@
+{
+  "state": "answered",
+  "answer": "Percentual de raça/cor preta entre preta e parda, internações iniciadas em junho de 2015, pacientes de 18 a 64 anos: 8,75%.",
+  "context": [],
+  "sql": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE RACA_COR = 2) / COUNT(*), 2) AS percentual_preta\nFROM internacao\nWHERE DT_INTER >= DATE '2015-06-01'\n  AND DT_INTER < DATE '2015-07-01'\n  AND IDADE BETWEEN 18 AND 64\n  AND RACA_COR IN (2, 3);",
+  "rows": [
+    [
+      8.75
+    ]
+  ],
+  "columns": [
+    "percentual_preta"
+  ],
+  "truncated": false,
+  "error": null,
+  "id": "V19",
+  "pergunta": "Entre as internações iniciadas em junho de 2015 de pacientes de 18 a 64 anos, com raça/cor preta ou parda, que percentual tinha raça/cor preta? Dê duas casas decimais.",
+  "segundos": 4.24206574994605
+}

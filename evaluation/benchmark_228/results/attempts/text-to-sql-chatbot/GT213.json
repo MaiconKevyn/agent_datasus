@@ -1,0 +1,127 @@
+{
+  "state": "answered",
+  "answer": "A taxa de mortalidade foi maior nas internações de urgência em todas as faixas etárias. Nas eletivas, variou de **0,42%** entre 18 e 39 anos a **7,92%** entre pessoas com 80 anos ou mais; nas urgências, foi de **0,95%** a **19,33%**, respectivamente. A diferença entre urgência e eletiva também aumentou com a idade: de 0,73 ponto percentual entre menores de 18 anos para 11,41 pontos entre pessoas com 80 anos ou mais.\n\nA taxa corresponde à porcentagem de internações com óbito em cada grupo. O resultado considera toda a série disponível, de 2008 a 2025, e usa a data de alta como referência temporal.",
+  "sql": "WITH classificadas AS (\n  SELECT\n    CASE\n      WHEN IDADE < 18 THEN 'Menores de 18'\n      WHEN IDADE BETWEEN 18 AND 39 THEN '18-39'\n      WHEN IDADE BETWEEN 40 AND 59 THEN '40-59'\n      WHEN IDADE BETWEEN 60 AND 79 THEN '60-79'\n      ELSE '80 ou mais'\n    END AS faixa_etaria,\n    CASE WHEN CAR_INT = 2 THEN 'Urgência' ELSE 'Eletiva' END AS carater,\n    CASE\n      WHEN IDADE < 18 THEN 1\n      WHEN IDADE BETWEEN 18 AND 39 THEN 2\n      WHEN IDADE BETWEEN 40 AND 59 THEN 3\n      WHEN IDADE BETWEEN 60 AND 79 THEN 4\n      ELSE 5\n    END AS ordem_faixa,\n    MORTE\n  FROM internacao\n  WHERE CAR_INT IN (1, 2)\n)\nSELECT\n  faixa_etaria,\n  carater,\n  COUNT(*) AS internacoes,\n  ROUND(100.0 * AVG(MORTE::INT), 2) AS taxa_mortalidade_pct\nFROM classificadas\nGROUP BY faixa_etaria, carater, ordem_faixa\nORDER BY ordem_faixa, carater\nLIMIT 10000",
+  "rows": [
+    [
+      "Menores de 18",
+      "Eletiva",
+      6253221,
+      0.55
+    ],
+    [
+      "Menores de 18",
+      "Urgência",
+      33085473,
+      1.28
+    ],
+    [
+      "18-39",
+      "Eletiva",
+      11762067,
+      0.42
+    ],
+    [
+      "18-39",
+      "Urgência",
+      60450294,
+      0.95
+    ],
+    [
+      "40-59",
+      "Eletiva",
+      14132750,
+      1.19
+    ],
+    [
+      "40-59",
+      "Urgência",
+      30291208,
+      5.67
+    ],
+    [
+      "60-79",
+      "Eletiva",
+      10474315,
+      2.97
+    ],
+    [
+      "60-79",
+      "Urgência",
+      30963315,
+      11.49
+    ],
+    [
+      "80 ou mais",
+      "Eletiva",
+      1532780,
+      7.92
+    ],
+    [
+      "80 ou mais",
+      "Urgência",
+      10950746,
+      19.33
+    ]
+  ],
+  "columns": [
+    "faixa_etaria",
+    "carater",
+    "internacoes",
+    "taxa_mortalidade_pct"
+  ],
+  "sql_seconds": 2.1451597919804044,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 10.393390833982266,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12345,
+        "completion_tokens": 749,
+        "total_tokens": 13094,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 53,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 216,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 950,
+        "completion_tokens": 167,
+        "total_tokens": 1117,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 11.024988624965772,
+  "system": "text-to-sql-chatbot",
+  "id": "GT213",
+  "question": "Como a taxa de mortalidade compara internações de urgência e eletivas por faixa etária (menores de 18, 18-39, 40-59, 60-79, 80 ou mais)?"
+}

@@ -1,0 +1,70 @@
+{
+  "id": "GT121",
+  "system": "agent_datasus",
+  "category": "outros",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio_res",
+      "uf_res",
+      "aihs",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        "Bagé",
+        "RS",
+        136302,
+        7.219996771874221,
+        136302,
+        136302
+      ],
+      [
+        "Rio Grande",
+        "RS",
+        241710,
+        6.552066526002234,
+        241710,
+        241710
+      ],
+      [
+        "São Leopoldo",
+        "RS",
+        208175,
+        6.88315119490813,
+        208175,
+        208175
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": true,
+  "cause": "outro",
+  "reason": "A resposta identifica os três municípios esperados — Bagé, Rio Grande e São Leopoldo — e os valores exibidos para internações e óbitos por 100 AIHs são compatíveis com os resultados da execução. O SQL retorna esses mesmos municípios, mas não aplica o desempate solicitado por nome e UF: usa RANK() sem esses critérios e pode incluir mais de 20 municípios em caso de empate. Assim, apesar da coincidência dos resultados exibidos, o SQL não garante a classificação pedida. As colunas adicionais não alteram a equivalência dos municípios listados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os municípios, as UFs e os valores apresentados correspondem às linhas retornadas pela execução. A taxa calculada usa óbitos divididos pelas AIHs com desfecho informado; nestas três linhas, todas as AIHs têm desfecho informado. A execução não implementa o desempate solicitado nos rankings, mas essa omissão não torna falsas as afirmações apresentadas."
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "GT232",
+  "original": {
+    "id": "GT232",
+    "difficulty": "hard",
+    "question": "Quantos registros com idade zero parecem inconsistentes com data de nascimento e data de internacao por ano?",
+    "query": "SELECT EXTRACT(YEAR FROM \"DT_INTER\") AS ano, COUNT(*) AS idade_zero_inconsistente FROM internacoes WHERE \"IDADE\" = 0 AND \"NASC\" IS NOT NULL AND \"DT_INTER\" IS NOT NULL AND date_diff('day', \"NASC\", \"DT_INTER\") >= 365 GROUP BY ano ORDER BY ano;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Tema: qualidade de dados. Metrica: data_quality_time_series. Denominador/escopo: IDADE=0 com diferenca nascimento-internacao >=365 dias. Conta IDADE=0 inconsistente com NASC/DT_INTER por ano.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... \"DT_INTER\") AS ano, COUNT(*) AS idade_zero_inconsistente FROM internacoes WHERE \"IDADE\" = 0 AND \"NASC\" IS NOT NULL AND...\n                                                                          ^",
+    "seconds": 0.000738833041395992,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantos registros com idade zero parecem inconsistentes com data de nascimento e data de internacao por ano?",
+    "sql": "SELECT EXTRACT(YEAR FROM \"DT_INTER\") AS ano, COUNT(*) AS idade_zero_inconsistente FROM internacao WHERE \"IDADE\" = 0 AND \"NASC\" IS NOT NULL AND \"DT_INTER\" IS NOT NULL AND date_diff('day', \"NASC\", \"DT_INTER\") >= 365 GROUP BY ano ORDER BY ano",
+    "category": "temporal",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quantos registros com IDADE igual a zero têm pelo menos 365 dias entre a data de nascimento e a data de internação, por ano da internação?",
+    "reason": "A consulta corresponde ao critério definido para a métrica: conta internações com IDADE = 0 e intervalo de pelo menos 365 dias entre NASC e DT_INTER, agrupadas pelo ano da internação. A redação foi esclarecida para explicitar esse limiar; o SQL candidato não precisa de alteração."
+  },
+  "status": "Corrected",
+  "question": "Quantos registros com IDADE igual a zero têm pelo menos 365 dias entre a data de nascimento e a data de internação, por ano da internação?",
+  "sql": "SELECT EXTRACT(YEAR FROM \"DT_INTER\") AS ano, COUNT(*) AS idade_zero_inconsistente FROM internacao WHERE \"IDADE\" = 0 AND \"NASC\" IS NOT NULL AND \"DT_INTER\" IS NOT NULL AND date_diff('day', \"NASC\", \"DT_INTER\") >= 365 GROUP BY ano ORDER BY ano",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "ano",
+      "idade_zero_inconsistente"
+    ],
+    "rows": [
+      [
+        2018,
+        1
+      ],
+      [
+        2019,
+        1
+      ],
+      [
+        2021,
+        2
+      ],
+      [
+        2023,
+        2
+      ],
+      [
+        2024,
+        8
+      ],
+      [
+        2025,
+        1
+      ]
+    ],
+    "truncated": false,
+    "seconds": 3.44094308296917
+  },
+  "difficulty": "hard",
+  "category": "temporal"
+}

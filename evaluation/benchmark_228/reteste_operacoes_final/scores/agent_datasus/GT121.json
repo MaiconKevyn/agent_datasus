@@ -1,0 +1,70 @@
+{
+  "id": "GT121",
+  "system": "agent_datasus",
+  "category": "outros",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio_res",
+      "uf_res",
+      "aihs",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        "Bagé",
+        "RS",
+        136302,
+        7.219996771874221,
+        136302,
+        136302
+      ],
+      [
+        "Rio Grande",
+        "RS",
+        241710,
+        6.552066526002234,
+        241710,
+        241710
+      ],
+      [
+        "São Leopoldo",
+        "RS",
+        208175,
+        6.88315119490813,
+        208175,
+        208175
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": true,
+  "cause": "outro",
+  "reason": "A resposta lista os três municípios esperados — Bagé, Rio Grande e São Leopoldo, todos do RS — e apresenta volumes e taxas compatíveis com os resultados executados. O SQL, porém, não implementa o desempate solicitado por nome e UF nos rankings: usa RANK apenas pelo volume e pela taxa, podendo incluir ou classificar de forma diferente municípios empatados na posição de corte. Nas colunas pedidas, o resultado executado coincide com o esperado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os três municípios, UFs, volumes e taxas apresentados correspondem às linhas retornadas pela execução; os valores foram arredondados de forma compatível. A consulta aplicou os filtros informados e selecionou municípios que ficaram entre os 20 primeiros nas duas classificações. A expressão da taxa usa apenas internações com MORTE informado no denominador, e o resultado mostra que, para estes grupos, o número de desfechos válidos coincide com o total de AIHs. O enunciado da resposta explicita essa unidade."
+  }
+}

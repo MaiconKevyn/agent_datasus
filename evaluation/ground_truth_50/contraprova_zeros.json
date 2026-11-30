@@ -1,0 +1,64 @@
+{
+  "V01": {
+    "sql": "select quarter(dt_inter) trimestre,count(*) filter(where dt_inter=date_trunc('quarter',dt_inter)) primeiro_dia,count(*) filter(where dt_inter=date_trunc('quarter',dt_inter)+interval '3 months'-interval '1 day') ultimo_dia from internacao where year(dt_inter)=2018 group by 1 order by 1",
+    "colunas": [
+      "trimestre",
+      "primeiro_dia",
+      "ultimo_dia"
+    ],
+    "linhas": [
+      [
+        1,
+        25383,
+        21021
+      ],
+      [
+        2,
+        27494,
+        22627
+      ],
+      [
+        3,
+        27169,
+        22831
+      ],
+      [
+        4,
+        45600,
+        18796
+      ]
+    ]
+  },
+  "V24": {
+    "sql": "select count(*) aihs,count(*) filter(where i.instru>0) codigo_positivo,count(*) filter(where i.instru>0 and d.instru is null) positivo_sem_cadastro from internacao i left join instrucao d using(instru) where i.dt_saida between '2012-05-01' and '2012-05-31'",
+    "colunas": [
+      "aihs",
+      "codigo_positivo",
+      "positivo_sem_cadastro"
+    ],
+    "linhas": [
+      [
+        985490,
+        8085,
+        0
+      ]
+    ]
+  },
+  "V45": {
+    "sql": "with p as (select i.n_aih,bool_or(left(t.proc_rea,2)='03') a,bool_or(left(t.proc_rea,2)='04') b from internacao i left join internacao_procedimento t using(n_aih) where espec=2 and dt_saida between '2022-06-01' and '2022-06-30' group by 1) select count(*) total,count(*) filter(where a) com_03,count(*) filter(where b) com_04,count(*) filter(where a and b) com_ambos from p",
+    "colunas": [
+      "total",
+      "com_03",
+      "com_04",
+      "com_ambos"
+    ],
+    "linhas": [
+      [
+        165029,
+        88077,
+        76952,
+        0
+      ]
+    ]
+  }
+}

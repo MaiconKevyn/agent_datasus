@@ -1,0 +1,51 @@
+{
+  "id": "NI07",
+  "system": "agent_datasus",
+  "category": "Assistência",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "mediana_dias",
+      "_base",
+      "_validos_mediana_dias"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        9.0,
+        664011,
+        664011
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 9.0,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa mediana de 9,00 dias. O resultado da execução para internações de urgência com alta em 2018 e uso de UTI também foi 9,0, igual ao esperado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A mediana de DIAS_PERM retornada pela execução é 9,0 para 664.011 AIHs. Os filtros correspondem a urgência, alta em 2018 e MARCA_UTI > 0, que o catálogo define como uso de UTI. A resposta apresenta esse valor como 9,00."
+  }
+}

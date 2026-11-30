@@ -1,0 +1,51 @@
+{
+  "id": "GT110",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "profissional_total",
+      "_base",
+      "_validos_profissional_total"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        54555954758.73,
+        211824495,
+        211824495
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 54555954758.73,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa o total de serviços profissionais nas internações como R$ 54.555.954.758,73, igual ao valor esperado. O SQL calcula a soma de VAL_SP; o resultado executado confirma esse total.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O total de R$ 54.555.954.758,73 corresponde ao resultado da soma de VAL_SP para as 211.824.495 AIHs. O catálogo identifica VAL_SP como valor dos serviços profissionais em reais; a unidade de análise e o intervalo de anos também são compatíveis com os metadados."
+  }
+}

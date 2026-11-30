@@ -1,0 +1,67 @@
+{
+  "state": "answered",
+  "answer": "1,75% das internações SUS de pacientes com idade registrada entre 30 e 45 anos, inclusive, terminaram em óbito durante a internação.",
+  "sql": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE MORTE) / COUNT(*), 2) AS percentual_obitos\nFROM internacao\nWHERE IDADE BETWEEN 30 AND 45",
+  "rows": [
+    [
+      1.75
+    ]
+  ],
+  "columns": [
+    "percentual_obitos"
+  ],
+  "sql_seconds": 0.17431745794601738,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.166221167019103,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12329,
+        "completion_tokens": 231,
+        "total_tokens": 12560,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 37,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 49,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 443,
+        "completion_tokens": 36,
+        "total_tokens": 479,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 4.764176334021613,
+  "system": "text-to-sql-chatbot",
+  "id": "GT050",
+  "question": "Qual percentual das internações SUS de pacientes com idade registrada de 30 a 45 anos, inclusive, terminou em óbito durante a internação?"
+}

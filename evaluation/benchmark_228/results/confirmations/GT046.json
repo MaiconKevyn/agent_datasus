@@ -1,0 +1,131 @@
+{
+  "id": "GT046",
+  "original": {
+    "id": "GT046",
+    "difficulty": "medium",
+    "question": "Qual a evolução de internações para cada ano?",
+    "query": "SELECT EXTRACT(YEAR FROM \"DT_INTER\") AS ano, COUNT(*) AS total_internacoes FROM internacoes WHERE \"DT_INTER\" IS NOT NULL GROUP BY ano ORDER BY ano;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Temporal trend analysis - important for healthcare planning",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... FROM \"DT_INTER\") AS ano, COUNT(*) AS total_internacoes FROM internacoes WHERE \"DT_INTER\" IS NOT NULL GROUP BY ano ORDER...\n                                                                        ^",
+    "seconds": 0.0006662919768132269,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual o total de internações por ano?",
+    "sql": "SELECT year(DT_SAIDA) AS ano, COUNT(*) AS total_internacoes FROM internacao GROUP BY ano ORDER BY total_internacoes DESC",
+    "category": "temporal",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual a evolução do número de internações por ano de admissão?",
+    "sql": "SELECT year(DT_INTER) AS ano, COUNT(*) AS total_internacoes FROM internacao GROUP BY ano ORDER BY ano;",
+    "reason": "A intenção original é acompanhar internações por ano de entrada (DT_INTER). A candidata mudou o recorte para o ano de alta (DT_SAIDA) e ordenou os anos pela contagem, o que não mostra a evolução cronológica. A pergunta final explicita o critério temporal.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Qual a evolução do número de internações por ano de admissão?",
+      "reason": "A redação preserva a intenção original de acompanhar as internações por ano. A consulta conta linhas da tabela internacao, cuja granularidade é uma AIH, agrupadas pelo ano de DT_INTER, a data de admissão; não há junções que alterem a contagem."
+    }
+  },
+  "status": "Ambiguous",
+  "question": "Qual a evolução do número de internações por ano de admissão?",
+  "sql": "SELECT year(DT_INTER) AS ano, COUNT(*) AS total_internacoes FROM internacao GROUP BY ano ORDER BY ano;",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "ano",
+      "total_internacoes"
+    ],
+    "rows": [
+      [
+        2008,
+        10847124
+      ],
+      [
+        2009,
+        11114932
+      ],
+      [
+        2010,
+        11348269
+      ],
+      [
+        2011,
+        11267107
+      ],
+      [
+        2012,
+        11103230
+      ],
+      [
+        2013,
+        11179448
+      ],
+      [
+        2014,
+        11353704
+      ],
+      [
+        2015,
+        11325421
+      ],
+      [
+        2016,
+        11256224
+      ],
+      [
+        2017,
+        11522847
+      ],
+      [
+        2018,
+        11857648
+      ],
+      [
+        2019,
+        12185437
+      ],
+      [
+        2020,
+        10531843
+      ],
+      [
+        2021,
+        11566528
+      ],
+      [
+        2022,
+        12363890
+      ],
+      [
+        2023,
+        13231522
+      ],
+      [
+        2024,
+        14035832
+      ],
+      [
+        2025,
+        13733489
+      ]
+    ],
+    "truncated": false,
+    "seconds": 1.092582582961768
+  },
+  "difficulty": "medium",
+  "category": "temporal",
+  "confirmation": {
+    "ok": false,
+    "status": "Ambiguous",
+    "reason": "A consulta conta corretamente internações (uma linha por AIH) por ano de admissão, conforme a pergunta esclarecida; não conta pessoas únicas. Porém, inclui 2025, cujo período final está incompleto na base, sem sinalizar isso. Como a pergunta pede uma evolução anual, o total de 2025 não é comparável a anos completos e pode distorcer a tendência."
+  }
+}

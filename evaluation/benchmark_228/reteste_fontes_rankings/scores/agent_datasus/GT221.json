@@ -1,0 +1,137 @@
+{
+  "id": "GT221",
+  "system": "agent_datasus",
+  "category": "hospital",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "hospital",
+      "uf_hosp",
+      "cnes",
+      "mortalidade",
+      "aihs",
+      "obitos",
+      "_base",
+      "_validos_mortalidade",
+      "_validos_obitos"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "HOSPITAL DE CUIDADOS INTENSIVOS HCI",
+        "MA",
+        "9161449",
+        61.39705882352941,
+        2448,
+        1503,
+        2448,
+        2448,
+        2448
+      ],
+      [
+        "HOSPITAL MACRORREGIONAL DRA RUTH NOLETO",
+        "MA",
+        "9065768",
+        47.48637189582072,
+        3302,
+        1568,
+        3302,
+        3302,
+        3302
+      ],
+      [
+        "HOSPITAL DA CIDADE DR JACKSON LAGO",
+        "MA",
+        "2308800",
+        47.19283342343038,
+        12949,
+        6111,
+        12949,
+        12949,
+        12949
+      ],
+      [
+        "COMPLEXO HOSPITALAR GENTIL FILHO",
+        "MA",
+        "3388301",
+        46.12946109009101,
+        9779,
+        4511,
+        9779,
+        9779,
+        9779
+      ],
+      [
+        "INCOR SANTA MONICA",
+        "MA",
+        "2531208",
+        45.52845528455285,
+        984,
+        448,
+        984,
+        984,
+        984
+      ],
+      [
+        "ASSOCIACAO HOSPITALAR VILA NOVA",
+        "RS",
+        "2693801",
+        53.71381758601857,
+        21972,
+        11802,
+        21972,
+        21972,
+        21972
+      ],
+      [
+        "HOSPITAL SAO VICENTE DE PAULO",
+        "RS",
+        "2257815",
+        46.60596026490066,
+        1208,
+        563,
+        1208,
+        1208,
+        1208
+      ],
+      [
+        "HOSPITAL DE CARIDADE SAO VICENTE DE PAULO",
+        "RS",
+        "2263858",
+        46.4336940931021,
+        7669,
+        3561,
+        7669,
+        7669,
+        7669
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os cinco hospitais de cada estado, com nomes, UF, CNES, taxa de óbito e contagens de internações e óbitos. Os valores correspondem aos resultados obtidos; a taxa está arredondada a duas casas decimais. A execução confirma que as internações usadas no denominador têm desfecho informado. O SQL aplica o filtro de UTI e o mínimo de 501 internações, calcula a taxa e seleciona cinco hospitais por estado; os resultados exibidos coincidem integralmente com os esperados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez hospitais, nomes, UFs, CNES, contagens e taxas informados correspondem às linhas retornadas pela execução. As taxas apresentadas são arredondamentos corretos de óbitos ÷ AIHs × 100; todas as contagens excedem 500. A consulta ordena e seleciona os cinco primeiros por UF do estabelecimento e por uso de UTI. A ausência de aviso sobre o período incompleto de 2025 não torna falsas as afirmações apresentadas."
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "state": "answered",
+  "answer": "Em 2017, ocorreram 60.314 altas em hospitais de Curitiba entre pacientes residentes em outros municípios. O local se refere ao município do hospital, e o ano considera a data da alta; pacientes sem município de residência informado não foram incluídos.",
+  "sql": "SELECT COUNT(*) AS altas\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nWHERE year(i.DT_SAIDA) = 2017\n  AND h.MUNIC_MOV = 410690\n  AND i.MUNIC_RES <> 410690",
+  "rows": [
+    {
+      "altas": 60314
+    }
+  ],
+  "columns": [
+    "altas"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.21150916698388755,
+  "executed": true,
+  "kind": "answered",
+  "latency": 11.975350209046155,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12723,
+        "completion_tokens": 378,
+        "total_tokens": 13101,
+        "prompt_tokens_details": {
+          "cached_tokens": 12720,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 154,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 511,
+        "completion_tokens": 55,
+        "total_tokens": 566,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 12.79004770796746,
+  "system": "health-system-chatbot",
+  "id": "NI14",
+  "question": "Em 2017, quantas altas ocorreram em hospitais de Curitiba entre pacientes que residiam em outro município?"
+}

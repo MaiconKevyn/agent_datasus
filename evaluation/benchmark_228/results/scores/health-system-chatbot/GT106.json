@@ -1,0 +1,97 @@
+{
+  "id": "GT106",
+  "system": "health-system-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_especialidade",
+      "especialidade_do_leito",
+      "custo_medio_reais"
+    ],
+    "row_count": 16,
+    "rows": [
+      [
+        17,
+        "Não documentado",
+        28701.56
+      ],
+      [
+        4,
+        "Crônicos",
+        7351.48
+      ],
+      [
+        6,
+        "Pneumologia sanitária",
+        2948.31
+      ],
+      [
+        1,
+        "Cirúrgico",
+        2168.9
+      ],
+      [
+        5,
+        "Psiquiatria",
+        2047.73
+      ],
+      [
+        7,
+        "Pediátrico",
+        1876.69
+      ],
+      [
+        3,
+        "Clínico",
+        1499.25
+      ],
+      [
+        11,
+        "Leito dia / fibrose cística",
+        1282.12
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "O texto informa corretamente alguns valores: “Não documentado” (R$ 28.701,56), Crônicos (R$ 7.351,48), Pneumologia sanitária (R$ 2.948,31), Leito dia / geriatria (R$ 63,74) e Saúde mental (longa permanência) (R$ 0,00). Porém, a pergunta pede o custo médio por especialidade e a resposta omite os valores das demais especialidades, citando apenas um intervalo. A observação de que os valores são nominais e sem correção pela inflação é sustentada pelo catálogo. A consulta calcula as médias por especialidade e seus resultados correspondem aos esperados.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores citados correspondem à execução: “Não documentado” R$ 28.701,56, Crônicos R$ 7.351,48, Saúde mental (longa permanência) R$ 0,00, Pneumologia sanitária R$ 2.948,31 e Leito dia / geriatria R$ 63,74. O texto também identifica corretamente VAL_TOT como valor total da AIH; o catálogo informa que é nominal e não deflacionado."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta informa corretamente as maiores e menores médias e a faixa das demais especialidades, mas não apresenta a média de cada especialidade, como solicitado. A afirmação de que os valores são nominais e não corrigidos pela inflação não é comprovada pelos resultados da consulta.",
+    "review": {
+      "label": "Partially Correct",
+      "complete": false,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": true,
+      "sql_equivalent_representation": true,
+      "cause": "redacao",
+      "reason": "O texto informa corretamente alguns valores: “Não documentado” (R$ 28.701,56), Crônicos (R$ 7.351,48), Pneumologia sanitária (R$ 2.948,31), Leito dia / geriatria (R$ 63,74) e Saúde mental (longa permanência) (R$ 0,00). Porém, a pergunta pede o custo médio por especialidade e a resposta omite os valores das demais especialidades, citando apenas um intervalo. A observação de que os valores são nominais e sem correção pela inflação é sustentada pelo catálogo. A consulta calcula as médias por especialidade e seus resultados correspondem aos esperados."
+    }
+  }
+}

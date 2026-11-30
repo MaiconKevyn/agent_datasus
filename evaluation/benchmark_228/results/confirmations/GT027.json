@@ -1,0 +1,54 @@
+{
+  "id": "GT027",
+  "original": {
+    "id": "GT027",
+    "difficulty": "medium",
+    "question": "Quantas internações obstétricas foram registradas em UTI?",
+    "query": "SELECT COUNT(*) AS obstetricos_uti FROM internacoes WHERE \"ESPEC\" = 2 AND \"VAL_UTI\" > 0;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "CRITICAL: cbor and uti_detalhes absorbed. ESPEC = 2 = obstetric, VAL_UTI > 0 = UTI. Result: 4,489",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT COUNT(*) AS obstetricos_uti FROM internacoes WHERE \"ESPEC\" = 2 AND \"VAL_UTI\" > 0;\n                                                ^",
+    "seconds": 0.0008027500007301569,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantas internações obstétricas foram registradas em UTI?",
+    "sql": "SELECT COUNT(*) AS obstetricos_uti FROM internacao WHERE \"ESPEC\" = 2 AND MARCA_UTI > 0",
+    "category": "filtro",
+    "prior_reason": "'Obstétrico' aceita ESPEC 2 ou capítulo O."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quantas internações obstétricas utilizaram UTI?",
+    "reason": "A consulta candidata usa corretamente ESPEC = 2 para leito obstétrico e MARCA_UTI > 0 para indicar utilização de UTI. Ajustei a redação para explicitar esse construto: VAL_UTI representa valor faturado, não a utilização da UTI."
+  },
+  "status": "Corrected",
+  "question": "Quantas internações obstétricas utilizaram UTI?",
+  "sql": "SELECT COUNT(*) AS obstetricos_uti FROM internacao WHERE \"ESPEC\" = 2 AND MARCA_UTI > 0",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "obstetricos_uti"
+    ],
+    "rows": [
+      [
+        168889
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.6784197500091977
+  },
+  "difficulty": "medium",
+  "category": "filtro",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta final preserva o sentido da original: conta internações obstétricas que utilizaram UTI. ESPEC = 2 corresponde a leito obstétrico no domínio da AIH, e MARCA_UTI > 0 é o indicador apropriado de uso de UTI, não o valor faturado. A tabela tem uma linha por AIH/internação, portanto COUNT(*) não duplica pessoas ou internações por joins; nenhum join é usado. O SQL não acrescenta filtros temporais nem outros filtros não pedidos. O resultado é 168.889 internações — não pessoas únicas."
+  }
+}

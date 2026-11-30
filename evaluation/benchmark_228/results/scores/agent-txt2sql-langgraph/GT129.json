@@ -1,0 +1,65 @@
+{
+  "id": "GT129",
+  "system": "agent-txt2sql-langgraph",
+  "category": "join_dimensao",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_diagnostico_principal"
+    ],
+    "row_count": 8571,
+    "rows": [
+      [
+        "A00"
+      ],
+      [
+        "A000"
+      ],
+      [
+        "A001"
+      ],
+      [
+        "A009"
+      ],
+      [
+        "A01"
+      ],
+      [
+        "A010"
+      ],
+      [
+        "A011"
+      ],
+      [
+        "A012"
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta cita corretamente alguns códigos visíveis na amostra, mas não apresenta a lista solicitada e afirma haver 1.000 códigos, enquanto a execução informa 8.571 linhas distintas. Além disso, o SQL executado não exclui valores nulos, vazios ou os códigos '0' e '0000', como faz a referência. As prévias estão truncadas, portanto não comprovam equivalência integral dos resultados.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": true,
+    "reason": "Os códigos citados aparecem na execução, mas a contagem de 1.000 códigos distintos contradiz a evidência de replay, que informa 8.571 linhas para a consulta."
+  }
+}

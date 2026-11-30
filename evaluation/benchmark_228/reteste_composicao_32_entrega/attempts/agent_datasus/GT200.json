@@ -1,0 +1,114 @@
+{
+  "state": "respondido",
+  "answer": "Tipo registrado de UTI, conforme o cadastro da marca de UTI: UTI Doador — Internações (AIHs): 51.976.\nTipo registrado de UTI, conforme o cadastro da marca de UTI: UTI adulto - tipo I — Internações (AIHs): 319.858.\nTipo registrado de UTI, conforme o cadastro da marca de UTI: UTI adulto - tipo II — Internações (AIHs): 9.001.779.\nTipo registrado de UTI, conforme o cadastro da marca de UTI: UTI adulto - tipo II COVID 19 — Internações (AIHs): 477.515.\nTipo registrado de UTI, conforme o cadastro da marca de UTI: UTI adulto - tipo III — Internações (AIHs): 1.764.054.\nTipo registrado de UTI, conforme o cadastro da marca de UTI: UTI coronariana tipo II - UCO tipo II — Internações (AIHs): 209.764.\nTipo registrado de UTI, conforme o cadastro da marca de UTI: UTI coronariana tipo III - UCO tipo III — Internações (AIHs): 23.708.\nTipo registrado de UTI, conforme o cadastro da marca de UTI: UTI de queimados — Internações (AIHs): 36.012.\nTipo registrado de UTI, conforme o cadastro da marca de UTI: UTI infantil - tipo I — Internações (AIHs): 30.649.\nTipo registrado de UTI, conforme o cadastro da marca de UTI: UTI infantil - tipo II — Internações (AIHs): 821.093.\nTipo registrado de UTI, conforme o cadastro da marca de UTI: UTI infantil - tipo III — Internações (AIHs): 296.712.\nTipo registrado de UTI, conforme o cadastro da marca de UTI: UTI neonatal - tipo I — Internações (AIHs): 14.861.\nTipo registrado de UTI, conforme o cadastro da marca de UTI: UTI neonatal - tipo II — Internações (AIHs): 1.430.221.\nTipo registrado de UTI, conforme o cadastro da marca de UTI: UTI neonatal - tipo III — Internações (AIHs): 246.761.\nTipo registrado de UTI, conforme o cadastro da marca de UTI: UTI pediátrica - tipo II COVID 19 — Internações (AIHs): 5.264.\nTipo registrado de UTI, conforme o cadastro da marca de UTI: Utilizou mais de um tipo de UTI — Internações (AIHs): 65.263.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Internação com utilização de UTI = true"
+  ],
+  "sql": "SELECT mu.DESCRICAO AS tipo_uti, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN marca_uti mu ON mu.MARCA_UTI = i.MARCA_UTI\nWHERE (i.MARCA_UTI > 0) = ?\nGROUP BY 1\nORDER BY tipo_uti ASC NULLS LAST\nLIMIT 30001",
+  "params": [
+    true
+  ],
+  "rows": [
+    [
+      "UTI Doador",
+      51976
+    ],
+    [
+      "UTI adulto - tipo I",
+      319858
+    ],
+    [
+      "UTI adulto - tipo II",
+      9001779
+    ],
+    [
+      "UTI adulto - tipo II COVID 19",
+      477515
+    ],
+    [
+      "UTI adulto - tipo III",
+      1764054
+    ],
+    [
+      "UTI coronariana tipo II - UCO tipo II",
+      209764
+    ],
+    [
+      "UTI coronariana tipo III - UCO tipo III",
+      23708
+    ],
+    [
+      "UTI de queimados",
+      36012
+    ],
+    [
+      "UTI infantil - tipo I",
+      30649
+    ],
+    [
+      "UTI infantil - tipo II",
+      821093
+    ],
+    [
+      "UTI infantil - tipo III",
+      296712
+    ],
+    [
+      "UTI neonatal - tipo I",
+      14861
+    ],
+    [
+      "UTI neonatal - tipo II",
+      1430221
+    ],
+    [
+      "UTI neonatal - tipo III",
+      246761
+    ],
+    [
+      "UTI pediátrica - tipo II COVID 19",
+      5264
+    ],
+    [
+      "Utilizou mais de um tipo de UTI",
+      65263
+    ]
+  ],
+  "columns": [
+    "tipo_uti",
+    "aihs"
+  ],
+  "sql_seconds": 0.17281,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.40378354198765,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 6961,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 6958
+        },
+        "output_tokens": 256,
+        "output_tokens_details": {
+          "reasoning_tokens": 144
+        },
+        "total_tokens": 7217
+      }
+    }
+  ],
+  "wall_seconds": 5.623710665968247,
+  "system": "agent_datasus",
+  "id": "GT200",
+  "question": "Qual a distribuição de internações por tipo de UTI registrada?"
+}

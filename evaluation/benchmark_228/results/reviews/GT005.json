@@ -1,0 +1,58 @@
+{
+  "id": "GT005",
+  "original": {
+    "id": "GT005",
+    "difficulty": "easy",
+    "question": "Quantos hospitais estão cadastrados?",
+    "query": "SELECT COUNT(*) AS total_hospitais FROM hospital;",
+    "tables": [
+      "hospital"
+    ],
+    "notes": "Hospital reference data",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": true,
+    "columns": [
+      "total_hospitais"
+    ],
+    "rows": [
+      [
+        7071
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.005265832995064557
+  },
+  "candidate": {
+    "question": "Quantos hospitais estão cadastrados?",
+    "sql": "SELECT COUNT(*) AS hospitais FROM hospital",
+    "category": "hospital",
+    "prior_reason": "hospital tem 7.071 estabelecimentos no sihrd9."
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Quantos hospitais estão cadastrados?",
+    "sql": null,
+    "reason": "A pergunta e a consulta correspondem ao total de estabelecimentos cadastrados na tabela `hospital`. `COUNT(*)` retorna as 7.071 linhas da dimensão, e o catálogo não indica duplicidades que invalidem essa contagem."
+  },
+  "status": "Corrected",
+  "question": "Quantos hospitais estão cadastrados?",
+  "sql": "SELECT COUNT(*) AS hospitais FROM hospital",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "hospitais"
+    ],
+    "rows": [
+      [
+        7071
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.0007089159917086363
+  },
+  "difficulty": "easy",
+  "category": "hospital"
+}

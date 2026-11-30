@@ -1,0 +1,56 @@
+{
+  "id": "GT101",
+  "original": {
+    "id": "GT101",
+    "difficulty": "easy",
+    "question": "Qual a maior permanência hospitalar registrada?",
+    "query": "SELECT MAX(\"DIAS_PERM\") AS max_dias FROM internacoes;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "CRITICAL: use DIAS_PERM (renamed from QT_DIARIAS). Simple MAX aggregation. Result: 363 days.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT MAX(\"DIAS_PERM\") AS max_dias FROM internacoes;\n                                                 ^",
+    "seconds": 0.0006694169715046883,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual a maior permanência hospitalar registrada?",
+    "sql": "SELECT MAX(\"DIAS_PERM\") AS max_dias FROM internacao",
+    "category": "agregacao_simples",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual foi o maior número de dias de permanência registrado em uma internação?",
+    "sql": "SELECT MAX(DIAS_PERM) AS max_dias FROM internacao;",
+    "reason": "A tabela correta é `internacao`, e `DIAS_PERM` mede dias de permanência por AIH. O SQL candidato retorna 364; portanto, a nota original que afirma resultado de 363 está incorreta. A pergunta foi ajustada para explicitar que se trata do maior valor registrado no campo, sem alterar o construto.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Qual foi o maior número de dias de permanência registrado em uma internação?",
+      "reason": "A pergunta preserva a intenção original, e MAX(DIAS_PERM) em internacao mede a maior permanência registrada. O valor 364 retornado pela execução é compatível com o catálogo; a anotação de 363 dias está desatualizada."
+    }
+  },
+  "status": "Corrected",
+  "question": "Qual foi o maior número de dias de permanência registrado em uma internação?",
+  "sql": "SELECT MAX(DIAS_PERM) AS max_dias FROM internacao;",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "max_dias"
+    ],
+    "rows": [
+      [
+        364
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.011717749992385507
+  },
+  "difficulty": "easy",
+  "category": "agregacao_simples"
+}

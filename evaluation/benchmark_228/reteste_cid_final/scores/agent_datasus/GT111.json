@@ -1,0 +1,49 @@
+{
+  "id": "GT111",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "hospitais",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        7068,
+        202693754
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": {
+    "expected": 1052,
+    "literal_found": false
+  },
+  "label": "Incorrect",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A pergunta pede hospitais com internações e nenhum óbito registrado. O SQL conta CNES distintos apenas entre registros com MORTE = false, sem excluir hospitais que também tenham registros com óbito; portanto, calcula 7.068, não os 1.052 esperados. A resposta reproduz o resultado da execução, mas não responde à condição de nunca ter tido óbito.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A afirmação literal — 7.068 estabelecimentos distintos com AIH no recorte em que MORTE = false — é sustentada pelo resultado da execução. O resultado não demonstra quantos hospitais nunca tiveram óbito, mas a resposta não afirma explicitamente essa condição."
+  }
+}

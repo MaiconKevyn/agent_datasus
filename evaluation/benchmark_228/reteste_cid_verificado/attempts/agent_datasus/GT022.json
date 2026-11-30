@@ -1,0 +1,52 @@
+{
+  "state": "respondido",
+  "answer": "Estabelecimentos distintos com AIH: 6.019.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Estabelecimento sem qualquer óbito em todas as suas AIHs no arquivo = false"
+  ],
+  "sql": "SELECT count(distinct i.CNES) AS hospitais, count(*) AS _base\nFROM internacao i\nWHERE (i.CNES IS NOT NULL AND i.CNES NOT IN (SELECT CNES FROM internacao WHERE CNES IS NOT NULL AND MORTE)) = ?\nLIMIT 51",
+  "params": [
+    false
+  ],
+  "rows": [
+    [
+      6019
+    ]
+  ],
+  "columns": [
+    "hospitais"
+  ],
+  "sql_seconds": 0.72999,
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.142634666990489,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5010,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5007
+        },
+        "output_tokens": 189,
+        "output_tokens_details": {
+          "reasoning_tokens": 80
+        },
+        "total_tokens": 5199
+      }
+    }
+  ],
+  "wall_seconds": 6.425250458007213,
+  "system": "agent_datasus",
+  "id": "GT022",
+  "question": "Quantos hospitais registraram pelo menos uma morte?"
+}

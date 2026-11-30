@@ -1,0 +1,54 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 11.591.052.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Categoria do CID principal (uma letra e dois dígitos) ≥ J12",
+    "Categoria do CID principal (uma letra e dois dígitos) ≤ J18"
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE upper(left(i.DIAG_PRINC, 3)) >= ? AND upper(left(i.DIAG_PRINC, 3)) <= ?\nLIMIT 51",
+  "params": [
+    "J12",
+    "J18"
+  ],
+  "rows": [
+    [
+      11591052
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.5469700000000001,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.9457860410329886,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 3195,
+        "input_tokens_details": {
+          "cache_write_tokens": 37,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 37
+          },
+          "cached_tokens": 3155
+        },
+        "output_tokens": 147,
+        "output_tokens_details": {
+          "reasoning_tokens": 51
+        },
+        "total_tokens": 3342
+      }
+    }
+  ],
+  "wall_seconds": 4.36814829101786,
+  "system": "agent_datasus",
+  "id": "GT139",
+  "question": "Quantas internações tiveram pneumonia como diagnóstico principal, considerando as categorias CID-10 J12 a J18?"
+}

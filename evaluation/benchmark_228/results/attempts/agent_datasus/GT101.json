@@ -1,0 +1,52 @@
+{
+  "state": "respondido",
+  "answer": "Dias de permanência: 364 — Internações (AIHs): 15.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Ranking solicitado: 1 grupos por Dias de permanência."
+  ],
+  "sql": "SELECT i.DIAS_PERM AS dias, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nGROUP BY 1\nORDER BY dias DESC NULLS LAST\nLIMIT 1",
+  "params": [],
+  "rows": [
+    [
+      364,
+      15
+    ]
+  ],
+  "columns": [
+    "dias",
+    "aihs"
+  ],
+  "sql_seconds": 0.19775,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.3048696670448408,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 2354,
+        "input_tokens_details": {
+          "cache_write_tokens": 31,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 31
+          },
+          "cached_tokens": 2320
+        },
+        "output_tokens": 142,
+        "output_tokens_details": {
+          "reasoning_tokens": 77
+        },
+        "total_tokens": 2496
+      }
+    }
+  ],
+  "wall_seconds": 3.4495042089838535,
+  "system": "agent_datasus",
+  "id": "GT101",
+  "question": "Qual foi o maior número de dias de permanência registrado em uma internação?"
+}

@@ -1,0 +1,51 @@
+{
+  "id": "NI09",
+  "system": "agent_datasus",
+  "category": "Financeiro",
+  "difficulty": "fácil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "profissional_medio",
+      "_base",
+      "_validos_profissional_medio"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1098.1235731450186,
+        801809,
+        801809
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1098.12,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa R$ 1.098,12 por AIH, que corresponde à média executada de R$ 1.098,123573..., arredondada a duas casas decimais. A execução também mostra 801.809 registros e 801.809 valores informados, sustentando a ressalva sobre valores informados. O SQL seleciona alta complexidade e ano de saída de 2016; a diferença em relação ao resultado de referência decorre apenas da apresentação sem arredondamento.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A média informada (R$ 1.098,12) corresponde ao resultado da consulta, arredondado a duas casas. A consulta registra 801.809 AIHs no recorte e 801.809 valores válidos de VAL_SP; o catálogo define VAL_SP como valor, em reais, dos serviços profissionais."
+  }
+}

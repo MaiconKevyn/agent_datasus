@@ -1,0 +1,83 @@
+{
+  "id": "GT190",
+  "system": "health-system-chatbot",
+  "category": "socioeconomico",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio",
+      "uf",
+      "taxa_mortalidade_infantil"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "Rio da Conceição",
+        "TO",
+        96.77
+      ],
+      [
+        "Mirim Doce",
+        "SC",
+        95.24
+      ],
+      [
+        "Cruzália",
+        "SP",
+        90.91
+      ],
+      [
+        "Capão Alto",
+        "SC",
+        90.91
+      ],
+      [
+        "Porto Vera Cruz",
+        "RS",
+        90.91
+      ],
+      [
+        "Coronel Pilar",
+        "RS",
+        90.91
+      ],
+      [
+        "Presidente Kubitschek",
+        "MG",
+        83.33
+      ],
+      [
+        "Tio Hugo",
+        "RS",
+        83.33
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa os 10 municípios, suas UFs e as taxas correspondentes, todos de acordo com os resultados obtidos para 2021. O SQL aplica o filtro de ano, ordena as taxas em ordem decrescente e limita o resultado a 10 linhas. A diferença entre o alias da coluna no SQL e o nome esperado é apenas representacional.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez municípios, UFs e valores apresentados correspondem exatamente às linhas retornadas pela consulta. A formulação “taxa de mortalidade infantil” também é compatível com a coluna VL_MORT_INFANTIL. A nota de que o ranking usa o indicador municipal calculado na base é sustentada pelo uso dessa coluna da tabela socioeconomico."
+  }
+}

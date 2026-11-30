@@ -1,0 +1,149 @@
+{
+  "state": "answerable",
+  "answer": "A distribuição é concentrada em UTI adulto tipo II, com **9.001.779 internações**. Em seguida vêm UTI adulto tipo III (**1.764.054**) e UTI neonatal tipo II (**1.430.220**). As demais categorias variam de **1.091.093** a **5.264** internações.",
+  "sql": "SELECT mu.DESCRICAO AS tipo_uti, COUNT(*) AS total_internacoes FROM internacao AS i JOIN marca_uti AS mu ON i.MARCA_UTI = mu.MARCA_UTI WHERE i.VAL_UTI > 0 GROUP BY mu.DESCRICAO ORDER BY total_internacoes DESC;",
+  "rows": [
+    {
+      "tipo_uti": "UTI adulto - tipo II",
+      "total_internacoes": 9001779
+    },
+    {
+      "tipo_uti": "UTI adulto - tipo III",
+      "total_internacoes": 1764054
+    },
+    {
+      "tipo_uti": "UTI neonatal - tipo II",
+      "total_internacoes": 1430220
+    },
+    {
+      "tipo_uti": "UTI infantil - tipo II",
+      "total_internacoes": 821093
+    },
+    {
+      "tipo_uti": "UTI adulto - tipo II COVID 19",
+      "total_internacoes": 477515
+    },
+    {
+      "tipo_uti": "UTI adulto - tipo I",
+      "total_internacoes": 319858
+    },
+    {
+      "tipo_uti": "UTI infantil - tipo III",
+      "total_internacoes": 296712
+    },
+    {
+      "tipo_uti": "UTI neonatal - tipo III",
+      "total_internacoes": 246761
+    },
+    {
+      "tipo_uti": "UTI coronariana tipo II - UCO tipo II",
+      "total_internacoes": 209764
+    },
+    {
+      "tipo_uti": "Não utilizou UTI",
+      "total_internacoes": 95153
+    },
+    {
+      "tipo_uti": "Utilizou mais de um tipo de UTI",
+      "total_internacoes": 65263
+    },
+    {
+      "tipo_uti": "UTI Doador",
+      "total_internacoes": 51976
+    },
+    {
+      "tipo_uti": "UTI de queimados",
+      "total_internacoes": 36012
+    },
+    {
+      "tipo_uti": "UTI infantil - tipo I",
+      "total_internacoes": 30649
+    },
+    {
+      "tipo_uti": "UTI coronariana tipo III - UCO tipo III",
+      "total_internacoes": 23708
+    },
+    {
+      "tipo_uti": "UTI neonatal - tipo I",
+      "total_internacoes": 14861
+    },
+    {
+      "tipo_uti": "UTI pediátrica - tipo II COVID 19",
+      "total_internacoes": 5264
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.22086501121520996,
+  "executed": true,
+  "kind": "answered",
+  "latency": 8.035881125018932,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8664,
+        "completion_tokens": 187,
+        "total_tokens": 8851,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 19,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8902,
+        "completion_tokens": 405,
+        "total_tokens": 9307,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 257,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 221,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 598,
+        "completion_tokens": 77,
+        "total_tokens": 675,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 8.939125249977224,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT200",
+  "question": "Qual a distribuição de internações por tipo de UTI registrada?"
+}

@@ -1,0 +1,95 @@
+{
+  "id": "GT233",
+  "original": {
+    "id": "GT233",
+    "difficulty": "hard",
+    "question": "Quais codigos de municipio de residencia sem correspondencia aparecem com maior volume de internacoes?",
+    "query": "SELECT i.\"MUNIC_RES\" AS codigo_municipio_residencia, COUNT(*) AS total_internacoes FROM internacoes i LEFT JOIN municipios m ON i.\"MUNIC_RES\" = m.\"CO_MUNICIPIO_6D\" WHERE i.\"MUNIC_RES\" IS NOT NULL AND m.\"CO_MUNICIPIO_6D\" IS NULL GROUP BY i.\"MUNIC_RES\" ORDER BY total_internacoes DESC LIMIT 10;",
+    "tables": [
+      "internacoes",
+      "municipios"
+    ],
+    "notes": "Tema: qualidade de dados. Metrica: orphan_keys_top_n. Denominador/escopo: internacoes com MUNIC_RES sem lookup. Lista codigos MUNIC_RES sem correspondencia em municipios.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...o_municipio_residencia, COUNT(*) AS total_internacoes FROM internacoes i LEFT JOIN municipios m ON i.\"MUNIC_RES\" =...\n                                                                      ^",
+    "seconds": 0.0006098750163801014,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais codigos de municipio de residencia sem correspondencia aparecem com maior volume de internacoes?",
+    "sql": "SELECT i.\"MUNIC_RES\" AS codigo_municipio_residencia, COUNT(*) AS total_internacoes FROM internacao i LEFT JOIN municipios m ON i.\"MUNIC_RES\" = m.\"CO_MUNICIPIO_6D\" WHERE i.\"MUNIC_RES\" IS NOT NULL AND m.\"CO_MUNICIPIO_6D\" IS NULL GROUP BY i.\"MUNIC_RES\" ORDER BY total_internacoes DESC",
+    "category": "join_dimensao",
+    "prior_reason": "Pergunta é justamente sobre códigos sem correspondência; no sihrd9 são as regiões administrativas do DF."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais são os 10 códigos de município de residência sem correspondência na dimensão de municípios com maior volume de internações?",
+    "sql": "SELECT i.\"MUNIC_RES\" AS codigo_municipio_residencia, COUNT(*) AS total_internacoes FROM internacao i LEFT JOIN municipios m ON i.\"MUNIC_RES\" = m.\"CO_MUNICIPIO_6D\" WHERE i.\"MUNIC_RES\" IS NOT NULL AND m.\"CO_MUNICIPIO_6D\" IS NULL GROUP BY i.\"MUNIC_RES\" ORDER BY total_internacoes DESC LIMIT 10",
+    "reason": "A consulta candidata identifica corretamente códigos de residência sem correspondência e conta internações sem multiplicação pelo join. Porém, omite o limite de 10 presente na intenção original; a pergunta foi explicitada para corresponder a esse limite. Os códigos sem correspondência incluem códigos de regiões administrativas do DF ausentes da dimensão.",
+    "second_review": {
+      "status": "Corrected",
+      "question": "Quais códigos de município de residência sem correspondência na dimensão de municípios aparecem com maior volume de internações?",
+      "reason": "A consulta identifica e ordena corretamente os códigos de MUNIC_RES sem correspondência. Porém, o resultado executado contém apenas quatro códigos, não dez; retirei do texto a promessa de listar 10."
+    }
+  },
+  "status": "Unverifiable",
+  "question": "Quais são os 10 códigos de município de residência sem correspondência na dimensão de municípios com maior volume de internações?",
+  "sql": "SELECT i.\"MUNIC_RES\" AS codigo_municipio_residencia, COUNT(*) AS total_internacoes FROM internacao i LEFT JOIN municipios m ON i.\"MUNIC_RES\" = m.\"CO_MUNICIPIO_6D\" WHERE i.\"MUNIC_RES\" IS NOT NULL AND m.\"CO_MUNICIPIO_6D\" IS NULL GROUP BY i.\"MUNIC_RES\" ORDER BY total_internacoes DESC LIMIT 10",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "codigo_municipio_residencia",
+      "total_internacoes"
+    ],
+    "rows": [
+      [
+        530040,
+        253469
+      ],
+      [
+        530180,
+        135547
+      ],
+      [
+        530120,
+        126510
+      ],
+      [
+        530140,
+        110797
+      ],
+      [
+        530060,
+        99718
+      ],
+      [
+        530170,
+        95009
+      ],
+      [
+        530110,
+        83205
+      ],
+      [
+        530150,
+        80686
+      ],
+      [
+        530130,
+        59013
+      ],
+      [
+        530070,
+        56409
+      ]
+    ],
+    "truncated": false,
+    "seconds": 13.25476866599638
+  },
+  "difficulty": "hard",
+  "category": "join_dimensao"
+}

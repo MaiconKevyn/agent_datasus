@@ -1,0 +1,43 @@
+{
+  "id": "GT075",
+  "original": {
+    "id": "GT075",
+    "difficulty": "medium",
+    "question": "Quantas mortes foram registradas em cada um dos estados MA e no RS?",
+    "query": "SELECT mu.\"SG_UF\", COUNT(*) AS total_mortes FROM internacoes i JOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\" WHERE i.\"MORTE\" = true AND mu.\"SG_UF\" IN ('MA', 'RS') GROUP BY mu.\"SG_UF\" ORDER BY total_mortes DESC;",
+    "tables": [
+      "internacoes",
+      "municipios"
+    ],
+    "notes": "CRITICAL: 'nos estados X e Y' → GROUP BY estado to return per-state breakdown. Result: RS ~608,450 / MA ~152,427.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT mu.\"SG_UF\", COUNT(*) AS total_mortes FROM internacoes i JOIN municipios mu ON i.\"MUNIC_RES\" = mu....\n                                                         ^",
+    "seconds": 0.0006178749608807266,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantas mortes foram registradas em cada um dos estados MA e no RS?",
+    "sql": "SELECT mu.\"SG_UF\", COUNT(*) AS total_mortes FROM internacao i JOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\" WHERE i.\"MORTE\" = true AND mu.\"SG_UF\" IN ('MA', 'RS') GROUP BY mu.\"SG_UF\" ORDER BY total_mortes DESC",
+    "category": "join_dimensao",
+    "prior_reason": "'Em cada estado' aceita residência ou local do atendimento."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quantas internações com óbito foram registradas entre pacientes residentes no Maranhão (MA) e no Rio Grande do Sul (RS), separadas por estado de residência?",
+    "reason": "A consulta conta AIHs com MORTE = true e agrupa pelo estado obtido de MUNIC_RES, portanto mede óbitos por estado de residência do paciente, não por local do atendimento. A pergunta foi ajustada para explicitar essa convenção e a granularidade de internações. O SQL candidato corresponde a essa intenção; a falha de execução informada é por falta de memória, não indica erro semântico."
+  },
+  "status": "Unverifiable",
+  "question": "Quantas internações com óbito foram registradas entre pacientes residentes no Maranhão (MA) e no Rio Grande do Sul (RS), separadas por estado de residência?",
+  "sql": "SELECT mu.\"SG_UF\", COUNT(*) AS total_mortes FROM internacao i JOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\" WHERE i.\"MORTE\" = true AND mu.\"SG_UF\" IN ('MA', 'RS') GROUP BY mu.\"SG_UF\" ORDER BY total_mortes DESC",
+  "expected": {
+    "ok": false,
+    "error": "Out of Memory Error: failed to pin block of size 256.0 KiB (2.7 GiB/2.7 GiB used)\n\nPossible solutions:\n* Reducing the number of threads (SET threads=X)\n* Disabling insertion-order preservation (SET preserve_insertion_order=false)\n* Increasing the memory limit (SET memory_limit='...GB')\n\nSee also https://duckdb.org/docs/stable/guides/performance/how_to_tune_workloads",
+    "seconds": 0.7039691249956377
+  },
+  "difficulty": "medium",
+  "category": "join_dimensao"
+}

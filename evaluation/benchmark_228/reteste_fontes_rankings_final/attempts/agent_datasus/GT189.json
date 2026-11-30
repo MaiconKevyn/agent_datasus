@@ -1,0 +1,159 @@
+{
+  "state": "respondido",
+  "answer": "UF do município: AC — Média simples das taxas municipais de médicos por mil habitantes: 0,82.\nUF do município: AL — Média simples das taxas municipais de médicos por mil habitantes: 1,57.\nUF do município: AM — Média simples das taxas municipais de médicos por mil habitantes: 0,77.\nUF do município: AP — Média simples das taxas municipais de médicos por mil habitantes: 0,80.\nUF do município: BA — Média simples das taxas municipais de médicos por mil habitantes: 1,35.\nUF do município: CE — Média simples das taxas municipais de médicos por mil habitantes: 1,32.\nUF do município: DF — Média simples das taxas municipais de médicos por mil habitantes: 3,92.\nUF do município: ES — Média simples das taxas municipais de médicos por mil habitantes: 2,56.\nUF do município: GO — Média simples das taxas municipais de médicos por mil habitantes: 1,83.\nUF do município: MA — Média simples das taxas municipais de médicos por mil habitantes: 0,85.\nUF do município: MG — Média simples das taxas municipais de médicos por mil habitantes: 2,06.\nUF do município: MS — Média simples das taxas municipais de médicos por mil habitantes: 1,80.\nUF do município: MT — Média simples das taxas municipais de médicos por mil habitantes: 1,38.\nUF do município: PA — Média simples das taxas municipais de médicos por mil habitantes: 0,80.\nUF do município: PB — Média simples das taxas municipais de médicos por mil habitantes: 1,37.\nUF do município: PE — Média simples das taxas municipais de médicos por mil habitantes: 1,37.\nUF do município: PI — Média simples das taxas municipais de médicos por mil habitantes: 0,84.\nUF do município: PR — Média simples das taxas municipais de médicos por mil habitantes: 2,01.\nUF do município: RJ — Média simples das taxas municipais de médicos por mil habitantes: 3,54.\nUF do município: RN — Média simples das taxas municipais de médicos por mil habitantes: 1,56.\nUF do município: RO — Média simples das taxas municipais de médicos por mil habitantes: 1,39.\nUF do município: RR — Média simples das taxas municipais de médicos por mil habitantes: 0,88.\nUF do município: RS — Média simples das taxas municipais de médicos por mil habitantes: 2,61.\nUF do município: SC — Média simples das taxas municipais de médicos por mil habitantes: 2,66.\nUF do município: SE — Média simples das taxas municipais de médicos por mil habitantes: 1,25.\nUF do município: SP — Média simples das taxas municipais de médicos por mil habitantes: 2,96.\nUF do município: TO — Média simples das taxas municipais de médicos por mil habitantes: 0,99.",
+  "context": [
+    "Unidade de análise: registros município-ano.",
+    "Anos disponíveis (indicador): 2008, 2009, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2024.",
+    "Ano do indicador = 2021",
+    "Média simples das taxas municipais de médicos por mil habitantes: há registros sem valor informado. O cálculo usa os valores disponíveis."
+  ],
+  "sql": "SELECT ms.SG_UF AS uf, avg(s.VL_MEDICOS_1000) AS media_medicos_por_mil, count(*) AS _base, count(s.VL_MEDICOS_1000) AS _validos_media_medicos_por_mil\nFROM socioeconomico s\nLEFT JOIN municipios ms ON ms.CO_MUNICIPIO_6D = s.CO_MUNICIPIO_6D\nWHERE s.NU_ANO = ?\nGROUP BY 1\nORDER BY uf ASC NULLS LAST\nLIMIT 30001",
+  "params": [
+    2021
+  ],
+  "rows": [
+    [
+      "AC",
+      0.8197045454545456
+    ],
+    [
+      "AL",
+      1.5681549019607839
+    ],
+    [
+      "AM",
+      0.7720532258064516
+    ],
+    [
+      "AP",
+      0.79815625
+    ],
+    [
+      "BA",
+      1.3541318944844112
+    ],
+    [
+      "CE",
+      1.319524456521739
+    ],
+    [
+      "DF",
+      3.922
+    ],
+    [
+      "ES",
+      2.5559294871794878
+    ],
+    [
+      "GO",
+      1.826603658536585
+    ],
+    [
+      "MA",
+      0.8453059907834102
+    ],
+    [
+      "MG",
+      2.056308323563891
+    ],
+    [
+      "MS",
+      1.7972329113924053
+    ],
+    [
+      "MT",
+      1.3837842857142857
+    ],
+    [
+      "PA",
+      0.795601388888889
+    ],
+    [
+      "PB",
+      1.3699170403587453
+    ],
+    [
+      "PE",
+      1.3712556756756757
+    ],
+    [
+      "PI",
+      0.8432455357142856
+    ],
+    [
+      "PR",
+      2.0129721804511305
+    ],
+    [
+      "RJ",
+      3.541500000000001
+    ],
+    [
+      "RN",
+      1.559236526946108
+    ],
+    [
+      "RO",
+      1.3922500000000004
+    ],
+    [
+      "RR",
+      0.88304
+    ],
+    [
+      "RS",
+      2.6083710261569384
+    ],
+    [
+      "SC",
+      2.6638928813559315
+    ],
+    [
+      "SE",
+      1.2510119999999996
+    ],
+    [
+      "SP",
+      2.9634840310077526
+    ],
+    [
+      "TO",
+      0.98791726618705
+    ]
+  ],
+  "columns": [
+    "uf",
+    "media_medicos_por_mil"
+  ],
+  "sql_seconds": 0.00277,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.1137263330165297,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5680,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5677
+        },
+        "output_tokens": 170,
+        "output_tokens_details": {
+          "reasoning_tokens": 55
+        },
+        "total_tokens": 5850
+      }
+    }
+  ],
+  "wall_seconds": 4.117612874950282,
+  "system": "agent_datasus",
+  "id": "GT189",
+  "question": "Qual a média municipal de médicos por mil habitantes, por UF, em 2021?"
+}

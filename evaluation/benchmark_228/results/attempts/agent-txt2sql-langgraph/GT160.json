@@ -1,0 +1,84 @@
+{
+  "state": "answerable",
+  "answer": "Há **27.769.321 internações** com data de entrada fora do período de 2007 a 2023.",
+  "sql": "SELECT COUNT(*) AS total_internacoes_fora_periodo FROM internacao WHERE DT_INTER < DATE '2007-01-01' OR DT_INTER >= DATE '2024-01-01';",
+  "rows": [
+    {
+      "total_internacoes_fora_periodo": 27769321
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.08470320701599121,
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.916212667012587,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8671,
+        "completion_tokens": 141,
+        "total_tokens": 8812,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 26,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8864,
+        "completion_tokens": 298,
+        "total_tokens": 9162,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 219,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 159,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 176,
+        "completion_tokens": 29,
+        "total_tokens": 205,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 6.869050709006842,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT160",
+  "question": "Quantas internações têm data de entrada fora do período de 2007 a 2023?"
+}

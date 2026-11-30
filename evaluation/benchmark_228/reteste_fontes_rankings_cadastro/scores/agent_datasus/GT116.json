@@ -1,0 +1,92 @@
+{
+  "id": "GT116",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid_principal",
+      "inicial",
+      "final",
+      "diferenca"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "O820",
+        173224,
+        560920,
+        387696
+      ],
+      [
+        "I219",
+        233888,
+        528527,
+        294639
+      ],
+      [
+        "I64",
+        570769,
+        862461,
+        291692
+      ],
+      [
+        "A419",
+        216587,
+        503673,
+        287086
+      ],
+      [
+        "A499",
+        120224,
+        400736,
+        280512
+      ],
+      [
+        "N390",
+        586235,
+        851831,
+        265596
+      ],
+      [
+        "J159",
+        205867,
+        426065,
+        220198
+      ],
+      [
+        "S525",
+        158652,
+        363046,
+        204394
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 10 diagnósticos com maior crescimento, com códigos, descrições e contagens que correspondem aos resultados esperados. Os valores dos dois períodos e os crescimentos estão corretos; o SQL retorna os códigos em vez das descrições, mas identifica as mesmas entidades e calcula as contagens e diferenças solicitadas.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": false,
+    "reason": "Os códigos, contagens e crescimentos absolutos correspondem à execução, e os períodos usam a data de entrada (DT_INTER), conforme pedido. Porém, os rótulos descritivos dos diagnósticos não aparecem na execução nem nos metadados fornecidos; não é possível confirmar esses textos com os dados disponíveis."
+  }
+}

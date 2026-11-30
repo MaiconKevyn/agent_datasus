@@ -1,0 +1,52 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 17.340.897.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Mês de entrada em qualquer ano (1–12) = 1"
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE month(i.DT_INTER) = ?\nLIMIT 30001",
+  "params": [
+    1
+  ],
+  "rows": [
+    [
+      17340897
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.15208000000000002,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.282491832971573,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5637,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5634
+        },
+        "output_tokens": 110,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 5747
+      }
+    }
+  ],
+  "wall_seconds": 3.9666256249765866,
+  "system": "agent_datasus",
+  "id": "GT154",
+  "question": "Quantas internações ocorreram no mês de janeiro? Considere a data de internação (entrada)."
+}

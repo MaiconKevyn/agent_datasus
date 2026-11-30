@@ -1,0 +1,83 @@
+{
+  "id": "GT234",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "capitulo_cid",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "I. Algumas doenças infecciosas e parasitárias",
+        501318,
+        501318
+      ],
+      [
+        "IX. Doenças do aparelho circulatório",
+        443207,
+        443207
+      ],
+      [
+        "XVI. Algumas afecções originadas no período perinatal",
+        280884,
+        280884
+      ],
+      [
+        "X. Doenças do aparelho respiratório",
+        232159,
+        232159
+      ],
+      [
+        "XIX. Lesões, envenenamento e outras consequências de causas externas",
+        120541,
+        120541
+      ],
+      [
+        "XIV. Doenças do aparelho geniturinário",
+        113983,
+        113983
+      ],
+      [
+        "XI. Doenças do aparelho digestivo",
+        89112,
+        89112
+      ],
+      [
+        "II. Neoplasias [tumores]",
+        86820,
+        86820
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 10 capítulos CID mais frequentes entre as internações acima do percentil 99, com os respectivos números de AIHs. Os rótulos e as contagens coincidem com os resultados disponíveis. O SQL aplica o filtro pelo percentil 99 e ordena os capítulos pela contagem; a coluna auxiliar repetida não altera o resultado relevante.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez capítulos, seus rótulos e as contagens de AIHs correspondem às linhas retornadas pela execução. O filtro aplicado é VAL_TOT acima do percentil 99 calculado sobre a tabela internacao, e a unidade de análise é AIH, conforme o catálogo."
+  }
+}

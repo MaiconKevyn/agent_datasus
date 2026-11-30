@@ -1,0 +1,83 @@
+{
+  "id": "GT067",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "especialidade",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 16,
+    "rows": [
+      [
+        "BUCO MAXILO FACIAL",
+        67953885,
+        67953885
+      ],
+      [
+        "CARDIOLOGIA",
+        37822440,
+        37822440
+      ],
+      [
+        "CIRURGIA GERAL",
+        76642691,
+        76642691
+      ],
+      [
+        "CIRURGICO/DIAGNOSTICO/TERAPEUTICO",
+        22636907,
+        22636907
+      ],
+      [
+        "ENDOCRINOLOGIA",
+        404202,
+        404202
+      ],
+      [
+        "GASTROENTEROLOGIA",
+        3121276,
+        3121276
+      ],
+      [
+        "GINECOLOGIA",
+        120359,
+        120359
+      ],
+      [
+        "NEFROLOGIAUROLOGIA",
+        287498,
+        287498
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "rotulo",
+  "reason": "A resposta informa corretamente contagens que aparecem na execução, mas associa os valores a rótulos diferentes dos da referência: por exemplo, 67.953.885 corresponde a “Cirúrgico” na referência, não a “BUCO MAXILO FACIAL”; 76.642.691 corresponde a “Clínico”, não a “CIRURGIA GERAL”. Além disso, não apresenta as demais especialidades e contagens, apenas remete aos detalhes da consulta. O SQL agrupa pelas descrições da tabela de especialidades, que não representam os rótulos pedidos na referência.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": true,
+    "reason": "Os números apresentados correspondem às linhas retornadas pela consulta, mas os rótulos não são especialidades válidas para agrupar internacao.ESPEC: o catálogo alerta que essa coluna usa uma codificação diferente da tabela especialidade. Assim, por exemplo, as 67.953.885 AIHs rotuladas como BUCO MAXILO FACIAL são na verdade o total de ESPEC=1 (Cirúrgico), e 37.822.440 rotuladas como CARDIOLOGIA são o total de ESPEC=2 (Obstétrico). A resposta atribui rótulos incorretos às contagens centrais."
+  }
+}

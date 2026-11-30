@@ -1,0 +1,851 @@
+{
+  "state": "answered",
+  "answer": "A prévia mostra 112 procedimentos, ordenados por volume, mas está limitada e não permite identificar o procedimento que completa o corte de 80% nem o total acumulado final. O maior volume é de parto normal, com 17.714.531 registros (8,20% do total), seguido pelo tratamento de pneumonias ou influenza, com 11.962.505 (acumulado de 13,73%), e parto cesariano, com 11.426.854 (19,02%). Os registros foram interpretados como linhas da tabela de procedimentos realizados; ocorrências repetidas do mesmo procedimento são contadas separadamente.",
+  "sql": "WITH volumes AS (\n  SELECT ip.PROC_REA AS codigo_procedimento,\n         COALESCE(p.NOME_PROC, pm.NOME_PROC, 'Procedimento sem descrição') AS procedimento,\n         COUNT(*) AS registros\n  FROM internacao_procedimento ip\n  LEFT JOIN procedimentos p ON ip.PROC_REA = p.PROC_REA\n  LEFT JOIN procedimentos_manuais pm ON ip.PROC_REA = pm.PROC_REA\n  GROUP BY ip.PROC_REA, p.NOME_PROC, pm.NOME_PROC\n), acumulados AS (\n  SELECT codigo_procedimento,\n         procedimento,\n         registros,\n         SUM(registros) OVER (\n           ORDER BY registros DESC, codigo_procedimento\n           ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n         ) AS registros_acumulados,\n         SUM(registros) OVER () AS total_registros\n  FROM volumes\n)\nSELECT codigo_procedimento,\n       procedimento,\n       registros,\n       registros_acumulados,\n       ROUND(100.0 * registros_acumulados / total_registros, 2) AS percentual_acumulado\nFROM acumulados\nWHERE registros_acumulados - registros < 0.80 * total_registros\nORDER BY registros DESC, codigo_procedimento",
+  "rows": [
+    {
+      "codigo_procedimento": "0310010039",
+      "procedimento": "PARTO NORMAL",
+      "registros": 17714531,
+      "registros_acumulados": 17714531,
+      "percentual_acumulado": 8.2
+    },
+    {
+      "codigo_procedimento": "0303140151",
+      "procedimento": "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+      "registros": 11962505,
+      "registros_acumulados": 29677036,
+      "percentual_acumulado": 13.73
+    },
+    {
+      "codigo_procedimento": "0411010034",
+      "procedimento": "PARTO CESARIANO",
+      "registros": 11426854,
+      "registros_acumulados": 41103890,
+      "percentual_acumulado": 19.02
+    },
+    {
+      "codigo_procedimento": "0303010061",
+      "procedimento": "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+      "registros": 4765150,
+      "registros_acumulados": 45869040,
+      "percentual_acumulado": 21.22
+    },
+    {
+      "codigo_procedimento": "0303010037",
+      "procedimento": "TRATAMENTO DE OUTRAS DOENCAS BACTERIANAS",
+      "registros": 4592711,
+      "registros_acumulados": 50461751,
+      "percentual_acumulado": 23.34
+    },
+    {
+      "codigo_procedimento": "0415010012",
+      "procedimento": "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+      "registros": 4393964,
+      "registros_acumulados": 54855715,
+      "percentual_acumulado": 25.38
+    },
+    {
+      "codigo_procedimento": "0303170093",
+      "procedimento": "TRATAMENTO EM PSIQUIATRIA (POR DIA)",
+      "registros": 4282808,
+      "registros_acumulados": 59138523,
+      "percentual_acumulado": 27.36
+    },
+    {
+      "codigo_procedimento": "0303140046",
+      "procedimento": "TRATAMENTO DAS DOENCAS CRONICAS DAS VIAS AEREAS INFERIORES",
+      "registros": 4058453,
+      "registros_acumulados": 63196976,
+      "percentual_acumulado": 29.24
+    },
+    {
+      "codigo_procedimento": "0303060212",
+      "procedimento": "TRATAMENTO DE INSUFICIENCIA CARDIACA",
+      "registros": 4041532,
+      "registros_acumulados": 67238508,
+      "percentual_acumulado": 31.11
+    },
+    {
+      "codigo_procedimento": "0301060088",
+      "procedimento": "DIAGNOSTICO E/OU ATENDIMENTO DE URGENCIA EM CLINICA MEDICA",
+      "registros": 3735057,
+      "registros_acumulados": 70973565,
+      "percentual_acumulado": 32.83
+    },
+    {
+      "codigo_procedimento": "0303100044",
+      "procedimento": "TRATAMENTO DE INTERCORRENCIAS CLINICAS NA GRAVIDEZ",
+      "registros": 3642515,
+      "registros_acumulados": 74616080,
+      "percentual_acumulado": 34.52
+    },
+    {
+      "codigo_procedimento": "0303040149",
+      "procedimento": "TRATAMENTO DE ACIDENTE VASCULAR CEREBRAL - AVC (ISQUEMICO OU HEMORRAGICO AGUDO)",
+      "registros": 3481380,
+      "registros_acumulados": 78097460,
+      "percentual_acumulado": 36.13
+    },
+    {
+      "codigo_procedimento": "0411020013",
+      "procedimento": "CURETAGEM POS-ABORTAMENTO / PUERPERAL",
+      "registros": 3096709,
+      "registros_acumulados": 81194169,
+      "percentual_acumulado": 37.56
+    },
+    {
+      "codigo_procedimento": "0303150050",
+      "procedimento": "TRATAMENTO DE OUTRAS DOENCAS DO APARELHO URINARIO",
+      "registros": 2794208,
+      "registros_acumulados": 83988377,
+      "percentual_acumulado": 38.85
+    },
+    {
+      "codigo_procedimento": "0411010026",
+      "procedimento": "PARTO CESARIANO EM GESTACAO DE ALTO RISCO",
+      "registros": 2409371,
+      "registros_acumulados": 86397748,
+      "percentual_acumulado": 39.97
+    },
+    {
+      "codigo_procedimento": "0407030026",
+      "procedimento": "COLECISTECTOMIA",
+      "registros": 2239384,
+      "registros_acumulados": 88637132,
+      "percentual_acumulado": 41.01
+    },
+    {
+      "codigo_procedimento": "0304100021",
+      "procedimento": "TRATAMENTO CLINICO DE PACIENTE ONCOLOGICO",
+      "registros": 2222783,
+      "registros_acumulados": 90859915,
+      "percentual_acumulado": 42.03
+    },
+    {
+      "codigo_procedimento": "0407040102",
+      "procedimento": "HERNIOPLASTIA INGUINAL / CRURAL (UNILATERAL)",
+      "registros": 2192076,
+      "registros_acumulados": 93051991,
+      "percentual_acumulado": 43.05
+    },
+    {
+      "codigo_procedimento": "0308010019",
+      "procedimento": "TRATAMENTO DE TRAUMATISMOS DE LOCALIZACAO ESPECIFICADA / NAO ESPECIFICADA",
+      "registros": 2070015,
+      "registros_acumulados": 95122006,
+      "percentual_acumulado": 44.01
+    },
+    {
+      "codigo_procedimento": "0304100013",
+      "procedimento": "TRATAMENTO DE INTERCORRENCIAS CLINICAS DE PACIENTE ONCOLOGICO",
+      "registros": 1946262,
+      "registros_acumulados": 97068268,
+      "percentual_acumulado": 44.91
+    },
+    {
+      "codigo_procedimento": "0305020013",
+      "procedimento": "TRATAMENTO DA PIELONEFRITE",
+      "registros": 1931776,
+      "registros_acumulados": 99000044,
+      "percentual_acumulado": 45.8
+    },
+    {
+      "codigo_procedimento": "0303070102",
+      "procedimento": "TRATAMENTO DE OUTRAS DOENCAS DO APARELHO DIGESTIVO",
+      "registros": 1898545,
+      "registros_acumulados": 100898589,
+      "percentual_acumulado": 46.68
+    },
+    {
+      "codigo_procedimento": "0407020039",
+      "procedimento": "APENDICECTOMIA",
+      "registros": 1829923,
+      "registros_acumulados": 102728512,
+      "percentual_acumulado": 47.52
+    },
+    {
+      "codigo_procedimento": "0303030038",
+      "procedimento": "TRATAMENTO DE DIABETES MELLITUS",
+      "registros": 1824621,
+      "registros_acumulados": 104553133,
+      "percentual_acumulado": 48.37
+    },
+    {
+      "codigo_procedimento": "0303010223",
+      "procedimento": "TRATAMENTO DE INFECCAO PELO CORONAVIRUS ? COVID 19",
+      "registros": 1792677,
+      "registros_acumulados": 106345810,
+      "percentual_acumulado": 49.2
+    },
+    {
+      "codigo_procedimento": "0303070129",
+      "procedimento": "TRATAMENTO DE TRANSTORNOS DAS VIAS BILIARES E PANCREAS",
+      "registros": 1673930,
+      "registros_acumulados": 108019740,
+      "percentual_acumulado": 49.97
+    },
+    {
+      "codigo_procedimento": "0415040035",
+      "procedimento": "DEBRIDAMENTO DE ULCERA / DE TECIDOS DESVITALIZADOS",
+      "registros": 1553741,
+      "registros_acumulados": 109573481,
+      "percentual_acumulado": 50.69
+    },
+    {
+      "codigo_procedimento": "0301060070",
+      "procedimento": "DIAGNOSTICO E/OU ATENDIMENTO DE URGENCIA EM CLINICA CIRURGICA",
+      "registros": 1521711,
+      "registros_acumulados": 111095192,
+      "percentual_acumulado": 51.39
+    },
+    {
+      "codigo_procedimento": "0310010047",
+      "procedimento": "PARTO NORMAL EM GESTACAO DE ALTO RISCO",
+      "registros": 1512945,
+      "registros_acumulados": 112608137,
+      "percentual_acumulado": 52.09
+    },
+    {
+      "codigo_procedimento": "0407030034",
+      "procedimento": "COLECISTECTOMIA VIDEOLAPAROSCOPICA",
+      "registros": 1457396,
+      "registros_acumulados": 114065533,
+      "percentual_acumulado": 52.77
+    },
+    {
+      "codigo_procedimento": "0303160039",
+      "procedimento": "TRATAMENTO DE OUTROS TRANSTORNOS ORIGINADOS NO PERIODO PERINATAL",
+      "registros": 1436098,
+      "registros_acumulados": 115501631,
+      "percentual_acumulado": 53.43
+    },
+    {
+      "codigo_procedimento": "0303060107",
+      "procedimento": "TRATAMENTO DE CRISE HIPERTENSIVA",
+      "registros": 1402856,
+      "registros_acumulados": 116904487,
+      "percentual_acumulado": 54.08
+    },
+    {
+      "codigo_procedimento": "0303080078",
+      "procedimento": "TRATAMENTO DE ESTREPTOCOCCIAS",
+      "registros": 1398823,
+      "registros_acumulados": 118303310,
+      "percentual_acumulado": 54.73
+    },
+    {
+      "codigo_procedimento": "0301060010",
+      "procedimento": "DIAGNOSTICO E/OU ATENDIMENTO DE URGENCIA EM CLINICA PEDIATRICA",
+      "registros": 1393566,
+      "registros_acumulados": 119696876,
+      "percentual_acumulado": 55.37
+    },
+    {
+      "codigo_procedimento": "0303080060",
+      "procedimento": "TRATAMENTO DE ESTAFILOCOCCIAS",
+      "registros": 1386623,
+      "registros_acumulados": 121083499,
+      "percentual_acumulado": 56.02
+    },
+    {
+      "codigo_procedimento": "0303060190",
+      "procedimento": "TRATAMENTO DE INFARTO AGUDO DO MIOCARDIO",
+      "registros": 1296589,
+      "registros_acumulados": 122380088,
+      "percentual_acumulado": 56.62
+    },
+    {
+      "codigo_procedimento": "0303060280",
+      "procedimento": "TRATAMENTO DE SINDROME CORONARIANA AGUDA",
+      "registros": 1213511,
+      "registros_acumulados": 123593599,
+      "percentual_acumulado": 57.18
+    },
+    {
+      "codigo_procedimento": "0407040129",
+      "procedimento": "HERNIOPLASTIA UMBILICAL",
+      "registros": 1199858,
+      "registros_acumulados": 124793457,
+      "percentual_acumulado": 57.73
+    },
+    {
+      "codigo_procedimento": "0303070064",
+      "procedimento": "TRATAMENTO DE DOENCAS DO ESOFAGO ESTOMAGO E DUODENO",
+      "registros": 1177302,
+      "registros_acumulados": 125970759,
+      "percentual_acumulado": 58.28
+    },
+    {
+      "codigo_procedimento": "0303140135",
+      "procedimento": "TRATAMENTO DE OUTRAS DOENCAS DO APARELHO RESPIRATORIO",
+      "registros": 1172357,
+      "registros_acumulados": 127143116,
+      "percentual_acumulado": 58.82
+    },
+    {
+      "codigo_procedimento": "0415030013",
+      "procedimento": "TRATAMENTO CIRURGICO EM POLITRAUMATIZADO",
+      "registros": 1134641,
+      "registros_acumulados": 128277757,
+      "percentual_acumulado": 59.34
+    },
+    {
+      "codigo_procedimento": "0303140143",
+      "procedimento": "TRATAMENTO DE OUTRAS INFECCOES AGUDAS DAS VIAS AEREAS INFERIORES",
+      "registros": 1083147,
+      "registros_acumulados": 129360904,
+      "percentual_acumulado": 59.84
+    },
+    {
+      "codigo_procedimento": "0415020034",
+      "procedimento": "OUTROS PROCEDIMENTOS COM CIRURGIAS SEQUENCIAIS",
+      "registros": 1073048,
+      "registros_acumulados": 130433952,
+      "percentual_acumulado": 60.34
+    },
+    {
+      "codigo_procedimento": "0409060135",
+      "procedimento": "HISTERECTOMIA TOTAL",
+      "registros": 1017558,
+      "registros_acumulados": 131451510,
+      "percentual_acumulado": 60.81
+    },
+    {
+      "codigo_procedimento": "0305020056",
+      "procedimento": "TRATAMENTO DE INSUFICIENCIA RENAL CRONICA",
+      "registros": 1004838,
+      "registros_acumulados": 132456348,
+      "percentual_acumulado": 61.28
+    },
+    {
+      "codigo_procedimento": "0303030046",
+      "procedimento": "TRATAMENTO DE DISTURBIOS METABOLICOS",
+      "registros": 1003190,
+      "registros_acumulados": 133459538,
+      "percentual_acumulado": 61.74
+    },
+    {
+      "codigo_procedimento": "0304080020",
+      "procedimento": "INTERNACAO P/ QUIMIOTERAPIA DE ADMINISTRACAO CONTINUA",
+      "registros": 992057,
+      "registros_acumulados": 134451595,
+      "percentual_acumulado": 62.2
+    },
+    {
+      "codigo_procedimento": "0303010010",
+      "procedimento": "TRATAMENTO DE DENGUE CLASSICA",
+      "registros": 990900,
+      "registros_acumulados": 135442495,
+      "percentual_acumulado": 62.66
+    },
+    {
+      "codigo_procedimento": "0303070072",
+      "procedimento": "TRATAMENTO DE DOENCAS DO FIGADO",
+      "registros": 964560,
+      "registros_acumulados": 136407055,
+      "percentual_acumulado": 63.1
+    },
+    {
+      "codigo_procedimento": "0303160063",
+      "procedimento": "TRATAMENTO DE TRANSTORNOS RESPIRATORIOS E CARDIOVASCULARES ESPECIFICOS DO PERIODO NEONATAL",
+      "registros": 908258,
+      "registros_acumulados": 137315313,
+      "percentual_acumulado": 63.52
+    },
+    {
+      "codigo_procedimento": "0303160055",
+      "procedimento": "TRATAMENTO DE TRANSTORNOS RELACIONADOS C/ A DURACAO DA GESTACAO E C/ O CRESCIMENTO FETAL",
+      "registros": 890658,
+      "registros_acumulados": 138205971,
+      "percentual_acumulado": 63.94
+    },
+    {
+      "codigo_procedimento": "0409060186",
+      "procedimento": "LAQUEADURA TUBARIA",
+      "registros": 886803,
+      "registros_acumulados": 139092774,
+      "percentual_acumulado": 64.35
+    },
+    {
+      "codigo_procedimento": "0303160047",
+      "procedimento": "TRATAMENTO DE TRANSTORNOS HEMORRAGICOS E HEMATOLOGICOS DO FETO E DO RECEM-NASCIDO",
+      "registros": 875143,
+      "registros_acumulados": 139967917,
+      "percentual_acumulado": 64.75
+    },
+    {
+      "codigo_procedimento": "0409050083",
+      "procedimento": "POSTECTOMIA",
+      "registros": 871633,
+      "registros_acumulados": 140839550,
+      "percentual_acumulado": 65.15
+    },
+    {
+      "codigo_procedimento": "0411010042",
+      "procedimento": "PARTO CESARIANO C/ LAQUEADURA TUBARIA",
+      "registros": 870997,
+      "registros_acumulados": 141710547,
+      "percentual_acumulado": 65.56
+    },
+    {
+      "codigo_procedimento": "0303070110",
+      "procedimento": "TRATAMENTO DE OUTRAS DOENCAS DO INTESTINO",
+      "registros": 869494,
+      "registros_acumulados": 142580041,
+      "percentual_acumulado": 65.96
+    },
+    {
+      "codigo_procedimento": "0308040015",
+      "procedimento": "TRATAMENTO DE COMPLICACOES DE PROCEDIMENTOS CIRURGICOS OU CLINICOS",
+      "registros": 824203,
+      "registros_acumulados": 143404244,
+      "percentual_acumulado": 66.34
+    },
+    {
+      "codigo_procedimento": "0303130059",
+      "procedimento": "TRATAMENTO DE PACIENTE SOB CUIDADOS PROLONGADOS POR ENFERMIDADES NEUROLOGICAS",
+      "registros": 819594,
+      "registros_acumulados": 144223838,
+      "percentual_acumulado": 66.72
+    },
+    {
+      "codigo_procedimento": "0303170190",
+      "procedimento": "TRATAMENTO EM PSIQUIATRIA DE CURTA PERMANENCIA POR DIA (PERMANENCIA ATE 90 DIAS)",
+      "registros": 813194,
+      "registros_acumulados": 145037032,
+      "percentual_acumulado": 67.1
+    },
+    {
+      "codigo_procedimento": "0415020050",
+      "procedimento": "PROCEDIMENTOS SEQUENCIAIS EM ONCOLOGIA",
+      "registros": 797627,
+      "registros_acumulados": 145834659,
+      "percentual_acumulado": 67.47
+    },
+    {
+      "codigo_procedimento": "0303040165",
+      "procedimento": "TRATAMENTO DE CRISES EPILETICAS NAO CONTROLADAS",
+      "registros": 788996,
+      "registros_acumulados": 146623655,
+      "percentual_acumulado": 67.83
+    },
+    {
+      "codigo_procedimento": "0303040084",
+      "procedimento": "TRATAMENTO CONSERVADOR DE TRAUMATISMO CRANIOENCEFALICO (GRAU LEVE)",
+      "registros": 778930,
+      "registros_acumulados": 147402585,
+      "percentual_acumulado": 68.19
+    },
+    {
+      "codigo_procedimento": "0406030030",
+      "procedimento": "ANGIOPLASTIA CORONARIANA COM IMPLANTE DE STENT",
+      "registros": 765005,
+      "registros_acumulados": 148167590,
+      "percentual_acumulado": 68.54
+    },
+    {
+      "codigo_procedimento": "0406020566",
+      "procedimento": "TRATAMENTO CIRURGICO DE VARIZES (BILATERAL)",
+      "registros": 736548,
+      "registros_acumulados": 148904138,
+      "percentual_acumulado": 68.89
+    },
+    {
+      "codigo_procedimento": "0408020407",
+      "procedimento": "TRATAMENTO CIRURGICO DE FRATURA DA EXTREMIDADE / METAFISE DISTAL DOS OSSOS DO ANTEBRACO",
+      "registros": 728418,
+      "registros_acumulados": 149632556,
+      "percentual_acumulado": 69.22
+    },
+    {
+      "codigo_procedimento": "0412040166",
+      "procedimento": "TORACOSTOMIA COM DRENAGEM PLEURAL FECHADA",
+      "registros": 727289,
+      "registros_acumulados": 150359845,
+      "percentual_acumulado": 69.56
+    },
+    {
+      "codigo_procedimento": "0401020100",
+      "procedimento": "EXTIRPACAO E SUPRESSAO DE LESAO DE PELE E DE TECIDO CELULAR SUBCUTANEO",
+      "registros": 713523,
+      "registros_acumulados": 151073368,
+      "percentual_acumulado": 69.89
+    },
+    {
+      "codigo_procedimento": "0407040161",
+      "procedimento": "LAPAROTOMIA EXPLORADORA",
+      "registros": 706139,
+      "registros_acumulados": 151779507,
+      "percentual_acumulado": 70.22
+    },
+    {
+      "codigo_procedimento": "0408060352",
+      "procedimento": "RETIRADA DE FIO OU PINO INTRA-OSSEO",
+      "registros": 701059,
+      "registros_acumulados": 152480566,
+      "percentual_acumulado": 70.54
+    },
+    {
+      "codigo_procedimento": "0409040240",
+      "procedimento": "VASECTOMIA",
+      "registros": 678810,
+      "registros_acumulados": 153159376,
+      "percentual_acumulado": 70.85
+    },
+    {
+      "codigo_procedimento": "0303030020",
+      "procedimento": "TRATAMENTO DE DESNUTRICAO",
+      "registros": 676680,
+      "registros_acumulados": 153836056,
+      "percentual_acumulado": 71.17
+    },
+    {
+      "codigo_procedimento": "0303140100",
+      "procedimento": "TRATAMENTO DE INFECCOES AGUDAS DAS VIAS AEREAS SUPERIORES",
+      "registros": 645117,
+      "registros_acumulados": 154481173,
+      "percentual_acumulado": 71.47
+    },
+    {
+      "codigo_procedimento": "0305020021",
+      "procedimento": "TRATAMENTO DE CALCULOSE RENAL",
+      "registros": 643131,
+      "registros_acumulados": 155124304,
+      "percentual_acumulado": 71.76
+    },
+    {
+      "codigo_procedimento": "0303170140",
+      "procedimento": "TRATAMENTO CLINICO PARA CONTENCAO DE COMPORTAMENTO DESORGANIZADO E/OU DISRUPTIVO",
+      "registros": 639660,
+      "registros_acumulados": 155763964,
+      "percentual_acumulado": 72.06
+    },
+    {
+      "codigo_procedimento": "0408050500",
+      "procedimento": "TRATAMENTO CIRURGICO DE FRATURA DA DIAFISE DA TIBIA",
+      "registros": 627838,
+      "registros_acumulados": 156391802,
+      "percentual_acumulado": 72.35
+    },
+    {
+      "codigo_procedimento": "0405050372",
+      "procedimento": "FACOEMULSIFICACAO C/ IMPLANTE DE LENTE INTRA-OCULAR DOBRAVEL",
+      "registros": 622645,
+      "registros_acumulados": 157014447,
+      "percentual_acumulado": 72.64
+    },
+    {
+      "codigo_procedimento": "0303060298",
+      "procedimento": "TRATAMENTO DE TROMBOSE VENOSA PROFUNDA",
+      "registros": 616002,
+      "registros_acumulados": 157630449,
+      "percentual_acumulado": 72.92
+    },
+    {
+      "codigo_procedimento": "0401020053",
+      "procedimento": "EXCISAO E SUTURA DE LESAO NA PELE C/ PLASTICA EM Z OU ROTACAO DE RETALHO",
+      "registros": 587685,
+      "registros_acumulados": 158218134,
+      "percentual_acumulado": 73.19
+    },
+    {
+      "codigo_procedimento": "0404010032",
+      "procedimento": "AMIGDALECTOMIA C/ ADENOIDECTOMIA",
+      "registros": 560588,
+      "registros_acumulados": 158778722,
+      "percentual_acumulado": 73.45
+    },
+    {
+      "codigo_procedimento": "0303060026",
+      "procedimento": "TRATAMENTO DE ARRITMIAS",
+      "registros": 560531,
+      "registros_acumulados": 159339253,
+      "percentual_acumulado": 73.71
+    },
+    {
+      "codigo_procedimento": "0303020032",
+      "procedimento": "TRATAMENTO DE ANEMIA APLASTICA E OUTRAS ANEMIAS",
+      "registros": 549947,
+      "registros_acumulados": 159889200,
+      "percentual_acumulado": 73.97
+    },
+    {
+      "codigo_procedimento": "0409060119",
+      "procedimento": "HISTERECTOMIA C/ ANEXECTOMIA (UNI / BILATERAL)",
+      "registros": 533178,
+      "registros_acumulados": 160422378,
+      "percentual_acumulado": 74.21
+    },
+    {
+      "codigo_procedimento": "0409070050",
+      "procedimento": "COLPOPERINEOPLASTIA ANTERIOR E POSTERIOR",
+      "registros": 522005,
+      "registros_acumulados": 160944383,
+      "percentual_acumulado": 74.46
+    },
+    {
+      "codigo_procedimento": "0303040092",
+      "procedimento": "TRATAMENTO CONSERVADOR DE TRAUMATISMO CRANIOENCEFALICO (GRAU MEDIO)",
+      "registros": 516703,
+      "registros_acumulados": 161461086,
+      "percentual_acumulado": 74.69
+    },
+    {
+      "codigo_procedimento": "0303020059",
+      "procedimento": "TRATAMENTO DE ANEMIAS NUTRICIONAIS",
+      "registros": 513809,
+      "registros_acumulados": 161974895,
+      "percentual_acumulado": 74.93
+    },
+    {
+      "codigo_procedimento": "0308020030",
+      "procedimento": "TRATAMENTO DE INTOXICACAO OU ENVENENAMENTO POR EXPOSICAO A MEDICAMENTO E SUBSTANCIAS DE USO NAO MEDI",
+      "registros": 510049,
+      "registros_acumulados": 162484944,
+      "percentual_acumulado": 75.17
+    },
+    {
+      "codigo_procedimento": "0305020048",
+      "procedimento": "TRATAMENTO DE INSUFICIENCIA RENAL AGUDA",
+      "registros": 503399,
+      "registros_acumulados": 162988343,
+      "percentual_acumulado": 75.4
+    },
+    {
+      "codigo_procedimento": "0407020284",
+      "procedimento": "HEMORROIDECTOMIA",
+      "registros": 501387,
+      "registros_acumulados": 163489730,
+      "percentual_acumulado": 75.63
+    },
+    {
+      "codigo_procedimento": "0413040178",
+      "procedimento": "TRATAMENTO CIRURGICO DE LESOES EXTENSAS C/ PERDA DE SUBSTANCIA CUTANEA",
+      "registros": 496867,
+      "registros_acumulados": 163986597,
+      "percentual_acumulado": 75.86
+    },
+    {
+      "codigo_procedimento": "0406020574",
+      "procedimento": "TRATAMENTO CIRURGICO DE VARIZES (UNILATERAL)",
+      "registros": 485069,
+      "registros_acumulados": 164471666,
+      "percentual_acumulado": 76.09
+    },
+    {
+      "codigo_procedimento": "0406030022",
+      "procedimento": "ANGIOPLASTIA CORONARIANA C/ IMPLANTE DE DOIS STENTS",
+      "registros": 455545,
+      "registros_acumulados": 164927211,
+      "percentual_acumulado": 76.3
+    },
+    {
+      "codigo_procedimento": "0303080094",
+      "procedimento": "TRATAMENTO DE OUTRAS AFECCOES DA PELE E DO TECIDO SUBCUTANEO",
+      "registros": 447037,
+      "registros_acumulados": 165374248,
+      "percentual_acumulado": 76.5
+    },
+    {
+      "codigo_procedimento": "0409060046",
+      "procedimento": "CURETAGEM SEMIOTICA C/ OU S/ DILATACAO DO COLO DO UTERO",
+      "registros": 441418,
+      "registros_acumulados": 165815666,
+      "percentual_acumulado": 76.71
+    },
+    {
+      "codigo_procedimento": "0408050012",
+      "procedimento": "AMPUTACAO / DESARTICULACAO DE MEMBROS INFERIORES",
+      "registros": 434692,
+      "registros_acumulados": 166250358,
+      "percentual_acumulado": 76.91
+    },
+    {
+      "codigo_procedimento": "0408050497",
+      "procedimento": "TRATAMENTO CIRURGICO DE FRATURA BIMALEOLAR / TRIMALEOLAR / DA FRATURA-LUXACAO DO TORNOZELO",
+      "registros": 434298,
+      "registros_acumulados": 166684656,
+      "percentual_acumulado": 77.11
+    },
+    {
+      "codigo_procedimento": "0303150033",
+      "procedimento": "TRATAMENTO DE DOENCAS INFLAMATORIAS DOS ORGAOS PELVICOS FEMININOS",
+      "registros": 433003,
+      "registros_acumulados": 167117659,
+      "percentual_acumulado": 77.31
+    },
+    {
+      "codigo_procedimento": "0408060042",
+      "procedimento": "AMPUTACAO / DESARTICULACAO DE DEDO",
+      "registros": 432546,
+      "registros_acumulados": 167550205,
+      "percentual_acumulado": 77.51
+    },
+    {
+      "codigo_procedimento": "0408050632",
+      "procedimento": "TRATAMENTO CIRURGICO DE FRATURA TRANSTROCANTERIANA",
+      "registros": 418239,
+      "registros_acumulados": 167968444,
+      "percentual_acumulado": 77.7
+    },
+    {
+      "codigo_procedimento": "0408060379",
+      "procedimento": "RETIRADA DE PLACA E/OU PARAFUSOS",
+      "registros": 408343,
+      "registros_acumulados": 168376787,
+      "percentual_acumulado": 77.89
+    },
+    {
+      "codigo_procedimento": "0407040080",
+      "procedimento": "HERNIOPLASTIA INCISIONAL",
+      "registros": 402623,
+      "registros_acumulados": 168779410,
+      "percentual_acumulado": 78.08
+    },
+    {
+      "codigo_procedimento": "0303090316",
+      "procedimento": "TRATAMENTO DAS POLIARTROPATIAS INFLAMATORIAS",
+      "registros": 398030,
+      "registros_acumulados": 169177440,
+      "percentual_acumulado": 78.26
+    },
+    {
+      "codigo_procedimento": "0415040027",
+      "procedimento": "DEBRIDAMENTO DE FASCEITE NECROTIZANTE",
+      "registros": 386212,
+      "registros_acumulados": 169563652,
+      "percentual_acumulado": 78.44
+    },
+    {
+      "codigo_procedimento": "0303160020",
+      "procedimento": "TRATAMENTO DE INFECCOES ESPECIFICAS DO PERIODO PERINATAL",
+      "registros": 383481,
+      "registros_acumulados": 169947133,
+      "percentual_acumulado": 78.62
+    },
+    {
+      "codigo_procedimento": "0506020045",
+      "procedimento": "TRATAMENTO DE INTERCORRENCIA POS-TRANSPLANTE DE ORGAOS / CELULAS-TRONCO HEMATOPOETICAS",
+      "registros": 379626,
+      "registros_acumulados": 170326759,
+      "percentual_acumulado": 78.8
+    },
+    {
+      "codigo_procedimento": "0408020431",
+      "procedimento": "TRATAMENTO CIRURGICO DE FRATURA DIAFISARIA UNICA DO RADIO / DA ULNA",
+      "registros": 377311,
+      "registros_acumulados": 170704070,
+      "percentual_acumulado": 78.97
+    },
+    {
+      "codigo_procedimento": "0409060216",
+      "procedimento": "OOFORECTOMIA / OOFOROPLASTIA",
+      "registros": 376409,
+      "registros_acumulados": 171080479,
+      "percentual_acumulado": 79.14
+    },
+    {
+      "codigo_procedimento": "0408050519",
+      "procedimento": "TRATAMENTO CIRURGICO DE FRATURA DA DIAFISE DO FEMUR",
+      "registros": 365048,
+      "registros_acumulados": 171445527,
+      "percentual_acumulado": 79.31
+    },
+    {
+      "codigo_procedimento": "0408050578",
+      "procedimento": "TRATAMENTO CIRURGICO DE FRATURA DO TORNOZELO UNIMALEOLAR",
+      "registros": 361920,
+      "registros_acumulados": 171807447,
+      "percentual_acumulado": 79.48
+    },
+    {
+      "codigo_procedimento": "0408020423",
+      "procedimento": "TRATAMENTO CIRURGICO DE FRATURA DIAFISARIA DE AMBOS OS OSSOS DO ANTEBRACO (C/ SINTESE)",
+      "registros": 352278,
+      "registros_acumulados": 172159725,
+      "percentual_acumulado": 79.64
+    },
+    {
+      "codigo_procedimento": "0303060204",
+      "procedimento": "TRATAMENTO DE INSUFICIENCIA ARTERIAL C/ ISQUEMIA CRITICA",
+      "registros": 349862,
+      "registros_acumulados": 172509587,
+      "percentual_acumulado": 79.81
+    },
+    {
+      "codigo_procedimento": "0407040064",
+      "procedimento": "HERNIOPLASTIA EPIGASTRICA",
+      "registros": 342810,
+      "registros_acumulados": 172852397,
+      "percentual_acumulado": 79.96
+    },
+    {
+      "codigo_procedimento": "0303100010",
+      "procedimento": "TRATAMENTO DE COMPLICACOES RELACIONADAS PREDOMINANTEMENTE AO PUERPERIO",
+      "registros": 341529,
+      "registros_acumulados": 173193926,
+      "percentual_acumulado": 80.12
+    }
+  ],
+  "columns": [
+    "codigo_procedimento",
+    "procedimento",
+    "registros",
+    "registros_acumulados",
+    "percentual_acumulado"
+  ],
+  "attempts": 1,
+  "sql_seconds": 1.9262157910270616,
+  "executed": true,
+  "kind": "answered",
+  "latency": 9.574173707980663,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12703,
+        "completion_tokens": 632,
+        "total_tokens": 13335,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 411,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 175,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 2545,
+        "completion_tokens": 135,
+        "total_tokens": 2680,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 2542,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 10.250532791949809,
+  "system": "health-system-chatbot",
+  "id": "GT122",
+  "question": "Quais procedimentos, ordenados por volume decrescente de registros de procedimentos realizados, somam até 80% do total desses registros?"
+}

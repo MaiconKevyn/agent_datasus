@@ -1,0 +1,47 @@
+{
+  "id": "GT055",
+  "system": "agent-txt2sql-langgraph",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "total_internacoes_com_raca_cor_identificada"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        163315019
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 163315019,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta informa 163.315.019 internações, valor igual ao esperado. Porém, o SQL usa apenas uma junção com `raca_cor` e não explicita a exclusão de “sem informação” nem restringe `RACA_COR` aos códigos 1 a 5; a igualdade do resultado, por si só, não comprova que a consulta aplica o filtro solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O resultado da consulta é 163.315.019 e corresponde ao total contado pela junção com a dimensão raca_cor. Como o código 99 («Sem informação») não existe nessa dimensão, a junção exclui essas internações, conforme a definição do catálogo."
+  }
+}

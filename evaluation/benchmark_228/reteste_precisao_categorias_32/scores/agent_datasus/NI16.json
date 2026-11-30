@@ -1,0 +1,97 @@
+{
+  "id": "NI16",
+  "system": "agent_datasus",
+  "category": "Território",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf_hosp",
+      "altas",
+      "percentual_aihs",
+      "_base"
+    ],
+    "row_count": 27,
+    "rows": [
+      [
+        "AC",
+        26,
+        0.00744800006875077,
+        26
+      ],
+      [
+        "AL",
+        32,
+        0.009166769315385563,
+        32
+      ],
+      [
+        "AM",
+        16,
+        0.0045833846576927816,
+        16
+      ],
+      [
+        "AP",
+        2,
+        0.0005729230822115977,
+        2
+      ],
+      [
+        "BA",
+        172,
+        0.0492713850701974,
+        172
+      ],
+      [
+        "CE",
+        49,
+        0.014036615514184144,
+        49
+      ],
+      [
+        "DF",
+        42377,
+        12.139380727440438,
+        42377
+      ],
+      [
+        "ES",
+        12,
+        0.003437538493269586,
+        12
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 12.14,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa que 12,14% das altas de residentes de Goiás em 2020 ocorreram em hospitais do DF, valor que corresponde ao esperado (12,14%). O resultado exibido também dá o rótulo DF e 42.377 altas. O SQL executado calcula a distribuição por UF do hospital, e seus dados sustentam esse percentual; embora traga outras UFs além da solicitada, isso não altera a resposta correta para o DF.",
+  "projection_match": null,
+  "representation_only": true,
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os números e percentuais apresentados correspondem às linhas da execução, arredondados a duas casas decimais. O agrupamento identifica corretamente o DF também quando o código do local de atendimento é de uma região administrativa, mapeando-o para Brasília antes da junção com municípios. A resposta descreve os resultados como AIHs/altas e não acrescenta afirmações factuais sem suporte."
+  }
+}

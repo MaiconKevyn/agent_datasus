@@ -1,0 +1,197 @@
+; Morbidade Hospitalar do SUS - por local de residência - Brasil
+
+ASIH\bases\morbres\NRBR????.DBF
+
+OZEROHIFEN
+
+OJCSS=/TABNET/tabnet2.css,/TABNET/tabalfa.js
+OJCSSP=/tabnet/tabnetp2.css
+H <div name="governo" class="todalargura">
+H <div class="testeira" cellspacing="0" cellpadding="0">
+H   <div class="Escondido" style="background-color: #ffcc00;">
+H      <div>
+H         <a href="http://www.saude.gov.br" target="_blank">
+H            <img alt="Ministério da Saúde" src="/cgi/imagem/principal_r1_c1_res.gif" height="21" id="img1" />
+H         </a>
+H     </div>
+H </div>
+H <div class="testeira" cellspacing="0" cellpadding="0">
+H    <div class="info_saude">
+H         <a href="/tabnet/tabnet.htm" alt="Informações de Saúde" title="Informações de Saúde">Informa&ccedil;&otilde;es de Sa&uacute;de</a>
+H   </div>
+H      <div class="marca_tabnet">
+H       <p>DATASUS<span>&nbsp;&nbsp;Tecnologia da Informa&ccedil;&atilde;o a Servi&ccedil;o do SUS<a href="http://www.datasus.gov.br" alt="MS/SE/Datasus" title="MS/SE/Datasus"></a></span></p>
+H   </div>
+H        <div class="ajuda">
+H          <a href="/tabnet/tabdescr.htm">Ajuda</a>
+H      </div>
+H           <div class="notific">
+
+H        <a href="sih/Morb_geral_loc_res_2008.pdf">Notas T&eacute;cnicas</a></p>
+
+H   </div>       <div class="datasus">
+
+H       <p>DATASUS</p>
+
+H   </div>
+
+H   </div>
+
+
+
+R Fonte: Ministério da Saúde - Sistema de Informações Hospitalares do SUS (SIH/SUS)<br><br>
+
+R Notas:
+
+R <ol>
+
+R <li>Dados referentes aos últimos seis meses, sujeitos a atualização.
+
+;R <li>Situação da base de dados nacional em 29/04/2016.
+
+;R <li>Dados de janeiro de 2015 até março de 2016 sujeitos a retificação.
+
+R </ol>
+
+IInternações,                    INTERN
+
+IAIH aprovadas,                  CONT
+
+IValor total,                    VAL_TOT
+
+IValor serviços hospitalares,    VAL_SH
+
+IVal serv hosp - compl federal,  VAL_SH_FED
+
+IVal serv hosp - compl gestor,   VAL_SH_GES
+
+IValor serviços profissionais,   VAL_SP
+
+IVal serv prof - compl federal,  VAL_SH_GES
+
+IVal serv prof - compl gestor,   VAL_SP_GES
+
+IValor médio AIH,                VAL_TOT,    CONT,   1,    2
+
+IValor médio intern,             VAL_TOT,    INTERN, 1,    2
+
+IDias permanência,               DIAS_PERM
+
+IMédia permanência,              DIAS_PERM,  INTERN, 1,    1
+
+IÓbitos,                         MORTES
+
+ITaxa mortalidade,               MORTES,     INTERN, 100,  2
+
+LMunicípio,                     MUNIC_RES,1 , territorio\br_municip.cnv
+
+SMunicípio,                     MUNIC_RES,1 , territorio\br_municip.cnv
+
+LCapital,                       MUNIC_RES,1 , territorio\br_capital.cnv
+
+CCapital,                       MUNIC_RES,1 , territorio\br_capital.cnv
+
+SCapital,                       MUNIC_RES,1 , territorio\br_capital.cnv
+
+LRegião de Saúde (CIR),         MUNIC_RES,1 , territorio\br_regsaud.cnv
+
+SRegião de Saúde (CIR),         MUNIC_RES,1 , territorio\br_regsaud.cnv
+
+LMacrorregião de Saúde,         MUNIC_RES,1 , territorio\br_macsaud.cnv
+
+SMacrorregião de Saúde,         MUNIC_RES,1 , territorio\br_macsaud.cnv
+
+LMicrorregião IBGE,             MUNIC_RES,1 , territorio\br_micibge.cnv
+
+SMicrorregião IBGE,             MUNIC_RES,1 , territorio\br_micibge.cnv
+
+LRegião Metropolitana - RIDE,   MUNIC_RES,1 , territorio\br_regmetr.cnv
+
+SRegião Metropolitana - RIDE,   MUNIC_RES,1 , territorio\br_regmetr.cnv
+
+LTerritório da Cidadania,       MUNIC_RES,1 , territorio\br_terrcid.cnv
+
+STerritório da Cidadania,       MUNIC_RES,1 , territorio\br_terrcid.cnv
+
+LMesorregião PNDR,             MUNIC_RES,1 , territorio\br_pndr.cnv
+
+SMesorregião PNDR,             MUNIC_RES,1 , territorio\br_pndr.cnv
+
+SAmazônia Legal,                MUNIC_RES,1 , territorio\br_amazlegal.cnv
+
+SSemiárido,                     MUNIC_RES,1 , territorio\br_semiarido.cnv
+
+SFaixa de Fronteira,            MUNIC_RES,1 , territorio\br_frontfaixa.cnv
+
+SZona de Fronteira,             MUNIC_RES,1 , territorio\br_frontzona.cnv
+
+SMunicípio de extrema pobreza,  MUNIC_RES,1 , territorio\br_extrpobrez.cnv
+
+LAno/mês processamento, COMPET,     1,  tempo\ANOMES.CNV
+
+LAno processamento, COMPET,     1,  tempo\ANO.CNV
+
+CAno processamento, COMPET,     1,  tempo\ANO.CNV
+
+;LMês processamento, COMPET,     5,  tempo\MES.CNV
+
+;CMês processamento, COMPET,     5,  tempo\MESC.CNV
+
+LAno/mês atendimento, DT_ATEND,     1,  tempo\ANOMES.CNV
+
+CAno/mês atendimento, DT_ATEND,     1,  tempo\ANOMESC.CNV
+
+LAno atendimento, DT_ATEND,     1,  tempo\ANO.CNV
+
+CAno atendimento, DT_ATEND,     1,  tempo\ANO.CNV
+
+LCaráter atendimento,CAR_INT,   1,  SIH\cnv\CARATEND.CNV
+
+SCaráter atendimento,CAR_INT,   1,  SIH\cnv\CARATEND.CNV
+
+CCaráter atendimento,CAR_INT,   1,  SIH\cnv\CARATENDc.CNV
+
+LRegime,             NATUREZA,  1,   SIH\cnv\REGIME2008.CNV
+
+CRegime,             NATUREZA,  1,   SIH\cnv\REGIME2008.CNV
+
+SRegime,             NATUREZA,  1,   SIH\cnv\REGIME2008.CNV
+
+LCapítulo CID-10,   GDIAGN,     1,  SIH\cnv\CAPCID10.CNV
+
+CCapítulo CID-10,   GDIAGN,     1,  SIH\cnv\CAPCID10C.CNV
+
+SCapítulo CID-10,   GDIAGN,     1,  SIH\cnv\CAPCID10.CNV
+
+LLista Morb  CID-10,GDIAGN,     1,  SIH\cnv\LISTA10E.CNV
+
+SLista Morb  CID-10,GDIAGN,     1,  SIH\cnv\LISTA10.CNV
+
+LFaixa Etária 1,    FXETARIA,   1,  SIH\cnv\FXETAR.CNV
+
+LFaixa Etária 2,    FXETARIA,   1,  SIH\cnv\FXETAR2.CNV
+
+CFaixa Etária 1,    FXETARIA,   1,  SIH\cnv\FXETAR.CNV
+
+CFaixa Etária 2,    FXETARIA,   1,  SIH\cnv\FXETAR2.CNV
+
+SFaixa Etária 1,    FXETARIA,   1,  SIH\cnv\FXETAR.CNV
+
+SFaixa Etária 2,    FXETARIA,   1,  SIH\cnv\FXETAR2.CNV
+
+LSexo,              SEXO,       1,  SIH\cnv\SEXO.CNV
+
+CSexo,              SEXO,       1,  SIH\cnv\SEXO.CNV
+
+SSexo,              SEXO,       1,  SIH\cnv\SEXO.CNV
+
+LCor/raça,          RACACOR,    1,  SIH\cnv\RACACOR.CNV
+
+CCor/raça,          RACACOR,    1,  SIH\cnv\RACACOR.CNV
+
+SCor/raça,          RACACOR,    1,  SIH\cnv\RACACOR.CNV
+
+F <p>
+
+F <p>
+

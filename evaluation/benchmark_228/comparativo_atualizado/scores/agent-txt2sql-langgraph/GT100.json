@@ -1,0 +1,47 @@
+{
+  "id": "GT100",
+  "system": "agent-txt2sql-langgraph",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "maior_valor_servico_profissional"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        72642.67
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 72642.67,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa o maior valor de serviço profissional: R$ 72.642,67, correspondente ao resultado da consulta. O SQL calcula o máximo de VAL_SP na tabela de internações.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O resultado da consulta é MAX(VAL_SP) = 72.642,67, e o catálogo identifica VAL_SP como valor de serviços profissionais em reais. A resposta corresponde ao resultado e apresenta a moeda corretamente."
+  }
+}

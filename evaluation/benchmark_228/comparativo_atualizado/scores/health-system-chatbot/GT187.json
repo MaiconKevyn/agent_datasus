@@ -1,0 +1,50 @@
+{
+  "id": "GT187",
+  "system": "health-system-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf",
+      "valor_total_internacoes"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "MA",
+        7780473718.57907
+      ],
+      [
+        "RS",
+        23982815639.13857
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": true,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "redacao",
+  "reason": "A resposta informa os dois estados e os totais correspondem aos resultados da execução arredondados para centavos: MA R$ 7.780.473.718,58 e RS R$ 23.982.815.639,14. Eles diferem dos valores esperados por R$ 0,03 e R$ 0,06, respectivamente. A afirmação de que os dados abrangem 2008–2025, de que os valores são nominais e de que 2025 está incompleto não é sustentada pelos resultados exibidos; também não é contradita por eles.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores informados correspondem aos resultados da consulta, arredondados para centavos. A consulta usa município de residência e soma VAL_TOT, cujo catálogo define a moeda como reais e os valores como nominais. O intervalo 2008–2025 e a ressalva de que 2025 está incompleto são respaldados pelo catálogo. O JOIN interno exclui registros com códigos de residência do DF que não casam com municipios, mas a resposta não afirma que os totais cobrem todos os registros possíveis desses estados; não há evidência suficiente para tratar isso como afirmação inventada."
+  }
+}

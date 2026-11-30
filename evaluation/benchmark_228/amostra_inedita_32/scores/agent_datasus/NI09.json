@@ -1,0 +1,51 @@
+{
+  "id": "NI09",
+  "system": "agent_datasus",
+  "category": "Financeiro",
+  "difficulty": "fácil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "profissional_medio",
+      "_base",
+      "_validos_profissional_medio"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1098.1235731450186,
+        801809,
+        801809
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1098.12,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa R$ 1.098,12 por AIH, que corresponde à média executada de R$ 1.098,123573 arredondada a duas casas decimais. O filtro aplicado seleciona alta complexidade e ano de saída 2016, conforme o pedido.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O resultado da consulta é R$ 1.098,1236 por AIH, arredondado corretamente para R$ 1.098,12. As 801.809 AIHs do recorte têm VAL_SP informado, então a descrição da média é sustentada pelos dados; o catálogo identifica VAL_SP como valor em reais."
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "id": "GT108",
+  "original": {
+    "id": "GT108",
+    "difficulty": "medium",
+    "question": "Qual a distribuição de internações por raça/cor?",
+    "query": "SELECT r.\"DESCRICAO\" AS raca_cor, COUNT(*) AS total_internacoes FROM internacoes i JOIN raca_cor r ON i.\"RACA_COR\" = r.\"RACA_COR\" GROUP BY r.\"DESCRICAO\" ORDER BY total_internacoes DESC;",
+    "tables": [
+      "internacoes",
+      "raca_cor"
+    ],
+    "notes": "JOIN raca_cor for descriptions + GROUP BY. Returns 6 groups. No LIMIT — question asks for full distribution. Top: BRANCA 8,857,139; PARDA 3,783,817; PRETA 615,708.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... r.\"DESCRICAO\" AS raca_cor, COUNT(*) AS total_internacoes FROM internacoes i JOIN raca_cor r ON i.\"RACA_COR\" = r.\"RACA_COR...\n                                                                          ^",
+    "seconds": 0.0006684159743599594,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantas internações por raça/cor do paciente?",
+    "sql": "SELECT COALESCE(r.DESCRICAO, 'Sem informação') AS raca_cor, COUNT(*) AS internacoes\nFROM internacao i LEFT JOIN raca_cor r ON i.RACA_COR = r.RACA_COR\nGROUP BY 1 ORDER BY internacoes DESC",
+    "category": "join_dimensao",
+    "prior_reason": "INNER JOIN com raca_cor descartava RACA_COR = 99 (22,9% da base) no sihrd9. Rótulo de 'sem informação' varia: compara as contagens; must_mention checa a categoria."
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Quantas internações por raça/cor do paciente?",
+    "reason": "A consulta preserva as internações sem correspondência na dimensão com LEFT JOIN e as rotula como “Sem informação”, incluindo RACA_COR = 99. Ela agrupa por categoria e não limita os resultados, conforme a distribuição completa solicitada. Porém, as linhas de execução fornecidas somam apenas 168.012.088 internações e omitem categorias: isso é incompatível com o LEFT JOIN e com os totais do catálogo, que abrangem 211.824.495 internações. A consulta não precisa ser substituída; o resultado de execução apresentado deve ser verificado."
+  },
+  "status": "Corrected",
+  "question": "Quantas internações por raça/cor do paciente?",
+  "sql": "SELECT COALESCE(r.DESCRICAO, 'Sem informação') AS raca_cor, COUNT(*) AS internacoes\nFROM internacao i LEFT JOIN raca_cor r ON i.RACA_COR = r.RACA_COR\nGROUP BY 1 ORDER BY internacoes DESC",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "raca_cor",
+      "internacoes"
+    ],
+    "rows": [
+      [
+        "Parda",
+        81997213
+      ],
+      [
+        "Branca",
+        70083044
+      ],
+      [
+        "Sem informação",
+        48509476
+      ],
+      [
+        "Preta",
+        7966355
+      ],
+      [
+        "Amarela",
+        2680163
+      ],
+      [
+        "Indígena",
+        588244
+      ]
+    ],
+    "truncated": false,
+    "seconds": 3.5110322919790633
+  },
+  "difficulty": "medium",
+  "category": "join_dimensao",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta final esclarece que se busca a contagem de internações por raça/cor do paciente, e o SQL corresponde a essa unidade: cada linha de `internacao` é uma AIH única. O `LEFT JOIN` preserva todas as internações, inclusive RACA_COR = 99, ausente da dimensão, e `COALESCE` a apresenta como “Sem informação”. Não há filtros temporais ou outros filtros não pedidos, nem joins que dupliquem linhas. A distribuição é de internações, não de pessoas únicas."
+  }
+}

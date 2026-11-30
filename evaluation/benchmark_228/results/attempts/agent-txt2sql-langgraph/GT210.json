@@ -1,0 +1,213 @@
+{
+  "state": "answerable",
+  "answer": "O procedimento mais frequente em cada capítulo CID foi:\n\n| Capítulo CID | Procedimento mais frequente | Linhas |\n|---|---|---:|\n| I. Algumas doenças infecciosas e parasitárias | 0303010061 — Tratamento de doenças infecciosas intestinais | 4.731.121 |\n| II. Neoplasias [tumores] | 0304100021 — Tratamento clínico de paciente oncológico | 2.092.421 |\n| III. Doenças do sangue e dos órgãos hematopoéticos | 0303020032 — Tratamento de anemia aplástica e outras anemias | 539.512 |\n| IV. Doenças endócrinas, nutricionais e metabólicas | 0303030038 — Tratamento de diabetes mellitus | 1.807.168 |\n| V. Transtornos mentais e comportamentais | 0303170093 — Tratamento em psiquiatria (por dia) | 4.281.276 |\n| VI. Doenças do sistema nervoso | 0303040165 — Tratamento de crises epilépticas não controladas | 765.412 |\n| VII. Doenças do olho e anexos | 0405050372 — Facoemulsificação com implante de lente intraocular dobrável | 622.245 |\n| VIII. Doenças do ouvido e da apófise mastóide | 0303140070 — Tratamento de doença do ouvido externo, médio e da mastoide | 148.861 |\n| IX. Doenças do aparelho circulatório | 0303060212 — Tratamento de insuficiência cardíaca | 4.019.464 |\n| X. Doenças do aparelho respiratório | 0303140151 — Tratamento de pneumonias ou influenza (gripe) | 11.696.513 |\n| XI. Doenças do aparelho digestivo | 0407030026 — Colecistectomia | 2.204.914 |\n| XII. Doenças da pele e do tecido subcutâneo | 0401020100 — Extirpação e supressão de lesão de pele e tecido celular subcutâneo | 666.814 |\n| XIII. Doenças do sistema osteomuscular e do tecido conjuntivo | 0415010012 — Tratamento com cirurgias múltiplas | 347.487 |\n| XIV. Doenças do aparelho geniturinário | 0303150050 — Tratamento de outras doenças do aparelho urinário | 2.541.301 |\n| XV. Gravidez, parto e puerpério | 0310010039 — Parto normal | 17.638.613 |\n| XVI. Algumas afecções originadas no período perinatal | 0303160039 — Tratamento de outros transtornos originados no período perinatal | 1.413.521 |\n| XVII. Malformações congênitas, deformidades e anomalias cromossômicas | 0415010012 — Tratamento com cirurgias múltiplas | 143.582 |\n| XVIII. Sintomas, sinais e achados anormais | 0301060088 — Diagnóstico e/ou atendimento de urgência em clínica médica | 619.199 |\n| XIX. Lesões, envenenamento e outras consequências de causas externas | 0308010019 — Tratamento de traumatismos de localização especificada/não especificada | 2.047.323 |\n| XX. Causas externas de morbidade e de mortalidade | 0301060088 — Diagnóstico e/ou atendimento de urgência em clínica médica | 5.887 |\n\nO resultado fornecido não indica empates na primeira posição.",
+  "sql": "WITH contagens AS ( SELECT c.DS_CAPITULO AS capitulo_cid, p.PROC_REA, p.NOME_PROC AS procedimento, COUNT(*) AS linhas_procedimentos FROM internacao i JOIN cid c ON i.DIAG_PRINC = c.CID JOIN internacao_procedimento ip ON i.N_AIH = ip.N_AIH JOIN procedimentos p ON ip.PROC_REA = p.PROC_REA GROUP BY c.DS_CAPITULO, p.PROC_REA, p.NOME_PROC ), classificados AS ( SELECT *, RANK() OVER ( PARTITION BY capitulo_cid ORDER BY linhas_procedimentos DESC ) AS posicao FROM contagens ) SELECT capitulo_cid, PROC_REA, procedimento, linhas_procedimentos FROM classificados WHERE posicao = 1 ORDER BY capitulo_cid, procedimento;",
+  "rows": [
+    {
+      "capitulo_cid": "I. Algumas doenças infecciosas e parasitárias",
+      "PROC_REA": "0303010061",
+      "procedimento": "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+      "linhas_procedimentos": 4731121
+    },
+    {
+      "capitulo_cid": "II. Neoplasias [tumores]",
+      "PROC_REA": "0304100021",
+      "procedimento": "TRATAMENTO CLINICO DE PACIENTE ONCOLOGICO",
+      "linhas_procedimentos": 2092421
+    },
+    {
+      "capitulo_cid": "III. Doenças do sangue e dos órgãos hematopoéticos",
+      "PROC_REA": "0303020032",
+      "procedimento": "TRATAMENTO DE ANEMIA APLASTICA E OUTRAS ANEMIAS",
+      "linhas_procedimentos": 539512
+    },
+    {
+      "capitulo_cid": "IV. Doenças endócrinas, nutricionais e metabólicas",
+      "PROC_REA": "0303030038",
+      "procedimento": "TRATAMENTO DE DIABETES MELLITUS",
+      "linhas_procedimentos": 1807168
+    },
+    {
+      "capitulo_cid": "IX. Doenças do aparelho circulatório",
+      "PROC_REA": "0303060212",
+      "procedimento": "TRATAMENTO DE INSUFICIENCIA CARDIACA",
+      "linhas_procedimentos": 4019464
+    },
+    {
+      "capitulo_cid": "V. Transtornos mentais e comportamentais",
+      "PROC_REA": "0303170093",
+      "procedimento": "TRATAMENTO EM PSIQUIATRIA (POR DIA)",
+      "linhas_procedimentos": 4281276
+    },
+    {
+      "capitulo_cid": "VI. Doenças do sistema nervoso",
+      "PROC_REA": "0303040165",
+      "procedimento": "TRATAMENTO DE CRISES EPILETICAS NAO CONTROLADAS",
+      "linhas_procedimentos": 765412
+    },
+    {
+      "capitulo_cid": "VII. Doenças do olho e anexos",
+      "PROC_REA": "0405050372",
+      "procedimento": "FACOEMULSIFICACAO C/ IMPLANTE DE LENTE INTRA-OCULAR DOBRAVEL",
+      "linhas_procedimentos": 622245
+    },
+    {
+      "capitulo_cid": "VIII. Doenças do ouvido e da apófise mastóide",
+      "PROC_REA": "0303140070",
+      "procedimento": "TRATAMENTO DE DOENCA DO OUVIDO EXTERNO MEDIO E DA MASTOIDE",
+      "linhas_procedimentos": 148861
+    },
+    {
+      "capitulo_cid": "X. Doenças do aparelho respiratório",
+      "PROC_REA": "0303140151",
+      "procedimento": "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+      "linhas_procedimentos": 11696513
+    },
+    {
+      "capitulo_cid": "XI. Doenças do aparelho digestivo",
+      "PROC_REA": "0407030026",
+      "procedimento": "COLECISTECTOMIA",
+      "linhas_procedimentos": 2204914
+    },
+    {
+      "capitulo_cid": "XII. Doenças da pele e do tecido subcutâneo",
+      "PROC_REA": "0401020100",
+      "procedimento": "EXTIRPACAO E SUPRESSAO DE LESAO DE PELE E DE TECIDO CELULAR SUBCUTANEO",
+      "linhas_procedimentos": 666814
+    },
+    {
+      "capitulo_cid": "XIII. Doenças do sistema osteomuscular e do tecido conjuntivo",
+      "PROC_REA": "0415010012",
+      "procedimento": "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+      "linhas_procedimentos": 347487
+    },
+    {
+      "capitulo_cid": "XIV. Doenças do aparelho geniturinário",
+      "PROC_REA": "0303150050",
+      "procedimento": "TRATAMENTO DE OUTRAS DOENCAS DO APARELHO URINARIO",
+      "linhas_procedimentos": 2541301
+    },
+    {
+      "capitulo_cid": "XIX. Lesões, envenenamento e outras consequências de causas externas",
+      "PROC_REA": "0308010019",
+      "procedimento": "TRATAMENTO DE TRAUMATISMOS DE LOCALIZACAO ESPECIFICADA / NAO ESPECIFICADA",
+      "linhas_procedimentos": 2047323
+    },
+    {
+      "capitulo_cid": "XV. Gravidez, parto e puerpério",
+      "PROC_REA": "0310010039",
+      "procedimento": "PARTO NORMAL",
+      "linhas_procedimentos": 17638613
+    },
+    {
+      "capitulo_cid": "XVI. Algumas afecções originadas no período perinatal",
+      "PROC_REA": "0303160039",
+      "procedimento": "TRATAMENTO DE OUTROS TRANSTORNOS ORIGINADOS NO PERIODO PERINATAL",
+      "linhas_procedimentos": 1413521
+    },
+    {
+      "capitulo_cid": "XVII. Malformações congênitas, deformidades e anomalias cromossômicas",
+      "PROC_REA": "0415010012",
+      "procedimento": "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+      "linhas_procedimentos": 143582
+    },
+    {
+      "capitulo_cid": "XVIII. Sintomas, sinais e achados anormais",
+      "PROC_REA": "0301060088",
+      "procedimento": "DIAGNOSTICO E/OU ATENDIMENTO DE URGENCIA EM CLINICA MEDICA",
+      "linhas_procedimentos": 619199
+    },
+    {
+      "capitulo_cid": "XX. Causas externas de morbidade e de mortalidade",
+      "PROC_REA": "0301060088",
+      "procedimento": "DIAGNOSTICO E/OU ATENDIMENTO DE URGENCIA EM CLINICA MEDICA",
+      "linhas_procedimentos": 5887
+    },
+    {
+      "capitulo_cid": "XXI. Fatores que influenciam o estado de saúde",
+      "PROC_REA": "0409060186",
+      "procedimento": "LAQUEADURA TUBARIA",
+      "linhas_procedimentos": 884555
+    },
+    {
+      "capitulo_cid": "XXII. Códigos para propósitos especiais",
+      "PROC_REA": "0303010223",
+      "procedimento": "TRATAMENTO DE INFECCAO PELO CORONAVIRUS ? COVID 19",
+      "linhas_procedimentos": 1262
+    }
+  ],
+  "error": null,
+  "sql_seconds": 37.84699559211731,
+  "executed": true,
+  "kind": "answered",
+  "latency": 49.699231459002476,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8690,
+        "completion_tokens": 444,
+        "total_tokens": 9134,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 45,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 95,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 9146,
+        "completion_tokens": 450,
+        "total_tokens": 9596,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 501,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 116,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 1620,
+        "completion_tokens": 794,
+        "total_tokens": 2414,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1617,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 51.058435125043616,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT210",
+  "question": "Para cada capítulo CID do diagnóstico principal com internações e procedimentos registrados, qual procedimento realizado aparece mais vezes nas linhas de procedimentos? Inclua todos os procedimentos empatados na primeira posição de cada capítulo."
+}

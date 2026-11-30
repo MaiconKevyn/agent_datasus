@@ -1,0 +1,42 @@
+{
+  "id": "GT114",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "contraceptivo",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Incorrect",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta não fornece a distribuição pedida. O SQL retorna zero linhas porque compara a descrição textual da especialidade com o parâmetro \"2\", em vez de filtrar diretamente ESPEC = 2. Assim, a conclusão não responde ao escopo solicitado; o resultado esperado contém 13 categorias, incluindo SEM INFORMACAO (37.020.978 internações). A afirmação de que a consulta executada não encontrou registros é sustentada pelo resultado obtido.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta retornou zero linhas, então a afirmação de que nenhum registro corresponde aos filtros utilizados é fiel ao resultado executado. A resposta não afirma que não existem internações obstétricas ou registros de contraceptivos na base."
+  }
+}

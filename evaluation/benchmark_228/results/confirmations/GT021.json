@@ -1,0 +1,101 @@
+{
+  "id": "GT021",
+  "original": {
+    "id": "GT021",
+    "difficulty": "hard",
+    "question": "Quais são os 5 procedimentos mais realizados?",
+    "query": "SELECT p.\"NOME_PROC\" AS procedimento, COUNT(*) AS total FROM internacao_procedimento a JOIN procedimentos p ON a.\"PROC_REA\" = p.\"PROC_REA\" GROUP BY p.\"NOME_PROC\" ORDER BY total DESC LIMIT 5;",
+    "tables": [
+      "internacao_procedimento",
+      "procedimentos"
+    ],
+    "notes": "CRITICAL: PROC_REA removed from internacoes. Use internacao_procedimento junction table (37M+ rows) to link internacoes to procedimentos. Top result: PARTO NORMAL ~3.2M",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": true,
+    "columns": [
+      "procedimento",
+      "total"
+    ],
+    "rows": [
+      [
+        "PARTO NORMAL",
+        17714531
+      ],
+      [
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        11962505
+      ],
+      [
+        "PARTO CESARIANO",
+        11426854
+      ],
+      [
+        "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+        4765150
+      ]
+    ],
+    "truncated": false,
+    "seconds": 1.916618999966886
+  },
+  "candidate": {
+    "question": "Quais os 5 procedimentos mais realizados?",
+    "sql": "SELECT p.NOME_PROC AS procedimento, COUNT(DISTINCT ip.N_AIH) AS total\nFROM internacao_procedimento ip JOIN procedimentos p ON ip.PROC_REA = p.PROC_REA\nGROUP BY 1 ORDER BY total DESC LIMIT 5",
+    "category": "join_dimensao",
+    "prior_reason": "PROC_REA não existe mais em internacao; procedimento migrado para internacao_procedimento. Aceita contagem por internação ou por linha."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais são os 5 procedimentos que constam no maior número de internações (AIHs)?",
+    "sql": "WITH procedimentos_dim AS (\n  SELECT PROC_REA, NOME_PROC FROM procedimentos\n  UNION ALL\n  SELECT PROC_REA, NOME_PROC FROM procedimentos_manuais\n)\nSELECT p.NOME_PROC AS procedimento, COUNT(DISTINCT ip.N_AIH) AS total\nFROM internacao_procedimento ip\nJOIN procedimentos_dim p ON ip.PROC_REA = p.PROC_REA\nGROUP BY p.NOME_PROC\nORDER BY total DESC\nLIMIT 5;",
+    "reason": "A candidata conta AIHs distintas por procedimento, o que evita contar como procedimentos adicionais as linhas repetidas do mesmo código em internações longas. A pergunta foi esclarecida para explicitar essa unidade de contagem. A junção apenas com `procedimentos` deixa de fora códigos documentados somente em `procedimentos_manuais`; a dimensão combinada inclui esses códigos.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Quais são os 5 procedimentos que constam no maior número de internações (AIHs)?",
+      "reason": "A redação especifica a granularidade como AIHs, e COUNT(DISTINCT N_AIH) evita contar repetidamente linhas do mesmo procedimento na mesma internação. A consulta também inclui os códigos complementares de procedimentos_manuais. A execução informada retornou apenas quatro resultados; portanto, não comprova que haja cinco procedimentos correspondentes, embora não indique por si só um erro semântico na consulta."
+    }
+  },
+  "status": "Invalid",
+  "question": "Quais são os 5 procedimentos que constam no maior número de internações (AIHs)?",
+  "sql": "WITH procedimentos_dim AS (\n  SELECT PROC_REA, NOME_PROC FROM procedimentos\n  UNION ALL\n  SELECT PROC_REA, NOME_PROC FROM procedimentos_manuais\n)\nSELECT p.NOME_PROC AS procedimento, COUNT(DISTINCT ip.N_AIH) AS total\nFROM internacao_procedimento ip\nJOIN procedimentos_dim p ON ip.PROC_REA = p.PROC_REA\nGROUP BY p.NOME_PROC\nORDER BY total DESC\nLIMIT 5;",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "procedimento",
+      "total"
+    ],
+    "rows": [
+      [
+        "PARTO NORMAL",
+        17714531
+      ],
+      [
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        11962505
+      ],
+      [
+        "PARTO CESARIANO",
+        11426853
+      ],
+      [
+        "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+        4765150
+      ],
+      [
+        "TRATAMENTO DE OUTRAS DOENCAS BACTERIANAS",
+        4592711
+      ]
+    ],
+    "truncated": false,
+    "seconds": 21.42006949998904
+  },
+  "difficulty": "hard",
+  "category": "join_dimensao",
+  "confirmation": {
+    "ok": false,
+    "status": "Invalid",
+    "reason": "A pergunta esclarecida mantém a intenção original e define adequadamente a unidade como AIHs: COUNT(DISTINCT ip.N_AIH) conta internações que registraram cada procedimento, sem inflar por linhas repetidas. Porém, o SQL agrupa apenas por NOME_PROC, não por PROC_REA. No SIHRD9, descrições podem corresponder a códigos distintos; agrupá-las funde procedimentos e pode alterar o ranking dos cinco primeiros. Assim, a consulta não garante os cinco procedimentos mais frequentes por código."
+  }
+}

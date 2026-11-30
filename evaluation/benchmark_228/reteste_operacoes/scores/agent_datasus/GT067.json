@@ -1,0 +1,83 @@
+{
+  "id": "GT067",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "especialidade",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 16,
+    "rows": [
+      [
+        "Cirúrgico",
+        67953885,
+        67953885
+      ],
+      [
+        "Clínico",
+        76642691,
+        76642691
+      ],
+      [
+        "Crônicos",
+        404202,
+        404202
+      ],
+      [
+        "Leito dia / AIDS",
+        125842,
+        125842
+      ],
+      [
+        "Leito dia / cirúrgico",
+        2022913,
+        2022913
+      ],
+      [
+        "Leito dia / fibrose cística",
+        107,
+        107
+      ],
+      [
+        "Leito dia / geriatria",
+        8476,
+        8476
+      ],
+      [
+        "Leito dia / intercorrência pós-transplante",
+        110301,
+        110301
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta as 16 especialidades e as respectivas quantidades de internações, todas correspondentes aos resultados obtidos; a ordem é diferente, mas isso não altera os valores. O SQL calcula as contagens por especialidade. Embora não exiba o código da especialidade, os rótulos e valores das linhas exibidas correspondem integralmente aos solicitados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os rótulos e as contagens apresentados correspondem aos resultados da consulta, que agrupa as AIHs pelos códigos de internacao.ESPEC usando os rótulos descritos no catálogo. A amostra parcial do replay não contradiz as linhas restantes, que constam no resultado nativo completo."
+  }
+}

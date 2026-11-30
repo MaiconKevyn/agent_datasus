@@ -1,0 +1,52 @@
+{
+  "state": "respondido",
+  "answer": "Internações com UTI: 168.889.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Especialidade do leito da AIH = 2"
+  ],
+  "sql": "SELECT count(*) FILTER (WHERE i.MARCA_UTI > 0) AS uso_uti, count(*) AS _base\nFROM internacao i\nWHERE i.ESPEC = ?\nLIMIT 30001",
+  "params": [
+    2
+  ],
+  "rows": [
+    [
+      168889
+    ]
+  ],
+  "columns": [
+    "uso_uti"
+  ],
+  "sql_seconds": 0.44439999999999996,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.779831457999535,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5627,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5624
+        },
+        "output_tokens": 187,
+        "output_tokens_details": {
+          "reasoning_tokens": 77
+        },
+        "total_tokens": 5814
+      }
+    }
+  ],
+  "wall_seconds": 4.480887125013396,
+  "system": "agent_datasus",
+  "id": "GT027",
+  "question": "Quantas internações obstétricas utilizaram UTI?"
+}

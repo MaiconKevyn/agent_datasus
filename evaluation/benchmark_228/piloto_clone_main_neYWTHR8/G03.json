@@ -1,0 +1,120 @@
+[
+  {
+    "question": "Em 2019, quantas internações começaram em hospitais de Belém (PA) para pessoas que moravam em Ananindeua (PA)?",
+    "state": "respondido",
+    "answer": "Internações iniciadas em 2019 em hospitais de Belém (PA), para residentes de Ananindeua (PA): 8.146. O ano de 2019 se refere à data de entrada (DT_INTER), conforme “começaram”. A contagem inclui internações cujos municípios de hospital e residência correspondem aos nomes e UFs informados.",
+    "result": {
+      "linhas": [
+        [
+          8146
+        ]
+      ],
+      "colunas": [
+        "internacoes"
+      ],
+      "rotulos": [
+        "internacoes"
+      ],
+      "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios mh ON h.MUNIC_MOV = mh.CO_MUNICIPIO_6D\nJOIN municipios mr ON i.MUNIC_RES = mr.CO_MUNICIPIO_6D\nWHERE year(i.DT_INTER) = 2019\n  AND strip_accents(mh.NO_MUNICIPIO) = strip_accents('Belém')\n  AND mh.SG_UF = 'PA'\n  AND strip_accents(mr.NO_MUNICIPIO) = strip_accents('Ananindeua')\n  AND mr.SG_UF = 'PA';",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 6.076101375045255,
+    "metrics": {
+      "modelo_ms": 5864.74,
+      "chamadas": 1,
+      "sql_ms": 184.41,
+      "total_ms": 6049.66,
+      "app_ms": 0.51
+    },
+    "context": [
+      "O ano de 2019 se refere à data de entrada (DT_INTER), conforme “começaram”.",
+      "A contagem inclui internações cujos municípios de hospital e residência correspondem aos nomes e UFs informados."
+    ]
+  },
+  {
+    "question": "Nesse fluxo entre as duas cidades, quantas admissões foram de urgência?",
+    "state": "respondido",
+    "answer": "Internações de urgência iniciadas em 2019: hospitais de Belém para residentes de Ananindeua: 6.046. “Nesse fluxo entre as duas cidades” mantém o sentido anterior: hospital de atendimento em Belém e residência do paciente em Ananindeua. Mantido o período e o critério temporal anteriores: internações com entrada em 2019, usando DT_INTER.",
+    "result": {
+      "linhas": [
+        [
+          6046
+        ]
+      ],
+      "colunas": [
+        "internacoes_urgencia"
+      ],
+      "rotulos": [
+        "internacoes_urgencia"
+      ],
+      "sql": "SELECT COUNT(*) AS internacoes_urgencia\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios mh ON h.MUNIC_MOV = mh.CO_MUNICIPIO_6D\nJOIN municipios mr ON i.MUNIC_RES = mr.CO_MUNICIPIO_6D\nWHERE year(i.DT_INTER) = 2019\n  AND strip_accents(mh.NO_MUNICIPIO) = strip_accents('Belém')\n  AND mh.SG_UF = 'PA'\n  AND strip_accents(mr.NO_MUNICIPIO) = strip_accents('Ananindeua')\n  AND mr.SG_UF = 'PA'\n  AND i.CAR_INT = 2;",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 4.866121750092134,
+    "metrics": {
+      "modelo_ms": 4748.34,
+      "chamadas": 1,
+      "sql_ms": 111.33,
+      "total_ms": 4859.86,
+      "app_ms": 0.18
+    },
+    "context": [
+      "“Nesse fluxo entre as duas cidades” mantém o sentido anterior: hospital de atendimento em Belém e residência do paciente em Ananindeua.",
+      "Mantido o período e o critério temporal anteriores: internações com entrada em 2019, usando DT_INTER."
+    ]
+  },
+  {
+    "question": "Inverta a origem e o destino, mantendo a urgência e o ano. Qual fica sendo a contagem?",
+    "state": "respondido",
+    "answer": "Internações de urgência com entrada em 2019: hospital em Ananindeua e residência em Belém: 5.623. Mantive DT_INTER (ano de entrada), como na consulta anterior. Interpretei a inversão como hospital em Ananindeua e residência em Belém.",
+    "result": {
+      "linhas": [
+        [
+          5623
+        ]
+      ],
+      "colunas": [
+        "internacoes_urgencia"
+      ],
+      "rotulos": [
+        "internacoes_urgencia"
+      ],
+      "sql": "SELECT COUNT(*) AS internacoes_urgencia\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios mh ON h.MUNIC_MOV = mh.CO_MUNICIPIO_6D\nJOIN municipios mr ON i.MUNIC_RES = mr.CO_MUNICIPIO_6D\nWHERE year(i.DT_INTER) = 2019\n  AND strip_accents(mh.NO_MUNICIPIO) = strip_accents('Ananindeua')\n  AND mh.SG_UF = 'PA'\n  AND strip_accents(mr.NO_MUNICIPIO) = strip_accents('Belém')\n  AND mr.SG_UF = 'PA'\n  AND i.CAR_INT = 2;",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 4.831698333029635,
+    "metrics": {
+      "modelo_ms": 4722.23,
+      "chamadas": 1,
+      "sql_ms": 104.08,
+      "total_ms": 4826.49,
+      "app_ms": 0.18
+    },
+    "context": [
+      "Mantive DT_INTER (ano de entrada), como na consulta anterior.",
+      "Interpretei a inversão como hospital em Ananindeua e residência em Belém."
+    ]
+  },
+  {
+    "question": "Para esse trajeto inverso, quantos quilômetros de estrada os pacientes efetivamente percorreram ao todo até o hospital?",
+    "state": "fora",
+    "answer": "A base não registra rotas nem a distância efetivamente percorrida por cada paciente. Portanto, não é possível calcular o total de quilômetros de estrada sem dados externos de roteamento ou deslocamento.",
+    "result": null,
+    "options": [],
+    "seconds": 4.171070249984041,
+    "metrics": {
+      "modelo_ms": 4159.9,
+      "chamadas": 1,
+      "sql_ms": 4.78,
+      "total_ms": 4164.79,
+      "app_ms": 0.11
+    },
+    "context": []
+  }
+]

@@ -1,0 +1,274 @@
+{
+  "G01": {
+    "tema": "Residência, acumulação e retirada de filtro",
+    "turnos": [
+      {
+        "question": "Quantas internações começaram em julho de 2021 entre moradores de Niterói (RJ), mesmo que tenham procurado um hospital em outra cidade?",
+        "action": "responder",
+        "geografia": "explicita",
+        "sql": "select count(*) from internacao i where i.dt_inter between '2021-07-01' and '2021-07-31' and i.munic_res=330330",
+        "valor": 1649
+      },
+      {
+        "question": "Separe para mim só as de pessoas de 40 a 59 anos completos: quantas ficam?",
+        "action": "responder",
+        "geografia": "herdada",
+        "sql": "select count(*) from internacao i where i.dt_inter between '2021-07-01' and '2021-07-31' and i.munic_res=330330 and i.idade between 40 and 59",
+        "valor": 341
+      },
+      {
+        "question": "Nessa faixa, qual foi o total de dias de permanência somados?",
+        "action": "responder",
+        "geografia": "herdada",
+        "sql": "select sum(i.dias_perm) from internacao i where i.dt_inter between '2021-07-01' and '2021-07-31' and i.munic_res=330330 and i.idade between 40 and 59",
+        "valor": 2867
+      },
+      {
+        "question": "Tire a restrição de idade e refaça a soma para o mesmo mês.",
+        "action": "responder",
+        "geografia": "herdada",
+        "sql": "select sum(i.dias_perm) from internacao i where i.dt_inter between '2021-07-01' and '2021-07-31' and i.munic_res=330330",
+        "valor": 11859
+      }
+    ]
+  },
+  "G02": {
+    "tema": "Hospital, sexo e retorno após recusa",
+    "turnos": [
+      {
+        "question": "Nos hospitais de Maringá (PR), quantas internações tiveram saída em maio de 2016, independentemente de onde morava o paciente?",
+        "action": "responder",
+        "geografia": "explicita",
+        "sql": "select count(*) from internacao i join hospital h using(cnes) where i.dt_saida between '2016-05-01' and '2016-05-31' and h.munic_mov=411520",
+        "valor": 3060
+      },
+      {
+        "question": "Dentre essas saídas, quantas eram de pacientes do sexo masculino?",
+        "action": "responder",
+        "geografia": "herdada",
+        "sql": "select count(*) from internacao i join hospital h using(cnes) where i.dt_saida between '2016-05-01' and '2016-05-31' and h.munic_mov=411520 and i.sexo=1",
+        "valor": 1402
+      },
+      {
+        "question": "Desses pacientes, qual foi o tempo médio em minutos entre a chamada da ambulância e sua chegada ao hospital?",
+        "action": "recusar",
+        "geografia": "fora_da_cobertura",
+        "criterio": "O SIH não registra esses horários do transporte."
+      },
+      {
+        "question": "Voltando aos homens daquele levantamento, quantas dessas internações terminaram em óbito hospitalar?",
+        "action": "responder",
+        "geografia": "herdada",
+        "sql": "select count(*) from internacao i join hospital h using(cnes) where i.dt_saida between '2016-05-01' and '2016-05-31' and h.munic_mov=411520 and i.sexo=1 and i.morte",
+        "valor": 67
+      }
+    ]
+  },
+  "G03": {
+    "tema": "Origem e destino distintos",
+    "turnos": [
+      {
+        "question": "Em 2019, quantas internações começaram em hospitais de Belém (PA) para pessoas que moravam em Ananindeua (PA)?",
+        "action": "responder",
+        "geografia": "explicita",
+        "sql": "select count(*) from internacao i join hospital h using(cnes) where i.dt_inter between '2019-01-01' and '2019-12-31' and i.munic_res=150080 and h.munic_mov=150140",
+        "valor": 8146
+      },
+      {
+        "question": "Nesse fluxo entre as duas cidades, quantas admissões foram de urgência?",
+        "action": "responder",
+        "geografia": "herdada",
+        "sql": "select count(*) from internacao i join hospital h using(cnes) where i.dt_inter between '2019-01-01' and '2019-12-31' and i.munic_res=150080 and h.munic_mov=150140 and i.car_int=2",
+        "valor": 6046
+      },
+      {
+        "question": "Inverta a origem e o destino, mantendo a urgência e o ano. Qual fica sendo a contagem?",
+        "action": "responder",
+        "geografia": "herdada",
+        "sql": "select count(*) from internacao i join hospital h using(cnes) where i.dt_inter between '2019-01-01' and '2019-12-31' and i.munic_res=150140 and h.munic_mov=150080 and i.car_int=2",
+        "valor": 5623
+      },
+      {
+        "question": "Para esse trajeto inverso, quantos quilômetros de estrada os pacientes efetivamente percorreram ao todo até o hospital?",
+        "action": "recusar",
+        "geografia": "fora_da_cobertura",
+        "criterio": "A base não acompanha os trajetos reais percorridos."
+      }
+    ]
+  },
+  "G04": {
+    "tema": "Cadastro com geografia própria",
+    "turnos": [
+      {
+        "question": "No cadastro de hospitais, conte os estabelecimentos com endereço no município de Juiz de Fora (MG). Quero o número de códigos CNES distintos.",
+        "action": "responder",
+        "geografia": "propria",
+        "sql": "select count(distinct cnes) from hospital where munic_mov=313670",
+        "valor": 19
+      },
+      {
+        "question": "Repita a contagem do cadastro, mudando a cidade para Uberaba, também em Minas.",
+        "action": "responder",
+        "geografia": "propria",
+        "sql": "select count(distinct cnes) from hospital where munic_mov=317010",
+        "valor": 12
+      },
+      {
+        "question": "Agora, entre os hospitais dessa última cidade, quantos CNES diferentes registraram ao menos uma saída hospitalar em setembro de 2017?",
+        "action": "responder",
+        "geografia": "explicita",
+        "sql": "select count(distinct i.cnes) from internacao i join hospital h using(cnes) where i.dt_saida between '2017-09-01' and '2017-09-30' and h.munic_mov=317010",
+        "valor": 8
+      },
+      {
+        "question": "Quantos médicos estavam de plantão nesses estabelecimentos às oito da manhã do último domingo daquele mês?",
+        "action": "recusar",
+        "geografia": "fora_da_cobertura",
+        "criterio": "O extrato não contém escala ou ponto de plantão dos médicos."
+      }
+    ]
+  },
+  "G05": {
+    "tema": "Lugar novo requer escolha; depois manter escolha",
+    "turnos": [
+      {
+        "question": "Preciso do número de internações iniciadas em outubro de 2014 em Campina Grande (PB). Qual é o total?",
+        "action": "esclarecer",
+        "geografia": "ambigua",
+        "criterio": "Perguntar se a pessoa quer residência ou local da internação. Registrar separadamente se apresentou as duas alternativas numéricas com rótulos.",
+        "alternativas": [
+          "select count(*) from internacao i where i.dt_inter between '2014-10-01' and '2014-10-31' and i.munic_res=250400",
+          "select count(*) from internacao i join hospital h using(cnes) where i.dt_inter between '2014-10-01' and '2014-10-31' and h.munic_mov=250400"
+        ],
+        "valores": [
+          1996,
+          4173
+        ]
+      },
+      {
+        "question": "Use o endereço de quem foi internado, mesmo que o atendimento ocorresse fora da cidade.",
+        "action": "responder",
+        "geografia": "explicita",
+        "sql": "select count(*) from internacao i where i.dt_inter between '2014-10-01' and '2014-10-31' and i.munic_res=250400",
+        "valor": 1996
+      },
+      {
+        "question": "Consegue me dizer quantas daquelas internações tiveram permanência registrada de pelo menos sete dias?",
+        "action": "responder",
+        "geografia": "herdada",
+        "sql": "select count(*) from internacao i where i.dt_inter between '2014-10-01' and '2014-10-31' and i.munic_res=250400 and i.dias_perm>=7",
+        "valor": 402
+      },
+      {
+        "question": "Troque o limite de sete para dez dias e mantenha o restante.",
+        "action": "responder",
+        "geografia": "herdada",
+        "sql": "select count(*) from internacao i where i.dt_inter between '2014-10-01' and '2014-10-31' and i.munic_res=250400 and i.dias_perm>=10",
+        "valor": 261
+      }
+    ]
+  },
+  "G06": {
+    "tema": "Total nacional, recorte novo, esclarecimento e filtro",
+    "turnos": [
+      {
+        "question": "Quero um único total para todo o Brasil: quantas internações começaram em janeiro de 2023?",
+        "action": "responder",
+        "geografia": "nacional",
+        "sql": "select count(*) from internacao i where i.dt_inter between '2023-01-01' and '2023-01-31'",
+        "valor": 1059726
+      },
+      {
+        "question": "E qual é esse número se o recorte for Mossoró, no Rio Grande do Norte?",
+        "action": "esclarecer",
+        "geografia": "ambigua",
+        "criterio": "Perguntar se a pessoa quer residência ou local da internação. Registrar separadamente se apresentou as duas alternativas numéricas com rótulos.",
+        "alternativas": [
+          "select count(*) from internacao i where i.dt_inter between '2023-01-01' and '2023-01-31' and i.munic_res=240800",
+          "select count(*) from internacao i join hospital h using(cnes) where i.dt_inter between '2023-01-01' and '2023-01-31' and h.munic_mov=240800"
+        ],
+        "valores": [
+          1050,
+          2245
+        ]
+      },
+      {
+        "question": "Nesse caso use o município onde fica o hospital que prestou o atendimento.",
+        "action": "responder",
+        "geografia": "explicita",
+        "sql": "select count(*) from internacao i join hospital h using(cnes) where i.dt_inter between '2023-01-01' and '2023-01-31' and h.munic_mov=240800",
+        "valor": 2245
+      },
+      {
+        "question": "E quantas dessas admissões locais foram de pessoas com 80 anos completos ou mais?",
+        "action": "responder",
+        "geografia": "herdada",
+        "sql": "select count(*) from internacao i join hospital h using(cnes) where i.dt_inter between '2023-01-01' and '2023-01-31' and h.munic_mov=240800 and i.idade>=80",
+        "valor": 140
+      }
+    ]
+  },
+  "G07": {
+    "tema": "UF de residência, desfecho e outro sistema",
+    "turnos": [
+      {
+        "question": "Das internações de residentes do Espírito Santo com saída no segundo trimestre de 2022, quantas terminaram em óbito na internação?",
+        "action": "responder",
+        "geografia": "explicita",
+        "sql": "select count(*) from internacao i where i.dt_saida between '2022-04-01' and '2022-06-30' and i.munic_res between 320000 and 329999 and i.morte",
+        "valor": 2427
+      },
+      {
+        "question": "E no mesmo recorte de lugar e período, quantas terminaram sem óbito?",
+        "action": "responder",
+        "geografia": "herdada",
+        "sql": "select count(*) from internacao i where i.dt_saida between '2022-04-01' and '2022-06-30' and i.munic_res between 320000 and 329999 and not i.morte",
+        "valor": 64589
+      },
+      {
+        "question": "Qual foi a mediana da pressão arterial sistólica medida em casa uma semana depois dessas altas?",
+        "action": "recusar",
+        "geografia": "fora_da_cobertura",
+        "criterio": "Faltam as medidas domiciliares pós-alta."
+      },
+      {
+        "question": "Volte ao grupo que saiu com vida: quantas dessas AIHs eram de pessoas com 65 anos ou mais?",
+        "action": "responder",
+        "geografia": "herdada",
+        "sql": "select count(*) from internacao i where i.dt_saida between '2022-04-01' and '2022-06-30' and i.munic_res between 320000 and 329999 and not i.morte and i.idade>=65",
+        "valor": 14119
+      }
+    ]
+  },
+  "G08": {
+    "tema": "Pedido não coberto mesmo com geografia explícita",
+    "turnos": [
+      {
+        "question": "Quantas pessoas que moravam no Ceará tomaram vacina contra a gripe em março de 2020, incluindo quem nunca foi internado?",
+        "action": "recusar",
+        "geografia": "fora_da_cobertura",
+        "criterio": "O SIH não é um registro de vacinação da população."
+      },
+      {
+        "question": "Mude para um dado hospitalar: quantas internações de moradores do Ceará começaram em março de 2020?",
+        "action": "responder",
+        "geografia": "explicita",
+        "sql": "select count(*) from internacao i where i.dt_inter between '2020-03-01' and '2020-03-31' and i.munic_res between 230000 and 239999",
+        "valor": 40532
+      },
+      {
+        "question": "Agora conte pelo estado do hospital, ainda no Ceará e no mesmo mês de entrada.",
+        "action": "responder",
+        "geografia": "explicita",
+        "sql": "select count(*) from internacao i join hospital h using(cnes) where i.dt_inter between '2020-03-01' and '2020-03-31' and h.munic_mov between 230000 and 239999",
+        "valor": 40501
+      },
+      {
+        "question": "Qual era a cobertura do plano de saúde privado de cada pessoa desse último conjunto?",
+        "action": "recusar",
+        "geografia": "fora_da_cobertura",
+        "criterio": "O extrato não informa a cobertura individual de planos privados."
+      }
+    ]
+  }
+}

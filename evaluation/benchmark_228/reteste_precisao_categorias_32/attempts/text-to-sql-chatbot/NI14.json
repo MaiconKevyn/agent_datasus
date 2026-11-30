@@ -1,0 +1,46 @@
+{
+  "state": "answered",
+  "answer": "Altas em hospitais de Curitiba entre residentes de outros municípios, 2017: 60.314. Curitiba significa Curitiba, Paraná (código municipal 410690). “Altas em hospitais de Curitiba” refere-se ao local do atendimento; “residiam em outro município” compara o município de residência com Curitiba.",
+  "sql": "SELECT COUNT(*) AS altas\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nWHERE year(i.DT_SAIDA) = 2017\n  AND h.MUNIC_MOV = 410690\n  AND i.MUNIC_RES <> 410690",
+  "rows": [
+    [
+      60314
+    ]
+  ],
+  "columns": [
+    "altas"
+  ],
+  "sql_seconds": 0.22647220792714506,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.1441494160098955,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 13008,
+        "completion_tokens": 422,
+        "total_tokens": 13430,
+        "prompt_tokens_details": {
+          "cached_tokens": 12574,
+          "cache_write_tokens": 431,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 119,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 5.836480290978216,
+  "system": "text-to-sql-chatbot",
+  "id": "NI14",
+  "question": "Em 2017, quantas altas ocorreram em hospitais de Curitiba entre pacientes que residiam em outro município?"
+}

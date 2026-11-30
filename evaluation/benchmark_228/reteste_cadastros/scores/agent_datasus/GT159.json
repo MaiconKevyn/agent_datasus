@@ -1,0 +1,49 @@
+{
+  "id": "GT159",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        0,
+        0
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 0,
+    "literal_found": false
+  },
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta comunica que não há registros, coincidindo numericamente com o resultado esperado de 0 internações com VAL_TOT nulo. Porém, a consulta executada filtrou MORTE IS NULL, não VAL_TOT IS NULL; portanto, não calcula o que foi pedido, e a resposta não identifica claramente a condição solicitada.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": true,
+    "reason": "A consulta filtra `MORTE IS NULL`, não `VAL_TOT IS NULL`; portanto, não responde quantas internações têm valor total nulo. Além disso, a execução retornou uma linha com contagem 0, e não nenhum registro. A afirmação de que nenhum registro corresponde aos filtros contradiz diretamente a evidência da execução."
+  }
+}

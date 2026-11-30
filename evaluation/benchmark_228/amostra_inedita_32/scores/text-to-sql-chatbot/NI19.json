@@ -1,0 +1,47 @@
+{
+  "id": "NI19",
+  "system": "text-to-sql-chatbot",
+  "category": "Diagnóstico",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs_com_diagnostico_secundario_diferente"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1633079
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1633079,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": true,
+  "cause": "filtro",
+  "reason": "A resposta informa corretamente o resultado obtido: 1.633.079 AIHs. O SQL executado retorna esse mesmo valor, mas não aplica TRIM a DIAG_SECUN como faz a referência; portanto, pode contar valores que contenham apenas espaços, embora isso não tenha alterado o resultado observado. O nome diferente da coluna é apenas uma variação de representação.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A afirmação e a contagem de 1.633.079 AIHs correspondem ao resultado da execução. O filtro seleciona altas em 2013, exclui DIAG_SECUN vazio ou '0000' e exige que o código secundário seja diferente do principal."
+  }
+}

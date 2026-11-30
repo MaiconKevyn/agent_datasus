@@ -1,0 +1,76 @@
+{
+  "state": "answered",
+  "answer": "O maior número de óbitos ocorreu em 2021 nos dois estados: 17.671 entre residentes do Maranhão e 56.692 entre residentes do Rio Grande do Sul. A consulta identifica o ano pela data de alta (DT_SAIDA), como aproximação do ano de internação.",
+  "sql": "WITH obitos_por_ano AS (\n    SELECT\n        m.SG_UF AS uf,\n        year(i.DT_SAIDA) AS ano,\n        COUNT(*) AS obitos\n    FROM internacao i\n    JOIN municipios m\n      ON i.MUNIC_RES = m.CO_MUNICIPIO_6D\n    WHERE i.MORTE = TRUE\n      AND m.SG_UF IN ('MA', 'RS')\n    GROUP BY m.SG_UF, year(i.DT_SAIDA)\n)\nSELECT\n    uf,\n    ano,\n    obitos\nFROM obitos_por_ano\nQUALIFY RANK() OVER (PARTITION BY uf ORDER BY obitos DESC) = 1\nORDER BY uf, ano\nLIMIT 10000",
+  "rows": [
+    [
+      "MA",
+      2021,
+      17671
+    ],
+    [
+      "RS",
+      2021,
+      56692
+    ]
+  ],
+  "columns": [
+    "uf",
+    "ano",
+    "obitos"
+  ],
+  "sql_seconds": 0.255911749904044,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 6.8369548339396715,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12773,
+        "completion_tokens": 550,
+        "total_tokens": 13323,
+        "prompt_tokens_details": {
+          "cached_tokens": 12770,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 191,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 682,
+        "completion_tokens": 63,
+        "total_tokens": 745,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 7.42309945798479,
+  "system": "text-to-sql-chatbot",
+  "id": "GT093",
+  "question": "Em qual ano de internação ocorreu o maior número de óbitos de pacientes residentes no Maranhão (MA) e no Rio Grande do Sul (RS)? Retorne todos os anos empatados, se houver."
+}

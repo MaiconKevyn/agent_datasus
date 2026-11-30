@@ -1,0 +1,110 @@
+{
+  "id": "GT217",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "capitulo_cid",
+      "valor_medio",
+      "aihs",
+      "_base",
+      "_validos_valor_medio",
+      "referencia"
+    ],
+    "row_count": 9,
+    "rows": [
+      [
+        "XVI. Algumas afecções originadas no período perinatal",
+        4577.345251098232,
+        4904104,
+        4904104,
+        4904104,
+        1601.5774033674275
+      ],
+      [
+        "XVII. Malformações congênitas, deformidades e anomalias cromossômicas",
+        4165.728344543577,
+        1479687,
+        1479687,
+        1479687,
+        1601.5774033674275
+      ],
+      [
+        "IX. Doenças do aparelho circulatório",
+        3115.7138461407026,
+        20838983,
+        20838983,
+        20838983,
+        1601.5774033674275
+      ],
+      [
+        "I. Algumas doenças infecciosas e parasitárias",
+        2737.3616359482235,
+        16650558,
+        16650558,
+        16650558,
+        1601.5774033674275
+      ],
+      [
+        "VIII. Doenças do ouvido e da apófise mastóide",
+        2555.0363369564716,
+        360225,
+        360225,
+        360225,
+        1601.5774033674275
+      ],
+      [
+        "VI. Doenças do sistema nervoso",
+        2221.251564936053,
+        3472350,
+        3472350,
+        3472350,
+        1601.5774033674275
+      ],
+      [
+        "II. Neoplasias [tumores]",
+        2180.509643146545,
+        14187103,
+        14187103,
+        14187103,
+        1601.5774033674275
+      ],
+      [
+        "XIII. Doenças do sistema osteomuscular e do tecido conjuntivo",
+        1843.6490404275064,
+        3858911,
+        3858911,
+        3858911,
+        1601.5774033674275
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta lista os nove capítulos que atendem aos dois critérios e informa, para cada um, custo médio e número de internações. Os valores correspondem ao resultado esperado, arredondados a centavos; a média geral indicada (R$ 1.601,58) também corresponde à execução. A diferença de nome das colunas e a apresentação de AIHs em vez de internações não alteram o conteúdo solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os nove capítulos, rótulos, médias, contagens e a referência geral apresentados correspondem ao resultado SQL e aos valores arredondados. Todos excedem 100.000 AIHs e têm média acima da referência de R$ 1.601,58. A amostra truncada não contradiz a resposta: o resultado informa nove linhas no total, e as linhas exibidas na resposta são sustentadas pelos dados."
+  }
+}

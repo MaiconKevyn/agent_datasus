@@ -1,0 +1,95 @@
+{
+  "state": "answered",
+  "answer": "A maior quantidade de internações foi entre pacientes pardos, com 81.997.213, seguida por pacientes brancos, com 70.083.044. Foram 48.509.476 internações sem informação de raça/cor; entre as demais categorias, houve 7.966.355 de pacientes pretos, 2.680.163 de amarelos e 588.244 de indígenas.\n\nA contagem considera internações, não pacientes únicos, em todo o período disponível (2008 a 2025).",
+  "sql": "SELECT i.RACA_COR AS codigo_raca_cor,\n       COALESCE(r.DESCRICAO, 'Sem informação') AS raca_cor,\n       COUNT(*) AS internacoes\nFROM internacao i\nLEFT JOIN raca_cor r ON r.RACA_COR = i.RACA_COR\nGROUP BY i.RACA_COR, COALESCE(r.DESCRICAO, 'Sem informação')\nORDER BY internacoes DESC",
+  "rows": [
+    {
+      "codigo_raca_cor": 3,
+      "raca_cor": "Parda",
+      "internacoes": 81997213
+    },
+    {
+      "codigo_raca_cor": 1,
+      "raca_cor": "Branca",
+      "internacoes": 70083044
+    },
+    {
+      "codigo_raca_cor": 99,
+      "raca_cor": "Sem informação",
+      "internacoes": 48509476
+    },
+    {
+      "codigo_raca_cor": 2,
+      "raca_cor": "Preta",
+      "internacoes": 7966355
+    },
+    {
+      "codigo_raca_cor": 4,
+      "raca_cor": "Amarela",
+      "internacoes": 2680163
+    },
+    {
+      "codigo_raca_cor": 5,
+      "raca_cor": "Indígena",
+      "internacoes": 588244
+    }
+  ],
+  "columns": [
+    "codigo_raca_cor",
+    "raca_cor",
+    "internacoes"
+  ],
+  "attempts": 1,
+  "sql_seconds": 1.3055975410388783,
+  "executed": true,
+  "kind": "answered",
+  "latency": 7.0106532499194145,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12310,
+        "completion_tokens": 359,
+        "total_tokens": 12669,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 18,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 88,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 565,
+        "completion_tokens": 111,
+        "total_tokens": 676,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 7.640799375018105,
+  "system": "health-system-chatbot",
+  "id": "GT108",
+  "question": "Quantas internações por raça/cor do paciente?"
+}

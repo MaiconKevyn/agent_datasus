@@ -1,0 +1,50 @@
+{
+  "id": "GT023",
+  "original": {
+    "id": "GT023",
+    "difficulty": "medium",
+    "question": "Quantas internações de UTI resultaram em óbito?",
+    "query": "SELECT COUNT(*) AS uti_com_obito FROM internacoes WHERE \"VAL_UTI\" > 0 AND \"MORTE\" = true;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "CRITICAL: uti_detalhes and mortes tables both absorbed into internacoes. VAL_UTI > 0 = UTI, MORTE = true = death. Result: 266,356",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT COUNT(*) AS uti_com_obito FROM internacoes WHERE \"VAL_UTI\" > 0 AND \"MORTE\" = true;\n                                              ^",
+    "seconds": 0.0005452919867821038,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantas internações de UTI resultaram em óbito?",
+    "sql": "SELECT COUNT(*) AS uti_com_obito FROM internacao WHERE MARCA_UTI > 0 AND \"MORTE\" = true",
+    "category": "filtro",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Quantas internações de UTI resultaram em óbito?",
+    "reason": "O SQL usa MARCA_UTI > 0, que identifica internações com utilização de UTI, e MORTE = true, que identifica óbito durante a internação. VAL_UTI representa valor faturado de UTI, não o indicador canônico de utilização; por isso, a contagem candidata pode diferir da consulta original."
+  },
+  "status": "Corrected",
+  "question": "Quantas internações de UTI resultaram em óbito?",
+  "sql": "SELECT COUNT(*) AS uti_com_obito FROM internacao WHERE MARCA_UTI > 0 AND \"MORTE\" = true",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "uti_com_obito"
+    ],
+    "rows": [
+      [
+        3298368
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.21029037499101833
+  },
+  "difficulty": "medium",
+  "category": "filtro"
+}

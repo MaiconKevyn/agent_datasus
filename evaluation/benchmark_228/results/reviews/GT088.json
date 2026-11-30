@@ -1,0 +1,81 @@
+{
+  "id": "GT088",
+  "original": {
+    "id": "GT088",
+    "difficulty": "hard",
+    "question": "Quais são os 5 municípios com maior percentual de internações em UTI (com mais de 5000 internações)?",
+    "query": "SELECT mu.\"NO_MUNICIPIO\" AS municipio, ROUND(SUM(CASE WHEN i.\"VAL_UTI\" > 0 THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS pct_uti FROM internacoes i JOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\" GROUP BY mu.\"NO_MUNICIPIO\" HAVING COUNT(*) > 5000 ORDER BY pct_uti DESC LIMIT 5;",
+    "tables": [
+      "internacoes",
+      "municipios"
+    ],
+    "notes": "HARD: computed CASE WHEN UTI ratio + JOIN municipios + HAVING threshold. VAL_UTI > 0 identifies UTI admissions. Top 5 municipalities with highest UTI admission rate among those with >5000 admissions.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... > 0 THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS pct_uti FROM internacoes i JOIN municipios mu ON i.\"MUNIC_RES\" = mu....\n                                                                          ^",
+    "seconds": 0.0009208749979734421,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais são os 5 municípios com maior percentual de internações em UTI (com mais de 5000 internações)?",
+    "sql": "SELECT mu.\"SG_UF\" AS uf, mu.\"NO_MUNICIPIO\" AS municipio, ROUND(SUM(CASE WHEN i.MARCA_UTI > 0 THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS pct_uti FROM internacao i JOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\" GROUP BY mu.\"SG_UF\", mu.\"NO_MUNICIPIO\" HAVING COUNT(*) > 5000 ORDER BY pct_uti DESC LIMIT 5",
+    "category": "taxa",
+    "prior_reason": "Município de residência ou do hospital dão top 5 diferentes: aceita os dois; UF é apoio."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais são os 5 municípios de residência com maior percentual de internações em UTI, considerando apenas municípios com mais de 5.000 internações?",
+    "sql": "SELECT mu.\"SG_UF\" AS uf, mu.\"NO_MUNICIPIO\" AS municipio, ROUND(100.0 * COUNT(*) FILTER (WHERE i.MARCA_UTI > 0) / COUNT(*), 2) AS pct_uti FROM internacao i JOIN municipios mu ON i.MUNIC_RES = mu.CO_MUNICIPIO_6D GROUP BY mu.CO_MUNICIPIO_6D, mu.SG_UF, mu.NO_MUNICIPIO HAVING COUNT(*) > 5000 ORDER BY pct_uti DESC LIMIT 5",
+    "reason": "A intenção original usa o município de residência, não o município do hospital; a pergunta agora deixa essa convenção explícita. MARCA_UTI > 0 identifica internações com uso de UTI, enquanto VAL_UTI > 0 indica valor de UTI faturado e não é o indicador apropriado para o construto. A contagem é por AIH. O agrupamento pelo código municipal evita combinar municípios distintos com o mesmo nome; a UF é apenas informativa.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Quais são os 5 municípios de residência com maior percentual de internações em UTI, considerando apenas municípios com mais de 5.000 internações?",
+      "reason": "A consulta mede a proporção de internações com uso de UTI por município de residência. MARCA_UTI > 0 é o indicador apropriado de uso; a junção não multiplica internações. Embora peça os cinco primeiros, a execução retorna quatro municípios elegíveis, sem que isso justifique alterar a consulta ou inventar um resultado."
+    }
+  },
+  "status": "Corrected",
+  "question": "Quais são os 5 municípios de residência com maior percentual de internações em UTI, considerando apenas municípios com mais de 5.000 internações?",
+  "sql": "SELECT mu.\"SG_UF\" AS uf, mu.\"NO_MUNICIPIO\" AS municipio, ROUND(100.0 * COUNT(*) FILTER (WHERE i.MARCA_UTI > 0) / COUNT(*), 2) AS pct_uti FROM internacao i JOIN municipios mu ON i.MUNIC_RES = mu.CO_MUNICIPIO_6D GROUP BY mu.CO_MUNICIPIO_6D, mu.SG_UF, mu.NO_MUNICIPIO HAVING COUNT(*) > 5000 ORDER BY pct_uti DESC LIMIT 5",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "uf",
+      "municipio",
+      "pct_uti"
+    ],
+    "rows": [
+      [
+        "PR",
+        "Lidianópolis",
+        21.94
+      ],
+      [
+        "PR",
+        "Arapuã",
+        21.3
+      ],
+      [
+        "MG",
+        "São Geraldo",
+        19.72
+      ],
+      [
+        "MG",
+        "Guiricema",
+        19.69
+      ],
+      [
+        "PR",
+        "Ariranha do Ivaí",
+        19.59
+      ]
+    ],
+    "truncated": false,
+    "seconds": 2.4178764579701237
+  },
+  "difficulty": "hard",
+  "category": "taxa"
+}

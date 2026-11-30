@@ -1,0 +1,51 @@
+{
+  "id": "GT164",
+  "system": "agent_datasus",
+  "category": "socioeconomico",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "populacao",
+      "_base",
+      "_validos_populacao"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        213317639,
+        5570,
+        5570
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 213317639,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa que a população registrada em 2021 foi de 213.317.639 pessoas, valor igual à soma esperada e ao resultado da execução. O SQL calcula essa soma para 2021; as colunas auxiliares não alteram o resultado solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O total de 213.317.639 é sustentado pela execução da soma de QT_POPULACAO para NU_ANO = 2021. A consulta encontrou 5.570 registros município-ano, todos com população válida, compatível com a unidade de análise informada."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "NI10",
+  "system": "agent-txt2sql-langgraph",
+  "category": "Financeiro",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "valor_total_faturado_reais"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        3156243536.0
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 3156243536.03,
+    "literal_found": false
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta informa R$ 3.156.243.536, valor arredondado ao real mais próximo do total esperado de R$ 3.156.243.536,03. O SQL soma as AIHs com alta em abril de 2021, mas arredonda o resultado para reais inteiros; por isso, o resultado não é numericamente idêntico ao valor com centavos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O SQL soma VAL_TOT das AIHs com DT_SAIDA entre 1º e 30 de abril de 2021, e a execução retorna R$ 3.156.243.536 após arredondamento para reais inteiros. A resposta corresponde ao resultado e informa corretamente que se trata de AIHs com alta no período."
+  }
+}

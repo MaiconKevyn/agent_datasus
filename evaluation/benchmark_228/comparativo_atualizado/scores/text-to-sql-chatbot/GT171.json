@@ -1,0 +1,62 @@
+{
+  "id": "GT171",
+  "system": "text-to-sql-chatbot",
+  "category": "taxa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_complexidade",
+      "complexidade",
+      "internacoes",
+      "taxa_mortalidade_pct"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        0,
+        "Não informado",
+        12,
+        0.0
+      ],
+      [
+        2,
+        "Média complexidade",
+        197160052,
+        4.36
+      ],
+      [
+        3,
+        "Alta complexidade",
+        14664431,
+        3.62
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente as taxas e os totais de internações para os três grupos: 4,36% em média complexidade (197.160.052), 3,62% em alta complexidade (14.664.431) e 0,00% nos 12 registros sem classificação. A afirmação adicional de que a complexidade corresponde à registrada na AIH não é sustentada pelos dados apresentados. O SQL calcula as taxas por grupo; “Não informado” representa o mesmo grupo não classificado, e a coluna de código é apenas auxiliar.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As taxas, contagens e rótulos correspondem às linhas retornadas pela consulta. A descrição da taxa como óbitos sobre o total de internações é compatível com AVG(MORTE::INT); a complexidade não informada corresponde aos 12 registros com código 0."
+  }
+}

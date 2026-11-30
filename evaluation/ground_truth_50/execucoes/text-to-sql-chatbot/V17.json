@@ -1,0 +1,19 @@
+{
+  "state": "answered",
+  "answer": "Diferença de internações (feminina menos masculina), idade ≥ 90 anos, encerradas em julho de 2018: 2.694.",
+  "context": [],
+  "sql": "SELECT COUNT(*) FILTER (WHERE SEXO = 3) - COUNT(*) FILTER (WHERE SEXO = 1) AS diferenca_feminina_menos_masculina\nFROM internacao\nWHERE IDADE >= 90\n  AND DT_SAIDA >= DATE '2018-07-01'\n  AND DT_SAIDA < DATE '2018-08-01';",
+  "rows": [
+    [
+      2694
+    ]
+  ],
+  "columns": [
+    "diferenca_feminina_menos_masculina"
+  ],
+  "truncated": false,
+  "error": null,
+  "id": "V17",
+  "pergunta": "Para as internações de pessoas com 90 anos completos ou mais encerradas em julho de 2018, qual a diferença entre as contagens feminina e masculina? Use feminina menos masculina.",
+  "segundos": 3.6037317500449717
+}

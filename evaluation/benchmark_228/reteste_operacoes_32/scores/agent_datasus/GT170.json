@@ -1,0 +1,58 @@
+{
+  "id": "GT170",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "complexidade",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        "Alta complexidade",
+        14664431,
+        14664431
+      ],
+      [
+        "Média complexidade",
+        197160052,
+        197160052
+      ],
+      [
+        null,
+        12,
+        12
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa as três categorias e seus totais: alta complexidade, 14.664.431; média complexidade, 197.160.052; e sem classificação, 12. Os valores correspondem aos resultados obtidos; “Sem informação” é equivalente a “Sem classificação” neste contexto. O SQL agrupa os registros sem descrição como NULL, mas essa linha corresponde aos 12 registros sem classificação.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os rótulos e as contagens reproduzem o resultado da consulta. Os 12 registros sem rótulo correspondem ao valor de complexidade 0, que não consta na dimensão; chamá-los de “Sem informação” é uma rotulagem compatível com a ausência de classificação. A unidade AIH também é sustentada pelo contexto."
+  }
+}

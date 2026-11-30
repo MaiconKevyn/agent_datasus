@@ -1,0 +1,74 @@
+{
+  "id": "GT234",
+  "system": "agent-txt2sql-langgraph",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "capitulo_cid",
+      "total_internacoes"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "I. Algumas doenças infecciosas e parasitárias",
+        501318
+      ],
+      [
+        "IX. Doenças do aparelho circulatório",
+        443207
+      ],
+      [
+        "XVI. Algumas afecções originadas no período perinatal",
+        280884
+      ],
+      [
+        "X. Doenças do aparelho respiratório",
+        232159
+      ],
+      [
+        "XIX. Lesões, envenenamento e outras consequências de causas externas",
+        120541
+      ],
+      [
+        "XIV. Doenças do aparelho geniturinário",
+        113966
+      ],
+      [
+        "XI. Doenças do aparelho digestivo",
+        89112
+      ],
+      [
+        "II. Neoplasias [tumores]",
+        86820
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "juncao",
+  "reason": "A resposta lista os 10 capítulos e suas contagens, mas o valor do capítulo XIV é 113.966, enquanto o esperado é 113.983. Esse valor coincide com o resultado obtido pelo sistema. A consulta efetiva faz junção apenas com a tabela cid, enquanto a referência também inclui cid_manuais; isso deixa de contabilizar 17 internações desse capítulo. Portanto, a resposta está fiel ao resultado executado, mas não corresponde integralmente ao resultado esperado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez rótulos e as contagens da resposta correspondem às linhas retornadas pela execução SQL. A consulta seleciona internações com VAL_TOT acima do percentil 99 e conta por capítulo CID. O catálogo confirma que VAL_TOT é o valor total da AIH em reais e que DIAG_PRINC contém o diagnóstico principal."
+  }
+}

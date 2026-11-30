@@ -1,0 +1,61 @@
+{
+  "id": "GT041",
+  "original": {
+    "id": "GT041",
+    "difficulty": "medium",
+    "question": "Quantos hospitais atenderam casos de UTI em 2020?",
+    "query": "SELECT COUNT(DISTINCT \"CNES\") FROM internacoes WHERE \"VAL_UTI\" > 0 AND EXTRACT(YEAR FROM \"DT_INTER\") = 2020;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "CRITICAL: uti_detalhes absorbed. VAL_UTI > 0 identifies UTI admissions. Result: 129 hospitals in 2020",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT COUNT(DISTINCT \"CNES\") FROM internacoes WHERE \"VAL_UTI\" > 0 AND EXTRACT(YEAR FROM \"DT_I...\n                                           ^",
+    "seconds": 0.000617541023530066,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantos hospitais atenderam casos de UTI em 2020?",
+    "sql": "SELECT COUNT(DISTINCT \"CNES\") FROM internacao WHERE MARCA_UTI > 0 AND year(DT_SAIDA) = 2020",
+    "category": "temporal",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quantos estabelecimentos hospitalares atenderam internações com valor de UTI maior que zero, considerando a data de internação em 2020?",
+    "sql": "SELECT COUNT(DISTINCT CNES) FROM internacao WHERE VAL_UTI > 0 AND year(DT_INTER) = 2020",
+    "reason": "A candidata mudou o construto e a convenção temporal: MARCA_UTI > 0 identifica uso de UTI, enquanto a intenção original usa VAL_UTI > 0; além disso, trocou o ano da internação pelo ano da alta. A pergunta esclarece que o recorte temporal é pela data de internação, e o SQL conta estabelecimentos distintos com internações que têm valor de UTI positivo.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Quantos estabelecimentos hospitalares atenderam internações com valor de UTI maior que zero, considerando a data de internação em 2020?",
+      "reason": "A pergunta especifica o critério de identificação (VAL_UTI > 0), a unidade contada (estabelecimentos distintos por CNES) e o uso da data de internação para o recorte de 2020. O SQL corresponde a esses critérios e usa tabelas e colunas válidas no catálogo. A nota de 129 resultados da referência original diverge da execução apresentada, mas essa divergência, por si só, não justifica alterar uma consulta semanticamente correta."
+    }
+  },
+  "status": "Corrected",
+  "question": "Quantos estabelecimentos hospitalares distintos atenderam internações com uso de UTI e entrada em 2020?",
+  "sql": "SELECT count(distinct CNES) FROM internacao WHERE MARCA_UTI > 0 AND year(DT_INTER)=2020",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "count(DISTINCT CNES)"
+    ],
+    "rows": [
+      [
+        1372
+      ]
+    ],
+    "truncated": false,
+    "seconds": 1.5096854580333456
+  },
+  "difficulty": "medium",
+  "category": "temporal",
+  "manual_reason": "Uso de UTI é identificado pela marca, independentemente da cobrança.",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta final explicita uma interpretação razoável da pergunta original: contar CNES distintos de hospitais com internações que usaram UTI (MARCA_UTI > 0) e cuja entrada ocorreu em 2020. O SQL aplica exatamente esses critérios e conta estabelecimentos distintos, não internações. Usar DT_INTER é adequado porque a pergunta final especifica entrada; não há junções que possam duplicar linhas. O resultado informado é 1.372."
+  }
+}

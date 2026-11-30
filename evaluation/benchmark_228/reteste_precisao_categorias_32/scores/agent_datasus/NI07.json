@@ -1,0 +1,51 @@
+{
+  "id": "NI07",
+  "system": "agent_datasus",
+  "category": "Assistência",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "mediana_dias",
+      "_base",
+      "_validos_mediana_dias"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        9.0,
+        664011,
+        664011
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 9.0,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa mediana de 9,00 dias, igual ao resultado executado (9,0). A consulta aplica os filtros de urgência, alta em 2018 e uso de UTI; as contagens são colunas auxiliares e não alteram a mediana solicitada.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta filtrou internações de urgência com alta em 2018 e MARCA_UTI > 0. A mediana de DIAS_PERM foi 9,00; havia 664.011 registros no recorte, todos com DIAS_PERM válido. A resposta relata corretamente o resultado."
+  }
+}

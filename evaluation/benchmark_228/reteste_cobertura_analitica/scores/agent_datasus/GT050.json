@@ -1,0 +1,51 @@
+{
+  "id": "GT050",
+  "system": "agent_datasus",
+  "category": "taxa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1.7460138517769461,
+        42054821,
+        42054821
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1.75,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 1,75%, que corresponde a arredondar 1,7460138518% para duas casas decimais. O cálculo abrange internações com idade de 30 a 45 anos, inclusive; os 42.054.821 registros têm MORTE informado, então o denominador usado coincide com o total de internações do recorte. A unidade AIHs também está de acordo com o contexto.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O SQL seleciona AIHs de pacientes com IDADE entre 30 e 45 anos, inclusive, e calcula a porcentagem com MORTE verdadeira entre os registros com MORTE não nulo. A execução mostra 42.054.821 registros válidos e resultado de 1,746%, que arredondado a duas casas é 1,75%. Unidade AIH, idade em anos completos e período disponível de 2008–2025 são compatíveis com o catálogo."
+  }
+}

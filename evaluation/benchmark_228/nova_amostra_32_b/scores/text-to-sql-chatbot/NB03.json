@@ -1,0 +1,46 @@
+{
+  "id": "NB03",
+  "system": "text-to-sql-chatbot",
+  "category": "Calendário",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "mes",
+      "altas_eletivas"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        "Janeiro",
+        156239
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "agregacao",
+  "reason": "A resposta informa janeiro e 156.239 altas, exatamente os valores esperados para o mês com menor contagem. Porém, o SQL executado ordena os meses pelo número do mês e limita a primeira linha; não ordena pelas contagens, então não calcula qual mês teve menos altas.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": false,
+    "reason": "A consulta comprova 156.239 internações eletivas com saída em janeiro de 2010, mas ordena os meses pelo número do mês e limita a primeira linha; não compara as contagens para identificar o mês com menos altas. Portanto, a afirmação de que janeiro foi o mês com menos não está sustentada pela execução. A contagem de janeiro e o recorte por DT_SAIDA em 2010 e CAR_INT = 1 são sustentados. O catálogo define CAR_INT como caráter da internação, não da alta."
+  }
+}

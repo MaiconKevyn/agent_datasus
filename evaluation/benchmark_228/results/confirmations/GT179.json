@@ -1,0 +1,73 @@
+{
+  "id": "GT179",
+  "original": {
+    "id": "GT179",
+    "difficulty": "medium",
+    "question": "Qual a taxa de mortalidade por raca/cor identificada?",
+    "query": "SELECT r.\"DESCRICAO\" AS raca_cor, COUNT(*) AS total_internacoes, SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM internacoes i JOIN raca_cor r ON i.\"RACA_COR\" = r.\"RACA_COR\" WHERE i.\"RACA_COR\" IN (1, 2, 3, 4, 5) GROUP BY r.\"DESCRICAO\" ORDER BY taxa_mortalidade DESC;",
+    "tables": [
+      "internacoes",
+      "raca_cor"
+    ],
+    "notes": "Tema: mortalidade hospitalar. Metrica: mortality_rate. Denominador/escopo: internacoes com raca/cor identificada. Numerador MORTE=true; denominador internacoes da raca/cor identificada.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM internacoes i JOIN raca_cor r ON i.\"RACA_COR\" = r.\"RACA_COR...\n                                                                        ^",
+    "seconds": 0.0005818750360049307,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual a taxa de mortalidade por raca/cor identificada?",
+    "sql": "SELECT r.DESCRICAO AS raca_cor, ROUND(100.0 * AVG(i.MORTE::INT), 2) AS taxa_mortalidade\nFROM internacao i JOIN raca_cor r ON i.RACA_COR = r.RACA_COR\nGROUP BY 1 ORDER BY taxa_mortalidade DESC",
+    "category": "taxa",
+    "prior_reason": "Gold devolve só a taxa pedida."
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Qual a taxa de mortalidade por raça/cor identificada?",
+    "reason": "A junção e a agregação calculam a proporção de internações com óbito em cada raça/cor presente na dimensão. Assim, registros sem informação de raça/cor (código 99, ausente da dimensão) ficam excluídos, conforme pede a pergunta."
+  },
+  "status": "Corrected",
+  "question": "Qual a taxa de mortalidade por raça/cor identificada?",
+  "sql": "SELECT r.DESCRICAO AS raca_cor, ROUND(100.0 * AVG(i.MORTE::INT), 2) AS taxa_mortalidade\nFROM internacao i JOIN raca_cor r ON i.RACA_COR = r.RACA_COR\nGROUP BY 1 ORDER BY taxa_mortalidade DESC",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "raca_cor",
+      "taxa_mortalidade"
+    ],
+    "rows": [
+      [
+        "Preta",
+        5.2
+      ],
+      [
+        "Branca",
+        4.94
+      ],
+      [
+        "Amarela",
+        4.3
+      ],
+      [
+        "Parda",
+        3.7
+      ],
+      [
+        "Indígena",
+        2.06
+      ]
+    ],
+    "truncated": false,
+    "seconds": 1.0896856660256162
+  },
+  "difficulty": "medium",
+  "category": "taxa",
+  "confirmation": {
+    "ok": true,
+    "reason": "A consulta calcula corretamente a taxa de óbitos durante a internação (MORTE) por raça/cor, usando a média do indicador multiplicada por 100. O JOIN interno restringe o cálculo às categorias identificadas 1–5, conforme a interpretação razoável de “raça/cor identificada”; a categoria 99, sem informação, fica fora. A unidade é internação (AIH), não pessoas únicas. O período é toda a base disponível, 2008–2025; os meses finais de 2025 estão incompletos, e a cobertura do preenchimento de raça/cor varia bastante ao longo do tempo."
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "id": "GT223",
+  "system": "agent_datasus",
+  "category": "outros",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "quantil",
+      "municipios",
+      "aihs",
+      "populacao",
+      "taxa"
+    ],
+    "row_count": 5,
+    "rows": [
+      [
+        1,
+        1114,
+        276564,
+        5236111,
+        52.81858998023533
+      ],
+      [
+        2,
+        1114,
+        543566,
+        9664862,
+        56.24146521698913
+      ],
+      [
+        3,
+        1114,
+        907877,
+        15561823,
+        58.34001581948336
+      ],
+      [
+        4,
+        1114,
+        1524756,
+        24995075,
+        61.00225744471661
+      ],
+      [
+        5,
+        1114,
+        8313765,
+        157859768,
+        52.66550879512252
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os cinco quintis, com municípios, AIHs, população e taxas por mil habitantes. Os valores correspondem aos resultados esperados; a diferença de formatação e o arredondamento para duas casas são equivalentes. O SQL calcula a taxa por quintil usando internações iniciadas em 2021 e município de residência.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Todos os valores da tabela correspondem às linhas retornadas pela execução. As taxas por mil habitantes também conferem com 1.000 × AIHs ÷ habitantes, arredondadas a duas casas. O contexto identifica 2021 como ano de entrada, e a consulta usa DT_INTER e MUNIC_RES, conforme solicitado."
+  }
+}

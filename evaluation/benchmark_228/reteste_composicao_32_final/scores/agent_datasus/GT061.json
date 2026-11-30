@@ -1,0 +1,97 @@
+{
+  "id": "GT061",
+  "system": "agent_datasus",
+  "category": "agregacao_simples",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "idade",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 130,
+    "rows": [
+      [
+        0,
+        8934410,
+        8934410
+      ],
+      [
+        1,
+        5373762,
+        5373762
+      ],
+      [
+        2,
+        2463297,
+        2463297
+      ],
+      [
+        3,
+        2028575,
+        2028575
+      ],
+      [
+        4,
+        1790000,
+        1790000
+      ],
+      [
+        5,
+        1608075,
+        1608075
+      ],
+      [
+        6,
+        1437955,
+        1437955
+      ],
+      [
+        7,
+        1300432,
+        1300432
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta a distribuição completa das 130 idades, com contagens correspondentes às internações (AIHs). A ordem crescente, em vez da decrescente da referência, não altera os valores nem a abrangência da distribuição.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A unidade de análise (AIHs), a idade em anos completos e as 130 faixas etárias são sustentadas pelo contexto, catálogo e execução. Os valores exibidos correspondem às linhas fornecidas; a tabela pode ser mostrada por amostra, então as linhas não incluídas na prévia não indicam invenção."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A consulta agrupa as internações por idade e conta as AIHs, como solicitado. A resposta apresenta corretamente os valores das idades 0 a 64, que aparecem no resultado obtido. Porém, o resultado está truncado após a idade 64; não é possível confirmar, com os dados disponíveis, os valores listados para 65 a 129 nem a alegação de que a distribuição completa foi apresentada. Como não há contradição explícita, isso não basta para classificar essas alegações como inventadas.",
+    "review": {
+      "label": "Correct",
+      "complete": true,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": true,
+      "sql_equivalent_representation": true,
+      "cause": "nenhum",
+      "reason": "A resposta apresenta a distribuição completa das 130 idades, com contagens correspondentes às internações (AIHs). A ordem crescente, em vez da decrescente da referência, não altera os valores nem a abrangência da distribuição."
+    }
+  }
+}

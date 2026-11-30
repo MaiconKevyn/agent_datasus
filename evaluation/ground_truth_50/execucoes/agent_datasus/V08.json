@@ -1,0 +1,18 @@
+{
+  "state": "respondido",
+  "answer": "Dias excedentes de internação — altas em fevereiro de 2019, país: 163.505 dias.",
+  "context": [],
+  "sql": "SELECT SUM(GREATEST(DIAS_PERM - 30, 0)) AS dias_excedentes\nFROM internacao\nWHERE DT_SAIDA >= DATE '2019-02-01'\n  AND DT_SAIDA < DATE '2019-03-01';",
+  "rows": [
+    [
+      163505
+    ]
+  ],
+  "columns": [
+    "dias_excedentes"
+  ],
+  "truncated": false,
+  "id": "V08",
+  "pergunta": "Somando apenas os dias além do trigésimo dia de cada AIH, quantos dias excedentes tiveram as internações com alta em fevereiro de 2019 no país?",
+  "segundos": 2.5337116660084575
+}

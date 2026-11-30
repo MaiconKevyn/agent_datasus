@@ -1,0 +1,130 @@
+{
+  "state": "answered",
+  "answer": "“Sem informação” predomina: são 37.020.978 internações obstétricas (ESPEC = 2), ou 97,88% do total. Entre os métodos identificados, os mais frequentes são preservativo (351.270; 0,93%) e hormônio oral (316.376; 0,84%); os demais representam, individualmente, 0,10% ou menos. O total inclui todas as internações com ESPEC = 2, e a categoria “Sem informação” reúne valores nulos ou sem correspondência na classificação de contraceptivos.",
+  "sql": "SELECT CASE\n         WHEN i.CONTRACEP1 IS NULL OR c.CONTRACEPTIVO IS NULL THEN 'Sem informação'\n         ELSE c.DESCRICAO\n       END AS metodo_contraceptivo,\n       COUNT(*) AS internacoes,\n       ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 2) AS percentual\nFROM internacao i\nLEFT JOIN contraceptivos c\n  ON i.CONTRACEP1 = c.CONTRACEPTIVO\nWHERE i.ESPEC = 2\nGROUP BY 1\nORDER BY internacoes DESC",
+  "rows": [
+    {
+      "metodo_contraceptivo": "Sem informação",
+      "internacoes": 37020978,
+      "percentual": 97.88
+    },
+    {
+      "metodo_contraceptivo": "Preservativo",
+      "internacoes": 351270,
+      "percentual": 0.93
+    },
+    {
+      "metodo_contraceptivo": "Hormônio oral",
+      "internacoes": 316376,
+      "percentual": 0.84
+    },
+    {
+      "metodo_contraceptivo": "Coito interrompido",
+      "internacoes": 37108,
+      "percentual": 0.1
+    },
+    {
+      "metodo_contraceptivo": "LAM",
+      "internacoes": 29925,
+      "percentual": 0.08
+    },
+    {
+      "metodo_contraceptivo": "DIU",
+      "internacoes": 24195,
+      "percentual": 0.06
+    },
+    {
+      "metodo_contraceptivo": "Hormônio injetável",
+      "internacoes": 22155,
+      "percentual": 0.06
+    },
+    {
+      "metodo_contraceptivo": "Diafragma",
+      "internacoes": 6754,
+      "percentual": 0.02
+    },
+    {
+      "metodo_contraceptivo": "Ogino Knaus",
+      "internacoes": 5058,
+      "percentual": 0.01
+    },
+    {
+      "metodo_contraceptivo": "Billings",
+      "internacoes": 3256,
+      "percentual": 0.01
+    },
+    {
+      "metodo_contraceptivo": "Espermicida",
+      "internacoes": 2799,
+      "percentual": 0.01
+    },
+    {
+      "metodo_contraceptivo": "Cinto térmico",
+      "internacoes": 1723,
+      "percentual": 0.0
+    },
+    {
+      "metodo_contraceptivo": "Temperatura basal",
+      "internacoes": 843,
+      "percentual": 0.0
+    }
+  ],
+  "columns": [
+    "metodo_contraceptivo",
+    "internacoes",
+    "percentual"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.3948646250064485,
+  "executed": true,
+  "kind": "answered",
+  "latency": 7.604214957973454,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12732,
+        "completion_tokens": 548,
+        "total_tokens": 13280,
+        "prompt_tokens_details": {
+          "cached_tokens": 12729,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 276,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 744,
+        "completion_tokens": 127,
+        "total_tokens": 871,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 8.289421583001968,
+  "system": "health-system-chatbot",
+  "id": "GT114",
+  "question": "Qual a distribuição dos métodos contraceptivos registrados no campo CONTRACEP1 por internação obstétrica (ESPEC = 2), incluindo os casos sem informação?"
+}

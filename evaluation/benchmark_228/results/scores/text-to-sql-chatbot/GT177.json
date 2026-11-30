@@ -1,0 +1,50 @@
+{
+  "id": "GT177",
+  "system": "text-to-sql-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "custo_medio"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "Feminino",
+        1336.04
+      ],
+      [
+        "Masculino",
+        1974.74
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente os dois valores: R$ 1.336,04 para mulheres e R$ 1.974,74 para homens. O SQL calcula as médias solicitadas; AVG ignora valores nulos, então a ausência do filtro explícito não altera esse cálculo. A única alegação sem suporte nos dados é que os valores são nominais.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores e os rótulos correspondem às duas linhas retornadas pela execução. A observação de que os valores são nominais é respaldada pelo catálogo, que informa que VAL_TOT está em reais e não é deflacionado."
+  }
+}

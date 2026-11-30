@@ -1,0 +1,101 @@
+{
+  "id": "GT127",
+  "system": "health-system-chatbot",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid",
+      "diagnostico",
+      "internacoes_2008_2012",
+      "internacoes_2019_2023",
+      "queda_absoluta"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "A09",
+        "Diarreia e gastroenterite orig infecc presum",
+        1023825,
+        425235,
+        598590
+      ],
+      [
+        "O800",
+        "Parto espontaneo cefalico",
+        4100669,
+        3573748,
+        526921
+      ],
+      [
+        "J459",
+        "Asma NE",
+        764752,
+        295966,
+        468786
+      ],
+      [
+        "O808",
+        "Outr tipos de parto unico espontaneo",
+        552701,
+        214717,
+        337984
+      ],
+      [
+        "O809",
+        "Parto unico espontaneo NE",
+        1130350,
+        794469,
+        335881
+      ],
+      [
+        "A049",
+        "Infecc intestinal bacter NE",
+        463823,
+        129206,
+        334617
+      ],
+      [
+        "J188",
+        "Outr pneumonias dev microorg NE",
+        436925,
+        136288,
+        300637
+      ],
+      [
+        "O821",
+        "Parto p/cesariana de emergencia",
+        622829,
+        338103,
+        284726
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os dez diagnósticos e suas quedas absolutas, em ordem decrescente, com valores correspondentes ao resultado executado. Também informa corretamente o uso da data de entrada e o critério de mais de 1.000 internações no primeiro período. Os rótulos são paráfrases compatíveis com as descrições retornadas.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As dez quedas absolutas e seus rótulos correspondem às linhas retornadas pela execução SQL; os valores informados são sustentados pela coluna queda_absoluta. O texto também descreve corretamente os períodos, o critério de data de entrada, o limite de mais de 1.000 internações no primeiro período e a inclusão apenas de quedas. A prévia de replay contém apenas oito linhas, mas a saída nativa registra dez; a orientação determina não tratar linhas omitidas de uma amostra como inventadas."
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "id": "NI24",
+  "system": "agent_datasus",
+  "category": "Cadastro",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf",
+      "codigos_cadastrais_distintos",
+      "_base"
+    ],
+    "row_count": 5,
+    "rows": [
+      [
+        "SP",
+        906,
+        906
+      ],
+      [
+        "MG",
+        662,
+        662
+      ],
+      [
+        "BA",
+        650,
+        650
+      ],
+      [
+        "PR",
+        523,
+        523
+      ],
+      [
+        "GO",
+        411,
+        411
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa as cinco UFs e seus números de CNES distintos: SP 906, MG 662, BA 650, PR 523 e GO 411, correspondendo aos resultados obtidos e à atribuição dos códigos do DF prevista na consulta.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As cinco UFs e as contagens informadas correspondem às linhas retornadas pela execução SQL. A junção atribui ao DF os códigos de regiões administrativas, e a ordenação aplica desempate por sigla."
+  }
+}

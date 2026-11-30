@@ -1,0 +1,119 @@
+[
+  {
+    "question": "Quero um único total para todo o Brasil: quantas internações começaram em janeiro de 2023?",
+    "state": "respondido",
+    "answer": "Internações iniciadas no Brasil em janeiro de 2023: 1.059.726. “Começaram em janeiro de 2023” significa internações com DT_INTER em janeiro de 2023.",
+    "result": {
+      "linhas": [
+        [
+          1059726
+        ]
+      ],
+      "colunas": [
+        "total_internacoes"
+      ],
+      "rotulos": [
+        "total_internacoes"
+      ],
+      "sql": "SELECT COUNT(*) AS total_internacoes\nFROM internacao\nWHERE DT_INTER >= DATE '2023-01-01'\n  AND DT_INTER < DATE '2023-02-01';",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 4.310044209007174,
+    "metrics": {
+      "modelo_ms": 4203.55,
+      "chamadas": 1,
+      "sql_ms": 88.01,
+      "total_ms": 4291.76,
+      "app_ms": 0.2
+    },
+    "context": [
+      "“Começaram em janeiro de 2023” significa internações com DT_INTER em janeiro de 2023."
+    ]
+  },
+  {
+    "question": "E qual é esse número se o recorte for Mossoró, no Rio Grande do Norte?",
+    "state": "esclarecer",
+    "answer": "Você quer considerar o local de residência do paciente ou o local da internação (município do hospital)?",
+    "result": null,
+    "options": [
+      "Local de residência",
+      "Local do hospital"
+    ],
+    "seconds": 3.3517189170233905,
+    "metrics": {
+      "modelo_ms": 3341.95,
+      "chamadas": 1,
+      "sql_ms": 3.87,
+      "total_ms": 3345.96,
+      "app_ms": 0.14
+    },
+    "context": []
+  },
+  {
+    "question": "Nesse caso use o município onde fica o hospital que prestou o atendimento.",
+    "state": "respondido",
+    "answer": "Internações iniciadas em janeiro de 2023 — atendimento em Mossoró (RN): 2.245.",
+    "result": {
+      "linhas": [
+        [
+          2245
+        ]
+      ],
+      "colunas": [
+        "total_internacoes"
+      ],
+      "rotulos": [
+        "total_internacoes"
+      ],
+      "sql": "SELECT COUNT(*) AS total_internacoes\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE i.DT_INTER >= DATE '2023-01-01'\n  AND i.DT_INTER < DATE '2023-02-01'\n  AND strip_accents(m.NO_MUNICIPIO) = strip_accents('Mossoró')\n  AND m.SG_UF = 'RN';",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 4.453212291933596,
+    "metrics": {
+      "modelo_ms": 4317.27,
+      "chamadas": 1,
+      "sql_ms": 129.79,
+      "total_ms": 4447.25,
+      "app_ms": 0.19
+    },
+    "context": []
+  },
+  {
+    "question": "E quantas dessas admissões locais foram de pessoas com 80 anos completos ou mais?",
+    "state": "respondido",
+    "answer": "Internações de pessoas com 80 anos ou mais em hospitais de Mossoró, entradas em janeiro de 2023: 140. “Admissões locais” mantém o recorte já esclarecido: internações em hospitais localizados em Mossoró, não residência dos pacientes. O período continua sendo janeiro de 2023 pela data de entrada (DT_INTER), conforme a pergunta anterior.",
+    "result": {
+      "linhas": [
+        [
+          140
+        ]
+      ],
+      "colunas": [
+        "total_internacoes"
+      ],
+      "rotulos": [
+        "total_internacoes"
+      ],
+      "sql": "SELECT COUNT(*) AS total_internacoes\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE i.DT_INTER >= DATE '2023-01-01'\n  AND i.DT_INTER < DATE '2023-02-01'\n  AND strip_accents(m.NO_MUNICIPIO) = strip_accents('Mossoró')\n  AND m.SG_UF = 'RN'\n  AND i.IDADE >= 80;",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 3.722238624934107,
+    "metrics": {
+      "modelo_ms": 3589.11,
+      "chamadas": 1,
+      "sql_ms": 126.46,
+      "total_ms": 3715.76,
+      "app_ms": 0.18
+    },
+    "context": [
+      "“Admissões locais” mantém o recorte já esclarecido: internações em hospitais localizados em Mossoró, não residência dos pacientes.",
+      "O período continua sendo janeiro de 2023 pela data de entrada (DT_INTER), conforme a pergunta anterior."
+    ]
+  }
+]

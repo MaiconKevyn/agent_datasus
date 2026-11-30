@@ -1,0 +1,127 @@
+{
+  "id": "GT128",
+  "original": {
+    "id": "GT128",
+    "difficulty": "hard",
+    "question": "Quais são os 10 municípios com mais de 1000 internações que têm taxa de internação em UTI mais de duas vezes acima da média nacional?",
+    "query": "WITH media_nacional AS (\n    SELECT SUM(CASE WHEN \"VAL_UTI\" > 0 THEN 1 ELSE 0 END) * 100.0 / COUNT(*) AS taxa_uti_nacional\n    FROM internacoes\n)\nSELECT mu.\"NO_MUNICIPIO\" AS nome,\n       mu.\"SG_UF\" AS estado,\n       COUNT(*) AS total_internacoes,\n       ROUND(SUM(CASE WHEN i.\"VAL_UTI\" > 0 THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS taxa_uti_local,\n       ROUND(mn.taxa_uti_nacional, 2) AS taxa_uti_nacional\nFROM internacoes i\nJOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\", media_nacional mn\nGROUP BY mu.\"NO_MUNICIPIO\", mu.\"SG_UF\", mn.taxa_uti_nacional\nHAVING COUNT(*) > 1000\n   AND SUM(CASE WHEN i.\"VAL_UTI\" > 0 THEN 1 ELSE 0 END) * 100.0 / COUNT(*) > 2 * mn.taxa_uti_nacional\nORDER BY taxa_uti_local DESC\nLIMIT 10;",
+    "tables": [
+      "internacoes",
+      "municipios"
+    ],
+    "notes": "HARD: CTE for national avg + cross-join + HAVING with ratio condition comparing local vs 2x national. National avg: ~6.01%. Result: 6 municipalities; top: Bagé 13.49%, Cidreira 12.34%, Barra do Ribeiro 12.22%.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 10: FROM internacoes i\n              ^",
+    "seconds": 0.0013524999958463013,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais são os 10 municípios com mais de 1000 internações que têm taxa de internação em UTI mais de duas vezes acima da média nacional?",
+    "sql": "WITH media_nacional AS (\n    SELECT SUM(CASE WHEN MARCA_UTI > 0 THEN 1 ELSE 0 END) * 100.0 / COUNT(*) AS taxa_uti_nacional\n    FROM internacao\n)\nSELECT mu.\"NO_MUNICIPIO\" AS nome,\n       mu.\"SG_UF\" AS estado,\n       COUNT(*) AS total_internacoes,\n       ROUND(SUM(CASE WHEN i.MARCA_UTI > 0 THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS taxa_uti_local,\n       ROUND(mn.taxa_uti_nacional, 2) AS taxa_uti_nacional\nFROM internacao i\nJOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\", media_nacional mn\nGROUP BY mu.\"NO_MUNICIPIO\", mu.\"SG_UF\", mn.taxa_uti_nacional\nHAVING COUNT(*) > 1000\n   AND SUM(CASE WHEN i.MARCA_UTI > 0 THEN 1 ELSE 0 END) * 100.0 / COUNT(*) > 2 * mn.taxa_uti_nacional\nORDER BY taxa_uti_local DESC\nLIMIT 10",
+    "category": "agregacao_complexa",
+    "prior_reason": "Taxa de UTI do município aceita residência ou local do atendimento."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais são os 10 municípios de residência com mais de 1.000 internações que têm taxa de utilização de UTI mais de duas vezes acima da média nacional?",
+    "reason": "A pergunta não definia se o município seria o de residência do paciente ou o do hospital; a consulta usa MUNIC_RES, então a redação esclarece essa convenção. O SQL candidato usa MARCA_UTI > 0, que identifica utilização de UTI. VAL_UTI > 0, usado na consulta original, indica valor de UTI faturado e não é a medida adequada de utilização. A contagem é de AIHs; o SQL candidato já corresponde à pergunta revisada."
+  },
+  "status": "Invalid",
+  "question": "Quais são os 10 municípios de residência com mais de 1.000 internações que têm taxa de utilização de UTI mais de duas vezes acima da média nacional?",
+  "sql": "WITH media_nacional AS (\n    SELECT SUM(CASE WHEN MARCA_UTI > 0 THEN 1 ELSE 0 END) * 100.0 / COUNT(*) AS taxa_uti_nacional\n    FROM internacao\n)\nSELECT mu.\"NO_MUNICIPIO\" AS nome,\n       mu.\"SG_UF\" AS estado,\n       COUNT(*) AS total_internacoes,\n       ROUND(SUM(CASE WHEN i.MARCA_UTI > 0 THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS taxa_uti_local,\n       ROUND(mn.taxa_uti_nacional, 2) AS taxa_uti_nacional\nFROM internacao i\nJOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\", media_nacional mn\nGROUP BY mu.\"NO_MUNICIPIO\", mu.\"SG_UF\", mn.taxa_uti_nacional\nHAVING COUNT(*) > 1000\n   AND SUM(CASE WHEN i.MARCA_UTI > 0 THEN 1 ELSE 0 END) * 100.0 / COUNT(*) > 2 * mn.taxa_uti_nacional\nORDER BY taxa_uti_local DESC\nLIMIT 10",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "nome",
+      "estado",
+      "total_internacoes",
+      "taxa_uti_local",
+      "taxa_uti_nacional"
+    ],
+    "rows": [
+      [
+        "Lidianópolis",
+        "PR",
+        8081,
+        21.94,
+        6.98
+      ],
+      [
+        "Arapuã",
+        "PR",
+        6501,
+        21.3,
+        6.98
+      ],
+      [
+        "Arapuá",
+        "MG",
+        1814,
+        21.17,
+        6.98
+      ],
+      [
+        "Rio Branco do Ivaí",
+        "PR",
+        4682,
+        19.88,
+        6.98
+      ],
+      [
+        "Godoy Moreira",
+        "PR",
+        4851,
+        19.77,
+        6.98
+      ],
+      [
+        "São Geraldo",
+        "MG",
+        12580,
+        19.72,
+        6.98
+      ],
+      [
+        "Guiricema",
+        "MG",
+        11851,
+        19.69,
+        6.98
+      ],
+      [
+        "Ariranha do Ivaí",
+        "PR",
+        5002,
+        19.59,
+        6.98
+      ],
+      [
+        "Cruzmaltina",
+        "PR",
+        4741,
+        19.47,
+        6.98
+      ],
+      [
+        "São José de Ubá",
+        "RJ",
+        3895,
+        19.08,
+        6.98
+      ]
+    ],
+    "truncated": false,
+    "seconds": 5.193574415985495
+  },
+  "difficulty": "hard",
+  "category": "agregacao_complexa",
+  "confirmation": {
+    "ok": false,
+    "status": "Invalid",
+    "reason": "A pergunta revisada esclarece razoavelmente que se trata de municípios de residência e de utilização de UTI. O SQL usa corretamente MUNIC_RES, MARCA_UTI > 0, internações como unidade de análise, a taxa nacional ponderada pelo total de internações, o corte de mais de 1.000 e a comparação estrita acima de duas vezes a média. Porém, o INNER JOIN com municipios exclui códigos de regiões administrativas do DF presentes em MUNIC_RES, que não existem nessa dimensão. Isso remove 1.262.450 internações e pode alterar a contagem ou a taxa de localidades elegíveis; portanto, a lista não tem cobertura completa para o escopo consultado."
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "state": "respondido",
+  "answer": "Média do valor faturado de UTI nas AIHs com cobrança positiva (R$): 4.356,36.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Sexo = Masculino",
+    "Valor faturado de uti por AIH (R$; VAL_UTI) > 0"
+  ],
+  "sql": "SELECT avg(CASE WHEN i.VAL_UTI > 0 THEN i.VAL_UTI END) AS uti_valor_medio_positivo, count(*) AS _base, count(CASE WHEN i.VAL_UTI > 0 THEN i.VAL_UTI END) AS _validos_uti_valor_medio_positivo\nFROM internacao i\nLEFT JOIN sexo sx ON sx.SEXO = i.SEXO\nWHERE lower(strip_accents(sx.DESCRICAO)) = lower(strip_accents(?)) AND i.VAL_UTI > ?\nLIMIT 30001",
+  "params": [
+    "Masculino",
+    0.0
+  ],
+  "rows": [
+    [
+      4356.359335935791
+    ]
+  ],
+  "columns": [
+    "uti_valor_medio_positivo"
+  ],
+  "sql_seconds": 0.22062,
+  "executed": true,
+  "kind": "answered",
+  "latency": 7.626643333001994,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 7143,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 7140
+        },
+        "output_tokens": 203,
+        "output_tokens_details": {
+          "reasoning_tokens": 71
+        },
+        "total_tokens": 7346
+      }
+    }
+  ],
+  "wall_seconds": 9.478331792051904,
+  "system": "agent_datasus",
+  "id": "GT029",
+  "question": "Qual é o valor médio faturado de UTI entre as internações de homens com valor de UTI positivo?"
+}

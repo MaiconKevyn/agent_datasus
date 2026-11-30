@@ -1,0 +1,67 @@
+{
+  "state": "respondido",
+  "answer": "Sexo: Feminino · Idade registrada em anos completos no SIHRD9: 60 — Internações (AIHs): 64.505.\nSexo: Masculino · Idade registrada em anos completos no SIHRD9: 60 — Internações (AIHs): 73.206.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Ano de entrada = 2018",
+    "Idade registrada em anos completos no SIHRD9 ≥ 60",
+    "Ranking solicitado: 1 grupos por Internações (AIHs).",
+    "Ranking separado por Sexo.",
+    "Empates no limite do ranking estão incluídos."
+  ],
+  "sql": "SELECT * FROM (\nSELECT sx.DESCRICAO AS sexo, i.IDADE AS idade, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN sexo sx ON sx.SEXO = i.SEXO\nWHERE year(i.DT_INTER) = ? AND i.IDADE >= ?\nGROUP BY 1, 2\n) AS grupos\nQUALIFY rank() OVER (PARTITION BY sexo ORDER BY aihs DESC NULLS LAST) <= ?\nORDER BY sexo, aihs DESC NULLS LAST, idade ASC NULLS LAST, sexo ASC NULLS LAST\nLIMIT 30001",
+  "params": [
+    2018,
+    60,
+    1
+  ],
+  "rows": [
+    [
+      "Feminino",
+      60,
+      64505
+    ],
+    [
+      "Masculino",
+      60,
+      73206
+    ]
+  ],
+  "columns": [
+    "sexo",
+    "idade",
+    "aihs"
+  ],
+  "sql_seconds": 0.43394,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.461200833087787,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8461,
+        "input_tokens_details": {
+          "cache_write_tokens": 67,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 67
+          },
+          "cached_tokens": 8391
+        },
+        "output_tokens": 230,
+        "output_tokens_details": {
+          "reasoning_tokens": 89
+        },
+        "total_tokens": 8691
+      }
+    }
+  ],
+  "wall_seconds": 5.806954291998409,
+  "system": "agent_datasus",
+  "id": "NB08",
+  "question": "Entre as AIHs iniciadas em 2018 de pessoas com 60 anos ou mais, qual a idade completa mais frequente para cada sexo registrado? Informe o nome do sexo, a idade e a contagem. Prefira a menor idade em empate."
+}

@@ -1,0 +1,74 @@
+{
+  "id": "GT179",
+  "system": "agent_datasus",
+  "category": "taxa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "raca",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 5,
+    "rows": [
+      [
+        "Amarela",
+        4.299999664199528,
+        2680163,
+        2680163
+      ],
+      [
+        "Branca",
+        4.937022998030736,
+        70083044,
+        70083044
+      ],
+      [
+        "Indígena",
+        2.057139554334596,
+        588244,
+        588244
+      ],
+      [
+        "Parda",
+        3.7037222228516473,
+        81997213,
+        81997213
+      ],
+      [
+        "Preta",
+        5.20383538017073,
+        7966355,
+        7966355
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta as cinco categorias e suas taxas, arredondadas a duas casas, correspondentes aos resultados: Amarela 4,30%, Branca 4,94%, Indígena 2,06%, Parda 3,70% e Preta 5,20%. A descrição como óbitos por 100 AIHs com desfecho informado é compatível com a execução, que mostra todos os registros dessas categorias com desfecho válido. O SQL calcula a taxa de mortalidade por raça/cor; a diferença assinalada no comparador automático não altera essa avaliação semântica.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os rótulos e percentuais correspondem aos resultados da consulta, arredondados a duas casas decimais. A consulta conta AIHs por raça/cor identificada (códigos 1 a 5); em cada grupo, o total de AIHs coincide com o número usado no denominador da taxa."
+  }
+}

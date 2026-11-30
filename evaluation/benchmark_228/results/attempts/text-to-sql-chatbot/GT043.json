@@ -1,0 +1,67 @@
+{
+  "state": "answered",
+  "answer": "Foram **38.440.576 internações** com diagnóstico principal e pelo menos um diagnóstico secundário registrado. A contagem considera `DIAG_SECUN` entre 2008 e 2014 e `DIAGSEC1` a `DIAGSEC9` entre 2015 e 2025; a cobertura não é perfeitamente uniforme porque a fonte dos diagnósticos secundários muda em 2015.",
+  "sql": "SELECT COUNT(*) AS internacoes_com_diagnostico_secundario\nFROM internacao i\nWHERE (year(i.DT_SAIDA) BETWEEN 2008 AND 2014\n       AND i.DIAG_SECUN NOT IN ('', '0000'))\n   OR (year(i.DT_SAIDA) BETWEEN 2015 AND 2025\n       AND (\n         (i.DIAGSEC1 IS NOT NULL AND i.DIAGSEC1 <> '') OR\n         (i.DIAGSEC2 IS NOT NULL AND i.DIAGSEC2 <> '') OR\n         (i.DIAGSEC3 IS NOT NULL AND i.DIAGSEC3 <> '') OR\n         (i.DIAGSEC4 IS NOT NULL AND i.DIAGSEC4 <> '') OR\n         (i.DIAGSEC5 IS NOT NULL AND i.DIAGSEC5 <> '') OR\n         (i.DIAGSEC6 IS NOT NULL AND i.DIAGSEC6 <> '') OR\n         (i.DIAGSEC7 IS NOT NULL AND i.DIAGSEC7 <> '') OR\n         (i.DIAGSEC8 IS NOT NULL AND i.DIAGSEC8 <> '') OR\n         (i.DIAGSEC9 IS NOT NULL AND i.DIAGSEC9 <> '')\n       ))",
+  "rows": [
+    [
+      38440576
+    ]
+  ],
+  "columns": [
+    "internacoes_com_diagnostico_secundario"
+  ],
+  "sql_seconds": 2.3778896250296384,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 10.16791287495289,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12514,
+        "completion_tokens": 808,
+        "total_tokens": 13322,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 222,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 304,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 782,
+        "completion_tokens": 88,
+        "total_tokens": 870,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 10.825792374962475,
+  "system": "text-to-sql-chatbot",
+  "id": "GT043",
+  "question": "Quantas internações tiveram diagnóstico principal e pelo menos um diagnóstico secundário registrado?"
+}

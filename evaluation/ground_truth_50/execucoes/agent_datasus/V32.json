@@ -1,0 +1,21 @@
+{
+  "state": "respondido",
+  "answer": "Municípios baianos de residência, exceto Salvador, com ao menos cinco AIHs atendidas em hospitais de Salvador, entradas em janeiro de 2020: 259. Municípios de residência que não casam com a dimensão `municipios` não entram na contagem, pois não é possível confirmar que ficam na Bahia. O período é definido pela data de entrada, conforme solicitado.",
+  "context": [
+    "Municípios de residência que não casam com a dimensão `municipios` não entram na contagem, pois não é possível confirmar que ficam na Bahia.",
+    "O período é definido pela data de entrada, conforme solicitado."
+  ],
+  "sql": "WITH municipios_elegiveis AS (\n    SELECT i.MUNIC_RES\n    FROM internacao i\n    JOIN hospital h ON i.CNES = h.CNES\n    JOIN municipios mh ON h.MUNIC_MOV = mh.CO_MUNICIPIO_6D\n    JOIN municipios mr ON i.MUNIC_RES = mr.CO_MUNICIPIO_6D\n    WHERE mh.CO_MUNICIPIO_6D = 292740\n      AND mh.SG_UF = 'BA'\n      AND mr.SG_UF = 'BA'\n      AND i.MUNIC_RES <> 292740\n      AND i.DT_INTER >= DATE '2020-01-01'\n      AND i.DT_INTER < DATE '2020-02-01'\n    GROUP BY i.MUNIC_RES\n    HAVING COUNT(*) >= 5\n)\nSELECT COUNT(*) AS municipios_residencia\nFROM municipios_elegiveis;",
+  "rows": [
+    [
+      259
+    ]
+  ],
+  "columns": [
+    "municipios_residencia"
+  ],
+  "truncated": false,
+  "id": "V32",
+  "pergunta": "Nos hospitais de Salvador (BA), quantos municípios distintos de residência da própria Bahia, excluindo Salvador, tiveram ao menos cinco AIHs com entrada em janeiro de 2020?",
+  "segundos": 4.098535874974914
+}

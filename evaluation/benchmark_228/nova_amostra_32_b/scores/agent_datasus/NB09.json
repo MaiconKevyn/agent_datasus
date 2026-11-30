@@ -1,0 +1,51 @@
+{
+  "id": "NB09",
+  "system": "agent_datasus",
+  "category": "Assistência",
+  "difficulty": "fácil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "total_dias",
+      "_base",
+      "_validos_total_dias"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        175420,
+        20072,
+        20072
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 175420,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 175.420 dias, equivalente a 175420, que corresponde à soma esperada para registros com saída em 2015 e especialidade Reabilitação. O SQL efetivamente aplica esses filtros e retorna 175420.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O resultado da execução informa total_dias = 175.420 para altas em 2015 e ESPEC rotulada como Reabilitação. A consulta somou DIAS_PERM de 20.072 AIHs, e o texto reproduz fielmente esse total."
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "state": "answered",
+  "answer": "Os três códigos de procedimento com mais registros foram: **0310010039**, com **17.180 linhas**; **0411010034**, com **5.705**; e **0411020013**, com **3.321**. “Hospitais de Sergipe” refere-se ao local de atendimento, e a contagem inclui registros repetidos para uma mesma internação.",
+  "sql": "SELECT ip.PROC_REA AS codigo_procedimento,\n       COUNT(*) AS quantidade_linhas\nFROM internacao_procedimento ip\nJOIN internacao i ON i.N_AIH = ip.N_AIH\nJOIN hospital h ON h.CNES = i.CNES\nJOIN municipios m ON m.CO_MUNICIPIO_6D = h.MUNIC_MOV\nWHERE year(i.DT_SAIDA) = 2015\n  AND m.SG_UF = 'SE'\nGROUP BY ip.PROC_REA\nORDER BY quantidade_linhas DESC, codigo_procedimento ASC\nLIMIT 3",
+  "rows": [
+    [
+      "0310010039",
+      17180
+    ],
+    [
+      "0411010034",
+      5705
+    ],
+    [
+      "0411020013",
+      3321
+    ]
+  ],
+  "columns": [
+    "codigo_procedimento",
+    "quantidade_linhas"
+  ],
+  "sql_seconds": 0.2250837089959532,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 9.189297207980417,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12987,
+        "completion_tokens": 507,
+        "total_tokens": 13494,
+        "prompt_tokens_details": {
+          "cached_tokens": 12508,
+          "cache_write_tokens": 476,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 173,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 620,
+        "completion_tokens": 82,
+        "total_tokens": 702,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 9.837294250028208,
+  "system": "text-to-sql-chatbot",
+  "id": "NI28",
+  "question": "Quais foram os três códigos de procedimento com mais registros associados a internações com alta em hospitais de Sergipe em 2015? Informe código e quantidade de linhas e desempate por código."
+}

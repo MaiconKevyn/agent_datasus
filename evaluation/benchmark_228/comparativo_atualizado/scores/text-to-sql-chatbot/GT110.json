@@ -1,0 +1,61 @@
+{
+  "id": "GT110",
+  "system": "text-to-sql-chatbot",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "total_servicos_profissionais"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        54555954757.59218
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": true,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 54555954758.73,
+    "literal_found": false
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta informa o total de serviços profissionais e acrescenta corretamente que os valores são nominais. O valor apresentado (R$ 54.555.954.757,59) corresponde ao resultado da execução própria arredondado para centavos; difere em R$ 1,14 do resultado de referência (R$ 54.555.954.758,73), diferença imaterial diante do total. O SQL calcula a soma solicitada, embora os valores retornados não sejam exatamente iguais.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O total informado corresponde ao resultado de SUM(VAL_SP), arredondado para centavos. O catálogo identifica VAL_SP como valor em reais e os valores monetários da base como nominais, não deflacionados."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta fornece um total, mas R$ 54.555.954.757,59 difere do valor esperado de R$ 54.555.954.758,73 em R$ 1,14. O valor informado é compatível com o resultado da execução do SQL, arredondado a centavos; a consulta calcula a soma solicitada, mas diverge da referência. A afirmação de que os valores são nominais e não ajustados pela inflação não é sustentada pelos dados disponíveis.",
+    "review": {
+      "label": "Correct",
+      "complete": true,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": true,
+      "sql_equivalent_representation": false,
+      "cause": "nenhum",
+      "reason": "A resposta informa o total de serviços profissionais e acrescenta corretamente que os valores são nominais. O valor apresentado (R$ 54.555.954.757,59) corresponde ao resultado da execução própria arredondado para centavos; difere em R$ 1,14 do resultado de referência (R$ 54.555.954.758,73), diferença imaterial diante do total. O SQL calcula a soma solicitada, embora os valores retornados não sejam exatamente iguais."
+    }
+  }
+}

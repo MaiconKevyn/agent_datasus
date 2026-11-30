@@ -1,0 +1,49 @@
+{
+  "id": "GT027",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uso_uti",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        168889,
+        168889
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 168889,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 168.889 internações. A execução, filtrada por especialidade 2 e utilização de UTI, também retorna 168.889; a coluna auxiliar repete esse total.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A execução retornou 168.889 AIHs com ESPEC = 2 e MARCA_UTI > 0. O catálogo identifica ESPEC = 2 como obstétrico e MARCA_UTI > 0 como utilização de UTI."
+  }
+}

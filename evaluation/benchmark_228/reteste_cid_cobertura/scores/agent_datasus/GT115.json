@@ -1,0 +1,110 @@
+{
+  "id": "GT115",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "especialidade",
+      "hospital",
+      "cnes",
+      "valor_total",
+      "_base",
+      "_validos_valor_total"
+    ],
+    "row_count": 15,
+    "rows": [
+      [
+        "Cirúrgico",
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        "2078015",
+        1830467859.02,
+        402874,
+        402874
+      ],
+      [
+        "Clínico",
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        "2078015",
+        1186730005.36,
+        347061,
+        347061
+      ],
+      [
+        "Crônicos",
+        "CASAS ANDRE LUIZ GUARULHOS",
+        "2082276",
+        262814507.23,
+        1177,
+        1177
+      ],
+      [
+        "Leito dia / AIDS",
+        "HOSPITAL NOSSA SENHORA DA CONCEICAO",
+        "2237571",
+        3184775.2,
+        5771,
+        5771
+      ],
+      [
+        "Leito dia / cirúrgico",
+        "HOSPITAL DAS CLINICAS FAEPA RIBEIRAO PRETO",
+        "2082187",
+        44320505.68,
+        58031,
+        58031
+      ],
+      [
+        "Leito dia / geriatria",
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        "2078015",
+        537190.79,
+        8437,
+        8437
+      ],
+      [
+        "Leito dia / intercorrência pós-transplante",
+        "HOSPITAL AMARAL CARVALHO JAU",
+        "2083086",
+        23122426.22,
+        26558,
+        26558
+      ],
+      [
+        "Leito dia / saúde mental",
+        "CLINICA DR HELIO ROTENBERG",
+        "0016292",
+        21371721.24,
+        32916,
+        32916
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta um hospital e a receita máxima para cada especialidade com pelo menos 501 internações. Os valores e os hospitais das especialidades verificáveis coincidem com o resultado da execução; para saúde mental de longa permanência, informa receita de R$ 0,00, também sustentada pela execução. O SQL calcula um vencedor por especialidade, como pede a pergunta. Porém, não é equivalente ao resultado de referência: ela usa RANK e retorna 183 linhas, incluindo vários hospitais empatados com receita zero, enquanto a consulta executada com ROW_NUMBER retorna apenas 15.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os rótulos, hospitais, CNES e valores apresentados coincidem com as linhas retornadas pela execução. A consulta agrupa pela especialidade da AIH usando os rótulos do catálogo, soma VAL_TOT e exige ao menos 501 AIHs por hospital e especialidade; a evidência de replay confirma que os valores são válidos em todos os registros dos grupos exibidos na amostra. A afirmação de que cada hospital é o maior da respectiva especialidade é sustentada pela ordenação e pelo QUALIFY da consulta. O catálogo informa que VAL_TOT é nominal em reais."
+  }
+}

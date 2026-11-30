@@ -1,0 +1,121 @@
+{
+  "state": "answerable",
+  "answer": "Os 10 códigos CID mais frequentes como diagnóstico principal em internações que terminaram em óbito foram:\n\n| CID | Internações |\n|---|---:|\n| A419 | 680.939 |\n| J189 | 449.206 |\n| I64 | 419.416 |\n| B342 | 394.001 |\n| J960 | 260.604 |\n| I500 | 229.732 |\n| I509 | 178.232 |\n| A499 | 160.991 |\n| I219 | 153.559 |\n| A418 | 144.695 |",
+  "sql": "SELECT i.DIAG_PRINC AS codigo_cid, COUNT(*) AS total_internacoes_com_obito FROM internacao AS i WHERE i.MORTE = true AND i.DIAG_PRINC IS NOT NULL AND i.DIAG_PRINC <> '0' AND i.DIAG_PRINC <> '' GROUP BY i.DIAG_PRINC ORDER BY total_internacoes_com_obito DESC, codigo_cid LIMIT 10;",
+  "rows": [
+    {
+      "codigo_cid": "A419",
+      "total_internacoes_com_obito": 680939
+    },
+    {
+      "codigo_cid": "J189",
+      "total_internacoes_com_obito": 449206
+    },
+    {
+      "codigo_cid": "I64",
+      "total_internacoes_com_obito": 419416
+    },
+    {
+      "codigo_cid": "B342",
+      "total_internacoes_com_obito": 394001
+    },
+    {
+      "codigo_cid": "J960",
+      "total_internacoes_com_obito": 260604
+    },
+    {
+      "codigo_cid": "I500",
+      "total_internacoes_com_obito": 229732
+    },
+    {
+      "codigo_cid": "I509",
+      "total_internacoes_com_obito": 178232
+    },
+    {
+      "codigo_cid": "A499",
+      "total_internacoes_com_obito": 160991
+    },
+    {
+      "codigo_cid": "I219",
+      "total_internacoes_com_obito": 153559
+    },
+    {
+      "codigo_cid": "A418",
+      "total_internacoes_com_obito": 144695
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.24627923965454102,
+  "executed": true,
+  "kind": "answered",
+  "latency": 7.405591457965784,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8675,
+        "completion_tokens": 203,
+        "total_tokens": 8878,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 30,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8967,
+        "completion_tokens": 310,
+        "total_tokens": 9277,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 322,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 121,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 437,
+        "completion_tokens": 127,
+        "total_tokens": 564,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 8.332721125043463,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT129",
+  "question": "Quais são os 10 códigos CID mais frequentes como diagnóstico principal nas internações que terminaram em óbito?"
+}

@@ -1,0 +1,65 @@
+{
+  "id": "GT035",
+  "original": {
+    "id": "GT035",
+    "difficulty": "medium",
+    "question": "Qual o diagnóstico mais comum nas internações?",
+    "query": "SELECT c.\"DESCRICAO\" AS diagnostico, COUNT(*) AS total FROM internacoes i JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" WHERE i.\"DIAG_PRINC\" IS NOT NULL GROUP BY c.\"DESCRICAO\" ORDER BY total DESC LIMIT 1;",
+    "tables": [
+      "internacoes",
+      "cid"
+    ],
+    "notes": "JOIN with cid (renamed from cid10) to return human-readable diagnosis name. Result: 'Parto espontaneo cefalico' ~984,336",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...ELECT c.\"DESCRICAO\" AS diagnostico, COUNT(*) AS total FROM internacoes i JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" WHERE...\n                                                                      ^",
+    "seconds": 0.0005612089880742133,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual o diagnóstico mais comum nas internações?",
+    "sql": "SELECT c.\"DESCRICAO\" AS diagnostico, COUNT(*) AS total FROM internacao i LEFT JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" WHERE i.\"DIAG_PRINC\" IS NOT NULL GROUP BY c.\"DESCRICAO\" ORDER BY total DESC LIMIT 1",
+    "category": "join_dimensao",
+    "prior_reason": "Pergunta pede só o diagnóstico."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual é o diagnóstico principal mais comum entre as internações hospitalares do SUS? Em caso de empate, liste todos os diagnósticos empatados.",
+    "sql": "WITH contagem AS (\n  SELECT\n    i.DIAG_PRINC AS codigo_diagnostico,\n    COALESCE(c.DESCRICAO, cm.DESCRICAO) AS diagnostico,\n    COUNT(*) AS total\n  FROM internacao i\n  LEFT JOIN cid c ON i.DIAG_PRINC = c.CID\n  LEFT JOIN cid_manuais cm ON i.DIAG_PRINC = cm.CID\n  GROUP BY i.DIAG_PRINC, COALESCE(c.DESCRICAO, cm.DESCRICAO)\n)\nSELECT codigo_diagnostico, diagnostico, total\nFROM contagem\nQUALIFY RANK() OVER (ORDER BY total DESC) = 1",
+    "reason": "A pergunta original não especifica o tipo de diagnóstico; explicitei diagnóstico principal, que é o campo disponível e usado pela candidata. A contagem é por internação/AIH e por código, para não fundir códigos diferentes com a mesma descrição. O LEFT JOIN preserva códigos ausentes de cid, e cid_manuais fornece as descrições desses códigos. A candidata também usava LIMIT 1, que poderia omitir diagnósticos empatados.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Qual é o diagnóstico principal mais comum entre as internações hospitalares do SUS? Em caso de empate, liste todos os diagnósticos empatados.",
+      "reason": "A intenção original é identificar o diagnóstico principal mais frequente, conforme o uso de DIAG_PRINC no SQL original. A consulta candidata conta internações, inclui os códigos complementares de cid_manuais e retorna todos os diagnósticos empatados no maior total. O resultado informado na nota original não corresponde à contagem executada na base atual."
+    }
+  },
+  "status": "Corrected",
+  "question": "Qual é o diagnóstico principal mais comum entre as internações hospitalares do SUS? Em caso de empate, liste todos os diagnósticos empatados.",
+  "sql": "WITH contagem AS (\n  SELECT\n    i.DIAG_PRINC AS codigo_diagnostico,\n    COALESCE(c.DESCRICAO, cm.DESCRICAO) AS diagnostico,\n    COUNT(*) AS total\n  FROM internacao i\n  LEFT JOIN cid c ON i.DIAG_PRINC = c.CID\n  LEFT JOIN cid_manuais cm ON i.DIAG_PRINC = cm.CID\n  GROUP BY i.DIAG_PRINC, COALESCE(c.DESCRICAO, cm.DESCRICAO)\n)\nSELECT codigo_diagnostico, diagnostico, total\nFROM contagem\nQUALIFY RANK() OVER (ORDER BY total DESC) = 1",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "codigo_diagnostico",
+      "diagnostico",
+      "total"
+    ],
+    "rows": [
+      [
+        "O800",
+        "Parto espontaneo cefalico",
+        13546739
+      ]
+    ],
+    "truncated": false,
+    "seconds": 1.9088072499725968
+  },
+  "difficulty": "medium",
+  "category": "join_dimensao",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta esclarecida preserva a intenção original e especifica que se trata de DIAG_PRINC, a variável adequada para diagnóstico; não confunde diagnóstico principal com causa do óbito. O SQL conta linhas de internacao, cuja unidade é uma AIH/internação, e portanto responde qual diagnóstico principal aparece mais em internações, não quantas pessoas únicas o tiveram. Os LEFT JOINs preservam a cobertura, inclusive códigos complementados em cid_manuais, sem multiplicação relevante: cada tabela é uma dimensão de códigos CID. O agrupamento por código evita fundir diagnósticos distintos com descrições iguais, e RANK() = 1 retorna todos os códigos empatados no máximo. Não há filtros temporais ou outros filtros não pedidos; a pergunta abrange a cobertura da base SIHRD9 (altas de 2008 a 2025), e o código de diagnóstico principal tem cobertura na base. O resultado informado mostra O800 como único máximo, com 13.546.739 internações."
+  }
+}

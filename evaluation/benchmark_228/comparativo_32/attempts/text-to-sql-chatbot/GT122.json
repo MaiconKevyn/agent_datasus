@@ -1,0 +1,852 @@
+{
+  "state": "answered",
+  "answer": "Os 112 procedimentos listados somam pelo menos 80% dos registros; a tabela exibida mostra os primeiros 50, que acumulam 63,52%. O mais frequente é **parto normal**, com 17.714.531 registros (8,20%), seguido por **tratamento de pneumonias ou influenza**, com 11.962.505 (5,53%), e **parto cesariano**, com 11.426.854 (5,29%). A seleção inclui o procedimento que ultrapassa o limite de 80%. Pela interpretação adotada, cada linha da tabela de procedimentos conta como um registro, inclusive linhas repetidas.",
+  "sql": "WITH volumes AS (\n    SELECT ip.PROC_REA AS codigo_procedimento,\n           COALESCE(p.NOME_PROC, pm.NOME_PROC) AS procedimento,\n           COUNT(*) AS registros\n    FROM internacao_procedimento ip\n    LEFT JOIN procedimentos p ON ip.PROC_REA = p.PROC_REA\n    LEFT JOIN procedimentos_manuais pm ON ip.PROC_REA = pm.PROC_REA\n    GROUP BY ip.PROC_REA, COALESCE(p.NOME_PROC, pm.NOME_PROC)\n), acumulados AS (\n    SELECT codigo_procedimento,\n           procedimento,\n           registros,\n           SUM(registros) OVER (\n               ORDER BY registros DESC, codigo_procedimento\n               ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n           ) AS registros_acumulados,\n           SUM(registros) OVER () AS total_registros\n    FROM volumes\n)\nSELECT codigo_procedimento,\n       procedimento,\n       registros,\n       registros_acumulados,\n       ROUND(100.0 * registros_acumulados / total_registros, 2) AS percentual_acumulado\nFROM acumulados\nWHERE registros_acumulados - registros < 0.8 * total_registros\nORDER BY registros DESC, codigo_procedimento\nLIMIT 10000",
+  "rows": [
+    [
+      "0310010039",
+      "PARTO NORMAL",
+      17714531,
+      17714531,
+      8.2
+    ],
+    [
+      "0303140151",
+      "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+      11962505,
+      29677036,
+      13.73
+    ],
+    [
+      "0411010034",
+      "PARTO CESARIANO",
+      11426854,
+      41103890,
+      19.02
+    ],
+    [
+      "0303010061",
+      "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+      4765150,
+      45869040,
+      21.22
+    ],
+    [
+      "0303010037",
+      "TRATAMENTO DE OUTRAS DOENCAS BACTERIANAS",
+      4592711,
+      50461751,
+      23.34
+    ],
+    [
+      "0415010012",
+      "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+      4393964,
+      54855715,
+      25.38
+    ],
+    [
+      "0303170093",
+      "TRATAMENTO EM PSIQUIATRIA (POR DIA)",
+      4282808,
+      59138523,
+      27.36
+    ],
+    [
+      "0303140046",
+      "TRATAMENTO DAS DOENCAS CRONICAS DAS VIAS AEREAS INFERIORES",
+      4058453,
+      63196976,
+      29.24
+    ],
+    [
+      "0303060212",
+      "TRATAMENTO DE INSUFICIENCIA CARDIACA",
+      4041532,
+      67238508,
+      31.11
+    ],
+    [
+      "0301060088",
+      "DIAGNOSTICO E/OU ATENDIMENTO DE URGENCIA EM CLINICA MEDICA",
+      3735057,
+      70973565,
+      32.83
+    ],
+    [
+      "0303100044",
+      "TRATAMENTO DE INTERCORRENCIAS CLINICAS NA GRAVIDEZ",
+      3642515,
+      74616080,
+      34.52
+    ],
+    [
+      "0303040149",
+      "TRATAMENTO DE ACIDENTE VASCULAR CEREBRAL - AVC (ISQUEMICO OU HEMORRAGICO AGUDO)",
+      3481380,
+      78097460,
+      36.13
+    ],
+    [
+      "0411020013",
+      "CURETAGEM POS-ABORTAMENTO / PUERPERAL",
+      3096709,
+      81194169,
+      37.56
+    ],
+    [
+      "0303150050",
+      "TRATAMENTO DE OUTRAS DOENCAS DO APARELHO URINARIO",
+      2794208,
+      83988377,
+      38.85
+    ],
+    [
+      "0411010026",
+      "PARTO CESARIANO EM GESTACAO DE ALTO RISCO",
+      2409371,
+      86397748,
+      39.97
+    ],
+    [
+      "0407030026",
+      "COLECISTECTOMIA",
+      2239384,
+      88637132,
+      41.01
+    ],
+    [
+      "0304100021",
+      "TRATAMENTO CLINICO DE PACIENTE ONCOLOGICO",
+      2222783,
+      90859915,
+      42.03
+    ],
+    [
+      "0407040102",
+      "HERNIOPLASTIA INGUINAL / CRURAL (UNILATERAL)",
+      2192076,
+      93051991,
+      43.05
+    ],
+    [
+      "0308010019",
+      "TRATAMENTO DE TRAUMATISMOS DE LOCALIZACAO ESPECIFICADA / NAO ESPECIFICADA",
+      2070015,
+      95122006,
+      44.01
+    ],
+    [
+      "0304100013",
+      "TRATAMENTO DE INTERCORRENCIAS CLINICAS DE PACIENTE ONCOLOGICO",
+      1946262,
+      97068268,
+      44.91
+    ],
+    [
+      "0305020013",
+      "TRATAMENTO DA PIELONEFRITE",
+      1931776,
+      99000044,
+      45.8
+    ],
+    [
+      "0303070102",
+      "TRATAMENTO DE OUTRAS DOENCAS DO APARELHO DIGESTIVO",
+      1898545,
+      100898589,
+      46.68
+    ],
+    [
+      "0407020039",
+      "APENDICECTOMIA",
+      1829923,
+      102728512,
+      47.52
+    ],
+    [
+      "0303030038",
+      "TRATAMENTO DE DIABETES MELLITUS",
+      1824621,
+      104553133,
+      48.37
+    ],
+    [
+      "0303010223",
+      "TRATAMENTO DE INFECCAO PELO CORONAVIRUS ? COVID 19",
+      1792677,
+      106345810,
+      49.2
+    ],
+    [
+      "0303070129",
+      "TRATAMENTO DE TRANSTORNOS DAS VIAS BILIARES E PANCREAS",
+      1673930,
+      108019740,
+      49.97
+    ],
+    [
+      "0415040035",
+      "DEBRIDAMENTO DE ULCERA / DE TECIDOS DESVITALIZADOS",
+      1553741,
+      109573481,
+      50.69
+    ],
+    [
+      "0301060070",
+      "DIAGNOSTICO E/OU ATENDIMENTO DE URGENCIA EM CLINICA CIRURGICA",
+      1521711,
+      111095192,
+      51.39
+    ],
+    [
+      "0310010047",
+      "PARTO NORMAL EM GESTACAO DE ALTO RISCO",
+      1512945,
+      112608137,
+      52.09
+    ],
+    [
+      "0407030034",
+      "COLECISTECTOMIA VIDEOLAPAROSCOPICA",
+      1457396,
+      114065533,
+      52.77
+    ],
+    [
+      "0303160039",
+      "TRATAMENTO DE OUTROS TRANSTORNOS ORIGINADOS NO PERIODO PERINATAL",
+      1436098,
+      115501631,
+      53.43
+    ],
+    [
+      "0303060107",
+      "TRATAMENTO DE CRISE HIPERTENSIVA",
+      1402856,
+      116904487,
+      54.08
+    ],
+    [
+      "0303080078",
+      "TRATAMENTO DE ESTREPTOCOCCIAS",
+      1398823,
+      118303310,
+      54.73
+    ],
+    [
+      "0301060010",
+      "DIAGNOSTICO E/OU ATENDIMENTO DE URGENCIA EM CLINICA PEDIATRICA",
+      1393566,
+      119696876,
+      55.37
+    ],
+    [
+      "0303080060",
+      "TRATAMENTO DE ESTAFILOCOCCIAS",
+      1386623,
+      121083499,
+      56.02
+    ],
+    [
+      "0303060190",
+      "TRATAMENTO DE INFARTO AGUDO DO MIOCARDIO",
+      1296589,
+      122380088,
+      56.62
+    ],
+    [
+      "0303060280",
+      "TRATAMENTO DE SINDROME CORONARIANA AGUDA",
+      1213511,
+      123593599,
+      57.18
+    ],
+    [
+      "0407040129",
+      "HERNIOPLASTIA UMBILICAL",
+      1199858,
+      124793457,
+      57.73
+    ],
+    [
+      "0303070064",
+      "TRATAMENTO DE DOENCAS DO ESOFAGO ESTOMAGO E DUODENO",
+      1177302,
+      125970759,
+      58.28
+    ],
+    [
+      "0303140135",
+      "TRATAMENTO DE OUTRAS DOENCAS DO APARELHO RESPIRATORIO",
+      1172357,
+      127143116,
+      58.82
+    ],
+    [
+      "0415030013",
+      "TRATAMENTO CIRURGICO EM POLITRAUMATIZADO",
+      1134641,
+      128277757,
+      59.34
+    ],
+    [
+      "0303140143",
+      "TRATAMENTO DE OUTRAS INFECCOES AGUDAS DAS VIAS AEREAS INFERIORES",
+      1083147,
+      129360904,
+      59.84
+    ],
+    [
+      "0415020034",
+      "OUTROS PROCEDIMENTOS COM CIRURGIAS SEQUENCIAIS",
+      1073048,
+      130433952,
+      60.34
+    ],
+    [
+      "0409060135",
+      "HISTERECTOMIA TOTAL",
+      1017558,
+      131451510,
+      60.81
+    ],
+    [
+      "0305020056",
+      "TRATAMENTO DE INSUFICIENCIA RENAL CRONICA",
+      1004838,
+      132456348,
+      61.28
+    ],
+    [
+      "0303030046",
+      "TRATAMENTO DE DISTURBIOS METABOLICOS",
+      1003190,
+      133459538,
+      61.74
+    ],
+    [
+      "0304080020",
+      "INTERNACAO P/ QUIMIOTERAPIA DE ADMINISTRACAO CONTINUA",
+      992057,
+      134451595,
+      62.2
+    ],
+    [
+      "0303010010",
+      "TRATAMENTO DE DENGUE CLASSICA",
+      990900,
+      135442495,
+      62.66
+    ],
+    [
+      "0303070072",
+      "TRATAMENTO DE DOENCAS DO FIGADO",
+      964560,
+      136407055,
+      63.1
+    ],
+    [
+      "0303160063",
+      "TRATAMENTO DE TRANSTORNOS RESPIRATORIOS E CARDIOVASCULARES ESPECIFICOS DO PERIODO NEONATAL",
+      908258,
+      137315313,
+      63.52
+    ],
+    [
+      "0303160055",
+      "TRATAMENTO DE TRANSTORNOS RELACIONADOS C/ A DURACAO DA GESTACAO E C/ O CRESCIMENTO FETAL",
+      890658,
+      138205971,
+      63.94
+    ],
+    [
+      "0409060186",
+      "LAQUEADURA TUBARIA",
+      886803,
+      139092774,
+      64.35
+    ],
+    [
+      "0303160047",
+      "TRATAMENTO DE TRANSTORNOS HEMORRAGICOS E HEMATOLOGICOS DO FETO E DO RECEM-NASCIDO",
+      875143,
+      139967917,
+      64.75
+    ],
+    [
+      "0409050083",
+      "POSTECTOMIA",
+      871633,
+      140839550,
+      65.15
+    ],
+    [
+      "0411010042",
+      "PARTO CESARIANO C/ LAQUEADURA TUBARIA",
+      870997,
+      141710547,
+      65.56
+    ],
+    [
+      "0303070110",
+      "TRATAMENTO DE OUTRAS DOENCAS DO INTESTINO",
+      869494,
+      142580041,
+      65.96
+    ],
+    [
+      "0308040015",
+      "TRATAMENTO DE COMPLICACOES DE PROCEDIMENTOS CIRURGICOS OU CLINICOS",
+      824203,
+      143404244,
+      66.34
+    ],
+    [
+      "0303130059",
+      "TRATAMENTO DE PACIENTE SOB CUIDADOS PROLONGADOS POR ENFERMIDADES NEUROLOGICAS",
+      819594,
+      144223838,
+      66.72
+    ],
+    [
+      "0303170190",
+      "TRATAMENTO EM PSIQUIATRIA DE CURTA PERMANENCIA POR DIA (PERMANENCIA ATE 90 DIAS)",
+      813194,
+      145037032,
+      67.1
+    ],
+    [
+      "0415020050",
+      "PROCEDIMENTOS SEQUENCIAIS EM ONCOLOGIA",
+      797627,
+      145834659,
+      67.47
+    ],
+    [
+      "0303040165",
+      "TRATAMENTO DE CRISES EPILETICAS NAO CONTROLADAS",
+      788996,
+      146623655,
+      67.83
+    ],
+    [
+      "0303040084",
+      "TRATAMENTO CONSERVADOR DE TRAUMATISMO CRANIOENCEFALICO (GRAU LEVE)",
+      778930,
+      147402585,
+      68.19
+    ],
+    [
+      "0406030030",
+      "ANGIOPLASTIA CORONARIANA COM IMPLANTE DE STENT",
+      765005,
+      148167590,
+      68.54
+    ],
+    [
+      "0406020566",
+      "TRATAMENTO CIRURGICO DE VARIZES (BILATERAL)",
+      736548,
+      148904138,
+      68.89
+    ],
+    [
+      "0408020407",
+      "TRATAMENTO CIRURGICO DE FRATURA DA EXTREMIDADE / METAFISE DISTAL DOS OSSOS DO ANTEBRACO",
+      728418,
+      149632556,
+      69.22
+    ],
+    [
+      "0412040166",
+      "TORACOSTOMIA COM DRENAGEM PLEURAL FECHADA",
+      727289,
+      150359845,
+      69.56
+    ],
+    [
+      "0401020100",
+      "EXTIRPACAO E SUPRESSAO DE LESAO DE PELE E DE TECIDO CELULAR SUBCUTANEO",
+      713523,
+      151073368,
+      69.89
+    ],
+    [
+      "0407040161",
+      "LAPAROTOMIA EXPLORADORA",
+      706139,
+      151779507,
+      70.22
+    ],
+    [
+      "0408060352",
+      "RETIRADA DE FIO OU PINO INTRA-OSSEO",
+      701059,
+      152480566,
+      70.54
+    ],
+    [
+      "0409040240",
+      "VASECTOMIA",
+      678810,
+      153159376,
+      70.85
+    ],
+    [
+      "0303030020",
+      "TRATAMENTO DE DESNUTRICAO",
+      676680,
+      153836056,
+      71.17
+    ],
+    [
+      "0303140100",
+      "TRATAMENTO DE INFECCOES AGUDAS DAS VIAS AEREAS SUPERIORES",
+      645117,
+      154481173,
+      71.47
+    ],
+    [
+      "0305020021",
+      "TRATAMENTO DE CALCULOSE RENAL",
+      643131,
+      155124304,
+      71.76
+    ],
+    [
+      "0303170140",
+      "TRATAMENTO CLINICO PARA CONTENCAO DE COMPORTAMENTO DESORGANIZADO E/OU DISRUPTIVO",
+      639660,
+      155763964,
+      72.06
+    ],
+    [
+      "0408050500",
+      "TRATAMENTO CIRURGICO DE FRATURA DA DIAFISE DA TIBIA",
+      627838,
+      156391802,
+      72.35
+    ],
+    [
+      "0405050372",
+      "FACOEMULSIFICACAO C/ IMPLANTE DE LENTE INTRA-OCULAR DOBRAVEL",
+      622645,
+      157014447,
+      72.64
+    ],
+    [
+      "0303060298",
+      "TRATAMENTO DE TROMBOSE VENOSA PROFUNDA",
+      616002,
+      157630449,
+      72.92
+    ],
+    [
+      "0401020053",
+      "EXCISAO E SUTURA DE LESAO NA PELE C/ PLASTICA EM Z OU ROTACAO DE RETALHO",
+      587685,
+      158218134,
+      73.19
+    ],
+    [
+      "0404010032",
+      "AMIGDALECTOMIA C/ ADENOIDECTOMIA",
+      560588,
+      158778722,
+      73.45
+    ],
+    [
+      "0303060026",
+      "TRATAMENTO DE ARRITMIAS",
+      560531,
+      159339253,
+      73.71
+    ],
+    [
+      "0303020032",
+      "TRATAMENTO DE ANEMIA APLASTICA E OUTRAS ANEMIAS",
+      549947,
+      159889200,
+      73.97
+    ],
+    [
+      "0409060119",
+      "HISTERECTOMIA C/ ANEXECTOMIA (UNI / BILATERAL)",
+      533178,
+      160422378,
+      74.21
+    ],
+    [
+      "0409070050",
+      "COLPOPERINEOPLASTIA ANTERIOR E POSTERIOR",
+      522005,
+      160944383,
+      74.46
+    ],
+    [
+      "0303040092",
+      "TRATAMENTO CONSERVADOR DE TRAUMATISMO CRANIOENCEFALICO (GRAU MEDIO)",
+      516703,
+      161461086,
+      74.69
+    ],
+    [
+      "0303020059",
+      "TRATAMENTO DE ANEMIAS NUTRICIONAIS",
+      513809,
+      161974895,
+      74.93
+    ],
+    [
+      "0308020030",
+      "TRATAMENTO DE INTOXICACAO OU ENVENENAMENTO POR EXPOSICAO A MEDICAMENTO E SUBSTANCIAS DE USO NAO MEDI",
+      510049,
+      162484944,
+      75.17
+    ],
+    [
+      "0305020048",
+      "TRATAMENTO DE INSUFICIENCIA RENAL AGUDA",
+      503399,
+      162988343,
+      75.4
+    ],
+    [
+      "0407020284",
+      "HEMORROIDECTOMIA",
+      501387,
+      163489730,
+      75.63
+    ],
+    [
+      "0413040178",
+      "TRATAMENTO CIRURGICO DE LESOES EXTENSAS C/ PERDA DE SUBSTANCIA CUTANEA",
+      496867,
+      163986597,
+      75.86
+    ],
+    [
+      "0406020574",
+      "TRATAMENTO CIRURGICO DE VARIZES (UNILATERAL)",
+      485069,
+      164471666,
+      76.09
+    ],
+    [
+      "0406030022",
+      "ANGIOPLASTIA CORONARIANA C/ IMPLANTE DE DOIS STENTS",
+      455545,
+      164927211,
+      76.3
+    ],
+    [
+      "0303080094",
+      "TRATAMENTO DE OUTRAS AFECCOES DA PELE E DO TECIDO SUBCUTANEO",
+      447037,
+      165374248,
+      76.5
+    ],
+    [
+      "0409060046",
+      "CURETAGEM SEMIOTICA C/ OU S/ DILATACAO DO COLO DO UTERO",
+      441418,
+      165815666,
+      76.71
+    ],
+    [
+      "0408050012",
+      "AMPUTACAO / DESARTICULACAO DE MEMBROS INFERIORES",
+      434692,
+      166250358,
+      76.91
+    ],
+    [
+      "0408050497",
+      "TRATAMENTO CIRURGICO DE FRATURA BIMALEOLAR / TRIMALEOLAR / DA FRATURA-LUXACAO DO TORNOZELO",
+      434298,
+      166684656,
+      77.11
+    ],
+    [
+      "0303150033",
+      "TRATAMENTO DE DOENCAS INFLAMATORIAS DOS ORGAOS PELVICOS FEMININOS",
+      433003,
+      167117659,
+      77.31
+    ],
+    [
+      "0408060042",
+      "AMPUTACAO / DESARTICULACAO DE DEDO",
+      432546,
+      167550205,
+      77.51
+    ],
+    [
+      "0408050632",
+      "TRATAMENTO CIRURGICO DE FRATURA TRANSTROCANTERIANA",
+      418239,
+      167968444,
+      77.7
+    ],
+    [
+      "0408060379",
+      "RETIRADA DE PLACA E/OU PARAFUSOS",
+      408343,
+      168376787,
+      77.89
+    ],
+    [
+      "0407040080",
+      "HERNIOPLASTIA INCISIONAL",
+      402623,
+      168779410,
+      78.08
+    ],
+    [
+      "0303090316",
+      "TRATAMENTO DAS POLIARTROPATIAS INFLAMATORIAS",
+      398030,
+      169177440,
+      78.26
+    ],
+    [
+      "0415040027",
+      "DEBRIDAMENTO DE FASCEITE NECROTIZANTE",
+      386212,
+      169563652,
+      78.44
+    ],
+    [
+      "0303160020",
+      "TRATAMENTO DE INFECCOES ESPECIFICAS DO PERIODO PERINATAL",
+      383481,
+      169947133,
+      78.62
+    ],
+    [
+      "0506020045",
+      "TRATAMENTO DE INTERCORRENCIA POS-TRANSPLANTE DE ORGAOS / CELULAS-TRONCO HEMATOPOETICAS",
+      379626,
+      170326759,
+      78.8
+    ],
+    [
+      "0408020431",
+      "TRATAMENTO CIRURGICO DE FRATURA DIAFISARIA UNICA DO RADIO / DA ULNA",
+      377311,
+      170704070,
+      78.97
+    ],
+    [
+      "0409060216",
+      "OOFORECTOMIA / OOFOROPLASTIA",
+      376409,
+      171080479,
+      79.14
+    ],
+    [
+      "0408050519",
+      "TRATAMENTO CIRURGICO DE FRATURA DA DIAFISE DO FEMUR",
+      365048,
+      171445527,
+      79.31
+    ],
+    [
+      "0408050578",
+      "TRATAMENTO CIRURGICO DE FRATURA DO TORNOZELO UNIMALEOLAR",
+      361920,
+      171807447,
+      79.48
+    ],
+    [
+      "0408020423",
+      "TRATAMENTO CIRURGICO DE FRATURA DIAFISARIA DE AMBOS OS OSSOS DO ANTEBRACO (C/ SINTESE)",
+      352278,
+      172159725,
+      79.64
+    ],
+    [
+      "0303060204",
+      "TRATAMENTO DE INSUFICIENCIA ARTERIAL C/ ISQUEMIA CRITICA",
+      349862,
+      172509587,
+      79.81
+    ],
+    [
+      "0407040064",
+      "HERNIOPLASTIA EPIGASTRICA",
+      342810,
+      172852397,
+      79.96
+    ],
+    [
+      "0303100010",
+      "TRATAMENTO DE COMPLICACOES RELACIONADAS PREDOMINANTEMENTE AO PUERPERIO",
+      341529,
+      173193926,
+      80.12
+    ]
+  ],
+  "columns": [
+    "codigo_procedimento",
+    "procedimento",
+    "registros",
+    "registros_acumulados",
+    "percentual_acumulado"
+  ],
+  "sql_seconds": 1.9600123750278726,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 9.487018457963131,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12703,
+        "completion_tokens": 673,
+        "total_tokens": 13376,
+        "prompt_tokens_details": {
+          "cached_tokens": 12700,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 185,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 2566,
+        "completion_tokens": 139,
+        "total_tokens": 2705,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 2563,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 10.043048874940723,
+  "system": "text-to-sql-chatbot",
+  "id": "GT122",
+  "question": "Quais procedimentos, ordenados por volume decrescente de registros de procedimentos realizados, somam até 80% do total desses registros?"
+}

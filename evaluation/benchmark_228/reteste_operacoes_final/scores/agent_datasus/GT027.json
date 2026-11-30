@@ -1,0 +1,49 @@
+{
+  "id": "GT027",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uso_uti",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        168889,
+        37822440
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 168889,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta informa 168.889, valor sustentado pelo resultado executado e igual ao esperado. Porém, o SQL filtra MARCA_UTI <> 0, enquanto a referência exige MARCA_UTI > 0; sem comprovação de que não há valores negativos, a coincidência da contagem não demonstra equivalência dos filtros.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A resposta informa 168.889 internações com UTI, exatamente o resultado da consulta para ESPEC = 2. O catálogo confirma que esse código corresponde a leitos obstétricos e que MARCA_UTI diferente de zero indica uso de UTI."
+  }
+}

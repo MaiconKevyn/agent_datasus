@@ -1,0 +1,54 @@
+{
+  "state": "respondido",
+  "answer": "Óbitos por 100 AIHs com desfecho informado (%): 1,75.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Idade registrada em anos completos no SIHRD9 ≥ 30",
+    "Idade registrada em anos completos no SIHRD9 ≤ 45"
+  ],
+  "sql": "SELECT 100.0 * count(*) FILTER (WHERE i.MORTE) / nullif(count(i.MORTE), 0) AS mortalidade, count(*) AS _base, count(i.MORTE) AS _validos_mortalidade\nFROM internacao i\nWHERE i.IDADE >= ? AND i.IDADE <= ?\nLIMIT 30001",
+  "params": [
+    30,
+    45
+  ],
+  "rows": [
+    [
+      1.7460138517769461
+    ]
+  ],
+  "columns": [
+    "mortalidade"
+  ],
+  "sql_seconds": 0.44480000000000003,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.396235708030872,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5645,
+        "input_tokens_details": {
+          "cache_write_tokens": 45,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 45
+          },
+          "cached_tokens": 5597
+        },
+        "output_tokens": 121,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 5766
+      }
+    }
+  ],
+  "wall_seconds": 3.943534916965291,
+  "system": "agent_datasus",
+  "id": "GT050",
+  "question": "Qual percentual das internações SUS de pacientes com idade registrada de 30 a 45 anos, inclusive, terminou em óbito durante a internação?"
+}

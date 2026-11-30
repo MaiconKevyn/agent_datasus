@@ -1,0 +1,58 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 962.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (saida): 2008–2025.",
+    "Ano de saída ≥ 2020",
+    "Ano de saída ≤ 2020",
+    "Valor total da aih por AIH (R$; VAL_TOT) ≥ 5000",
+    "Valor de serviços profissionais por AIH (R$; VAL_SP) < 100"
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE year(i.DT_SAIDA) >= ? AND year(i.DT_SAIDA) <= ? AND i.VAL_TOT >= ? AND i.VAL_SP < ?\nLIMIT 30001",
+  "params": [
+    2020,
+    2020,
+    5000.0,
+    100.0
+  ],
+  "rows": [
+    [
+      962
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.6066900000000001,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.8505481659667566,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8607,
+        "input_tokens_details": {
+          "cache_write_tokens": 141,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 141
+          },
+          "cached_tokens": 8463
+        },
+        "output_tokens": 303,
+        "output_tokens_details": {
+          "reasoning_tokens": 136
+        },
+        "total_tokens": 8910
+      }
+    }
+  ],
+  "wall_seconds": 5.185433709062636,
+  "system": "agent_datasus",
+  "id": "NB14",
+  "question": "Quantas AIHs encerradas em 2020 tiveram valor total de pelo menos R$ 5 mil, mas valor de serviços profissionais inferior a R$ 100?"
+}

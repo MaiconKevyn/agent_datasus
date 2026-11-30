@@ -1,0 +1,65 @@
+{
+  "id": "GT212",
+  "original": {
+    "id": "GT212",
+    "difficulty": "hard",
+    "question": "Em qual combinacao de estado e ano MA/RS ocorreu a maior taxa de mortalidade em internacoes com UTI?",
+    "query": "WITH agg AS (SELECT m.\"SG_UF\" AS uf, EXTRACT(YEAR FROM i.\"DT_INTER\") AS ano, COUNT(*) AS total_uti, SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) AS mortes_uti, ROUND(SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade_uti FROM internacoes i LEFT JOIN municipios m ON i.\"MUNIC_RES\" = m.\"CO_MUNICIPIO_6D\" WHERE m.\"SG_UF\" IN ('MA', 'RS') AND i.\"MARCA_UTI\" <> 0 AND i.\"DT_INTER\" IS NOT NULL GROUP BY m.\"SG_UF\", ano) SELECT * FROM agg ORDER BY taxa_mortalidade_uti DESC LIMIT 1;",
+    "tables": [
+      "internacoes",
+      "municipios"
+    ],
+    "notes": "Tema: UTI. Metrica: max_rate. Denominador/escopo: internacoes UTI por estado/ano. Calcula taxa de mortalidade em UTI por UF/ano e retorna o maior valor.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...* 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade_uti FROM internacoes i LEFT JOIN municipios m ON i.\"MUNIC_RES\" =...\n                                                                          ^",
+    "seconds": 0.0010798330185934901,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Em qual combinacao de estado e ano MA/RS ocorreu a maior taxa de mortalidade em internacoes com UTI?",
+    "sql": "WITH agg AS (SELECT m.\"SG_UF\" AS uf, year(i.DT_SAIDA) AS ano, COUNT(*) AS total_uti, SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) AS mortes_uti, ROUND(SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade_uti FROM internacao i LEFT JOIN municipios m ON i.\"MUNIC_RES\" = m.\"CO_MUNICIPIO_6D\" WHERE m.\"SG_UF\" IN ('MA', 'RS') AND i.\"MARCA_UTI\" <> 0 AND i.DT_SAIDA IS NOT NULL GROUP BY m.\"SG_UF\", ano) SELECT * FROM agg ORDER BY taxa_mortalidade_uti DESC LIMIT 1",
+    "category": "agregacao_complexa",
+    "prior_reason": "MA/RS aceita residência ou local do atendimento."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Entre as internações de pacientes residentes no Maranhão ou no Rio Grande do Sul que utilizaram UTI, em qual estado e ano de internação ocorreu a maior taxa de mortalidade? Apresente todos os resultados empatados.",
+    "sql": "WITH agg AS (SELECT m.SG_UF AS uf, year(i.DT_INTER) AS ano, COUNT(*) AS total_uti, SUM(CASE WHEN i.MORTE THEN 1 ELSE 0 END) AS mortes_uti, SUM(CASE WHEN i.MORTE THEN 1 ELSE 0 END) * 100.0 / COUNT(*) AS taxa_bruta FROM internacao i JOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D WHERE m.SG_UF IN ('MA', 'RS') AND i.MARCA_UTI > 0 GROUP BY m.SG_UF, year(i.DT_INTER)), ranked AS (SELECT *, DENSE_RANK() OVER (ORDER BY taxa_bruta DESC) AS posicao FROM agg) SELECT uf, ano, total_uti, mortes_uti, ROUND(taxa_bruta, 2) AS taxa_mortalidade_uti FROM ranked WHERE posicao = 1 ORDER BY uf, ano",
+    "reason": "A redação candidata não distinguia estado de residência de estado do hospital nem definia qual ano usar. A intenção original e seu SQL indicam residência do paciente e ano de admissão; a consulta candidata havia trocado o ano para a alta. Corrigi essas convenções na pergunta e no SQL. MARCA_UTI > 0 identifica uso de UTI. LIMIT 1 poderia descartar combinações empatadas, então a consulta retorna todos os máximos.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Entre as internações de pacientes residentes no Maranhão ou no Rio Grande do Sul que utilizaram UTI, em qual estado e ano de internação ocorreu a maior taxa de mortalidade? Apresente todos os resultados empatados.",
+      "reason": "A consulta calcula a taxa de óbitos entre internações com UTI por UF de residência e ano de entrada, restringe às UFs solicitadas e retorna todos os empates na maior taxa. O join e a granularidade por AIH são adequados."
+    }
+  },
+  "status": "Corrected",
+  "question": "Entre as internações de pacientes residentes no Maranhão ou no Rio Grande do Sul que utilizaram UTI, em qual estado e ano de internação ocorreu a maior taxa de mortalidade? Apresente todos os resultados empatados.",
+  "sql": "WITH agg AS (SELECT m.SG_UF AS uf, year(i.DT_INTER) AS ano, COUNT(*) AS total_uti, SUM(CASE WHEN i.MORTE THEN 1 ELSE 0 END) AS mortes_uti, SUM(CASE WHEN i.MORTE THEN 1 ELSE 0 END) * 100.0 / COUNT(*) AS taxa_bruta FROM internacao i JOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D WHERE m.SG_UF IN ('MA', 'RS') AND i.MARCA_UTI > 0 GROUP BY m.SG_UF, year(i.DT_INTER)), ranked AS (SELECT *, DENSE_RANK() OVER (ORDER BY taxa_bruta DESC) AS posicao FROM agg) SELECT uf, ano, total_uti, mortes_uti, ROUND(taxa_bruta, 2) AS taxa_mortalidade_uti FROM ranked WHERE posicao = 1 ORDER BY uf, ano",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "uf",
+      "ano",
+      "total_uti",
+      "mortes_uti",
+      "taxa_mortalidade_uti"
+    ],
+    "rows": [
+      [
+        "MA",
+        2021,
+        23905,
+        8112,
+        33.93
+      ]
+    ],
+    "truncated": false,
+    "seconds": 1.2298571249702945
+  },
+  "difficulty": "hard",
+  "category": "agregacao_complexa"
+}

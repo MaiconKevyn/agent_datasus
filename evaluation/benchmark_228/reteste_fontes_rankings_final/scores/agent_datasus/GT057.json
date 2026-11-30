@@ -1,0 +1,51 @@
+{
+  "id": "GT057",
+  "system": "agent_datasus",
+  "category": "agregacao_simples",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "idade_minima",
+      "_base",
+      "_validos_idade_minima"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        0,
+        211824495,
+        211824495
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 0,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa que a menor idade registrada é 0 anos, igual ao resultado da consulta de referência. O SQL calcula a idade mínima para as internações; as contagens adicionais são apenas colunas auxiliares.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta retorna idade mínima de 0, e o catálogo confirma que IDADE está em anos completos e pode ser 0 para menores de 1 ano. A afirmação sobre a idade mínima registrada está fundamentada."
+  }
+}

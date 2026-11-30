@@ -1,0 +1,83 @@
+{
+  "id": "GT051",
+  "system": "text-to-sql-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio",
+      "uf",
+      "internacoes"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "São Paulo",
+        "SP",
+        10422020
+      ],
+      [
+        "Rio de Janeiro",
+        "RJ",
+        3969784
+      ],
+      [
+        "Brasília",
+        "DF",
+        2910843
+      ],
+      [
+        "Salvador",
+        "BA",
+        2576301
+      ],
+      [
+        "Fortaleza",
+        "CE",
+        2529412
+      ],
+      [
+        "Belo Horizonte",
+        "MG",
+        2456799
+      ],
+      [
+        "Curitiba",
+        "PR",
+        2034729
+      ],
+      [
+        "Manaus",
+        "AM",
+        1941940
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "escopo",
+  "reason": "A resposta lista corretamente os outros nove municípios e suas contagens, mas informa Brasília com 2.910.843 internações e a coloca em terceiro lugar. O resultado esperado é 2.134.824, em sexto lugar. A contagem informada corresponde à execução do SQL apresentado, portanto a resposta é fiel a essa execução; porém, o SQL agrupa todos os códigos de 530000 a 539999 como Brasília, em vez de aplicar o escopo de códigos indicado pela referência. Assim, não calcula corretamente o pedido.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez municípios, UFs e números apresentados correspondem às linhas retornadas pela execução SQL. A consulta agrupa as internações por município de residência e agrega códigos de regiões administrativas do DF como Brasília, conforme solicitado. A afirmação de que a contagem considera AIHs sem restrição de período é compatível com a consulta, que não aplica filtro temporal, e com a granularidade da tabela internacao."
+  }
+}

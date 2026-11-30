@@ -1,0 +1,52 @@
+{
+  "state": "respondido",
+  "answer": "AIHs com óbito: 3.298.368.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Internação com utilização de UTI = true"
+  ],
+  "sql": "SELECT CASE WHEN count(i.MORTE) > 0 THEN count(*) FILTER (WHERE i.MORTE) END AS obitos, count(*) AS _base, count(i.MORTE) AS _validos_obitos\nFROM internacao i\nWHERE (i.MARCA_UTI > 0) = ?\nLIMIT 30001",
+  "params": [
+    true
+  ],
+  "rows": [
+    [
+      3298368
+    ]
+  ],
+  "columns": [
+    "obitos"
+  ],
+  "sql_seconds": 0.13649,
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.962167124962434,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 6961,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 6958
+        },
+        "output_tokens": 199,
+        "output_tokens_details": {
+          "reasoning_tokens": 91
+        },
+        "total_tokens": 7160
+      }
+    }
+  ],
+  "wall_seconds": 7.70341795810964,
+  "system": "agent_datasus",
+  "id": "GT023",
+  "question": "Quantas internações de UTI resultaram em óbito?"
+}

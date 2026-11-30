@@ -1,0 +1,40 @@
+{
+  "pergunta": "Entre as internações iniciadas em junho de 2015 de pacientes de 18 a 64 anos, com raça/cor preta ou parda, que percentual tinha raça/cor preta? Dê duas casas decimais.",
+  "segundos": 3.386371583910659,
+  "estado": "respondido",
+  "resposta": "Percentual de internações de raça/cor preta entre pretas ou pardas, iniciadas em junho de 2015, idade 18–64: 8,75%. O denominador inclui somente internações de raça/cor preta ou parda; portanto, o percentual mede a participação da raça/cor preta nesse conjunto. O período é definido pela data de entrada, conforme solicitado.",
+  "turno": "e2d9b080965b48ea98e24212daa57c5a",
+  "contexto": [
+    "O denominador inclui somente internações de raça/cor preta ou parda; portanto, o percentual mede a participação da raça/cor preta nesse conjunto.",
+    "O período é definido pela data de entrada, conforme solicitado."
+  ],
+  "consulta": {
+    "linhas": [
+      [
+        8.75
+      ]
+    ],
+    "colunas": [
+      "percentual_preta"
+    ],
+    "rotulos": [
+      "percentual_preta"
+    ],
+    "sql": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE RACA_COR = 2) / COUNT(*), 2) AS percentual_preta\nFROM internacao\nWHERE DT_INTER >= DATE '2015-06-01'\n  AND DT_INTER < DATE '2015-07-01'\n  AND IDADE BETWEEN 18 AND 64\n  AND RACA_COR IN (2, 3);",
+    "parametros": [],
+    "truncado": false,
+    "linhas_formatadas": [
+      [
+        "8,75"
+      ]
+    ]
+  },
+  "opcoes": [],
+  "metricas": {
+    "modelo_ms": 3063.48,
+    "chamadas": 1,
+    "sql_ms": 321.06,
+    "total_ms": 3384.72,
+    "app_ms": 0.18
+  }
+}

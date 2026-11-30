@@ -1,0 +1,47 @@
+{
+  "id": "NI19",
+  "system": "text-to-sql-chatbot",
+  "category": "Diagnóstico",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs_com_diagnostico_secundario_diferente"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1633079
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1633079,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta informa corretamente 1.633.079, valor retornado pela execução e igual ao esperado. Porém, o SQL executado não aplica TRIM a DIAG_SECUN; assim, não exclui necessariamente valores compostos apenas por espaços, ao contrário do filtro de referência.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O número informado corresponde ao resultado da execução da consulta: 1.633.079 AIHs. A consulta seleciona altas em 2013, exclui os marcadores vazios e '0000' e exige que DIAG_SECUN seja diferente de DIAG_PRINC."
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "id": "GT188",
+  "original": {
+    "id": "GT188",
+    "difficulty": "medium",
+    "question": "Quais regioes de saude do RS registraram mais internacoes de residentes?",
+    "query": "SELECT m.\"NO_REGIAO_SAUDE\" AS regiao_saude, COUNT(*) AS total_internacoes FROM internacoes i LEFT JOIN municipios m ON i.\"MUNIC_RES\" = m.\"CO_MUNICIPIO_6D\" WHERE m.\"SG_UF\" = 'RS' GROUP BY m.\"NO_REGIAO_SAUDE\" ORDER BY total_internacoes DESC LIMIT 10;",
+    "tables": [
+      "internacoes",
+      "municipios"
+    ],
+    "notes": "Tema: territorio. Metrica: top_n. Denominador/escopo: internacoes por regiao de saude. Agrupa residentes do RS por NO_REGIAO_SAUDE.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...SAUDE\" AS regiao_saude, COUNT(*) AS total_internacoes FROM internacoes i LEFT JOIN municipios m ON i.\"MUNIC_RES\" =...\n                                                                      ^",
+    "seconds": 0.0006896670092828572,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais regioes de saude do RS registraram mais internacoes de residentes?",
+    "sql": "SELECT m.\"NO_REGIAO_SAUDE\" AS regiao_saude, COUNT(*) AS total_internacoes FROM internacao i LEFT JOIN municipios m ON i.\"MUNIC_RES\" = m.\"CO_MUNICIPIO_6D\" WHERE m.\"SG_UF\" = 'RS' GROUP BY m.\"NO_REGIAO_SAUDE\" ORDER BY total_internacoes DESC",
+    "category": "join_dimensao",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais são as 10 regiões de saúde do Rio Grande do Sul com mais internações de residentes no estado, considerando as internações registradas na base?",
+    "sql": "SELECT m.\"NO_REGIAO_SAUDE\" AS regiao_saude, COUNT(*) AS total_internacoes FROM internacao i JOIN municipios m ON i.\"MUNIC_RES\" = m.\"CO_MUNICIPIO_6D\" WHERE m.\"SG_UF\" = 'RS' AND m.\"NO_REGIAO_SAUDE\" IS NOT NULL GROUP BY m.\"NO_REGIAO_SAUDE\" ORDER BY total_internacoes DESC LIMIT 10",
+    "reason": "A consulta candidata conta corretamente internações por município de residência no RS, mas omite o LIMIT 10 presente na intenção original. A pergunta foi esclarecida para distinguir residência de local do hospital e explicitar o ranking das dez regiões. O filtro de região não nula evita apresentar valores sem região identificada como se fossem uma região de saúde.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Quais são as 10 regiões de saúde do Rio Grande do Sul com mais internações de residentes no estado, considerando as internações registradas na base?",
+      "reason": "A consulta conta internações de residentes em municípios do RS, agrupa pela região de saúde e ordena da maior para a menor contagem. O vínculo usa o município de residência; excluir regiões sem nome evita tratá-las como regiões de saúde. O limite é de até 10 resultados, embora a execução retorne apenas quatro regiões."
+    }
+  },
+  "status": "Corrected",
+  "question": "Quais são as 10 regiões de saúde do Rio Grande do Sul com mais internações de residentes no estado, considerando as internações registradas na base?",
+  "sql": "SELECT m.\"NO_REGIAO_SAUDE\" AS regiao_saude, COUNT(*) AS total_internacoes FROM internacao i JOIN municipios m ON i.\"MUNIC_RES\" = m.\"CO_MUNICIPIO_6D\" WHERE m.\"SG_UF\" = 'RS' AND m.\"NO_REGIAO_SAUDE\" IS NOT NULL GROUP BY m.\"NO_REGIAO_SAUDE\" ORDER BY total_internacoes DESC LIMIT 10",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "regiao_saude",
+      "total_internacoes"
+    ],
+    "rows": [
+      [
+        "Região 10 - Capital e Vale do Gravataí",
+        2718214
+      ],
+      [
+        "Região 08 - Vale do Caí e Metropolitana",
+        971380
+      ],
+      [
+        "Região 21 - Sul",
+        938095
+      ],
+      [
+        "Região 07 - Vale dos Sinos",
+        866291
+      ],
+      [
+        "Região 17 - Planalto",
+        577772
+      ],
+      [
+        "Região 03 - Fronteira Oeste",
+        556795
+      ],
+      [
+        "Região 23 - Caxias e Hortênsias",
+        509976
+      ],
+      [
+        "Região 01 - Verdes Campos",
+        463791
+      ],
+      [
+        "Região 09 - Carbonífera/Costa Doce",
+        455784
+      ],
+      [
+        "Região 28 - Vinte e Oito",
+        442800
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.2655832499731332
+  },
+  "difficulty": "medium",
+  "category": "join_dimensao",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta esclarecida e o SQL são semanticamente consistentes: a junção usa MUNIC_RES, portanto agrupa as internações pela região de saúde de residência; SG_UF = 'RS' restringe os residentes ao estado; e COUNT(*) conta internações, não pessoas únicas, como pedido. A dimensão de municípios tem uma linha por código, então a junção não duplica internações. O filtro de região não nula exclui apenas registros sem classificação regional, que não poderiam ser atribuídos a uma região. Há uma discrepância na saída fornecida: lista 5 linhas, embora row_count seja 10; isso não altera a adequação do SQL, mas a listagem apresentada não mostra todas as dez regiões."
+  }
+}

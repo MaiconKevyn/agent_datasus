@@ -1,0 +1,209 @@
+{
+  "state": "respondido",
+  "answer": "UF do hospital: AC — Saídas hospitalares registradas (AIHs com data de saída): 26, Percentual do total de AIHs no recorte (%): 0,01.\nUF do hospital: AL — Saídas hospitalares registradas (AIHs com data de saída): 32, Percentual do total de AIHs no recorte (%): 0,01.\nUF do hospital: AM — Saídas hospitalares registradas (AIHs com data de saída): 16, Percentual do total de AIHs no recorte (%): 0,00.\nUF do hospital: AP — Saídas hospitalares registradas (AIHs com data de saída): 2, Percentual do total de AIHs no recorte (%): 0,00.\nUF do hospital: BA — Saídas hospitalares registradas (AIHs com data de saída): 172, Percentual do total de AIHs no recorte (%): 0,05.\nUF do hospital: CE — Saídas hospitalares registradas (AIHs com data de saída): 49, Percentual do total de AIHs no recorte (%): 0,01.\nUF do hospital: DF — Saídas hospitalares registradas (AIHs com data de saída): 42.377, Percentual do total de AIHs no recorte (%): 12,14.\nUF do hospital: ES — Saídas hospitalares registradas (AIHs com data de saída): 12, Percentual do total de AIHs no recorte (%): 0,00.\nUF do hospital: GO — Saídas hospitalares registradas (AIHs com data de saída): 302.052, Percentual do total de AIHs no recorte (%): 86,53.\nUF do hospital: MA — Saídas hospitalares registradas (AIHs com data de saída): 604, Percentual do total de AIHs no recorte (%): 0,17.\nUF do hospital: MG — Saídas hospitalares registradas (AIHs com data de saída): 397, Percentual do total de AIHs no recorte (%): 0,11.\nUF do hospital: MS — Saídas hospitalares registradas (AIHs com data de saída): 78, Percentual do total de AIHs no recorte (%): 0,02.\nUF do hospital: MT — Saídas hospitalares registradas (AIHs com data de saída): 419, Percentual do total de AIHs no recorte (%): 0,12.\nUF do hospital: PA — Saídas hospitalares registradas (AIHs com data de saída): 153, Percentual do total de AIHs no recorte (%): 0,04.\nUF do hospital: PB — Saídas hospitalares registradas (AIHs com data de saída): 13, Percentual do total de AIHs no recorte (%): 0,00.\nUF do hospital: PE — Saídas hospitalares registradas (AIHs com data de saída): 62, Percentual do total de AIHs no recorte (%): 0,02.\nUF do hospital: PI — Saídas hospitalares registradas (AIHs com data de saída): 130, Percentual do total de AIHs no recorte (%): 0,04.\nUF do hospital: PR — Saídas hospitalares registradas (AIHs com data de saída): 61, Percentual do total de AIHs no recorte (%): 0,02.\nUF do hospital: RJ — Saídas hospitalares registradas (AIHs com data de saída): 52, Percentual do total de AIHs no recorte (%): 0,01.\nUF do hospital: RN — Saídas hospitalares registradas (AIHs com data de saída): 32, Percentual do total de AIHs no recorte (%): 0,01.\nUF do hospital: RO — Saídas hospitalares registradas (AIHs com data de saída): 36, Percentual do total de AIHs no recorte (%): 0,01.\nUF do hospital: RR — Saídas hospitalares registradas (AIHs com data de saída): 2, Percentual do total de AIHs no recorte (%): 0,00.\nUF do hospital: RS — Saídas hospitalares registradas (AIHs com data de saída): 11, Percentual do total de AIHs no recorte (%): 0,00.\nUF do hospital: SC — Saídas hospitalares registradas (AIHs com data de saída): 12, Percentual do total de AIHs no recorte (%): 0,00.\nUF do hospital: SE — Saídas hospitalares registradas (AIHs com data de saída): 5, Percentual do total de AIHs no recorte (%): 0,00.\nUF do hospital: SP — Saídas hospitalares registradas (AIHs com data de saída): 1.971, Percentual do total de AIHs no recorte (%): 0,56.\nUF do hospital: TO — Saídas hospitalares registradas (AIHs com data de saída): 311, Percentual do total de AIHs no recorte (%): 0,09.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (saida): 2008–2025.",
+    "UF de residência = GO",
+    "Ano de saída = 2020"
+  ],
+  "sql": "SELECT mh.SG_UF AS uf_hosp, count(i.DT_SAIDA) AS altas, 100.0 * count(*) / nullif(sum(count(*)) over (), 0) AS percentual_aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nLEFT JOIN hospital h ON h.CNES = i.CNES\nLEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END\nWHERE lower(strip_accents(mr.SG_UF)) = lower(strip_accents(?)) AND year(i.DT_SAIDA) = ?\nGROUP BY 1\nORDER BY uf_hosp ASC NULLS LAST\nLIMIT 30001",
+  "params": [
+    "GO",
+    2020
+  ],
+  "rows": [
+    [
+      "AC",
+      26,
+      0.00744800006875077
+    ],
+    [
+      "AL",
+      32,
+      0.009166769315385563
+    ],
+    [
+      "AM",
+      16,
+      0.0045833846576927816
+    ],
+    [
+      "AP",
+      2,
+      0.0005729230822115977
+    ],
+    [
+      "BA",
+      172,
+      0.0492713850701974
+    ],
+    [
+      "CE",
+      49,
+      0.014036615514184144
+    ],
+    [
+      "DF",
+      42377,
+      12.139380727440438
+    ],
+    [
+      "ES",
+      12,
+      0.003437538493269586
+    ],
+    [
+      "GO",
+      302052,
+      86.52628141408876
+    ],
+    [
+      "MA",
+      604,
+      0.1730227708279025
+    ],
+    [
+      "MG",
+      397,
+      0.11372523181900214
+    ],
+    [
+      "MS",
+      78,
+      0.02234400020625231
+    ],
+    [
+      "MT",
+      419,
+      0.12002738572332972
+    ],
+    [
+      "PA",
+      153,
+      0.043828615789187224
+    ],
+    [
+      "PB",
+      13,
+      0.003724000034375385
+    ],
+    [
+      "PE",
+      62,
+      0.017760615548559528
+    ],
+    [
+      "PI",
+      130,
+      0.03724000034375385
+    ],
+    [
+      "PR",
+      61,
+      0.01747415400745373
+    ],
+    [
+      "RJ",
+      52,
+      0.01489600013750154
+    ],
+    [
+      "RN",
+      32,
+      0.009166769315385563
+    ],
+    [
+      "RO",
+      36,
+      0.010312615479808758
+    ],
+    [
+      "RR",
+      2,
+      0.0005729230822115977
+    ],
+    [
+      "RS",
+      11,
+      0.003151076952163787
+    ],
+    [
+      "SC",
+      12,
+      0.003437538493269586
+    ],
+    [
+      "SE",
+      5,
+      0.0014323077055289942
+    ],
+    [
+      "SP",
+      1971,
+      0.5646156975195296
+    ],
+    [
+      "TO",
+      311,
+      0.08908953928390344
+    ]
+  ],
+  "columns": [
+    "uf_hosp",
+    "altas",
+    "percentual_aihs"
+  ],
+  "sql_seconds": 0.16579,
+  "executed": true,
+  "kind": "answered",
+  "latency": 10.565173541079275,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8394,
+        "input_tokens_details": {
+          "cache_write_tokens": 47,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 47
+          },
+          "cached_tokens": 8344
+        },
+        "output_tokens": 603,
+        "output_tokens_details": {
+          "reasoning_tokens": 472
+        },
+        "total_tokens": 8997
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 9786,
+        "input_tokens_details": {
+          "cache_write_tokens": 1439,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 1439
+          },
+          "cached_tokens": 8344
+        },
+        "output_tokens": 532,
+        "output_tokens_details": {
+          "reasoning_tokens": 393
+        },
+        "total_tokens": 10318
+      }
+    }
+  ],
+  "wall_seconds": 11.826207416947,
+  "system": "agent_datasus",
+  "id": "NI16",
+  "question": "Entre as altas de 2020 de residentes de Goiás, qual percentual foi atendido em hospital do Distrito Federal? Considere todas as regiões administrativas do DF."
+}

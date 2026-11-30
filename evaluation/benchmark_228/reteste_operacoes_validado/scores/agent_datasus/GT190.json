@@ -1,0 +1,101 @@
+{
+  "id": "GT190",
+  "system": "agent_datasus",
+  "category": "socioeconomico",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio",
+      "uf",
+      "maior_taxa_infantil",
+      "_base",
+      "_validos_maior_taxa_infantil"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "Rio da Conceição",
+        "TO",
+        96.77,
+        1,
+        1
+      ],
+      [
+        "Mirim Doce",
+        "SC",
+        95.24,
+        1,
+        1
+      ],
+      [
+        "Capão Alto",
+        "SC",
+        90.91,
+        1,
+        1
+      ],
+      [
+        "Coronel Pilar",
+        "RS",
+        90.91,
+        1,
+        1
+      ],
+      [
+        "Cruzália",
+        "SP",
+        90.91,
+        1,
+        1
+      ],
+      [
+        "Porto Vera Cruz",
+        "RS",
+        90.91,
+        1,
+        1
+      ],
+      [
+        "Maurilândia do Tocantins",
+        "TO",
+        83.33,
+        1,
+        1
+      ],
+      [
+        "Presidente Kubitschek",
+        "MG",
+        83.33,
+        1,
+        1
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta lista os 10 municípios e UFs esperados, com as respectivas taxas de 2021. Os valores e rótulos coincidem com os resultados disponíveis; a ordem entre municípios empatados pode variar. O SQL calcula a maior taxa por município e UF, e os registros exibidos têm uma linha válida por grupo. As colunas auxiliares não alteram os itens pedidos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez municípios, UFs e valores apresentados correspondem às linhas retornadas pela consulta e ao ranking de 2021 indicado no contexto. A amostra de replay omite as duas últimas linhas, mas a saída completa da consulta as confirma; não há motivo para tratar essa omissão como invenção."
+  }
+}

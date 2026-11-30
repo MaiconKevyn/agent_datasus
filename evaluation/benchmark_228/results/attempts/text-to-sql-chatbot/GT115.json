@@ -1,0 +1,1533 @@
+{
+  "state": "answered",
+  "answer": "Os maiores valores por especialidade foram: Cirúrgico — HC da FMUSP Hospital das Clínicas São Paulo, **R$ 1.830.467.859,02** (402.874 internações); Obstétrico — Maternidade Dona Evangelina Rosa, **R$ 158.162.596,62** (200.431); Clínico — HC da FMUSP Hospital das Clínicas São Paulo, **R$ 1.186.730.005,36** (347.061); Crônicos — Casas André Luiz Guarulhos, **R$ 262.814.507,23** (1.177); Psiquiatria — Instituto Américo Bairral de Psiquiatria, **R$ 119.991.061,90** (30.669); Pneumologia sanitária — Hospital Leonor Mendes de Barros, **R$ 50.899.716,85** (4.518); Pediátrico — IMIP, **R$ 452.379.934,68** (236.082); Reabilitação — Sarah Brasília, **R$ 36.854.290,40** (56.861).\n\nTambém aparecem como vencedores: Leito dia/cirúrgico — Hospital das Clínicas FAEPA Ribeirão Preto (**R$ 44.320.505,68**); Leito dia/AIDS — Hospital Nossa Senhora da Conceição (**R$ 3.184.775,20**); Leito dia/intercorrência pós-transplante — Hospital Amaral Carvalho Jaú (**R$ 23.122.426,22**); Leito dia/geriatria — HC da FMUSP Hospital das Clínicas São Paulo (**R$ 537.190,79**); Leito dia/saúde mental — Clínica Dr. Helio Rotenberg (**R$ 21.371.721,24**); e Não documentado — Hospital de Amor Nossa Senhora (**R$ 44.552.797,67**). Na especialidade Saúde mental (longa permanência), há muitos hospitais empatados com receita de **R$ 0,00**; o resultado inclui 183 linhas, das quais 133 foram omitidas na exibição. Os valores financeiros são nominais, sem ajuste pela inflação.",
+  "sql": "WITH receita_por_hospital_especialidade AS (\n    SELECT\n        i.ESPEC AS codigo_especialidade,\n        CASE i.ESPEC\n            WHEN 1 THEN 'Cirúrgico'\n            WHEN 2 THEN 'Obstétrico'\n            WHEN 3 THEN 'Clínico'\n            WHEN 4 THEN 'Crônicos'\n            WHEN 5 THEN 'Psiquiatria'\n            WHEN 6 THEN 'Pneumologia sanitária'\n            WHEN 7 THEN 'Pediátrico'\n            WHEN 8 THEN 'Reabilitação'\n            WHEN 9 THEN 'Leito dia / cirúrgico'\n            WHEN 10 THEN 'Leito dia / AIDS'\n            WHEN 11 THEN 'Leito dia / fibrose cística'\n            WHEN 12 THEN 'Leito dia / intercorrência pós-transplante'\n            WHEN 13 THEN 'Leito dia / geriatria'\n            WHEN 14 THEN 'Leito dia / saúde mental'\n            WHEN 17 THEN 'Não documentado'\n            WHEN 87 THEN 'Saúde mental (longa permanência)'\n            ELSE 'Não classificada'\n        END AS especialidade,\n        i.CNES AS cnes,\n        h.NO_HOSPITAL AS hospital,\n        COUNT(*) AS internacoes,\n        SUM(i.VAL_TOT) AS receita_total_nominal\n    FROM internacao i\n    JOIN hospital h ON i.CNES = h.CNES\n    GROUP BY i.ESPEC, especialidade, i.CNES, h.NO_HOSPITAL\n    HAVING COUNT(*) > 500\n), ranqueada AS (\n    SELECT *,\n           RANK() OVER (\n               PARTITION BY codigo_especialidade\n               ORDER BY receita_total_nominal DESC\n           ) AS posicao\n    FROM receita_por_hospital_especialidade\n)\nSELECT\n    codigo_especialidade,\n    especialidade,\n    cnes,\n    hospital,\n    internacoes,\n    receita_total_nominal\nFROM ranqueada\nWHERE posicao = 1\nORDER BY codigo_especialidade\nLIMIT 10000",
+  "rows": [
+    [
+      1,
+      "Cirúrgico",
+      "2078015",
+      "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+      402874,
+      1830467859.0200043
+    ],
+    [
+      2,
+      "Obstétrico",
+      "2323397",
+      "MATERNIDADE DONA EVANGELINA ROSA",
+      200431,
+      158162596.62000883
+    ],
+    [
+      3,
+      "Clínico",
+      "2078015",
+      "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+      347061,
+      1186730005.3601692
+    ],
+    [
+      4,
+      "Crônicos",
+      "2082276",
+      "CASAS ANDRE LUIZ GUARULHOS",
+      1177,
+      262814507.22999957
+    ],
+    [
+      5,
+      "Psiquiatria",
+      "2085143",
+      "INSTITUTO AMERICO BAIRRAL DE PSIQUIATRIA",
+      30669,
+      119991061.89999959
+    ],
+    [
+      6,
+      "Pneumologia sanitária",
+      "3753433",
+      "HOSPITAL LEONOR MENDES DE BARROS",
+      4518,
+      50899716.84999995
+    ],
+    [
+      7,
+      "Pediátrico",
+      "0000434",
+      "IMIP",
+      236082,
+      452379934.6800096
+    ],
+    [
+      8,
+      "Reabilitação",
+      "2673916",
+      "SARAH BRASILIA",
+      56861,
+      36854290.40000102
+    ],
+    [
+      9,
+      "Leito dia / cirúrgico",
+      "2082187",
+      "HOSPITAL DAS CLINICAS FAEPA RIBEIRAO PRETO",
+      58031,
+      44320505.679997556
+    ],
+    [
+      10,
+      "Leito dia / AIDS",
+      "2237571",
+      "HOSPITAL NOSSA SENHORA DA CONCEICAO",
+      5771,
+      3184775.1999999946
+    ],
+    [
+      12,
+      "Leito dia / intercorrência pós-transplante",
+      "2083086",
+      "HOSPITAL AMARAL CARVALHO JAU",
+      26558,
+      23122426.220000517
+    ],
+    [
+      13,
+      "Leito dia / geriatria",
+      "2078015",
+      "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+      8437,
+      537190.7899999986
+    ],
+    [
+      14,
+      "Leito dia / saúde mental",
+      "0016292",
+      "CLINICA DR HELIO ROTENBERG",
+      32916,
+      21371721.240000416
+    ],
+    [
+      17,
+      "Não documentado",
+      "9662561",
+      "HOSPITAL DE AMOR NOSSA SENHORA",
+      1613,
+      44552797.67000004
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2720043",
+      "HOSPITAL GERAL PROF IB GATTO FALCAO",
+      887,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "0010502",
+      "HRS",
+      1058,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2340690",
+      "HOSPITAL MUNICIPAL DE RIO VERDE GOIAS",
+      1223,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2337576",
+      "HOSPITAL SAO PIO X",
+      560,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2124289",
+      "COMPLEXO HOSPITALAR DE BRUMADINHO",
+      554,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "6920977",
+      "HOSPITAL REGIONAL DE JANAUBA",
+      1968,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2219654",
+      "HOSPITAL UNIVERSITARIO CLEMENTE DE FARIA",
+      2470,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2126796",
+      "HOSPITAL SAO VICENTE DE PAULO DE ABAETE",
+      1009,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2344882",
+      "HOSPITAL DO TRICENTENARIO",
+      2001,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2712008",
+      "HOSPITAL JOAO MURILO E POLICLINICA DE VITORIA",
+      750,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2551764",
+      "HOSPITAL REGIONAL RUY DE BARROS CORREIA",
+      791,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2711990",
+      "HOSPITAL JABOATAO PRAZERES",
+      622,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2733579",
+      "HOSPITAL REGIONAL CRISTO REI",
+      1921,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2232146",
+      "FUNDACAO DE SAUDE PUBLICA DE NOVO HAMBURGO FSNH",
+      4533,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2261057",
+      "HOSPITAL DE CLINICAS IJUI",
+      1808,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2244225",
+      "HOSPITAL DE CARIDADE BRASILINA TERRA",
+      551,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2248220",
+      "SANTA CASA DE MISERICORDIA",
+      2441,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2092611",
+      "SANTA CASA DE BARRETOS",
+      2949,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2078139",
+      "SANTA CASA DE PRESIDENTE VENCESLAU",
+      761,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2645157",
+      "HRL",
+      1089,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2193310",
+      "HOSPITAL MUNICIPAL ELIANE MARTINS",
+      4929,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2205904",
+      "HOSPITAL MUNICIPAL SAO VICENTE DE PAULO",
+      742,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2764776",
+      "CASA DE CARIDADE DE CARANGOLA",
+      1319,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2204649",
+      "HOSPITAL MUNICIPAL DR OSWALDO PREDILIANO SANTANA",
+      1553,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2760940",
+      "HOSPITAL MUNICIPAL DE FRANCISCO SA",
+      727,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "7166494",
+      "SMS HOSPITAL MUNICIPAL EVANDRO FREIRE AP 31",
+      2181,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2708078",
+      "HOSPITAL DR NELSON DOS SANTOS GONCALVES",
+      2023,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2249618",
+      "ASSOCIACAO HOSPITALAR MARCELINENSE",
+      708,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2232189",
+      "HOSPITAL SAO JOSE IVOTI",
+      760,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "3508528",
+      "HOSPITAL UNIVERSITARIO DE CANOAS",
+      555,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2252198",
+      "HOSPITAL SAO JOSE ARROIO DO MEIO",
+      915,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2244357",
+      "HOSPITAL DE CARIDADE DE SANTIAGO",
+      534,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2558017",
+      "HOSPITAL DE CARIDADE S B J DOS PASSOS",
+      3440,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2490935",
+      "HOSPITAL FELIX DA COSTA GOMES",
+      1138,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2167727",
+      "HOSPITAL DE GIMIRIM",
+      540,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "6388671",
+      "HOSPITAL DO IDOSO ZILDA ARNS",
+      2188,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2272601",
+      "HOSPITAL NOSSA SENHORA DO CARMO",
+      971,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2268922",
+      "HOSPITAL MUNICIPAL DESEMBARGADOR LEAL JUNIOR HMDLJ",
+      1387,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "5717256",
+      "SMS HOSPITAL MUNICIPAL RONALDO GAZOLLA AP 33",
+      1000,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2786435",
+      "HCSVP HOSPITAL SAO VICENTE",
+      2817,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2708779",
+      "SANTA CASA DE SOROCABA",
+      1939,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2139200",
+      "SANTA CASA DE MISERICORDIA DO HOSP SAO FRANCISCO DE ASSIS",
+      2659,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2195585",
+      "CLINICAS INTEGRADAS HOSPITAL UNIVERSITARIO MARIO PALMERIO",
+      977,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2146355",
+      "HOSPITAL DE CLINICAS DE UBERLANDIA",
+      2989,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "6892256",
+      "HOSPITAL E MATERNIDADE REGIONAL DE IBIRITE",
+      809,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2280051",
+      "SANTA CASA DE MISERICORDIA DE BARRA MANSA",
+      1431,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2240335",
+      "HOSPITAL SAO CARLOS",
+      601,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2266474",
+      "HOSPITAL DE CARIDADE E BENEFICENCIA",
+      1497,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2080028",
+      "HOSPITAL MUNICIPAL DE DIADEMA HMD",
+      2928,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2090961",
+      "HOSPITAL CARLOS FERNANDO MALZONI MATAO",
+      1420,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "0010472",
+      "HRG",
+      1110,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2760703",
+      "HOSPITAL SAO VICENTE DE PAULO DE UBA",
+      1493,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2163829",
+      "OURO PRETO SANTA CASA DE OURO PRETO",
+      788,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2375826",
+      "FUNDACAO HOSPITALAR DE COSTA RICA",
+      624,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2678322",
+      "HOSPITAL DAS CLINICAS DE BRAGANCA",
+      1996,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2428385",
+      "HOSPITAL REGIONAL EMILIA CAMARA",
+      712,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2639262",
+      "HOSPITAL E MATERNIDADE SANTA MARIA",
+      1663,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2248204",
+      "SANTA CASA DE SAO GABRIEL",
+      691,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2792974",
+      "HOSPITAL REGIONAL DO VALE DO RIO PARDO",
+      632,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2261081",
+      "HOSPITAL SAO FRANCISCO",
+      995,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2379627",
+      "HOSPITAL SAMARIA",
+      3326,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "3949621",
+      "HOSPITAL MUNICIPAL DR ALCIPIO DA SILVA OLIVEIRA JUNIOR",
+      728,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "6007317",
+      "HOSPITAL MUNICIPAL MOACYR RODRIGUES DO CARMO",
+      1270,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2708000",
+      "HOSPITAL DE CARIDADE DE CRISSIUMAL",
+      892,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2228556",
+      "HOSPITAL MEDIANEIRA PLANALTO",
+      538,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2526638",
+      "SOPAI HOSPITAL INFANTIL",
+      3307,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2135124",
+      "FUNDACAO HOSPITALAR SAO VICENTE DE PAULO",
+      1028,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2120410",
+      "HOSPITAL SAO MIGUEL",
+      700,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2135949",
+      "HOSPITAL DE ITAMARANDIBA",
+      635,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2615797",
+      "HOSPITAL MUNICIPAL DE MARABA",
+      1194,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "6995462",
+      "SMS HOSPITAL MUNICIPAL PEDRO II AP 53",
+      7773,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2283239",
+      "HOSPITAL MUNICIPAL LUIZ GONZAGA",
+      1194,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "6295320",
+      "AESC HOSPITAL SANTA ANA",
+      6611,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2232170",
+      "HOSPITAL DE PORTAO",
+      831,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2257467",
+      "HOSPITAL DR OSWALDO DIESEL",
+      1506,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "0002275",
+      "HOSPITAL SAO JOSE",
+      4535,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2786117",
+      "HOSPITAL GERAL DE PALMAS DR FRANCISCO AYRES",
+      3608,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2079348",
+      "SANTA CASA DE IGARAPAVA",
+      1410,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "0010537",
+      "HOSPITAL MATERNO INFANTIL DR ANTONIO LISBOA",
+      1437,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2135132",
+      "SANTA CASA DE CARIDADE",
+      1328,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2135108",
+      "HOSPITAL SAO VICENTE TURMALINA",
+      1034,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2136139",
+      "HOSPITAL MONUMENTO AS MAES",
+      608,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "7145594",
+      "UAA HOSPITAL DE CLINICAS DE PORTO ALEGRE",
+      602,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2252228",
+      "HOSPITAL BENEFICIENTE SANTA TEREZINHA",
+      625,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2305623",
+      "HOSPITAL NOSSA SENHORA DE FATIMA",
+      942,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2600536",
+      "HOSPITAL REGIONAL DE ARAGUAINA",
+      2706,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2127091",
+      "HOSPITAL DR PACIFICO MASCARENHAS",
+      778,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2099438",
+      "HOSPITAL SAO JOAO BATISTA",
+      2075,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2145960",
+      "SANTA CASA DE MISERICORDIA DE ARAGUARI",
+      2550,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2114267",
+      "HOSPITAL EVANGELICO DE CARANGOLA",
+      711,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2102587",
+      "HOSPITAL SAO JOSE SAO CAMILO",
+      780,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2587289",
+      "HOSPITAL PSIQUIATRICO DE MARINGA HPM",
+      10132,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2278332",
+      "HOSPITAL MUNICIPAL DE MAGE",
+      2013,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2227932",
+      "HOSPITAL BOM JESUS",
+      1003,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2232928",
+      "HOSPITAL DE CARIDADE DE CANGUCU",
+      665,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2252260",
+      "HOSPITAL ESTRELA",
+      637,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2537192",
+      "HOSPITAL E MATERNIDADE OASE",
+      1017,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "4020405",
+      "HOSPITAL GERAL DAGOBERTO OMENA HGDO",
+      1381,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2209195",
+      "HOSPITAL SANTA CASA DE PATROCINIO",
+      3026,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "4042085",
+      "CASA DE CARIDADE DE MURIAE HOSPITAL SAO PAULO",
+      2635,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2119471",
+      "HOSPITAL MUNICIPAL DE BOCAIUVA",
+      851,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2653982",
+      "HOSPITAL UNIVERSITARIO ONOFRE LOPES",
+      723,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2087103",
+      "SOCIEDADE OPERARIA HUMANITARIA LIMEIRA",
+      3157,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2749319",
+      "HOSPITAL MUNICIPAL UNIVERSITARIO DE TAUBATE",
+      564,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "5717515",
+      "HRSM",
+      1274,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2219638",
+      "HOSPITAL AROLDO TOURINHO",
+      3581,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2134276",
+      "HOSPITAL SAO VICENTE DE PAULO ARACUAI",
+      1022,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2134268",
+      "FUNDACAO MINAS NOVAS HOSPITAL DOUTOR BADARO JUNIOR",
+      1890,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2122650",
+      "CASA DE CARIDADE LEOPOLDINENSE",
+      865,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2760843",
+      "HOSPITAL SAO JOAO BATISTA",
+      556,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2710935",
+      "EBSERH HOSPITAL UNIVERSITARIO GRANDE DOURADOS",
+      1278,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2356287",
+      "HOSPITAL REGIONAL INACIO DE SA",
+      2233,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "6389104",
+      "HOSPITAL DE SANTO ANTONIO DA PATRULHA",
+      860,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2232154",
+      "HOSPITAL SAPIRANGA",
+      512,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "3017060",
+      "HOSPITAL VIDA SAUDE FILIAL 01",
+      522,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2259893",
+      "HOSPITAL SAO LUIZ GONZAGA",
+      906,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "6053858",
+      "COMPLEXO HOSPITALAR PREFEITO EDIVALDO ORSI",
+      5436,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "0010480",
+      "HOSPITAL REGIONAL DE CEILANDIA",
+      697,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2129566",
+      "HOSPITAL SANTA LUCIA HOSPITAL DO CORACAO",
+      1892,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2208822",
+      "HOSPITAL ANTONIO MOREIRA DA COSTA STA RITA SAPUCAI",
+      1035,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2235420",
+      "ASSOCIACAO HOSPITALAR DE RONDA ALTA",
+      674,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2228726",
+      "HOSPITAL CARIDADE TRES PASSOS",
+      1934,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2236370",
+      "HOSPITAL SAO SEBASTIAO MARTIR",
+      609,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2691876",
+      "HOSPITAL IZOLDE HUBNER DALMORA",
+      668,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2527413",
+      "HOSPITAL E MATERNIDADE REGIONAL SAO FRANCISCO",
+      1250,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2215586",
+      "HOSPITAL NOSSA SENHORA DAS DORES",
+      1463,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2776014",
+      "SANTA CASA DE MISERICORDIA SAO VICENTE DE PAULO",
+      970,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2178591",
+      "SANTA CASA DE MISERICORDIA DE POMPEU",
+      1131,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2168731",
+      "HOSPITAL NOSSA SENHORA DO CARMO",
+      790,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2752808",
+      "HOSPITAL EVANGELICO DE PERNAMBUCO",
+      932,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "5093619",
+      "HOSPITAL MUNICIPAL DE CARUARU DR MANOEL AFONSO PORTO NETO",
+      919,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2752743",
+      "FGH",
+      1534,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2365499",
+      "CASA DE SAUDE MATERNIDADE SAO JOSE LTDA",
+      870,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2733307",
+      "HOSPITAL E MATERNIDADE SANTA CLARA",
+      2320,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2582066",
+      "SANTA CASA URAI",
+      642,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2237601",
+      "HOSPITAL DE CLINICAS",
+      7309,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2261030",
+      "HOSPITAL BOM PASTOR IJUI",
+      1000,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2252287",
+      "HOSPITAL BRUNO BORN",
+      2307,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2558254",
+      "HOSPITAL SANTO ANTONIO",
+      2801,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2722399",
+      "HOSPITAL MUNICIPAL NOSSA SENHORA DAS GRACAS",
+      956,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2222043",
+      "HOSPITAL MUNICIPAL",
+      1768,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2149419",
+      "HOSPITAL SAO VICENTE DE PAULO",
+      846,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2138875",
+      "SANTA CASA MISERICORDIA BARBACENA",
+      3083,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2205866",
+      "HOSPITAL AFRANIO AUGUSTO FIGUEIREDO",
+      1490,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2232162",
+      "FUNDACAO HOSPITALAR GETULIO VARGAS",
+      3842,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2248298",
+      "HOSPITAL IVAN GOULART",
+      1180,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2236362",
+      "HOSPITAL CANDELARIA",
+      946,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2252244",
+      "HOSPITAL OURO BRANCO",
+      753,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2261111",
+      "HOSPITAL DE CONDOR",
+      673,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2257556",
+      "HM REGIONAL",
+      1093,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2233347",
+      "HOSPITAL DE CARIDADE NOSSA SENHORA DA CONCEICAO PIRATINI",
+      896,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2426579",
+      "HOSPITAL MUNICIPAL ESTEVAM PONTE",
+      3273,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2372150",
+      "ABEMP",
+      717,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2651394",
+      "SANTA CASA DE MISERICORDIA DE FORTALEZA",
+      1065,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2328046",
+      "HOSPITAL DR ALBERTO FEITOSA LIMA",
+      904,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2127989",
+      "COMPLEXO HOSPITALAR SAMUEL LIBANIO",
+      1308,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2221756",
+      "HOSPITAL ANA NERY DE JUIZ DE FORA",
+      5854,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2205009",
+      "SANTA CASA MIS CARIDADE DE CAMPESTRE",
+      581,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2362880",
+      "HOSPITAL MUNICIPAL DR EDGLEY",
+      8914,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "6014194",
+      "HOSPITAL SCHLATTER",
+      598,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2259907",
+      "HOSPITAL REGIONAL DAS MISSOES",
+      570,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2227908",
+      "HOSPITAL SAGRADA FAMILIA",
+      814,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2244330",
+      "HOSPITAL SANTO ANTONIO",
+      1693,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2001578",
+      "HOSPITAL GERAL DE CLINICAS DE RIO BRANCO",
+      4376,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2098911",
+      "IRMANDADE DA SANTA CASA DE MISERICORDIA DE CATAGUASES",
+      1239,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2288885",
+      "SANTA CASA DE MISERICORDIA DE RESENDE",
+      3233,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2279355",
+      "HOSPITAL MUNICIPAL DR ADALBERTO DA GRACA",
+      538,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2233312",
+      "SANTA CASA DE MISERIC S LOURENCO DO SUL",
+      2824,
+      0.0
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      "2261995",
+      "HOSPITAL UNIVERSITARIO URCAMP",
+      840,
+      0.0
+    ]
+  ],
+  "columns": [
+    "codigo_especialidade",
+    "especialidade",
+    "cnes",
+    "hospital",
+    "internacoes",
+    "receita_total_nominal"
+  ],
+  "sql_seconds": 2.598294750030618,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 13.954090042039752,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12347,
+        "completion_tokens": 836,
+        "total_tokens": 13183,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 55,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 164,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 2811,
+        "completion_tokens": 591,
+        "total_tokens": 3402,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 2808,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 110,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 14.864457749994472,
+  "system": "text-to-sql-chatbot",
+  "id": "GT115",
+  "question": "Para cada especialidade do leito registrada na AIH, qual hospital teve a maior receita total nominal de internações, considerando apenas hospitais com mais de 500 internações nessa especialidade? Considere todas as internações disponíveis na base."
+}

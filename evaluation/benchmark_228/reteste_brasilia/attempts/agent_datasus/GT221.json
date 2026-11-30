@@ -1,0 +1,108 @@
+{
+  "state": "respondido",
+  "answer": "UF do hospital\tEstabelecimento (nome)\tCNES do estabelecimento\tÓbitos por 100 AIHs com desfecho informado (%)\tInternações (AIHs)\tAIHs com óbito\tReferência do conjunto\nMA\tHOSPITAL DE CUIDADOS INTENSIVOS HCI\t9161449\t61,40\t2.448\t1.503\t26,81\nRS\tASSOCIACAO HOSPITALAR VILA NOVA\t2693801\t53,71\t21.972\t11.802\t22,77\nMA\tHOSPITAL MACRORREGIONAL DRA RUTH NOLETO\t9065768\t47,49\t3.302\t1.568\t26,81\nMA\tHOSPITAL DA CIDADE DR JACKSON LAGO\t2308800\t47,19\t12.949\t6.111\t26,81\nRS\tHOSPITAL SAO VICENTE DE PAULO\t2257815\t46,61\t1.208\t563\t22,77",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "UF do hospital em MA / RS",
+    "Internação com utilização de UTI = true",
+    "Cada grupo deve ter pelo menos 501 AIHs."
+  ],
+  "sql": "WITH grupos AS (SELECT mh.SG_UF AS uf_hosp, h.NO_HOSPITAL AS hospital, i.CNES AS cnes, 100.0 * count(*) FILTER (WHERE i.MORTE) / nullif(count(i.MORTE), 0) AS mortalidade, count(*) AS aihs, CASE WHEN count(i.MORTE) > 0 THEN count(*) FILTER (WHERE i.MORTE) END AS obitos, count(*) AS _base, count(i.MORTE) AS _validos_mortalidade, count(i.MORTE) AS _validos_obitos\nFROM internacao i\nLEFT JOIN hospital h ON h.CNES = i.CNES\nLEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = h.MUNIC_MOV\nWHERE lower(strip_accents(mh.SG_UF)) IN (lower(strip_accents(?)), lower(strip_accents(?))) AND (i.MARCA_UTI > 0) = ?\nGROUP BY 1, 2, 3\nHAVING count(*) >= ?),\npopulacao AS (SELECT mh.SG_UF AS uf_hosp, 100.0 * count(*) FILTER (WHERE i.MORTE) / nullif(count(i.MORTE), 0) AS mortalidade, count(*) AS _base, count(i.MORTE) AS _validos_mortalidade\nFROM internacao i\nLEFT JOIN hospital h ON h.CNES = i.CNES\nLEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = h.MUNIC_MOV\nWHERE lower(strip_accents(mh.SG_UF)) IN (lower(strip_accents(?)), lower(strip_accents(?))) AND (i.MARCA_UTI > 0) = ?\nGROUP BY 1)\nSELECT grupos.*, populacao.mortalidade AS referencia FROM grupos JOIN populacao USING (uf_hosp) WHERE grupos.mortalidade > populacao.mortalidade ORDER BY grupos.mortalidade DESC, uf_hosp, hospital, cnes LIMIT 5",
+  "params": [
+    "MA",
+    "RS",
+    true,
+    501,
+    "MA",
+    "RS",
+    true
+  ],
+  "rows": [
+    [
+      "MA",
+      "HOSPITAL DE CUIDADOS INTENSIVOS HCI",
+      "9161449",
+      61.39705882352941,
+      2448,
+      1503,
+      26.81110436846593
+    ],
+    [
+      "RS",
+      "ASSOCIACAO HOSPITALAR VILA NOVA",
+      "2693801",
+      53.71381758601857,
+      21972,
+      11802,
+      22.77027155246029
+    ],
+    [
+      "MA",
+      "HOSPITAL MACRORREGIONAL DRA RUTH NOLETO",
+      "9065768",
+      47.48637189582072,
+      3302,
+      1568,
+      26.81110436846593
+    ],
+    [
+      "MA",
+      "HOSPITAL DA CIDADE DR JACKSON LAGO",
+      "2308800",
+      47.19283342343038,
+      12949,
+      6111,
+      26.81110436846593
+    ],
+    [
+      "RS",
+      "HOSPITAL SAO VICENTE DE PAULO",
+      "2257815",
+      46.60596026490066,
+      1208,
+      563,
+      22.77027155246029
+    ]
+  ],
+  "columns": [
+    "uf_hosp",
+    "hospital",
+    "cnes",
+    "mortalidade",
+    "aihs",
+    "obitos",
+    "referencia"
+  ],
+  "sql_seconds": 0.75324,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.287865000020247,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5668,
+        "input_tokens_details": {
+          "cache_write_tokens": 5665,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 5665
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 175,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 5843
+      }
+    }
+  ],
+  "wall_seconds": 5.910142542037647,
+  "system": "agent_datasus",
+  "id": "GT221",
+  "question": "Em cada estado, Maranhão e Rio Grande do Sul, quais são os cinco hospitais com maior taxa de óbito nas internações com uso de UTI? Considere o estado do estabelecimento e apenas hospitais com mais de 500 internações com uso de UTI."
+}

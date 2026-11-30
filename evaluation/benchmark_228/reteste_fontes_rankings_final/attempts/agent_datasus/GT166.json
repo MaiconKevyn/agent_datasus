@@ -1,0 +1,46 @@
+{
+  "state": "sem_registros",
+  "answer": "Nenhum registro corresponde aos filtros utilizados. Registros de procedimento: 0.",
+  "context": [
+    "Unidade de análise: vínculos AIH–procedimento.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Código do procedimento sem informação"
+  ],
+  "sql": "SELECT count(*) AS vinculos, count(*) AS _base\nFROM internacao_procedimento p\nWHERE p.PROC_REA IS NULL\nLIMIT 30001",
+  "params": [],
+  "rows": [],
+  "columns": [
+    "vinculos"
+  ],
+  "sql_seconds": 0.0014399999999999999,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.0677270419546403,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5673,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5670
+        },
+        "output_tokens": 133,
+        "output_tokens_details": {
+          "reasoning_tokens": 24
+        },
+        "total_tokens": 5806
+      }
+    }
+  ],
+  "wall_seconds": 4.364847999997437,
+  "system": "agent_datasus",
+  "id": "GT166",
+  "question": "Quantos registros de procedimento estão sem código de procedimento realizado?"
+}

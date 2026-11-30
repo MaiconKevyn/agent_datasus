@@ -1,0 +1,49 @@
+{
+  "id": "NB10",
+  "system": "agent_datasus",
+  "category": "Assistência",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs_distintas",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        0,
+        0
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": {
+    "expected": 1304832,
+    "literal_found": false
+  },
+  "label": "Incorrect",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta informa zero registros, mas o resultado esperado é 1.304.832 AIHs. O SQL executado filtra procedimentos pelo nome “VDRL” na tabela de vínculos AIH–procedimento, em vez de contar as AIHs marcadas pelo indicador `ind_vdrl` na tabela de internações; por isso não calcula o que a pergunta pede e retorna 0.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A resposta informa zero AIHs distintas, valor confirmado pelo resultado da execução (0). O SQL filtra altas de 2021, ESPEC = 2 e o nome do procedimento igual a VDRL; o catálogo identifica ESPEC = 2 como leito obstétrico. A afirmação refere-se ao procedimento com esse nome, conforme os filtros usados."
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "id": "GT183",
+  "system": "health-system-chatbot",
+  "category": "temporal",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano_admissao",
+      "internacoes_com_uso_uti"
+    ],
+    "row_count": 18,
+    "rows": [
+      [
+        2008,
+        472825
+      ],
+      [
+        2009,
+        513958
+      ],
+      [
+        2010,
+        554192
+      ],
+      [
+        2011,
+        587204
+      ],
+      [
+        2012,
+        615975
+      ],
+      [
+        2013,
+        645117
+      ],
+      [
+        2014,
+        681680
+      ],
+      [
+        2015,
+        702906
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta descreve corretamente os principais movimentos e valores citados: crescimento até 2021 (1.183.405), queda em 2022 e novo aumento até o pico de 2024 (1.262.640); também informa corretamente 2008 (472.825) e 2025 (1.211.282). Porém, a pergunta pede a evolução anual e o texto omite as contagens de vários anos, portanto não apresenta a série completa. A ressalva sobre 2025 estar incompleto é compatível com a informação verificada no catálogo. O SQL calcula as internações com MARCA_UTI > 0 agrupadas pelo ano de DT_INTER, e os resultados exibidos correspondem à referência.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores citados e a descrição da evolução correspondem ao resultado da consulta: crescimento anual até 2021, queda em 2022 e alta em 2023 e 2024, que tem o maior valor da série. O total de 2025 também confere; o catálogo informa que o fim desse ano está incompleto. O filtro MARCA_UTI > 0 corresponde ao uso de UTI, e o agrupamento usa corretamente o ano de admissão (DT_INTER), conforme solicitado."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta descreve corretamente a tendência e informa valores correspondentes aos dados: 472.825 em 2008, 1.183.405 em 2021, queda em 2022 e pico de 1.262.640 em 2024. Porém, omite as contagens dos demais anos, portanto não apresenta toda a evolução anual solicitada. A afirmação de que 2025 está incompleto não é sustentada pelos resultados disponíveis. O SQL calcula as internações com MARCA_UTI > 0 agrupadas pelo ano de DT_INTER, e suas 18 linhas correspondem aos resultados esperados.",
+    "review": {
+      "label": "Partially Correct",
+      "complete": false,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": true,
+      "sql_equivalent_representation": true,
+      "cause": "redacao",
+      "reason": "A resposta descreve corretamente os principais movimentos e valores citados: crescimento até 2021 (1.183.405), queda em 2022 e novo aumento até o pico de 2024 (1.262.640); também informa corretamente 2008 (472.825) e 2025 (1.211.282). Porém, a pergunta pede a evolução anual e o texto omite as contagens de vários anos, portanto não apresenta a série completa. A ressalva sobre 2025 estar incompleto é compatível com a informação verificada no catálogo. O SQL calcula as internações com MARCA_UTI > 0 agrupadas pelo ano de DT_INTER, e os resultados exibidos correspondem à referência."
+    }
+  }
+}

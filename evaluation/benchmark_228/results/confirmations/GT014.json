@@ -1,0 +1,55 @@
+{
+  "id": "GT014",
+  "original": {
+    "id": "GT014",
+    "difficulty": "medium",
+    "question": "Quantas internações por meningite ocasionaram em morte?",
+    "query": "SELECT COUNT(*) FROM internacoes i JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" WHERE c.\"DESCRICAO\" ILIKE '%meningite%' AND i.\"MORTE\" = true;",
+    "tables": [
+      "internacoes",
+      "cid"
+    ],
+    "notes": "Policy update: analytical death-cause questions use internacoes.DIAG_PRINC joined to cid with MORTE = true; CID_MORTE is audit-only and is not the default death-cause dimension.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT COUNT(*) FROM internacoes i JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" WHERE...\n                             ^",
+    "seconds": 0.0016129169962368906,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantas internações por meningite ocasionaram em morte?",
+    "sql": "SELECT COUNT(*) FROM internacao i LEFT JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" WHERE c.\"DESCRICAO\" ILIKE '%meningite%' AND i.\"MORTE\" = true",
+    "category": "join_dimensao",
+    "prior_reason": "Meningite por texto da descrição ou por faixa de códigos (G00-G03, A87, A39.0, A17.0)."
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Quantas internações por meningite ocasionaram em morte?",
+    "reason": "A consulta conta AIHs com diagnóstico principal cuja descrição CID contém “meningite” e com óbito durante a internação. Isso corresponde à intenção original e à convenção indicada: usar DIAG_PRINC e MORTE, não CID_MORTE. A junção não multiplica registros, pois o CID é uma dimensão de códigos."
+  },
+  "status": "Corrected",
+  "question": "Quantas internações por meningite ocasionaram em morte?",
+  "sql": "SELECT COUNT(*) FROM internacao i LEFT JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" WHERE c.\"DESCRICAO\" ILIKE '%meningite%' AND i.\"MORTE\" = true",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "count_star()"
+    ],
+    "rows": [
+      [
+        8151
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.24688416597200558
+  },
+  "difficulty": "medium",
+  "category": "join_dimensao",
+  "confirmation": {
+    "ok": true,
+    "reason": "A consulta conta internações (uma linha por AIH) cujo diagnóstico principal tem descrição contendo “meningite” e que tiveram óbito durante a internação (`MORTE = true`), correspondendo a uma interpretação razoável da pergunta. Usa o indicador de óbito, não `CID_MORTE`, que tem cobertura histórica parcial. O total é de internações, não de pessoas únicas, e abrange os registros disponíveis na base."
+  }
+}

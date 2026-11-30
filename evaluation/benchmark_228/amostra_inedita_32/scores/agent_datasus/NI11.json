@@ -1,0 +1,49 @@
+{
+  "id": "NI11",
+  "system": "agent_datasus",
+  "category": "Financeiro",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        0,
+        0
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 0,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 0 AIHs, conforme o resultado esperado para alta em 2019 com uso de UTI e VAL_UTI igual a zero. O SQL calcula essa contagem; a coluna adicional _base é auxiliar.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A resposta afirma que nenhum registro corresponde aos filtros e informa 0 AIHs, exatamente como indica a execução reproduzida. Os filtros são alta em 2019, uso de UTI (MARCA_UTI > 0) e VAL_UTI igual a zero."
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "pergunta": "Considerando as saídas de janeiro de 2021 com valor de UTI positivo, que percentual da soma do valor total das AIHs correspondeu à soma dos valores de UTI? Dê duas casas decimais.",
+  "segundos": 2.775773665984161,
+  "estado": "respondido",
+  "resposta": "Percentual da soma de VAL_TOT correspondente à soma de VAL_UTI nas saídas de janeiro de 2021 com valor de UTI positivo: 40,59%. O denominador é a soma de VAL_TOT apenas entre as AIHs com VAL_UTI positivo, conforme o recorte da pergunta.",
+  "turno": "450af5f55417453f9885a08dc5eede1b",
+  "contexto": [
+    "O denominador é a soma de VAL_TOT apenas entre as AIHs com VAL_UTI positivo, conforme o recorte da pergunta."
+  ],
+  "consulta": {
+    "linhas": [
+      [
+        40.59
+      ]
+    ],
+    "colunas": [
+      "percentual_valor_uti_sobre_valor_total"
+    ],
+    "rotulos": [
+      "percentual_valor_uti_sobre_valor_total"
+    ],
+    "sql": "SELECT ROUND(100.0 * SUM(VAL_UTI) / SUM(VAL_TOT), 2) AS percentual_valor_uti_sobre_valor_total\nFROM internacao\nWHERE year(DT_SAIDA) = 2021\n  AND month(DT_SAIDA) = 1\n  AND VAL_UTI > 0;",
+    "parametros": [],
+    "truncado": false,
+    "linhas_formatadas": [
+      [
+        "40,59"
+      ]
+    ]
+  },
+  "opcoes": [],
+  "metricas": {
+    "modelo_ms": 2458.06,
+    "chamadas": 1,
+    "sql_ms": 316.46,
+    "total_ms": 2774.7,
+    "app_ms": 0.18
+  }
+}

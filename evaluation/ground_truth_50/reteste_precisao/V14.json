@@ -1,0 +1,40 @@
+{
+  "pergunta": "Qual foi o terceiro maior valor total nominal distinto entre as AIHs com saída em 1º de maio de 2016? Valores empatados ocupam uma única posição. Informe reais e centavos.",
+  "segundos": 3.9154529169900343,
+  "estado": "respondido",
+  "resposta": "Terceiro maior valor total nominal distinto das AIHs com saída em 1º de maio de 2016: R$ 96.678,81 (valor nominal). Interpreto “saída em 1º de maio de 2016” como DT_SAIDA igual a 2016-05-01. “Valor total nominal” corresponde à coluna VAL_TOT; os valores não são corrigidos pela inflação.",
+  "turno": "4c65be9b99634396b6c4524757395a8e",
+  "contexto": [
+    "Interpreto “saída em 1º de maio de 2016” como DT_SAIDA igual a 2016-05-01.",
+    "“Valor total nominal” corresponde à coluna VAL_TOT; os valores não são corrigidos pela inflação."
+  ],
+  "consulta": {
+    "linhas": [
+      [
+        96678.81
+      ]
+    ],
+    "colunas": [
+      "terceiro_maior_valor_total_reais"
+    ],
+    "rotulos": [
+      "terceiro_maior_valor_total_reais"
+    ],
+    "sql": "WITH valores_distintos AS (\n  SELECT DISTINCT VAL_TOT\n  FROM internacao\n  WHERE DT_SAIDA = DATE '2016-05-01'\n), terceiro AS (\n  SELECT VAL_TOT\n  FROM valores_distintos\n  ORDER BY VAL_TOT DESC\n  LIMIT 1 OFFSET 2\n)\nSELECT ROUND(VAL_TOT, 2) AS terceiro_maior_valor_total_reais\nFROM terceiro;",
+    "parametros": [],
+    "truncado": false,
+    "linhas_formatadas": [
+      [
+        "96.678,81"
+      ]
+    ]
+  },
+  "opcoes": [],
+  "metricas": {
+    "modelo_ms": 3798.09,
+    "chamadas": 1,
+    "sql_ms": 115.93,
+    "total_ms": 3914.21,
+    "app_ms": 0.18
+  }
+}

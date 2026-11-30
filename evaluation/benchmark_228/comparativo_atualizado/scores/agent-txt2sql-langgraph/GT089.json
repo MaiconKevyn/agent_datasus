@@ -1,0 +1,92 @@
+{
+  "id": "GT089",
+  "system": "agent-txt2sql-langgraph",
+  "category": "hospital",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "hospital",
+      "internacoes_obstetricas",
+      "obitos",
+      "percentual_obitos"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "HOSPITAL REGIONAL DO BAIXO AMAZONAS DO PA DR WALDEMAR PENNA",
+        706,
+        7,
+        0.9915014164305949
+      ],
+      [
+        "HOSPITAL REGIONAL DO SUDESTE DO PARA DR GERALDO VELOSO",
+        522,
+        5,
+        0.9578544061302682
+      ],
+      [
+        "HOSPITAL REGIONAL PUBLICO DA TRANSAMAZONICA",
+        1224,
+        10,
+        0.8169934640522876
+      ],
+      [
+        "UNIDADE HOSPITALAR DE CANUTAMA",
+        2464,
+        19,
+        0.7711038961038961
+      ],
+      [
+        "SANTA CASA DE BOM SUCESSO",
+        1120,
+        7,
+        0.625
+      ],
+      [
+        "HOSPITAL MUNICIPAL AUGUSTINHO GESUALD BLANC",
+        1354,
+        8,
+        0.5908419497784343
+      ],
+      [
+        "HOSPITAL SANTA LUCIA CASCA",
+        683,
+        4,
+        0.5856515373352855
+      ],
+      [
+        "HOSPITAL GETUINAR DAVILA DO NASCIMENTO",
+        519,
+        3,
+        0.5780346820809249
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 10 hospitais corretos, na ordem correspondente, e seus percentuais de óbitos arredondados de forma razoável. Os números adicionais de internações e óbitos também conferem com a execução. O SQL calcula os percentuais solicitados; as colunas auxiliares não alteram os resultados pedidos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os hospitais, contagens e percentuais da resposta correspondem ao resultado da consulta; os percentuais também são verificáveis como óbitos divididos por internações e arredondados a duas casas. O filtro usa ESPEC = 2, que o catálogo identifica como leito obstétrico, e exige mais de 500 internações. A prévia de replay mostra apenas oito linhas, mas o resultado completo da execução fornece dez; as duas linhas restantes da resposta também constam em native_rows."
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "state": "answered",
+  "answer": "Permanência média das internações por K35 iniciadas em 2015: 3,6018108512387688 dias. “Iniciadas em 2015” é interpretado pela data de entrada, DT_INTER. “Categoria K35, incluindo suas subcategorias” inclui códigos de diagnóstico principal com o prefixo K35.",
+  "sql": "SELECT AVG(DIAS_PERM) AS permanencia_media_dias\nFROM internacao\nWHERE year(DT_INTER) = 2015\n  AND DIAG_PRINC LIKE 'K35%'",
+  "rows": [
+    [
+      3.6018108512387688
+    ]
+  ],
+  "columns": [
+    "permanencia_media_dias"
+  ],
+  "sql_seconds": 0.27975008299108595,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.262649292009883,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12926,
+        "completion_tokens": 327,
+        "total_tokens": 13253,
+        "prompt_tokens_details": {
+          "cached_tokens": 12508,
+          "cache_write_tokens": 415,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 49,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 4.884219124913216,
+  "system": "text-to-sql-chatbot",
+  "id": "NI18",
+  "question": "Qual foi a permanência média em dias das internações iniciadas em 2015 com diagnóstico principal na categoria K35, incluindo suas subcategorias?"
+}

@@ -1,0 +1,88 @@
+{
+  "id": "GT129",
+  "system": "text-to-sql-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_diagnostico",
+      "diagnostico"
+    ],
+    "row_count": 3000,
+    "rows": [
+      [
+        "A00",
+        "Colera"
+      ],
+      [
+        "A000",
+        "Colera dev Vibrio cholerae 01 biot cholerae"
+      ],
+      [
+        "A001",
+        "Colera dev Vibrio cholerae 01 biot El Tor"
+      ],
+      [
+        "A009",
+        "Colera NE"
+      ],
+      [
+        "A01",
+        "Febres tifoide e paratifoide"
+      ],
+      [
+        "A010",
+        "Febre tifoide"
+      ],
+      [
+        "A011",
+        "Febre paratifoide A"
+      ],
+      [
+        "A012",
+        "Febre paratifoide B"
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Incorrect",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "truncamento",
+  "reason": "A pergunta pede os códigos, mas a resposta não apresenta nenhum deles; informa apenas que o resultado tem 3.000 linhas. O resultado esperado contém 8.571 códigos distintos. A consulta executada limita a saída a 3.000 linhas e agrupa também pelas descrições, portanto não calcula com segurança a lista distinta solicitada. A ressalva de que o total pode ser maior não corrige a omissão dos códigos.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta retornou 3.000 linhas agrupadas por código de diagnóstico principal, filtradas para MORTE = TRUE. Como há LIMIT 3000 e o resultado atingiu esse limite, é correto dizer que aparecem pelo menos 3.000 códigos distintos e que o total pode ser maior."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta não apresenta os códigos solicitados; afirma apenas que há 3.000 códigos distintos. A execução mostra 3.000 linhas, mas o agrupamento inclui também as descrições, então esse resultado não comprova que sejam 3.000 códigos distintos. Além disso, a consulta limita as linhas a 3.000 e não exclui códigos nulos, vazios ou iguais a '0'/'0000', como faz a referência. O resultado esperado contém 8.571 códigos distintos; portanto, a consulta não cobre o pedido integralmente. A ressalva de que o total pode ser maior é compatível com esse resultado, mas não corrige a omissão da lista.",
+    "review": {
+      "label": "Incorrect",
+      "complete": false,
+      "faithful": false,
+      "hallucination": false,
+      "sql_semantic": false,
+      "sql_equivalent_representation": false,
+      "cause": "truncamento",
+      "reason": "A pergunta pede os códigos, mas a resposta não apresenta nenhum deles; informa apenas que o resultado tem 3.000 linhas. O resultado esperado contém 8.571 códigos distintos. A consulta executada limita a saída a 3.000 linhas e agrupa também pelas descrições, portanto não calcula com segurança a lista distinta solicitada. A ressalva de que o total pode ser maior não corrige a omissão dos códigos."
+    }
+  }
+}

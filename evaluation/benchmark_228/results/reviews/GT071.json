@@ -1,0 +1,53 @@
+{
+  "id": "GT071",
+  "original": {
+    "id": "GT071",
+    "difficulty": "medium",
+    "question": "Qual é a raça que apresenta maior número de mortes registradas?",
+    "query": "SELECT r.\"DESCRICAO\" AS descricao_raca_cor, COUNT(i.\"N_AIH\") AS total_mortes FROM internacoes i JOIN raca_cor r ON i.\"RACA_COR\" = r.\"RACA_COR\" WHERE i.\"MORTE\" = true GROUP BY r.\"DESCRICAO\" ORDER BY total_mortes DESC LIMIT 1;",
+    "tables": [
+      "internacoes",
+      "raca_cor"
+    ],
+    "notes": "MORTE boolean filter. Singular 'qual a raça' → LIMIT 1. Top: BRANCA ~457,750 mortes",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...\" AS descricao_raca_cor, COUNT(i.\"N_AIH\") AS total_mortes FROM internacoes i JOIN raca_cor r ON i.\"RACA_COR\" = r.\"RACA_COR...\n                                                                          ^",
+    "seconds": 0.0006267080316320062,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual é a raça que apresenta maior número de mortes registradas?",
+    "sql": "SELECT r.\"DESCRICAO\" AS descricao_raca_cor, COUNT(i.\"N_AIH\") AS total_mortes FROM internacao i JOIN raca_cor r ON i.\"RACA_COR\" = r.\"RACA_COR\" WHERE i.\"MORTE\" = true GROUP BY r.\"DESCRICAO\" ORDER BY total_mortes DESC LIMIT 1",
+    "category": "join_dimensao",
+    "prior_reason": "Pergunta pede só a raça (Branca supera também o código 99)."
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Qual é a raça que apresenta maior número de mortes registradas?",
+    "reason": "A consulta conta AIHs com óbito e compara as categorias de raça/cor descritas na dimensão. O código 99, sem informação, não corresponde a uma raça e fica fora da comparação pelo INNER JOIN; isso é compatível com a pergunta. Cada linha de internacao representa uma AIH, portanto a contagem não é multiplicada por joins."
+  },
+  "status": "Corrected",
+  "question": "Qual é a raça que apresenta maior número de mortes registradas?",
+  "sql": "SELECT r.\"DESCRICAO\" AS descricao_raca_cor, COUNT(i.\"N_AIH\") AS total_mortes FROM internacao i JOIN raca_cor r ON i.\"RACA_COR\" = r.\"RACA_COR\" WHERE i.\"MORTE\" = true GROUP BY r.\"DESCRICAO\" ORDER BY total_mortes DESC LIMIT 1",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "descricao_raca_cor",
+      "total_mortes"
+    ],
+    "rows": [
+      [
+        "Branca",
+        3460016
+      ]
+    ],
+    "truncated": false,
+    "seconds": 3.082865667005535
+  },
+  "difficulty": "medium",
+  "category": "join_dimensao"
+}

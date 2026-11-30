@@ -1,0 +1,109 @@
+{
+  "NI08": {
+    "agente": "text-to-sql-chatbot",
+    "projecao_igual": true,
+    "valores_publicados": true,
+    "esperado": [
+      [
+        2016,
+        19.27
+      ],
+      [
+        2017,
+        18.49
+      ],
+      [
+        2018,
+        18.17
+      ],
+      [
+        2019,
+        17.51
+      ]
+    ],
+    "obtido": [
+      [
+        2016,
+        19.27
+      ],
+      [
+        2017,
+        18.49
+      ],
+      [
+        2018,
+        18.17
+      ],
+      [
+        2019,
+        17.51
+      ]
+    ],
+    "resposta": "A diferença na mortalidade hospitalar entre AIHs com e sem UTI diminuiu ao longo do período: foi de **19,27 pontos percentuais em 2016**, **18,49 em 2017**, **18,17 em 2018** e **17,51 em 2019**. Considerou-se o ano da data de alta; “com UTI” corresponde a `MARCA_UTI > 0` e “sem UTI”, a `MARCA_UTI = 0`.",
+    "sql": "SELECT\n  year(DT_SAIDA) AS ano,\n  ROUND(\n    100.0 * (\n      COUNT(*) FILTER (WHERE MARCA_UTI > 0 AND MORTE)\n        / COUNT(*) FILTER (WHERE MARCA_UTI > 0)\n      - COUNT(*) FILTER (WHERE MARCA_UTI = 0 AND MORTE)\n        / COUNT(*) FILTER (WHERE MARCA_UTI = 0)\n    ),\n    2\n  ) AS diferenca_mortalidade_pontos_percentuais\nFROM internacao\nWHERE year(DT_SAIDA) BETWEEN 2016 AND 2019\nGROUP BY ano\nORDER BY ano\nLIMIT 10000",
+    "parametros": null
+  },
+  "NI09": {
+    "agente": "agent_datasus",
+    "projecao_igual": true,
+    "valores_publicados": true,
+    "esperado": [
+      [
+        1098.12
+      ]
+    ],
+    "obtido": [
+      [
+        1098.12
+      ]
+    ],
+    "resposta": "Média do valor de serviços profissionais por AIH com valor informado (R$): 1.098,12.",
+    "sql": "SELECT avg(i.VAL_SP) AS profissional_medio, count(*) AS _base, count(i.VAL_SP) AS _validos_profissional_medio\nFROM internacao i\nLEFT JOIN complexidade cx ON cx.COMPLEX = i.COMPLEX\nWHERE lower(strip_accents(cx.DESCRICAO)) = lower(strip_accents(?)) AND year(i.DT_SAIDA) = ?\nLIMIT 30001",
+    "parametros": [
+      "Alta complexidade",
+      2016
+    ]
+  },
+  "NI14": {
+    "agente": "agent_datasus",
+    "projecao_igual": true,
+    "valores_publicados": true,
+    "esperado": [
+      [
+        60314
+      ]
+    ],
+    "obtido": [
+      [
+        60314
+      ]
+    ],
+    "resposta": "Saídas hospitalares registradas (AIHs com data de saída): 60.314.",
+    "sql": "SELECT count(i.DT_SAIDA) AS altas, count(*) AS _base\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nLEFT JOIN hospital h ON h.CNES = i.CNES\nLEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END\nWHERE lower(strip_accents(mh.NO_MUNICIPIO)) = lower(strip_accents(?)) AND year(i.DT_SAIDA) >= ? AND year(i.DT_SAIDA) <= ? AND (CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END) <> (CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END)\nLIMIT 30001",
+    "parametros": [
+      "Curitiba",
+      2017,
+      2017
+    ]
+  },
+  "NI19": {
+    "agente": "agent_datasus",
+    "projecao_igual": true,
+    "valores_publicados": true,
+    "esperado": [
+      [
+        1633079
+      ]
+    ],
+    "obtido": [
+      [
+        1633079
+      ]
+    ],
+    "resposta": "Internações (AIHs): 1.633.079.",
+    "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE year(i.DT_SAIDA) = ? AND CASE WHEN trim(i.DIAG_SECUN) NOT IN ('', '0', '0000') THEN trim(i.DIAG_SECUN) END <> i.DIAG_PRINC\nLIMIT 30001",
+    "parametros": [
+      2013
+    ]
+  }
+}

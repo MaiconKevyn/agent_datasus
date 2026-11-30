@@ -1,0 +1,47 @@
+{
+  "id": "GT099",
+  "system": "text-to-sql-chatbot",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "valor_total_faturado"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        174226967528.21765
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": true,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 174226967528.23,
+    "literal_found": false
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa o total das internações com MARCA_UTI > 0. O resultado da execução, 174226967528.21765, arredondado para centavos, corresponde a R$ 174.226.967.528,22; a referência com conversão para decimal resulta em R$ 174.226.967.528,23, uma diferença de um centavo. A frase «Os valores são nominais» não é sustentada pelos dados disponíveis.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O valor de R$ 174.226.967.528,22 corresponde ao resultado da soma de VAL_TOT para internações com MARCA_UTI > 0, conforme a consulta e a execução fornecidas. A afirmação de que os valores são nominais é respaldada pelo catálogo, que informa que VAL_TOT está em reais e não é deflacionado."
+  }
+}

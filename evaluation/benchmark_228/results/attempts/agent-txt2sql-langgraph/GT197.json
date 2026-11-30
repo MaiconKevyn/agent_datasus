@@ -1,0 +1,101 @@
+{
+  "state": "answerable",
+  "answer": "As internações com diagnóstico principal do capítulo O distribuem-se assim por faixa etária:\n\n- Menores de 15 anos: **454.693**\n- 15–19 anos: **8.065.587**\n- 20–34 anos: **28.348.816**\n- 35–49 anos: **4.940.962**\n- 50 anos ou mais: **17.862**",
+  "sql": "SELECT CASE WHEN i.IDADE < 15 THEN 'Menores de 15' WHEN i.IDADE BETWEEN 15 AND 19 THEN '15–19' WHEN i.IDADE BETWEEN 20 AND 34 THEN '20–34' WHEN i.IDADE BETWEEN 35 AND 49 THEN '35–49' WHEN i.IDADE >= 50 THEN '50 anos ou mais' END AS faixa_etaria, COUNT(*) AS total_internacoes FROM internacao AS i WHERE i.DIAG_PRINC LIKE 'O%' AND i.IDADE IS NOT NULL GROUP BY faixa_etaria ORDER BY CASE faixa_etaria WHEN 'Menores de 15' THEN 1 WHEN '15–19' THEN 2 WHEN '20–34' THEN 3 WHEN '35–49' THEN 4 WHEN '50 anos ou mais' THEN 5 END;",
+  "rows": [
+    {
+      "faixa_etaria": "Menores de 15",
+      "total_internacoes": 454693
+    },
+    {
+      "faixa_etaria": "15–19",
+      "total_internacoes": 8065587
+    },
+    {
+      "faixa_etaria": "20–34",
+      "total_internacoes": 28348816
+    },
+    {
+      "faixa_etaria": "35–49",
+      "total_internacoes": 4940962
+    },
+    {
+      "faixa_etaria": "50 anos ou mais",
+      "total_internacoes": 17862
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.581373929977417,
+  "executed": true,
+  "kind": "answered",
+  "latency": 8.127353582996875,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8699,
+        "completion_tokens": 334,
+        "total_tokens": 9033,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 54,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 9166,
+        "completion_tokens": 377,
+        "total_tokens": 9543,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 521,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 116,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 437,
+        "completion_tokens": 88,
+        "total_tokens": 525,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 9.190285209042486,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT197",
+  "question": "Como as internações com diagnóstico principal do capítulo O da CID-10 se distribuem por faixa etária: menores de 15, 15–19, 20–34, 35–49 e 50 anos ou mais?"
+}

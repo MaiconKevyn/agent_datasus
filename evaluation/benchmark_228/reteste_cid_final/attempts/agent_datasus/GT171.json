@@ -1,0 +1,59 @@
+{
+  "state": "respondido",
+  "answer": "Complexidade assistencial: Alta complexidade — Óbitos por 100 AIHs com desfecho informado (%): 3,62.\nComplexidade assistencial: Média complexidade — Óbitos por 100 AIHs com desfecho informado (%): 4,36.\nComplexidade assistencial: Sem informação — Óbitos por 100 AIHs com desfecho informado (%): 0,00.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025."
+  ],
+  "sql": "SELECT cx.DESCRICAO AS complexidade, 100.0 * count(*) FILTER (WHERE i.MORTE) / nullif(count(i.MORTE), 0) AS mortalidade, count(*) AS _base, count(i.MORTE) AS _validos_mortalidade\nFROM internacao i\nLEFT JOIN complexidade cx ON cx.COMPLEX = i.COMPLEX\nGROUP BY 1\nORDER BY complexidade ASC NULLS LAST\nLIMIT 51",
+  "params": [],
+  "rows": [
+    [
+      "Alta complexidade",
+      3.6200518110794753
+    ],
+    [
+      "Média complexidade",
+      4.361878033994432
+    ],
+    [
+      null,
+      0.0
+    ]
+  ],
+  "columns": [
+    "complexidade",
+    "mortalidade"
+  ],
+  "sql_seconds": 0.81131,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.7719645830220543,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 4905,
+        "input_tokens_details": {
+          "cache_write_tokens": 38,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 38
+          },
+          "cached_tokens": 4864
+        },
+        "output_tokens": 119,
+        "output_tokens_details": {
+          "reasoning_tokens": 27
+        },
+        "total_tokens": 5024
+      }
+    }
+  ],
+  "wall_seconds": 4.401157124957535,
+  "system": "agent_datasus",
+  "id": "GT171",
+  "question": "Qual foi a taxa de mortalidade hospitalar entre as internações do SUS, por complexidade assistencial registrada?"
+}

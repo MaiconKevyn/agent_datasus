@@ -1,0 +1,101 @@
+{
+  "id": "GT227",
+  "system": "text-to-sql-chatbot",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "faixa_etaria",
+      "codigo_procedimento",
+      "procedimento",
+      "internacoes"
+    ],
+    "row_count": 18,
+    "rows": [
+      [
+        "Feminino",
+        "18 a 64 anos",
+        "0310010039",
+        "PARTO NORMAL",
+        15592060
+      ],
+      [
+        "Feminino",
+        "18 a 64 anos",
+        "0411010034",
+        "PARTO CESARIANO",
+        10441176
+      ],
+      [
+        "Feminino",
+        "18 a 64 anos",
+        "0303100044",
+        "TRATAMENTO DE INTERCORRENCIAS CLINICAS NA GRAVIDEZ",
+        3277093
+      ],
+      [
+        "Feminino",
+        "65 anos ou mais",
+        "0303140151",
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        2017122
+      ],
+      [
+        "Feminino",
+        "65 anos ou mais",
+        "0303060212",
+        "TRATAMENTO DE INSUFICIENCIA CARDIACA",
+        1254740
+      ],
+      [
+        "Feminino",
+        "65 anos ou mais",
+        "0303040149",
+        "TRATAMENTO DE ACIDENTE VASCULAR CEREBRAL - AVC (ISQUEMICO OU HEMORRAGICO AGUDO)",
+        1041721
+      ],
+      [
+        "Feminino",
+        "Menor de 18 anos",
+        "0303140151",
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        2274193
+      ],
+      [
+        "Feminino",
+        "Menor de 18 anos",
+        "0310010039",
+        "PARTO NORMAL",
+        2120493
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os três procedimentos e as contagens para cada uma das seis combinações de sexo e faixa etária, com valores correspondentes aos resultados obtidos. A prévia confirma a contagem distinta de cada par AIH-procedimento. As faixas etárias estão apenas rotuladas de forma diferente, e o código de procedimento retornado pelo SQL é uma coluna auxiliar, não solicitada. A referência a AVC está abreviada em relação ao nome completo da execução, mas identifica o procedimento correspondente.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os 18 rótulos e valores apresentados correspondem exatamente às linhas retornadas pela execução SQL. A consulta elimina duplicatas por par AIH-procedimento antes de contar, e a observação sobre idade em anos completos é respaldada pelo catálogo. A afirmação de que não houve filtro de período também corresponde à consulta."
+  }
+}

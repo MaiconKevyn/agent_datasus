@@ -1,0 +1,47 @@
+{
+  "id": "NI09",
+  "system": "health-system-chatbot",
+  "category": "Financeiro",
+  "difficulty": "fácil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "valor_medio_servicos_profissionais"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1098.12
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1098.12,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa R$ 1.098,12, igual ao resultado esperado para a média dos serviços profissionais nas AIHs de alta complexidade encerradas em 2016. O SQL calcula essa média com os filtros corretos; a diferença no nome da coluna é apenas um alias.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O SQL filtra AIHs de alta complexidade (COMPLEX = 3) com alta em 2016 e calcula AVG(VAL_SP), que o catálogo identifica como valor de serviços profissionais em reais. A execução retorna 1.098,12. A observação de que os valores financeiros são nominais é respaldada pelo catálogo."
+  }
+}

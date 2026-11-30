@@ -1,0 +1,50 @@
+{
+  "id": "GT147",
+  "original": {
+    "id": "GT147",
+    "difficulty": "easy",
+    "question": "Quantas internacoes estao com raca/cor sem informacao?",
+    "query": "SELECT COUNT(*) AS total_raca_cor_sem_informacao FROM internacoes WHERE \"RACA_COR\" = 99;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Tema: qualidade de dados. Metrica: count. Denominador/escopo: internacoes com RACA_COR=99. Conta registros com RACA_COR=99, valor observado nos perfis como sem informacao.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT COUNT(*) AS total_raca_cor_sem_informacao FROM internacoes WHERE \"RACA_COR\" = 99;\n                                                              ^",
+    "seconds": 0.0006429579807445407,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantas internacoes estao com raca/cor sem informacao?",
+    "sql": "SELECT COUNT(*) AS total_raca_cor_sem_informacao FROM internacao WHERE \"RACA_COR\" = 99",
+    "category": "filtro",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Quantas internações estão com raça/cor sem informação?",
+    "reason": "A consulta conta linhas de internacao com RACA_COR = 99, que o catálogo identifica como “Sem informação”. Como cada linha corresponde a uma AIH, a contagem mede o total de internações solicitado."
+  },
+  "status": "Corrected",
+  "question": "Quantas internações estão com raça/cor sem informação?",
+  "sql": "SELECT COUNT(*) AS total_raca_cor_sem_informacao FROM internacao WHERE \"RACA_COR\" = 99",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "total_raca_cor_sem_informacao"
+    ],
+    "rows": [
+      [
+        48509476
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.24089016701327637
+  },
+  "difficulty": "easy",
+  "category": "filtro"
+}

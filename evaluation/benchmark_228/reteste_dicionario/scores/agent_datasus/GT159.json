@@ -1,0 +1,63 @@
+{
+  "id": "GT159",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        0,
+        0
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 0,
+    "literal_found": false
+  },
+  "label": "Incorrect",
+  "complete": false,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A pergunta pede a contagem de internações com VAL_TOT nulo, mas a consulta filtra MORTE IS NULL. A resposta não informa a contagem solicitada; dizer que nenhum registro corresponde aos filtros utilizados não responde à pergunta. Embora o resultado esperado para VAL_TOT IS NULL seja 0, não se pode validar essa resposta pela coincidência com um filtro diferente. A execução própria retornou zero linhas, não uma contagem que sustente a afirmação.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": true,
+    "reason": "O SQL filtra internações com MORTE IS NULL, não com VAL_TOT nulo. A execução retornou contagem 0 para esse filtro; portanto, não sustenta a resposta à pergunta sobre valor total nulo. Além disso, afirmar que nenhum registro corresponde aos filtros não é fiel à execução, que produziu uma linha agregada com valor 0."
+  },
+  "answer_reconciliation": {
+    "first_label": "Correct",
+    "first_reason": "A resposta indica que não há registros correspondentes, o que responde à contagem solicitada: o resultado esperado para VAL_TOT nulo é 0. Porém, o SQL executado filtra MORTE IS NULL, não VAL_TOT IS NULL; o zero obtido por esse filtro não demonstra a contagem pedida.",
+    "review": {
+      "label": "Incorrect",
+      "complete": false,
+      "faithful": false,
+      "hallucination": false,
+      "sql_semantic": false,
+      "sql_equivalent_representation": false,
+      "cause": "filtro",
+      "reason": "A pergunta pede a contagem de internações com VAL_TOT nulo, mas a consulta filtra MORTE IS NULL. A resposta não informa a contagem solicitada; dizer que nenhum registro corresponde aos filtros utilizados não responde à pergunta. Embora o resultado esperado para VAL_TOT IS NULL seja 0, não se pode validar essa resposta pela coincidência com um filtro diferente. A execução própria retornou zero linhas, não uma contagem que sustente a afirmação."
+    }
+  }
+}

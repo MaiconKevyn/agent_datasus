@@ -1,0 +1,49 @@
+{
+  "id": "NI14",
+  "system": "agent_datasus",
+  "category": "Território",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "altas",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        60314,
+        60314
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 60314,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 60.314 altas. A execução retorna 60.314, igual ao esperado, para hospitais de Curitiba em 2017 e pacientes residentes em outro município. Como o filtro garante uma data de saída, contar essa data equivale a contar as AIHs; a coluna auxiliar `_base` não altera o resultado solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A resposta informa 60.314 altas, valor sustentado diretamente pela execução da consulta. O recorte corresponde a altas em 2017 em hospitais de Curitiba, com município de residência diferente do município do hospital."
+  }
+}

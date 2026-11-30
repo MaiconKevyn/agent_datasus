@@ -1,0 +1,138 @@
+{
+  "state": "answered",
+  "answer": "O maior crescimento absoluto foi em cesarianas eletivas, com alta de 387.696 internações (de 173.224 para 560.920). Entre os 10 diagnósticos com mais de 1.000 internações em 2008–2012, também se destacaram infarto agudo do miocárdio, com crescimento de 294.639, e acidente vascular cerebral não especificado, com 291.692; os demais aumentos variaram de 190.466 a 287.086. Os totais consideram internações iniciadas pela data de entrada, e o crescimento é a diferença entre os períodos, não uma taxa percentual.",
+  "sql": "WITH contagens AS (\n    SELECT\n        i.DIAG_PRINC AS cid,\n        COALESCE(c.DESCRICAO, cm.DESCRICAO, 'Descrição não disponível') AS diagnostico,\n        SUM(CASE WHEN year(i.DT_INTER) BETWEEN 2008 AND 2012 THEN 1 ELSE 0 END) AS internacoes_2008_2012,\n        SUM(CASE WHEN year(i.DT_INTER) BETWEEN 2019 AND 2023 THEN 1 ELSE 0 END) AS internacoes_2019_2023\n    FROM internacao i\n    LEFT JOIN cid c ON i.DIAG_PRINC = c.CID\n    LEFT JOIN cid_manuais cm ON i.DIAG_PRINC = cm.CID\n    WHERE year(i.DT_INTER) BETWEEN 2008 AND 2012\n       OR year(i.DT_INTER) BETWEEN 2019 AND 2023\n    GROUP BY i.DIAG_PRINC, COALESCE(c.DESCRICAO, cm.DESCRICAO, 'Descrição não disponível')\n)\nSELECT\n    cid,\n    diagnostico,\n    internacoes_2008_2012,\n    internacoes_2019_2023,\n    internacoes_2019_2023 - internacoes_2008_2012 AS crescimento_absoluto\nFROM contagens\nWHERE internacoes_2008_2012 > 1000\nORDER BY crescimento_absoluto DESC\nLIMIT 10",
+  "rows": [
+    [
+      "O820",
+      "Parto p/cesariana eletiva",
+      173224,
+      560920,
+      387696
+    ],
+    [
+      "I219",
+      "Infarto agudo do miocardio NE",
+      233888,
+      528527,
+      294639
+    ],
+    [
+      "I64",
+      "Acid vasc cerebr NE como hemorrag isquemico",
+      570769,
+      862461,
+      291692
+    ],
+    [
+      "A419",
+      "Septicemia NE",
+      216587,
+      503673,
+      287086
+    ],
+    [
+      "A499",
+      "Infecc bacter NE",
+      120224,
+      400736,
+      280512
+    ],
+    [
+      "N390",
+      "Infecc do trato urinario de localiz NE",
+      586235,
+      851831,
+      265596
+    ],
+    [
+      "J159",
+      "Pneumonia bacter NE",
+      205867,
+      426065,
+      220198
+    ],
+    [
+      "S525",
+      "Frat da extremidade distal do radio",
+      158652,
+      363046,
+      204394
+    ],
+    [
+      "P599",
+      "Ictericia neonatal NE",
+      141364,
+      343636,
+      202272
+    ],
+    [
+      "Z302",
+      "Esterilizacao",
+      419360,
+      609826,
+      190466
+    ]
+  ],
+  "columns": [
+    "cid",
+    "diagnostico",
+    "internacoes_2008_2012",
+    "internacoes_2019_2023",
+    "crescimento_absoluto"
+  ],
+  "sql_seconds": 1.5420532089774497,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 9.247448750014883,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12774,
+        "completion_tokens": 727,
+        "total_tokens": 13501,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 482,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 193,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 1081,
+        "completion_tokens": 142,
+        "total_tokens": 1223,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1078,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 9.875817916996311,
+  "system": "text-to-sql-chatbot",
+  "id": "GT116",
+  "question": "Quais são os 10 diagnósticos principais com maior crescimento absoluto no número de internações iniciadas nos períodos de 2008–2012 e 2019–2023, considerando apenas diagnósticos com mais de 1.000 internações no primeiro período?"
+}

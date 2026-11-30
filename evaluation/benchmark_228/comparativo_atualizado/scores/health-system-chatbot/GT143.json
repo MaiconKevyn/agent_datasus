@@ -1,0 +1,47 @@
+{
+  "id": "GT143",
+  "system": "health-system-chatbot",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "internacoes"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        2703251
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 2703251,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta informa 2.703.251 internações, valor confirmado pela execução, e identifica o diagnóstico principal e a ausência de recorte temporal. Porém, o SQL usa igualdade com 'I64', enquanto a referência inclui todos os códigos iniciados por 'I64'. A coincidência da contagem não comprova que os filtros selecionam as mesmas internações.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A contagem de 2.703.251 corresponde ao resultado da consulta, que conta as linhas de internacao com DIAG_PRINC = 'I64'. O catálogo confirma que cada linha representa uma AIH e que o diagnóstico principal usa códigos CID-10 sem ponto; assim, a descrição do filtro e a ausência de recorte temporal são compatíveis com a execução."
+  }
+}

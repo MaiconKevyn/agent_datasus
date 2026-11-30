@@ -1,0 +1,101 @@
+{
+  "id": "GT221",
+  "system": "agent-txt2sql-langgraph",
+  "category": "hospital",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "estado",
+      "hospital",
+      "internacoes_com_uti",
+      "obitos",
+      "taxa_obito"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "MA",
+        "HOSPITAL DE CUIDADOS INTENSIVOS HCI",
+        2448,
+        1503,
+        0.6139705882352942
+      ],
+      [
+        "MA",
+        "HOSPITAL MACRORREGIONAL DRA RUTH NOLETO",
+        3302,
+        1568,
+        0.47486371895820717
+      ],
+      [
+        "MA",
+        "HOSPITAL DA CIDADE DR JACKSON LAGO",
+        12949,
+        6111,
+        0.4719283342343038
+      ],
+      [
+        "MA",
+        "COMPLEXO HOSPITALAR GENTIL FILHO",
+        9779,
+        4511,
+        0.4612946109009101
+      ],
+      [
+        "MA",
+        "INCOR SANTA MONICA",
+        984,
+        448,
+        0.45528455284552843
+      ],
+      [
+        "RS",
+        "ASSOCIACAO HOSPITALAR VILA NOVA",
+        21972,
+        11802,
+        0.5371381758601856
+      ],
+      [
+        "RS",
+        "HOSPITAL SAO VICENTE DE PAULO",
+        1208,
+        563,
+        0.46605960264900664
+      ],
+      [
+        "RS",
+        "HOSPITAL DE CARIDADE SAO VICENTE DE PAULO",
+        7669,
+        3561,
+        0.464336940931021
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os cinco hospitais de cada estado e inclui internações com UTI, óbitos e taxas corretos. Os números correspondem aos resultados executados; as taxas em fração no resultado foram corretamente expressas como porcentagens. O SQL usa VAL_UTI > 0 em vez de MARCA_UTI > 0, mas, nesta execução, retorna os mesmos dez hospitais e valores pedidos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": false,
+    "reason": "Os nomes, números de internações, óbitos e percentuais correspondem às linhas retornadas pelo SQL, e os percentuais são aritmeticamente consistentes. Porém, o SQL usa VAL_UTI > 0 para identificar internações «com uso de UTI». O catálogo distingue esse campo do indicador de uso MARCA_UTI > 0 e informa que há internações com valor de UTI lançado sem marcação de uso. Portanto, chamar esses resultados de internações com uso de UTI não está fundamentado; os dados fornecidos não permitem determinar se os resultados mudariam para esses hospitais usando o indicador correto."
+  }
+}

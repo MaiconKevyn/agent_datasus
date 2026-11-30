@@ -1,0 +1,137 @@
+{
+  "state": "answered",
+  "answer": "Os 10 diagnósticos com maior crescimento absoluto foram liderados por parto por cesariana eletiva, com aumento de 387.696 internações, seguido por infarto agudo do miocárdio não especificado (294.639) e acidente vascular cerebral não especificado (291.692). Completam a lista septicemia (287.086), infecção bacteriana não especificada (280.512), infecção urinária de localização não especificada (265.596), pneumonia bacteriana não especificada (220.198), fratura da extremidade distal do rádio (204.394), icterícia neonatal não especificada (202.272) e esterilização (190.466). Os períodos são inclusivos, e “internações iniciadas” foi interpretado com base na data de internação (DT_INTER), não na data de saída.",
+  "sql": "WITH contagens AS (\n  SELECT\n    i.DIAG_PRINC AS cid,\n    COUNT(*) FILTER (WHERE year(i.DT_INTER) BETWEEN 2008 AND 2012) AS internacoes_2008_2012,\n    COUNT(*) FILTER (WHERE year(i.DT_INTER) BETWEEN 2019 AND 2023) AS internacoes_2019_2023\n  FROM internacao i\n  WHERE year(i.DT_INTER) BETWEEN 2008 AND 2012\n     OR year(i.DT_INTER) BETWEEN 2019 AND 2023\n  GROUP BY i.DIAG_PRINC\n)\nSELECT\n  c.cid AS codigo_cid,\n  COALESCE(d.DESCRICAO, cm.DESCRICAO) AS diagnostico,\n  c.internacoes_2008_2012,\n  c.internacoes_2019_2023,\n  c.internacoes_2019_2023 - c.internacoes_2008_2012 AS crescimento_absoluto\nFROM contagens c\nLEFT JOIN cid d ON c.cid = d.CID\nLEFT JOIN cid_manuais cm ON c.cid = cm.CID\nWHERE c.internacoes_2008_2012 > 1000\nORDER BY crescimento_absoluto DESC\nLIMIT 10",
+  "rows": [
+    {
+      "codigo_cid": "O820",
+      "diagnostico": "Parto p/cesariana eletiva",
+      "internacoes_2008_2012": 173224,
+      "internacoes_2019_2023": 560920,
+      "crescimento_absoluto": 387696
+    },
+    {
+      "codigo_cid": "I219",
+      "diagnostico": "Infarto agudo do miocardio NE",
+      "internacoes_2008_2012": 233888,
+      "internacoes_2019_2023": 528527,
+      "crescimento_absoluto": 294639
+    },
+    {
+      "codigo_cid": "I64",
+      "diagnostico": "Acid vasc cerebr NE como hemorrag isquemico",
+      "internacoes_2008_2012": 570769,
+      "internacoes_2019_2023": 862461,
+      "crescimento_absoluto": 291692
+    },
+    {
+      "codigo_cid": "A419",
+      "diagnostico": "Septicemia NE",
+      "internacoes_2008_2012": 216587,
+      "internacoes_2019_2023": 503673,
+      "crescimento_absoluto": 287086
+    },
+    {
+      "codigo_cid": "A499",
+      "diagnostico": "Infecc bacter NE",
+      "internacoes_2008_2012": 120224,
+      "internacoes_2019_2023": 400736,
+      "crescimento_absoluto": 280512
+    },
+    {
+      "codigo_cid": "N390",
+      "diagnostico": "Infecc do trato urinario de localiz NE",
+      "internacoes_2008_2012": 586235,
+      "internacoes_2019_2023": 851831,
+      "crescimento_absoluto": 265596
+    },
+    {
+      "codigo_cid": "J159",
+      "diagnostico": "Pneumonia bacter NE",
+      "internacoes_2008_2012": 205867,
+      "internacoes_2019_2023": 426065,
+      "crescimento_absoluto": 220198
+    },
+    {
+      "codigo_cid": "S525",
+      "diagnostico": "Frat da extremidade distal do radio",
+      "internacoes_2008_2012": 158652,
+      "internacoes_2019_2023": 363046,
+      "crescimento_absoluto": 204394
+    },
+    {
+      "codigo_cid": "P599",
+      "diagnostico": "Ictericia neonatal NE",
+      "internacoes_2008_2012": 141364,
+      "internacoes_2019_2023": 343636,
+      "crescimento_absoluto": 202272
+    },
+    {
+      "codigo_cid": "Z302",
+      "diagnostico": "Esterilizacao",
+      "internacoes_2008_2012": 419360,
+      "internacoes_2019_2023": 609826,
+      "crescimento_absoluto": 190466
+    }
+  ],
+  "columns": [
+    "codigo_cid",
+    "diagnostico",
+    "internacoes_2008_2012",
+    "internacoes_2019_2023",
+    "crescimento_absoluto"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.591963584010955,
+  "executed": true,
+  "kind": "answered",
+  "latency": 8.130617999995593,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12774,
+        "completion_tokens": 677,
+        "total_tokens": 13451,
+        "prompt_tokens_details": {
+          "cached_tokens": 12771,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 122,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 1036,
+        "completion_tokens": 182,
+        "total_tokens": 1218,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1033,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 8.803472541971132,
+  "system": "health-system-chatbot",
+  "id": "GT116",
+  "question": "Quais são os 10 diagnósticos principais com maior crescimento absoluto no número de internações iniciadas nos períodos de 2008–2012 e 2019–2023, considerando apenas diagnósticos com mais de 1.000 internações no primeiro período?"
+}

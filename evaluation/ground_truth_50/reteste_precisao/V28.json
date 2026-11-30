@@ -1,0 +1,34 @@
+{
+  "pergunta": "Entre as internações com entrada em 2016 por diagnóstico principal da categoria K35, em quantos dias distintos do ano houve ao menos uma admissão eletiva e uma de urgência para essa categoria?",
+  "segundos": 3.489827209035866,
+  "estado": "respondido",
+  "resposta": "Dias distintos de 2016 com internações por K35 eletivas e de urgência (data de entrada): 366. K35 inclui todos os diagnósticos principais cujos códigos começam com K35, isto é, a categoria e suas subcategorias.",
+  "turno": "9ccbfba3ea6f44b3a52e1338a4de77a4",
+  "contexto": [
+    "K35 inclui todos os diagnósticos principais cujos códigos começam com K35, isto é, a categoria e suas subcategorias."
+  ],
+  "consulta": {
+    "linhas": [
+      [
+        366
+      ]
+    ],
+    "colunas": [
+      "dias_com_eletivas_e_urgencias"
+    ],
+    "rotulos": [
+      "dias_com_eletivas_e_urgencias"
+    ],
+    "sql": "SELECT COUNT(*) AS dias_com_eletivas_e_urgencias\nFROM (\n    SELECT i.DT_INTER\n    FROM internacao i\n    WHERE year(i.DT_INTER) = 2016\n      AND i.DIAG_PRINC LIKE 'K35%'\n    GROUP BY i.DT_INTER\n    HAVING COUNT(*) FILTER (WHERE i.CAR_INT = 1) > 0\n       AND COUNT(*) FILTER (WHERE i.CAR_INT = 2) > 0\n) AS dias;",
+    "parametros": [],
+    "truncado": false
+  },
+  "opcoes": [],
+  "metricas": {
+    "modelo_ms": 3193.95,
+    "chamadas": 1,
+    "sql_ms": 294.59,
+    "total_ms": 3488.73,
+    "app_ms": 0.19
+  }
+}

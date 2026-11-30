@@ -1,0 +1,67 @@
+{
+  "state": "answered",
+  "answer": "Foram 168.889 internações obstétricas com registro de utilização de UTI. A classificação de obstétricas corresponde à categoria Obstétrico, e o uso de UTI foi identificado por MARCA_UTI > 0.",
+  "sql": "SELECT COUNT(*) AS internacoes_obstetricas_com_uti\nFROM internacao\nWHERE ESPEC = 2\n  AND MARCA_UTI > 0",
+  "rows": [
+    [
+      168889
+    ]
+  ],
+  "columns": [
+    "internacoes_obstetricas_com_uti"
+  ],
+  "sql_seconds": 0.10095362499123439,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.05356866697548,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12625,
+        "completion_tokens": 233,
+        "total_tokens": 12858,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 333,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 43,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 481,
+        "completion_tokens": 53,
+        "total_tokens": 534,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 4.637232124980073,
+  "system": "text-to-sql-chatbot",
+  "id": "GT027",
+  "question": "Quantas internações obstétricas utilizaram UTI?"
+}

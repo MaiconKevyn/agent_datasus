@@ -1,0 +1,92 @@
+{
+  "id": "GT211",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano_entrada",
+      "capitulo_cid",
+      "percentual_aihs",
+      "_base"
+    ],
+    "row_count": 105,
+    "rows": [
+      [
+        2019,
+        "I. Algumas doenças infecciosas e parasitárias",
+        6.637037309371834,
+        808752
+      ],
+      [
+        2019,
+        "II. Neoplasias [tumores]",
+        7.277186694248225,
+        886757
+      ],
+      [
+        2019,
+        "III. Doenças do sangue e dos órgãos hematopoéticos",
+        0.9091918492541547,
+        110789
+      ],
+      [
+        2019,
+        "IV. Doenças endócrinas, nutricionais e metabólicas",
+        2.0281340751259065,
+        247137
+      ],
+      [
+        2019,
+        "IX. Doenças do aparelho circulatório",
+        9.687859368523263,
+        1180508
+      ],
+      [
+        2019,
+        "V. Transtornos mentais e comportamentais",
+        1.9467910752810917,
+        237225
+      ],
+      [
+        2019,
+        "VI. Doenças do sistema nervoso",
+        1.673497634922736,
+        203923
+      ],
+      [
+        2019,
+        "VII. Doenças do olho e anexos",
+        1.107584405877278,
+        134964
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 105 pares ano–capítulo CID, com contagens de internações e percentuais anuais, para 2019–2023. Os valores exibidos correspondem aos resultados da execução; por exemplo, em 2019 o capítulo XV tem 2.446.396 internações (20,08%) e o capítulo XXII, 22 (0,00% arredondado). A consulta agrupa pelo ano de DT_INTER e pelo capítulo e calcula a participação de cada grupo no total anual. Embora a ordenação e os nomes das colunas difiram da referência, isso não altera as entidades nem os valores pedidos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os percentuais, rótulos e contagens apresentados correspondem à execução e ao replay da consulta; as porcentagens estão arredondadas a duas casas. O cálculo usa o ano de DT_INTER, conforme o pedido, e agrupa o diagnóstico principal por capítulo CID. A consulta retornou 105 grupos; a tabela fornecida inclui todos eles."
+  }
+}

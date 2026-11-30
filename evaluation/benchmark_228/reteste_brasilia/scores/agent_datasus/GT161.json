@@ -1,0 +1,53 @@
+{
+  "id": "GT161",
+  "system": "agent_datasus",
+  "category": "hospital",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf",
+      "cadastrados",
+      "_base"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "MA",
+        353,
+        353
+      ],
+      [
+        "RS",
+        371,
+        371
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa os dois totais solicitados: 353 hospitais no MA e 371 no RS. Ambos correspondem aos resultados da execução, agrupados pela UF do município do estabelecimento. O SQL calcula esses totais; a coluna auxiliar não altera os resultados pedidos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os totais 353 para MA e 371 para RS correspondem às linhas retornadas pela consulta. O filtro usa o município do estabelecimento (hospital.MUNIC_MOV) e a junção com municipios para obter a UF, conforme o pedido. A resposta identifica a unidade como estabelecimentos hospitalares, compatível com a tabela consultada."
+  }
+}

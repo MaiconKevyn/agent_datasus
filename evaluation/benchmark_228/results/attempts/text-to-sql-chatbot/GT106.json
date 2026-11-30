@@ -1,0 +1,146 @@
+{
+  "state": "answered",
+  "answer": "O custo médio das internações varia de **R$ 0,00 a R$ 28.701,56** por especialidade. O maior valor foi o de leitos **não documentados** (R$ 28.701,56), seguido por **crônicos** (R$ 7.351,48); o menor foi **saúde mental de longa permanência** (R$ 0,00). Os valores são nominais: foram calculados pelo valor total da AIH e abrangem todo o período disponível, sem correção pela inflação.",
+  "sql": "SELECT i.ESPEC AS codigo_especialidade,\n       CASE i.ESPEC\n         WHEN 1 THEN 'Cirúrgico'\n         WHEN 2 THEN 'Obstétrico'\n         WHEN 3 THEN 'Clínico'\n         WHEN 4 THEN 'Crônicos'\n         WHEN 5 THEN 'Psiquiatria'\n         WHEN 6 THEN 'Pneumologia sanitária'\n         WHEN 7 THEN 'Pediátrico'\n         WHEN 8 THEN 'Reabilitação'\n         WHEN 9 THEN 'Leito dia / cirúrgico'\n         WHEN 10 THEN 'Leito dia / AIDS'\n         WHEN 11 THEN 'Leito dia / fibrose cística'\n         WHEN 12 THEN 'Leito dia / intercorrência pós-transplante'\n         WHEN 13 THEN 'Leito dia / geriatria'\n         WHEN 14 THEN 'Leito dia / saúde mental'\n         WHEN 17 THEN 'Não documentado'\n         WHEN 87 THEN 'Saúde mental (longa permanência)'\n         ELSE 'Outro / não classificado'\n       END AS especialidade_do_leito,\n       ROUND(AVG(i.VAL_TOT), 2) AS custo_medio_reais\nFROM internacao i\nGROUP BY i.ESPEC\nORDER BY custo_medio_reais DESC\nLIMIT 10000",
+  "rows": [
+    [
+      17,
+      "Não documentado",
+      28701.56
+    ],
+    [
+      4,
+      "Crônicos",
+      7351.48
+    ],
+    [
+      6,
+      "Pneumologia sanitária",
+      2948.31
+    ],
+    [
+      1,
+      "Cirúrgico",
+      2168.9
+    ],
+    [
+      5,
+      "Psiquiatria",
+      2047.73
+    ],
+    [
+      7,
+      "Pediátrico",
+      1876.69
+    ],
+    [
+      3,
+      "Clínico",
+      1499.25
+    ],
+    [
+      11,
+      "Leito dia / fibrose cística",
+      1282.12
+    ],
+    [
+      12,
+      "Leito dia / intercorrência pós-transplante",
+      1012.18
+    ],
+    [
+      14,
+      "Leito dia / saúde mental",
+      690.89
+    ],
+    [
+      8,
+      "Reabilitação",
+      629.4
+    ],
+    [
+      2,
+      "Obstétrico",
+      609.98
+    ],
+    [
+      9,
+      "Leito dia / cirúrgico",
+      556.18
+    ],
+    [
+      10,
+      "Leito dia / AIDS",
+      152.98
+    ],
+    [
+      13,
+      "Leito dia / geriatria",
+      63.74
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      0.0
+    ]
+  ],
+  "columns": [
+    "codigo_especialidade",
+    "especialidade_do_leito",
+    "custo_medio_reais"
+  ],
+  "sql_seconds": 0.30527104198699817,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 6.245291042025201,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12706,
+        "completion_tokens": 546,
+        "total_tokens": 13252,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 414,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 86,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 954,
+        "completion_tokens": 120,
+        "total_tokens": 1074,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 6.8807511670165695,
+  "system": "text-to-sql-chatbot",
+  "id": "GT106",
+  "question": "Qual é o custo médio das internações por especialidade do leito registrada na AIH?"
+}

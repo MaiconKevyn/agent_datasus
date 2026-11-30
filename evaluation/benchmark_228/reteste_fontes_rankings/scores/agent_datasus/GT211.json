@@ -1,0 +1,92 @@
+{
+  "id": "GT211",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano_entrada",
+      "capitulo_cid",
+      "percentual_aihs",
+      "_base"
+    ],
+    "row_count": 105,
+    "rows": [
+      [
+        2019,
+        "I. Algumas doenças infecciosas e parasitárias",
+        6.637037309371834,
+        808752
+      ],
+      [
+        2019,
+        "II. Neoplasias [tumores]",
+        7.277186694248225,
+        886757
+      ],
+      [
+        2019,
+        "III. Doenças do sangue e dos órgãos hematopoéticos",
+        0.9091918492541547,
+        110789
+      ],
+      [
+        2019,
+        "IV. Doenças endócrinas, nutricionais e metabólicas",
+        2.0281340751259065,
+        247137
+      ],
+      [
+        2019,
+        "IX. Doenças do aparelho circulatório",
+        9.687859368523263,
+        1180508
+      ],
+      [
+        2019,
+        "V. Transtornos mentais e comportamentais",
+        1.9467910752810917,
+        237225
+      ],
+      [
+        2019,
+        "VI. Doenças do sistema nervoso",
+        1.673497634922736,
+        203923
+      ],
+      [
+        2019,
+        "VII. Doenças do olho e anexos",
+        1.107584405877278,
+        134964
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 105 grupos para 2019–2023, com capítulo CID, contagem de internações/AIHs e percentual dentro de cada ano. Os valores exibidos correspondem aos resultados executados; por exemplo, em 2019, o capítulo XV tem 2.446.396 internações (20,08%) e, em 2021, o capítulo I tem 1.747.710 (15,11%). A consulta calcula a participação de cada capítulo no total anual, usando o ano de DT_INTER. Os nomes das colunas e a ordenação diferem da referência, mas os itens e valores solicitados estão presentes.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os anos, rótulos dos capítulos, percentuais arredondados e contagens apresentados correspondem à execução SQL e às evidências de replay. O filtro usa o ano de DT_INTER, como indicado pela pergunta. As 105 linhas estão representadas no texto; a soma de percentuais pode diferir ligeiramente de 100% por arredondamento."
+  }
+}

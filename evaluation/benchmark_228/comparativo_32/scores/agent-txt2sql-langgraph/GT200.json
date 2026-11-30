@@ -1,0 +1,74 @@
+{
+  "id": "GT200",
+  "system": "agent-txt2sql-langgraph",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "tipo_uti",
+      "total_internacoes"
+    ],
+    "row_count": 17,
+    "rows": [
+      [
+        "UTI adulto - tipo II",
+        9001779
+      ],
+      [
+        "UTI adulto - tipo III",
+        1764054
+      ],
+      [
+        "UTI neonatal - tipo II",
+        1430220
+      ],
+      [
+        "UTI infantil - tipo II",
+        821093
+      ],
+      [
+        "UTI adulto - tipo II COVID 19",
+        477515
+      ],
+      [
+        "UTI adulto - tipo I",
+        319858
+      ],
+      [
+        "UTI infantil - tipo III",
+        296712
+      ],
+      [
+        "UTI neonatal - tipo III",
+        246761
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta identifica corretamente as duas maiores categorias, mas informa 1.430.220 para UTI neonatal tipo II, enquanto o resultado esperado é 1.430.221. Também afirma que as demais categorias variam de 1.091.093 a 5.264; esse máximo não consta dos resultados, e há categorias com 821.093 e 5.264 internações entre elas. O SQL usa VAL_UTI > 0, que inclui “Não utilizou UTI” (95.153), ausente da distribuição pedida, em vez de filtrar MARCA_UTI <> 0. A resposta ainda não apresenta a distribuição completa.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": false,
+    "reason": "Os três maiores valores e seus rótulos correspondem ao resultado. Porém, entre as demais categorias, a maior contagem é 821.093, não 1.091.093; o intervalo informado está incorreto. O resultado da consulta conta internações com VAL_UTI > 0, mas a resposta não explicita esse recorte."
+  }
+}

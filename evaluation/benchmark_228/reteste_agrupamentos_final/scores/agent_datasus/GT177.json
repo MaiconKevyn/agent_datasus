@@ -1,0 +1,56 @@
+{
+  "id": "GT177",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "valor_medio",
+      "_base",
+      "_validos_valor_medio"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "Feminino",
+        1336.0413861586378,
+        123759548,
+        123759548
+      ],
+      [
+        "Masculino",
+        1974.740830716998,
+        88064947,
+        88064947
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa os dois sexos e os custos médios corretos, arredondados para centavos: Feminino, R$ 1.336,04; Masculino, R$ 1.974,74. O SQL obtém as mesmas médias sem arredondá-las na consulta; os valores exibidos correspondem aos resultados arredondados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores médios por AIH correspondem às médias de VAL_TOT obtidas na execução e foram arredondados para duas casas decimais. Os rótulos Feminino e Masculino são sustentados pela junção com a dimensão sexo."
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "id": "GT122",
+  "system": "health-system-chatbot",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_procedimento",
+      "procedimento",
+      "registros",
+      "registros_acumulados",
+      "percentual_acumulado"
+    ],
+    "row_count": 112,
+    "rows": [
+      [
+        "0310010039",
+        "PARTO NORMAL",
+        17714531,
+        17714531,
+        8.2
+      ],
+      [
+        "0303140151",
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        11962505,
+        29677036,
+        13.73
+      ],
+      [
+        "0411010034",
+        "PARTO CESARIANO",
+        11426854,
+        41103890,
+        19.02
+      ],
+      [
+        "0303010061",
+        "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+        4765150,
+        45869040,
+        21.22
+      ],
+      [
+        "0303010037",
+        "TRATAMENTO DE OUTRAS DOENCAS BACTERIANAS",
+        4592711,
+        50461751,
+        23.34
+      ],
+      [
+        "0415010012",
+        "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+        4393964,
+        54855715,
+        25.38
+      ],
+      [
+        "0303170093",
+        "TRATAMENTO EM PSIQUIATRIA (POR DIA)",
+        4282808,
+        59138523,
+        27.36
+      ],
+      [
+        "0303140046",
+        "TRATAMENTO DAS DOENCAS CRONICAS DAS VIAS AEREAS INFERIORES",
+        4058453,
+        63196976,
+        29.24
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta informa corretamente os três maiores volumes exibidos: parto normal (17.714.531; 8,20%), tratamento de pneumonias ou influenza (11.962.505; acumulado de 13,73%) e parto cesariano (11.426.854; acumulado de 19,02%). Porém, não lista todos os procedimentos solicitados; a prévia está truncada, então a ressalva sobre não conseguir identificar o corte é sustentada pelos dados disponíveis. O SQL retorna 112 linhas e inclui o procedimento que ultrapassa 80%, pois filtra com o acumulado anterior menor que 80%; a referência seleciona apenas linhas cujo percentual acumulado é menor ou igual a 80%, com 111 linhas.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As contagens dos três procedimentos citados e os percentuais acumulados correspondem às linhas retornadas. A afirmação de que a prévia contém 112 procedimentos também é sustentada pelo resultado. O catálogo confirma que COUNT(*) em internacao_procedimento conta registros de procedimentos, incluindo repetições, não internações distintas. A resposta não afirma o procedimento que completa 80% nem o acumulado final."
+  }
+}

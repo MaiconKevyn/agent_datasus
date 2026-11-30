@@ -1,0 +1,91 @@
+{
+  "state": "answerable",
+  "answer": "O maior número de óbitos ocorreu em 2021 para ambos os estados: 17.704 no Maranhão (MA) e 56.408 no Rio Grande do Sul (RS).",
+  "sql": "WITH obitos_por_ano AS ( SELECT m.SG_UF AS UF_residencia, EXTRACT(YEAR FROM i.DT_INTER) AS ano_internacao, COUNT(*) AS numero_obitos FROM internacao AS i JOIN municipios AS m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D WHERE i.MORTE = TRUE AND m.SG_UF IN ('MA', 'RS') AND i.DT_INTER IS NOT NULL GROUP BY m.SG_UF, EXTRACT(YEAR FROM i.DT_INTER) ), ranqueados AS ( SELECT UF_residencia, ano_internacao, numero_obitos, RANK() OVER ( PARTITION BY UF_residencia ORDER BY numero_obitos DESC ) AS posicao FROM obitos_por_ano ) SELECT UF_residencia, ano_internacao, numero_obitos FROM ranqueados WHERE posicao = 1 ORDER BY UF_residencia, ano_internacao;",
+  "rows": [
+    {
+      "UF_residencia": "MA",
+      "ano_internacao": 2021,
+      "numero_obitos": 17704
+    },
+    {
+      "UF_residencia": "RS",
+      "ano_internacao": 2021,
+      "numero_obitos": 56408
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.2568089962005615,
+  "executed": true,
+  "kind": "answered",
+  "latency": 8.84180787508376,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8692,
+        "completion_tokens": 348,
+        "total_tokens": 9040,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 47,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 9199,
+        "completion_tokens": 526,
+        "total_tokens": 9725,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 554,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 173,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 401,
+        "completion_tokens": 41,
+        "total_tokens": 442,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 9.842839000048116,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT093",
+  "question": "Em qual ano de internação ocorreu o maior número de óbitos de pacientes residentes no Maranhão (MA) e no Rio Grande do Sul (RS)? Retorne todos os anos empatados, se houver."
+}

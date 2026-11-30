@@ -1,0 +1,61 @@
+{
+  "id": "GT162",
+  "original": {
+    "id": "GT162",
+    "difficulty": "easy",
+    "question": "Quantos municipios possuem latitude e longitude cadastradas?",
+    "query": "SELECT COUNT(*) AS municipios_com_coordenadas FROM municipios WHERE \"latitude\" IS NOT NULL AND \"longitude\" IS NOT NULL;",
+    "tables": [
+      "municipios"
+    ],
+    "notes": "Tema: territorio. Metrica: count. Denominador/escopo: municipios com coordenadas. Conta municipios com latitude e longitude preenchidas.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": true,
+    "columns": [
+      "municipios_com_coordenadas"
+    ],
+    "rows": [
+      [
+        5570
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.00314475002232939
+  },
+  "candidate": {
+    "question": "Quantos municipios possuem latitude e longitude cadastradas?",
+    "sql": "SELECT COUNT(*) AS municipios_com_coordenadas FROM municipios WHERE \"latitude\" IS NOT NULL AND \"longitude\" IS NOT NULL",
+    "category": "filtro",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Quantos municípios possuem latitude e longitude cadastradas?",
+    "reason": "A consulta conta os municípios com ambas as coordenadas não nulas, conforme a intenção original e as colunas disponíveis no catálogo. A execução retorna 5.570, sem necessidade de alteração."
+  },
+  "status": "Corrected",
+  "question": "Quantos municípios possuem latitude e longitude cadastradas?",
+  "sql": "SELECT COUNT(*) AS municipios_com_coordenadas FROM municipios WHERE \"latitude\" IS NOT NULL AND \"longitude\" IS NOT NULL",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "municipios_com_coordenadas"
+    ],
+    "rows": [
+      [
+        5570
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.0004761249874718487
+  },
+  "difficulty": "easy",
+  "category": "filtro",
+  "confirmation": {
+    "ok": true,
+    "reason": "A consulta conta as linhas da dimensão `municipios` em que latitude e longitude estão ambas preenchidas, correspondendo diretamente à pergunta sobre municípios com as duas coordenadas cadastradas. A unidade de análise é o município na dimensão, e não há joins ou filtros adicionais que alterem o escopo."
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "state": "answerable",
+  "answer": "O total de internações por ano de entrada foi:\n\n| Ano | Internações |\n|---|---:|\n| 2008 | 10.847.124 |\n| 2009 | 11.114.932 |\n| 2010 | 11.348.269 |\n| 2011 | 11.267.107 |\n| 2012 | 11.103.230 |\n| 2013 | 11.179.448 |\n| 2014 | 11.353.704 |\n| 2015 | 11.325.421 |\n| 2016 | 11.256.224 |\n| 2017 | 11.522.847 |\n| 2018 | 11.857.648 |\n| 2019 | 12.185.437 |\n| 2020 | 10.531.843 |\n| 2021 | 11.566.528 |\n| 2022 | 12.363.890 |\n| 2023 | 13.231.522 |\n| 2024 | 14.035.832 |\n| 2025 | 13.733.489 |",
+  "sql": "SELECT EXTRACT(YEAR FROM DT_INTER) AS ano_entrada, COUNT(*) AS total_internacoes FROM internacao WHERE DT_INTER IS NOT NULL GROUP BY ano_entrada ORDER BY ano_entrada;",
+  "rows": [
+    {
+      "ano_entrada": 2008,
+      "total_internacoes": 10847124
+    },
+    {
+      "ano_entrada": 2009,
+      "total_internacoes": 11114932
+    },
+    {
+      "ano_entrada": 2010,
+      "total_internacoes": 11348269
+    },
+    {
+      "ano_entrada": 2011,
+      "total_internacoes": 11267107
+    },
+    {
+      "ano_entrada": 2012,
+      "total_internacoes": 11103230
+    },
+    {
+      "ano_entrada": 2013,
+      "total_internacoes": 11179448
+    },
+    {
+      "ano_entrada": 2014,
+      "total_internacoes": 11353704
+    },
+    {
+      "ano_entrada": 2015,
+      "total_internacoes": 11325421
+    },
+    {
+      "ano_entrada": 2016,
+      "total_internacoes": 11256224
+    },
+    {
+      "ano_entrada": 2017,
+      "total_internacoes": 11522847
+    },
+    {
+      "ano_entrada": 2018,
+      "total_internacoes": 11857648
+    },
+    {
+      "ano_entrada": 2019,
+      "total_internacoes": 12185437
+    },
+    {
+      "ano_entrada": 2020,
+      "total_internacoes": 10531843
+    },
+    {
+      "ano_entrada": 2021,
+      "total_internacoes": 11566528
+    },
+    {
+      "ano_entrada": 2022,
+      "total_internacoes": 12363890
+    },
+    {
+      "ano_entrada": 2023,
+      "total_internacoes": 13231522
+    },
+    {
+      "ano_entrada": 2024,
+      "total_internacoes": 14035832
+    },
+    {
+      "ano_entrada": 2025,
+      "total_internacoes": 13733489
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.2522566318511963,
+  "executed": true,
+  "kind": "answered",
+  "latency": 7.054661999980453,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8667,
+        "completion_tokens": 118,
+        "total_tokens": 8785,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 22,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8858,
+        "completion_tokens": 279,
+        "total_tokens": 9137,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 213,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 142,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 518,
+        "completion_tokens": 242,
+        "total_tokens": 760,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 8.03579512500437,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT066",
+  "question": "Qual o total de internações por ano de entrada (data de internação)?"
+}

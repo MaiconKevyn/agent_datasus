@@ -1,0 +1,51 @@
+{
+  "id": "GT099",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "valor_total",
+      "_base",
+      "_validos_valor_total"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        174226967528.23,
+        14795490,
+        14795490
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 174226967528.23,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa o total de R$ 174.226.967.528,23 para as AIHs com utilização de UTI, conforme o resultado da consulta. O SQL calcula a soma de VAL_TOT para internações com MARCA_UTI > 0; as colunas auxiliares não alteram o valor solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O valor de R$ 174.226.967.528,23 corresponde à soma de VAL_TOT das 14.795.490 AIHs com MARCA_UTI > 0, conforme a execução. VAL_TOT representa o valor total da AIH, portanto contempla o valor total da internação."
+  }
+}

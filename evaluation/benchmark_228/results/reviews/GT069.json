@@ -1,0 +1,44 @@
+{
+  "id": "GT069",
+  "original": {
+    "id": "GT069",
+    "difficulty": "medium",
+    "question": "Quais são os 10 principais CIDs de entrada nas internações?",
+    "query": "SELECT c.\"DESCRICAO\", COUNT(*) AS total_internacoes FROM internacoes i JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" GROUP BY c.\"DESCRICAO\" ORDER BY total_internacoes DESC LIMIT 10;",
+    "tables": [
+      "internacoes",
+      "cid"
+    ],
+    "notes": "cid10 renamed to cid. JOIN on DIAG_PRINC. LIMIT 10 (explicit top-10 in question). Description only (no CID code requested). Top: Parto espontaneo cefalico ~982k",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT c.\"DESCRICAO\", COUNT(*) AS total_internacoes FROM internacoes i JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" GROUP...\n                                                                 ^",
+    "seconds": 0.0005720420158468187,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais são os 10 diagnósticos principais mais frequentes?",
+    "sql": "SELECT c.DESCRICAO AS diagnostico, COUNT(*) AS internacoes\nFROM internacao i\nLEFT JOIN cid c ON i.DIAG_PRINC = c.CID\nGROUP BY 1\nORDER BY internacoes DESC\nLIMIT 10",
+    "category": "join_dimensao",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais são os 10 CIDs de diagnóstico principal mais frequentes nas internações?",
+    "sql": "SELECT i.DIAG_PRINC AS cid, c.DESCRICAO AS diagnostico, COUNT(*) AS total_internacoes\nFROM internacao i\nLEFT JOIN cid c ON i.DIAG_PRINC = c.CID\nGROUP BY i.DIAG_PRINC, c.DESCRICAO\nORDER BY total_internacoes DESC\nLIMIT 10;",
+    "reason": "A candidata preserva a intenção geral, mas troca a solicitação de CIDs por diagnósticos e agrupa apenas pela descrição, podendo combinar códigos distintos. A consulta corrigida retorna o código e sua descrição e usa LEFT JOIN para não excluir diagnósticos principais ausentes da dimensão cid. A contagem corresponde a internações, pois cada linha da tabela internacao representa uma AIH."
+  },
+  "status": "Unverifiable",
+  "question": "Quais são os 10 CIDs de diagnóstico principal mais frequentes nas internações?",
+  "sql": "SELECT i.DIAG_PRINC AS cid, c.DESCRICAO AS diagnostico, COUNT(*) AS total_internacoes\nFROM internacao i\nLEFT JOIN cid c ON i.DIAG_PRINC = c.CID\nGROUP BY i.DIAG_PRINC, c.DESCRICAO\nORDER BY total_internacoes DESC\nLIMIT 10;",
+  "expected": {
+    "ok": false,
+    "error": "Out of Memory Error: failed to pin block of size 256.0 KiB (2.7 GiB/2.7 GiB used)\n\nPossible solutions:\n* Reducing the number of threads (SET threads=X)\n* Disabling insertion-order preservation (SET preserve_insertion_order=false)\n* Increasing the memory limit (SET memory_limit='...GB')\n\nSee also https://duckdb.org/docs/stable/guides/performance/how_to_tune_workloads",
+    "seconds": 3.483075541036669
+  },
+  "difficulty": "medium",
+  "category": "join_dimensao"
+}

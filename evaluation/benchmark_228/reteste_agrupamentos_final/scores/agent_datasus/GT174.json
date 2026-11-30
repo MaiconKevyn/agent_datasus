@@ -1,0 +1,83 @@
+{
+  "id": "GT174",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "capitulo_cid",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "XV. Gravidez, parto e puerpério",
+        41827920,
+        41827920
+      ],
+      [
+        "X. Doenças do aparelho respiratório",
+        22409110,
+        22409110
+      ],
+      [
+        "XIX. Lesões, envenenamento e outras consequências de causas externas",
+        20987126,
+        20987126
+      ],
+      [
+        "IX. Doenças do aparelho circulatório",
+        20838983,
+        20838983
+      ],
+      [
+        "XI. Doenças do aparelho digestivo",
+        20304448,
+        20304448
+      ],
+      [
+        "I. Algumas doenças infecciosas e parasitárias",
+        16650558,
+        16650558
+      ],
+      [
+        "XIV. Doenças do aparelho geniturinário",
+        14817348,
+        14817348
+      ],
+      [
+        "II. Neoplasias [tumores]",
+        14187094,
+        14187094
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": false,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "redacao",
+  "reason": "A resposta apresenta corretamente os cinco primeiros capítulos e seus totais, mas não informa os outros cinco capítulos solicitados; dizer que estão nos detalhes da consulta não substitui listá-los. O SQL também não reproduz integralmente a referência: omite a junção com cid_manuais e o fallback do nome do capítulo. Na execução, isso resulta em totais menores para XIV (14.817.348, em vez de 14.818.424) e II (14.187.094, em vez de 14.187.103).",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os cinco capítulos e suas contagens citados correspondem às linhas executadas. Porém, a resposta não apresenta os dez solicitados e diz apenas que os demais estão nos detalhes da consulta, sem os especificar. Isso é falta de cobertura, não uma afirmação factual inventada ou contradita."
+  }
+}

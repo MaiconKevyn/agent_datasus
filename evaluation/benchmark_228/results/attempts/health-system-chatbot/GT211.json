@@ -1,0 +1,696 @@
+{
+  "state": "answered",
+  "answer": "Os percentuais representam a participação de cada capítulo CID no total de internações iniciadas em cada ano, classificados pelo diagnóstico principal. Entre os capítulos exibidos, **Gravidez, parto e puerpério** liderou todos os anos: 20,08% em 2019, 22,07% em 2020 e 19,99% em 2021. Já **Algumas doenças infecciosas e parasitárias** passou de 6,64% em 2019 para 10,97% em 2020 e 15,11% em 2021. A prévia não inclui as linhas restantes de 2021 nem os dados de 2022 e 2023, então não é possível resumir esses anos com o resultado apresentado.",
+  "sql": "WITH contagens AS (\n    SELECT\n        year(i.DT_INTER) AS ano,\n        COALESCE(c.DS_CAPITULO, cm.DS_CAPITULO, 'Não classificado') AS capitulo,\n        COUNT(*) AS internacoes\n    FROM internacao i\n    LEFT JOIN cid c ON i.DIAG_PRINC = c.CID\n    LEFT JOIN cid_manuais cm ON i.DIAG_PRINC = cm.CID\n    WHERE year(i.DT_INTER) BETWEEN 2019 AND 2023\n    GROUP BY 1, 2\n)\nSELECT\n    ano,\n    capitulo,\n    internacoes,\n    ROUND(100.0 * internacoes / SUM(internacoes) OVER (PARTITION BY ano), 2) AS percentual\nFROM contagens\nORDER BY ano, percentual DESC",
+  "rows": [
+    {
+      "ano": 2019,
+      "capitulo": "XV. Gravidez, parto e puerpério",
+      "internacoes": 2446396,
+      "percentual": 20.08
+    },
+    {
+      "ano": 2019,
+      "capitulo": "XIX. Lesões, envenenamento e outras consequências de causas externas",
+      "internacoes": 1238969,
+      "percentual": 10.17
+    },
+    {
+      "ano": 2019,
+      "capitulo": "XI. Doenças do aparelho digestivo",
+      "internacoes": 1213057,
+      "percentual": 9.95
+    },
+    {
+      "ano": 2019,
+      "capitulo": "X. Doenças do aparelho respiratório",
+      "internacoes": 1190791,
+      "percentual": 9.77
+    },
+    {
+      "ano": 2019,
+      "capitulo": "IX. Doenças do aparelho circulatório",
+      "internacoes": 1180508,
+      "percentual": 9.69
+    },
+    {
+      "ano": 2019,
+      "capitulo": "II. Neoplasias [tumores]",
+      "internacoes": 886757,
+      "percentual": 7.28
+    },
+    {
+      "ano": 2019,
+      "capitulo": "XIV. Doenças do aparelho geniturinário",
+      "internacoes": 874684,
+      "percentual": 7.18
+    },
+    {
+      "ano": 2019,
+      "capitulo": "I. Algumas doenças infecciosas e parasitárias",
+      "internacoes": 808752,
+      "percentual": 6.64
+    },
+    {
+      "ano": 2019,
+      "capitulo": "XVI. Algumas afecções originadas no período perinatal",
+      "internacoes": 306230,
+      "percentual": 2.51
+    },
+    {
+      "ano": 2019,
+      "capitulo": "XII. Doenças da pele e do tecido subcutâneo",
+      "internacoes": 283950,
+      "percentual": 2.33
+    },
+    {
+      "ano": 2019,
+      "capitulo": "XXI. Fatores que influenciam o estado de saúde",
+      "internacoes": 271301,
+      "percentual": 2.23
+    },
+    {
+      "ano": 2019,
+      "capitulo": "IV. Doenças endócrinas, nutricionais e metabólicas",
+      "internacoes": 247137,
+      "percentual": 2.03
+    },
+    {
+      "ano": 2019,
+      "capitulo": "V. Transtornos mentais e comportamentais",
+      "internacoes": 237225,
+      "percentual": 1.95
+    },
+    {
+      "ano": 2019,
+      "capitulo": "XIII. Doenças do sistema osteomuscular e do tecido conjuntivo",
+      "internacoes": 219803,
+      "percentual": 1.8
+    },
+    {
+      "ano": 2019,
+      "capitulo": "XVIII. Sintomas, sinais e achados anormais",
+      "internacoes": 217043,
+      "percentual": 1.78
+    },
+    {
+      "ano": 2019,
+      "capitulo": "VI. Doenças do sistema nervoso",
+      "internacoes": 203923,
+      "percentual": 1.67
+    },
+    {
+      "ano": 2019,
+      "capitulo": "VII. Doenças do olho e anexos",
+      "internacoes": 134964,
+      "percentual": 1.11
+    },
+    {
+      "ano": 2019,
+      "capitulo": "III. Doenças do sangue e dos órgãos hematopoéticos",
+      "internacoes": 110789,
+      "percentual": 0.91
+    },
+    {
+      "ano": 2019,
+      "capitulo": "XVII. Malformações congênitas, deformidades e anomalias cromossômicas",
+      "internacoes": 91268,
+      "percentual": 0.75
+    },
+    {
+      "ano": 2019,
+      "capitulo": "VIII. Doenças do ouvido e da apófise mastóide",
+      "internacoes": 21868,
+      "percentual": 0.18
+    },
+    {
+      "ano": 2019,
+      "capitulo": "XXII. Códigos para propósitos especiais",
+      "internacoes": 22,
+      "percentual": 0.0
+    },
+    {
+      "ano": 2020,
+      "capitulo": "XV. Gravidez, parto e puerpério",
+      "internacoes": 2324800,
+      "percentual": 22.07
+    },
+    {
+      "ano": 2020,
+      "capitulo": "XIX. Lesões, envenenamento e outras consequências de causas externas",
+      "internacoes": 1189764,
+      "percentual": 11.3
+    },
+    {
+      "ano": 2020,
+      "capitulo": "I. Algumas doenças infecciosas e parasitárias",
+      "internacoes": 1155078,
+      "percentual": 10.97
+    },
+    {
+      "ano": 2020,
+      "capitulo": "IX. Doenças do aparelho circulatório",
+      "internacoes": 986437,
+      "percentual": 9.37
+    },
+    {
+      "ano": 2020,
+      "capitulo": "XI. Doenças do aparelho digestivo",
+      "internacoes": 880913,
+      "percentual": 8.36
+    },
+    {
+      "ano": 2020,
+      "capitulo": "II. Neoplasias [tumores]",
+      "internacoes": 751515,
+      "percentual": 7.14
+    },
+    {
+      "ano": 2020,
+      "capitulo": "X. Doenças do aparelho respiratório",
+      "internacoes": 745729,
+      "percentual": 7.08
+    },
+    {
+      "ano": 2020,
+      "capitulo": "XIV. Doenças do aparelho geniturinário",
+      "internacoes": 647371,
+      "percentual": 6.15
+    },
+    {
+      "ano": 2020,
+      "capitulo": "XVI. Algumas afecções originadas no período perinatal",
+      "internacoes": 310647,
+      "percentual": 2.95
+    },
+    {
+      "ano": 2020,
+      "capitulo": "XII. Doenças da pele e do tecido subcutâneo",
+      "internacoes": 206445,
+      "percentual": 1.96
+    },
+    {
+      "ano": 2020,
+      "capitulo": "IV. Doenças endócrinas, nutricionais e metabólicas",
+      "internacoes": 198738,
+      "percentual": 1.89
+    },
+    {
+      "ano": 2020,
+      "capitulo": "XXI. Fatores que influenciam o estado de saúde",
+      "internacoes": 197155,
+      "percentual": 1.87
+    },
+    {
+      "ano": 2020,
+      "capitulo": "V. Transtornos mentais e comportamentais",
+      "internacoes": 196383,
+      "percentual": 1.86
+    },
+    {
+      "ano": 2020,
+      "capitulo": "XVIII. Sintomas, sinais e achados anormais",
+      "internacoes": 185931,
+      "percentual": 1.77
+    },
+    {
+      "ano": 2020,
+      "capitulo": "VI. Doenças do sistema nervoso",
+      "internacoes": 163772,
+      "percentual": 1.56
+    },
+    {
+      "ano": 2020,
+      "capitulo": "XIII. Doenças do sistema osteomuscular e do tecido conjuntivo",
+      "internacoes": 143201,
+      "percentual": 1.36
+    },
+    {
+      "ano": 2020,
+      "capitulo": "III. Doenças do sangue e dos órgãos hematopoéticos",
+      "internacoes": 91140,
+      "percentual": 0.87
+    },
+    {
+      "ano": 2020,
+      "capitulo": "VII. Doenças do olho e anexos",
+      "internacoes": 82224,
+      "percentual": 0.78
+    },
+    {
+      "ano": 2020,
+      "capitulo": "XVII. Malformações congênitas, deformidades e anomalias cromossômicas",
+      "internacoes": 61523,
+      "percentual": 0.58
+    },
+    {
+      "ano": 2020,
+      "capitulo": "VIII. Doenças do ouvido e da apófise mastóide",
+      "internacoes": 11302,
+      "percentual": 0.11
+    },
+    {
+      "ano": 2020,
+      "capitulo": "XXII. Códigos para propósitos especiais",
+      "internacoes": 1775,
+      "percentual": 0.02
+    },
+    {
+      "ano": 2021,
+      "capitulo": "XV. Gravidez, parto e puerpério",
+      "internacoes": 2311986,
+      "percentual": 19.99
+    },
+    {
+      "ano": 2021,
+      "capitulo": "I. Algumas doenças infecciosas e parasitárias",
+      "internacoes": 1747710,
+      "percentual": 15.11
+    },
+    {
+      "ano": 2021,
+      "capitulo": "XIX. Lesões, envenenamento e outras consequências de causas externas",
+      "internacoes": 1258653,
+      "percentual": 10.88
+    },
+    {
+      "ano": 2021,
+      "capitulo": "IX. Doenças do aparelho circulatório",
+      "internacoes": 1025656,
+      "percentual": 8.87
+    },
+    {
+      "ano": 2021,
+      "capitulo": "XI. Doenças do aparelho digestivo",
+      "internacoes": 933392,
+      "percentual": 8.07
+    },
+    {
+      "ano": 2021,
+      "capitulo": "II. Neoplasias [tumores]",
+      "internacoes": 809660,
+      "percentual": 7.0
+    },
+    {
+      "ano": 2021,
+      "capitulo": "X. Doenças do aparelho respiratório",
+      "internacoes": 803361,
+      "percentual": 6.95
+    },
+    {
+      "ano": 2021,
+      "capitulo": "XIV. Doenças do aparelho geniturinário",
+      "internacoes": 676833,
+      "percentual": 5.85
+    },
+    {
+      "ano": 2021,
+      "capitulo": "XVI. Algumas afecções originadas no período perinatal",
+      "internacoes": 327335,
+      "percentual": 2.83
+    },
+    {
+      "ano": 2021,
+      "capitulo": "XXI. Fatores que influenciam o estado de saúde",
+      "internacoes": 218384,
+      "percentual": 1.89
+    },
+    {
+      "ano": 2021,
+      "capitulo": "XII. Doenças da pele e do tecido subcutâneo",
+      "internacoes": 211931,
+      "percentual": 1.83
+    },
+    {
+      "ano": 2021,
+      "capitulo": "IV. Doenças endócrinas, nutricionais e metabólicas",
+      "internacoes": 206663,
+      "percentual": 1.79
+    },
+    {
+      "ano": 2021,
+      "capitulo": "V. Transtornos mentais e comportamentais",
+      "internacoes": 205000,
+      "percentual": 1.77
+    },
+    {
+      "ano": 2021,
+      "capitulo": "XVIII. Sintomas, sinais e achados anormais",
+      "internacoes": 203881,
+      "percentual": 1.76
+    },
+    {
+      "ano": 2021,
+      "capitulo": "VI. Doenças do sistema nervoso",
+      "internacoes": 181217,
+      "percentual": 1.57
+    },
+    {
+      "ano": 2021,
+      "capitulo": "XIII. Doenças do sistema osteomuscular e do tecido conjuntivo",
+      "internacoes": 155928,
+      "percentual": 1.35
+    },
+    {
+      "ano": 2021,
+      "capitulo": "VII. Doenças do olho e anexos",
+      "internacoes": 102863,
+      "percentual": 0.89
+    },
+    {
+      "ano": 2021,
+      "capitulo": "III. Doenças do sangue e dos órgãos hematopoéticos",
+      "internacoes": 99277,
+      "percentual": 0.86
+    },
+    {
+      "ano": 2021,
+      "capitulo": "XVII. Malformações congênitas, deformidades e anomalias cromossômicas",
+      "internacoes": 72233,
+      "percentual": 0.62
+    },
+    {
+      "ano": 2021,
+      "capitulo": "VIII. Doenças do ouvido e da apófise mastóide",
+      "internacoes": 12770,
+      "percentual": 0.11
+    },
+    {
+      "ano": 2021,
+      "capitulo": "XXII. Códigos para propósitos especiais",
+      "internacoes": 1795,
+      "percentual": 0.02
+    },
+    {
+      "ano": 2022,
+      "capitulo": "XV. Gravidez, parto e puerpério",
+      "internacoes": 2228231,
+      "percentual": 18.02
+    },
+    {
+      "ano": 2022,
+      "capitulo": "XIX. Lesões, envenenamento e outras consequências de causas externas",
+      "internacoes": 1351021,
+      "percentual": 10.93
+    },
+    {
+      "ano": 2022,
+      "capitulo": "XI. Doenças do aparelho digestivo",
+      "internacoes": 1275195,
+      "percentual": 10.31
+    },
+    {
+      "ano": 2022,
+      "capitulo": "X. Doenças do aparelho respiratório",
+      "internacoes": 1233129,
+      "percentual": 9.97
+    },
+    {
+      "ano": 2022,
+      "capitulo": "IX. Doenças do aparelho circulatório",
+      "internacoes": 1196868,
+      "percentual": 9.68
+    },
+    {
+      "ano": 2022,
+      "capitulo": "II. Neoplasias [tumores]",
+      "internacoes": 938041,
+      "percentual": 7.59
+    },
+    {
+      "ano": 2022,
+      "capitulo": "XIV. Doenças do aparelho geniturinário",
+      "internacoes": 876180,
+      "percentual": 7.09
+    },
+    {
+      "ano": 2022,
+      "capitulo": "I. Algumas doenças infecciosas e parasitárias",
+      "internacoes": 875030,
+      "percentual": 7.08
+    },
+    {
+      "ano": 2022,
+      "capitulo": "XVI. Algumas afecções originadas no período perinatal",
+      "internacoes": 330088,
+      "percentual": 2.67
+    },
+    {
+      "ano": 2022,
+      "capitulo": "XXI. Fatores que influenciam o estado de saúde",
+      "internacoes": 301626,
+      "percentual": 2.44
+    },
+    {
+      "ano": 2022,
+      "capitulo": "XII. Doenças da pele e do tecido subcutâneo",
+      "internacoes": 264678,
+      "percentual": 2.14
+    },
+    {
+      "ano": 2022,
+      "capitulo": "IV. Doenças endócrinas, nutricionais e metabólicas",
+      "internacoes": 235131,
+      "percentual": 1.9
+    },
+    {
+      "ano": 2022,
+      "capitulo": "XVIII. Sintomas, sinais e achados anormais",
+      "internacoes": 232943,
+      "percentual": 1.88
+    },
+    {
+      "ano": 2022,
+      "capitulo": "V. Transtornos mentais e comportamentais",
+      "internacoes": 227038,
+      "percentual": 1.84
+    },
+    {
+      "ano": 2022,
+      "capitulo": "VI. Doenças do sistema nervoso",
+      "internacoes": 218963,
+      "percentual": 1.77
+    },
+    {
+      "ano": 2022,
+      "capitulo": "XIII. Doenças do sistema osteomuscular e do tecido conjuntivo",
+      "internacoes": 215638,
+      "percentual": 1.74
+    },
+    {
+      "ano": 2022,
+      "capitulo": "VII. Doenças do olho e anexos",
+      "internacoes": 139772,
+      "percentual": 1.13
+    },
+    {
+      "ano": 2022,
+      "capitulo": "III. Doenças do sangue e dos órgãos hematopoéticos",
+      "internacoes": 117411,
+      "percentual": 0.95
+    },
+    {
+      "ano": 2022,
+      "capitulo": "XVII. Malformações congênitas, deformidades e anomalias cromossômicas",
+      "internacoes": 85424,
+      "percentual": 0.69
+    },
+    {
+      "ano": 2022,
+      "capitulo": "VIII. Doenças do ouvido e da apófise mastóide",
+      "internacoes": 20868,
+      "percentual": 0.17
+    },
+    {
+      "ano": 2022,
+      "capitulo": "XXII. Códigos para propósitos especiais",
+      "internacoes": 615,
+      "percentual": 0.0
+    },
+    {
+      "ano": 2023,
+      "capitulo": "XV. Gravidez, parto e puerpério",
+      "internacoes": 2215429,
+      "percentual": 16.74
+    },
+    {
+      "ano": 2023,
+      "capitulo": "XIX. Lesões, envenenamento e outras consequências de causas externas",
+      "internacoes": 1475990,
+      "percentual": 11.16
+    },
+    {
+      "ano": 2023,
+      "capitulo": "XI. Doenças do aparelho digestivo",
+      "internacoes": 1415423,
+      "percentual": 10.7
+    },
+    {
+      "ano": 2023,
+      "capitulo": "X. Doenças do aparelho respiratório",
+      "internacoes": 1311452,
+      "percentual": 9.91
+    },
+    {
+      "ano": 2023,
+      "capitulo": "IX. Doenças do aparelho circulatório",
+      "internacoes": 1278758,
+      "percentual": 9.66
+    },
+    {
+      "ano": 2023,
+      "capitulo": "II. Neoplasias [tumores]",
+      "internacoes": 1019671,
+      "percentual": 7.71
+    },
+    {
+      "ano": 2023,
+      "capitulo": "XIV. Doenças do aparelho geniturinário",
+      "internacoes": 1000915,
+      "percentual": 7.56
+    },
+    {
+      "ano": 2023,
+      "capitulo": "I. Algumas doenças infecciosas e parasitárias",
+      "internacoes": 782495,
+      "percentual": 5.91
+    },
+    {
+      "ano": 2023,
+      "capitulo": "XXI. Fatores que influenciam o estado de saúde",
+      "internacoes": 413225,
+      "percentual": 3.12
+    },
+    {
+      "ano": 2023,
+      "capitulo": "XVI. Algumas afecções originadas no período perinatal",
+      "internacoes": 349686,
+      "percentual": 2.64
+    },
+    {
+      "ano": 2023,
+      "capitulo": "XII. Doenças da pele e do tecido subcutâneo",
+      "internacoes": 314281,
+      "percentual": 2.38
+    },
+    {
+      "ano": 2023,
+      "capitulo": "XVIII. Sintomas, sinais e achados anormais",
+      "internacoes": 258220,
+      "percentual": 1.95
+    },
+    {
+      "ano": 2023,
+      "capitulo": "V. Transtornos mentais e comportamentais",
+      "internacoes": 252917,
+      "percentual": 1.91
+    },
+    {
+      "ano": 2023,
+      "capitulo": "XIII. Doenças do sistema osteomuscular e do tecido conjuntivo",
+      "internacoes": 252549,
+      "percentual": 1.91
+    },
+    {
+      "ano": 2023,
+      "capitulo": "IV. Doenças endócrinas, nutricionais e metabólicas",
+      "internacoes": 246505,
+      "percentual": 1.86
+    },
+    {
+      "ano": 2023,
+      "capitulo": "VI. Doenças do sistema nervoso",
+      "internacoes": 234486,
+      "percentual": 1.77
+    },
+    {
+      "ano": 2023,
+      "capitulo": "VII. Doenças do olho e anexos",
+      "internacoes": 161769,
+      "percentual": 1.22
+    },
+    {
+      "ano": 2023,
+      "capitulo": "III. Doenças do sangue e dos órgãos hematopoéticos",
+      "internacoes": 129242,
+      "percentual": 0.98
+    },
+    {
+      "ano": 2023,
+      "capitulo": "XVII. Malformações congênitas, deformidades e anomalias cromossômicas",
+      "internacoes": 92481,
+      "percentual": 0.7
+    },
+    {
+      "ano": 2023,
+      "capitulo": "VIII. Doenças do ouvido e da apófise mastóide",
+      "internacoes": 25544,
+      "percentual": 0.19
+    },
+    {
+      "ano": 2023,
+      "capitulo": "XXII. Códigos para propósitos especiais",
+      "internacoes": 484,
+      "percentual": 0.0
+    }
+  ],
+  "columns": [
+    "ano",
+    "capitulo",
+    "internacoes",
+    "percentual"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.7825748340110295,
+  "executed": true,
+  "kind": "answered",
+  "latency": 8.709875833010301,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12482,
+        "completion_tokens": 612,
+        "total_tokens": 13094,
+        "prompt_tokens_details": {
+          "cached_tokens": 12479,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 251,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 1885,
+        "completion_tokens": 164,
+        "total_tokens": 2049,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1882,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 9.41601433296455,
+  "system": "health-system-chatbot",
+  "id": "GT211",
+  "question": "Qual percentual das internações ocorridas em cada ano de 2019 a 2023 corresponde a cada capítulo CID, considerando o ano da data de internação?"
+}

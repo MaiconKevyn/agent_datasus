@@ -1,0 +1,115 @@
+{
+  "id": "GT205",
+  "system": "agent-txt2sql-langgraph",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio",
+      "uf",
+      "total_internacoes",
+      "internacoes_com_uti",
+      "taxa_uso_uti",
+      "taxa_uso_uti_estadual"
+    ],
+    "row_count": 114,
+    "rows": [
+      [
+        "Bagé",
+        "RS",
+        136302,
+        17965,
+        0.13180290824786137,
+        0.07855780481979682
+      ],
+      [
+        "Cidreira",
+        "RS",
+        16470,
+        2065,
+        0.12537947783849424,
+        0.07855780481979682
+      ],
+      [
+        "Imbé",
+        "RS",
+        27105,
+        3291,
+        0.12141671278361926,
+        0.07855780481979682
+      ],
+      [
+        "Rosário do Sul",
+        "RS",
+        53202,
+        6386,
+        0.12003308146310289,
+        0.07855780481979682
+      ],
+      [
+        "Tramandaí",
+        "RS",
+        60367,
+        7202,
+        0.11930359302267796,
+        0.07855780481979682
+      ],
+      [
+        "São Borja",
+        "RS",
+        93820,
+        11168,
+        0.11903645278192283,
+        0.07855780481979682
+      ],
+      [
+        "Barra do Ribeiro",
+        "RS",
+        11800,
+        1401,
+        0.11872881355932204,
+        0.07855780481979682
+      ],
+      [
+        "Balneário Pinhal",
+        "RS",
+        12450,
+        1440,
+        0.11566265060240964,
+        0.07855780481979682
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta informa corretamente a média estadual (7,86%), o total de 114 municípios e destaca cinco dos municípios com maiores taxas; porém, não apresenta os demais municípios solicitados. Os percentuais citados são compatíveis com a execução, arredondados. O SQL usa VAL_UTI > 0 para identificar uso de UTI, enquanto a referência usa MARCA_UTI <> 0; essa diferença altera as contagens, por exemplo, Bagé tem 17.965 internações com UTI na execução contra 17.964 na referência. Portanto, não calcula exatamente a métrica definida pela referência, e a diferença não é apenas de representação.",
+  "projection_match": [
+    "municipio",
+    "taxa_uti"
+  ],
+  "representation_only": false,
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dados da execução sustentam a taxa estadual de 7,86%, os 114 municípios que atendem ao filtro e as cinco maiores taxas informadas. As porcentagens dos municípios correspondem às taxas retornadas, arredondadas a duas casas. A consulta usa o município de residência e VAL_UTI > 0 como indicador; a resposta não afirma que esse indicador equivale ao campo MARCA_UTI."
+  }
+}

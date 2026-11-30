@@ -1,0 +1,47 @@
+{
+  "id": "NI19",
+  "system": "agent-txt2sql-langgraph",
+  "category": "Diagnóstico",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "total_aih"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1633079
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1633079,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 1.633.079 AIHs, exatamente o resultado obtido pela consulta, para encerramentos em 2013 com DIAG_SECUN preenchido, diferente de DIAG_PRINC e excluindo vazios e 0000.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O total de 1.633.079 corresponde ao resultado da execução SQL. O filtro seleciona AIHs com alta em 2013, exclui valores vazios e '0000' e exige que DIAG_SECUN seja diferente de DIAG_PRINC. A afirmação de que o diagnóstico secundário estava preenchido e diferia do principal é fiel a esses critérios."
+  }
+}

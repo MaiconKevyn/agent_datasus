@@ -1,0 +1,67 @@
+{
+  "state": "answered",
+  "answer": "Foram registradas 1.149.239 internações do SUS com hipertensão essencial (CID-10 I10) como diagnóstico principal, considerando todo o período disponível na base (2008–2025).",
+  "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao\nWHERE DIAG_PRINC = 'I10'",
+  "rows": [
+    [
+      1149239
+    ]
+  ],
+  "columns": [
+    "internacoes"
+  ],
+  "sql_seconds": 0.16802262503188103,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.535382499918342,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12644,
+        "completion_tokens": 233,
+        "total_tokens": 12877,
+        "prompt_tokens_details": {
+          "cached_tokens": 12641,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 58,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 444,
+        "completion_tokens": 46,
+        "total_tokens": 490,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 5.076082375016995,
+  "system": "text-to-sql-chatbot",
+  "id": "GT142",
+  "question": "Quantas internações do SUS tiveram hipertensão essencial (CID-10 I10) como diagnóstico principal?"
+}

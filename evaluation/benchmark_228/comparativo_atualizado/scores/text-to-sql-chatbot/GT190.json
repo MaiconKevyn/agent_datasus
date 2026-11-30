@@ -1,0 +1,83 @@
+{
+  "id": "GT190",
+  "system": "text-to-sql-chatbot",
+  "category": "socioeconomico",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio",
+      "uf",
+      "taxa_mortalidade_infantil"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "Rio da Conceição",
+        "TO",
+        96.77
+      ],
+      [
+        "Mirim Doce",
+        "SC",
+        95.24
+      ],
+      [
+        "Cruzália",
+        "SP",
+        90.91
+      ],
+      [
+        "Capão Alto",
+        "SC",
+        90.91
+      ],
+      [
+        "Porto Vera Cruz",
+        "RS",
+        90.91
+      ],
+      [
+        "Coronel Pilar",
+        "RS",
+        90.91
+      ],
+      [
+        "Presidente Kubitschek",
+        "MG",
+        83.33
+      ],
+      [
+        "Tio Hugo",
+        "RS",
+        83.33
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta identifica corretamente os seis primeiros municípios e suas taxas: Rio da Conceição (96,77), Mirim Doce (95,24), Cruzália, Capão Alto, Porto Vera Cruz e Coronel Pilar (90,91). Também informa corretamente que os demais do top 10 têm taxas entre 81,97 e 83,33, mas não nomeia os quatro restantes: Presidente Kubitschek (83,33), Tio Hugo (83,33), Maurilândia do Tocantins (83,33) e Cachoeira Grande (81,97). O SQL executado retornou os dez municípios e valores esperados; a diferença no nome da coluna é apenas de alias.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os municípios, UFs e valores mencionados correspondem às linhas retornadas pela consulta. A afirmação sobre os demais municípios do top 10 também é compatível com os resultados: as quatro taxas restantes são 83,33, 83,33, 83,33 e 81,97. A nota de que as taxas são o indicador municipal informado na fonte e se limitam aos municípios disponíveis é compatível com os dados e com o catálogo."
+  }
+}

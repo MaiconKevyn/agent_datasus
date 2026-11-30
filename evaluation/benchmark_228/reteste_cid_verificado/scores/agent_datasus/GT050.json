@@ -1,0 +1,51 @@
+{
+  "id": "GT050",
+  "system": "agent_datasus",
+  "category": "taxa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1.7460138517769461,
+        42054821,
+        42054821
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1.75,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 1,75%, que corresponde ao resultado executado de 1,746% arredondado a duas casas decimais. A consulta inclui idades de 30 a 45 anos, inclusive; os 42.054.821 registros têm desfecho informado, então o denominador usado coincide com o total de internações desse grupo.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O cálculo SQL retorna 1,74601385%, que arredondado a duas casas é 1,75%. Como count(i.MORTE) é igual ao total de AIHs no grupo, o denominador inclui todas as 42.054.821 internações de pacientes de 30 a 45 anos, inclusive; a formulação por 100 AIHs é compatível com o cálculo."
+  }
+}

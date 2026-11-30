@@ -1,0 +1,74 @@
+{
+  "id": "GT068",
+  "system": "agent-txt2sql-langgraph",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "procedimento",
+      "total_internacoes"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "PARTO NORMAL",
+        17714531
+      ],
+      [
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        11962505
+      ],
+      [
+        "PARTO CESARIANO",
+        11426853
+      ],
+      [
+        "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+        4765150
+      ],
+      [
+        "TRATAMENTO DE OUTRAS DOENCAS BACTERIANAS",
+        4592711
+      ],
+      [
+        "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+        4393964
+      ],
+      [
+        "TRATAMENTO DAS DOENCAS CRONICAS DAS VIAS AEREAS INFERIORES",
+        4058453
+      ],
+      [
+        "TRATAMENTO DE INSUFICIENCIA CARDIACA",
+        4041532
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta apresenta os 10 procedimentos e respectivos totais, correspondentes aos resultados exibidos. Porém, o SQL usa JOIN interno com procedimentos e exclui procedimentos sem correspondência nessa tabela; a referência usa LEFT JOIN e inclui o nome manual ou o código como alternativa. A coincidência dos resultados exibidos não comprova que o SQL calcule o escopo completo solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez procedimentos e suas contagens correspondem às linhas retornadas pela execução. Os nomes foram traduzidos ou apresentados em português, sem alterar de forma substantiva os rótulos."
+  }
+}

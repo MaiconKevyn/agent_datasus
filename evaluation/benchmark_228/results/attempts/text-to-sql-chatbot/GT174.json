@@ -1,0 +1,105 @@
+{
+  "state": "answered",
+  "answer": "Os dez capítulos CID-10 com mais internações são liderados por **Gravidez, parto e puerpério**, com **41.827.920**. Em seguida vêm **Doenças do aparelho respiratório** (22.409.110), **Lesões, envenenamento e outras consequências de causas externas** (20.987.126) e **Doenças do aparelho circulatório** (20.838.983); os demais destaques são digestivos (20.304.448), infecciosos e parasitários (16.650.558), geniturinários (14.817.348), neoplasias (14.187.094), afecções perinatais (4.904.104) e fatores que influenciam o estado de saúde (4.872.336).\n\nForam excluídos do agrupamento os diagnósticos principais sem capítulo correspondente na dimensão CID.",
+  "sql": "SELECT c.DS_CAPITULO AS capitulo_cid10,\n       COUNT(*) AS internacoes\nFROM internacao i\nLEFT JOIN cid c ON i.DIAG_PRINC = c.CID\nWHERE c.DS_CAPITULO IS NOT NULL\nGROUP BY c.DS_CAPITULO\nORDER BY internacoes DESC\nLIMIT 10",
+  "rows": [
+    [
+      "XV. Gravidez, parto e puerpério",
+      41827920
+    ],
+    [
+      "X. Doenças do aparelho respiratório",
+      22409110
+    ],
+    [
+      "XIX. Lesões, envenenamento e outras consequências de causas externas",
+      20987126
+    ],
+    [
+      "IX. Doenças do aparelho circulatório",
+      20838983
+    ],
+    [
+      "XI. Doenças do aparelho digestivo",
+      20304448
+    ],
+    [
+      "I. Algumas doenças infecciosas e parasitárias",
+      16650558
+    ],
+    [
+      "XIV. Doenças do aparelho geniturinário",
+      14817348
+    ],
+    [
+      "II. Neoplasias [tumores]",
+      14187094
+    ],
+    [
+      "XVI. Algumas afecções originadas no período perinatal",
+      4904104
+    ],
+    [
+      "XXI. Fatores que influenciam o estado de saúde",
+      4872336
+    ]
+  ],
+  "columns": [
+    "capitulo_cid10",
+    "internacoes"
+  ],
+  "sql_seconds": 1.5351030830061063,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 6.807709457993042,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12449,
+        "completion_tokens": 271,
+        "total_tokens": 12720,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 157,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 700,
+        "completion_tokens": 195,
+        "total_tokens": 895,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 7.639019583992194,
+  "system": "text-to-sql-chatbot",
+  "id": "GT174",
+  "question": "Quais são os dez capítulos CID-10 do diagnóstico principal com maior número de internações?"
+}

@@ -1,0 +1,67 @@
+{
+  "state": "answered",
+  "answer": "1.052 hospitais registraram internações e não tiveram nenhum óbito registrado no período disponível (2008–2025). Hospitais sem internações não foram incluídos na contagem.",
+  "sql": "WITH hospitais_observados AS (\n    SELECT CNES\n    FROM internacao\n    GROUP BY CNES\n    HAVING COUNT(*) FILTER (WHERE MORTE) = 0\n)\nSELECT COUNT(*) AS hospitais_sem_obitos_registrados\nFROM hospitais_observados\nLIMIT 10000",
+  "rows": [
+    [
+      1052
+    ]
+  ],
+  "columns": [
+    "hospitais_sem_obitos_registrados"
+  ],
+  "sql_seconds": 0.33686875004787,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.639209124958143,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12314,
+        "completion_tokens": 320,
+        "total_tokens": 12634,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 22,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 124,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 507,
+        "completion_tokens": 41,
+        "total_tokens": 548,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 6.489766083017457,
+  "system": "text-to-sql-chatbot",
+  "id": "GT111",
+  "question": "Quantos hospitais registraram internações mas nunca tiveram nenhum óbito registrado?"
+}

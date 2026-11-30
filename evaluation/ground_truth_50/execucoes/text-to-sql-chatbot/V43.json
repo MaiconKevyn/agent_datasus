@@ -1,0 +1,22 @@
+{
+  "state": "answered",
+  "answer": "Linhas excedentes de vínculos de procedimentos em internações iniciadas em 1º de março de 2018: 517. “Internações iniciadas” significa usar a data de entrada DT_INTER. Contam-se como excedentes as linhas repetidas de um mesmo código de procedimento dentro da mesma AIH; vínculos de códigos diferentes na mesma AIH não são repetições.",
+  "context": [
+    "“Internações iniciadas” significa usar a data de entrada DT_INTER.",
+    "Contam-se como excedentes as linhas repetidas de um mesmo código de procedimento dentro da mesma AIH; vínculos de códigos diferentes na mesma AIH não são repetições."
+  ],
+  "sql": "WITH vinculos AS (\n    SELECT ip.N_AIH, ip.PROC_REA\n    FROM internacao_procedimento ip\n    JOIN internacao i ON i.N_AIH = ip.N_AIH\n    WHERE i.DT_INTER = DATE '2018-03-01'\n)\nSELECT COUNT(*) - COUNT(DISTINCT (N_AIH, PROC_REA)) AS linhas_excedentes\nFROM vinculos;",
+  "rows": [
+    [
+      517
+    ]
+  ],
+  "columns": [
+    "linhas_excedentes"
+  ],
+  "truncated": false,
+  "error": null,
+  "id": "V43",
+  "pergunta": "Nos vínculos de procedimentos das internações iniciadas em 1º de março de 2018, quantas linhas continuam sobrando depois de reservar uma linha para cada combinação distinta de AIH e código de procedimento? Conte as repetições excedentes do mesmo código na mesma AIH.",
+  "segundos": 7.735851249890402
+}

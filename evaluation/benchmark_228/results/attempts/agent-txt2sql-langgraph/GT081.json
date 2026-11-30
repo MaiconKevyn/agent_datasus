@@ -1,0 +1,131 @@
+{
+  "state": "answerable",
+  "answer": "Os cinco procedimentos mais frequentes por sexo, contando cada internação uma única vez por procedimento, são:\n\n**Feminino**\n1. Parto normal — 17.712.676 internações  \n2. Parto cesariano — 11.425.181  \n3. Tratamento de pneumonias ou influenza (gripe) — 5.730.851  \n4. Tratamento de intercorrências clínicas na gravidez — 3.641.746  \n5. Curetagem pós-abortamento / puerperal — 3.096.343  \n\n**Masculino**\n1. Tratamento de pneumonias ou influenza (gripe) — 6.231.654 internações  \n2. Tratamento c/ cirurgias múltiplas — 2.530.770  \n3. Tratamento de outras doenças bacterianas — 2.418.076  \n4. Tratamento de doenças infecciosas intestinais — 2.271.853  \n5. Tratamento de insuficiência cardíaca — 2.091.693",
+  "sql": "WITH contagem AS ( SELECT s.DESCRICAO AS sexo, p.NOME_PROC AS procedimento, COUNT(DISTINCT i.N_AIH) AS total_internacoes FROM internacao i JOIN sexo s ON i.SEXO = s.SEXO JOIN internacao_procedimento ip ON ip.N_AIH = i.N_AIH JOIN procedimentos p ON p.PROC_REA = ip.PROC_REA GROUP BY s.DESCRICAO, p.NOME_PROC ), ranqueados AS ( SELECT sexo, procedimento, total_internacoes, ROW_NUMBER() OVER ( PARTITION BY sexo ORDER BY total_internacoes DESC, procedimento ) AS posicao FROM contagem ) SELECT sexo, procedimento, total_internacoes FROM ranqueados WHERE posicao <= 5 ORDER BY sexo, posicao;",
+  "rows": [
+    {
+      "sexo": "Feminino",
+      "procedimento": "PARTO NORMAL",
+      "total_internacoes": 17712676
+    },
+    {
+      "sexo": "Feminino",
+      "procedimento": "PARTO CESARIANO",
+      "total_internacoes": 11425181
+    },
+    {
+      "sexo": "Feminino",
+      "procedimento": "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+      "total_internacoes": 5730851
+    },
+    {
+      "sexo": "Feminino",
+      "procedimento": "TRATAMENTO DE INTERCORRENCIAS CLINICAS NA GRAVIDEZ",
+      "total_internacoes": 3641746
+    },
+    {
+      "sexo": "Feminino",
+      "procedimento": "CURETAGEM POS-ABORTAMENTO / PUERPERAL",
+      "total_internacoes": 3096343
+    },
+    {
+      "sexo": "Masculino",
+      "procedimento": "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+      "total_internacoes": 6231654
+    },
+    {
+      "sexo": "Masculino",
+      "procedimento": "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+      "total_internacoes": 2530770
+    },
+    {
+      "sexo": "Masculino",
+      "procedimento": "TRATAMENTO DE OUTRAS DOENCAS BACTERIANAS",
+      "total_internacoes": 2418076
+    },
+    {
+      "sexo": "Masculino",
+      "procedimento": "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+      "total_internacoes": 2271853
+    },
+    {
+      "sexo": "Masculino",
+      "procedimento": "TRATAMENTO DE INSUFICIENCIA CARDIACA",
+      "total_internacoes": 2091693
+    }
+  ],
+  "error": null,
+  "sql_seconds": 103.98784923553467,
+  "executed": true,
+  "kind": "answered",
+  "latency": 113.51811070804251,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8678,
+        "completion_tokens": 318,
+        "total_tokens": 8996,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 33,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 9123,
+        "completion_tokens": 452,
+        "total_tokens": 9575,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 478,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 152,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 671,
+        "completion_tokens": 224,
+        "total_tokens": 895,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 114.88370929198572,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT081",
+  "question": "Para cada sexo, quais são os cinco procedimentos registrados no maior número de internações? Conte cada internação uma única vez por procedimento."
+}

@@ -1,0 +1,47 @@
+{
+  "id": "GT142",
+  "system": "health-system-chatbot",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "internacoes"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1149239
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1149239,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta informa 1.149.239 internações, valor sustentado pelo resultado esperado. Porém, o SQL usa DIAG_PRINC = 'I10', enquanto a pergunta e a referência abrangem códigos iniciados por I10 (LIKE 'I10%'). A igualdade do total não comprova que os filtros selecionam as mesmas internações.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A afirmação reproduz o resultado da consulta: 1.149.239 linhas em `internacao` com `DIAG_PRINC = 'I10'`. O catálogo confirma que cada linha corresponde a uma AIH e que os códigos CID no fato são armazenados sem ponto."
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "GT042",
+  "original": {
+    "id": "GT042",
+    "difficulty": "medium",
+    "question": "Quantas internações de pacientes com mais de 70 anos ocorreram no inverno (junho a agosto)?",
+    "query": "SELECT COUNT(i.\"N_AIH\") FROM internacoes i WHERE EXTRACT(MONTH FROM i.\"DT_INTER\") BETWEEN 6 AND 8 AND i.\"IDADE\" > 70;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "No extra JOINs needed - all filters available in internacoes. Result: ~710,298",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT COUNT(i.\"N_AIH\") FROM internacoes i WHERE EXTRACT(MONTH FROM i.\"DT_INTER\") BETWEEN...\n                                     ^",
+    "seconds": 0.000615999975707382,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantas internações de pacientes com mais de 70 anos ocorreram no inverno (junho a agosto)? Considere a data de internação (entrada).",
+    "sql": "SELECT COUNT(i.\"N_AIH\") FROM internacao i WHERE EXTRACT(MONTH FROM i.\"DT_INTER\") BETWEEN 6 AND 8 AND i.\"IDADE\" > 70",
+    "category": "temporal",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Quantas internações de pacientes com mais de 70 anos ocorreram no inverno (junho a agosto)? Considere a data de internação (entrada).",
+    "reason": "A pergunta esclarece que o período sazonal é definido pela data de entrada, como na consulta original. DT_INTER e IDADE são campos adequados; IDADE está expressa em anos completos. COUNT(N_AIH) conta as internações, sem junções que alterem a granularidade."
+  },
+  "status": "Corrected",
+  "question": "Quantas internações de pacientes com mais de 70 anos ocorreram no inverno (junho a agosto)? Considere a data de internação (entrada).",
+  "sql": "SELECT COUNT(i.\"N_AIH\") FROM internacao i WHERE EXTRACT(MONTH FROM i.\"DT_INTER\") BETWEEN 6 AND 8 AND i.\"IDADE\" > 70",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "count(i.N_AIH)"
+    ],
+    "rows": [
+      [
+        7655591
+      ]
+    ],
+    "truncated": false,
+    "seconds": 2.08726962498622
+  },
+  "difficulty": "medium",
+  "category": "temporal"
+}

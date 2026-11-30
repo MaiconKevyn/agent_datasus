@@ -1,0 +1,92 @@
+{
+  "id": "GT063",
+  "system": "agent_datasus",
+  "category": "agregacao_simples",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "idade",
+      "media_dias",
+      "_base",
+      "_validos_media_dias"
+    ],
+    "row_count": 130,
+    "rows": [
+      [
+        0,
+        8.374347494686274,
+        8934410,
+        8934410
+      ],
+      [
+        1,
+        4.511565082338965,
+        5373762,
+        5373762
+      ],
+      [
+        2,
+        3.923093317614563,
+        2463297,
+        2463297
+      ],
+      [
+        3,
+        3.659732570893361,
+        2028575,
+        2028575
+      ],
+      [
+        4,
+        3.4909893854748604,
+        1790000,
+        1790000
+      ],
+      [
+        5,
+        3.367943659344247,
+        1608075,
+        1608075
+      ],
+      [
+        6,
+        3.3569242431091375,
+        1437955,
+        1437955
+      ],
+      [
+        7,
+        3.4064749252556075,
+        1300432,
+        1300432
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "truncamento",
+  "reason": "A resposta apresenta médias por idade e os valores conferíveis correspondem aos resultados disponíveis, com arredondamento razoável. Porém, a execução exibida foi truncada após a idade 64 e a referência também é parcial; não é possível verificar todos os valores listados, então a fidelidade integral não fica comprovada. Isso não demonstra que os valores não conferíveis sejam inventados ou contraditos. O SQL agrupa por idade e calcula a média de DIAS_PERM, como solicitado. Não há comprovação suficiente de equivalência integral entre os resultados exibidos, pois as prévias estão truncadas e em ordenações diferentes.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores apresentados correspondem aos resultados da consulta, arredondados para duas casas decimais. A consulta agrupa as AIHs por IDADE e calcula a média de DIAS_PERM; o catálogo confirma que IDADE está em anos completos e DIAS_PERM mede dias de permanência. Os 130 grupos, de 0 a 129 anos, são compatíveis com a execução. O intervalo de entrada de 2008–2025 também consta no contexto fornecido."
+  }
+}

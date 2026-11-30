@@ -1,0 +1,84 @@
+{
+  "state": "answerable",
+  "answer": "Nenhuma AIH. Em 2019, não houve internações com uso de UTI registrado e valor de UTI igual a zero.",
+  "sql": "SELECT COUNT(*) AS total_aihs FROM internacao WHERE EXTRACT(YEAR FROM DT_SAIDA) = 2019 AND MARCA_UTI <> 0 AND VAL_UTI = 0;",
+  "rows": [
+    {
+      "total_aihs": 0
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.11557912826538086,
+  "executed": true,
+  "kind": "answered",
+  "latency": 12.07949225010816,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8682,
+        "completion_tokens": 349,
+        "total_tokens": 9031,
+        "prompt_tokens_details": {
+          "cached_tokens": 8679,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 186,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8876,
+        "completion_tokens": 542,
+        "total_tokens": 9418,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 231,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 384,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 177,
+        "completion_tokens": 32,
+        "total_tokens": 209,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 13.065203832928091,
+  "system": "agent-txt2sql-langgraph",
+  "id": "NI11",
+  "question": "Das AIHs com alta em 2019, quantas registraram uso de UTI e valor de UTI igual a zero na mesma internação?"
+}

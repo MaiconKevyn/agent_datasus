@@ -1,0 +1,58 @@
+{
+  "id": "NI04",
+  "system": "agent-txt2sql-langgraph",
+  "category": "Produção",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "trimestre",
+      "total_aihs"
+    ],
+    "row_count": 4,
+    "rows": [
+      [
+        1,
+        561083
+      ],
+      [
+        2,
+        249036
+      ],
+      [
+        3,
+        371275
+      ],
+      [
+        4,
+        471383
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa os quatro trimestres e suas contagens, todas coincidentes com os resultados: 1º, 561.083; 2º, 249.036; 3º, 371.275; 4º, 471.383 AIHs. O SQL calcula essas contagens para internações eletivas iniciadas em 2020; a diferença no nome da coluna de contagem não altera o resultado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os quatro trimestres e suas contagens correspondem exatamente às linhas retornadas pela consulta. O SQL filtra internações eletivas (CAR_INT = 1) iniciadas em 2020, conforme o pedido."
+  }
+}

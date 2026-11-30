@@ -1,0 +1,145 @@
+[
+  {
+    "state": "answered",
+    "answer": "Internações iniciadas em maio de 2017 em hospitais de Joinville: 3.867. Interpretei “em Joinville” como internações realizadas em hospitais localizados em Joinville, não como internações de residentes no município. “Começaram” refere-se à data de entrada (DT_INTER), não à data de alta.",
+    "history_used": 0,
+    "history_turns": [],
+    "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nWHERE i.DT_INTER >= DATE '2017-05-01'\n  AND i.DT_INTER < DATE '2017-06-01'\n  AND h.MUNIC_MOV = 420910;",
+    "assumptions": [
+      "Interpretei “em Joinville” como internações realizadas em hospitais localizados em Joinville, não como internações de residentes no município.",
+      "“Começaram” refere-se à data de entrada (DT_INTER), não à data de alta."
+    ],
+    "result": {
+      "columns": [
+        "internacoes"
+      ],
+      "rows": [
+        [
+          3867
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.146,
+      "truncated": false
+    },
+    "question": "Estou levantando números de Joinville (SC). Quantas internações começaram em maio de 2017 em Joinville?",
+    "seconds": 4.967837166041136
+  },
+  {
+    "state": "answered",
+    "answer": "Internações iniciadas em maio de 2017 de residentes de Joinville: 3.086. Interpretei a solicitação como trocar a localização do atendimento pela residência do paciente, mantendo Joinville (SC), maio de 2017 e a data de início da internação.",
+    "history_used": 1,
+    "history_turns": [
+      "Estou levantando números de Joinville (SC). Quantas internações começaram em maio de 2017 em Joinville?"
+    ],
+    "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao i\nWHERE i.DT_INTER >= DATE '2017-05-01'\n  AND i.DT_INTER < DATE '2017-06-01'\n  AND i.MUNIC_RES = 420910;",
+    "continuity": {
+      "kind": "acompanhamento",
+      "kept": [
+        "Município: Joinville, código IBGE 420910, aplicado à residência do paciente por MUNIC_RES.",
+        "Período: maio de 2017.",
+        "Data de início da internação: DT_INTER entre 2017-05-01 e 2017-06-01."
+      ],
+      "dropped": [
+        "Local do atendimento: removido o filtro por hospital.MUNIC_MOV; a localização agora é a residência do paciente."
+      ]
+    },
+    "assumptions": [
+      "Interpretei a solicitação como trocar a localização do atendimento pela residência do paciente, mantendo Joinville (SC), maio de 2017 e a data de início da internação."
+    ],
+    "result": {
+      "columns": [
+        "internacoes"
+      ],
+      "rows": [
+        [
+          3086
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.139,
+      "truncated": false
+    },
+    "question": "Pela residência de quem foi internado, por favor.",
+    "seconds": 4.798379625077359
+  },
+  {
+    "state": "answered",
+    "answer": "Internações eletivas de residentes de Joinville iniciadas em maio de 2017: 806. “Dessas” refere-se às internações de residentes de Joinville iniciadas em maio de 2017, conforme o recorte mais recente. Eletiva corresponde a CAR_INT = 1.",
+    "history_used": 2,
+    "history_turns": [
+      "Estou levantando números de Joinville (SC). Quantas internações começaram em maio de 2017 em Joinville?",
+      "Pela residência de quem foi internado, por favor."
+    ],
+    "sql": "SELECT COUNT(*) AS internacoes_eletivas\nFROM internacao i\nWHERE i.DT_INTER >= DATE '2017-05-01'\n  AND i.DT_INTER < DATE '2017-06-01'\n  AND i.MUNIC_RES = 420910\n  AND i.CAR_INT = 1;",
+    "continuity": {
+      "kind": "acompanhamento",
+      "kept": [
+        "Município de residência: internacao.MUNIC_RES = 420910 (Joinville).",
+        "Mês de início da internação: internacao.DT_INTER entre 2017-05-01 e 2017-06-01."
+      ],
+      "dropped": [
+        "Local de atendimento em Joinville: descartado porque a pergunta anterior esclareceu que o recorte é pela residência."
+      ]
+    },
+    "assumptions": [
+      "“Dessas” refere-se às internações de residentes de Joinville iniciadas em maio de 2017, conforme o recorte mais recente.",
+      "Eletiva corresponde a CAR_INT = 1."
+    ],
+    "result": {
+      "columns": [
+        "internacoes_eletivas"
+      ],
+      "rows": [
+        [
+          806
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.093,
+      "truncated": false
+    },
+    "question": "Dessas, quantas foram eletivas?",
+    "seconds": 4.660452750045806
+  },
+  {
+    "state": "answered",
+    "answer": "Internações eletivas em maio de 2017 em hospitais de Joinville: 982. “Endereço do hospital” significa o município do estabelecimento onde ocorreu a internação. Mantive o período de maio de 2017 pela data de entrada e o filtro de internações eletivas.",
+    "history_used": 3,
+    "history_turns": [
+      "Estou levantando números de Joinville (SC). Quantas internações começaram em maio de 2017 em Joinville?",
+      "Pela residência de quem foi internado, por favor.",
+      "Dessas, quantas foram eletivas?"
+    ],
+    "sql": "SELECT COUNT(*) AS internacoes_eletivas\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nWHERE i.DT_INTER >= DATE '2017-05-01'\n  AND i.DT_INTER < DATE '2017-06-01'\n  AND h.MUNIC_MOV = 420910\n  AND i.CAR_INT = 1;",
+    "continuity": {
+      "kind": "acompanhamento",
+      "kept": [
+        "Período de entrada em maio de 2017: DT_INTER.",
+        "Filtro de internações eletivas: CAR_INT = 1."
+      ],
+      "dropped": [
+        "Referência geográfica pela residência do paciente: MUNIC_RES = 420910; substituída pelo município do hospital, h.MUNIC_MOV = 420910."
+      ]
+    },
+    "assumptions": [
+      "“Endereço do hospital” significa o município do estabelecimento onde ocorreu a internação.",
+      "Mantive o período de maio de 2017 pela data de entrada e o filtro de internações eletivas."
+    ],
+    "result": {
+      "columns": [
+        "internacoes_eletivas"
+      ],
+      "rows": [
+        [
+          982
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.13,
+      "truncated": false
+    },
+    "question": "E se eu trocar só a referência geográfica para o endereço do hospital?",
+    "seconds": 4.956553959054872
+  }
+]

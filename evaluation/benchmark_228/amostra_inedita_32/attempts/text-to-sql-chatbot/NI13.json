@@ -1,0 +1,67 @@
+{
+  "state": "answered",
+  "answer": "Foram 106.205 internações de residentes de Manaus que começaram em 2011, independentemente do local de atendimento. “Começaram” foi interpretado como a data de entrada na internação.",
+  "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao\nWHERE MUNIC_RES = 130260\n  AND year(DT_INTER) = 2011",
+  "rows": [
+    [
+      106205
+    ]
+  ],
+  "columns": [
+    "internacoes"
+  ],
+  "sql_seconds": 0.22615858307108283,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 7.410115082981065,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12752,
+        "completion_tokens": 268,
+        "total_tokens": 13020,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 12749,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 72,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 485,
+        "completion_tokens": 47,
+        "total_tokens": 532,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 8.513891500071622,
+  "system": "text-to-sql-chatbot",
+  "id": "NI13",
+  "question": "Quantas internações de residentes de Manaus (AM) começaram em 2011, independentemente do local de atendimento?"
+}

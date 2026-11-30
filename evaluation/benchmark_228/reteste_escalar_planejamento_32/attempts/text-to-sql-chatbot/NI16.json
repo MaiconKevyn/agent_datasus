@@ -1,0 +1,46 @@
+{
+  "state": "answered",
+  "answer": "Percentual de altas de 2020 de residentes de Goiás atendidas no DF: 12,14%. Interpretei o percentual como internações atendidas no DF dividido pelo total de internações de residentes de Goiás com alta em 2020. Incluí todas as regiões administrativas do DF identificadas pelos códigos 530000–539999 no município do hospital.",
+  "sql": "SELECT ROUND(\n         100.0 * COUNT(*) FILTER (\n           WHERE h.MUNIC_MOV BETWEEN 530000 AND 539999\n         ) / COUNT(*),\n         2\n       ) AS percentual_atendido_no_df\nFROM internacao i\nJOIN municipios m\n  ON i.MUNIC_RES = m.CO_MUNICIPIO_6D\nJOIN hospital h\n  ON i.CNES = h.CNES\nWHERE year(i.DT_SAIDA) = 2020\n  AND m.SG_UF = 'GO'",
+  "rows": [
+    [
+      12.14
+    ]
+  ],
+  "columns": [
+    "percentual_atendido_no_df"
+  ],
+  "sql_seconds": 0.4543925420148298,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.2533699159976095,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12657,
+        "completion_tokens": 455,
+        "total_tokens": 13112,
+        "prompt_tokens_details": {
+          "cached_tokens": 12508,
+          "cache_write_tokens": 146,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 135,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 5.925003458047286,
+  "system": "text-to-sql-chatbot",
+  "id": "NI16",
+  "question": "Entre as altas de 2020 de residentes de Goiás, qual percentual foi atendido em hospital do Distrito Federal? Considere todas as regiões administrativas do DF."
+}

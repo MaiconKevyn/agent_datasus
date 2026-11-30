@@ -1,0 +1,83 @@
+{
+  "id": "GT200",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "tipo_uti",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 16,
+    "rows": [
+      [
+        "UTI Doador",
+        51976,
+        51976
+      ],
+      [
+        "UTI adulto - tipo I",
+        319858,
+        319858
+      ],
+      [
+        "UTI adulto - tipo II",
+        9001779,
+        9001779
+      ],
+      [
+        "UTI adulto - tipo II COVID 19",
+        477515,
+        477515
+      ],
+      [
+        "UTI adulto - tipo III",
+        1764054,
+        1764054
+      ],
+      [
+        "UTI coronariana tipo II - UCO tipo II",
+        209764,
+        209764
+      ],
+      [
+        "UTI coronariana tipo III - UCO tipo III",
+        23708,
+        23708
+      ],
+      [
+        "UTI de queimados",
+        36012,
+        36012
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 16 tipos de UTI e as respectivas contagens de internações, todas iguais aos resultados esperados. A ordenação diferente não altera a distribuição; a coluna auxiliar do SQL não faz parte dos itens solicitados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os rótulos e as contagens apresentados correspondem às linhas retornadas pela execução. A consulta filtra internações com MARCA_UTI > 0, agrupa pelo rótulo da dimensão marca_uti e conta linhas da tabela internacao, cuja unidade é uma AIH por linha."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "GT076",
+  "original": {
+    "id": "GT076",
+    "difficulty": "hard",
+    "question": "Quais são os 10 municípios que atendem mais pacientes?",
+    "query": "SELECT m.\"NO_MUNICIPIO\" AS municipio, COUNT(i.\"N_AIH\") AS total_internacoes FROM internacoes i JOIN hospital h ON i.\"CNES\" = h.\"CNES\" JOIN municipios m ON h.\"MUNIC_MOV\" = m.\"CO_MUNICIPIO_6D\" GROUP BY m.\"NO_MUNICIPIO\" ORDER BY total_internacoes DESC LIMIT 10;",
+    "tables": [
+      "internacoes",
+      "hospital",
+      "municipios"
+    ],
+    "notes": "JOIN via hospital.MUNIC_MOV (hospital location), NOT MUNIC_RES (patient residence). See GT055 for patient residence version. Top: Porto Alegre ~2,748,298",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...\" AS municipio, COUNT(i.\"N_AIH\") AS total_internacoes FROM internacoes i JOIN hospital h ON i.\"CNES\" = h.\"CNES\" JOIN...\n                                                                      ^",
+    "seconds": 0.0005974159575998783,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais são os 10 municípios que atendem mais pacientes?",
+    "sql": "SELECT m.NO_MUNICIPIO AS municipio, COUNT(*) AS internacoes FROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios m ON m.CO_MUNICIPIO_6D = CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END\nGROUP BY m.CO_MUNICIPIO_6D, 1 ORDER BY internacoes DESC LIMIT 10",
+    "category": "hospital",
+    "prior_reason": "'Municípios que atendem' = município do hospital. DF corrigido."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais são os 10 municípios de localização dos estabelecimentos que atendem mais internações do SUS?",
+    "reason": "A base registra uma linha por AIH, não identifica pacientes únicos; portanto, COUNT(*) mede internações, não pacientes distintos. A consulta usa corretamente o município do estabelecimento (hospital.MUNIC_MOV), conforme a intenção original, e agrega os códigos de regiões administrativas do DF a Brasília. Não foi necessário substituir o SQL."
+  },
+  "status": "Unverifiable",
+  "question": "Quais são os 10 municípios de localização dos estabelecimentos que atendem mais internações do SUS?",
+  "sql": "SELECT m.NO_MUNICIPIO AS municipio, COUNT(*) AS internacoes FROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios m ON m.CO_MUNICIPIO_6D = CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END\nGROUP BY m.CO_MUNICIPIO_6D, 1 ORDER BY internacoes DESC LIMIT 10",
+  "expected": {
+    "ok": false,
+    "error": "Out of Memory Error: could not allocate block of size 256.0 KiB (2.7 GiB/2.7 GiB used)\n\nPossible solutions:\n* Reducing the number of threads (SET threads=X)\n* Disabling insertion-order preservation (SET preserve_insertion_order=false)\n* Increasing the memory limit (SET memory_limit='...GB')\n\nSee also https://duckdb.org/docs/stable/guides/performance/how_to_tune_workloads",
+    "seconds": 0.0034139169729314744
+  },
+  "difficulty": "hard",
+  "category": "hospital"
+}

@@ -1,0 +1,88 @@
+{
+  "id": "GT189",
+  "system": "agent-txt2sql-langgraph",
+  "category": "socioeconomico",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf",
+      "media_municipal_medicos_por_mil_habitantes"
+    ],
+    "row_count": 27,
+    "rows": [
+      [
+        "AC",
+        0.8197045454545456
+      ],
+      [
+        "AL",
+        1.5681549019607839
+      ],
+      [
+        "AM",
+        0.7720532258064516
+      ],
+      [
+        "AP",
+        0.79815625
+      ],
+      [
+        "BA",
+        1.3541318944844112
+      ],
+      [
+        "CE",
+        1.319524456521739
+      ],
+      [
+        "DF",
+        3.922
+      ],
+      [
+        "ES",
+        2.5559294871794878
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta identifica corretamente o DF como maior (3,922), o RJ como segundo (3,542) e o AM como menor (0,772), mas não apresenta as médias das demais UFs, como solicitado. Além disso, afirma que só há valores para 20 UFs na amostra, embora os resultados disponíveis contenham valores para as 27. O SQL calcula a média municipal por UF em 2021; sua saída contém as mesmas 27 UFs e valores da referência, embora em outra ordenação e sem arredondamento.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores citados correspondem à execução: DF = 3,922; RJ = 3,5415, arredondado para 3,542; e AM = 0,77205, arredondado para 0,772. São, respectivamente, o maior e o menor entre os 27 resultados. A consulta retornou 27 UFs, e a afirmação de que a amostra fornecida mostra valores para apenas 20 é compatível com a prévia truncada de oito linhas e o total de 27."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta informa corretamente que o DF teve a maior média (3,922) e o AM, a menor (0,772), mas não apresenta os valores das demais UFs, como pede a pergunta. Além disso, afirma que só há valores para 20 UFs na amostra, embora o resultado disponível contenha valores para as 27 UFs. O SQL calcula a média por UF em 2021, e seus resultados correspondem aos esperados após arredondamento.",
+    "review": {
+      "label": "Partially Correct",
+      "complete": false,
+      "faithful": false,
+      "hallucination": true,
+      "sql_semantic": true,
+      "sql_equivalent_representation": true,
+      "cause": "redacao",
+      "reason": "A resposta identifica corretamente o DF como maior (3,922), o RJ como segundo (3,542) e o AM como menor (0,772), mas não apresenta as médias das demais UFs, como solicitado. Além disso, afirma que só há valores para 20 UFs na amostra, embora os resultados disponíveis contenham valores para as 27. O SQL calcula a média municipal por UF em 2021; sua saída contém as mesmas 27 UFs e valores da referência, embora em outra ordenação e sem arredondamento."
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 14.701.605.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Dias de permanência ≥ 15"
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE i.DIAS_PERM >= ?\nLIMIT 51",
+  "params": [
+    15
+  ],
+  "rows": [
+    [
+      14701605
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.08499,
+  "executed": true,
+  "kind": "answered",
+  "latency": 1.9865532499970868,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 3187,
+        "input_tokens_details": {
+          "cache_write_tokens": 29,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 29
+          },
+          "cached_tokens": 3155
+        },
+        "output_tokens": 74,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 3261
+      }
+    }
+  ],
+  "wall_seconds": 3.413399583019782,
+  "system": "agent_datasus",
+  "id": "GT150",
+  "question": "Quantas internações tiveram permanência de pelo menos 15 dias?"
+}

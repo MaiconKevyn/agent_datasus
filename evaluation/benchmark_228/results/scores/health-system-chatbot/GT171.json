@@ -1,0 +1,66 @@
+{
+  "id": "GT171",
+  "system": "health-system-chatbot",
+  "category": "taxa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_complexidade",
+      "complexidade",
+      "internacoes",
+      "obitos",
+      "taxa_mortalidade_pct"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        0,
+        "Sem classificação na dimensão",
+        12,
+        0,
+        0.0
+      ],
+      [
+        2,
+        "Média complexidade",
+        197160052,
+        8599881,
+        4.36
+      ],
+      [
+        3,
+        "Alta complexidade",
+        14664431,
+        530860,
+        3.62
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente as taxas e os pares de óbitos/internações: média complexidade, 8.599.881/197.160.052 (4,36%); alta complexidade, 530.860/14.664.431 (3,62%); e 12 internações sem classificação, sem óbitos (0,00%). O SQL calcula essas mesmas medidas por complexidade. “Sem classificação na dimensão” representa o mesmo grupo que “Complexidade não classificada”. Porém, a afirmação de que o período disponível vai de 2008 a 2025 não é sustentada pelos resultados fornecidos; por isso, a resposta não é inteiramente fiel e contém uma alegação factual sem suporte.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As categorias, contagens de internações e óbitos e taxas informadas correspondem ao resultado SQL. A taxa de 0,00% nas 12 internações sem classificação também corresponde ao resultado. O período de 2008 a 2025 é respaldado pelos metadados da base; a taxa foi corretamente descrita como percentual de internações com óbito."
+  }
+}

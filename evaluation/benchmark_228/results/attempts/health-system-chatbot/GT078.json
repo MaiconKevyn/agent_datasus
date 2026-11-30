@@ -1,0 +1,246 @@
+{
+  "state": "answered",
+  "answer": "Os principais motivos de internação variam por faixa etária. Entre menores de 18 anos, lideram pneumonia não especificada (1.722.176 internações), parto espontâneo cefálico (1.621.109) e diarreia ou gastroenterite de provável origem infecciosa (1.439.779). De 18 a 64 anos, destacam-se parto espontâneo cefálico (11.925.481), parto único espontâneo não especificado (3.026.140) e esterilização (2.101.812). Entre pessoas com 65 anos ou mais, os três primeiros são pneumonia não especificada (1.730.136), acidente vascular cerebral não especificado (1.633.451) e insuficiência cardíaca congestiva (1.287.147).\n\nA consulta considera o diagnóstico principal e toda a base disponível, de 2008 a 2025; “acima de 64 anos” foi interpretado como 65 anos ou mais.",
+  "sql": "WITH contagens AS (\n    SELECT\n        CASE\n            WHEN i.IDADE < 18 THEN 'Menos de 18 anos'\n            WHEN i.IDADE BETWEEN 18 AND 64 THEN '18 a 64 anos'\n            ELSE '65 anos ou mais'\n        END AS faixa_etaria,\n        i.DIAG_PRINC AS cid,\n        COALESCE(c.DESCRICAO, cm.DESCRICAO, 'Descrição não disponível') AS diagnostico,\n        COUNT(*) AS internacoes\n    FROM internacao i\n    LEFT JOIN cid c ON i.DIAG_PRINC = c.CID\n    LEFT JOIN cid_manuais cm ON i.DIAG_PRINC = cm.CID\n    WHERE i.IDADE < 18 OR i.IDADE BETWEEN 18 AND 64 OR i.IDADE > 64\n    GROUP BY 1, 2, 3\n)\nSELECT\n    faixa_etaria,\n    cid,\n    diagnostico,\n    internacoes\nFROM contagens\nQUALIFY ROW_NUMBER() OVER (\n    PARTITION BY faixa_etaria\n    ORDER BY internacoes DESC, cid\n) <= 10\nORDER BY faixa_etaria, internacoes DESC, cid",
+  "rows": [
+    {
+      "faixa_etaria": "18 a 64 anos",
+      "cid": "O800",
+      "diagnostico": "Parto espontaneo cefalico",
+      "internacoes": 11925481
+    },
+    {
+      "faixa_etaria": "18 a 64 anos",
+      "cid": "O809",
+      "diagnostico": "Parto unico espontaneo NE",
+      "internacoes": 3026140
+    },
+    {
+      "faixa_etaria": "18 a 64 anos",
+      "cid": "Z302",
+      "diagnostico": "Esterilizacao",
+      "internacoes": 2101812
+    },
+    {
+      "faixa_etaria": "18 a 64 anos",
+      "cid": "O829",
+      "diagnostico": "Parto p/cesariana NE",
+      "internacoes": 1601452
+    },
+    {
+      "faixa_etaria": "18 a 64 anos",
+      "cid": "O821",
+      "diagnostico": "Parto p/cesariana de emergencia",
+      "internacoes": 1566789
+    },
+    {
+      "faixa_etaria": "18 a 64 anos",
+      "cid": "N390",
+      "diagnostico": "Infecc do trato urinario de localiz NE",
+      "internacoes": 1333748
+    },
+    {
+      "faixa_etaria": "18 a 64 anos",
+      "cid": "O820",
+      "diagnostico": "Parto p/cesariana eletiva",
+      "internacoes": 1291337
+    },
+    {
+      "faixa_etaria": "18 a 64 anos",
+      "cid": "J189",
+      "diagnostico": "Pneumonia NE",
+      "internacoes": 1266812
+    },
+    {
+      "faixa_etaria": "18 a 64 anos",
+      "cid": "O034",
+      "diagnostico": "Incompleto s/complic",
+      "internacoes": 1184269
+    },
+    {
+      "faixa_etaria": "18 a 64 anos",
+      "cid": "O808",
+      "diagnostico": "Outr tipos de parto unico espontaneo",
+      "internacoes": 1121075
+    },
+    {
+      "faixa_etaria": "65 anos ou mais",
+      "cid": "J189",
+      "diagnostico": "Pneumonia NE",
+      "internacoes": 1730136
+    },
+    {
+      "faixa_etaria": "65 anos ou mais",
+      "cid": "I64",
+      "diagnostico": "Acid vasc cerebr NE como hemorrag isquemico",
+      "internacoes": 1633451
+    },
+    {
+      "faixa_etaria": "65 anos ou mais",
+      "cid": "I500",
+      "diagnostico": "Insuf cardiaca congestiva",
+      "internacoes": 1287147
+    },
+    {
+      "faixa_etaria": "65 anos ou mais",
+      "cid": "I509",
+      "diagnostico": "Insuf cardiaca NE",
+      "internacoes": 1082705
+    },
+    {
+      "faixa_etaria": "65 anos ou mais",
+      "cid": "N390",
+      "diagnostico": "Infecc do trato urinario de localiz NE",
+      "internacoes": 942607
+    },
+    {
+      "faixa_etaria": "65 anos ou mais",
+      "cid": "J449",
+      "diagnostico": "Doenc pulmonar obstrutiva cronica NE",
+      "internacoes": 712830
+    },
+    {
+      "faixa_etaria": "65 anos ou mais",
+      "cid": "A419",
+      "diagnostico": "Septicemia NE",
+      "internacoes": 709549
+    },
+    {
+      "faixa_etaria": "65 anos ou mais",
+      "cid": "B342",
+      "diagnostico": "Infecc p/coronavirus NE",
+      "internacoes": 705200
+    },
+    {
+      "faixa_etaria": "65 anos ou mais",
+      "cid": "I219",
+      "diagnostico": "Infarto agudo do miocardio NE",
+      "internacoes": 671068
+    },
+    {
+      "faixa_etaria": "65 anos ou mais",
+      "cid": "I200",
+      "diagnostico": "Angina instavel",
+      "internacoes": 613976
+    },
+    {
+      "faixa_etaria": "Menos de 18 anos",
+      "cid": "J189",
+      "diagnostico": "Pneumonia NE",
+      "internacoes": 1722176
+    },
+    {
+      "faixa_etaria": "Menos de 18 anos",
+      "cid": "O800",
+      "diagnostico": "Parto espontaneo cefalico",
+      "internacoes": 1621109
+    },
+    {
+      "faixa_etaria": "Menos de 18 anos",
+      "cid": "A09",
+      "diagnostico": "Diarreia e gastroenterite orig infecc presum",
+      "internacoes": 1439779
+    },
+    {
+      "faixa_etaria": "Menos de 18 anos",
+      "cid": "J459",
+      "diagnostico": "Asma NE",
+      "internacoes": 1107577
+    },
+    {
+      "faixa_etaria": "Menos de 18 anos",
+      "cid": "P599",
+      "diagnostico": "Ictericia neonatal NE",
+      "internacoes": 926702
+    },
+    {
+      "faixa_etaria": "Menos de 18 anos",
+      "cid": "J180",
+      "diagnostico": "Broncopneumonia NE",
+      "internacoes": 846119
+    },
+    {
+      "faixa_etaria": "Menos de 18 anos",
+      "cid": "P073",
+      "diagnostico": "Outr recem-nascidos de pre-termo",
+      "internacoes": 677182
+    },
+    {
+      "faixa_etaria": "Menos de 18 anos",
+      "cid": "N47",
+      "diagnostico": "Hipertrofia do prepucio fimose e parafimose",
+      "internacoes": 672701
+    },
+    {
+      "faixa_etaria": "Menos de 18 anos",
+      "cid": "J158",
+      "diagnostico": "Outr pneumonias bacter",
+      "internacoes": 603618
+    },
+    {
+      "faixa_etaria": "Menos de 18 anos",
+      "cid": "K359",
+      "diagnostico": "Apendicite aguda SOE",
+      "internacoes": 556737
+    }
+  ],
+  "columns": [
+    "faixa_etaria",
+    "cid",
+    "diagnostico",
+    "internacoes"
+  ],
+  "attempts": 1,
+  "sql_seconds": 3.16901124996366,
+  "executed": true,
+  "kind": "answered",
+  "latency": 11.05770070804283,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12334,
+        "completion_tokens": 614,
+        "total_tokens": 12948,
+        "prompt_tokens_details": {
+          "cached_tokens": 12331,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 122,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 1387,
+        "completion_tokens": 211,
+        "total_tokens": 1598,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1384,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 11.736813208030071,
+  "system": "health-system-chatbot",
+  "id": "GT078",
+  "question": "Quais são os 10 principais motivos de internação para pacientes com menos de 18 anos, entre 18 e 64 anos, e acima de 64 anos?"
+}

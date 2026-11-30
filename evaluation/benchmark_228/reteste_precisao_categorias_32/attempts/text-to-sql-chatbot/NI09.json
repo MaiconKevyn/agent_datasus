@@ -1,0 +1,46 @@
+{
+  "state": "answered",
+  "answer": "Valor médio dos serviços profissionais em AIHs de alta complexidade, encerradas em 2016: R$ 1.098,12 (valor nominal). Interpretei “encerradas em 2016” como ano de alta (DT_SAIDA), conforme o critério de competência da base. Interpretei “valor médio ... dos serviços profissionais” como média de VAL_SP por AIH.",
+  "sql": "SELECT ROUND(AVG(VAL_SP), 2) AS valor_medio_servicos_profissionais_reais\nFROM internacao\nWHERE COMPLEX = 3\n  AND year(DT_SAIDA) = 2016",
+  "rows": [
+    [
+      1098.12
+    ]
+  ],
+  "columns": [
+    "valor_medio_servicos_profissionais_reais"
+  ],
+  "sql_seconds": 0.19072220800444484,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.465652083978057,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 13045,
+        "completion_tokens": 306,
+        "total_tokens": 13351,
+        "prompt_tokens_details": {
+          "cached_tokens": 12574,
+          "cache_write_tokens": 468,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 4.143690874916501,
+  "system": "text-to-sql-chatbot",
+  "id": "NI09",
+  "question": "Nas AIHs de alta complexidade encerradas em 2016, qual foi o valor médio, em reais, dos serviços profissionais?"
+}

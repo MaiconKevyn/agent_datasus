@@ -1,0 +1,104 @@
+{
+  "state": "answered",
+  "answer": "A Região 10 – Capital e Vale do Gravataí lidera, com 2.718.214 internações de residentes, seguida pela Região 08 – Vale do Caí e Metropolitana (971.380) e pela Região 21 – Sul (938.095). A Região 28 – Vinte e Oito fecha as 10 primeiras, com 442.800. A contagem considera todas as internações disponíveis, sem recorte de ano, agrupadas pela região de residência; os últimos meses de 2025 estão incompletos na base.",
+  "sql": "SELECT m.NO_REGIAO_SAUDE AS regiao_de_saude,\n       COUNT(*) AS internacoes\nFROM internacao i\nJOIN municipios m\n  ON i.MUNIC_RES = m.CO_MUNICIPIO_6D\nWHERE m.SG_UF = 'RS'\nGROUP BY m.NO_REGIAO_SAUDE\nORDER BY internacoes DESC\nLIMIT 10",
+  "rows": [
+    {
+      "regiao_de_saude": "Região 10 - Capital e Vale do Gravataí",
+      "internacoes": 2718214
+    },
+    {
+      "regiao_de_saude": "Região 08 - Vale do Caí e Metropolitana",
+      "internacoes": 971380
+    },
+    {
+      "regiao_de_saude": "Região 21 - Sul",
+      "internacoes": 938095
+    },
+    {
+      "regiao_de_saude": "Região 07 - Vale dos Sinos",
+      "internacoes": 866291
+    },
+    {
+      "regiao_de_saude": "Região 17 - Planalto",
+      "internacoes": 577772
+    },
+    {
+      "regiao_de_saude": "Região 03 - Fronteira Oeste",
+      "internacoes": 556795
+    },
+    {
+      "regiao_de_saude": "Região 23 - Caxias e Hortênsias",
+      "internacoes": 509976
+    },
+    {
+      "regiao_de_saude": "Região 01 - Verdes Campos",
+      "internacoes": 463791
+    },
+    {
+      "regiao_de_saude": "Região 09 - Carbonífera/Costa Doce",
+      "internacoes": 455784
+    },
+    {
+      "regiao_de_saude": "Região 28 - Vinte e Oito",
+      "internacoes": 442800
+    }
+  ],
+  "columns": [
+    "regiao_de_saude",
+    "internacoes"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.2028963750344701,
+  "executed": true,
+  "kind": "answered",
+  "latency": 7.794226250029169,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12847,
+        "completion_tokens": 501,
+        "total_tokens": 13348,
+        "prompt_tokens_details": {
+          "cached_tokens": 12844,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 251,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 690,
+        "completion_tokens": 118,
+        "total_tokens": 808,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 8.506613167002797,
+  "system": "health-system-chatbot",
+  "id": "GT188",
+  "question": "Quais são as 10 regiões de saúde do Rio Grande do Sul com mais internações de residentes no estado, considerando as internações registradas na base?"
+}

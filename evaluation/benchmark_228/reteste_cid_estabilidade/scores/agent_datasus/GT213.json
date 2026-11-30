@@ -1,0 +1,101 @@
+{
+  "id": "GT213",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "carater",
+      "faixa_idade",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "Eletivo",
+        "0–17",
+        0.546646280372947,
+        6253221,
+        6253221
+      ],
+      [
+        "Eletivo",
+        "18–39",
+        0.419246038982774,
+        11762067,
+        11762067
+      ],
+      [
+        "Eletivo",
+        "40–59",
+        1.1935469034688932,
+        14132750,
+        14132750
+      ],
+      [
+        "Eletivo",
+        "60–79",
+        2.973091796456379,
+        10474315,
+        10474315
+      ],
+      [
+        "Eletivo",
+        "80+",
+        7.923707250877491,
+        1532780,
+        1532780
+      ],
+      [
+        "Urgência",
+        "0–17",
+        1.2787485311151514,
+        33085473,
+        33085473
+      ],
+      [
+        "Urgência",
+        "18–39",
+        0.9466455200366768,
+        60450294,
+        60450294
+      ],
+      [
+        "Urgência",
+        "40–59",
+        5.672322477201965,
+        30291208,
+        30291208
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa as taxas de mortalidade para as cinco faixas etárias, separadas por internações eletivas e de urgência, e os dez valores correspondem aos resultados: eletivas 0,55%, 0,42%, 1,19%, 2,97% e 7,92%; urgência 1,28%, 0,95%, 5,67%, 11,49% e 19,33%. A unidade por 100 AIHs é compatível com a pergunta e com o contexto. O SQL calcula essas taxas; os registros válidos de mortalidade coincidem com a base em todos os grupos exibidos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As faixas etárias, os rótulos de caráter e as taxas reportadas correspondem ao resultado da consulta, arredondadas para duas casas decimais. A métrica foi calculada como óbitos por 100 AIHs com MORTE informado; a evidência mostra todos os registros dessas categorias com desfecho informado. A prévia de replay está truncada, mas as dez linhas aparecem no resultado nativo."
+  }
+}

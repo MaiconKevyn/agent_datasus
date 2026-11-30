@@ -1,0 +1,74 @@
+{
+  "id": "GT174",
+  "system": "agent-txt2sql-langgraph",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "capitulo_cid10",
+      "total_internacoes"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "XV. Gravidez, parto e puerpério",
+        41827920
+      ],
+      [
+        "X. Doenças do aparelho respiratório",
+        22409110
+      ],
+      [
+        "XIX. Lesões, envenenamento e outras consequências de causas externas",
+        20987126
+      ],
+      [
+        "IX. Doenças do aparelho circulatório",
+        20838983
+      ],
+      [
+        "XI. Doenças do aparelho digestivo",
+        20304448
+      ],
+      [
+        "I. Algumas doenças infecciosas e parasitárias",
+        16650558
+      ],
+      [
+        "XIV. Doenças do aparelho geniturinário",
+        14817348
+      ],
+      [
+        "II. Neoplasias [tumores]",
+        14187094
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "juncao",
+  "reason": "A resposta apresenta os dez capítulos e suas contagens, mas os valores dos capítulos XIV e II divergem dos esperados: informa 14.817.348 e 14.187.094, enquanto o esperado é 14.818.424 e 14.187.103. A resposta é fiel ao resultado obtido pelo sistema. O SQL usa apenas INNER JOIN com cid, sem o fallback para cid_manuais da referência; portanto, não calcula integralmente a consulta pedida.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez rótulos e valores apresentados correspondem às linhas retornadas pela execução, na mesma ordem. A consulta agrupa por capítulo CID-10 e conta as internações cujo diagnóstico principal casa com a tabela cid; não há afirmações adicionais sem suporte."
+  }
+}

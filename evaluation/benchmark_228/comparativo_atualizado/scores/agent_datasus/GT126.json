@@ -1,0 +1,73 @@
+{
+  "id": "GT126",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "quantil",
+      "grupos",
+      "minimo",
+      "maximo",
+      "media"
+    ],
+    "row_count": 4,
+    "rows": [
+      [
+        1,
+        1768,
+        1,
+        1905,
+        641.5972850678733
+      ],
+      [
+        2,
+        1768,
+        1905,
+        9091,
+        4936.907239819005
+      ],
+      [
+        3,
+        1768,
+        9092,
+        30096,
+        17346.903280542985
+      ],
+      [
+        4,
+        1767,
+        30116,
+        871017,
+        96939.6570458404
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa, para os quatro quartis, a quantidade de hospitais e os intervalos de internações. Os valores correspondem à execução: 1.768 hospitais entre 1 e 1.905; 1.768 entre 1.905 e 9.091; 1.768 entre 9.092 e 30.096; e 1.767 entre 30.116 e 871.017. As médias apresentadas também são compatíveis com os valores calculados. O SQL agrupa por CNES, conta internações e calcula quartis; a ordenação de desempate não altera os resultados exibidos para as colunas solicitadas.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores da tabela correspondem ao resultado da consulta: ela agrupa AIHs por CNES e calcula, em cada quartil, a quantidade de grupos e os mínimos, máximos e médias de internações. Os grupos representam hospitais, e o total de 7.071 grupos é compatível com os metadados. A nota sobre o intervalo de anos também é sustentada pelo catálogo."
+  }
+}

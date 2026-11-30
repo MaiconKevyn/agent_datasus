@@ -1,0 +1,52 @@
+{
+  "state": "respondido",
+  "answer": "Média do valor de serviços profissionais nas AIHs com cobrança positiva (R$): 257,99.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Valor de serviços profissionais por AIH (R$; VAL_SP) > 0"
+  ],
+  "sql": "SELECT avg(CASE WHEN i.VAL_SP > 0 THEN i.VAL_SP END) AS profissional_medio_positivo, count(*) AS _base, count(CASE WHEN i.VAL_SP > 0 THEN i.VAL_SP END) AS _validos_profissional_medio_positivo\nFROM internacao i\nWHERE i.VAL_SP > ?\nLIMIT 30001",
+  "params": [
+    0.0
+  ],
+  "rows": [
+    [
+      257.9934628215226
+    ]
+  ],
+  "columns": [
+    "profissional_medio_positivo"
+  ],
+  "sql_seconds": 0.43461,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.1296793749788776,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 6646,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 6643
+        },
+        "output_tokens": 115,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 6761
+      }
+    }
+  ],
+  "wall_seconds": 3.4168972090119496,
+  "system": "agent_datasus",
+  "id": "media_cobrada",
+  "question": "Qual foi a média dos valores positivos de serviços profissionais nas internações?"
+}

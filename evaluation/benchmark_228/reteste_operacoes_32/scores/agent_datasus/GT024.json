@@ -1,0 +1,106 @@
+{
+  "id": "GT024",
+  "system": "agent_datasus",
+  "category": "hospital",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "hospital",
+      "cnes",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 5788,
+    "rows": [
+      [
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        "2078015",
+        871017,
+        871017
+      ],
+      [
+        "IMIP",
+        "0000434",
+        818701,
+        818701
+      ],
+      [
+        "SANTA CASA DE BELO HORIZONTE",
+        "0027014",
+        730711,
+        730711
+      ],
+      [
+        "HOSPITAL DAS CLINICAS FAEPA RIBEIRAO PRETO",
+        "2082187",
+        691857,
+        691857
+      ],
+      [
+        "HOSPITAL DE BASE DE SAO JOSE DO RIO PRETO",
+        "2077396",
+        689236,
+        689236
+      ],
+      [
+        "HOSPITAL NOSSA SENHORA DA CONCEICAO",
+        "2237571",
+        667163,
+        667163
+      ],
+      [
+        "HOSPITAL DO ROCIO",
+        "0013846",
+        665496,
+        665496
+      ],
+      [
+        "HOSPITAL DA RESTAURACAO",
+        "0000655",
+        588204,
+        588204
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os hospitais com seus CNES e totais de internações e informa 5.788 grupos. Os 65 primeiros resultados exibidos coincidem com a execução e com a referência, incluindo os valores; os totais apresentados ultrapassam 1.000. A consulta agrupa por hospital/CNES e aplica o limite mínimo de 1.001 registros, que equivale a mais de 1.000. A execução informa 5.788 linhas, compatíveis com a contagem declarada.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta agrupa as AIHs por hospital e CNES e filtra grupos com pelo menos 1001 registros. Os valores e rótulos mostrados coincidem com a execução fornecida, inclusive a contagem total de 5.788 grupos. A amostra extensa não contradiz a contagem total; as linhas além das prévias são compatíveis com a saída amostrada."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta identifica hospitais e informa contagens, e as primeiras linhas coincidem com os resultados esperados. Porém, a consulta executada usa COUNT(*) com LEFT JOIN, em vez de COUNT(i.N_AIH) com JOIN; assim, pode contar registros sem N_AIH ou incluir internações sem correspondência na tabela de hospitais. A equivalência dos resultados está explicitamente indicada como falsa. Como a prévia está truncada, não é possível confirmar a lista completa de 5.788 grupos nem todas as contagens adicionais incluídas no texto.",
+    "review": {
+      "label": "Correct",
+      "complete": true,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": true,
+      "sql_equivalent_representation": true,
+      "cause": "nenhum",
+      "reason": "A resposta apresenta os hospitais com seus CNES e totais de internações e informa 5.788 grupos. Os 65 primeiros resultados exibidos coincidem com a execução e com a referência, incluindo os valores; os totais apresentados ultrapassam 1.000. A consulta agrupa por hospital/CNES e aplica o limite mínimo de 1.001 registros, que equivale a mais de 1.000. A execução informa 5.788 linhas, compatíveis com a contagem declarada."
+    }
+  }
+}

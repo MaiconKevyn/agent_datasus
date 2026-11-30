@@ -1,0 +1,54 @@
+{
+  "state": "respondido",
+  "answer": "Média do valor de serviços profissionais por AIH com valor informado (R$): 1.098,12.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (saida): 2008–2025.",
+    "Complexidade assistencial = Alta complexidade",
+    "Ano de saída = 2016"
+  ],
+  "sql": "SELECT avg(i.VAL_SP) AS profissional_medio, count(*) AS _base, count(i.VAL_SP) AS _validos_profissional_medio\nFROM internacao i\nLEFT JOIN complexidade cx ON cx.COMPLEX = i.COMPLEX\nWHERE lower(strip_accents(cx.DESCRICAO)) = lower(strip_accents(?)) AND year(i.DT_SAIDA) = ?\nLIMIT 30001",
+  "params": [
+    "Alta complexidade",
+    2016
+  ],
+  "rows": [
+    [
+      1098.123573145018
+    ]
+  ],
+  "columns": [
+    "profissional_medio"
+  ],
+  "sql_seconds": 0.17328,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.83538545796182,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8559,
+        "input_tokens_details": {
+          "cache_write_tokens": 93,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 93
+          },
+          "cached_tokens": 8463
+        },
+        "output_tokens": 285,
+        "output_tokens_details": {
+          "reasoning_tokens": 151
+        },
+        "total_tokens": 8844
+      }
+    }
+  ],
+  "wall_seconds": 5.078462415956892,
+  "system": "agent_datasus",
+  "id": "NI09",
+  "question": "Nas AIHs de alta complexidade encerradas em 2016, qual foi o valor médio, em reais, dos serviços profissionais?"
+}

@@ -1,0 +1,53 @@
+{
+  "state": "respondido",
+  "answer": "Códigos distintos de estabelecimentos hospitalares no cadastro: 175.",
+  "context": [
+    "Unidade de análise: registros do cadastro de estabelecimentos hospitalares.",
+    "UF do estabelecimento = SC",
+    "Código de gestão do estabelecimento = 2"
+  ],
+  "sql": "SELECT count(distinct d.CNES) AS codigos_cadastrais_distintos, count(*) AS _base\nFROM hospital d\nLEFT JOIN municipios mc ON mc.CO_MUNICIPIO_6D = CASE WHEN d.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE d.MUNIC_MOV END\nWHERE lower(strip_accents(mc.SG_UF)) = lower(strip_accents(?)) AND lower(strip_accents(d.GESTAO)) = lower(strip_accents(?))\nLIMIT 30001",
+  "params": [
+    "SC",
+    "2"
+  ],
+  "rows": [
+    [
+      175
+    ]
+  ],
+  "columns": [
+    "codigos_cadastrais_distintos"
+  ],
+  "sql_seconds": 0.00256,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.1556506670312956,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8228,
+        "input_tokens_details": {
+          "cache_write_tokens": 48,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 48
+          },
+          "cached_tokens": 8177
+        },
+        "output_tokens": 209,
+        "output_tokens_details": {
+          "reasoning_tokens": 74
+        },
+        "total_tokens": 8437
+      }
+    }
+  ],
+  "wall_seconds": 4.389200250036083,
+  "system": "agent_datasus",
+  "id": "NI22",
+  "question": "No cadastro hospitalar, quantos estabelecimentos de Santa Catarina possuem código de gestão 2? Conte CNES distintos, mesmo que não tenham internações no período."
+}

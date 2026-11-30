@@ -1,0 +1,864 @@
+{
+  "state": "answered",
+  "answer": "Na amostra de 200 linhas, aparecem 200 códigos distintos de diagnóstico principal em internações com óbito registrado. Como o resultado foi limitado a uma amostra, não é possível confirmar o total de códigos distintos na base completa.",
+  "sql": "SELECT DISTINCT\n       i.DIAG_PRINC AS codigo_diagnostico,\n       COALESCE(c.DESCRICAO, cm.DESCRICAO) AS diagnostico\nFROM internacao i\nLEFT JOIN cid c ON i.DIAG_PRINC = c.CID\nLEFT JOIN cid_manuais cm ON i.DIAG_PRINC = cm.CID\nWHERE i.MORTE = TRUE\nLIMIT 20000",
+  "rows": [
+    {
+      "codigo_diagnostico": "J189",
+      "diagnostico": "Pneumonia NE"
+    },
+    {
+      "codigo_diagnostico": "I638",
+      "diagnostico": "Outr infartos cerebrais"
+    },
+    {
+      "codigo_diagnostico": "J449",
+      "diagnostico": "Doenc pulmonar obstrutiva cronica NE"
+    },
+    {
+      "codigo_diagnostico": "N300",
+      "diagnostico": "Cistite aguda"
+    },
+    {
+      "codigo_diagnostico": "C169",
+      "diagnostico": "Estomago NE"
+    },
+    {
+      "codigo_diagnostico": "N179",
+      "diagnostico": "Insuf renal aguda NE"
+    },
+    {
+      "codigo_diagnostico": "I500",
+      "diagnostico": "Insuf cardiaca congestiva"
+    },
+    {
+      "codigo_diagnostico": "B189",
+      "diagnostico": "Hepatite viral cronica NE"
+    },
+    {
+      "codigo_diagnostico": "K529",
+      "diagnostico": "Gastroenterite e colite nao-infecc NE"
+    },
+    {
+      "codigo_diagnostico": "T889",
+      "diagnostico": "Complic NE de cuidados medicos e cirurgicos"
+    },
+    {
+      "codigo_diagnostico": "I64",
+      "diagnostico": "Acid vasc cerebr NE como hemorrag isquemico"
+    },
+    {
+      "codigo_diagnostico": "K650",
+      "diagnostico": "Peritonite aguda"
+    },
+    {
+      "codigo_diagnostico": "A199",
+      "diagnostico": "Tuberc miliar NE"
+    },
+    {
+      "codigo_diagnostico": "J440",
+      "diagnostico": "Doen pulm obs cron c/inf resp ag tr resp inf"
+    },
+    {
+      "codigo_diagnostico": "J81",
+      "diagnostico": "Edema pulmonar NE de outr form"
+    },
+    {
+      "codigo_diagnostico": "J960",
+      "diagnostico": "Insuf respirat aguda"
+    },
+    {
+      "codigo_diagnostico": "I342",
+      "diagnostico": "Estenose mitral nao-reumatica"
+    },
+    {
+      "codigo_diagnostico": "C786",
+      "diagnostico": "Neopl malig secund retro- e peritonio"
+    },
+    {
+      "codigo_diagnostico": "C61",
+      "diagnostico": "Neopl malig da prostata"
+    },
+    {
+      "codigo_diagnostico": "I509",
+      "diagnostico": "Insuf cardiaca NE"
+    },
+    {
+      "codigo_diagnostico": "D487",
+      "diagnostico": "Outr localiz espec"
+    },
+    {
+      "codigo_diagnostico": "E145",
+      "diagnostico": "C/compl circulatorias perifericas"
+    },
+    {
+      "codigo_diagnostico": "J180",
+      "diagnostico": "Broncopneumonia NE"
+    },
+    {
+      "codigo_diagnostico": "C910",
+      "diagnostico": "Leucemia linfoblastica aguda"
+    },
+    {
+      "codigo_diagnostico": "P073",
+      "diagnostico": "Outr recem-nascidos de pre-termo"
+    },
+    {
+      "codigo_diagnostico": "B342",
+      "diagnostico": "Infecc p/coronavirus NE"
+    },
+    {
+      "codigo_diagnostico": "I460",
+      "diagnostico": "Parada cardiaca c/ressuscitacao bem sucedida"
+    },
+    {
+      "codigo_diagnostico": "I516",
+      "diagnostico": "Doenc cardiovascular NE"
+    },
+    {
+      "codigo_diagnostico": "C162",
+      "diagnostico": "Corpo do estomago"
+    },
+    {
+      "codigo_diagnostico": "K745",
+      "diagnostico": "Cirrose biliar SOE"
+    },
+    {
+      "codigo_diagnostico": "A084",
+      "diagnostico": "Infecc intestinal dev virus NE"
+    },
+    {
+      "codigo_diagnostico": "S858",
+      "diagnostico": "Traum de outr vasos sanguineos nivel perna"
+    },
+    {
+      "codigo_diagnostico": "B169",
+      "diagnostico": "Hepatite aguda B s/agente Delta s/coma hepat"
+    },
+    {
+      "codigo_diagnostico": "D538",
+      "diagnostico": "Outr anemias nutricionais espec"
+    },
+    {
+      "codigo_diagnostico": "A90",
+      "diagnostico": "Dengue"
+    },
+    {
+      "codigo_diagnostico": "I618",
+      "diagnostico": "Outr hemorragias intracerebrais"
+    },
+    {
+      "codigo_diagnostico": "D509",
+      "diagnostico": "Anemia p/defic de ferro NE"
+    },
+    {
+      "codigo_diagnostico": "A081",
+      "diagnostico": "Gastroenteropatia aguda p/agente de Norwalk"
+    },
+    {
+      "codigo_diagnostico": "Q899",
+      "diagnostico": "Malformacoes congen NE"
+    },
+    {
+      "codigo_diagnostico": "P619",
+      "diagnostico": "Transt hematologico perinatal NE"
+    },
+    {
+      "codigo_diagnostico": "C539",
+      "diagnostico": "Colo do utero NE"
+    },
+    {
+      "codigo_diagnostico": "C900",
+      "diagnostico": "Mieloma mult"
+    },
+    {
+      "codigo_diagnostico": "I470",
+      "diagnostico": "Arritmia ventricular p/reentrada"
+    },
+    {
+      "codigo_diagnostico": "R570",
+      "diagnostico": "Choque cardiogenico"
+    },
+    {
+      "codigo_diagnostico": "I279",
+      "diagnostico": "Cardiopatia pulmonar NE"
+    },
+    {
+      "codigo_diagnostico": "A488",
+      "diagnostico": "Outr doenc bacter espec"
+    },
+    {
+      "codigo_diagnostico": "J969",
+      "diagnostico": "Insuf respirat NE"
+    },
+    {
+      "codigo_diagnostico": "C439",
+      "diagnostico": "Melanoma maligno de pele NE"
+    },
+    {
+      "codigo_diagnostico": "S021",
+      "diagnostico": "Frat da base do cranio"
+    },
+    {
+      "codigo_diagnostico": "G919",
+      "diagnostico": "Hidrocefalia NE"
+    },
+    {
+      "codigo_diagnostico": "I130",
+      "diagnostico": "Doenc cardiaca e renal hipert c/insufic card"
+    },
+    {
+      "codigo_diagnostico": "A310",
+      "diagnostico": "Infecc pulmonar micobacteriana"
+    },
+    {
+      "codigo_diagnostico": "S060",
+      "diagnostico": "Concussao cerebral"
+    },
+    {
+      "codigo_diagnostico": "A419",
+      "diagnostico": "Septicemia NE"
+    },
+    {
+      "codigo_diagnostico": "R100",
+      "diagnostico": "Abdome agudo"
+    },
+    {
+      "codigo_diagnostico": "A499",
+      "diagnostico": "Infecc bacter NE"
+    },
+    {
+      "codigo_diagnostico": "D508",
+      "diagnostico": "Outr anemias p/defic de ferro"
+    },
+    {
+      "codigo_diagnostico": "I721",
+      "diagnostico": "Aneurisma de arteria dos membros super"
+    },
+    {
+      "codigo_diagnostico": "I219",
+      "diagnostico": "Infarto agudo do miocardio NE"
+    },
+    {
+      "codigo_diagnostico": "J849",
+      "diagnostico": "Doenc pulmonar intersticial NE"
+    },
+    {
+      "codigo_diagnostico": "S063",
+      "diagnostico": "Traum cerebral focal"
+    },
+    {
+      "codigo_diagnostico": "P599",
+      "diagnostico": "Ictericia neonatal NE"
+    },
+    {
+      "codigo_diagnostico": "I330",
+      "diagnostico": "Endocardite infecc aguda e subaguda"
+    },
+    {
+      "codigo_diagnostico": "K359",
+      "diagnostico": "Apendicite aguda SOE"
+    },
+    {
+      "codigo_diagnostico": "B59",
+      "diagnostico": "Pneumocistose"
+    },
+    {
+      "codigo_diagnostico": "K810",
+      "diagnostico": "Colecistite aguda"
+    },
+    {
+      "codigo_diagnostico": "E115",
+      "diagnostico": "C/compl circulatorias perifericas"
+    },
+    {
+      "codigo_diagnostico": "J128",
+      "diagnostico": "Outr pneumonias virais"
+    },
+    {
+      "codigo_diagnostico": "K920",
+      "diagnostico": "Hematemese"
+    },
+    {
+      "codigo_diagnostico": "K929",
+      "diagnostico": "Doenc do aparelho digestivo SOE"
+    },
+    {
+      "codigo_diagnostico": "R579",
+      "diagnostico": "Choque NE"
+    },
+    {
+      "codigo_diagnostico": "C541",
+      "diagnostico": "Endometrio"
+    },
+    {
+      "codigo_diagnostico": "S721",
+      "diagnostico": "Frat pertrocanterica"
+    },
+    {
+      "codigo_diagnostico": "A303",
+      "diagnostico": "Hanseniase dimorfa"
+    },
+    {
+      "codigo_diagnostico": "C349",
+      "diagnostico": "Bronquios ou pulmoes NE"
+    },
+    {
+      "codigo_diagnostico": "K297",
+      "diagnostico": "Gastrite NE"
+    },
+    {
+      "codigo_diagnostico": "N189",
+      "diagnostico": "Insuf renal cronica NE"
+    },
+    {
+      "codigo_diagnostico": "J90",
+      "diagnostico": "Derrame pleural NCOP"
+    },
+    {
+      "codigo_diagnostico": "J984",
+      "diagnostico": "Outr transt pulmonares"
+    },
+    {
+      "codigo_diagnostico": "C259",
+      "diagnostico": "Pancreas NE"
+    },
+    {
+      "codigo_diagnostico": "D381",
+      "diagnostico": "Traqueia bronquios e pulmao"
+    },
+    {
+      "codigo_diagnostico": "D430",
+      "diagnostico": "Encefalo supratentorial"
+    },
+    {
+      "codigo_diagnostico": "S068",
+      "diagnostico": "Outr traum intracranianos"
+    },
+    {
+      "codigo_diagnostico": "S829",
+      "diagnostico": "Frat da perna parte NE"
+    },
+    {
+      "codigo_diagnostico": "G571",
+      "diagnostico": "Meralgia parestesica"
+    },
+    {
+      "codigo_diagnostico": "N133",
+      "diagnostico": "Outr hidronefroses e as NE"
+    },
+    {
+      "codigo_diagnostico": "G308",
+      "diagnostico": "Outr form de doenc de Alzheimer"
+    },
+    {
+      "codigo_diagnostico": "N188",
+      "diagnostico": "Outr insuf renal cronica"
+    },
+    {
+      "codigo_diagnostico": "A91",
+      "diagnostico": "Febre hemorragica dev virus do dengue"
+    },
+    {
+      "codigo_diagnostico": "P228",
+      "diagnostico": "Outr desconfortos respirat do recem-nascido"
+    },
+    {
+      "codigo_diagnostico": "I248",
+      "diagnostico": "Outr form doenc isquemica aguda do coracao"
+    },
+    {
+      "codigo_diagnostico": "J989",
+      "diagnostico": "Transt respirat NE"
+    },
+    {
+      "codigo_diagnostico": "J158",
+      "diagnostico": "Outr pneumonias bacter"
+    },
+    {
+      "codigo_diagnostico": "R072",
+      "diagnostico": "Dor precordial"
+    },
+    {
+      "codigo_diagnostico": "C91",
+      "diagnostico": "Leucemia linfoide"
+    },
+    {
+      "codigo_diagnostico": "R10",
+      "diagnostico": "Dor abdominal e pelvica"
+    },
+    {
+      "codigo_diagnostico": "K319",
+      "diagnostico": "Doenc do estomago e do duodeno SOE"
+    },
+    {
+      "codigo_diagnostico": "C509",
+      "diagnostico": "Mama NE"
+    },
+    {
+      "codigo_diagnostico": "T813",
+      "diagnostico": "Deiscencia de ferida cirurgica NCOP"
+    },
+    {
+      "codigo_diagnostico": "P368",
+      "diagnostico": "Outr septicemias bacter do recem-nascido"
+    },
+    {
+      "codigo_diagnostico": "J852",
+      "diagnostico": "Abscesso do pulmao s/pneumonia"
+    },
+    {
+      "codigo_diagnostico": "J448",
+      "diagnostico": "Outr form espec doenc pulmonar obstrut cron"
+    },
+    {
+      "codigo_diagnostico": "A418",
+      "diagnostico": "Outr septicemias espec"
+    },
+    {
+      "codigo_diagnostico": "T630",
+      "diagnostico": "Veneno de serpente"
+    },
+    {
+      "codigo_diagnostico": "S924",
+      "diagnostico": "Frat do halux"
+    },
+    {
+      "codigo_diagnostico": "K564",
+      "diagnostico": "Outr obstrucoes do intestino"
+    },
+    {
+      "codigo_diagnostico": "I255",
+      "diagnostico": "Miocardiopatia isquemica"
+    },
+    {
+      "codigo_diagnostico": "J159",
+      "diagnostico": "Pneumonia bacter NE"
+    },
+    {
+      "codigo_diagnostico": "K808",
+      "diagnostico": "Outr colelitiases"
+    },
+    {
+      "codigo_diagnostico": "I616",
+      "diagnostico": "Hemorragia intracerebral de mult localiz"
+    },
+    {
+      "codigo_diagnostico": "I422",
+      "diagnostico": "Outr cardiomiopatias hipertroficas"
+    },
+    {
+      "codigo_diagnostico": "C159",
+      "diagnostico": "Esofago NE"
+    },
+    {
+      "codigo_diagnostico": "T131",
+      "diagnostico": "Ferim de membro infer nivel NE"
+    },
+    {
+      "codigo_diagnostico": "K703",
+      "diagnostico": "Cirrose hepatica alcoolica"
+    },
+    {
+      "codigo_diagnostico": "B199",
+      "diagnostico": "Hepatite viral NE s/coma"
+    },
+    {
+      "codigo_diagnostico": "C767",
+      "diagnostico": "Outr localiz mal definidas"
+    },
+    {
+      "codigo_diagnostico": "C399",
+      "diagnostico": "Localiz mal definidas do aparelho respirat"
+    },
+    {
+      "codigo_diagnostico": "A490",
+      "diagnostico": "Infecc estafilococica NE"
+    },
+    {
+      "codigo_diagnostico": "N180",
+      "diagnostico": "Doenc renal em estadio final"
+    },
+    {
+      "codigo_diagnostico": "Q038",
+      "diagnostico": "Outr hidrocefalia congen"
+    },
+    {
+      "codigo_diagnostico": "G459",
+      "diagnostico": "Isquemia cerebral transitoria NE"
+    },
+    {
+      "codigo_diagnostico": "J218",
+      "diagnostico": "Bronquiolite aguda dev outr microorg espec"
+    },
+    {
+      "codigo_diagnostico": "P369",
+      "diagnostico": "Septicemia bacter NE do recem-nascido"
+    },
+    {
+      "codigo_diagnostico": "I428",
+      "diagnostico": "Outr cardiomiopatias"
+    },
+    {
+      "codigo_diagnostico": "C490",
+      "diagnostico": "Tec conjuntivo e moles cabeca face e pescoco"
+    },
+    {
+      "codigo_diagnostico": "I060",
+      "diagnostico": "Estenose aortica reumatica"
+    },
+    {
+      "codigo_diagnostico": "J931",
+      "diagnostico": "Outr form de pneumotorax espontaneo"
+    },
+    {
+      "codigo_diagnostico": "B250",
+      "diagnostico": "Pneumonite p/citomegalovirus"
+    },
+    {
+      "codigo_diagnostico": "I229",
+      "diagnostico": "Infarto do miocardio recorrente localiz NE"
+    },
+    {
+      "codigo_diagnostico": "C56",
+      "diagnostico": "Neopl malig do ovario"
+    },
+    {
+      "codigo_diagnostico": "N390",
+      "diagnostico": "Infecc do trato urinario de localiz NE"
+    },
+    {
+      "codigo_diagnostico": "E137",
+      "diagnostico": "C/complic mult"
+    },
+    {
+      "codigo_diagnostico": "P285",
+      "diagnostico": "Insuf respirat do recem-nascido"
+    },
+    {
+      "codigo_diagnostico": "E440",
+      "diagnostico": "Desnutric proteico-calorica moderada"
+    },
+    {
+      "codigo_diagnostico": "C549",
+      "diagnostico": "Corpo do utero NE"
+    },
+    {
+      "codigo_diagnostico": "S272",
+      "diagnostico": "Hemopneumotorax traum"
+    },
+    {
+      "codigo_diagnostico": "I442",
+      "diagnostico": "Bloqueio atrioventricular total"
+    },
+    {
+      "codigo_diagnostico": "J441",
+      "diagnostico": "Doenc pulmonar obstr cron c/exacerb aguda NE"
+    },
+    {
+      "codigo_diagnostico": "C139",
+      "diagnostico": "Hipofaringe NE"
+    },
+    {
+      "codigo_diagnostico": "A509",
+      "diagnostico": "Sifilis congen NE"
+    },
+    {
+      "codigo_diagnostico": "D128",
+      "diagnostico": "Reto"
+    },
+    {
+      "codigo_diagnostico": "S065",
+      "diagnostico": "Hemorragia subdural dev traum"
+    },
+    {
+      "codigo_diagnostico": "G468",
+      "diagnostico": "Outr sindr vasc cerebr doenc cerebrovascular"
+    },
+    {
+      "codigo_diagnostico": "J110",
+      "diagnostico": "Influenza c/pneumonia dev virus nao ident"
+    },
+    {
+      "codigo_diagnostico": "D649",
+      "diagnostico": "Anemia NE"
+    },
+    {
+      "codigo_diagnostico": "I110",
+      "diagnostico": "Doenc cardiaca hipertensiva c/insuf cardiaca"
+    },
+    {
+      "codigo_diagnostico": "C341",
+      "diagnostico": "Lobo super bronquio ou pulmao"
+    },
+    {
+      "codigo_diagnostico": "K768",
+      "diagnostico": "Outr doenc espec do figado"
+    },
+    {
+      "codigo_diagnostico": "E148",
+      "diagnostico": "C/compl NE"
+    },
+    {
+      "codigo_diagnostico": "N359",
+      "diagnostico": "Estenose uretral NE"
+    },
+    {
+      "codigo_diagnostico": "K566",
+      "diagnostico": "Outr form de obstrucao intestinal e as NE"
+    },
+    {
+      "codigo_diagnostico": "N151",
+      "diagnostico": "Abscesso renal e perinefretico"
+    },
+    {
+      "codigo_diagnostico": "C221",
+      "diagnostico": "Carcinoma de vias biliares intra-hepaticas"
+    },
+    {
+      "codigo_diagnostico": "I469",
+      "diagnostico": "Parada cardiaca NE"
+    },
+    {
+      "codigo_diagnostico": "I669",
+      "diagnostico": "Oclusao e estenose de arteria cerebral NE"
+    },
+    {
+      "codigo_diagnostico": "A159",
+      "diagnostico": "Tuberc NE vias respir c/conf bacter histol"
+    },
+    {
+      "codigo_diagnostico": "C920",
+      "diagnostico": "Leucemia mieloide aguda"
+    },
+    {
+      "codigo_diagnostico": "G458",
+      "diagnostico": "Outr acid isquemicos cerebr trans sindr corr"
+    },
+    {
+      "codigo_diagnostico": "A318",
+      "diagnostico": "Outr infecc micobacterianas"
+    },
+    {
+      "codigo_diagnostico": "N309",
+      "diagnostico": "Cistite NE"
+    },
+    {
+      "codigo_diagnostico": "C188",
+      "diagnostico": "Lesao invasiva do colon"
+    },
+    {
+      "codigo_diagnostico": "S066",
+      "diagnostico": "Hemorragia subaracnoide dev traum"
+    },
+    {
+      "codigo_diagnostico": "N111",
+      "diagnostico": "Pielonefrite obstrutiva cronica"
+    },
+    {
+      "codigo_diagnostico": "G911",
+      "diagnostico": "Hidrocefalia obstrutiva"
+    },
+    {
+      "codigo_diagnostico": "P072",
+      "diagnostico": "Imaturidade extrema"
+    },
+    {
+      "codigo_diagnostico": "A09",
+      "diagnostico": "Diarreia e gastroenterite orig infecc presum"
+    },
+    {
+      "codigo_diagnostico": "K661",
+      "diagnostico": "Hemoperitonio"
+    },
+    {
+      "codigo_diagnostico": "G936",
+      "diagnostico": "Edema cerebral"
+    },
+    {
+      "codigo_diagnostico": "G918",
+      "diagnostico": "Outr form de hidrocefalia"
+    },
+    {
+      "codigo_diagnostico": "I260",
+      "diagnostico": "Embolia pulmonar c/menc cor pulmonale agudo"
+    },
+    {
+      "codigo_diagnostico": "T010",
+      "diagnostico": "Ferim envolv a cabeca c/o pescoco"
+    },
+    {
+      "codigo_diagnostico": "S110",
+      "diagnostico": "Ferim envolv a laringe e a traqueia"
+    },
+    {
+      "codigo_diagnostico": "B171",
+      "diagnostico": "Hepatite aguda C"
+    },
+    {
+      "codigo_diagnostico": "N110",
+      "diagnostico": "Pielonefrite nao-obstrut cron assoc refluxo"
+    },
+    {
+      "codigo_diagnostico": "S364",
+      "diagnostico": "Traum do intestino delgado"
+    },
+    {
+      "codigo_diagnostico": "I620",
+      "diagnostico": "Hemorragia subdural"
+    },
+    {
+      "codigo_diagnostico": "A929",
+      "diagnostico": "Febre viral transm p/mosquitos NE"
+    },
+    {
+      "codigo_diagnostico": "A327",
+      "diagnostico": "Septicemia listeriotica"
+    },
+    {
+      "codigo_diagnostico": "K700",
+      "diagnostico": "Figado gorduroso alcoolico"
+    },
+    {
+      "codigo_diagnostico": "K598",
+      "diagnostico": "Outr transt funcionais espec do intestino"
+    },
+    {
+      "codigo_diagnostico": "J100",
+      "diagnostico": "Influenza c/pneum dev virus influenza ident"
+    },
+    {
+      "codigo_diagnostico": "S318",
+      "diagnostico": "Ferim de outr partes e de partes NE abdome"
+    },
+    {
+      "codigo_diagnostico": "I850",
+      "diagnostico": "Varizes esofagianas sangrantes"
+    },
+    {
+      "codigo_diagnostico": "I10",
+      "diagnostico": "Hipertensao essencial"
+    },
+    {
+      "codigo_diagnostico": "D410",
+      "diagnostico": "Rim"
+    },
+    {
+      "codigo_diagnostico": "D539",
+      "diagnostico": "Anemia nutricional NE"
+    },
+    {
+      "codigo_diagnostico": "K850",
+      "diagnostico": "Pancreatite aguda idiopática"
+    },
+    {
+      "codigo_diagnostico": "I120",
+      "diagnostico": "Doenc renal hipertensiva c/insuf renal"
+    },
+    {
+      "codigo_diagnostico": "C161",
+      "diagnostico": "Fundo do estomago"
+    },
+    {
+      "codigo_diagnostico": "I158",
+      "diagnostico": "Outr form de hipertensao secund"
+    },
+    {
+      "codigo_diagnostico": "J129",
+      "diagnostico": "Pneumonia viral NE"
+    },
+    {
+      "codigo_diagnostico": "D732",
+      "diagnostico": "Esplenomegalia congestiva cronica"
+    },
+    {
+      "codigo_diagnostico": "C229",
+      "diagnostico": "Neopl malig do figado NE"
+    },
+    {
+      "codigo_diagnostico": "I220",
+      "diagnostico": "Infarto do miocardio recorrente parede ant"
+    },
+    {
+      "codigo_diagnostico": "C679",
+      "diagnostico": "Bexiga SOE"
+    },
+    {
+      "codigo_diagnostico": "A491",
+      "diagnostico": "Infecc estreptococica NE"
+    },
+    {
+      "codigo_diagnostico": "C967",
+      "diagnostico": "Outr neop mal espec tec linf hematop e relac"
+    },
+    {
+      "codigo_diagnostico": "K275",
+      "diagnostico": "Cronica ou NE c/perfuracao"
+    },
+    {
+      "codigo_diagnostico": "K250",
+      "diagnostico": "Aguda c/hemorragia"
+    },
+    {
+      "codigo_diagnostico": "C01",
+      "diagnostico": "Neopl malig da base da lingua"
+    }
+  ],
+  "columns": [
+    "codigo_diagnostico",
+    "diagnostico"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.3695967919775285,
+  "executed": true,
+  "kind": "answered",
+  "latency": 6.8436082499683835,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12446,
+        "completion_tokens": 460,
+        "total_tokens": 12906,
+        "prompt_tokens_details": {
+          "cached_tokens": 12443,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 262,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 1061,
+        "completion_tokens": 50,
+        "total_tokens": 1111,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1058,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 7.6253207919653505,
+  "system": "health-system-chatbot",
+  "id": "GT129",
+  "question": "Quais códigos distintos de diagnóstico principal aparecem nas internações com óbito registrado?"
+}

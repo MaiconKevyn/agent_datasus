@@ -1,0 +1,91 @@
+{
+  "state": "respondido",
+  "answer": "Região de saúde de residência: Região 10 - Capital e Vale do Gravataí — Internações (AIHs): 2.718.214.\nRegião de saúde de residência: Região 08 - Vale do Caí e Metropolitana — Internações (AIHs): 971.380.\nRegião de saúde de residência: Região 21 - Sul — Internações (AIHs): 938.095.\nRegião de saúde de residência: Região 07 - Vale dos Sinos — Internações (AIHs): 866.291.\nRegião de saúde de residência: Região 17 - Planalto — Internações (AIHs): 577.772.\nRegião de saúde de residência: Região 03 - Fronteira Oeste — Internações (AIHs): 556.795.\nRegião de saúde de residência: Região 23 - Caxias e Hortênsias — Internações (AIHs): 509.976.\nRegião de saúde de residência: Região 01 - Verdes Campos — Internações (AIHs): 463.791.\nRegião de saúde de residência: Região 09 - Carbonífera/Costa Doce — Internações (AIHs): 455.784.\nRegião de saúde de residência: Região 28 - Vinte e Oito — Internações (AIHs): 442.800.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "UF de residência = RS",
+    "Ranking solicitado: 10 grupos por Internações (AIHs)."
+  ],
+  "sql": "SELECT mr.NO_REGIAO_SAUDE AS regiao_saude_res, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nWHERE lower(strip_accents(mr.SG_UF)) = lower(strip_accents(?))\nGROUP BY 1\nORDER BY aihs DESC NULLS LAST, regiao_saude_res ASC NULLS LAST\nLIMIT 10",
+  "params": [
+    "RS"
+  ],
+  "rows": [
+    [
+      "Região 10 - Capital e Vale do Gravataí",
+      2718214
+    ],
+    [
+      "Região 08 - Vale do Caí e Metropolitana",
+      971380
+    ],
+    [
+      "Região 21 - Sul",
+      938095
+    ],
+    [
+      "Região 07 - Vale dos Sinos",
+      866291
+    ],
+    [
+      "Região 17 - Planalto",
+      577772
+    ],
+    [
+      "Região 03 - Fronteira Oeste",
+      556795
+    ],
+    [
+      "Região 23 - Caxias e Hortênsias",
+      509976
+    ],
+    [
+      "Região 01 - Verdes Campos",
+      463791
+    ],
+    [
+      "Região 09 - Carbonífera/Costa Doce",
+      455784
+    ],
+    [
+      "Região 28 - Vinte e Oito",
+      442800
+    ]
+  ],
+  "columns": [
+    "regiao_saude_res",
+    "aihs"
+  ],
+  "sql_seconds": 0.18687,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.198065290984232,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5647,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5644
+        },
+        "output_tokens": 116,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 5763
+      }
+    }
+  ],
+  "wall_seconds": 3.859053792024497,
+  "system": "agent_datasus",
+  "id": "GT188",
+  "question": "Quais são as 10 regiões de saúde do Rio Grande do Sul com mais internações de residentes no estado, considerando as internações registradas na base?"
+}

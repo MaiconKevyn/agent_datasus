@@ -1,0 +1,105 @@
+{
+  "id": "GT114",
+  "original": {
+    "id": "GT114",
+    "difficulty": "hard",
+    "question": "Qual a distribuição dos métodos contraceptivos utilizados por pacientes em internações obstétricas, incluindo os casos sem informação?",
+    "query": "SELECT COALESCE(c.\"DESCRICAO\", 'SEM INFORMACAO') AS metodo_contraceptivo, COUNT(*) AS total_internacoes FROM internacoes i LEFT JOIN contraceptivos c ON i.\"CONTRACEP1\" = c.\"CONTRACEPTIVO\" WHERE i.\"ESPEC\" = 2 GROUP BY COALESCE(c.\"DESCRICAO\", 'SEM INFORMACAO') ORDER BY total_internacoes DESC;",
+    "tables": [
+      "internacoes",
+      "contraceptivos"
+    ],
+    "notes": "HARD: LEFT JOIN with COALESCE to preserve NULL/unmatched rows as 'SEM INFORMACAO'. CRITICAL: contraceptivos PK is 'CONTRACEPTIVO' (not 'CONTRACEP1'). Filter ESPEC=2 for obstetric. Top: SEM INFORMACAO 2,858,216; PRESERVATIVO 12,433; HORMONIO ORAL 7,323.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...') AS metodo_contraceptivo, COUNT(*) AS total_internacoes FROM internacoes i LEFT JOIN contraceptivos c ON i.\"CONTRACEP1...\n                                                                          ^",
+    "seconds": 0.000647124950774014,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual a distribuição dos métodos contraceptivos utilizados por pacientes em internações obstétricas, incluindo os casos sem informação?",
+    "sql": "SELECT COALESCE(c.\"DESCRICAO\", 'SEM INFORMACAO') AS metodo_contraceptivo, COUNT(*) AS total_internacoes FROM internacao i LEFT JOIN contraceptivos c ON i.\"CONTRACEP1\" = c.\"CONTRACEPTIVO\" WHERE i.\"ESPEC\" = 2 GROUP BY COALESCE(c.\"DESCRICAO\", 'SEM INFORMACAO') ORDER BY total_internacoes DESC",
+    "category": "join_dimensao",
+    "prior_reason": "'Obstétricas' aceita ESPEC 2 ou capítulo O."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual a distribuição dos métodos contraceptivos registrados no campo CONTRACEP1 por internação obstétrica (ESPEC = 2), incluindo os casos sem informação?",
+    "reason": "O SQL corresponde ao filtro de internação obstétrica e preserva registros sem correspondência na dimensão. Porém, conta internações (AIHs), não pacientes distintos, e considera apenas CONTRACEP1; a pergunta foi ajustada para explicitar essa granularidade e esse campo."
+  },
+  "status": "Corrected",
+  "question": "Qual a distribuição dos métodos contraceptivos registrados no campo CONTRACEP1 por internação obstétrica (ESPEC = 2), incluindo os casos sem informação?",
+  "sql": "SELECT COALESCE(c.\"DESCRICAO\", 'SEM INFORMACAO') AS metodo_contraceptivo, COUNT(*) AS total_internacoes FROM internacao i LEFT JOIN contraceptivos c ON i.\"CONTRACEP1\" = c.\"CONTRACEPTIVO\" WHERE i.\"ESPEC\" = 2 GROUP BY COALESCE(c.\"DESCRICAO\", 'SEM INFORMACAO') ORDER BY total_internacoes DESC",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "metodo_contraceptivo",
+      "total_internacoes"
+    ],
+    "rows": [
+      [
+        "SEM INFORMACAO",
+        37020978
+      ],
+      [
+        "Preservativo",
+        351270
+      ],
+      [
+        "Hormônio oral",
+        316376
+      ],
+      [
+        "Coito interrompido",
+        37108
+      ],
+      [
+        "LAM",
+        29925
+      ],
+      [
+        "DIU",
+        24195
+      ],
+      [
+        "Hormônio injetável",
+        22155
+      ],
+      [
+        "Diafragma",
+        6754
+      ],
+      [
+        "Ogino Knaus",
+        5058
+      ],
+      [
+        "Billings",
+        3256
+      ],
+      [
+        "Espermicida",
+        2799
+      ],
+      [
+        "Cinto térmico",
+        1723
+      ],
+      [
+        "Temperatura basal",
+        843
+      ]
+    ],
+    "truncated": false,
+    "seconds": 3.6527125839493237
+  },
+  "difficulty": "hard",
+  "category": "join_dimensao",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta esclarecida pede métodos registrados em CONTRACEP1 por internação obstétrica. ESPEC = 2 identifica internações obstétricas no SIHRD9, e cada linha de internacao corresponde a uma AIH, então COUNT(*) conta internações — não pessoas únicas. O LEFT JOIN preserva registros sem descrição correspondente e COALESCE os inclui em “SEM INFORMACAO”; a junção com contraceptivos é adequada ao campo. O resultado deve ser entendido como distribuição por internação, não por paciente único."
+  }
+}

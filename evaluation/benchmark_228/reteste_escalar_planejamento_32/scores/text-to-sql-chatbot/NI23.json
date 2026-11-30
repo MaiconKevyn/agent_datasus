@@ -1,0 +1,47 @@
+{
+  "id": "NI23",
+  "system": "text-to-sql-chatbot",
+  "category": "Cadastro",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "regioes_de_saude"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        10
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 10,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta informa 10, igual ao resultado esperado, e responde à pergunta. Porém, o SQL não remove espaços antes de testar nomes vazios; assim, poderia contar valores compostos apenas por espaços, ao contrário da referência, que usa TRIM. A coincidência do total não comprova equivalência semântica.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta filtra municípios de Alagoas, exclui valores nulos e strings vazias de NO_REGIAO_SAUDE e conta os nomes distintos. A execução retorna 10, sustentando a resposta e a explicação de “nome informado”."
+  }
+}

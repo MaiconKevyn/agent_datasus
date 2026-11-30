@@ -1,0 +1,77 @@
+{
+  "id": "GT039",
+  "original": {
+    "id": "GT039",
+    "difficulty": "medium",
+    "question": "Quais são as três causas de morte mais frequentes entre mulheres?",
+    "query": "SELECT c.\"DESCRICAO\", COUNT(*) AS total_mortes FROM internacoes i JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" WHERE i.\"SEXO\" = 3 AND i.\"MORTE\" = true AND i.\"DIAG_PRINC\" IS NOT NULL GROUP BY c.\"DESCRICAO\" ORDER BY total_mortes DESC LIMIT 3;",
+    "tables": [
+      "internacoes",
+      "cid"
+    ],
+    "notes": "Policy update: analytical death-cause questions use internacoes.DIAG_PRINC joined to cid with MORTE = true; CID_MORTE is audit-only and is not the default death-cause dimension.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT c.\"DESCRICAO\", COUNT(*) AS total_mortes FROM internacoes i JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" WHERE...\n                                                            ^",
+    "seconds": 0.0014616659609600902,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais são as três causas de morte mais frequentes entre mulheres?",
+    "sql": "SELECT i.CID_MORTE AS cid, c.DESCRICAO AS causa_morte, COUNT(*) AS total_mortes\nFROM internacao i LEFT JOIN cid c ON i.CID_MORTE = c.CID\nWHERE i.SEXO IN (2, 3) AND i.MORTE AND i.CID_MORTE NOT IN ('', '0000')\nGROUP BY 1, 2 ORDER BY total_mortes DESC LIMIT 3",
+    "category": "join_dimensao",
+    "prior_reason": "Mesmo problema de placeholder do gt_gt048."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais são as três causas de morte mais frequentes entre mulheres, considerando como causa o diagnóstico principal registrado na AIH?",
+    "sql": "SELECT i.DIAG_PRINC AS cid, c.DESCRICAO AS causa, COUNT(*) AS total_mortes\nFROM internacao i\nLEFT JOIN cid c ON i.DIAG_PRINC = c.CID\nWHERE i.SEXO = 3 AND i.MORTE = TRUE\nGROUP BY i.DIAG_PRINC, c.DESCRICAO\nORDER BY total_mortes DESC, cid ASC\nLIMIT 3;",
+    "reason": "A consulta candidata usa CID_MORTE, que é dado real apenas de 2008 a 2014 e não é a dimensão padrão para esta análise; a intenção define a causa pelo diagnóstico principal da AIH entre internações com óbito. No fato, SEXO = 3 representa mulheres; o código 2 não aparece. O LEFT JOIN evita excluir diagnósticos principais ausentes da dimensão cid, e o desempate por código torna a seleção reproduzível.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Quais são as três causas de morte mais frequentes entre mulheres, considerando como causa o diagnóstico principal registrado na AIH?",
+      "reason": "A redação explicita corretamente o diagnóstico principal como dimensão da causa, conforme a convenção indicada. O filtro SEXO = 3 identifica mulheres no fato, e MORTE = TRUE seleciona óbitos. O LEFT JOIN preserva diagnósticos sem correspondência na dimensão CID, e a contagem permanece no grão de AIH."
+    }
+  },
+  "status": "Ambiguous",
+  "question": "Quais são as três causas de óbito registradas mais frequentes entre as internações de mulheres com causa de óbito informada?",
+  "sql": "SELECT i.CID_MORTE AS cid, coalesce(c.DESCRICAO,m.DESCRICAO) AS causa, count(*) AS total FROM internacao i LEFT JOIN cid c ON i.CID_MORTE=c.CID LEFT JOIN cid_manuais m ON i.CID_MORTE=m.CID WHERE i.MORTE AND i.SEXO IN (2,3) AND i.CID_MORTE NOT IN ('','0','0000') GROUP BY 1,2 ORDER BY total DESC,cid LIMIT 3",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "cid",
+      "causa",
+      "total"
+    ],
+    "rows": [
+      [
+        "J960",
+        "Insuf respirat aguda",
+        119388
+      ],
+      [
+        "A419",
+        "Septicemia NE",
+        105266
+      ],
+      [
+        "I469",
+        "Parada cardiaca NE",
+        73876
+      ]
+    ],
+    "truncated": false,
+    "seconds": 1.022575874987524
+  },
+  "difficulty": "medium",
+  "category": "join_dimensao",
+  "manual_reason": "Usada a causa registrada no CID_MORTE, cuja cobertura é parcial.",
+  "confirmation": {
+    "ok": false,
+    "status": "Ambiguous",
+    "reason": "A reformulação e o SQL são semanticamente alinhados para contar internações de mulheres com óbito e CID_MORTE informado: SEXO IN (2,3) representa feminino no fato, e os joins às tabelas CID não devem duplicar registros. Porém, CID_MORTE só tem cobertura real de 2008 a 2014; excluir os placeholders elimina os anos seguintes sem explicitar essa perda. Assim, os resultados são apenas do período histórico com causa codificada, não um ranking geral de causas de óbito entre mulheres. Além disso, a unidade contada é internação, não pessoa única."
+  }
+}

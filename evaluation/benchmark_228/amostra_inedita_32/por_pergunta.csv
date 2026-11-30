@@ -1,0 +1,912 @@
+﻿id,agente,categoria,pergunta,classe,correta,equivalente,sql_semantico,sql_executado,comparador_direto,sem_resposta,estado_nativo,tipo_nativo,resposta,sql,parametros,motivo
+NI01,agent_datasus,Produção,Quantas internações de urgência começaram em fevereiro de 2016 em todo o Brasil?,Correct,True,True,True,True,True,False,respondido,answered,Internações (AIHs): 725.451.,"SELECT count(*) AS aihs, count(*) AS _base
+FROM internacao i
+LEFT JOIN car_int ci ON ci.CAR_INT = i.CAR_INT
+WHERE lower(strip_accents(ci.DESCRICAO)) = lower(strip_accents(?)) AND (i.DT_INTER BETWEEN ? AND ?)
+LIMIT 30001","[""Urgência"", ""2016-02-01"", ""2016-02-29""]","A resposta informa 725.451 internações (AIHs), igual ao resultado esperado de 725.451 para internações de urgência iniciadas em fevereiro de 2016. O SQL filtra o mês completo de fevereiro de 2016 e o caráter de urgência; a coluna auxiliar _base não altera o resultado solicitado."
+NI01,health-system-chatbot,Produção,Quantas internações de urgência começaram em fevereiro de 2016 em todo o Brasil?,Correct,True,True,True,True,True,False,answered,answered,"Foram registradas 725.451 internações de urgência com entrada em fevereiro de 2016, em todo o Brasil. «Começaram» foi interpretado como a data de entrada na internação.","SELECT COUNT(*) AS internacoes
+FROM internacao
+WHERE CAR_INT = 2
+  AND DT_INTER >= DATE '2016-02-01'
+  AND DT_INTER < DATE '2016-03-01'",null,"A resposta informa 725.451 internações de urgência em todo o Brasil, iniciadas em fevereiro de 2016. O SQL filtra internações de urgência (CAR_INT = 2) com data de entrada entre 1º de fevereiro e 1º de março de 2016, e retorna 725.451."
+NI01,text-to-sql-chatbot,Produção,Quantas internações de urgência começaram em fevereiro de 2016 em todo o Brasil?,Correct,True,True,True,True,True,False,answered,answered,"Foram **725.451 internações de urgência** com data de entrada em fevereiro de 2016, em todo o Brasil. «Começaram» foi interpretado como a data de entrada, não a data de alta.","SELECT COUNT(*) AS internacoes_urgencia
+FROM internacao
+WHERE CAR_INT = 2
+  AND DT_INTER >= DATE '2016-02-01'
+  AND DT_INTER < DATE '2016-03-01'",null,"A resposta informa 725.451 internações de urgência em todo o Brasil, iniciadas em fevereiro de 2016. O SQL conta registros com CAR_INT = 2 e data de entrada entre 1º de fevereiro (inclusive) e 1º de março (exclusive); o resultado obtido é 725451, conforme o esperado."
+NI01,agent-txt2sql-langgraph,Produção,Quantas internações de urgência começaram em fevereiro de 2016 em todo o Brasil?,Correct,True,True,True,True,True,False,answerable,answered,"Em fevereiro de 2016, começaram **725.451 internações de urgência** em todo o Brasil.",SELECT COUNT(*) AS total_internacoes FROM internacao WHERE CAR_INT = 2 AND DT_INTER >= DATE '2016-02-01' AND DT_INTER < DATE '2016-03-01';,null,"A resposta informa 725.451 internações de urgência iniciadas em fevereiro de 2016 no Brasil, igual ao resultado esperado e ao obtido pela consulta. A consulta usa o filtro de urgência e o intervalo de datas solicitado."
+NI02,agent_datasus,Produção,Quantas altas de pacientes com 90 anos completos ou mais ocorreram no primeiro semestre de 2019?,Correct,True,True,True,True,True,False,respondido,answered,Internações (AIHs): 71.501.,"SELECT count(*) AS aihs, count(*) AS _base
+FROM internacao i
+WHERE i.IDADE >= ? AND (i.DT_SAIDA BETWEEN ? AND ? OR i.DT_SAIDA BETWEEN ? AND ? OR i.DT_SAIDA BETWEEN ? AND ? OR i.DT_SAIDA BETWEEN ? AND ? OR i.DT_SAIDA BETWEEN ? AND ? OR i.DT_SAIDA BETWEEN ? AND ?)
+LIMIT 30001","[90, ""2019-01-01"", ""2019-01-31"", ""2019-02-01"", ""2019-02-28"", ""2019-03-01"", ""2019-03-31"", ""2019-04-01"", ""2019-04-30"", ""2019-05-01"", ""2019-05-31"", ""2019-06-01"", ""2019-06-30""]","A resposta informa 71.501 internações (AIHs), igual ao resultado esperado para pacientes com idade ≥ 90 anos e saída no primeiro semestre de 2019. A consulta executada aplica esse filtro e retorna 71.501; a coluna auxiliar não altera o valor solicitado."
+NI02,health-system-chatbot,Produção,Quantas altas de pacientes com 90 anos completos ou mais ocorreram no primeiro semestre de 2019?,Correct,True,True,True,True,True,False,answered,answered,Ocorreram 71.501 altas de pacientes com 90 anos ou mais no primeiro semestre de 2019.,"SELECT COUNT(*) AS altas
+FROM internacao
+WHERE year(DT_SAIDA) = 2019
+  AND month(DT_SAIDA) BETWEEN 1 AND 6
+  AND IDADE >= 90",null,"A resposta informa 71.501 altas, igual ao resultado obtido e ao esperado. O filtro considera idade maior ou igual a 90 anos e datas de saída entre janeiro e junho de 2019."
+NI02,text-to-sql-chatbot,Produção,Quantas altas de pacientes com 90 anos completos ou mais ocorreram no primeiro semestre de 2019?,Correct,True,True,True,True,True,False,answered,answered,Ocorreram 71.501 altas de pacientes com 90 anos completos ou mais no primeiro semestre de 2019.,"SELECT COUNT(*) AS altas
+FROM internacao
+WHERE IDADE >= 90
+  AND year(DT_SAIDA) = 2019
+  AND month(DT_SAIDA) BETWEEN 1 AND 6",null,"A resposta informa 71.501 altas para pacientes com 90 anos ou mais no primeiro semestre de 2019, correspondendo ao resultado da consulta. O filtro por ano de saída igual a 2019 e mês entre 1 e 6 é equivalente ao intervalo de datas solicitado."
+NI02,agent-txt2sql-langgraph,Produção,Quantas altas de pacientes com 90 anos completos ou mais ocorreram no primeiro semestre de 2019?,Correct,True,True,True,True,True,False,answerable,answered,Ocorreram **71.501 altas** de pacientes com 90 anos ou mais no primeiro semestre de 2019.,SELECT COUNT(*) AS total_altas FROM internacao WHERE IDADE >= 90 AND DT_SAIDA >= DATE '2019-01-01' AND DT_SAIDA < DATE '2019-07-01';,null,"A resposta informa 71.501 altas, correspondendo ao resultado obtido para pacientes com idade igual ou superior a 90 anos e data de saída no primeiro semestre de 2019."
+NI03,agent_datasus,Produção,"Das internações encerradas em 2017, quantas começaram em um ano anterior a 2017?",Correct,True,True,True,True,True,False,respondido,answered,Internações (AIHs): 107.650.,"SELECT count(*) AS aihs, count(*) AS _base
+FROM internacao i
+WHERE year(i.DT_SAIDA) = ? AND year(i.DT_INTER) < ?
+LIMIT 30001","[2017, 2017]","A resposta informa 107.650 internações, igual ao resultado esperado. O SQL conta as internações com saída em 2017 e entrada anterior a 2017; a coluna auxiliar _base não altera o resultado solicitado."
+NI03,health-system-chatbot,Produção,"Das internações encerradas em 2017, quantas começaram em um ano anterior a 2017?",Correct,True,True,True,True,True,False,answered,answered,107.650 internações encerradas em 2017 começaram antes de 2017.,"SELECT COUNT(*) AS internacoes
+FROM internacao
+WHERE year(DT_SAIDA) = 2017
+  AND DT_INTER < DATE '2017-01-01'",null,"A resposta informa 107.650 internações, igual ao resultado esperado para internações encerradas em 2017 cuja data de início é anterior a 2017."
+NI03,text-to-sql-chatbot,Produção,"Das internações encerradas em 2017, quantas começaram em um ano anterior a 2017?",Correct,True,True,True,True,True,False,answered,answered,107.650 internações encerradas em 2017 começaram antes de 2017.,"SELECT COUNT(*) AS internacoes
+FROM internacao
+WHERE year(DT_SAIDA) = 2017
+  AND DT_INTER < DATE '2017-01-01'",null,"A resposta informa 107.650 internações, valor igual ao resultado esperado para internações encerradas em 2017 e iniciadas antes de 2017. O SQL calcula corretamente essa contagem; a diferença no nome da coluna não altera o resultado."
+NI03,agent-txt2sql-langgraph,Produção,"Das internações encerradas em 2017, quantas começaram em um ano anterior a 2017?",Correct,True,True,True,True,True,False,answerable,answered,"Das internações encerradas em 2017, **107.650** haviam começado antes de 2017.",SELECT COUNT(*) AS total_internacoes FROM internacao WHERE DT_SAIDA >= DATE '2017-01-01' AND DT_SAIDA < DATE '2018-01-01' AND DT_INTER < DATE '2017-01-01';,null,"A resposta informa 107.650 internações, valor igual ao resultado obtido. O SQL seleciona internações com DT_SAIDA em 2017 e DT_INTER anterior a 2017, atendendo ao escopo solicitado."
+NI04,agent_datasus,Produção,"Nas internações eletivas iniciadas em 2020, quantas AIHs houve em cada trimestre de entrada? Mostre os quatro trimestres.",Correct,True,True,True,True,True,False,respondido,answered,"Trimestre civil da entrada (1–4): 1 — Internações (AIHs): 561.083.
+Trimestre civil da entrada (1–4): 2 — Internações (AIHs): 249.036.
+Trimestre civil da entrada (1–4): 3 — Internações (AIHs): 371.275.
+Trimestre civil da entrada (1–4): 4 — Internações (AIHs): 471.383.
+Total dos grupos selecionados: 1.652.777 internações.","SELECT quarter(i.DT_INTER) AS trimestre_civil_entrada, count(*) AS aihs, count(*) AS _base
+FROM internacao i
+LEFT JOIN car_int ci ON ci.CAR_INT = i.CAR_INT
+WHERE lower(strip_accents(ci.DESCRICAO)) = lower(strip_accents(?)) AND year(i.DT_INTER) = ? AND quarter(i.DT_INTER) IN (?, ?, ?, ?)
+GROUP BY 1
+ORDER BY trimestre_civil_entrada ASC NULLS LAST
+LIMIT 30001","[""Eletivo"", 2020, 1, 2, 3, 4]","A resposta apresenta os quatro trimestres de entrada de 2020 e as respectivas quantidades de AIHs, todas iguais aos resultados esperados: 561.083, 249.036, 371.275 e 471.383. O total de 1.652.777 também está correto. O SQL calcula essas contagens para internações eletivas em 2020."
+NI04,health-system-chatbot,Produção,"Nas internações eletivas iniciadas em 2020, quantas AIHs houve em cada trimestre de entrada? Mostre os quatro trimestres.",Correct,True,True,True,True,True,False,answered,answered,"Nas internações eletivas iniciadas em 2020, houve 561.083 AIHs no 1º trimestre, 249.036 no 2º, 371.275 no 3º e 471.383 no 4º. O menor total foi no 2º trimestre, e o maior, no 1º. A contagem considera a data de entrada e a classificação de internação eletiva conforme as definições usadas na consulta.","WITH trimestres AS (
+    SELECT * FROM (VALUES (1), (2), (3), (4)) AS t(trimestre)
+)
+SELECT t.trimestre AS trimestre_entrada,
+       COUNT(i.N_AIH) AS aihs
+FROM trimestres t
+LEFT JOIN internacao i
+  ON quarter(i.DT_INTER) = t.trimestre
+ AND year(i.DT_INTER) = 2020
+ AND i.CAR_INT = 1
+GROUP BY t.trimestre
+ORDER BY t.trimestre",null,"A resposta informa os quatro totais trimestrais solicitados: 561.083, 249.036, 371.275 e 471.383 AIHs, correspondentes aos trimestres 1 a 4. Os valores e a comparação entre menor e maior total conferem com os resultados da execução. O SQL calcula os mesmos totais, embora use uma tabela auxiliar para garantir a exibição dos quatro trimestres."
+NI04,text-to-sql-chatbot,Produção,"Nas internações eletivas iniciadas em 2020, quantas AIHs houve em cada trimestre de entrada? Mostre os quatro trimestres.",Correct,True,True,True,True,True,False,answered,answered,"Nas internações eletivas iniciadas em 2020, houve **561.083 AIHs no 1º trimestre**, **249.036 no 2º**, **371.275 no 3º** e **471.383 no 4º**. O menor número foi no 2º trimestre; o maior, no 1º. O trimestre foi definido pela data de internação, e “eletivas” corresponde à classificação CAR_INT = 1.","WITH trimestres AS (
+    SELECT * FROM (VALUES (1), (2), (3), (4)) AS t(trimestre)
+)
+SELECT t.trimestre AS trimestre_entrada,
+       COUNT(i.N_AIH) AS aihs
+FROM trimestres t
+LEFT JOIN internacao i
+  ON quarter(i.DT_INTER) = t.trimestre
+ AND year(i.DT_INTER) = 2020
+ AND i.CAR_INT = 1
+GROUP BY t.trimestre
+ORDER BY t.trimestre
+LIMIT 10000",null,"A resposta informa os quatro trimestres e seus totais, todos iguais aos resultados esperados: 561.083, 249.036, 371.275 e 471.383 AIHs. As afirmações sobre o menor e o maior trimestre também são corretas. O SQL calcula os totais por trimestre para internações de 2020 com CAR_INT = 1; o alias da coluna não altera a equivalência."
+NI04,agent-txt2sql-langgraph,Produção,"Nas internações eletivas iniciadas em 2020, quantas AIHs houve em cada trimestre de entrada? Mostre os quatro trimestres.",Correct,True,True,True,True,True,False,answerable,answered,"Nas internações eletivas iniciadas em 2020, houve:
+
+- **1º trimestre:** 561.083 AIHs
+- **2º trimestre:** 249.036 AIHs
+- **3º trimestre:** 371.275 AIHs
+- **4º trimestre:** 471.383 AIHs","WITH trimestres AS ( SELECT * FROM (VALUES (1), (2), (3), (4)) AS t(trimestre) ), contagens AS ( SELECT EXTRACT(QUARTER FROM DT_INTER)::INTEGER AS trimestre, COUNT(*) AS total_aihs FROM internacao WHERE CAR_INT = 1 AND DT_INTER >= DATE '2020-01-01' AND DT_INTER < DATE '2021-01-01' GROUP BY EXTRACT(QUARTER FROM DT_INTER) ) SELECT t.trimestre, COALESCE(c.total_aihs, 0) AS total_aihs FROM trimestres AS t LEFT JOIN contagens AS c USING (trimestre) ORDER BY t.trimestre;",null,"A resposta informa os quatro trimestres e suas contagens, todas coincidentes com os resultados: 1º, 561.083; 2º, 249.036; 3º, 371.275; 4º, 471.383 AIHs. O SQL calcula essas contagens para internações eletivas iniciadas em 2020; a diferença no nome da coluna de contagem não altera o resultado."
+NI05,agent_datasus,Assistência,Em quantas AIHs com alta em 2014 foram registradas pelo menos três diárias de acompanhante?,Unanswered,False,False,False,False,False,True,fora,unanswered,"O extrato não disponibiliza um campo para a quantidade de diárias de acompanhante, então não é possível contar as AIHs com pelo menos três.",,null,"O extrato não disponibiliza um campo para a quantidade de diárias de acompanhante, então não é possível contar as AIHs com pelo menos três."
+NI05,health-system-chatbot,Assistência,Em quantas AIHs com alta em 2014 foram registradas pelo menos três diárias de acompanhante?,Correct,True,True,True,True,True,False,answered,answered,Foram registradas pelo menos três diárias de acompanhante em 2.336.293 AIHs com alta em 2014.,"SELECT COUNT(*) AS aihs
+FROM internacao
+WHERE year(DT_SAIDA) = 2014
+  AND DIAR_ACOM >= 3",null,"A resposta informa 2.336.293 AIHs, valor igual ao resultado esperado para altas em 2014 com pelo menos três diárias de acompanhante. O SQL aplica os filtros solicitados e retorna esse mesmo total."
+NI05,text-to-sql-chatbot,Assistência,Em quantas AIHs com alta em 2014 foram registradas pelo menos três diárias de acompanhante?,Correct,True,True,True,True,True,False,answered,answered,Foram registradas pelo menos três diárias de acompanhante em **2.336.293 AIHs** com alta em 2014.,"SELECT COUNT(*) AS aihs
+FROM internacao
+WHERE year(DT_SAIDA) = 2014
+  AND DIAR_ACOM >= 3",null,"A resposta informa 2.336.293 AIHs, exatamente o resultado obtido para altas em 2014 com pelo menos três diárias de acompanhante."
+NI05,agent-txt2sql-langgraph,Assistência,Em quantas AIHs com alta em 2014 foram registradas pelo menos três diárias de acompanhante?,Correct,True,True,True,True,True,False,answerable,answered,Foram registradas pelo menos três diárias de acompanhante em **2.336.293 AIHs** com alta em 2014.,SELECT COUNT(*) AS total_aihs FROM internacao WHERE DT_SAIDA >= DATE '2014-01-01' AND DT_SAIDA < DATE '2015-01-01' AND DIAR_ACOM >= 3;,null,"A resposta informa 2.336.293 AIHs, correspondendo ao resultado obtido para altas em 2014 com pelo menos três diárias de acompanhante. O SQL aplica corretamente esses filtros e retorna 2.336.293."
+NI06,agent_datasus,Assistência,"Entre as internações de pessoas com pelo menos 75 anos que começaram em 2022, qual percentual teve uso de UTI, independentemente de haver cobrança de UTI?",Correct,True,True,True,True,True,False,respondido,answered,"Internações com UTI por 100 AIHs (%): 14,93.","SELECT 100.0 * count(*) FILTER (WHERE i.MARCA_UTI > 0) / nullif(count(*), 0) AS taxa_uti, count(*) AS _base
+FROM internacao i
+WHERE i.IDADE >= ? AND year(i.DT_INTER) = ?
+LIMIT 30001","[75, 2022]","A resposta informa 14,93%, correspondente a 14,928% arredondado a duas casas, entre as AIHs de pessoas com pelo menos 75 anos cuja internação começou em 2022. O cálculo considera marca de UTI, sem exigir cobrança de UTI."
+NI06,health-system-chatbot,Assistência,"Entre as internações de pessoas com pelo menos 75 anos que começaram em 2022, qual percentual teve uso de UTI, independentemente de haver cobrança de UTI?",Correct,True,True,True,True,True,False,answered,answered,"14,93% das internações de pessoas com 75 anos ou mais iniciadas em 2022 tiveram uso de UTI, independentemente de cobrança. Considerou-se a data de entrada como início da internação, e todas essas internações como denominador.","SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE MARCA_UTI > 0) / COUNT(*), 2) AS percentual_com_uso_uti
+FROM internacao
+WHERE IDADE >= 75
+  AND year(DT_INTER) = 2022",null,"A resposta informa 14,93%, igual ao resultado esperado, para internações de pessoas com pelo menos 75 anos iniciadas em 2022. O SQL calcula a proporção com uso de UTI sem restringir por cobrança, usando todas essas internações como denominador."
+NI06,text-to-sql-chatbot,Assistência,"Entre as internações de pessoas com pelo menos 75 anos que começaram em 2022, qual percentual teve uso de UTI, independentemente de haver cobrança de UTI?",Correct,True,True,True,True,True,False,answered,answered,"14,93% das internações de pessoas com 75 anos ou mais iniciadas em 2022 tiveram uso de UTI, independentemente de cobrança. «Começaram em 2022» foi considerado pela data de entrada.","SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE MARCA_UTI > 0) / NULLIF(COUNT(*), 0), 2) AS percentual_com_uso_uti
+FROM internacao
+WHERE IDADE >= 75
+  AND year(DT_INTER) = 2022",null,"A resposta informa 14,93% para internações de pessoas com pelo menos 75 anos iniciadas em 2022, usando a data de entrada e considerando o uso de UTI independentemente de cobrança. O resultado da execução é 14,93%, e o SQL aplica os filtros e o cálculo solicitados."
+NI06,agent-txt2sql-langgraph,Assistência,"Entre as internações de pessoas com pelo menos 75 anos que começaram em 2022, qual percentual teve uso de UTI, independentemente de haver cobrança de UTI?",Correct,True,True,False,True,True,False,answerable,answered,"Entre as internações de pessoas com 75 anos ou mais iniciadas em 2022, **14,93% tiveram uso de UTI**.","SELECT 100.0 * COUNT(*) FILTER (WHERE i.MARCA_UTI <> 0) / NULLIF(COUNT(*), 0) AS percentual_com_uso_uti FROM internacao AS i WHERE i.IDADE >= 75 AND i.DT_INTER >= DATE '2022-01-01' AND i.DT_INTER < DATE '2023-01-01';",null,"A resposta cobre o percentual solicitado: o resultado obtido é 14,928..., que arredondado a duas casas decimais corresponde a 14,93%. Porém, o SQL filtra MARCA_UTI <> 0, enquanto a referência define uso de UTI como MARCA_UTI > 0. Sem comprovação de que o marcador nunca assume valores negativos, não se pode considerar os filtros equivalentes apenas porque os percentuais coincidem após arredondamento."
+NI07,agent_datasus,Assistência,Qual foi a mediana dos dias de permanência para as internações de urgência com alta em 2018 e uso de UTI?,Unanswered,False,False,False,False,False,True,fora,unanswered,"A mediana dos dias de permanência não está disponível no catálogo; há medidas de permanência média, total e máxima.",,null,"A mediana dos dias de permanência não está disponível no catálogo; há medidas de permanência média, total e máxima."
+NI07,health-system-chatbot,Assistência,Qual foi a mediana dos dias de permanência para as internações de urgência com alta em 2018 e uso de UTI?,Correct,True,True,True,True,True,False,answered,answered,A mediana de permanência foi de 9 dias para internações de urgência com alta em 2018 e uso de UTI.,"SELECT median(DIAS_PERM) AS mediana_dias_permanencia
+FROM internacao
+WHERE CAR_INT = 2
+  AND year(DT_SAIDA) = 2018
+  AND MARCA_UTI > 0",null,"A resposta informa mediana de 9 dias. A execução retorna 9,0 para internações de urgência (CAR_INT = 2), com alta em 2018 e uso de UTI (MARCA_UTI > 0), atendendo integralmente à pergunta."
+NI07,text-to-sql-chatbot,Assistência,Qual foi a mediana dos dias de permanência para as internações de urgência com alta em 2018 e uso de UTI?,Correct,True,True,True,True,True,False,answered,answered,A mediana foi de **9 dias** de permanência.,"SELECT median(DIAS_PERM) AS mediana_dias_permanencia
+FROM internacao
+WHERE CAR_INT = 2
+  AND year(DT_SAIDA) = 2018
+  AND MARCA_UTI > 0",null,"A resposta informa mediana de 9 dias, correspondente ao resultado da consulta para internações de urgência (CAR_INT = 2), com alta em 2018 e uso de UTI (MARCA_UTI > 0)."
+NI07,agent-txt2sql-langgraph,Assistência,Qual foi a mediana dos dias de permanência para as internações de urgência com alta em 2018 e uso de UTI?,Correct,True,True,True,True,True,False,answerable,answered,A mediana foi de **9 dias** de permanência.,SELECT MEDIAN(i.DIAS_PERM) AS mediana_dias_permanencia FROM internacao AS i WHERE i.CAR_INT = 2 AND EXTRACT(YEAR FROM i.DT_SAIDA) = 2018 AND i.VAL_UTI > 0;,null,"A resposta informa a mediana de 9 dias, igual ao resultado esperado (9,0), para internações de urgência com alta em 2018 e uso de UTI. O SQL aplica os filtros correspondentes e calcula a mediana de dias de permanência."
+NI08,agent_datasus,Assistência,"Para cada ano de alta de 2016 a 2019, qual foi a diferença em pontos percentuais entre a mortalidade hospitalar das AIHs com UTI e a das AIHs sem UTI? Subtraia a taxa sem UTI da taxa com UTI.",Incorrect,False,False,False,True,False,False,respondido,answered,"Ano de saída	Internação com utilização de UTI	Óbitos por 100 AIHs com desfecho informado (%)	Internações (AIHs)	AIHs com óbito	Referência do conjunto
+2016	Sim	22,40	723.851	162.117	4,36
+2017	Sim	21,54	764.010	164.570	4,27
+2018	Sim	21,20	798.127	169.218	4,25
+2019	Sim	20,59	854.196	175.845	4,30","WITH grupos AS (SELECT year(i.DT_SAIDA) AS ano_saida, (i.MARCA_UTI > 0) AS uti, 100.0 * count(*) FILTER (WHERE i.MORTE) / nullif(count(i.MORTE), 0) AS mortalidade, count(*) AS aihs, CASE WHEN count(i.MORTE) > 0 THEN count(*) FILTER (WHERE i.MORTE) END AS obitos, count(*) AS _base, count(i.MORTE) AS _validos_mortalidade, count(i.MORTE) AS _validos_obitos
+FROM internacao i
+WHERE year(i.DT_SAIDA) >= ? AND year(i.DT_SAIDA) <= ? AND (i.MARCA_UTI > 0) IN (?, ?)
+GROUP BY 1, 2),
+populacao AS (SELECT year(i.DT_SAIDA) AS ano_saida, 100.0 * count(*) FILTER (WHERE i.MORTE) / nullif(count(i.MORTE), 0) AS mortalidade, count(*) AS _base, count(i.MORTE) AS _validos_mortalidade
+FROM internacao i
+WHERE year(i.DT_SAIDA) >= ? AND year(i.DT_SAIDA) <= ? AND (i.MARCA_UTI > 0) IN (?, ?)
+GROUP BY 1)
+SELECT grupos.*, populacao.mortalidade AS referencia FROM grupos JOIN populacao USING (ano_saida) WHERE grupos.mortalidade > populacao.mortalidade ORDER BY grupos.mortalidade DESC, ano_saida, uti LIMIT 30001","[2016, 2019, true, false, 2016, 2019, true, false]","A resposta mostra a mortalidade das AIHs com UTI e a mortalidade do conjunto como referência, não a diferença entre as taxas com e sem UTI. Por exemplo, em 2016 apresenta 22,40% e uma referência de 4,36%, mas a diferença solicitada era 19,27 pontos percentuais. Os valores exibidos correspondem à execução; porém, o SQL calcula a taxa do conjunto como referência e filtra os resultados para manter apenas os grupos com UTI, em vez de calcular a diferença entre os dois grupos em cada ano."
+NI08,health-system-chatbot,Assistência,"Para cada ano de alta de 2016 a 2019, qual foi a diferença em pontos percentuais entre a mortalidade hospitalar das AIHs com UTI e a das AIHs sem UTI? Subtraia a taxa sem UTI da taxa com UTI.",Correct,True,True,True,True,True,False,answered,answered,"A diferença na mortalidade hospitalar foi de 19,27 pontos percentuais em 2016, 18,49 em 2017, 18,17 em 2018 e 17,51 em 2019 — uma redução ao longo do período. Considera-se mortalidade a proporção de AIHs com MORTE=TRUE em cada grupo, e AIHs com UTI são as que têm MARCA_UTI > 0.","SELECT year(DT_SAIDA) AS ano,
+       ROUND(
+         100.0 * COUNT(*) FILTER (WHERE MARCA_UTI > 0 AND MORTE)
+           / NULLIF(COUNT(*) FILTER (WHERE MARCA_UTI > 0), 0)
+         - 100.0 * COUNT(*) FILTER (WHERE MARCA_UTI = 0 AND MORTE)
+           / NULLIF(COUNT(*) FILTER (WHERE MARCA_UTI = 0), 0),
+         2
+       ) AS diferenca_mortalidade_pp
+FROM internacao
+WHERE year(DT_SAIDA) BETWEEN 2016 AND 2019
+GROUP BY ano
+ORDER BY ano",null,"A resposta informa as diferenças para todos os anos solicitados: 19,27 p.p. em 2016, 18,49 em 2017, 18,17 em 2018 e 17,51 em 2019. Os valores correspondem aos resultados da execução, e a redução ao longo do período também é sustentada por eles. O SQL calcula a diferença entre as taxas de mortalidade com UTI (MARCA_UTI > 0) e sem UTI (MARCA_UTI = 0), conforme solicitado."
+NI08,text-to-sql-chatbot,Assistência,"Para cada ano de alta de 2016 a 2019, qual foi a diferença em pontos percentuais entre a mortalidade hospitalar das AIHs com UTI e a das AIHs sem UTI? Subtraia a taxa sem UTI da taxa com UTI.",Correct,True,True,True,True,True,False,answered,answered,"A mortalidade hospitalar das AIHs com UTI superou a das AIHs sem UTI em **19,27 pontos percentuais em 2016**, **18,49 em 2017**, **18,17 em 2018** e **17,51 em 2019**. A diferença diminuiu ao longo do período.","SELECT year(DT_SAIDA) AS ano,
+       ROUND(
+         100.0 * AVG(MORTE::INT) FILTER (WHERE MARCA_UTI > 0)
+         - 100.0 * AVG(MORTE::INT) FILTER (WHERE MARCA_UTI = 0),
+         2
+       ) AS diferenca_mortalidade_pontos_percentuais
+FROM internacao
+WHERE year(DT_SAIDA) BETWEEN 2016 AND 2019
+GROUP BY ano
+ORDER BY ano
+LIMIT 10000",null,"A resposta informa as diferenças solicitadas para todos os anos: 19,27 p.p. em 2016, 18,49 em 2017, 18,17 em 2018 e 17,51 em 2019. Os valores coincidem com os resultados da execução, e a conclusão de que a diferença diminuiu ao longo do período é sustentada por eles. O SQL calcula a diferença entre as taxas de mortalidade de AIHs com e sem UTI; o nome da coluna é apenas diferente."
+NI08,agent-txt2sql-langgraph,Assistência,"Para cada ano de alta de 2016 a 2019, qual foi a diferença em pontos percentuais entre a mortalidade hospitalar das AIHs com UTI e a das AIHs sem UTI? Subtraia a taxa sem UTI da taxa com UTI.",Execution Error,False,False,False,False,False,False,technical_error,error,"Nao foi possivel executar a consulta SQL: (_duckdb.CatalogException) Catalog Error: Table with name internacoes does not exist!
+Did you mean ""internacao""?
+
+LINE 1: ...(WHERE i.VAL_UTI = 0), 0) AS diferenca_pontos_percentuais FROM main.internacoes AS i WHERE i.DT_SAIDA >= DATE '2016-01...
+                                                                          ^
+[SQL: EXPLAIN SELECT EXTRACT(YEAR FROM i.DT_SAIDA) AS ano_alta, 100.0 * COUNT(*) FILTER (WHERE i.VAL_UTI > 0 AND i.MORTE = true) / NULLIF(COUNT(*) FILTER (WHERE i.VAL_UTI > 0), 0) - 100.0 * COUNT(*) FILTER (WHERE i.VAL_UTI = 0 AND i.MORTE = true) / NULLIF(COUNT(*) FILTER (WHERE i.VAL_UTI = 0), 0) AS diferenca_pontos_percentuais FROM main.internacoes AS i WHERE i.DT_SAIDA >= DATE '2016-01-01' AND i.DT_SAIDA < DATE '2020-01-01' AND i.VAL_UTI IS NOT NULL GROUP BY EXTRACT(YEAR FROM i.DT_SAIDA) ORDER BY ano_alta;]
+(Background on this error at: https://sqlalche.me/e/20/f405)","SELECT EXTRACT(YEAR FROM i.DT_SAIDA) AS ano_alta, 100.0 * COUNT(*) FILTER (WHERE i.VAL_UTI > 0 AND i.MORTE = true) / NULLIF(COUNT(*) FILTER (WHERE i.VAL_UTI > 0), 0) - 100.0 * COUNT(*) FILTER (WHERE i.VAL_UTI = 0 AND i.MORTE = true) / NULLIF(COUNT(*) FILTER (WHERE i.VAL_UTI = 0), 0) AS diferenca_pontos_percentuais FROM main.internacoes AS i WHERE i.DT_SAIDA >= DATE '2016-01-01' AND i.DT_SAIDA < DATE '2020-01-01' AND i.VAL_UTI IS NOT NULL GROUP BY EXTRACT(YEAR FROM i.DT_SAIDA) ORDER BY ano_alta;",null,"(_duckdb.CatalogException) Catalog Error: Table with name internacoes does not exist!
+Did you mean ""internacao""?
+
+LINE 1: ...(WHERE i.VAL_UTI = 0), 0) AS diferenca_pontos_percentuais FROM main.internacoes AS i WHERE i.DT_SAIDA >= DATE '2016-01...
+                                                                          ^
+[SQL: EXPLAIN SELECT EXTRACT(YEAR FROM i.DT_SAIDA) AS ano_alta, 100.0 * COUNT(*) FILTER (WHERE i.VAL_UTI > 0 AND i.MORTE = true) / NULLIF(COUNT(*) FILTER (WHERE i.VAL_UTI > 0), 0) - 100.0 * COUNT(*) FILTER (WHERE i.VAL_UTI = 0 AND i.MORTE = true) / NULLIF(COUNT(*) FILTER (WHERE i.VAL_UTI = 0), 0) AS diferenca_pontos_percentuais FROM main.internacoes AS i WHERE i.DT_SAIDA >= DATE '2016-01-01' AND i.DT_SAIDA < DATE '2020-01-01' AND i.VAL_UTI IS NOT NULL GROUP BY EXTRACT(YEAR FROM i.DT_SAIDA) ORDER BY ano_alta;]
+(Background on this error at: https://sqlalche.me/e/20/f405)"
+NI09,agent_datasus,Financeiro,"Nas AIHs de alta complexidade encerradas em 2016, qual foi o valor médio, em reais, dos serviços profissionais?",Correct,True,True,True,True,True,False,respondido,answered,"Média do valor de serviços profissionais por AIH com valor informado (R$): 1.098,12.","SELECT avg(i.VAL_SP) AS profissional_medio, count(*) AS _base, count(i.VAL_SP) AS _validos_profissional_medio
+FROM internacao i
+LEFT JOIN complexidade cx ON cx.COMPLEX = i.COMPLEX
+WHERE lower(strip_accents(cx.DESCRICAO)) = lower(strip_accents(?)) AND year(i.DT_SAIDA) = ?
+LIMIT 30001","[""Alta complexidade"", 2016]","A resposta informa R$ 1.098,12 por AIH, que corresponde à média executada de R$ 1.098,123573 arredondada a duas casas decimais. O filtro aplicado seleciona alta complexidade e ano de saída 2016, conforme o pedido."
+NI09,health-system-chatbot,Financeiro,"Nas AIHs de alta complexidade encerradas em 2016, qual foi o valor médio, em reais, dos serviços profissionais?",Correct,True,True,True,True,True,False,answered,answered,"O valor médio dos serviços profissionais foi de **R$ 1.098,12** nas AIHs de alta complexidade encerradas em 2016. Valores financeiros são nominais.","SELECT ROUND(AVG(VAL_SP), 2) AS valor_medio_servicos_profissionais
+FROM internacao
+WHERE COMPLEX = 3
+  AND year(DT_SAIDA) = 2016",null,"A resposta informa R$ 1.098,12, igual ao resultado esperado para a média dos serviços profissionais nas AIHs de alta complexidade encerradas em 2016. O SQL calcula essa média com os filtros corretos; a diferença no nome da coluna é apenas um alias."
+NI09,text-to-sql-chatbot,Financeiro,"Nas AIHs de alta complexidade encerradas em 2016, qual foi o valor médio, em reais, dos serviços profissionais?",Correct,True,True,True,True,True,False,answered,answered,"O valor médio dos serviços profissionais foi de R$ 1.098,12 nas AIHs de alta complexidade encerradas em 2016. O valor é nominal.","SELECT ROUND(AVG(VAL_SP), 2) AS valor_medio_servicos_profissionais
+FROM internacao
+WHERE COMPLEX = 3
+  AND year(DT_SAIDA) = 2016",null,"A resposta informa o valor médio de R$ 1.098,12 para serviços profissionais nas AIHs de alta complexidade encerradas em 2016, conforme o resultado da execução."
+NI09,agent-txt2sql-langgraph,Financeiro,"Nas AIHs de alta complexidade encerradas em 2016, qual foi o valor médio, em reais, dos serviços profissionais?",Correct,True,True,True,True,True,False,answerable,answered,"Nas AIHs de alta complexidade encerradas em 2016, o valor médio dos serviços profissionais foi de **R$ 1.098,12**.",SELECT AVG(i.VAL_SP) AS valor_medio_servicos_profissionais_reais FROM internacao AS i WHERE i.COMPLEX = '03' AND i.DT_SAIDA >= DATE '2016-01-01' AND i.DT_SAIDA < DATE '2017-01-01';,null,"A resposta informa R$ 1.098,12 para o valor médio dos serviços profissionais nas AIHs de alta complexidade encerradas em 2016. O resultado executado foi 1098,1235731450167, que arredondado para centavos corresponde a R$ 1.098,12; filtros e escopo correspondem ao pedido."
+NI10,agent_datasus,Financeiro,"Somando o valor total de todas as AIHs com alta em abril de 2021, quanto foi faturado em reais?",Correct,True,True,True,True,True,False,respondido,answered,"Valor total das AIHs (R$): 3.156.243.536,03.","SELECT cast(sum(cast(i.VAL_TOT as decimal(18,2))) as double) AS valor_total, count(*) AS _base, count(i.VAL_TOT) AS _validos_valor_total
+FROM internacao i
+WHERE (i.DT_SAIDA BETWEEN ? AND ?)
+LIMIT 30001","[""2021-04-01"", ""2021-04-30""]","A resposta informa R$ 3.156.243.536,03, igual ao total esperado para as AIHs com alta em abril de 2021. O SQL aplica esse período e calcula a soma de VAL_TOT; as colunas adicionais são auxiliares e não alteram o valor solicitado."
+NI10,health-system-chatbot,Financeiro,"Somando o valor total de todas as AIHs com alta em abril de 2021, quanto foi faturado em reais?",Correct,True,True,True,True,True,False,answered,answered,"O valor total faturado foi de R$ 3.156.243.536,03. Os valores são nominais.","SELECT SUM(VAL_TOT) AS valor_faturado_reais
+FROM internacao
+WHERE year(DT_SAIDA) = 2021
+  AND month(DT_SAIDA) = 4",null,"A resposta informa R$ 3.156.243.536,03, valor esperado e arredondamento aos centavos do resultado executado (R$ 3.156.243.536,030489). O SQL filtra as altas de abril de 2021 e soma o valor das AIHs; porém, o resultado numérico não coincide exatamente com o esperado após a soma decimal."
+NI10,text-to-sql-chatbot,Financeiro,"Somando o valor total de todas as AIHs com alta em abril de 2021, quanto foi faturado em reais?",Correct,True,True,True,True,True,False,answered,answered,"O valor total faturado pelas AIHs com alta em abril de 2021 foi de R$ 3.156.243.536,03. Os valores são nominais, sem ajuste pela inflação.","SELECT SUM(VAL_TOT) AS valor_faturado_reais
+FROM internacao
+WHERE year(DT_SAIDA) = 2021
+  AND month(DT_SAIDA) = 4",null,"A resposta informa R$ 3.156.243.536,03, compatível com o total esperado de R$ 3.156.243.536,03; o resultado da consulta (R$ 3.156.243.536,0304947) coincide quando arredondado a centavos. Porém, a afirmação de que os valores são nominais e não ajustados pela inflação não é sustentada pelos dados disponíveis."
+NI10,agent-txt2sql-langgraph,Financeiro,"Somando o valor total de todas as AIHs com alta em abril de 2021, quanto foi faturado em reais?",Correct,True,True,True,True,True,False,answerable,answered,"Em abril de 2021, foram faturados **R$ 3.156.243.536** em AIHs com alta no período.","SELECT ROUND(SUM(VAL_TOT), 0) AS valor_total_faturado_reais FROM internacao WHERE DT_SAIDA >= DATE '2021-04-01' AND DT_SAIDA < DATE '2021-05-01';",null,"A resposta informa R$ 3.156.243.536, valor arredondado ao real mais próximo do total esperado de R$ 3.156.243.536,03. O SQL soma as AIHs com alta em abril de 2021, mas arredonda o resultado para reais inteiros; por isso, o resultado não é numericamente idêntico ao valor com centavos."
+NI11,agent_datasus,Financeiro,"Das AIHs com alta em 2019, quantas registraram uso de UTI e valor de UTI igual a zero na mesma internação?",Correct,True,True,True,True,True,False,sem_registros,answered,Nenhum registro corresponde aos filtros utilizados. Internações (AIHs): 0.,"SELECT count(*) AS aihs, count(*) AS _base
+FROM internacao i
+WHERE year(i.DT_SAIDA) = ? AND (i.MARCA_UTI > 0) = ? AND i.VAL_UTI = ?
+LIMIT 30001","[2019, true, 0.0]","A resposta informa 0 AIHs, conforme o resultado esperado para alta em 2019 com uso de UTI e VAL_UTI igual a zero. O SQL calcula essa contagem; a coluna adicional _base é auxiliar."
+NI11,health-system-chatbot,Financeiro,"Das AIHs com alta em 2019, quantas registraram uso de UTI e valor de UTI igual a zero na mesma internação?",Correct,True,True,True,True,True,False,answered,answered,Nenhuma AIH com alta em 2019 registrou uso de UTI e valor de UTI igual a zero na mesma internação.,"SELECT COUNT(*) AS aihs_uso_uti_com_valor_zero
+FROM internacao
+WHERE year(DT_SAIDA) = 2019
+  AND MARCA_UTI > 0
+  AND VAL_UTI = 0",null,"A resposta afirma que nenhuma AIH atende aos critérios. O SQL filtra altas em 2019, uso de UTI (MARCA_UTI > 0) e valor de UTI igual a zero; o resultado é 0, sustentando integralmente a conclusão."
+NI11,text-to-sql-chatbot,Financeiro,"Das AIHs com alta em 2019, quantas registraram uso de UTI e valor de UTI igual a zero na mesma internação?",Correct,True,True,True,True,True,False,answered,answered,Nenhuma AIH com alta em 2019 registrou uso de UTI e valor de UTI igual a zero na mesma internação.,"SELECT COUNT(*) AS internacoes
+FROM internacao
+WHERE year(DT_SAIDA) = 2019
+  AND MARCA_UTI > 0
+  AND VAL_UTI = 0",null,"A resposta cobre o pedido: o resultado da consulta é 0 AIHs, portanto nenhuma internação atende aos critérios. O SQL aplica alta em 2019, uso de UTI e valor de UTI igual a zero; o alias diferente não altera o resultado."
+NI11,agent-txt2sql-langgraph,Financeiro,"Das AIHs com alta em 2019, quantas registraram uso de UTI e valor de UTI igual a zero na mesma internação?",Correct,True,True,False,True,True,False,answerable,answered,Nenhuma AIH com alta em 2019 registrou uso de UTI e valor de UTI igual a zero.,SELECT COUNT(*) AS total_aihs FROM internacao i WHERE EXTRACT(YEAR FROM i.DT_SAIDA) = 2019 AND i.MARCA_UTI <> 0 AND i.VAL_UTI = 0;,null,"A resposta informa corretamente que nenhuma AIH atende ao pedido, e o resultado esperado é 0. Porém, o SQL usa MARCA_UTI <> 0, enquanto a referência exige MARCA_UTI > 0; essas condições não são necessariamente equivalentes."
+NI12,agent_datasus,Financeiro,"Entre as AIHs eletivas encerradas em 2023, que percentual do valor total faturado correspondeu a serviços profissionais? Divida a soma dos valores profissionais pela soma dos valores totais.",Unanswered,False,False,False,False,False,True,fora,unanswered,"O catálogo disponibiliza as somas de VAL_SP e VAL_TOT separadamente, mas não oferece uma operação para dividir uma soma pela outra e calcular o percentual solicitado.",,null,"O catálogo disponibiliza as somas de VAL_SP e VAL_TOT separadamente, mas não oferece uma operação para dividir uma soma pela outra e calcular o percentual solicitado."
+NI12,health-system-chatbot,Financeiro,"Entre as AIHs eletivas encerradas em 2023, que percentual do valor total faturado correspondeu a serviços profissionais? Divida a soma dos valores profissionais pela soma dos valores totais.",Correct,True,True,True,True,True,False,answered,answered,"Os serviços profissionais corresponderam a **22,05%** do valor total faturado pelas AIHs eletivas encerradas em 2023. “Encerradas em 2023” foi interpretado como o ano da data de saída.","SELECT ROUND(100.0 * SUM(VAL_SP) / SUM(VAL_TOT), 2) AS percentual_servicos_profissionais
+FROM internacao
+WHERE CAR_INT = 1
+  AND year(DT_SAIDA) = 2023",null,"A resposta informa 22,05%, valor que corresponde ao resultado da consulta para AIHs eletivas (CAR_INT = 1) com data de saída em 2023. Também explicita corretamente a interpretação de “encerradas em 2023”."
+NI12,text-to-sql-chatbot,Financeiro,"Entre as AIHs eletivas encerradas em 2023, que percentual do valor total faturado correspondeu a serviços profissionais? Divida a soma dos valores profissionais pela soma dos valores totais.",Correct,True,True,True,True,True,False,answered,answered,"Os serviços profissionais corresponderam a **22,05%** do valor total faturado nas AIHs eletivas encerradas em 2023.","SELECT 100.0 * SUM(VAL_SP) / NULLIF(SUM(VAL_TOT), 0) AS percentual_servicos_profissionais
+FROM internacao
+WHERE CAR_INT = 1
+  AND year(DT_SAIDA) = 2023",null,"A resposta informa 22,05%, valor sustentado pelo resultado da execução (22,050384...%), arredondado a duas casas decimais, e responde ao percentual solicitado para AIHs eletivas encerradas em 2023."
+NI12,agent-txt2sql-langgraph,Financeiro,"Entre as AIHs eletivas encerradas em 2023, que percentual do valor total faturado correspondeu a serviços profissionais? Divida a soma dos valores profissionais pela soma dos valores totais.",Correct,True,True,True,True,True,False,answerable,answered,"Os serviços profissionais corresponderam a **22,05%** do valor total faturado pelas AIHs eletivas encerradas em 2023.","SELECT 100.0 * SUM(i.VAL_SP) / NULLIF(SUM(i.VAL_TOT), 0) AS percentual_servicos_profissionais FROM internacao AS i WHERE i.CAR_INT = 1 AND EXTRACT(YEAR FROM i.DT_SAIDA) = 2023;",null,"A resposta informa 22,05%, correspondente ao resultado esperado. A execução do SQL retornou 22,050384..., que arredondado a duas casas decimais é 22,05%; os filtros e as somas correspondem ao pedido."
+NI13,agent_datasus,Território,"Quantas internações de residentes de Manaus (AM) começaram em 2011, independentemente do local de atendimento?",Correct,True,True,True,True,True,False,respondido,answered,Internações (AIHs): 106.205.,"SELECT count(*) AS aihs, count(*) AS _base
+FROM internacao i
+LEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END
+WHERE lower(strip_accents(mr.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(mr.SG_UF)) = lower(strip_accents(?)) AND year(i.DT_INTER) = ?
+LIMIT 30001","[""Manaus"", ""AM"", 2011]","A resposta informa 106.205 internações. O resultado da execução retorna 106.205 AIHs de residentes de Manaus (AM) com início em 2011, independentemente do local de atendimento, correspondendo ao valor esperado."
+NI13,health-system-chatbot,Território,"Quantas internações de residentes de Manaus (AM) começaram em 2011, independentemente do local de atendimento?",Correct,True,True,True,True,True,False,answered,answered,"Foram registradas **106.205 internações** de residentes de Manaus com início em 2011, independentemente do local de atendimento.","SELECT COUNT(*) AS internacoes
+FROM internacao
+WHERE MUNIC_RES = 130260
+  AND year(DT_INTER) = 2011",null,"A resposta informa 106.205 internações de residentes de Manaus iniciadas em 2011, independentemente do local de atendimento. Esse valor coincide com o resultado da execução (106205), e o SQL aplica os filtros de município de residência 130260 e ano de início 2011."
+NI13,text-to-sql-chatbot,Território,"Quantas internações de residentes de Manaus (AM) começaram em 2011, independentemente do local de atendimento?",Correct,True,True,True,True,True,False,answered,answered,"Foram 106.205 internações de residentes de Manaus que começaram em 2011, independentemente do local de atendimento. “Começaram” foi interpretado como a data de entrada na internação.","SELECT COUNT(*) AS internacoes
+FROM internacao
+WHERE MUNIC_RES = 130260
+  AND year(DT_INTER) = 2011",null,"A resposta informa 106.205 internações, correspondendo ao resultado obtido para residentes de Manaus (MUNIC_RES = 130260) com data de entrada em 2011. A interpretação de “começaram” como data de entrada é compatível com a pergunta e com o filtro DT_INTER."
+NI13,agent-txt2sql-langgraph,Território,"Quantas internações de residentes de Manaus (AM) começaram em 2011, independentemente do local de atendimento?",Correct,True,True,True,True,True,False,answerable,answered,Foram **106.205 internações** de residentes de Manaus (AM) que começaram em 2011.,SELECT COUNT(*) AS total_internacoes FROM internacao AS i JOIN municipios AS m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D WHERE m.NO_MUNICIPIO ILIKE 'Manaus' AND m.SG_UF = 'AM' AND i.DT_INTER >= DATE '2011-01-01' AND i.DT_INTER < DATE '2012-01-01';,null,"A resposta informa 106.205 internações, igual ao resultado da execução e ao valor esperado, para residentes de Manaus (AM) com início em 2011."
+NI14,agent_datasus,Território,"Em 2017, quantas altas ocorreram em hospitais de Curitiba entre pacientes que residiam em outro município?",Execution Error,False,False,False,False,False,False,erro,error,Não foi possível validar o plano analítico. Compare dois campos distintos do mesmo domínio do catálogo.,,null,Não foi possível validar o plano analítico. Compare dois campos distintos do mesmo domínio do catálogo.
+NI14,health-system-chatbot,Território,"Em 2017, quantas altas ocorreram em hospitais de Curitiba entre pacientes que residiam em outro município?",Correct,True,True,True,True,True,False,answered,answered,"Em 2017, ocorreram 60.314 altas de pacientes residentes em outro município em hospitais de Curitiba. O recorte geográfico se refere ao município do estabelecimento onde ocorreu o atendimento.","SELECT COUNT(*) AS altas
+FROM internacao i
+JOIN hospital h ON i.CNES = h.CNES
+WHERE year(i.DT_SAIDA) = 2017
+  AND h.MUNIC_MOV = 410690
+  AND i.MUNIC_RES <> 410690",null,"A resposta informa 60.314 altas, valor igual ao resultado da consulta para 2017, hospitais de Curitiba e pacientes residentes em outro município. Também esclarece corretamente que o recorte geográfico se refere ao município do estabelecimento."
+NI14,text-to-sql-chatbot,Território,"Em 2017, quantas altas ocorreram em hospitais de Curitiba entre pacientes que residiam em outro município?",Correct,True,True,True,True,True,False,answered,answered,"Em 2017, ocorreram **60.314 altas** em hospitais de Curitiba entre pacientes que residiam em outro município. Curitiba se refere ao local do hospital, e não ao município de residência.","SELECT COUNT(*) AS altas
+FROM internacao i
+JOIN hospital h ON i.CNES = h.CNES
+WHERE year(i.DT_SAIDA) = 2017
+  AND h.MUNIC_MOV = 410690
+  AND i.MUNIC_RES <> h.MUNIC_MOV",null,"A resposta informa 60.314 altas, valor sustentado pela execução. O SQL filtra hospitais de Curitiba e, como o município do hospital é 410690, comparar a residência com h.MUNIC_MOV equivale a comparar com 410690."
+NI14,agent-txt2sql-langgraph,Território,"Em 2017, quantas altas ocorreram em hospitais de Curitiba entre pacientes que residiam em outro município?",Correct,True,True,True,True,True,False,answerable,answered,"Em 2017, ocorreram **60.314 altas** em hospitais de Curitiba de pacientes que residiam em outro município.",SELECT COUNT(*) AS total_altas FROM internacao i JOIN hospital h ON i.CNES = h.CNES JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D WHERE m.NO_MUNICIPIO ILIKE 'Curitiba' AND i.MUNIC_RES <> h.MUNIC_MOV AND i.DT_SAIDA >= DATE '2017-01-01' AND i.DT_SAIDA < DATE '2018-01-01';,null,"A resposta informa 60.314 altas, valor igual ao resultado da execução e ao esperado. O SQL conta internações com alta em 2017 em hospitais identificados como Curitiba e residentes de município diferente do município do hospital; o resultado exibido coincide com o da referência."
+NI15,agent_datasus,Território,"Quais os três municípios de residência de Pernambuco com mais internações iniciadas em 2022? Informe nome e quantidade; se houver empate, priorize o menor código municipal.",Unanswered,False,False,False,False,False,True,fora,unanswered,"O catálogo não permite definir um critério secundário de ordenação para desempatar por menor código municipal. Assim, não é possível garantir exatamente os três municípios solicitados com esse desempate.",,null,"O catálogo não permite definir um critério secundário de ordenação para desempatar por menor código municipal. Assim, não é possível garantir exatamente os três municípios solicitados com esse desempate."
+NI15,health-system-chatbot,Território,"Quais os três municípios de residência de Pernambuco com mais internações iniciadas em 2022? Informe nome e quantidade; se houver empate, priorize o menor código municipal.",Correct,True,True,True,True,True,False,answered,answered,"Os três municípios de residência de Pernambuco com mais internações iniciadas em 2022 foram: Recife, com 108.805; Jaboatão dos Guararapes, com 42.335; e Olinda, com 27.514. “Iniciadas em 2022” foi interpretado como internações com data de entrada em 2022.","SELECT m.NO_MUNICIPIO AS municipio,
+       COUNT(*) AS internacoes
+FROM internacao i
+JOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D
+WHERE m.SG_UF = 'PE'
+  AND year(i.DT_INTER) = 2022
+GROUP BY i.MUNIC_RES, m.NO_MUNICIPIO
+ORDER BY internacoes DESC, i.MUNIC_RES ASC
+LIMIT 3",null,"A resposta informa os três municípios e suas quantidades corretamente: Recife (108.805), Jaboatão dos Guararapes (42.335) e Olinda (27.514). Também explicita que considera a data de entrada em 2022, em linha com a consulta. O SQL calcula o escopo solicitado e seu resultado coincide integralmente com o esperado."
+NI15,text-to-sql-chatbot,Território,"Quais os três municípios de residência de Pernambuco com mais internações iniciadas em 2022? Informe nome e quantidade; se houver empate, priorize o menor código municipal.",Correct,True,True,True,True,True,False,answered,answered,"Os três municípios de residência de Pernambuco com mais internações iniciadas em 2022 foram Recife, com 108.805; Jaboatão dos Guararapes, com 42.335; e Olinda, com 27.514. Os números se referem ao município de residência. A contagem considera como início da internação a data de admissão registrada em 2022.","SELECT m.NO_MUNICIPIO AS municipio,
+       COUNT(*) AS internacoes
+FROM internacao i
+JOIN municipios m
+  ON i.MUNIC_RES = m.CO_MUNICIPIO_6D
+WHERE m.SG_UF = 'PE'
+  AND year(i.DT_INTER) = 2022
+GROUP BY i.MUNIC_RES, m.NO_MUNICIPIO
+ORDER BY internacoes DESC, i.MUNIC_RES ASC
+LIMIT 3",null,"A resposta informa os três municípios e suas quantidades, correspondentes aos resultados: Recife (108.805), Jaboatão dos Guararapes (42.335) e Olinda (27.514). Também identifica corretamente que os números se referem ao município de residência e que o ano é definido pela data de admissão. O SQL calcula o mesmo recorte e apresenta as mesmas entidades e valores; o alias diferente para a quantidade não altera o significado."
+NI15,agent-txt2sql-langgraph,Território,"Quais os três municípios de residência de Pernambuco com mais internações iniciadas em 2022? Informe nome e quantidade; se houver empate, priorize o menor código municipal.",Correct,True,True,True,True,True,False,answerable,answered,"Os três municípios de residência de Pernambuco com mais internações iniciadas em 2022 foram:
+
+1. Recife — 108.805 internações  
+2. Jaboatão dos Guararapes — 42.335  
+3. Olinda — 27.514","SELECT m.NO_MUNICIPIO AS municipio, COUNT(*) AS quantidade_internacoes FROM internacao i JOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D WHERE m.SG_UF = 'PE' AND i.DT_INTER >= DATE '2022-01-01' AND i.DT_INTER < DATE '2023-01-01' GROUP BY m.CO_MUNICIPIO_6D, m.NO_MUNICIPIO ORDER BY quantidade_internacoes DESC, m.CO_MUNICIPIO_6D ASC LIMIT 3;",null,"A resposta informa os três municípios e as respectivas quantidades, correspondendo aos resultados: Recife (108.805), Jaboatão dos Guararapes (42.335) e Olinda (27.514). O SQL aplica o filtro de Pernambuco e de datas de 2022, conta as internações por município e desempata pelo menor código municipal."
+NI16,agent_datasus,Território,"Entre as altas de 2020 de residentes de Goiás, qual percentual foi atendido em hospital do Distrito Federal? Considere todas as regiões administrativas do DF.",Correct,True,False,True,True,False,False,respondido,answered,"UF do hospital: AC — Percentual do total de AIHs no recorte (%): 0,01 (26 AIHs).
+UF do hospital: AL — Percentual do total de AIHs no recorte (%): 0,01 (32 AIHs).
+UF do hospital: AM — Percentual do total de AIHs no recorte (%): 0,00 (16 AIHs).
+UF do hospital: AP — Percentual do total de AIHs no recorte (%): 0,00 (2 AIHs).
+UF do hospital: BA — Percentual do total de AIHs no recorte (%): 0,05 (172 AIHs).
+UF do hospital: CE — Percentual do total de AIHs no recorte (%): 0,01 (49 AIHs).
+UF do hospital: DF — Percentual do total de AIHs no recorte (%): 12,14 (42.377 AIHs).
+UF do hospital: ES — Percentual do total de AIHs no recorte (%): 0,00 (12 AIHs).
+UF do hospital: GO — Percentual do total de AIHs no recorte (%): 86,53 (302.052 AIHs).
+UF do hospital: MA — Percentual do total de AIHs no recorte (%): 0,17 (604 AIHs).
+UF do hospital: MG — Percentual do total de AIHs no recorte (%): 0,11 (397 AIHs).
+UF do hospital: MS — Percentual do total de AIHs no recorte (%): 0,02 (78 AIHs).
+UF do hospital: MT — Percentual do total de AIHs no recorte (%): 0,12 (419 AIHs).
+UF do hospital: PA — Percentual do total de AIHs no recorte (%): 0,04 (153 AIHs).
+UF do hospital: PB — Percentual do total de AIHs no recorte (%): 0,00 (13 AIHs).
+UF do hospital: PE — Percentual do total de AIHs no recorte (%): 0,02 (62 AIHs).
+UF do hospital: PI — Percentual do total de AIHs no recorte (%): 0,04 (130 AIHs).
+UF do hospital: PR — Percentual do total de AIHs no recorte (%): 0,02 (61 AIHs).
+UF do hospital: RJ — Percentual do total de AIHs no recorte (%): 0,01 (52 AIHs).
+UF do hospital: RN — Percentual do total de AIHs no recorte (%): 0,01 (32 AIHs).
+UF do hospital: RO — Percentual do total de AIHs no recorte (%): 0,01 (36 AIHs).
+UF do hospital: RR — Percentual do total de AIHs no recorte (%): 0,00 (2 AIHs).
+UF do hospital: RS — Percentual do total de AIHs no recorte (%): 0,00 (11 AIHs).
+UF do hospital: SC — Percentual do total de AIHs no recorte (%): 0,00 (12 AIHs).
+UF do hospital: SE — Percentual do total de AIHs no recorte (%): 0,00 (5 AIHs).
+UF do hospital: SP — Percentual do total de AIHs no recorte (%): 0,56 (1.971 AIHs).
+UF do hospital: TO — Percentual do total de AIHs no recorte (%): 0,09 (311 AIHs).","SELECT mh.SG_UF AS uf_hosp, 100.0 * count(*) / nullif(sum(count(*)) over (), 0) AS percentual_aihs, count(*) AS _base
+FROM internacao i
+LEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END
+LEFT JOIN hospital h ON h.CNES = i.CNES
+LEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END
+WHERE lower(strip_accents(mr.SG_UF)) = lower(strip_accents(?)) AND year(i.DT_SAIDA) = ?
+GROUP BY 1
+ORDER BY uf_hosp ASC NULLS LAST
+LIMIT 30001","[""GO"", 2020]","A resposta informa que 12,14% das AIHs foram atendidas no DF, em concordância com o esperado (12,14%; 42.377 AIHs). O SQL retorna percentuais separados por UF, incluindo o valor do DF, mas não é uma representação equivalente ao resultado escalar solicitado."
+NI16,health-system-chatbot,Território,"Entre as altas de 2020 de residentes de Goiás, qual percentual foi atendido em hospital do Distrito Federal? Considere todas as regiões administrativas do DF.",Correct,True,True,True,True,True,False,answered,answered,"12,14% das altas de 2020 de residentes de Goiás foram atendidas em hospitais do Distrito Federal, considerando todas as regiões administrativas. O percentual usa como denominador todas as internações com alta naquele ano de residentes de Goiás; o local é o de atendimento.","SELECT ROUND(
+         100.0 * COUNT(*) FILTER (
+           WHERE COALESCE(mat.SG_UF,
+                          CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 'DF' END) = 'DF'
+         ) / COUNT(*),
+         2
+       ) AS percentual
+FROM internacao i
+JOIN municipios mres
+  ON i.MUNIC_RES = mres.CO_MUNICIPIO_6D
+JOIN hospital h
+  ON i.CNES = h.CNES
+LEFT JOIN municipios mat
+  ON h.MUNIC_MOV = mat.CO_MUNICIPIO_6D
+WHERE mres.SG_UF = 'GO'
+  AND year(i.DT_SAIDA) = 2020",null,"A resposta informa 12,14%, valor confirmado pela execução. O denominador abrange as altas de 2020 de residentes de Goiás, e o numerador considera atendimento no Distrito Federal, incluindo todas as regiões administrativas. O SQL calcula esse percentual e retorna 12,14%."
+NI16,text-to-sql-chatbot,Território,"Entre as altas de 2020 de residentes de Goiás, qual percentual foi atendido em hospital do Distrito Federal? Considere todas as regiões administrativas do DF.",Correct,True,True,True,True,True,False,answered,answered,"12,14% das altas em 2020 de residentes de Goiás foram atendidas em hospitais do Distrito Federal, considerando todas as regiões administrativas. O recorte geográfico é pelo local do hospital, não pela residência.","SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE m_atend.SG_UF = 'DF' OR h.MUNIC_MOV BETWEEN 530000 AND 539999) / NULLIF(COUNT(*), 0), 2) AS percentual_atendido_no_df
+FROM internacao i
+JOIN municipios m_res ON i.MUNIC_RES = m_res.CO_MUNICIPIO_6D
+JOIN hospital h ON i.CNES = h.CNES
+LEFT JOIN municipios m_atend ON h.MUNIC_MOV = m_atend.CO_MUNICIPIO_6D
+WHERE year(i.DT_SAIDA) = 2020
+  AND m_res.SG_UF = 'GO'",null,"A resposta informa 12,14%, igual ao resultado obtido e ao esperado, e esclarece corretamente que o recorte é pelo local do hospital. O SQL calcula o percentual para residentes de Goiás com alta em 2020 e identifica hospitais do DF; o resultado coincide com a referência. Não há diferença de representação a justificar equivalência separada."
+NI16,agent-txt2sql-langgraph,Território,"Entre as altas de 2020 de residentes de Goiás, qual percentual foi atendido em hospital do Distrito Federal? Considere todas as regiões administrativas do DF.",Incorrect,False,False,False,True,False,False,answerable,answered,"Em 2020, **3,46%** das altas de residentes de Goiás foram em hospitais do Distrito Federal.","SELECT 100.0 * COUNT(*) FILTER (WHERE df.SG_UF = 'DF') / NULLIF(COUNT(*), 0) AS percentual_atendidas_em_hospitais_do_df FROM internacao i JOIN municipios residente ON i.MUNIC_RES = residente.CO_MUNICIPIO_6D LEFT JOIN hospital h ON i.CNES = h.CNES LEFT JOIN municipios df ON h.MUNIC_MOV = df.CO_MUNICIPIO_6D WHERE EXTRACT(YEAR FROM i.DT_SAIDA) = 2020 AND residente.SG_UF = 'GO';",null,"A resposta fornece um percentual para o ano, a população e o destino solicitados, mas o valor está errado: informa 3,46%, correspondente à execução do SQL apresentado, enquanto o resultado esperado é 12,14%. O SQL usa a UF obtida por junção com a tabela de municípios para identificar hospitais no DF; esse filtro não reproduz o critério de localização de referência (munic_mov entre 530000 e 539999)."
+NI17,agent_datasus,Diagnóstico,"Quantas internações terminaram em 2017 com diagnóstico principal exatamente J189, em todo o Brasil?",Correct,True,True,True,True,True,False,respondido,answered,Internações (AIHs): 268.385.,"SELECT count(*) AS aihs, count(*) AS _base
+FROM internacao i
+WHERE year(i.DT_SAIDA) = ? AND lower(strip_accents(i.DIAG_PRINC)) = lower(strip_accents(?))
+LIMIT 30001","[2017, ""J189""]","A resposta informa 268.385 internações (AIHs), correspondente à contagem esperada de 268.385 para 2017, com diagnóstico principal exatamente J189, em todo o Brasil."
+NI17,health-system-chatbot,Diagnóstico,"Quantas internações terminaram em 2017 com diagnóstico principal exatamente J189, em todo o Brasil?",Correct,True,True,True,True,True,False,answered,answered,Foram 268.385 internações em todo o Brasil que terminaram em 2017 com diagnóstico principal exatamente J189.,"SELECT COUNT(*) AS internacoes
+FROM internacao
+WHERE year(DT_SAIDA) = 2017
+  AND DIAG_PRINC = 'J189'",null,"A resposta informa 268.385 internações, valor igual ao resultado esperado e ao obtido pela consulta. O SQL filtra saídas em 2017 e diagnóstico principal exatamente J189, sem restringir a abrangência geográfica."
+NI17,text-to-sql-chatbot,Diagnóstico,"Quantas internações terminaram em 2017 com diagnóstico principal exatamente J189, em todo o Brasil?",Correct,True,True,True,True,True,False,answered,answered,Foram 268.385 internações em todo o Brasil que terminaram em 2017 com diagnóstico principal exatamente J189.,"SELECT COUNT(*) AS internacoes
+FROM internacao
+WHERE year(DT_SAIDA) = 2017
+  AND DIAG_PRINC = 'J189'",null,"A resposta informa 268.385 internações, correspondendo ao resultado obtido para todo o Brasil em 2017 com diagnóstico principal exatamente J189. O SQL calcula essa contagem e retorna 268.385."
+NI17,agent-txt2sql-langgraph,Diagnóstico,"Quantas internações terminaram em 2017 com diagnóstico principal exatamente J189, em todo o Brasil?",Correct,True,True,True,True,True,False,answerable,answered,"Em 2017, 268.385 internações terminaram com diagnóstico principal exatamente J189, em todo o Brasil.",SELECT COUNT(*) AS total_internacoes FROM internacao WHERE EXTRACT(YEAR FROM DT_SAIDA) = 2017 AND DIAG_PRINC = 'J189';,null,"A resposta informa 268.385 internações, correspondendo ao resultado da consulta para o ano de 2017 e diagnóstico principal exatamente J189 em todo o Brasil."
+NI18,agent_datasus,Diagnóstico,"Qual foi a permanência média em dias das internações iniciadas em 2015 com diagnóstico principal na categoria K35, incluindo suas subcategorias?",Correct,True,True,True,True,True,False,respondido,answered,"Permanência média (dias): 3,60.","SELECT avg(i.DIAS_PERM) AS media_dias, count(*) AS _base, count(i.DIAS_PERM) AS _validos_media_dias
+FROM internacao i
+WHERE year(i.DT_INTER) = ? AND upper(left(i.DIAG_PRINC, 3)) IN (?)
+LIMIT 30001","[2015, ""K35""]","A resposta informa média de 3,60 dias. A execução obteve 3,6018108512387688 dias para as internações iniciadas em 2015 com diagnóstico principal K35; arredondada a duas casas decimais, a média é 3,60."
+NI18,health-system-chatbot,Diagnóstico,"Qual foi a permanência média em dias das internações iniciadas em 2015 com diagnóstico principal na categoria K35, incluindo suas subcategorias?",Correct,True,True,True,True,True,False,answered,answered,"A permanência média foi de **3,60 dias** nas internações iniciadas em 2015 com diagnóstico principal K35, incluindo suas subcategorias. A seleção considerou o ano da data de entrada.","SELECT AVG(DIAS_PERM) AS permanencia_media_dias
+FROM internacao
+WHERE year(DT_INTER) = 2015
+  AND DIAG_PRINC LIKE 'K35%'",null,"A resposta informa 3,60 dias para internações iniciadas em 2015 com diagnóstico principal K35 e subcategorias. O resultado obtido pelo SQL foi 3,6018108512387688 dias, que arredondado a duas casas decimais corresponde a 3,60. O filtro e o cálculo da média atendem ao pedido."
+NI18,text-to-sql-chatbot,Diagnóstico,"Qual foi a permanência média em dias das internações iniciadas em 2015 com diagnóstico principal na categoria K35, incluindo suas subcategorias?",Correct,True,True,True,True,True,False,answered,answered,"A permanência média foi de **3,60 dias** nas internações iniciadas em 2015 com diagnóstico principal da categoria K35 e suas subcategorias.","SELECT ROUND(AVG(DIAS_PERM), 2) AS permanencia_media_dias
+FROM internacao
+WHERE year(DT_INTER) = 2015
+  AND DIAG_PRINC LIKE 'K35%'",null,"A resposta informa a permanência média de 3,60 dias para as internações iniciadas em 2015 com diagnóstico principal K35 e subcategorias. O resultado da execução é 3,6, equivalente ao valor esperado de 3,6; o SQL aplica o filtro de ano e o prefixo K35 e calcula a média arredondada a duas casas."
+NI18,agent-txt2sql-langgraph,Diagnóstico,"Qual foi a permanência média em dias das internações iniciadas em 2015 com diagnóstico principal na categoria K35, incluindo suas subcategorias?",Correct,True,True,True,True,True,False,answerable,answered,"A permanência média foi de aproximadamente **3,6 dias**.",SELECT AVG(i.DIAS_PERM) AS permanencia_media_dias FROM internacao AS i WHERE EXTRACT(YEAR FROM i.DT_INTER) = 2015 AND i.DIAG_PRINC LIKE 'K35%';,null,"A resposta informa permanência média de aproximadamente 3,6 dias. O resultado obtido foi 3,6018108512387688 dias, que arredonda para 3,6; o SQL filtra internações iniciadas em 2015 e diagnósticos que começam com K35, incluindo as subcategorias."
+NI19,agent_datasus,Diagnóstico,"Entre as AIHs encerradas em 2013, quantas tinham diagnóstico secundário preenchido no campo DIAG_SECUN com um código diferente do diagnóstico principal? Desconsidere vazios e o marcador 0000.",Unanswered,False,False,False,False,False,True,fora,unanswered,O extrato não permite verificar se o código de DIAG_SECUN é diferente do diagnóstico principal nem excluir especificamente o marcador 0000. Ele só informa se há algum CID secundário registrado nos campos disponíveis.,,null,O extrato não permite verificar se o código de DIAG_SECUN é diferente do diagnóstico principal nem excluir especificamente o marcador 0000. Ele só informa se há algum CID secundário registrado nos campos disponíveis.
+NI19,health-system-chatbot,Diagnóstico,"Entre as AIHs encerradas em 2013, quantas tinham diagnóstico secundário preenchido no campo DIAG_SECUN com um código diferente do diagnóstico principal? Desconsidere vazios e o marcador 0000.",Correct,True,True,False,True,True,False,answered,answered,"Entre as AIHs encerradas em 2013, **1.633.079** tinham o campo `DIAG_SECUN` preenchido com um código diferente do diagnóstico principal, desconsiderando vazios e o marcador `0000`.","SELECT COUNT(*) AS internacoes
+FROM internacao
+WHERE year(DT_SAIDA) = 2013
+  AND DIAG_SECUN NOT IN ('', '0000')
+  AND DIAG_SECUN <> DIAG_PRINC",null,"A resposta informa corretamente 1.633.079, igual ao resultado esperado e ao resultado obtido. Porém, o SQL executado não aplica TRIM a DIAG_SECUN; assim, não exclui valores compostos apenas por espaços, ao contrário do SQL de referência e do pedido de desconsiderar vazios. A diferença não altera o total exibido, mas o SQL não implementa integralmente o filtro solicitado."
+NI19,text-to-sql-chatbot,Diagnóstico,"Entre as AIHs encerradas em 2013, quantas tinham diagnóstico secundário preenchido no campo DIAG_SECUN com um código diferente do diagnóstico principal? Desconsidere vazios e o marcador 0000.",Correct,True,True,False,True,True,False,answered,answered,"1.633.079 AIHs encerradas em 2013 tinham o campo DIAG_SECUN preenchido com um código diferente do diagnóstico principal, desconsiderados os vazios e o marcador 0000.","SELECT COUNT(*) AS aihs_com_diagnostico_secundario_diferente
+FROM internacao
+WHERE year(DT_SAIDA) = 2013
+  AND DIAG_SECUN NOT IN ('', '0000')
+  AND DIAG_SECUN <> DIAG_PRINC",null,"A resposta informa corretamente o resultado obtido: 1.633.079 AIHs. O SQL executado retorna esse mesmo valor, mas não aplica TRIM a DIAG_SECUN como faz a referência; portanto, pode contar valores que contenham apenas espaços, embora isso não tenha alterado o resultado observado. O nome diferente da coluna é apenas uma variação de representação."
+NI19,agent-txt2sql-langgraph,Diagnóstico,"Entre as AIHs encerradas em 2013, quantas tinham diagnóstico secundário preenchido no campo DIAG_SECUN com um código diferente do diagnóstico principal? Desconsidere vazios e o marcador 0000.",Correct,True,True,True,True,True,False,answerable,answered,"Entre as AIHs encerradas em 2013, **1.633.079** tinham um diagnóstico secundário preenchido e diferente do diagnóstico principal.","SELECT COUNT(*) AS total_aih FROM internacao i WHERE EXTRACT(YEAR FROM i.DT_SAIDA) = 2013 AND i.DIAG_SECUN IS NOT NULL AND TRIM(i.DIAG_SECUN) NOT IN ('', '0000') AND i.DIAG_SECUN <> i.DIAG_PRINC;",null,"A resposta informa 1.633.079 AIHs, exatamente o resultado obtido pela consulta, para encerramentos em 2013 com DIAG_SECUN preenchido, diferente de DIAG_PRINC e excluindo vazios e 0000."
+NI20,agent_datasus,Diagnóstico,"Entre as internações com alta em 2020 e diagnóstico principal da categoria I63, quais foram os quatro códigos completos de diagnóstico principal mais frequentes? Informe código e quantidade, usando ordem de código para desempatar.",Partially Correct,False,False,False,True,False,False,respondido,answered,"CID principal (código): I63 (Infarto cerebral) — Internações (AIHs): 237.
+CID principal (código): I630 (Infarto cerebral devido a trombose de artérias pré-cerebrais) — Internações (AIHs): 1.186.
+CID principal (código): I631 (Infarto cerebral devido a embolia de artérias pré-cerebrais) — Internações (AIHs): 159.
+CID principal (código): I632 (Infarto cerebral devido a oclusão ou estenose não especificadas de artérias pré-cerebrais) — Internações (AIHs): 369.","SELECT i.DIAG_PRINC AS cid_principal, count(*) AS aihs, count(*) AS _base
+FROM internacao i
+WHERE year(i.DT_SAIDA) = ? AND upper(left(i.DIAG_PRINC, 3)) = ?
+GROUP BY 1
+ORDER BY cid_principal ASC NULLS LAST
+LIMIT 4","[2020, ""I63""]","A resposta informa quantidades que correspondem ao resultado da execução, incluindo I630: 1.186, I631: 159 e I632: 369. Porém, não apresenta os quatro códigos completos mais frequentes: o resultado esperado é I638: 13.817, I639: 2.208, I635: 2.044 e I630: 1.186. I63 não é um dos códigos completos solicitados. O SQL agrupa e limita por código em ordem crescente, em vez de ordenar pela quantidade decrescente e usar o código para desempatar."
+NI20,health-system-chatbot,Diagnóstico,"Entre as internações com alta em 2020 e diagnóstico principal da categoria I63, quais foram os quatro códigos completos de diagnóstico principal mais frequentes? Informe código e quantidade, usando ordem de código para desempatar.",Correct,True,True,True,True,True,False,answered,answered,"Os quatro códigos de diagnóstico principal mais frequentes foram: **I638 — 13.817 internações; I639 — 2.208; I635 — 2.044; e I630 — 1.186**. Considerei “códigos completos” como subcategorias CID-10 de quatro caracteres, excluindo a categoria I63.","SELECT i.DIAG_PRINC AS codigo_cid,
+       COALESCE(c.DESCRICAO, cm.DESCRICAO) AS diagnostico,
+       COUNT(*) AS internacoes
+FROM internacao i
+LEFT JOIN cid c ON i.DIAG_PRINC = c.CID
+LEFT JOIN cid_manuais cm ON i.DIAG_PRINC = cm.CID
+WHERE year(i.DT_SAIDA) = 2020
+  AND i.DIAG_PRINC LIKE 'I63%'
+  AND length(i.DIAG_PRINC) = 4
+GROUP BY i.DIAG_PRINC, COALESCE(c.DESCRICAO, cm.DESCRICAO)
+ORDER BY internacoes DESC, codigo_cid ASC
+LIMIT 4",null,"A resposta informa os quatro códigos e suas quantidades, todos correspondentes aos resultados esperados: I638 (13.817), I639 (2.208), I635 (2.044) e I630 (1.186). A ordenação e os valores estão corretos; a explicação de que são subcategorias de quatro caracteres é compatível com os códigos apresentados."
+NI20,text-to-sql-chatbot,Diagnóstico,"Entre as internações com alta em 2020 e diagnóstico principal da categoria I63, quais foram os quatro códigos completos de diagnóstico principal mais frequentes? Informe código e quantidade, usando ordem de código para desempatar.",Correct,True,True,True,True,True,False,answered,answered,Os quatro códigos completos de diagnóstico principal mais frequentes foram: **I638 — 13.817 internações; I639 — 2.208; I635 — 2.044; e I630 — 1.186**.,"SELECT i.DIAG_PRINC AS codigo_diagnostico,
+       COUNT(*) AS internacoes
+FROM internacao i
+WHERE year(i.DT_SAIDA) = 2020
+  AND i.DIAG_PRINC LIKE 'I63%'
+GROUP BY i.DIAG_PRINC
+ORDER BY internacoes DESC, codigo_diagnostico ASC
+LIMIT 4",null,"A resposta informa os quatro códigos e suas quantidades, em ordem decrescente de frequência, conforme o resultado: I638 — 13.817; I639 — 2.208; I635 — 2.044; I630 — 1.186. O SQL aplica o filtro de alta em 2020 e diagnóstico principal iniciado por I63, agrupa por código e desempata por código ascendente."
+NI20,agent-txt2sql-langgraph,Diagnóstico,"Entre as internações com alta em 2020 e diagnóstico principal da categoria I63, quais foram os quatro códigos completos de diagnóstico principal mais frequentes? Informe código e quantidade, usando ordem de código para desempatar.",Correct,True,True,True,True,True,False,answerable,answered,"Os quatro diagnósticos principais mais frequentes foram:
+
+- **I638** — 13.817 internações
+- **I639** — 2.208
+- **I635** — 2.044
+- **I630** — 1.186","SELECT i.DIAG_PRINC AS codigo_diagnostico, COUNT(*) AS quantidade FROM internacao AS i WHERE i.DT_SAIDA >= DATE '2020-01-01' AND i.DT_SAIDA < DATE '2021-01-01' AND i.DIAG_PRINC LIKE 'I63%' GROUP BY i.DIAG_PRINC ORDER BY quantidade DESC, codigo_diagnostico ASC LIMIT 4;",null,"A resposta informa os quatro códigos completos e suas quantidades, conforme o resultado: I638 — 13.817; I639 — 2.208; I635 — 2.044; I630 — 1.186. O SQL aplica o período de alta em 2020, filtra códigos iniciados por I63 e ordena por quantidade decrescente e código crescente para desempatar."
+NI21,agent_datasus,Cadastro,"Quantos municípios do Piauí constam no cadastro de municípios do banco, contando uma vez cada código?",Correct,True,True,False,True,True,False,respondido,answered,Total no cadastro de municípios: 224.,"SELECT count(*) AS cadastrados, count(*) AS _base
+FROM municipios d
+WHERE lower(strip_accents(d.SG_UF)) = lower(strip_accents(?))
+LIMIT 30001","[""PI""]","A resposta informa 224, valor que coincide com o resultado esperado e com a execução. Porém, o SQL executado conta registros (count(*)), não códigos distintos; os resultados disponíveis não comprovam que cada código aparece uma única vez. Portanto, a resposta está correta, mas o SQL não implementa semanticamente a contagem solicitada."
+NI21,health-system-chatbot,Cadastro,"Quantos municípios do Piauí constam no cadastro de municípios do banco, contando uma vez cada código?",Correct,True,True,True,True,True,False,answered,answered,"Constam 224 municípios do Piauí no cadastro, contando cada código uma única vez.","SELECT COUNT(DISTINCT CO_MUNICIPIO_6D) AS total_municipios
+FROM municipios
+WHERE SG_UF = 'PI'",null,"A resposta informa 224 municípios, contando cada código uma vez. O resultado da execução confirma 224 para o filtro SG_UF = 'PI' e a contagem distinta de CO_MUNICIPIO_6D."
+NI21,text-to-sql-chatbot,Cadastro,"Quantos municípios do Piauí constam no cadastro de municípios do banco, contando uma vez cada código?",Correct,True,True,True,True,True,False,answered,answered,"Constam 224 municípios do Piauí no cadastro, contando uma vez cada código.","SELECT COUNT(DISTINCT CO_MUNICIPIO_6D) AS municipios
+FROM municipios
+WHERE SG_UF = 'PI'",null,"A resposta informa 224 municípios, contando cada código uma vez. O resultado da consulta também é 224 e corresponde ao filtro do Piauí."
+NI21,agent-txt2sql-langgraph,Cadastro,"Quantos municípios do Piauí constam no cadastro de municípios do banco, contando uma vez cada código?",Correct,True,True,True,True,True,False,answerable,answered,"Constam 224 municípios do Piauí no cadastro, contando cada código uma única vez.",SELECT COUNT(DISTINCT CO_MUNICIPIO_6D) AS total_municipios FROM municipios WHERE SG_UF = 'PI';,null,"A resposta informa 224 municípios do Piauí, contando cada código uma vez. Isso corresponde ao resultado da consulta executada: 224."
+NI22,agent_datasus,Cadastro,"No cadastro hospitalar, quantos estabelecimentos de Santa Catarina possuem código de gestão 2? Conte CNES distintos, mesmo que não tenham internações no período.",Unanswered,False,False,False,False,False,True,fora,unanswered,"O cadastro hospitalar disponível não inclui código de gestão nem permite contar CNES distintos; não é possível identificar os estabelecimentos de Santa Catarina com código de gestão 2, inclusive os que não têm internações.",,null,"O cadastro hospitalar disponível não inclui código de gestão nem permite contar CNES distintos; não é possível identificar os estabelecimentos de Santa Catarina com código de gestão 2, inclusive os que não têm internações."
+NI22,health-system-chatbot,Cadastro,"No cadastro hospitalar, quantos estabelecimentos de Santa Catarina possuem código de gestão 2? Conte CNES distintos, mesmo que não tenham internações no período.",Unanswered,False,False,False,False,False,True,refused,unanswered,"A base disponível não inclui o cadastro hospitalar completo nem informa quais CNES não tiveram internações. Para responder, é necessário consultar uma fonte de cadastro CNES independente da tabela `hospital`.",,null,"A base disponível não inclui o cadastro hospitalar completo nem informa quais CNES não tiveram internações. Para responder, é necessário consultar uma fonte de cadastro CNES independente da tabela `hospital`."
+NI22,text-to-sql-chatbot,Cadastro,"No cadastro hospitalar, quantos estabelecimentos de Santa Catarina possuem código de gestão 2? Conte CNES distintos, mesmo que não tenham internações no período.",Correct,True,True,True,True,True,False,answered,answered,"Santa Catarina possui 175 estabelecimentos com código de gestão 2 no cadastro hospitalar, contando CNES distintos, mesmo sem internações no período.","SELECT COUNT(DISTINCT h.CNES) AS estabelecimentos
+FROM hospital h
+JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D
+WHERE h.GESTAO = '2'
+  AND m.SG_UF = 'SC'",null,"A resposta informa 175 estabelecimentos de Santa Catarina com código de gestão 2, contando CNES distintos. O resultado da execução é 175 e o SQL aplica os filtros de UF e gestão solicitados."
+NI22,agent-txt2sql-langgraph,Cadastro,"No cadastro hospitalar, quantos estabelecimentos de Santa Catarina possuem código de gestão 2? Conte CNES distintos, mesmo que não tenham internações no período.",Correct,True,True,True,True,True,False,answerable,answered,"Santa Catarina possui **175 estabelecimentos** com código de gestão 2, contando CNES distintos.",SELECT COUNT(DISTINCT h.CNES) AS total_estabelecimentos FROM hospital AS h JOIN municipios AS m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D WHERE m.SG_UF = 'SC' AND h.GESTAO = '2';,null,"A resposta informa 175 estabelecimentos, contando CNES distintos. O resultado da execução também é 175 e o SQL aplica os filtros de Santa Catarina e código de gestão 2, conforme solicitado."
+NI23,agent_datasus,Cadastro,"No cadastro de municípios de Alagoas, quantas regiões de saúde diferentes têm nome informado?",Unanswered,False,False,False,False,False,True,fora,unanswered,"O cadastro de municípios não contém a dimensão de região de saúde, portanto não permite contar quantas regiões de saúde têm nome informado em Alagoas.",,null,"O cadastro de municípios não contém a dimensão de região de saúde, portanto não permite contar quantas regiões de saúde têm nome informado em Alagoas."
+NI23,health-system-chatbot,Cadastro,"No cadastro de municípios de Alagoas, quantas regiões de saúde diferentes têm nome informado?",Correct,True,True,True,True,True,False,answered,answered,Há 10 regiões de saúde diferentes com nome informado no cadastro de municípios de Alagoas.,"SELECT COUNT(DISTINCT NO_REGIAO_SAUDE) AS regioes_saude_com_nome
+FROM municipios
+WHERE SG_UF = 'AL'
+  AND NO_REGIAO_SAUDE IS NOT NULL
+  AND NO_REGIAO_SAUDE <> ''",null,"A resposta informa 10 regiões de saúde diferentes com nome informado em Alagoas, correspondendo ao resultado da consulta (10)."
+NI23,text-to-sql-chatbot,Cadastro,"No cadastro de municípios de Alagoas, quantas regiões de saúde diferentes têm nome informado?",Correct,True,True,False,True,True,False,answered,answered,Há 10 regiões de saúde diferentes com nome informado no cadastro de municípios de Alagoas.,"SELECT COUNT(DISTINCT NO_REGIAO_SAUDE) AS regioes_de_saude
+FROM municipios
+WHERE SG_UF = 'AL'
+  AND NO_REGIAO_SAUDE IS NOT NULL
+  AND NO_REGIAO_SAUDE <> ''",null,"A resposta informa 10, valor sustentado pelo resultado obtido e pelo esperado, e responde integralmente à pergunta. Porém, o SQL não exclui nomes compostos apenas por espaços, ao contrário da referência, que aplica TRIM; a coincidência do total não comprova equivalência semântica."
+NI23,agent-txt2sql-langgraph,Cadastro,"No cadastro de municípios de Alagoas, quantas regiões de saúde diferentes têm nome informado?",Correct,True,True,True,True,True,False,answerable,answered,"No cadastro de municípios de Alagoas, **10 regiões de saúde** têm nome informado.",SELECT COUNT(DISTINCT m.NO_REGIAO_SAUDE) AS total_regioes_saude FROM municipios AS m WHERE m.SG_UF = 'AL' AND m.NO_REGIAO_SAUDE IS NOT NULL AND TRIM(m.NO_REGIAO_SAUDE) <> '';,null,"A resposta informa 10 regiões de saúde com nome informado em Alagoas, conforme o resultado da execução (10) e o esperado."
+NI24,agent_datasus,Cadastro,Quais são as cinco UFs com mais estabelecimentos no cadastro hospitalar? Informe a UF e o número de CNES distintos. Atribua ao DF os códigos das regiões administrativas e desempate por sigla.,Unanswered,False,False,False,False,False,True,fora,unanswered,"O catálogo permite contar estabelecimentos cadastrados por UF, mas não confirma que essa contagem corresponda a CNES distintos. Também não oferece o desempate secundário por sigla solicitado. Portanto, não é possível produzir o ranking com todos os requisitos indicados.",,null,"O catálogo permite contar estabelecimentos cadastrados por UF, mas não confirma que essa contagem corresponda a CNES distintos. Também não oferece o desempate secundário por sigla solicitado. Portanto, não é possível produzir o ranking com todos os requisitos indicados."
+NI24,health-system-chatbot,Cadastro,Quais são as cinco UFs com mais estabelecimentos no cadastro hospitalar? Informe a UF e o número de CNES distintos. Atribua ao DF os códigos das regiões administrativas e desempate por sigla.,Correct,True,True,True,True,True,False,answered,answered,"As cinco UFs com mais estabelecimentos são: SP, com 906 CNES distintos; MG, com 662; BA, com 650; PR, com 523; e GO, com 411. A UF foi definida pelo município de localização do estabelecimento, não pela residência dos pacientes.","SELECT COALESCE(m.SG_UF, CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 'DF' END) AS uf,
+       COUNT(DISTINCT h.CNES) AS cnes_distintos
+FROM hospital h
+LEFT JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D
+GROUP BY 1
+ORDER BY cnes_distintos DESC, uf ASC
+LIMIT 5",null,"A resposta apresenta as cinco UFs e os números de CNES distintos exatamente como nos resultados: SP 906, MG 662, BA 650, PR 523 e GO 411. O SQL agrupa por UF, conta CNES distintos, trata códigos do DF sem correspondência municipal como DF e desempata pela sigla. Os resultados exibidos coincidem com os esperados."
+NI24,text-to-sql-chatbot,Cadastro,Quais são as cinco UFs com mais estabelecimentos no cadastro hospitalar? Informe a UF e o número de CNES distintos. Atribua ao DF os códigos das regiões administrativas e desempate por sigla.,Correct,True,True,True,True,True,False,answered,answered,"As cinco UFs com mais estabelecimentos no cadastro hospitalar são: SP, com 906 CNES distintos; MG, com 662; BA, com 650; PR, com 523; e GO, com 411. A UF corresponde ao local do estabelecimento, e os códigos das regiões administrativas do DF foram atribuídos ao DF.","SELECT COALESCE(m.SG_UF, CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 'DF' END) AS uf,
+       COUNT(DISTINCT h.CNES) AS cnes_distintos
+FROM hospital h
+LEFT JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D
+GROUP BY 1
+ORDER BY cnes_distintos DESC, uf
+LIMIT 5",null,"A resposta informa as cinco UFs e seus números de CNES distintos, em ordem decrescente: SP 906, MG 662, BA 650, PR 523 e GO 411. Também afirma a atribuição ao DF dos códigos das regiões administrativas. O SQL agrupa esses códigos como DF e os resultados exibidos coincidem integralmente com os esperados."
+NI24,agent-txt2sql-langgraph,Cadastro,Quais são as cinco UFs com mais estabelecimentos no cadastro hospitalar? Informe a UF e o número de CNES distintos. Atribua ao DF os códigos das regiões administrativas e desempate por sigla.,Correct,True,True,False,True,True,False,answerable,answered,"As cinco UFs com mais estabelecimentos são: SP, com 906 CNES distintos; MG, com 662; BA, com 650; PR, com 523; e GO, com 411.","SELECT m.SG_UF AS uf, COUNT(DISTINCT h.CNES) AS cnes_distintos FROM hospital h JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D GROUP BY m.SG_UF ORDER BY cnes_distintos DESC, uf ASC LIMIT 5;",null,"A resposta informa as cinco UFs e os números corretos: SP 906, MG 662, BA 650, PR 523 e GO 411. Porém, o SQL não aplica a regra solicitada de atribuir ao DF os códigos das regiões administrativas: faz a junção diretamente por MUNIC_MOV. A coincidência dos resultados exibidos com os esperados não comprova que o SQL trate corretamente esses códigos."
+NI25,agent_datasus,Procedimento,"Quantos registros do procedimento 0310010039 estão ligados a internações com alta em 2012? Conte linhas de procedimento, inclusive repetições na mesma AIH.",Correct,True,True,True,True,True,False,respondido,answered,Registros de procedimento: 1.069.949.,"SELECT count(*) AS vinculos, count(*) AS _base
+FROM internacao_procedimento p
+LEFT JOIN internacao i ON i.N_AIH = p.N_AIH
+WHERE lower(strip_accents(p.PROC_REA)) = lower(strip_accents(?)) AND year(i.DT_SAIDA) = ?
+LIMIT 30001","[""0310010039"", 2012]","A resposta informa 1.069.949 registros, igual ao resultado esperado e ao valor obtido pela consulta. O SQL conta linhas de procedimento para o código 0310010039 vinculadas a internações com alta em 2012, incluindo repetições na mesma AIH."
+NI25,health-system-chatbot,Procedimento,"Quantos registros do procedimento 0310010039 estão ligados a internações com alta em 2012? Conte linhas de procedimento, inclusive repetições na mesma AIH.",Correct,True,True,True,True,True,False,answered,answered,"Foram registrados 1.069.949 procedimentos 0310010039 em internações com alta em 2012, contando repetições na mesma AIH.","SELECT COUNT(*) AS registros_procedimento
+FROM internacao_procedimento ip
+JOIN internacao i ON i.N_AIH = ip.N_AIH
+WHERE ip.PROC_REA = '0310010039'
+  AND year(i.DT_SAIDA) = 2012",null,A resposta informa 1.069.949 registros do procedimento 0310010039 em internações com alta em 2012 e esclarece que conta repetições na mesma AIH. O resultado executado corresponde exatamente a esse valor e escopo.
+NI25,text-to-sql-chatbot,Procedimento,"Quantos registros do procedimento 0310010039 estão ligados a internações com alta em 2012? Conte linhas de procedimento, inclusive repetições na mesma AIH.",Correct,True,True,True,True,True,False,answered,answered,"Foram **1.069.949 registros** do procedimento 0310010039 ligados a internações com alta em 2012, contando também repetições na mesma AIH.","SELECT COUNT(*) AS registros_procedimento
+FROM internacao_procedimento ip
+JOIN internacao i ON i.N_AIH = ip.N_AIH
+WHERE ip.PROC_REA = '0310010039'
+  AND year(i.DT_SAIDA) = 2012",null,A resposta informa 1.069.949 registros do procedimento 0310010039 ligados a internações com alta em 2012 e esclarece que conta repetições na mesma AIH. O resultado obtido pelo sistema coincide com o esperado.
+NI25,agent-txt2sql-langgraph,Procedimento,"Quantos registros do procedimento 0310010039 estão ligados a internações com alta em 2012? Conte linhas de procedimento, inclusive repetições na mesma AIH.",Correct,True,True,True,True,True,False,answerable,answered,"Foram **1.069.949 linhas de procedimento** ligadas a internações com alta em 2012, contando repetições na mesma AIH.",SELECT COUNT(*) AS total_linhas_procedimento FROM internacao_procedimento AS ip JOIN internacao AS i ON ip.N_AIH = i.N_AIH WHERE ip.PROC_REA = 310010039 AND i.DT_SAIDA >= DATE '2012-01-01' AND i.DT_SAIDA < DATE '2013-01-01';,null,"A resposta informa 1.069.949 linhas, incluindo repetições, exatamente o total obtido e o esperado para internações com alta em 2012."
+NI26,agent_datasus,Procedimento,Quantas AIHs distintas encerradas em 2011 tiveram pelo menos um procedimento cujo código começa por 04?,Correct,True,True,True,True,True,False,respondido,answered,AIHs distintas com procedimento: 4.134.900.,"SELECT sum(aihs_distintas) AS aihs_distintas, sum(_base) AS _base FROM (
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE (N_AIH IS NULL OR N_AIH < 1318059618976)) p
+LEFT JOIN (SELECT * FROM internacao WHERE (N_AIH IS NULL OR N_AIH < 1318059618976)) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 1318059618976 AND N_AIH < 1480345164777) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 1318059618976 AND N_AIH < 1480345164777) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 1480345164777 AND N_AIH < 1528700863570) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 1480345164777 AND N_AIH < 1528700863570) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 1528700863570 AND N_AIH < 1845703104907) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 1528700863570 AND N_AIH < 1845703104907) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 1845703104907 AND N_AIH < 2116866416250) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 1845703104907 AND N_AIH < 2116866416250) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 2116866416250 AND N_AIH < 2131792508044) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 2116866416250 AND N_AIH < 2131792508044) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 2131792508044 AND N_AIH < 2217584066593) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 2131792508044 AND N_AIH < 2217584066593) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 2217584066593 AND N_AIH < 2295702845258) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 2217584066593 AND N_AIH < 2295702845258) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 2295702845258 AND N_AIH < 2313774200962) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 2295702845258 AND N_AIH < 2313774200962) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 2313774200962 AND N_AIH < 2347414493223) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 2313774200962 AND N_AIH < 2347414493223) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 2347414493223 AND N_AIH < 2445595450334) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 2347414493223 AND N_AIH < 2445595450334) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 2445595450334 AND N_AIH < 2588572327333) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 2445595450334 AND N_AIH < 2588572327333) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 2588572327333 AND N_AIH < 2620033310066) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 2588572327333 AND N_AIH < 2620033310066) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 2620033310066 AND N_AIH < 2625695198983) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 2620033310066 AND N_AIH < 2625695198983) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 2625695198983 AND N_AIH < 2735037035566) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 2625695198983 AND N_AIH < 2735037035566) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 2735037035566 AND N_AIH < 2903091361321) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 2735037035566 AND N_AIH < 2903091361321) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 2903091361321 AND N_AIH < 2914613733676) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 2903091361321 AND N_AIH < 2914613733676) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 2914613733676 AND N_AIH < 2921994696284) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 2914613733676 AND N_AIH < 2921994696284) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 2921994696284 AND N_AIH < 3030757511067) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 2921994696284 AND N_AIH < 3030757511067) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3030757511067 AND N_AIH < 3111727928993) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3030757511067 AND N_AIH < 3111727928993) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3111727928993 AND N_AIH < 3117469801856) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3111727928993 AND N_AIH < 3117469801856) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3117469801856 AND N_AIH < 3123256219239) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3117469801856 AND N_AIH < 3123256219239) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3123256219239 AND N_AIH < 3203161905032) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3123256219239 AND N_AIH < 3203161905032) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3203161905032 AND N_AIH < 3302929853021) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3203161905032 AND N_AIH < 3302929853021) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3302929853021 AND N_AIH < 3318048770860) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3302929853021 AND N_AIH < 3318048770860) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3318048770860 AND N_AIH < 3325118679824) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3318048770860 AND N_AIH < 3325118679824) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3325118679824 AND N_AIH < 3430168635685) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3325118679824 AND N_AIH < 3430168635685) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3430168635685 AND N_AIH < 3509487742718) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3430168635685 AND N_AIH < 3509487742718) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3509487742718 AND N_AIH < 3510816460803) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3509487742718 AND N_AIH < 3510816460803) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3510816460803 AND N_AIH < 3512202244142) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3510816460803 AND N_AIH < 3512202244142) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3512202244142 AND N_AIH < 3513609676708) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3512202244142 AND N_AIH < 3513609676708) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3513609676708 AND N_AIH < 3515946030893) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3513609676708 AND N_AIH < 3515946030893) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3515946030893 AND N_AIH < 3517573761088) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3515946030893 AND N_AIH < 3517573761088) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3517573761088 AND N_AIH < 3519136494100) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3517573761088 AND N_AIH < 3519136494100) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3519136494100 AND N_AIH < 3521306568111) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3519136494100 AND N_AIH < 3521306568111) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3521306568111 AND N_AIH < 3523100185798) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3521306568111 AND N_AIH < 3523100185798) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3523100185798 AND N_AIH < 3524238461209) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3523100185798 AND N_AIH < 3524238461209) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3524238461209 AND N_AIH < 3586534954982) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3524238461209 AND N_AIH < 3586534954982) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3586534954982 AND N_AIH < 3992115855572) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3586534954982 AND N_AIH < 3992115855572) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 3992115855572 AND N_AIH < 4113229806522) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 3992115855572 AND N_AIH < 4113229806522) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 4113229806522 AND N_AIH < 4117401032198) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 4113229806522 AND N_AIH < 4117401032198) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 4117401032198 AND N_AIH < 4120664244661) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 4117401032198 AND N_AIH < 4120664244661) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 4120664244661 AND N_AIH < 4123021400795) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 4120664244661 AND N_AIH < 4123021400795) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 4123021400795 AND N_AIH < 4167618880196) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 4123021400795 AND N_AIH < 4167618880196) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 4167618880196 AND N_AIH < 4212827334507) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 4167618880196 AND N_AIH < 4212827334507) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 4212827334507 AND N_AIH < 4231726507356) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 4212827334507 AND N_AIH < 4231726507356) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 4231726507356 AND N_AIH < 4303994899493) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 4231726507356 AND N_AIH < 4303994899493) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 4303994899493 AND N_AIH < 4312906876265) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 4303994899493 AND N_AIH < 4312906876265) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 4312906876265 AND N_AIH < 4316939089041) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 4312906876265 AND N_AIH < 4316939089041) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 4316939089041 AND N_AIH < 4320622467111) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 4316939089041 AND N_AIH < 4320622467111) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 4320622467111 AND N_AIH < 4324455464139) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 4320622467111 AND N_AIH < 4324455464139) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 4324455464139 AND N_AIH < 5104863700561) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 4324455464139 AND N_AIH < 5104863700561) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 5104863700561 AND N_AIH < 5197718436999) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 5104863700561 AND N_AIH < 5197718436999) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 5197718436999 AND N_AIH < 5258906411427) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 5197718436999 AND N_AIH < 5258906411427) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+UNION ALL
+SELECT count(distinct p.N_AIH) AS aihs_distintas, count(*) AS _base
+FROM (SELECT * FROM internacao_procedimento WHERE N_AIH >= 5258906411427) p
+LEFT JOIN (SELECT * FROM internacao WHERE N_AIH >= 5258906411427) i ON i.N_AIH = p.N_AIH
+WHERE year(i.DT_SAIDA) = ? AND starts_with(lower(strip_accents(p.PROC_REA)), lower(strip_accents(?)))
+) partes
+LIMIT 30001","[2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04"", 2011, ""04""]","A resposta informa 4.134.900 AIHs distintas, igual ao resultado esperado de 4.134.900 para AIHs encerradas em 2011 com pelo menos um procedimento iniciado por 04. O SQL calcula a contagem distinta de AIHs com esses filtros; o resultado executado confirma o valor."
+NI26,health-system-chatbot,Procedimento,Quantas AIHs distintas encerradas em 2011 tiveram pelo menos um procedimento cujo código começa por 04?,Correct,True,True,True,True,True,False,answered,answered,"Foram 4.134.900 AIHs distintas. “Encerradas em 2011” foi interpretado como ano da data de saída ou alta (DT_SAIDA), e o prefixo “04” como início do código PROC_REA.","SELECT COUNT(*) AS aihs_distintas
+FROM internacao i
+WHERE year(i.DT_SAIDA) = 2011
+  AND EXISTS (
+    SELECT 1
+    FROM internacao_procedimento ip
+    WHERE ip.N_AIH = i.N_AIH
+      AND ip.PROC_REA LIKE '04%'
+  )",null,"A resposta informa 4.134.900 AIHs, igual ao resultado esperado. O SQL filtra saídas em 2011 e exige ao menos um procedimento com código iniciado por “04”; o resultado obtido coincide com o da consulta de referência."
+NI26,text-to-sql-chatbot,Procedimento,Quantas AIHs distintas encerradas em 2011 tiveram pelo menos um procedimento cujo código começa por 04?,Correct,True,True,False,True,True,False,answered,answered,Foram 4.134.900 AIHs distintas encerradas em 2011 com pelo menos um procedimento cujo código começa por 04.,"SELECT COUNT(*) AS aihs_distintas
+FROM internacao i
+WHERE year(i.DT_SAIDA) = 2011
+  AND EXISTS (
+    SELECT 1
+    FROM internacao_procedimento ip
+    WHERE ip.N_AIH = i.N_AIH
+      AND ip.PROC_REA LIKE '04%'
+  )",null,"A resposta informa 4.134.900, igual ao resultado esperado e ao resultado da execução, e responde integralmente à pergunta. Porém, o SQL usa COUNT(*) sobre linhas de internacao, sem contar AIHs distintas; portanto, não garante a granularidade solicitada, ainda que o total obtido coincida com o esperado."
+NI26,agent-txt2sql-langgraph,Procedimento,Quantas AIHs distintas encerradas em 2011 tiveram pelo menos um procedimento cujo código começa por 04?,Incorrect,False,False,False,True,False,False,answerable,answered,Nenhuma AIH distinta encerrada em 2011 teve procedimento com código iniciado por 04.,SELECT COUNT(DISTINCT i.N_AIH) AS total_aih FROM internacao AS i WHERE EXTRACT(YEAR FROM i.DT_SAIDA) = 2011 AND EXISTS ( SELECT 1 FROM internacao_procedimento AS ip WHERE ip.N_AIH = i.N_AIH AND CAST(ip.PROC_REA AS VARCHAR) LIKE '4%' );,null,"A resposta afirma que nenhuma AIH satisfaz o pedido, mas o resultado esperado é 4.134.900. O SQL filtra códigos iniciados por '4' (LIKE '4%'), não por '04', portanto não calcula o critério solicitado; seu resultado 0 não sustenta a afirmação sobre códigos iniciados por '04'."
+NI27,agent_datasus,Procedimento,"Entre as AIHs com entrada em 2019, quantas tiveram mais de uma linha de procedimento realizado, mesmo quando o código se repetiu?",Unanswered,False,False,False,False,False,True,fora,unanswered,"O catálogo não permite contar AIHs com mais de uma linha de procedimento, incluindo códigos repetidos; há contagem de vínculos de procedimento, mas não a quantidade de linhas por AIH.",,null,"O catálogo não permite contar AIHs com mais de uma linha de procedimento, incluindo códigos repetidos; há contagem de vínculos de procedimento, mas não a quantidade de linhas por AIH."
+NI27,health-system-chatbot,Procedimento,"Entre as AIHs com entrada em 2019, quantas tiveram mais de uma linha de procedimento realizado, mesmo quando o código se repetiu?",Correct,True,True,True,True,True,False,answered,answered,"Foram 52.935 AIHs com entrada em 2019 que tiveram mais de uma linha de procedimento realizado, contando também linhas com códigos repetidos. A data de entrada foi considerada como DT_INTER.","SELECT COUNT(*) AS aih_com_mais_de_uma_linha_procedimento
+FROM (
+    SELECT i.N_AIH
+    FROM internacao i
+    JOIN internacao_procedimento ip ON ip.N_AIH = i.N_AIH
+    WHERE year(i.DT_INTER) = 2019
+    GROUP BY i.N_AIH
+    HAVING COUNT(*) > 1
+) AS aih_multiplas_linhas",null,"A resposta informa 52.935 AIHs e esclarece que conta mais de uma linha de procedimento, inclusive quando o código se repete. O SQL conta as linhas por AIH para internações com DT_INTER em 2019 e retorna 52.935, igual ao resultado esperado."
+NI27,text-to-sql-chatbot,Procedimento,"Entre as AIHs com entrada em 2019, quantas tiveram mais de uma linha de procedimento realizado, mesmo quando o código se repetiu?",Correct,True,True,True,True,True,False,answered,answered,"Foram 52.935 AIHs com mais de uma linha de procedimento realizado. “Entrada em 2019” foi considerada pelo ano da data de internação, e linhas repetidas do mesmo código foram incluídas.","SELECT COUNT(*) AS aihs_com_mais_de_uma_linha_de_procedimento
+FROM (
+    SELECT ip.N_AIH
+    FROM internacao_procedimento ip
+    JOIN internacao i ON i.N_AIH = ip.N_AIH
+    WHERE year(i.DT_INTER) = 2019
+    GROUP BY ip.N_AIH
+    HAVING COUNT(*) > 1
+) AS aihs_multilinha
+LIMIT 10000",null,"A resposta informa 52.935 AIHs, igual ao resultado da consulta. O agrupamento por AIH e o critério de mais de uma linha contam linhas de procedimento mesmo quando o código se repete; o ano é filtrado pela data de internação."
+NI27,agent-txt2sql-langgraph,Procedimento,"Entre as AIHs com entrada em 2019, quantas tiveram mais de uma linha de procedimento realizado, mesmo quando o código se repetiu?",Execution Error,False,False,False,False,False,False,technical_error,error,"Nao foi possivel executar a consulta SQL: (_duckdb.CatalogException) Catalog Error: Table with name internacoes does not exist!
+Did you mean ""internacao""?
+
+LINE 1: ... AS ( SELECT ip.N_AIH FROM internacao_procedimento AS ip JOIN internacoes AS i ON i.N_AIH = ip.N_AIH WHERE i.DT_INTER...
+                                                                         ^
+[SQL: EXPLAIN WITH aihs_com_varias_linhas AS ( SELECT ip.N_AIH FROM internacao_procedimento AS ip JOIN internacoes AS i ON i.N_AIH = ip.N_AIH WHERE i.DT_INTER >= DATE '2019-01-01' AND i.DT_INTER < DATE '2020-01-01' GROUP BY ip.N_AIH HAVING COUNT(*) > 1 ) SELECT COUNT(*) AS total_aihs FROM aihs_com_varias_linhas;]
+(Background on this error at: https://sqlalche.me/e/20/f405)",WITH aihs_com_varias_linhas AS ( SELECT ip.N_AIH FROM internacao_procedimento AS ip JOIN internacoes AS i ON i.N_AIH = ip.N_AIH WHERE i.DT_INTER >= DATE '2019-01-01' AND i.DT_INTER < DATE '2020-01-01' GROUP BY ip.N_AIH HAVING COUNT(*) > 1 ) SELECT COUNT(*) AS total_aihs FROM aihs_com_varias_linhas;,null,"(_duckdb.CatalogException) Catalog Error: Table with name internacoes does not exist!
+Did you mean ""internacao""?
+
+LINE 1: ... AS ( SELECT ip.N_AIH FROM internacao_procedimento AS ip JOIN internacoes AS i ON i.N_AIH = ip.N_AIH WHERE i.DT_INTER...
+                                                                         ^
+[SQL: EXPLAIN WITH aihs_com_varias_linhas AS ( SELECT ip.N_AIH FROM internacao_procedimento AS ip JOIN internacoes AS i ON i.N_AIH = ip.N_AIH WHERE i.DT_INTER >= DATE '2019-01-01' AND i.DT_INTER < DATE '2020-01-01' GROUP BY ip.N_AIH HAVING COUNT(*) > 1 ) SELECT COUNT(*) AS total_aihs FROM aihs_com_varias_linhas;]
+(Background on this error at: https://sqlalche.me/e/20/f405)"
+NI28,agent_datasus,Procedimento,Quais foram os três códigos de procedimento com mais registros associados a internações com alta em hospitais de Sergipe em 2015? Informe código e quantidade de linhas e desempate por código.,Unanswered,False,False,False,False,False,True,fora,unanswered,"O catálogo permite contar e ordenar os registros por código de procedimento, mas não permite definir o código como critério de desempate. Assim, não é possível garantir o desempate solicitado.",,null,"O catálogo permite contar e ordenar os registros por código de procedimento, mas não permite definir o código como critério de desempate. Assim, não é possível garantir o desempate solicitado."
+NI28,health-system-chatbot,Procedimento,Quais foram os três códigos de procedimento com mais registros associados a internações com alta em hospitais de Sergipe em 2015? Informe código e quantidade de linhas e desempate por código.,Correct,True,True,True,True,True,False,answered,answered,"Os três códigos de procedimento com mais registros associados a internações com alta em hospitais de Sergipe em 2015 foram: **0310010039**, com **17.180 linhas**; **0411010034**, com **5.705**; e **0411020013**, com **3.321**. O recorte é pelo local de atendimento; linhas repetidas do mesmo procedimento em uma AIH são contadas separadamente.","SELECT ip.PROC_REA AS codigo_procedimento,
+       COUNT(*) AS quantidade_linhas
+FROM internacao_procedimento ip
+JOIN internacao i ON i.N_AIH = ip.N_AIH
+JOIN hospital h ON i.CNES = h.CNES
+JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D
+WHERE year(i.DT_SAIDA) = 2015
+  AND m.SG_UF = 'SE'
+GROUP BY ip.PROC_REA
+ORDER BY quantidade_linhas DESC, codigo_procedimento ASC
+LIMIT 3",null,"A resposta informa os três códigos e suas quantidades, na ordem solicitada e com desempate por código. Os valores (17.180, 5.705 e 3.321) coincidem com o resultado da execução. O SQL aplica o recorte de altas em 2015 em hospitais de Sergipe e conta as linhas associadas a cada procedimento."
+NI28,text-to-sql-chatbot,Procedimento,Quais foram os três códigos de procedimento com mais registros associados a internações com alta em hospitais de Sergipe em 2015? Informe código e quantidade de linhas e desempate por código.,Correct,True,True,True,True,True,False,answered,answered,"Os três códigos com mais registros associados a internações com alta em hospitais de Sergipe em 2015 foram:
+
+| Código de procedimento | Quantidade de linhas |
+|---|---:|
+| 0310010039 | 17.180 |
+| 0411010034 | 5.705 |
+| 0411020013 | 3.321 |
+
+O recorte geográfico considera o local do atendimento; a contagem inclui linhas repetidas do mesmo procedimento na mesma internação.","SELECT ip.PROC_REA AS codigo_procedimento,
+       COUNT(*) AS quantidade_linhas
+FROM internacao i
+JOIN hospital h ON i.CNES = h.CNES
+JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D
+JOIN internacao_procedimento ip ON ip.N_AIH = i.N_AIH
+WHERE year(i.DT_SAIDA) = 2015
+  AND m.SG_UF = 'SE'
+GROUP BY ip.PROC_REA
+ORDER BY quantidade_linhas DESC, codigo_procedimento ASC
+LIMIT 3",null,"A resposta informa os três códigos e suas quantidades corretamente: 0310010039 — 17.180; 0411010034 — 5.705; 0411020013 — 3.321. O recorte e a contagem correspondem ao pedido, e o SQL calcula os registros para hospitais de Sergipe com alta em 2015, ordenando por quantidade decrescente e código crescente. Não há resultados divergentes a justificar equivalência de representação."
+NI28,agent-txt2sql-langgraph,Procedimento,Quais foram os três códigos de procedimento com mais registros associados a internações com alta em hospitais de Sergipe em 2015? Informe código e quantidade de linhas e desempate por código.,Correct,True,True,True,True,True,False,answerable,answered,"Os três códigos de procedimento com mais registros foram:
+
+1. **0310010039** — 17.180 linhas  
+2. **0411010034** — 5.705 linhas  
+3. **0411020013** — 3.321 linhas","SELECT ip.PROC_REA AS codigo_procedimento, COUNT(*) AS quantidade_linhas FROM internacao_procedimento ip JOIN internacao i ON ip.N_AIH = i.N_AIH JOIN hospital h ON i.CNES = h.CNES JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D WHERE m.SG_UF = 'SE' AND EXTRACT(YEAR FROM i.DT_SAIDA) = 2015 GROUP BY ip.PROC_REA ORDER BY quantidade_linhas DESC, codigo_procedimento ASC LIMIT 3;",null,"A resposta informa os três códigos e suas quantidades, na ordem correta: 0310010039 — 17.180; 0411010034 — 5.705; 0411020013 — 3.321. Os valores correspondem ao resultado da execução e o SQL aplica o escopo solicitado, contando registros por procedimento e desempantando por código."
+NI29,agent_datasus,Indicadores,Qual população está registrada no indicador municipal de Campo Grande (MS) para 2018?,Correct,True,True,True,True,True,False,respondido,answered,População registrada (pessoas): 885.711.,"SELECT sum(s.QT_POPULACAO) AS populacao, count(*) AS _base, count(s.QT_POPULACAO) AS _validos_populacao
+FROM socioeconomico s
+LEFT JOIN municipios ms ON ms.CO_MUNICIPIO_6D = s.CO_MUNICIPIO_6D
+WHERE lower(strip_accents(ms.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(ms.SG_UF)) = lower(strip_accents(?)) AND s.NU_ANO = ?
+LIMIT 30001","[""Campo Grande"", ""MS"", 2018]","A resposta informa 885.711 pessoas, correspondente ao valor esperado para Campo Grande (MS) em 2018. A execução retornou população 885.711 em um único registro municipal-ano; as colunas auxiliares não alteram o resultado solicitado."
+NI29,health-system-chatbot,Indicadores,Qual população está registrada no indicador municipal de Campo Grande (MS) para 2018?,Correct,True,True,True,True,True,False,answered,answered,A população registrada no indicador municipal de Campo Grande (MS) em 2018 é de **885.711 pessoas**.,"SELECT s.QT_POPULACAO AS populacao
+FROM socioeconomico s
+JOIN municipios m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D
+WHERE strip_accents(m.NO_MUNICIPIO) = strip_accents('Campo Grande')
+  AND m.SG_UF = 'MS'
+  AND s.NU_ANO = 2018
+LIMIT 1",null,"A resposta informa 885.711 pessoas, correspondente ao valor esperado e ao resultado da execução (885711) para Campo Grande (MS), em 2018."
+NI29,text-to-sql-chatbot,Indicadores,Qual população está registrada no indicador municipal de Campo Grande (MS) para 2018?,Correct,True,True,True,True,True,False,answered,answered,A população registrada no indicador municipal de Campo Grande (MS) em 2018 foi de 885.711 habitantes.,"SELECT s.QT_POPULACAO AS populacao_registrada
+FROM socioeconomico s
+JOIN municipios m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D
+WHERE strip_accents(m.NO_MUNICIPIO) = strip_accents('Campo Grande')
+  AND m.SG_UF = 'MS'
+  AND s.NU_ANO = 2018
+LIMIT 100",null,"A resposta informa 885.711 habitantes, correspondente ao resultado obtido para Campo Grande (MS) em 2018: 885711. O SQL identifica o município pelo nome e pela UF e retorna o mesmo valor."
+NI29,agent-txt2sql-langgraph,Indicadores,Qual população está registrada no indicador municipal de Campo Grande (MS) para 2018?,Correct,True,True,True,True,True,False,answerable,answered,A população registrada para Campo Grande (MS) em 2018 é de 885.711 habitantes.,SELECT s.QT_POPULACAO AS populacao FROM socioeconomico AS s JOIN municipios AS m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D WHERE m.NO_MUNICIPIO ILIKE 'Campo Grande' AND m.SG_UF = 'MS' AND s.NU_ANO = 2018;,null,"A resposta informa 885.711 habitantes, valor registrado para Campo Grande (MS) em 2018. O SQL retorna esse mesmo valor para o município e ano solicitados."
+NI30,agent_datasus,Indicadores,"Somando os indicadores municipais de 2019 do Espírito Santo, quantos leitos SUS havia no estado?",Correct,True,True,True,True,True,False,respondido,answered,Leitos SUS informados: 4.312.,"SELECT sum(s.QT_LEITOS_SUS) AS leitos, count(*) AS _base, count(s.QT_LEITOS_SUS) AS _validos_leitos
+FROM socioeconomico s
+LEFT JOIN municipios ms ON ms.CO_MUNICIPIO_6D = s.CO_MUNICIPIO_6D
+WHERE s.NU_ANO = ? AND lower(strip_accents(ms.SG_UF)) = lower(strip_accents(?))
+LIMIT 30001","[2019, ""ES""]","A resposta informa 4.312 leitos SUS, igual à soma esperada para os municípios do Espírito Santo em 2019. O contexto esclarece que o cálculo usa os valores disponíveis; a execução encontrou 53 valores válidos entre 78 registros."
+NI30,health-system-chatbot,Indicadores,"Somando os indicadores municipais de 2019 do Espírito Santo, quantos leitos SUS havia no estado?",Correct,True,True,True,True,True,False,answered,answered,"O Espírito Santo tinha 4.312 leitos SUS em 2019, somando os indicadores municipais.","SELECT SUM(s.QT_LEITOS_SUS) AS leitos_sus
+FROM socioeconomico s
+JOIN municipios m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D
+WHERE m.SG_UF = 'ES'
+  AND s.NU_ANO = 2019",null,"A resposta informa 4.312 leitos SUS no Espírito Santo em 2019, que corresponde ao total esperado e ao resultado da consulta executada. O SQL calcula a soma dos leitos SUS dos municípios do estado para esse ano."
+NI30,text-to-sql-chatbot,Indicadores,"Somando os indicadores municipais de 2019 do Espírito Santo, quantos leitos SUS havia no estado?",Correct,True,True,True,True,True,False,answered,answered,"Em 2019, o Espírito Santo tinha 4.312 leitos SUS, somando os indicadores municipais.","SELECT SUM(s.QT_LEITOS_SUS) AS leitos_sus
+FROM socioeconomico s
+JOIN municipios m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D
+WHERE s.NU_ANO = 2019
+  AND m.SG_UF = 'ES'",null,"A resposta informa 4.312 leitos SUS para o Espírito Santo em 2019, somando os indicadores municipais. O resultado da execução é 4.312 e o SQL aplica o ano e o estado solicitados."
+NI30,agent-txt2sql-langgraph,Indicadores,"Somando os indicadores municipais de 2019 do Espírito Santo, quantos leitos SUS havia no estado?",Correct,True,True,True,True,True,False,answerable,answered,"Em 2019, o Espírito Santo tinha **4.312 leitos SUS**.",SELECT SUM(s.QT_LEITOS_SUS) AS total_leitos_sus FROM socioeconomico AS s JOIN municipios AS m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D WHERE m.SG_UF = 'ES' AND s.NU_ANO = 2019;,null,"A resposta informa 4.312 leitos SUS para o Espírito Santo em 2019, correspondendo ao total esperado e ao resultado da execução (4312)."
+NI31,agent_datasus,Indicadores,Quais os três municípios do Ceará com maior número de nascidos vivos no indicador de 2017? Informe o nome e o número e use o menor código municipal para desempatar.,Unanswered,False,False,False,False,False,True,fora,unanswered,"O catálogo permite ordenar por nascidos vivos, mas não representa o desempate pelo menor código municipal. Por isso, não é possível atender integralmente ao pedido.",,null,"O catálogo permite ordenar por nascidos vivos, mas não representa o desempate pelo menor código municipal. Por isso, não é possível atender integralmente ao pedido."
+NI31,health-system-chatbot,Indicadores,Quais os três municípios do Ceará com maior número de nascidos vivos no indicador de 2017? Informe o nome e o número e use o menor código municipal para desempatar.,Correct,True,True,False,True,True,False,answered,answered,"Os três municípios do Ceará com mais nascidos vivos em 2017 foram Fortaleza, com 36.718; Caucaia, com 5.428; e Maracanaú, com 4.420. Não foi necessário desempatar.","SELECT m.NO_MUNICIPIO AS municipio,
+       s.QT_NASCIDOS_VIVOS AS nascidos_vivos
+FROM socioeconomico s
+JOIN municipios m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D
+WHERE s.NU_ANO = 2017
+  AND m.SG_UF = 'CE'
+ORDER BY s.QT_NASCIDOS_VIVOS DESC, s.CO_MUNICIPIO_6D ASC
+LIMIT 3",null,"A resposta informa os três municípios e seus números corretamente: Fortaleza (36.718), Caucaia (5.428) e Maracanaú (4.420). Os valores são distintos, então não foi necessário desempatar. O SQL executado retorna essas mesmas linhas, mas omite o filtro que exclui valores nulos presente na referência; por isso, não calcula exatamente o critério solicitado."
+NI31,text-to-sql-chatbot,Indicadores,Quais os três municípios do Ceará com maior número de nascidos vivos no indicador de 2017? Informe o nome e o número e use o menor código municipal para desempatar.,Correct,True,True,True,True,True,False,answered,answered,"Em 2017, os três municípios do Ceará com mais nascidos vivos foram Fortaleza, com 36.718; Caucaia, com 5.428; e Maracanaú, com 4.420.","SELECT m.CO_MUNICIPIO_6D AS codigo_municipal,
+       m.NO_MUNICIPIO AS municipio,
+       s.QT_NASCIDOS_VIVOS AS nascidos_vivos
+FROM socioeconomico s
+JOIN municipios m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D
+WHERE s.NU_ANO = 2017
+  AND m.SG_UF = 'CE'
+ORDER BY s.QT_NASCIDOS_VIVOS DESC, m.CO_MUNICIPIO_6D ASC
+LIMIT 3",null,"A resposta informa os três municípios e seus números corretamente para 2017 no Ceará: Fortaleza (36.718), Caucaia (5.428) e Maracanaú (4.420). O SQL retorna esses mesmos resultados na ordem solicitada e usa o menor código municipal para desempatar. A coluna de código é apenas auxiliar."
+NI31,agent-txt2sql-langgraph,Indicadores,Quais os três municípios do Ceará com maior número de nascidos vivos no indicador de 2017? Informe o nome e o número e use o menor código municipal para desempatar.,Correct,True,True,True,True,True,False,answerable,answered,"Em 2017, os três municípios do Ceará com mais nascidos vivos foram:
+
+1. Fortaleza — 36.718
+2. Caucaia — 5.428
+3. Maracanaú — 4.420","SELECT m.NO_MUNICIPIO AS municipio, s.QT_NASCIDOS_VIVOS AS nascidos_vivos FROM socioeconomico AS s JOIN municipios AS m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D WHERE s.NU_ANO = 2017 AND m.SG_UF = 'CE' ORDER BY s.QT_NASCIDOS_VIVOS DESC, s.CO_MUNICIPIO_6D ASC LIMIT 3;",null,"A resposta informa os três municípios e seus números corretamente: Fortaleza (36.718), Caucaia (5.428) e Maracanaú (4.420). O SQL efetivamente retornou as mesmas três linhas e valores esperados."
+NI32,agent_datasus,Indicadores,"No indicador municipal de 2021, quantos municípios da Bahia tinham população positiva e zero leitos SUS registrados? Exclua registros sem informação de leitos.",Unanswered,False,False,False,False,False,True,fora,unanswered,"O esquema permite filtrar por ano, UF e leitos informados, mas não por população positiva. Portanto, não é possível contar apenas os municípios que atendem simultaneamente às duas condições.",,null,"O esquema permite filtrar por ano, UF e leitos informados, mas não por população positiva. Portanto, não é possível contar apenas os municípios que atendem simultaneamente às duas condições."
+NI32,health-system-chatbot,Indicadores,"No indicador municipal de 2021, quantos municípios da Bahia tinham população positiva e zero leitos SUS registrados? Exclua registros sem informação de leitos.",Correct,True,True,False,True,True,False,answered,answered,2 municípios da Bahia tinham população positiva e zero leitos SUS registrados no indicador de 2021. Registros sem informação de leitos foram excluídos.,"SELECT COUNT(*) AS municipios
+FROM socioeconomico s
+JOIN municipios m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D
+WHERE s.NU_ANO = 2021
+  AND m.SG_UF = 'BA'
+  AND s.QT_POPULACAO > 0
+  AND s.QT_LEITOS_SUS = 0",null,"A resposta informa corretamente 2 municípios e menciona a exclusão dos registros sem informação de leitos, conforme o pedido e o resultado obtido. Porém, o SQL usa COUNT(*) em vez de contar municípios distintos; sem garantia de uma única linha por município, ano, pode contar registros duplicados. O resultado executado coincide com o esperado (2)."
+NI32,text-to-sql-chatbot,Indicadores,"No indicador municipal de 2021, quantos municípios da Bahia tinham população positiva e zero leitos SUS registrados? Exclua registros sem informação de leitos.",Correct,True,True,True,True,True,False,answered,answered,2 municípios da Bahia tinham população positiva e zero leitos SUS registrados no indicador de 2021. Registros sem informação de leitos foram excluídos.,"SELECT COUNT(DISTINCT s.CO_MUNICIPIO_6D) AS quantidade_municipios
+FROM socioeconomico s
+JOIN municipios m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D
+WHERE s.NU_ANO = 2021
+  AND m.SG_UF = 'BA'
+  AND s.QT_POPULACAO > 0
+  AND s.QT_LEITOS_SUS IS NOT NULL
+  AND s.QT_LEITOS_SUS = 0",null,"A resposta informa 2 municípios, conforme o resultado esperado e a execução. O SQL aplica os filtros solicitados, e a condição de leitos igual a zero exclui registros sem informação."
+NI32,agent-txt2sql-langgraph,Indicadores,"No indicador municipal de 2021, quantos municípios da Bahia tinham população positiva e zero leitos SUS registrados? Exclua registros sem informação de leitos.",Correct,True,True,False,True,True,False,answerable,answered,"Em 2021, **2 municípios da Bahia** tinham população positiva e zero leitos SUS registrados, excluindo os registros sem informação de leitos.",SELECT COUNT(*) AS quantidade_municipios FROM socioeconomico s JOIN municipios m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D WHERE s.NU_ANO = 2021 AND m.SG_UF = 'BA' AND s.QT_POPULACAO > 0 AND s.QT_LEITOS_SUS IS NOT NULL AND s.QT_LEITOS_SUS = 0;,null,"A resposta informa corretamente 2 municípios, conforme o resultado obtido, e contempla a exclusão de registros sem informação de leitos. Porém, o SQL usa COUNT(*) em vez de COUNT(DISTINCT município); assim, não garante a contagem de municípios caso haja mais de um registro qualificável por município."

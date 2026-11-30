@@ -1,0 +1,110 @@
+[
+  {
+    "state": "answered",
+    "answer": "Internações iniciadas no Brasil em janeiro de 2023: 1.059.726. “Começaram” significa usar a data de entrada, DT_INTER, e não a data de alta, DT_SAIDA.",
+    "history_used": 0,
+    "history_turns": [],
+    "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao\nWHERE DT_INTER >= DATE '2023-01-01'\n  AND DT_INTER < DATE '2023-02-01';",
+    "assumptions": [
+      "“Começaram” significa usar a data de entrada, DT_INTER, e não a data de alta, DT_SAIDA."
+    ],
+    "result": {
+      "columns": [
+        "internacoes"
+      ],
+      "rows": [
+        [
+          1059726
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.091,
+      "truncated": false
+    },
+    "question": "Quero um único total para todo o Brasil: quantas internações começaram em janeiro de 2023?",
+    "seconds": 3.75839591701515
+  },
+  {
+    "state": "esclarecer",
+    "answer": "Você quer considerar o local de residência do paciente ou o local da internação (município do hospital)?",
+    "history_used": 1,
+    "history_turns": [
+      "Quero um único total para todo o Brasil: quantas internações começaram em janeiro de 2023?"
+    ],
+    "question": "E qual é esse número se o recorte for Mossoró, no Rio Grande do Norte?",
+    "seconds": 3.6623789169825613
+  },
+  {
+    "state": "answered",
+    "answer": "Internações iniciadas em janeiro de 2023 em hospitais de Mossoró (RN): 2.245. Mossoró, no Rio Grande do Norte, refere-se ao município onde fica o hospital que prestou o atendimento. Mantido o recorte por data de entrada: internações iniciadas em janeiro de 2023.",
+    "history_used": 2,
+    "history_turns": [
+      "Quero um único total para todo o Brasil: quantas internações começaram em janeiro de 2023?",
+      "E qual é esse número se o recorte for Mossoró, no Rio Grande do Norte?"
+    ],
+    "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE i.DT_INTER >= DATE '2023-01-01'\n  AND i.DT_INTER < DATE '2023-02-01'\n  AND strip_accents(m.NO_MUNICIPIO) = strip_accents('Mossoró')\n  AND m.SG_UF = 'RN';",
+    "continuity": {
+      "kind": "acompanhamento",
+      "kept": [
+        "Data de entrada: DT_INTER entre 2023-01-01 (inclusive) e 2023-02-01 (exclusive)."
+      ],
+      "dropped": [
+        "Abrangência nacional: substituída pelo município do hospital em Mossoró, RN, conforme esclarecimento."
+      ]
+    },
+    "assumptions": [
+      "Mossoró, no Rio Grande do Norte, refere-se ao município onde fica o hospital que prestou o atendimento.",
+      "Mantido o recorte por data de entrada: internações iniciadas em janeiro de 2023."
+    ],
+    "result": {
+      "columns": [
+        "internacoes"
+      ],
+      "rows": [
+        [
+          2245
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.219,
+      "truncated": false
+    },
+    "question": "Nesse caso use o município onde fica o hospital que prestou o atendimento.",
+    "seconds": 5.828879332984798
+  },
+  {
+    "state": "answered",
+    "answer": "Internações iniciadas em janeiro de 2023 em hospitais de Mossoró (RN), pacientes com 80 anos ou mais: 140.",
+    "history_used": 3,
+    "history_turns": [
+      "Quero um único total para todo o Brasil: quantas internações começaram em janeiro de 2023?",
+      "E qual é esse número se o recorte for Mossoró, no Rio Grande do Norte?",
+      "Nesse caso use o município onde fica o hospital que prestou o atendimento."
+    ],
+    "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE i.DT_INTER >= DATE '2023-01-01'\n  AND i.DT_INTER < DATE '2023-02-01'\n  AND strip_accents(m.NO_MUNICIPIO) = strip_accents('Mossoró')\n  AND m.SG_UF = 'RN'\n  AND i.IDADE >= 80;",
+    "continuity": {
+      "kind": "acompanhamento",
+      "kept": [
+        "Período de início: DT_INTER em janeiro de 2023",
+        "Local do atendimento: município do hospital",
+        "Município do hospital: Mossoró, RN"
+      ],
+      "dropped": []
+    },
+    "result": {
+      "columns": [
+        "internacoes"
+      ],
+      "rows": [
+        [
+          140
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.163,
+      "truncated": false
+    },
+    "question": "E quantas dessas admissões locais foram de pessoas com 80 anos completos ou mais?",
+    "seconds": 4.742221332970075
+  }
+]

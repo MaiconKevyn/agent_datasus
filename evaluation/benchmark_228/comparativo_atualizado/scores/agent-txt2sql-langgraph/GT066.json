@@ -1,0 +1,74 @@
+{
+  "id": "GT066",
+  "system": "agent-txt2sql-langgraph",
+  "category": "temporal",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano_entrada",
+      "total_internacoes"
+    ],
+    "row_count": 18,
+    "rows": [
+      [
+        2008,
+        10847124
+      ],
+      [
+        2009,
+        11114932
+      ],
+      [
+        2010,
+        11348269
+      ],
+      [
+        2011,
+        11267107
+      ],
+      [
+        2012,
+        11103230
+      ],
+      [
+        2013,
+        11179448
+      ],
+      [
+        2014,
+        11353704
+      ],
+      [
+        2015,
+        11325421
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os totais para os 18 anos, de 2008 a 2025, e todos os pares ano–total correspondem aos resultados obtidos. O SQL agrupa as internações por ano de DT_INTER e conta os registros; a ordenação cronológica, em vez de decrescente por total, não altera os valores solicitados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Todos os anos e totais apresentados correspondem às linhas retornadas pela execução SQL, que agrupou as internações por ano de DT_INTER (data de entrada)."
+  }
+}

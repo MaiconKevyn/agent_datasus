@@ -1,0 +1,56 @@
+{
+  "id": "GT171",
+  "system": "agent-txt2sql-langgraph",
+  "category": "taxa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "complexidade_assistencial",
+      "total_internacoes",
+      "obitos",
+      "taxa_mortalidade_percentual"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "Alta complexidade",
+        14664431,
+        530860,
+        3.6200518110794753
+      ],
+      [
+        "Média complexidade",
+        197160052,
+        8599881,
+        4.361878033994432
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "juncao",
+  "reason": "A resposta informa corretamente as taxas de alta complexidade (3,62%) e média complexidade (4,36%), mas omite a categoria “Complexidade não classificada”, que tem 12 internações, nenhuma morte e taxa de 0%. O SQL usa JOIN interno e, portanto, não inclui essa categoria como faz a referência com LEFT JOIN.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As taxas informadas correspondem aos resultados da consulta, arredondados a duas casas decimais: 3,62005% para alta complexidade e 4,36188% para média complexidade. Os rótulos também são sustentados pela dimensão `complexidade`."
+  }
+}

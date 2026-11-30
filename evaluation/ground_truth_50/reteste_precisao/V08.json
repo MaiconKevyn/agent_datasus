@@ -1,0 +1,34 @@
+{
+  "pergunta": "Somando apenas os dias além do trigésimo dia de cada AIH, quantos dias excedentes tiveram as internações com alta em fevereiro de 2019 no país?",
+  "segundos": 2.348595542018302,
+  "estado": "respondido",
+  "resposta": "Dias excedentes ao 30º dia nas internações com alta em fevereiro de 2019, Brasil: 163.505 dias. Interpretei “dias excedentes” como GREATEST(DIAS_PERM - 30, 0) por AIH; AIHs com permanência de até 30 dias contribuem com zero.",
+  "turno": "3bcda14d91904fe3981180bb50e6f40a",
+  "contexto": [
+    "Interpretei “dias excedentes” como GREATEST(DIAS_PERM - 30, 0) por AIH; AIHs com permanência de até 30 dias contribuem com zero."
+  ],
+  "consulta": {
+    "linhas": [
+      [
+        163505
+      ]
+    ],
+    "colunas": [
+      "dias_excedentes"
+    ],
+    "rotulos": [
+      "dias_excedentes"
+    ],
+    "sql": "SELECT SUM(GREATEST(DIAS_PERM - 30, 0)) AS dias_excedentes\nFROM internacao\nWHERE year(DT_SAIDA) = 2019\n  AND month(DT_SAIDA) = 2;",
+    "parametros": [],
+    "truncado": false
+  },
+  "opcoes": [],
+  "metricas": {
+    "modelo_ms": 2184.04,
+    "chamadas": 1,
+    "sql_ms": 161.45,
+    "total_ms": 2345.82,
+    "app_ms": 0.32
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "id": "GT225",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "faixa_idade",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 8,
+    "rows": [
+      [
+        "Feminino",
+        "0–39",
+        7.063037059594582,
+        151054,
+        151054
+      ],
+      [
+        "Feminino",
+        "40–59",
+        15.38480962429883,
+        277215,
+        277215
+      ],
+      [
+        "Feminino",
+        "60–79",
+        25.87472079989039,
+        313843,
+        313843
+      ],
+      [
+        "Feminino",
+        "80+",
+        35.15179440812352,
+        115024,
+        115024
+      ],
+      [
+        "Masculino",
+        "0–39",
+        8.098922354241504,
+        180950,
+        180950
+      ],
+      [
+        "Masculino",
+        "40–59",
+        16.274804023454777,
+        368539,
+        368539
+      ],
+      [
+        "Masculino",
+        "60–79",
+        28.863205664574362,
+        358297,
+        358297
+      ],
+      [
+        "Masculino",
+        "80+",
+        38.631557277337976,
+        106866,
+        106866
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta informa a taxa de óbito para os dois sexos e as quatro faixas etárias pedidas. Os oito valores correspondem aos resultados da execução, arredondados a duas casas decimais. A formulação «por 100 AIHs com desfecho informado» é compatível com os dados: todas as 1.763.788 AIHs dos grupos têm desfecho informado. O SQL calcula a taxa para as mesmas categorias e os mesmos códigos de diagnóstico; não inclui AIHs sem idade na saída agrupada. A equivalência tabular não foi comprovada, pois a resposta textual não apresenta os totais de internações e óbitos solicitados na referência.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As oito taxas e os rótulos de sexo e faixa etária correspondem aos resultados da consulta, arredondados para duas casas decimais. A consulta usa os códigos B342 e B972, equivalentes aos códigos CID indicados na pergunta; todas as AIHs dos grupos têm desfecho informado, conforme as contagens válidas iguais às contagens-base. A expressão «definidas por cortes_idade» não é explicada pelos dados, mas não contradiz o resultado."
+  }
+}

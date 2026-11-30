@@ -1,0 +1,92 @@
+{
+  "id": "GT116",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid_principal",
+      "inicial",
+      "final",
+      "diferenca"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "O820",
+        173224,
+        560920,
+        387696
+      ],
+      [
+        "I219",
+        233888,
+        528527,
+        294639
+      ],
+      [
+        "I64",
+        570769,
+        862461,
+        291692
+      ],
+      [
+        "A419",
+        216587,
+        503673,
+        287086
+      ],
+      [
+        "A499",
+        120224,
+        400736,
+        280512
+      ],
+      [
+        "N390",
+        586235,
+        851831,
+        265596
+      ],
+      [
+        "J159",
+        205867,
+        426065,
+        220198
+      ],
+      [
+        "S525",
+        158652,
+        363046,
+        204394
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 10 diagnósticos e os valores dos dois períodos e do crescimento absoluto, todos correspondentes aos resultados esperados. O SQL aplica o corte de pelo menos 1001 internações, equivalente a mais de 1000, e calcula a diferença entre os períodos. Embora retorne códigos em vez de descrições, os códigos exibidos na resposta estão associados aos diagnósticos correspondentes e os valores coincidem.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": false,
+    "reason": "Os códigos, contagens e crescimentos absolutos correspondem ao resultado da execução, e o filtro usa DT_INTER, compatível com internações iniciadas. O limite de mais de 1.000 AIHs no primeiro período também corresponde ao filtro count(*) >= 1001. Porém, as descrições textuais dos diagnósticos não aparecem nos dados da execução nem no catálogo fornecido, então não é possível fundamentá-las com as fontes disponíveis."
+  }
+}

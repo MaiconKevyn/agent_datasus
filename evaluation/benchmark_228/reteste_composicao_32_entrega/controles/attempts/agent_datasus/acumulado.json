@@ -1,0 +1,100 @@
+{
+  "state": "respondido",
+  "answer": "Ano de entrada\tInternações (AIHs)\tParticipação acumulada (%)\n2024\t14.035.832\t6,63\n2025\t13.733.489\t13,11\n2023\t13.231.522\t19,36\n2022\t12.363.890\t25,19\n2019\t12.185.437\t30,95\n2018\t11.857.648\t36,54\n2021\t11.566.528\t42,00\n2017\t11.522.847\t47,44\n2014\t11.353.704\t52,80\n2010\t11.348.269\t58,16",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025."
+  ],
+  "sql": "WITH grupos AS (SELECT year(i.DT_INTER) AS ano_entrada, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nGROUP BY 1),\nacum AS (SELECT *, sum(aihs) OVER (ORDER BY aihs DESC NULLS LAST, ano_entrada ROWS UNBOUNDED PRECEDING) AS soma, sum(aihs) OVER () AS total FROM grupos)\nSELECT *, 100.0 * soma / nullif(total, 0) AS percentual_acumulado FROM acum WHERE total > 0 AND soma * 100 <= ? * total ORDER BY aihs DESC NULLS LAST, ano_entrada LIMIT 30001",
+  "params": [
+    60.0
+  ],
+  "rows": [
+    [
+      2024,
+      14035832,
+      6.626160964056589
+    ],
+    [
+      2025,
+      13733489,
+      13.109589143597391
+    ],
+    [
+      2023,
+      13231522,
+      19.35604425729895
+    ],
+    [
+      2022,
+      12363890,
+      25.192899905178578
+    ],
+    [
+      2019,
+      12185437,
+      30.945509866552495
+    ],
+    [
+      2018,
+      11857648,
+      36.54337426840083
+    ],
+    [
+      2021,
+      11566528,
+      42.003804139837555
+    ],
+    [
+      2017,
+      11522847,
+      47.44361269455641
+    ],
+    [
+      2014,
+      11353704,
+      52.803570710743344
+    ],
+    [
+      2010,
+      11348269,
+      58.160962923575006
+    ]
+  ],
+  "columns": [
+    "ano_entrada",
+    "aihs",
+    "percentual_acumulado"
+  ],
+  "sql_seconds": 0.25583,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.432389041990973,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 6992,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 6989
+        },
+        "output_tokens": 319,
+        "output_tokens_details": {
+          "reasoning_tokens": 176
+        },
+        "total_tokens": 7311
+      }
+    }
+  ],
+  "wall_seconds": 5.901881750090979,
+  "system": "agent_datasus",
+  "id": "acumulado",
+  "question": "Liste os anos de alta em ordem decrescente de quantidade de AIHs, mantendo só os anos cujo percentual acumulado chega a no máximo 60%. Mostre ano, número de AIHs e percentual acumulado."
+}

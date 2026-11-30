@@ -1,0 +1,53 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 2.703.251.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "CID principal (código) = I64 (Acidente vascular cerebral, não especificado como hemorrágico ou isquêmico)",
+    "Descrições dos diagnósticos: DATASUS CID-10 V2008."
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE lower(strip_accents(i.DIAG_PRINC)) = lower(strip_accents(?))\nLIMIT 51",
+  "params": [
+    "I64"
+  ],
+  "rows": [
+    [
+      2703251
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.3127,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.5590449580340646,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5100,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5097
+        },
+        "output_tokens": 148,
+        "output_tokens_details": {
+          "reasoning_tokens": 42
+        },
+        "total_tokens": 5248
+      }
+    }
+  ],
+  "wall_seconds": 4.037093209044542,
+  "system": "agent_datasus",
+  "id": "abreviatura",
+  "question": "Qual o número de internações em que o diagnóstico principal foi AVC não especificado?"
+}

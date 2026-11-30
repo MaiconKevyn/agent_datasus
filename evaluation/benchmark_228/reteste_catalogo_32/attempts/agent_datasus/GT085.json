@@ -1,0 +1,145 @@
+{
+  "state": "respondido",
+  "answer": "Especialidade do leito da AIH: Cirúrgico — Óbitos por 100 AIHs com desfecho informado (%): 2,07, Internações (AIHs): 67.953.885, AIHs com óbito: 1.409.582.\nEspecialidade do leito da AIH: Clínico — Óbitos por 100 AIHs com desfecho informado (%): 9,45, Internações (AIHs): 76.642.691, AIHs com óbito: 7.241.505.\nEspecialidade do leito da AIH: Crônicos — Óbitos por 100 AIHs com desfecho informado (%): 23,65, Internações (AIHs): 404.202, AIHs com óbito: 95.580.\nEspecialidade do leito da AIH: Leito dia / AIDS — Óbitos por 100 AIHs com desfecho informado (%): 0,06, Internações (AIHs): 125.842, AIHs com óbito: 73.\nEspecialidade do leito da AIH: Leito dia / cirúrgico — Óbitos por 100 AIHs com desfecho informado (%): 0,13, Internações (AIHs): 2.022.913, AIHs com óbito: 2.554.\nEspecialidade do leito da AIH: Leito dia / fibrose cística — Óbitos por 100 AIHs com desfecho informado (%): 2,80, Internações (AIHs): 107, AIHs com óbito: 3.\nEspecialidade do leito da AIH: Leito dia / geriatria — Óbitos por 100 AIHs com desfecho informado (%): 0,01, Internações (AIHs): 8.476, AIHs com óbito: 1.\nEspecialidade do leito da AIH: Leito dia / intercorrência pós-transplante — Óbitos por 100 AIHs com desfecho informado (%): 0,33, Internações (AIHs): 110.301, AIHs com óbito: 359.\nEspecialidade do leito da AIH: Leito dia / saúde mental — Óbitos por 100 AIHs com desfecho informado (%): 0,02, Internações (AIHs): 248.975, AIHs com óbito: 46.\nEspecialidade do leito da AIH: Não documentado — Óbitos por 100 AIHs com desfecho informado (%): 44,64, Internações (AIHs): 2.818, AIHs com óbito: 1.258.\nEspecialidade do leito da AIH: Obstétrico — Óbitos por 100 AIHs com desfecho informado (%): 0,03, Internações (AIHs): 37.822.440, AIHs com óbito: 11.108.\nEspecialidade do leito da AIH: Pediátrico — Óbitos por 100 AIHs com desfecho informado (%): 1,56, Internações (AIHs): 22.636.907, AIHs com óbito: 353.963.\nEspecialidade do leito da AIH: Pneumologia sanitária — Óbitos por 100 AIHs com desfecho informado (%): 6,43, Internações (AIHs): 120.359, AIHs com óbito: 7.743.\nEspecialidade do leito da AIH: Psiquiatria — Óbitos por 100 AIHs com desfecho informado (%): 0,17, Internações (AIHs): 3.121.276, AIHs com óbito: 5.303.\nEspecialidade do leito da AIH: Reabilitação — Óbitos por 100 AIHs com desfecho informado (%): 0,23, Internações (AIHs): 287.498, AIHs com óbito: 649.\nEspecialidade do leito da AIH: Saúde mental (longa permanência) — Óbitos por 100 AIHs com desfecho informado (%): 0,32, Internações (AIHs): 315.805, AIHs com óbito: 1.014.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025."
+  ],
+  "sql": "SELECT CASE i.ESPEC WHEN 1 THEN 'Cirúrgico' WHEN 2 THEN 'Obstétrico' WHEN 3 THEN 'Clínico' WHEN 4 THEN 'Crônicos' WHEN 5 THEN 'Psiquiatria' WHEN 6 THEN 'Pneumologia sanitária' WHEN 7 THEN 'Pediátrico' WHEN 8 THEN 'Reabilitação' WHEN 9 THEN 'Leito dia / cirúrgico' WHEN 10 THEN 'Leito dia / AIDS' WHEN 11 THEN 'Leito dia / fibrose cística' WHEN 12 THEN 'Leito dia / intercorrência pós-transplante' WHEN 13 THEN 'Leito dia / geriatria' WHEN 14 THEN 'Leito dia / saúde mental' WHEN 17 THEN 'Não documentado' WHEN 87 THEN 'Saúde mental (longa permanência)' ELSE 'Código ' || cast(i.ESPEC as varchar) END AS especialidade, 100.0 * count(*) FILTER (WHERE i.MORTE) / nullif(count(i.MORTE), 0) AS mortalidade, count(*) AS aihs, CASE WHEN count(i.MORTE) > 0 THEN count(*) FILTER (WHERE i.MORTE) END AS obitos, count(*) AS _base, count(i.MORTE) AS _validos_mortalidade, count(i.MORTE) AS _validos_obitos\nFROM internacao i\nGROUP BY 1\nORDER BY especialidade ASC NULLS LAST\nLIMIT 30001",
+  "params": [],
+  "rows": [
+    [
+      "Cirúrgico",
+      2.0743214313648144,
+      67953885,
+      1409582
+    ],
+    [
+      "Clínico",
+      9.448396064277023,
+      76642691,
+      7241505
+    ],
+    [
+      "Crônicos",
+      23.646592545311503,
+      404202,
+      95580
+    ],
+    [
+      "Leito dia / AIDS",
+      0.05800924969406081,
+      125842,
+      73
+    ],
+    [
+      "Leito dia / cirúrgico",
+      0.1262535759076144,
+      2022913,
+      2554
+    ],
+    [
+      "Leito dia / fibrose cística",
+      2.803738317757009,
+      107,
+      3
+    ],
+    [
+      "Leito dia / geriatria",
+      0.011798017932987258,
+      8476,
+      1
+    ],
+    [
+      "Leito dia / intercorrência pós-transplante",
+      0.32547302381664717,
+      110301,
+      359
+    ],
+    [
+      "Leito dia / saúde mental",
+      0.018475750577367205,
+      248975,
+      46
+    ],
+    [
+      "Não documentado",
+      44.64158977998581,
+      2818,
+      1258
+    ],
+    [
+      "Obstétrico",
+      0.02936880856972739,
+      37822440,
+      11108
+    ],
+    [
+      "Pediátrico",
+      1.563654433885336,
+      22636907,
+      353963
+    ],
+    [
+      "Pneumologia sanitária",
+      6.4332538489020346,
+      120359,
+      7743
+    ],
+    [
+      "Psiquiatria",
+      0.16989846460229727,
+      3121276,
+      5303
+    ],
+    [
+      "Reabilitação",
+      0.22574070080487516,
+      287498,
+      649
+    ],
+    [
+      "Saúde mental (longa permanência)",
+      0.3210842133595098,
+      315805,
+      1014
+    ]
+  ],
+  "columns": [
+    "especialidade",
+    "mortalidade",
+    "aihs",
+    "obitos"
+  ],
+  "sql_seconds": 0.99839,
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.226228334009647,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 6539,
+        "input_tokens_details": {
+          "cache_write_tokens": 6536,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 6536
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 128,
+        "output_tokens_details": {
+          "reasoning_tokens": 25
+        },
+        "total_tokens": 6667
+      }
+    }
+  ],
+  "wall_seconds": 6.4317862909520045,
+  "system": "agent_datasus",
+  "id": "GT085",
+  "question": "Qual é a taxa de mortalidade hospitalar por especialidade do leito registrada na AIH, considerando as internações disponíveis na base?"
+}

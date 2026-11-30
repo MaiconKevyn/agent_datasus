@@ -1,0 +1,83 @@
+{
+  "id": "GT174",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "capitulo_cid",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "XV. Gravidez, parto e puerpério",
+        41827920,
+        41827920
+      ],
+      [
+        "X. Doenças do aparelho respiratório",
+        22409110,
+        22409110
+      ],
+      [
+        "XIX. Lesões, envenenamento e outras consequências de causas externas",
+        20987126,
+        20987126
+      ],
+      [
+        "IX. Doenças do aparelho circulatório",
+        20838983,
+        20838983
+      ],
+      [
+        "XI. Doenças do aparelho digestivo",
+        20304448,
+        20304448
+      ],
+      [
+        "I. Algumas doenças infecciosas e parasitárias",
+        16650558,
+        16650558
+      ],
+      [
+        "XIV. Doenças do aparelho geniturinário",
+        14817348,
+        14817348
+      ],
+      [
+        "II. Neoplasias [tumores]",
+        14187094,
+        14187094
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "juncao",
+  "reason": "A resposta lista os dez capítulos solicitados, e os valores apresentados correspondem ao resultado da execução. Porém, dois totais divergem do esperado: XIV aparece como 14.817.348, em vez de 14.818.424, e II como 14.187.094, em vez de 14.187.103. O SQL não faz o join com cid_manuais nem usa o fallback previsto na referência; portanto, não calcula integralmente a classificação solicitada.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez rótulos e as contagens apresentados correspondem exatamente às linhas retornadas pela execução SQL. A unidade AIHs também é compatível com a granularidade informada da tabela de internações."
+  }
+}

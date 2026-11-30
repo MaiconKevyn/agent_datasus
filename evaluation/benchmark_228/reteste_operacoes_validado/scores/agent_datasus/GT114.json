@@ -1,0 +1,83 @@
+{
+  "id": "GT114",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "contraceptivo",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 13,
+    "rows": [
+      [
+        "Billings",
+        3256,
+        3256
+      ],
+      [
+        "Cinto térmico",
+        1723,
+        1723
+      ],
+      [
+        "Coito interrompido",
+        37108,
+        37108
+      ],
+      [
+        "DIU",
+        24195,
+        24195
+      ],
+      [
+        "Diafragma",
+        6754,
+        6754
+      ],
+      [
+        "Espermicida",
+        2799,
+        2799
+      ],
+      [
+        "Hormônio injetável",
+        22155,
+        22155
+      ],
+      [
+        "Hormônio oral",
+        316376,
+        316376
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta todos os 13 métodos e suas contagens, incluindo “Sem informação” com 37.020.978 internações, conforme os resultados esperados. O SQL retorna essa categoria como NULL em vez de rotulá-la; as linhas exibidas confirmam que corresponde ao mesmo grupo de casos sem informação.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os rótulos e todas as contagens apresentados correspondem às linhas da execução SQL. O filtro ESPEC = 2 seleciona a especialidade obstétrica conforme o catálogo, e o LEFT JOIN produz uma categoria sem descrição para 37.020.978 AIHs, identificada na resposta como “Sem informação”."
+  }
+}

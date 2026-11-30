@@ -1,0 +1,273 @@
+{
+  "state": "respondido",
+  "answer": "CID principal (código): A00 (Cólera) — Internações (AIHs): 13.\nCID principal (código): A000 (Cólera devida a Vibrio cholerae 01, biótipo cholerae) — Internações (AIHs): 312.\nCID principal (código): A001 (Cólera devida a Vibrio cholerae 01, biótipo El Tor) — Internações (AIHs): 14.\nCID principal (código): A009 (Cólera não especificada) — Internações (AIHs): 189.\nCID principal (código): A01 (Febres tifóide e paratifóide) — Internações (AIHs): 1.\nCID principal (código): A010 (Febre tifóide) — Internações (AIHs): 46.\nCID principal (código): A011 (Febre paratifóide A) — Internações (AIHs): 12.\nCID principal (código): A012 (Febre paratifóide B) — Internações (AIHs): 5.\nCID principal (código): A013 (Febre paratifóide C) — Internações (AIHs): 3.\nCID principal (código): A014 (Febre paratifóide não especificada) — Internações (AIHs): 23.\nCID principal (código): A02 (Outras infecções por Salmonella) — Internações (AIHs): 2.\nCID principal (código): A020 (Enterite por salmonela) — Internações (AIHs): 155.\nCID principal (código): A021 (Septicemia por salmonela) — Internações (AIHs): 127.\nCID principal (código): A022 (Infecções localizadas por salmonela) — Internações (AIHs): 35.\nCID principal (código): A028 (Outras infecções especificadas por salmonela) — Internações (AIHs): 102.\nCID principal (código): A029 (Infecção não especificada por salmonela) — Internações (AIHs): 65.\nCID principal (código): A03 (Shiguelose) — Internações (AIHs): 1.\nCID principal (código): A030 (Shiguelose devida a Shigella dysenteriae) — Internações (AIHs): 2.\nCID principal (código): A031 (Shiguelose devida a Shigella flexneri) — Internações (AIHs): 1.\nCID principal (código): A032 (Shiguelose devida a Shigella boydii) — Internações (AIHs): 1.\nCID principal (código): A033 (Shiguelose devida a Shigella sonnei) — Internações (AIHs): 1.\nCID principal (código): A038 (Outras shigueloses) — Internações (AIHs): 14.\nCID principal (código): A039 (Shiguelose não especificada) — Internações (AIHs): 33.\nCID principal (código): A04 (Outras infecções intestinais bacterianas) — Internações (AIHs): 37.\nCID principal (código): A040 (Infecção por Escherichia coli enteropatogênica) — Internações (AIHs): 63.\nCID principal (código): A041 (Infecção por Escherichia coli enterotoxigênica) — Internações (AIHs): 51.\nCID principal (código): A042 (Infecção por Escherichia coli enteroinvasiva) — Internações (AIHs): 18.\nCID principal (código): A043 (Infecção por Escherichia coli enterohemorrágica) — Internações (AIHs): 7.\nCID principal (código): A044 (Outras infecções intestinais por Escherichia coli) — Internações (AIHs): 99.\nCID principal (código): A045 (Enterite por Campylobacter) — Internações (AIHs): 10.\nCID principal (código): A046 (Enterite devida a Yersinia enterocolítica) — Internações (AIHs): 25.\nCID principal (código): A047 (Enterocolite devida a Clostridium difficile) — Internações (AIHs): 136.\nCID principal (código): A048 (Outras infecções bacterianas intestinais especificadas) — Internações (AIHs): 938.\nCID principal (código): A049 (Infecção intestinal bacteriana não especificada) — Internações (AIHs): 5.597.\nCID principal (código): A05 (Outras intoxicações alimentares bacterianas, não classificadas em outra parte) — Internações (AIHs): 1.\nCID principal (código): A050 (Intoxicação alimentar estafilocócica) — Internações (AIHs): 44.\nCID principal (código): A051 (Botulismo) — Internações (AIHs): 5.\nCID principal (código): A052 (Intoxicação alimentar devida a Clostridium perfringens [Clostridium welchii]) — Internações (AIHs): 4.\nCID principal (código): A053 (Intoxicação alimentar devida a Vibrio parahemolyticus) — Internações (AIHs): 4.\nCID principal (código): A054 (Intoxicação alimentar devida a Bacillus cereus) — Internações (AIHs): 3.\nCID principal (código): A058 (Outras intoxicações alimentares bacterianas especificadas) — Internações (AIHs): 57.\nCID principal (código): A059 (Intoxicação alimentar bacteriana não especificada) — Internações (AIHs): 210.\nCID principal (código): A06 (Amebíase) — Internações (AIHs): 1.\nCID principal (código): A060 (Disenteria amebiana aguda) — Internações (AIHs): 99.\nCID principal (código): A061 (Amebíase intestinal crônica) — Internações (AIHs): 13.\nCID principal (código): A062 (Colite amebiana não-disentérica) — Internações (AIHs): 18.\nCID principal (código): A063 (Ameboma intestinal) — Internações (AIHs): 12.\nCID principal (código): A064 (Abscesso amebiano do fígado) — Internações (AIHs): 20.\nCID principal (código): A065 (Abscesso amebiano do pulmão) — Internações (AIHs): 14.\nCID principal (código): A066 (Abscesso amebiano do cérebro) — Internações (AIHs): 29.\nExibição limitada a 50 grupos após agregação e ordenação.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Óbito na AIH = true",
+    "Descrições dos diagnósticos: DATASUS CID-10 V2008.",
+    "Exibição limitada a 50 grupos após agregação e ordenação."
+  ],
+  "sql": "SELECT i.DIAG_PRINC AS cid_principal, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE i.MORTE = ?\nGROUP BY 1\nORDER BY cid_principal ASC NULLS LAST\nLIMIT 51",
+  "params": [
+    true
+  ],
+  "rows": [
+    [
+      "A00",
+      13
+    ],
+    [
+      "A000",
+      312
+    ],
+    [
+      "A001",
+      14
+    ],
+    [
+      "A009",
+      189
+    ],
+    [
+      "A01",
+      1
+    ],
+    [
+      "A010",
+      46
+    ],
+    [
+      "A011",
+      12
+    ],
+    [
+      "A012",
+      5
+    ],
+    [
+      "A013",
+      3
+    ],
+    [
+      "A014",
+      23
+    ],
+    [
+      "A02",
+      2
+    ],
+    [
+      "A020",
+      155
+    ],
+    [
+      "A021",
+      127
+    ],
+    [
+      "A022",
+      35
+    ],
+    [
+      "A028",
+      102
+    ],
+    [
+      "A029",
+      65
+    ],
+    [
+      "A03",
+      1
+    ],
+    [
+      "A030",
+      2
+    ],
+    [
+      "A031",
+      1
+    ],
+    [
+      "A032",
+      1
+    ],
+    [
+      "A033",
+      1
+    ],
+    [
+      "A038",
+      14
+    ],
+    [
+      "A039",
+      33
+    ],
+    [
+      "A04",
+      37
+    ],
+    [
+      "A040",
+      63
+    ],
+    [
+      "A041",
+      51
+    ],
+    [
+      "A042",
+      18
+    ],
+    [
+      "A043",
+      7
+    ],
+    [
+      "A044",
+      99
+    ],
+    [
+      "A045",
+      10
+    ],
+    [
+      "A046",
+      25
+    ],
+    [
+      "A047",
+      136
+    ],
+    [
+      "A048",
+      938
+    ],
+    [
+      "A049",
+      5597
+    ],
+    [
+      "A05",
+      1
+    ],
+    [
+      "A050",
+      44
+    ],
+    [
+      "A051",
+      5
+    ],
+    [
+      "A052",
+      4
+    ],
+    [
+      "A053",
+      4
+    ],
+    [
+      "A054",
+      3
+    ],
+    [
+      "A058",
+      57
+    ],
+    [
+      "A059",
+      210
+    ],
+    [
+      "A06",
+      1
+    ],
+    [
+      "A060",
+      99
+    ],
+    [
+      "A061",
+      13
+    ],
+    [
+      "A062",
+      18
+    ],
+    [
+      "A063",
+      12
+    ],
+    [
+      "A064",
+      20
+    ],
+    [
+      "A065",
+      14
+    ],
+    [
+      "A066",
+      29
+    ]
+  ],
+  "columns": [
+    "cid_principal",
+    "aihs"
+  ],
+  "sql_seconds": 0.16472,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.474811875028536,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 4460,
+        "input_tokens_details": {
+          "cache_write_tokens": 31,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 31
+          },
+          "cached_tokens": 4426
+        },
+        "output_tokens": 102,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 4562
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 4661,
+        "input_tokens_details": {
+          "cache_write_tokens": 232,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 232
+          },
+          "cached_tokens": 4426
+        },
+        "output_tokens": 243,
+        "output_tokens_details": {
+          "reasoning_tokens": 137
+        },
+        "total_tokens": 4904
+      }
+    }
+  ],
+  "wall_seconds": 5.695493959006853,
+  "system": "agent_datasus",
+  "id": "GT129",
+  "question": "Quais códigos distintos de diagnóstico principal aparecem nas internações com óbito registrado?"
+}

@@ -1,0 +1,47 @@
+{
+  "id": "GT034",
+  "system": "text-to-sql-chatbot",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "internacoes"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        3235236
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 3235236,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 3.235.236 internações com mais de 30 dias, exatamente o valor obtido pela consulta. O SQL aplica o filtro DIAS_PERM > 30 e conta as internações; o alias diferente não altera o resultado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta filtrou DIAS_PERM > 30 e retornou 3.235.236; a resposta reproduz esse resultado corretamente. A afirmação de contagem refere-se a internações/AIHs, conforme o grão informado para a tabela."
+  }
+}

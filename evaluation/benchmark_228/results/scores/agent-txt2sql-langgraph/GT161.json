@@ -1,0 +1,50 @@
+{
+  "id": "GT161",
+  "system": "agent-txt2sql-langgraph",
+  "category": "hospital",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "SG_UF",
+      "total_hospitais"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "MA",
+        353
+      ],
+      [
+        "RS",
+        371
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa todos os valores solicitados e associa corretamente cada um à UF: 353 hospitais no MA e 371 no RS. O SQL conta os hospitais agrupados pela UF do município do estabelecimento e retorna esses mesmos resultados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os totais de 353 hospitais no MA e 371 no RS correspondem às linhas retornadas pela execução. A consulta conta estabelecimentos da tabela hospital por município do estabelecimento (MUNIC_MOV), conforme solicitado."
+  }
+}

@@ -1,0 +1,113 @@
+[
+  {
+    "question": "Nos hospitais de Maringá (PR), quantas internações tiveram saída em maio de 2016, independentemente de onde morava o paciente?",
+    "state": "respondido",
+    "answer": "Internações com saída em maio de 2016 em hospitais de Maringá (PR): 3.060. “Nos hospitais de Maringá” refere-se ao município do estabelecimento onde ocorreu o atendimento, independentemente do município de residência do paciente.",
+    "result": {
+      "linhas": [
+        [
+          3060
+        ]
+      ],
+      "colunas": [
+        "internacoes"
+      ],
+      "rotulos": [
+        "internacoes"
+      ],
+      "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE m.CO_MUNICIPIO_6D = 411520\n  AND m.SG_UF = 'PR'\n  AND year(i.DT_SAIDA) = 2016\n  AND month(i.DT_SAIDA) = 5;",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 6.02333829109557,
+    "metrics": {
+      "modelo_ms": 5727.32,
+      "chamadas": 1,
+      "sql_ms": 269.07,
+      "total_ms": 5996.58,
+      "app_ms": 0.19
+    },
+    "context": [
+      "“Nos hospitais de Maringá” refere-se ao município do estabelecimento onde ocorreu o atendimento, independentemente do município de residência do paciente."
+    ]
+  },
+  {
+    "question": "Dentre essas saídas, quantas eram de pacientes do sexo masculino?",
+    "state": "respondido",
+    "answer": "Internações masculinas com alta em maio de 2016 nos hospitais de Maringá (PR): 1.402.",
+    "result": {
+      "linhas": [
+        [
+          1402
+        ]
+      ],
+      "colunas": [
+        "internacoes_masculinas"
+      ],
+      "rotulos": [
+        "internacoes_masculinas"
+      ],
+      "sql": "SELECT COUNT(*) AS internacoes_masculinas\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE m.CO_MUNICIPIO_6D = 411520\n  AND m.SG_UF = 'PR'\n  AND year(i.DT_SAIDA) = 2016\n  AND month(i.DT_SAIDA) = 5\n  AND i.SEXO = 1;",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 4.2380056659458205,
+    "metrics": {
+      "modelo_ms": 3979.64,
+      "chamadas": 1,
+      "sql_ms": 252.14,
+      "total_ms": 4232.05,
+      "app_ms": 0.28
+    },
+    "context": []
+  },
+  {
+    "question": "Desses pacientes, qual foi o tempo médio em minutos entre a chamada da ambulância e sua chegada ao hospital?",
+    "state": "fora",
+    "answer": "O tempo entre a chamada da ambulância e a chegada ao hospital não está disponível nas tabelas descritas. Seria necessário um registro que contenha os horários desses dois eventos.",
+    "result": null,
+    "options": [],
+    "seconds": 3.371560583007522,
+    "metrics": {
+      "modelo_ms": 3360.72,
+      "chamadas": 1,
+      "sql_ms": 4.92,
+      "total_ms": 3365.78,
+      "app_ms": 0.14
+    },
+    "context": []
+  },
+  {
+    "question": "Voltando aos homens daquele levantamento, quantas dessas internações terminaram em óbito hospitalar?",
+    "state": "respondido",
+    "answer": "Óbitos hospitalares em internações masculinas atendidas em Maringá (PR), com saída em maio de 2016: 67.",
+    "result": {
+      "linhas": [
+        [
+          67
+        ]
+      ],
+      "colunas": [
+        "obitos_hospitalares"
+      ],
+      "rotulos": [
+        "obitos_hospitalares"
+      ],
+      "sql": "SELECT COUNT(*) AS obitos_hospitalares\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE m.CO_MUNICIPIO_6D = 411520\n  AND m.SG_UF = 'PR'\n  AND year(i.DT_SAIDA) = 2016\n  AND month(i.DT_SAIDA) = 5\n  AND i.SEXO = 1\n  AND i.MORTE = TRUE;",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 4.3300617499044165,
+    "metrics": {
+      "modelo_ms": 4063.8,
+      "chamadas": 1,
+      "sql_ms": 260.13,
+      "total_ms": 4324.11,
+      "app_ms": 0.18
+    },
+    "context": []
+  }
+]

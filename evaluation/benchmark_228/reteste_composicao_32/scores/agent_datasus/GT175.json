@@ -1,0 +1,56 @@
+{
+  "id": "GT175",
+  "system": "agent_datasus",
+  "category": "taxa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "Feminino",
+        3.412303994516851,
+        123759548,
+        123759548
+      ],
+      [
+        "Masculino",
+        5.572806397078738,
+        88064947,
+        88064947
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa as taxas por sexo: 3,41% para Feminino e 5,57% para Masculino, correspondendo aos valores esperados após arredondamento. O resultado da execução confirma as mesmas taxas (3,4123 e 5,5728), e a contagem de registros coincide com a de desfechos válidos em cada sexo.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os rótulos por sexo e as taxas estão respaldados pela execução: 3,4123% para feminino e 5,5728% para masculino, arredondadas para 3,41% e 5,57%. A contagem de AIHs com MORTE informado coincide com a base de cada grupo. O intervalo citado no contexto também é compatível com os dados disponíveis."
+  }
+}

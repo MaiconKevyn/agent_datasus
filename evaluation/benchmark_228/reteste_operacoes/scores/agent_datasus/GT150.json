@@ -1,0 +1,49 @@
+{
+  "id": "GT150",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        14701605,
+        14701605
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 14701605,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 14.701.605 internações, igual ao resultado esperado para permanência de pelo menos 15 dias. A consulta aplicada usa o filtro DIAS_PERM >= 15 e calcula essa contagem; a coluna auxiliar não altera o resultado solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A execução retornou 14.701.605 linhas para DIAS_PERM >= 15. Como cada linha de internacao corresponde a uma AIH, a contagem apresentada está fundamentada. A indicação de anos disponíveis, 2008–2025, também é compatível com o catálogo."
+  }
+}

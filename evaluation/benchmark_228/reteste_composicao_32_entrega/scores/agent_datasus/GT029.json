@@ -1,0 +1,51 @@
+{
+  "id": "GT029",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uti_valor_medio_positivo",
+      "_base",
+      "_validos_uti_valor_medio_positivo"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        4356.359335935771,
+        8201282,
+        8201282
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 4356.359335927652,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta informa R$ 4.356,36, que corresponde ao arredondamento do valor esperado (R$ 4.356,359335927652). O SQL filtra homens com VAL_UTI positivo e calcula a média. A execução retorna R$ 4.356,359335935771, uma diferença numérica mínima em relação ao esperado; como os valores exibidos não são exatamente iguais, não há comprovação suficiente para marcar equivalência de representação.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O SQL filtra internações masculinas e VAL_UTI > 0. A média retornada é R$ 4.356,359..., arredondada corretamente para R$ 4.356,36. O resultado conta 8.201.282 AIHs válidas; a resposta não acrescenta afirmações sem respaldo."
+  }
+}

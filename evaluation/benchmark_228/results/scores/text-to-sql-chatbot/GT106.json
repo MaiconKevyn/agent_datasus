@@ -1,0 +1,83 @@
+{
+  "id": "GT106",
+  "system": "text-to-sql-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_especialidade",
+      "especialidade_do_leito",
+      "custo_medio_reais"
+    ],
+    "row_count": 16,
+    "rows": [
+      [
+        17,
+        "Não documentado",
+        28701.56
+      ],
+      [
+        4,
+        "Crônicos",
+        7351.48
+      ],
+      [
+        6,
+        "Pneumologia sanitária",
+        2948.31
+      ],
+      [
+        1,
+        "Cirúrgico",
+        2168.9
+      ],
+      [
+        5,
+        "Psiquiatria",
+        2047.73
+      ],
+      [
+        7,
+        "Pediátrico",
+        1876.69
+      ],
+      [
+        3,
+        "Clínico",
+        1499.25
+      ],
+      [
+        11,
+        "Leito dia / fibrose cística",
+        1282.12
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente o maior custo médio (R$ 28.701,56, não documentado), o segundo maior (R$ 7.351,48, crônicos) e o menor (R$ 0,00, saúde mental de longa permanência), conforme os resultados. Porém, a pergunta solicita o custo médio por especialidade e a resposta omite os valores das demais especialidades. O SQL calcula a média de VAL_TOT por código de especialidade e seus resultados correspondem integralmente aos da referência.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os intervalos e os valores máximos e mínimos citados correspondem ao resultado da consulta, que calcula a média de VAL_TOT por código de ESPEC. Os rótulos seguem o mapeamento da especialidade do leito fornecido no catálogo; o custo é expresso em reais e o catálogo informa que VAL_TOT é nominal, sem correção pela inflação. A afirmação de que o cálculo abrange todo o período disponível é compatível com a consulta sem filtro temporal e com a cobertura da base."
+  }
+}

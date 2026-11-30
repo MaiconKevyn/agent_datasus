@@ -1,0 +1,18 @@
+{
+  "state": "respondido",
+  "answer": "AIHs com diagnóstico principal exclusivo de cid_manuais, altas em 2021: 146.",
+  "context": [],
+  "sql": "SELECT COUNT(*) AS total_aih\nFROM internacao i\nWHERE year(i.DT_SAIDA) = 2021\n  AND EXISTS (\n      SELECT 1\n      FROM cid_manuais cm\n      WHERE cm.CID = i.DIAG_PRINC\n  )\n  AND NOT EXISTS (\n      SELECT 1\n      FROM cid c\n      WHERE c.CID = i.DIAG_PRINC\n  );",
+  "rows": [
+    [
+      146
+    ]
+  ],
+  "columns": [
+    "total_aih"
+  ],
+  "truncated": false,
+  "id": "V30",
+  "pergunta": "Entre as altas de 2021, quantas AIHs tiveram diagnóstico principal presente no cadastro complementar cid_manuais e ausente no cadastro principal cid?",
+  "segundos": 3.080055999918841
+}

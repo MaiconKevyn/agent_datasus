@@ -1,0 +1,89 @@
+{
+  "state": "answerable",
+  "answer": "O valor total das internações foi de **R$ 7.780.473.719 no Maranhão (MA)** e **R$ 23.982.815.639 no Rio Grande do Sul (RS)**.",
+  "sql": "SELECT m.SG_UF AS estado_residencia, ROUND(SUM(i.VAL_TOT), 0) AS valor_total_internacoes FROM internacao AS i JOIN municipios AS m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D WHERE m.SG_UF IN ('MA', 'RS') GROUP BY m.SG_UF ORDER BY m.SG_UF;",
+  "rows": [
+    {
+      "estado_residencia": "MA",
+      "valor_total_internacoes": 7780473719.0
+    },
+    {
+      "estado_residencia": "RS",
+      "valor_total_internacoes": 23982815639.0
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.29834699630737305,
+  "executed": true,
+  "kind": "answered",
+  "latency": 6.897753541008569,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8667,
+        "completion_tokens": 191,
+        "total_tokens": 8858,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 22,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8945,
+        "completion_tokens": 314,
+        "total_tokens": 9259,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 300,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 141,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 249,
+        "completion_tokens": 48,
+        "total_tokens": 297,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 7.888747541001067,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT187",
+  "question": "Qual o valor total de internações por estado de residência, MA e RS?"
+}

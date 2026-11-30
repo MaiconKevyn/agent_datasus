@@ -1,0 +1,54 @@
+{
+  "state": "respondido",
+  "answer": "Total de serviços profissionais (R$) / Valor total das AIHs (R$) (%)\n22,05",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (saida): 2008–2025.",
+    "Caráter da internação = Eletivo",
+    "Ano de saída = 2023"
+  ],
+  "sql": "WITH medidas AS (SELECT cast(sum(cast(i.VAL_SP as decimal(18,2))) as double) AS profissional_total, cast(sum(cast(i.VAL_TOT as decimal(18,2))) as double) AS valor_total, count(*) AS _base, count(i.VAL_SP) AS _validos_profissional_total, count(i.VAL_TOT) AS _validos_valor_total\nFROM internacao i\nLEFT JOIN car_int ci ON ci.CAR_INT = i.CAR_INT\nWHERE lower(strip_accents(ci.DESCRICAO)) = lower(strip_accents(?)) AND year(i.DT_SAIDA) = ?) SELECT 100.0 * profissional_total / nullif(valor_total, 0) AS resultado FROM medidas LIMIT 30001",
+  "params": [
+    "Eletivo",
+    2023
+  ],
+  "rows": [
+    [
+      22.050384292652296
+    ]
+  ],
+  "columns": [
+    "resultado"
+  ],
+  "sql_seconds": 0.44567,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.452513666008599,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8613,
+        "input_tokens_details": {
+          "cache_write_tokens": 147,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 147
+          },
+          "cached_tokens": 8463
+        },
+        "output_tokens": 318,
+        "output_tokens_details": {
+          "reasoning_tokens": 135
+        },
+        "total_tokens": 8931
+      }
+    }
+  ],
+  "wall_seconds": 4.742917499970645,
+  "system": "agent_datasus",
+  "id": "NI12",
+  "question": "Entre as AIHs eletivas encerradas em 2023, que percentual do valor total faturado correspondeu a serviços profissionais? Divida a soma dos valores profissionais pela soma dos valores totais."
+}

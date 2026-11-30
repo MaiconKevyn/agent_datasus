@@ -1,0 +1,80 @@
+{
+  "id": "GT223",
+  "system": "agent_datasus",
+  "category": "outros",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "quantil",
+      "municipios",
+      "aihs",
+      "populacao",
+      "taxa"
+    ],
+    "row_count": 5,
+    "rows": [
+      [
+        1,
+        1114,
+        276564,
+        5236111,
+        52.81858998023533
+      ],
+      [
+        2,
+        1114,
+        543566,
+        9664862,
+        56.24146521698913
+      ],
+      [
+        3,
+        1114,
+        907877,
+        15561823,
+        58.34001581948336
+      ],
+      [
+        4,
+        1114,
+        1524756,
+        24995075,
+        61.00225744471661
+      ],
+      [
+        5,
+        1114,
+        8313765,
+        157859768,
+        52.66550879512252
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os cinco quintis e, para cada um, municípios, AIHs, população e taxa por mil habitantes. Os valores correspondem ao resultado da execução; as taxas foram arredondadas a duas casas decimais. O SQL calcula os quintis e as taxas solicitadas para internações iniciadas em 2021, agrupadas pelo município de residência.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores da tabela correspondem às linhas retornadas pela execução. O SQL seleciona internações iniciadas em 2021, agrupa pelo município de residência e calcula quintis entre municípios com PIB per capita disponível e população positiva no ano de 2021. As taxas exibidas também correspondem às AIHs divididas pelos habitantes e multiplicadas por 1.000."
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "NI02",
+  "system": "agent_datasus",
+  "category": "Produção",
+  "difficulty": "fácil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "altas",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        71501,
+        71501
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 71501,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 71.501 altas. A execução retorna 71.501 tanto para a contagem de datas de saída quanto para a contagem de registros, com idade ≥ 90 e saída entre 1º de janeiro e 30 de junho de 2019. A coluna auxiliar não altera o resultado solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O SQL aplica idade ≥ 90 e restringe as datas de saída de 2019-01-01 a 2019-06-30. A execução retorna 71.501 altas; a resposta relata esse total. A unidade AIH e o intervalo disponível de anos de saída também são compatíveis com o catálogo e o contexto."
+  }
+}

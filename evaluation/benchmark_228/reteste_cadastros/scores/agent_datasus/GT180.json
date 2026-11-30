@@ -1,0 +1,97 @@
+{
+  "id": "GT180",
+  "system": "agent_datasus",
+  "category": "temporal",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "mes_entrada",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 12,
+    "rows": [
+      [
+        "2023-01",
+        1059726,
+        1059726
+      ],
+      [
+        "2023-02",
+        978941,
+        978941
+      ],
+      [
+        "2023-03",
+        1172498,
+        1172498
+      ],
+      [
+        "2023-04",
+        1082939,
+        1082939
+      ],
+      [
+        "2023-05",
+        1185252,
+        1185252
+      ],
+      [
+        "2023-06",
+        1117054,
+        1117054
+      ],
+      [
+        "2023-07",
+        1120308,
+        1120308
+      ],
+      [
+        "2023-08",
+        1167290,
+        1167290
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "truncamento",
+  "reason": "A resposta informa corretamente os totais de janeiro a maio de 2023, mas não apresenta os valores de junho a dezembro, embora a pergunta peça o total de cada mês. Os cinco valores listados correspondem à execução; os sete omitidos são junho (1.117.054), julho (1.120.308), agosto (1.167.290), setembro (1.089.849), outubro (1.125.844), novembro (1.089.637) e dezembro (1.042.184). O SQL agrupa pela data de entrada no ano de 2023 e produz os 12 meses com seus totais.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os cinco meses apresentados e suas contagens correspondem aos resultados da consulta, que conta AIHs por mês de DT_INTER em 2023. A observação de que os demais grupos estão nos detalhes não inventa valores; embora a resposta não liste todos os meses, a falta de cobertura não é alucinação."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta informa corretamente os totais de janeiro a maio, mas omite os valores de junho a dezembro, que também foram solicitados. A afirmação de que os demais grupos estão nos detalhes da consulta não é comprovada como conteúdo exibido ao usuário. O SQL calcula as internações por mês de entrada em 2023; os rótulos YYYY-MM correspondem aos meses numéricos da referência, e os totais coincidem.",
+    "review": {
+      "label": "Partially Correct",
+      "complete": false,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": true,
+      "sql_equivalent_representation": true,
+      "cause": "truncamento",
+      "reason": "A resposta informa corretamente os totais de janeiro a maio de 2023, mas não apresenta os valores de junho a dezembro, embora a pergunta peça o total de cada mês. Os cinco valores listados correspondem à execução; os sete omitidos são junho (1.117.054), julho (1.120.308), agosto (1.167.290), setembro (1.089.849), outubro (1.125.844), novembro (1.089.637) e dezembro (1.042.184). O SQL agrupa pela data de entrada no ano de 2023 e produz os 12 meses com seus totais."
+    }
+  }
+}

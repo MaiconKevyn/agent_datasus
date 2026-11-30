@@ -1,0 +1,50 @@
+{
+  "id": "GT177",
+  "system": "health-system-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "custo_medio"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "Masculino",
+        1974.74
+      ],
+      [
+        "Feminino",
+        1336.04
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa os dois custos médios esperados: R$ 1.974,74 para Masculino e R$ 1.336,04 para Feminino. O SQL calcula a média de VAL_TOT por sexo; AVG já ignora valores nulos, então a ausência de um filtro explícito para nulos não altera o cálculo. O agrupamento e a ordenação diferem da referência, mas os resultados exibidos coincidem integralmente.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores médios e os rótulos por sexo correspondem ao resultado da execução. A caracterização como valores nominais e sem ajuste pela inflação é sustentada pelo catálogo, assim como o uso de VAL_TOT como valor total da AIH em reais."
+  }
+}

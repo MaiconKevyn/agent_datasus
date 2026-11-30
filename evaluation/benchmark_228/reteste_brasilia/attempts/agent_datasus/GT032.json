@@ -1,0 +1,51 @@
+{
+  "state": "respondido",
+  "answer": "Total no cadastro de municípios: 497.",
+  "context": [
+    "Unidade de análise: registros do cadastro de municípios.",
+    "UF = RS"
+  ],
+  "sql": "SELECT count(*) AS cadastrados, count(*) AS _base\nFROM municipios d\nWHERE lower(strip_accents(d.SG_UF)) = lower(strip_accents(?))\nLIMIT 30001",
+  "params": [
+    "RS"
+  ],
+  "rows": [
+    [
+      497
+    ]
+  ],
+  "columns": [
+    "cadastrados"
+  ],
+  "sql_seconds": 0.0012900000000000001,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.153793916979339,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5624,
+        "input_tokens_details": {
+          "cache_write_tokens": 24,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 24
+          },
+          "cached_tokens": 5597
+        },
+        "output_tokens": 113,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 5737
+      }
+    }
+  ],
+  "wall_seconds": 3.3609269579756074,
+  "system": "agent_datasus",
+  "id": "GT032",
+  "question": "Quantos municípios estão no estado do RS?"
+}

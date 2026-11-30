@@ -1,0 +1,101 @@
+{
+  "id": "GT186",
+  "system": "agent_datasus",
+  "category": "hospital",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "hospital",
+      "cnes",
+      "obitos",
+      "_base",
+      "_validos_obitos"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "HOSPITAL DA RESTAURACAO",
+        "0000655",
+        59978,
+        588204,
+        588204
+      ],
+      [
+        "HOSPITAL DE BASE DE SAO JOSE DO RIO PRETO",
+        "2077396",
+        42062,
+        689236,
+        689236
+      ],
+      [
+        "INSTITUTO DO CANCER DO ESTADO DE SAO PAULO",
+        "6123740",
+        39888,
+        334405,
+        334405
+      ],
+      [
+        "HGNI HOSPITAL GERAL DE NOVA IGUACU",
+        "2798662",
+        38185,
+        372315,
+        372315
+      ],
+      [
+        "HOSPITAL NOSSA SENHORA DA CONCEICAO",
+        "2237571",
+        38183,
+        667163,
+        667163
+      ],
+      [
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        "2078015",
+        37063,
+        871017,
+        871017
+      ],
+      [
+        "SANTA CASA DE BELO HORIZONTE",
+        "0027014",
+        36918,
+        730711,
+        730711
+      ],
+      [
+        "HOSP STA MARCELINA SAO PAULO",
+        "2077477",
+        36647,
+        496527,
+        496527
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 10 hospitais solicitados com os números absolutos de óbitos, em ordem decrescente. Nomes e valores coincidem com os resultados: de 59.978 no HOSPITAL DA RESTAURACAO a 34.095 no HOSPITAL GERAL DO ESTADO DR OSVALDO BRANDAO VILELA. Os CNES também correspondem à execução. O SQL calcula a contagem de AIHs com óbito por hospital e CNES; as colunas auxiliares não alteram os resultados pedidos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez hospitais, seus CNES e as contagens de AIHs com MORTE correspondem às linhas retornadas pela consulta. A consulta agrupa por estabelecimento/CNES, conta as AIHs com óbito e ordena por essa contagem decrescente. A prévia truncada de replay não contradiz os demais resultados: a saída nativa contém as dez linhas."
+  }
+}

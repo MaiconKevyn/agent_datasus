@@ -1,0 +1,120 @@
+{
+  "id": "GT205",
+  "system": "text-to-sql-chatbot",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_municipio",
+      "municipio",
+      "internacoes",
+      "taxa_uti_pct",
+      "media_estadual_pct"
+    ],
+    "row_count": 114,
+    "rows": [
+      [
+        430160,
+        "Bagé",
+        136302,
+        13.18,
+        7.82
+      ],
+      [
+        430545,
+        "Cidreira",
+        16470,
+        12.5,
+        7.82
+      ],
+      [
+        431033,
+        "Imbé",
+        27105,
+        12.13,
+        7.82
+      ],
+      [
+        431640,
+        "Rosário do Sul",
+        53202,
+        12.0,
+        7.82
+      ],
+      [
+        432160,
+        "Tramandaí",
+        60367,
+        11.93,
+        7.82
+      ],
+      [
+        431800,
+        "São Borja",
+        93820,
+        11.9,
+        7.82
+      ],
+      [
+        430190,
+        "Barra do Ribeiro",
+        11800,
+        11.78,
+        7.82
+      ],
+      [
+        430163,
+        "Balneário Pinhal",
+        12450,
+        11.56,
+        7.82
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente a média estadual (7,82%), o total de 114 municípios e os destaques de Bagé (13,18%; 136.302 internações), Cidreira (12,50%) e Imbé (12,13%). Porém, a pergunta pede quais são os municípios, e o texto não apresenta a lista: apenas diz que 64 foram omitidos. O SQL calcula a taxa por município de residência, usa o critério de mais de 1.000 internações e compara com a média estadual ponderada. Não é possível comprovar equivalência integral dos resultados pelas prévias truncadas.",
+  "projection_match": [
+    "municipio",
+    "taxa_uti"
+  ],
+  "representation_only": false,
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dados sustentam a média estadual de 7,82%, os 114 municípios acima dela e os destaques de Bagé, Cidreira e Imbé, com as taxas e a contagem de internações informadas. A ordenação decrescente e a omissão de 64 municípios também são compatíveis com as 114 linhas retornadas e a prévia exibida. O SQL usa município de residência e MARCA_UTI > 0, conforme a definição do indicador no catálogo. A ressalva de que o cálculo abrange a base disponível é compatível com o período geral da base."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta informa corretamente a média estadual (7,82%), o total de 114 municípios e as três maiores taxas: Bagé (13,18%), Cidreira (12,50%) e Imbé (12,13%). Porém, não apresenta a lista de municípios solicitada; dizer que a lista é ordenada não substitui os itens. Também afirma que o resultado exibido omite 64 municípios, mas a prévia disponível mostra mais municípios do que isso, dado o total de 114. O SQL calcula a taxa por município de residência, aplica o limite de mais de 1.000 internações e compara com a média estadual ponderada.",
+    "review": {
+      "label": "Partially Correct",
+      "complete": false,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": true,
+      "sql_equivalent_representation": false,
+      "cause": "redacao",
+      "reason": "A resposta informa corretamente a média estadual (7,82%), o total de 114 municípios e os destaques de Bagé (13,18%; 136.302 internações), Cidreira (12,50%) e Imbé (12,13%). Porém, a pergunta pede quais são os municípios, e o texto não apresenta a lista: apenas diz que 64 foram omitidos. O SQL calcula a taxa por município de residência, usa o critério de mais de 1.000 internações e compara com a média estadual ponderada. Não é possível comprovar equivalência integral dos resultados pelas prévias truncadas."
+    }
+  }
+}

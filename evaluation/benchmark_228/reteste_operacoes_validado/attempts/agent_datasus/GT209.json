@@ -1,0 +1,162 @@
+{
+  "state": "respondido",
+  "answer": "Especialidade do leito da AIH: Cirúrgico · Estabelecimento (nome): HOSPITAL SAO JOSE DE DOENCAS INFECCIOSAS · CNES do estabelecimento: 2561417 — Óbitos por 100 AIHs com desfecho informado (%): 29,59, Internações (AIHs): 1.622.\nEspecialidade do leito da AIH: Clínico · Estabelecimento (nome): HOSPITAL DE APOIO DE BRASILIA HAB · CNES do estabelecimento: 2649527 — Óbitos por 100 AIHs com desfecho informado (%): 68,83, Internações (AIHs): 1.264.\nEspecialidade do leito da AIH: Crônicos · Estabelecimento (nome): HOSPITAL DE CANCER DE PERNAMBUCO · CNES do estabelecimento: 0000582 — Óbitos por 100 AIHs com desfecho informado (%): 70,95, Internações (AIHs): 9.139.\nEspecialidade do leito da AIH: Leito dia / AIDS · Estabelecimento (nome): CENTRO DE REFERENCIA EM MOLESTIAS INFECCIOSAS · CNES do estabelecimento: 0009695 — Óbitos por 100 AIHs com desfecho informado (%): 0,75, Internações (AIHs): 2.276.\nEspecialidade do leito da AIH: Leito dia / cirúrgico · Estabelecimento (nome): HOSPITAL DAS CLINICAS FAEPA RIBEIRAO PRETO · CNES do estabelecimento: 2082187 — Óbitos por 100 AIHs com desfecho informado (%): 4,01, Internações (AIHs): 58.031.\nEspecialidade do leito da AIH: Leito dia / geriatria · Estabelecimento (nome): HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO · CNES do estabelecimento: 2078015 — Óbitos por 100 AIHs com desfecho informado (%): 0,01, Internações (AIHs): 8.437.\nEspecialidade do leito da AIH: Leito dia / intercorrência pós-transplante · Estabelecimento (nome): IMIP · CNES do estabelecimento: 0000434 — Óbitos por 100 AIHs com desfecho informado (%): 2,59, Internações (AIHs): 7.963.\nEspecialidade do leito da AIH: Leito dia / saúde mental · Estabelecimento (nome): HOSPITAL DAS CLINICAS DA FACULDADE DE MEDICINA DE BOTUCATU · CNES do estabelecimento: 2748223 — Óbitos por 100 AIHs com desfecho informado (%): 0,13, Internações (AIHs): 2.303.\nEspecialidade do leito da AIH: Não documentado · Estabelecimento (nome): HOSPITAL DE AMOR NOSSA SENHORA · CNES do estabelecimento: 9662561 — Óbitos por 100 AIHs com desfecho informado (%): 38,31, Internações (AIHs): 1.613.\nEspecialidade do leito da AIH: Obstétrico · Estabelecimento (nome): HOSPITAL REGIONAL PUBLICO DA TRANSAMAZONICA · CNES do estabelecimento: 5597501 — Óbitos por 100 AIHs com desfecho informado (%): 0,82, Internações (AIHs): 1.224.\nEspecialidade do leito da AIH: Pediátrico · Estabelecimento (nome): HOSPITAL REGIONAL DO SUDESTE DO PARA DR GERALDO VELOSO · CNES do estabelecimento: 5599504 — Óbitos por 100 AIHs com desfecho informado (%): 19,10, Internações (AIHs): 2.801.\nEspecialidade do leito da AIH: Pneumologia sanitária · Estabelecimento (nome): HOSPITAL ESCOLA DR HELVIO AUTO · CNES do estabelecimento: 2720035 — Óbitos por 100 AIHs com desfecho informado (%): 11,93, Internações (AIHs): 3.404.\nEspecialidade do leito da AIH: Psiquiatria · Estabelecimento (nome): SANTA CASA DE URUGUAIANA · CNES do estabelecimento: 2248190 — Óbitos por 100 AIHs com desfecho informado (%): 1,67, Internações (AIHs): 3.167.\nEspecialidade do leito da AIH: Reabilitação · Estabelecimento (nome): HOSPITAL CLINICO DE CORREAS H C C · CNES do estabelecimento: 2275619 — Óbitos por 100 AIHs com desfecho informado (%): 6,24, Internações (AIHs): 3.800.\nEspecialidade do leito da AIH: Saúde mental (longa permanência) · Estabelecimento (nome): HOSPITAL MUNICIPAL DR OSWALDO PREDILIANO SANTANA · CNES do estabelecimento: 2204649 — Óbitos por 100 AIHs com desfecho informado (%): 1,35, Internações (AIHs): 1.553.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Ranking solicitado: 1 grupos por Óbitos por 100 AIHs com desfecho informado (%).",
+    "Ranking separado por Especialidade do leito da AIH.",
+    "Empates no limite do ranking estão incluídos.",
+    "Cada grupo deve ter pelo menos 1001 AIHs."
+  ],
+  "sql": "SELECT * FROM (\nSELECT CASE i.ESPEC WHEN 1 THEN 'Cirúrgico' WHEN 2 THEN 'Obstétrico' WHEN 3 THEN 'Clínico' WHEN 4 THEN 'Crônicos' WHEN 5 THEN 'Psiquiatria' WHEN 6 THEN 'Pneumologia sanitária' WHEN 7 THEN 'Pediátrico' WHEN 8 THEN 'Reabilitação' WHEN 9 THEN 'Leito dia / cirúrgico' WHEN 10 THEN 'Leito dia / AIDS' WHEN 11 THEN 'Leito dia / fibrose cística' WHEN 12 THEN 'Leito dia / intercorrência pós-transplante' WHEN 13 THEN 'Leito dia / geriatria' WHEN 14 THEN 'Leito dia / saúde mental' WHEN 17 THEN 'Não documentado' WHEN 87 THEN 'Saúde mental (longa permanência)' ELSE 'Código ' || cast(i.ESPEC as varchar) END AS especialidade, h.NO_HOSPITAL AS hospital, i.CNES AS cnes, 100.0 * count(*) FILTER (WHERE i.MORTE) / nullif(count(i.MORTE), 0) AS mortalidade, count(*) AS aihs, count(*) AS _base, count(i.MORTE) AS _validos_mortalidade\nFROM internacao i\nLEFT JOIN hospital h ON h.CNES = i.CNES\nGROUP BY 1, 2, 3\nHAVING count(*) >= ?\n) AS grupos\nQUALIFY rank() OVER (PARTITION BY especialidade ORDER BY mortalidade DESC NULLS LAST) <= ?\nORDER BY especialidade, mortalidade DESC NULLS LAST, especialidade ASC NULLS LAST, hospital ASC NULLS LAST, cnes ASC NULLS LAST\nLIMIT 30001",
+  "params": [
+    1001,
+    1
+  ],
+  "rows": [
+    [
+      "Cirúrgico",
+      "HOSPITAL SAO JOSE DE DOENCAS INFECCIOSAS",
+      "2561417",
+      29.59309494451295,
+      1622
+    ],
+    [
+      "Clínico",
+      "HOSPITAL DE APOIO DE BRASILIA HAB",
+      "2649527",
+      68.82911392405063,
+      1264
+    ],
+    [
+      "Crônicos",
+      "HOSPITAL DE CANCER DE PERNAMBUCO",
+      "0000582",
+      70.94868147499726,
+      9139
+    ],
+    [
+      "Leito dia / AIDS",
+      "CENTRO DE REFERENCIA EM MOLESTIAS INFECCIOSAS",
+      "0009695",
+      0.7469244288224957,
+      2276
+    ],
+    [
+      "Leito dia / cirúrgico",
+      "HOSPITAL DAS CLINICAS FAEPA RIBEIRAO PRETO",
+      "2082187",
+      4.008202512450242,
+      58031
+    ],
+    [
+      "Leito dia / geriatria",
+      "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+      "2078015",
+      0.011852554225435581,
+      8437
+    ],
+    [
+      "Leito dia / intercorrência pós-transplante",
+      "IMIP",
+      "0000434",
+      2.5869647117920382,
+      7963
+    ],
+    [
+      "Leito dia / saúde mental",
+      "HOSPITAL DAS CLINICAS DA FACULDADE DE MEDICINA DE BOTUCATU",
+      "2748223",
+      0.13026487190620928,
+      2303
+    ],
+    [
+      "Não documentado",
+      "HOSPITAL DE AMOR NOSSA SENHORA",
+      "9662561",
+      38.313701177929325,
+      1613
+    ],
+    [
+      "Obstétrico",
+      "HOSPITAL REGIONAL PUBLICO DA TRANSAMAZONICA",
+      "5597501",
+      0.8169934640522876,
+      1224
+    ],
+    [
+      "Pediátrico",
+      "HOSPITAL REGIONAL DO SUDESTE DO PARA DR GERALDO VELOSO",
+      "5599504",
+      19.100321313816494,
+      2801
+    ],
+    [
+      "Pneumologia sanitária",
+      "HOSPITAL ESCOLA DR HELVIO AUTO",
+      "2720035",
+      11.927144535840188,
+      3404
+    ],
+    [
+      "Psiquiatria",
+      "SANTA CASA DE URUGUAIANA",
+      "2248190",
+      1.6735080517840228,
+      3167
+    ],
+    [
+      "Reabilitação",
+      "HOSPITAL CLINICO DE CORREAS H C C",
+      "2275619",
+      6.2368421052631575,
+      3800
+    ],
+    [
+      "Saúde mental (longa permanência)",
+      "HOSPITAL MUNICIPAL DR OSWALDO PREDILIANO SANTANA",
+      "2204649",
+      1.3522215067611076,
+      1553
+    ]
+  ],
+  "columns": [
+    "especialidade",
+    "hospital",
+    "cnes",
+    "mortalidade",
+    "aihs"
+  ],
+  "sql_seconds": 3.5014000000000003,
+  "executed": true,
+  "kind": "answered",
+  "latency": 6.950444540998433,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5667,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5664
+        },
+        "output_tokens": 268,
+        "output_tokens_details": {
+          "reasoning_tokens": 158
+        },
+        "total_tokens": 5935
+      }
+    }
+  ],
+  "wall_seconds": 9.051456333021633,
+  "system": "agent_datasus",
+  "id": "GT209",
+  "question": "Para cada especialidade de leito registrada na AIH, qual hospital executante teve a maior taxa de mortalidade entre as combinações hospital-especialidade com mais de 1.000 internações? Inclua todos os hospitais empatados na maior taxa."
+}

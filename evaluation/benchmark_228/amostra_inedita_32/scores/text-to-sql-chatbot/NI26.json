@@ -1,0 +1,47 @@
+{
+  "id": "NI26",
+  "system": "text-to-sql-chatbot",
+  "category": "Procedimento",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs_distintas"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        4134900
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 4134900,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "granularidade",
+  "reason": "A resposta informa 4.134.900, igual ao resultado esperado e ao resultado da execução, e responde integralmente à pergunta. Porém, o SQL usa COUNT(*) sobre linhas de internacao, sem contar AIHs distintas; portanto, não garante a granularidade solicitada, ainda que o total obtido coincida com o esperado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O resultado informado (4.134.900) corresponde ao valor retornado pela execução SQL. A consulta conta AIHs distintas da tabela internacao, filtradas por alta em 2011 e pela existência de ao menos um procedimento cujo código começa por 04."
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "state": "respondido",
+  "answer": "Maior permanência registrada por internação (dias): 364.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025."
+  ],
+  "sql": "SELECT max(i.DIAS_PERM) AS max_dias, count(*) AS _base, count(i.DIAS_PERM) AS _validos_max_dias\nFROM internacao i\nLIMIT 30001",
+  "params": [],
+  "rows": [
+    [
+      364
+    ]
+  ],
+  "columns": [
+    "max_dias"
+  ],
+  "sql_seconds": 0.01126,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.395750458992552,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5631,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5628
+        },
+        "output_tokens": 92,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 5723
+      }
+    }
+  ],
+  "wall_seconds": 4.985887290968094,
+  "system": "agent_datasus",
+  "id": "GT101",
+  "question": "Qual foi o maior número de dias de permanência registrado em uma internação?"
+}

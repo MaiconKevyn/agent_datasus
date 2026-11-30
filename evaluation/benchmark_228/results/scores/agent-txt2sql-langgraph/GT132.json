@@ -1,0 +1,87 @@
+{
+  "id": "GT132",
+  "system": "agent-txt2sql-langgraph",
+  "category": "hospital",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "SG_UF",
+      "CNES",
+      "NO_HOSPITAL",
+      "internacoes_com_val_sh",
+      "valor_medio_val_sh"
+    ],
+    "row_count": 6,
+    "rows": [
+      [
+        "MA",
+        "2455781",
+        "CLINICA SAO FRANCISCO",
+        18854,
+        3872.2694292988053
+      ],
+      [
+        "MA",
+        "0145602",
+        "UTI GRAJAU",
+        972,
+        3839.19093621399
+      ],
+      [
+        "MA",
+        "2698056",
+        "CLINICA LA RAVARDIERE LTDA",
+        28954,
+        3259.4281905780585
+      ],
+      [
+        "RS",
+        "2237849",
+        "INSTITUTO DE CARDIOLOGIA",
+        109084,
+        5167.941618569339
+      ],
+      [
+        "RS",
+        "2237121",
+        "HOSPITAL SANATORIO PARTENON",
+        3471,
+        3934.1267559781063
+      ],
+      [
+        "RS",
+        "9575936",
+        "HOSPITAL REGIONAL DE SANTA MARIA",
+        12987,
+        3030.629031339039
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os três hospitais de cada estado na ordem correta e informa suas médias de VAL_SH, arredondadas adequadamente: MA, R$ 3.872,27, R$ 3.839,19 e R$ 3.259,43; RS, R$ 5.167,94, R$ 3.934,13 e R$ 3.030,63. Também informa contagens de internações que correspondem aos resultados executados e todas excedem 500. O SQL aplicado usa o município do estabelecimento para determinar o estado, filtra VAL_SH informado e calcula as médias por hospital com o limite de mais de 500 internações; o desempate adicional não altera os três primeiros.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os hospitais, as contagens e as médias informadas correspondem às linhas retornadas pela execução, com valores arredondados para centavos. O filtro considera VAL_SH informado e mais de 500 internações; a classificação é por estado do município do estabelecimento, conforme solicitado. A capitalização e os acentos nos nomes são apenas ajustes de apresentação."
+  }
+}

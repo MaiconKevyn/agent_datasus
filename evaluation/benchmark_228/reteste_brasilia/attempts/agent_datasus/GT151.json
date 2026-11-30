@@ -1,0 +1,49 @@
+{
+  "state": "respondido",
+  "answer": "Idade mediana registrada (anos): 37,00.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025."
+  ],
+  "sql": "SELECT median(i.IDADE) AS idade_mediana, count(*) AS _base, count(i.IDADE) AS _validos_idade_mediana\nFROM internacao i\nLIMIT 30001",
+  "params": [],
+  "rows": [
+    [
+      37.0
+    ]
+  ],
+  "columns": [
+    "idade_mediana"
+  ],
+  "sql_seconds": 1.8416400000000002,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.1554150829906575,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5629,
+        "input_tokens_details": {
+          "cache_write_tokens": 29,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 29
+          },
+          "cached_tokens": 5597
+        },
+        "output_tokens": 122,
+        "output_tokens_details": {
+          "reasoning_tokens": 28
+        },
+        "total_tokens": 5751
+      }
+    }
+  ],
+  "wall_seconds": 5.5104142089840025,
+  "system": "agent_datasus",
+  "id": "GT151",
+  "question": "Qual é a mediana da idade registrada nas internações do SUS?"
+}

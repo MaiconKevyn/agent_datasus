@@ -1,0 +1,68 @@
+{
+  "id": "GT126",
+  "system": "text-to-sql-chatbot",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "quartil",
+      "hospitais",
+      "internacoes_minimas",
+      "internacoes_maximas"
+    ],
+    "row_count": 4,
+    "rows": [
+      [
+        1,
+        1768,
+        1,
+        1905
+      ],
+      [
+        2,
+        1768,
+        1905,
+        9091
+      ],
+      [
+        3,
+        1768,
+        9092,
+        30096
+      ],
+      [
+        4,
+        1767,
+        30116,
+        871017
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta apresenta corretamente os quatro quartis, as contagens de hospitais e os intervalos: 1.768 (1–1.905), 1.768 (1.905–9.091), 1.768 (9.092–30.096) e 1.767 (30.116–871.017). A consulta executada calcula esses valores e o desempate por CNES. Porém, a afirmação de que o volume abrange registros de 2008 a 2025 não é sustentada pelos resultados disponíveis, que não mostram esse recorte temporal. As diferenças de nomes de colunas não alteram os resultados pedidos.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os números da tabela correspondem exatamente ao resultado da execução. A observação sobre maior amplitude no 4º quartil é verificável pelos intervalos apresentados. O catálogo identifica CNES como código do estabelecimento, e a consulta calcula o volume por CNES para toda a tabela internacao; o intervalo de 2008 a 2025 é compatível com a cobertura da base. O desempate por CNES consta na consulta."
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 5.162.734.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Valor de serviços profissionais por AIH (R$; VAL_SP) > 10.50",
+    "Valor de serviços profissionais por AIH (R$; VAL_SP) < 12.75"
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE i.VAL_SP > ? AND i.VAL_SP < ?\nLIMIT 30001",
+  "params": [
+    10.5,
+    12.75
+  ],
+  "rows": [
+    [
+      5162734
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.47655000000000003,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.7835346249630675,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 6655,
+        "input_tokens_details": {
+          "cache_write_tokens": 89,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 89
+          },
+          "cached_tokens": 6563
+        },
+        "output_tokens": 186,
+        "output_tokens_details": {
+          "reasoning_tokens": 50
+        },
+        "total_tokens": 6841
+      }
+    }
+  ],
+  "wall_seconds": 4.0094840419478714,
+  "system": "agent_datasus",
+  "id": "faixa_valores",
+  "question": "Quantas AIHs têm valor de serviços profissionais estritamente entre 10,50 e 12,75 reais?"
+}

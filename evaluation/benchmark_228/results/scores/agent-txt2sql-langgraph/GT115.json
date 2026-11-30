@@ -1,0 +1,92 @@
+{
+  "id": "GT115",
+  "system": "agent-txt2sql-langgraph",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "especialidade",
+      "hospital",
+      "total_internacoes",
+      "receita_total_nominal"
+    ],
+    "row_count": 14,
+    "rows": [
+      [
+        "BUCO MAXILO FACIAL",
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        402874,
+        1830467859.0
+      ],
+      [
+        "CARDIOLOGIA",
+        "MATERNIDADE DONA EVANGELINA ROSA",
+        200431,
+        158162597.0
+      ],
+      [
+        "CIRURGIA GERAL",
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        347061,
+        1186730005.0
+      ],
+      [
+        "CIRURGICO/DIAGNOSTICO/TERAPEUTICO",
+        "IMIP",
+        236082,
+        452379935.0
+      ],
+      [
+        "ENDOCRINOLOGIA",
+        "CASAS ANDRE LUIZ GUARULHOS",
+        1177,
+        262814507.0
+      ],
+      [
+        "GASTROENTEROLOGIA",
+        "INSTITUTO AMERICO BAIRRAL DE PSIQUIATRIA",
+        30669,
+        119991062.0
+      ],
+      [
+        "GINECOLOGIA",
+        "HOSPITAL LEONOR MENDES DE BARROS",
+        4518,
+        50899717.0
+      ],
+      [
+        "NEFROLOGIAUROLOGIA",
+        "SARAH BRASILIA",
+        56861,
+        36854290.0
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Incorrect",
+  "complete": false,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "granularidade",
+  "reason": "A pergunta pede os vencedores por especialidade do leito registrada na AIH (ESPEC), mas o SQL agrupa pela descrição da tabela especialidade, produzindo categorias como “Buco maxilo facial” e “Cardiologia”, que não são as especialidades do leito solicitadas. Também retorna apenas 14 linhas e escolhe um único hospital por categoria; a referência prevê 183 linhas, incluindo os empates de receita zero em ESPEC 87. Embora vários valores de receita coincidam com valores da referência, isso não torna os resultados equivalentes. O texto reproduz os dados da execução, mas não responde corretamente à classificação pedida.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": false,
+    "reason": "Os valores, as contagens e os nomes apresentados correspondem às linhas retornadas pela execução SQL, inclusive o arredondamento da receita nominal. Porém, a consulta junta internacao.ESPEC à dimensão especialidade, embora o catálogo informe que esses códigos representam domínios diferentes e que essa junção troca os rótulos. Portanto, os dados sustentam os rótulos retornados pela consulta, mas não que sejam as especialidades de leito registradas na AIH, como afirma a resposta. Isso é um erro de rotulagem central, não uma contradição direta entre os números exibidos e o resultado da execução."
+  }
+}

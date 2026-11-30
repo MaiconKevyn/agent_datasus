@@ -1,0 +1,52 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 32.242.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (saida): 2008–2025.",
+    "Data de saída = 2017-02-14"
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE i.DT_SAIDA = ?\nLIMIT 51",
+  "params": [
+    "2017-02-14"
+  ],
+  "rows": [
+    [
+      32242
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.09504,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.759419124980923,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 2354,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 2351
+        },
+        "output_tokens": 121,
+        "output_tokens_details": {
+          "reasoning_tokens": 39
+        },
+        "total_tokens": 2475
+      }
+    }
+  ],
+  "wall_seconds": 4.902641957974993,
+  "system": "agent_datasus",
+  "id": "smoke",
+  "question": "Quantas internações tiveram alta em 14 de fevereiro de 2017?"
+}

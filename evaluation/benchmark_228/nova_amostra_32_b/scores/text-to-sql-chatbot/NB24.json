@@ -1,0 +1,54 @@
+{
+  "id": "NB24",
+  "system": "text-to-sql-chatbot",
+  "category": "Diagnósticos",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano",
+      "percentual_n189"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        2020,
+        59.5
+      ],
+      [
+        2021,
+        59.82
+      ],
+      [
+        2022,
+        59.45
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa os percentuais corretos para 2020 (59,50%), 2021 (59,82%) e 2022 (59,45%), identifica corretamente o maior valor e descreve o denominador solicitado. O SQL usa o ano de DT_INTER e inclui diagnósticos principais iniciados por N18, calculando a proporção com DIAG_PRINC = N189; os resultados correspondem aos esperados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os três percentuais e a afirmação de que 2021 teve o maior valor correspondem ao resultado da consulta. O filtro usa ano de entrada (DT_INTER) e inclui N18 e suas subcategorias no denominador, como descrito."
+  }
+}

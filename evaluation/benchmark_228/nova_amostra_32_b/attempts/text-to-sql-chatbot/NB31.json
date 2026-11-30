@@ -1,0 +1,46 @@
+{
+  "state": "answered",
+  "answer": "Variação absoluta da população registrada de Florianópolis (SC), 2021 menos 2015: 46.834.",
+  "sql": "SELECT\n  MAX(se.QT_POPULACAO) FILTER (WHERE se.NU_ANO = 2021)\n    - MAX(se.QT_POPULACAO) FILTER (WHERE se.NU_ANO = 2015) AS variacao_populacao_habitantes\nFROM municipios m\nJOIN socioeconomico se\n  ON se.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D\nWHERE m.CO_MUNICIPIO_6D = 420540\n  AND m.SG_UF = 'SC'\n  AND se.NU_ANO IN (2015, 2021)",
+  "rows": [
+    [
+      46834
+    ]
+  ],
+  "columns": [
+    "variacao_populacao_habitantes"
+  ],
+  "sql_seconds": 0.002702999976463616,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.260151708032936,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12830,
+        "completion_tokens": 431,
+        "total_tokens": 13261,
+        "prompt_tokens_details": {
+          "cached_tokens": 12574,
+          "cache_write_tokens": 253,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 133,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 4.868845500051975,
+  "system": "text-to-sql-chatbot",
+  "id": "NB31",
+  "question": "Qual foi a variação absoluta da população registrada de Florianópolis (SC) entre os indicadores de 2015 e 2021? Calcule a população de 2021 menos a de 2015, em habitantes."
+}

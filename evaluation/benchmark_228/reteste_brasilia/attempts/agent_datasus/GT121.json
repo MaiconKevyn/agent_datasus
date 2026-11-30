@@ -1,0 +1,73 @@
+{
+  "state": "respondido",
+  "answer": "Município de residência\tUF de residência\tInternações (AIHs)\tÓbitos por 100 AIHs com desfecho informado (%)\nBagé\tRS\t136.302\t7,22\nRio Grande\tRS\t241.710\t6,55\nSão Leopoldo\tRS\t208.175\t6,88",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "UF de residência em MA / RS",
+    "Cada grupo deve ter pelo menos 501 AIHs."
+  ],
+  "sql": "WITH grupos AS (SELECT mr.NO_MUNICIPIO AS municipio_res, mr.SG_UF AS uf_res, count(*) AS aihs, 100.0 * count(*) FILTER (WHERE i.MORTE) / nullif(count(i.MORTE), 0) AS mortalidade, count(*) AS _base, count(i.MORTE) AS _validos_mortalidade\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nWHERE lower(strip_accents(mr.SG_UF)) IN (lower(strip_accents(?)), lower(strip_accents(?)))\nGROUP BY 1, 2\nHAVING count(*) >= ?)\nSELECT * FROM grupos QUALIFY rank() OVER (ORDER BY aihs DESC NULLS LAST) <= 20 AND rank() OVER (ORDER BY mortalidade DESC NULLS LAST) <= 20 ORDER BY municipio_res, uf_res LIMIT 30001",
+  "params": [
+    "MA",
+    "RS",
+    501
+  ],
+  "rows": [
+    [
+      "Bagé",
+      "RS",
+      136302,
+      7.219996771874221
+    ],
+    [
+      "Rio Grande",
+      "RS",
+      241710,
+      6.552066526002234
+    ],
+    [
+      "São Leopoldo",
+      "RS",
+      208175,
+      6.88315119490813
+    ]
+  ],
+  "columns": [
+    "municipio_res",
+    "uf_res",
+    "aihs",
+    "mortalidade"
+  ],
+  "sql_seconds": 0.53696,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.19395300000906,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 6646,
+        "input_tokens_details": {
+          "cache_write_tokens": 981,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 981
+          },
+          "cached_tokens": 5662
+        },
+        "output_tokens": 326,
+        "output_tokens_details": {
+          "reasoning_tokens": 173
+        },
+        "total_tokens": 6972
+      }
+    }
+  ],
+  "wall_seconds": 5.450706375006121,
+  "system": "agent_datasus",
+  "id": "GT121",
+  "question": "Considerando as internações SUS por município de residência, quais municípios dos estados do MA e RS, cada um com mais de 500 internações, aparecem simultaneamente entre os 20 primeiros no volume de internações e na taxa de óbitos durante a internação? Faça as classificações em conjunto para os dois estados; em caso de empate, desempate pelo nome do município e, depois, pela sigla da UF."
+}

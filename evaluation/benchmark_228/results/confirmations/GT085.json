@@ -1,0 +1,134 @@
+{
+  "id": "GT085",
+  "original": {
+    "id": "GT085",
+    "difficulty": "hard",
+    "question": "Qual a taxa de mortalidade hospitalar por especialidade médica?",
+    "query": "SELECT e.\"DESCRICAO\" AS especialidade, COUNT(*) AS total_internacoes, SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS taxa_mortalidade FROM internacoes i JOIN especialidade e ON i.\"ESPEC\" = e.\"ESPEC\" GROUP BY e.\"DESCRICAO\" ORDER BY taxa_mortalidade DESC;",
+    "tables": [
+      "internacoes",
+      "especialidade"
+    ],
+    "notes": "HARD: computed CASE WHEN mortality rate + JOIN especialidade. Returns 14 specialties. Highest rate: SEM INFORMACAO (small group). CLINICOS ~5.5%, CIRURGICO ~2.4%, OBSTETRICOS ~0.04%.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS taxa_mortalidade FROM internacoes i JOIN especialidade e ON i.\"ESPEC\" = e.\"ESPEC...\n                                                                          ^",
+    "seconds": 0.0011038330267183483,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual a taxa de mortalidade hospitalar por especialidade médica?",
+    "sql": "SELECT i.ESPEC AS espec, CASE i.ESPEC WHEN 1 THEN 'Cirúrgico' WHEN 2 THEN 'Obstétrico' WHEN 3 THEN 'Clínico' WHEN 4 THEN 'Crônicos' WHEN 5 THEN 'Psiquiatria' WHEN 6 THEN 'Pneumologia sanitária' WHEN 7 THEN 'Pediátrico' WHEN 8 THEN 'Reabilitação' WHEN 9 THEN 'Leito dia / cirúrgico' WHEN 10 THEN 'Leito dia / AIDS' WHEN 11 THEN 'Leito dia / fibrose cística' WHEN 12 THEN 'Leito dia / intercorrência pós-transplante' WHEN 13 THEN 'Leito dia / geriatria' WHEN 14 THEN 'Leito dia / saúde mental' WHEN 17 THEN 'Não documentado' WHEN 87 THEN 'Saúde mental (longa permanência)' END AS especialidade, ROUND(100.0 * AVG(i.MORTE::INT), 2) AS taxa_mortalidade\nFROM internacao i GROUP BY 1, 2 ORDER BY taxa_mortalidade DESC",
+    "category": "taxa",
+    "prior_reason": "Mesmo problema do join ESPEC x especialidade. Gold devolve só a taxa pedida."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual é a taxa de mortalidade hospitalar por especialidade do leito registrada na AIH, considerando as internações disponíveis na base?",
+    "reason": "A coluna ESPEC representa a especialidade do leito no padrão da AIH, não a especialidade médica. O SQL candidato usa corretamente os códigos e rótulos de ESPEC e calcula a proporção de internações com óbito; a redação foi esclarecida para refletir esse construto."
+  },
+  "status": "Corrected",
+  "question": "Qual é a taxa de mortalidade hospitalar por especialidade do leito registrada na AIH, considerando as internações disponíveis na base?",
+  "sql": "SELECT i.ESPEC AS espec, CASE i.ESPEC WHEN 1 THEN 'Cirúrgico' WHEN 2 THEN 'Obstétrico' WHEN 3 THEN 'Clínico' WHEN 4 THEN 'Crônicos' WHEN 5 THEN 'Psiquiatria' WHEN 6 THEN 'Pneumologia sanitária' WHEN 7 THEN 'Pediátrico' WHEN 8 THEN 'Reabilitação' WHEN 9 THEN 'Leito dia / cirúrgico' WHEN 10 THEN 'Leito dia / AIDS' WHEN 11 THEN 'Leito dia / fibrose cística' WHEN 12 THEN 'Leito dia / intercorrência pós-transplante' WHEN 13 THEN 'Leito dia / geriatria' WHEN 14 THEN 'Leito dia / saúde mental' WHEN 17 THEN 'Não documentado' WHEN 87 THEN 'Saúde mental (longa permanência)' END AS especialidade, ROUND(100.0 * AVG(i.MORTE::INT), 2) AS taxa_mortalidade\nFROM internacao i GROUP BY 1, 2 ORDER BY taxa_mortalidade DESC",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "espec",
+      "especialidade",
+      "taxa_mortalidade"
+    ],
+    "rows": [
+      [
+        17,
+        "Não documentado",
+        44.64
+      ],
+      [
+        4,
+        "Crônicos",
+        23.65
+      ],
+      [
+        3,
+        "Clínico",
+        9.45
+      ],
+      [
+        6,
+        "Pneumologia sanitária",
+        6.43
+      ],
+      [
+        11,
+        "Leito dia / fibrose cística",
+        2.8
+      ],
+      [
+        1,
+        "Cirúrgico",
+        2.07
+      ],
+      [
+        7,
+        "Pediátrico",
+        1.56
+      ],
+      [
+        12,
+        "Leito dia / intercorrência pós-transplante",
+        0.33
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        0.32
+      ],
+      [
+        8,
+        "Reabilitação",
+        0.23
+      ],
+      [
+        5,
+        "Psiquiatria",
+        0.17
+      ],
+      [
+        9,
+        "Leito dia / cirúrgico",
+        0.13
+      ],
+      [
+        10,
+        "Leito dia / AIDS",
+        0.06
+      ],
+      [
+        2,
+        "Obstétrico",
+        0.03
+      ],
+      [
+        14,
+        "Leito dia / saúde mental",
+        0.02
+      ],
+      [
+        13,
+        "Leito dia / geriatria",
+        0.01
+      ]
+    ],
+    "truncated": false,
+    "seconds": 4.506657249992713
+  },
+  "difficulty": "hard",
+  "category": "taxa",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta esclarecida define explicitamente a unidade como internações e a especialidade como a especialidade do leito registrada na AIH. O SQL usa `internacao.ESPEC` e os rótulos correspondentes ao domínio da AIH, sem o join incorreto com a dimensão `especialidade`. `AVG(MORTE::INT) * 100` calcula a proporção de internações com óbito em cada categoria, usando como denominador todas as internações daquela categoria na base disponível. Não há joins que dupliquem linhas nem filtros temporais que reduzam a cobertura. A métrica é mortalidade por internação, não por pessoa única; essa unidade é compatível com a pergunta esclarecida."
+  }
+}

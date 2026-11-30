@@ -1,0 +1,88 @@
+{
+  "id": "GT066",
+  "system": "text-to-sql-chatbot",
+  "category": "temporal",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano",
+      "internacoes"
+    ],
+    "row_count": 18,
+    "rows": [
+      [
+        2008,
+        10847124
+      ],
+      [
+        2009,
+        11114932
+      ],
+      [
+        2010,
+        11348269
+      ],
+      [
+        2011,
+        11267107
+      ],
+      [
+        2012,
+        11103230
+      ],
+      [
+        2013,
+        11179448
+      ],
+      [
+        2014,
+        11353704
+      ],
+      [
+        2015,
+        11325421
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta apresenta corretamente os totais de 2008, 2020, 2024 e 2025, e a ressalva sobre 2025 parcial é sustentada pelo catálogo. Porém, a pergunta solicita o total por ano e o texto omite os valores dos demais anos. A execução contém os 18 anos e seus totais corretos; a diferença de ordenação em relação à referência não altera o resultado.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os totais citados para 2008, 2020, 2024 e 2025 correspondem à execução, e 2024 é o maior total entre os anos apresentados. A consulta agrupa corretamente pela data de entrada, como indicado no texto. A ressalva de que 2025 é parcial é sustentada pelo catálogo, que informa que o fim de 2025 está incompleto."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta informa corretamente alguns totais e tendências: 2008 teve 10.847.124 internações, 2020 teve 10.531.843 e 2024 foi o maior ano, com 14.035.832; também informa corretamente 13.733.489 em 2025. Porém, não apresenta o total de cada ano solicitado. A afirmação de que 2025 é parcial não é sustentada pelos dados disponíveis. O SQL agrupa e conta as internações por ano; a diferença de ordenação e o alias não alteram os resultados.",
+    "review": {
+      "label": "Partially Correct",
+      "complete": false,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": true,
+      "sql_equivalent_representation": true,
+      "cause": "redacao",
+      "reason": "A resposta apresenta corretamente os totais de 2008, 2020, 2024 e 2025, e a ressalva sobre 2025 parcial é sustentada pelo catálogo. Porém, a pergunta solicita o total por ano e o texto omite os valores dos demais anos. A execução contém os 18 anos e seus totais corretos; a diferença de ordenação em relação à referência não altera o resultado."
+    }
+  }
+}

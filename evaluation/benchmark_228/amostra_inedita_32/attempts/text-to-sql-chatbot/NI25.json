@@ -1,0 +1,67 @@
+{
+  "state": "answered",
+  "answer": "Foram **1.069.949 registros** do procedimento 0310010039 ligados a internações com alta em 2012, contando também repetições na mesma AIH.",
+  "sql": "SELECT COUNT(*) AS registros_procedimento\nFROM internacao_procedimento ip\nJOIN internacao i ON i.N_AIH = ip.N_AIH\nWHERE ip.PROC_REA = '0310010039'\n  AND year(i.DT_SAIDA) = 2012",
+  "rows": [
+    [
+      1069949
+    ]
+  ],
+  "columns": [
+    "registros_procedimento"
+  ],
+  "sql_seconds": 0.8342779580270872,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 7.133464833023027,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12772,
+        "completion_tokens": 155,
+        "total_tokens": 12927,
+        "prompt_tokens_details": {
+          "cached_tokens": 12769,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 469,
+        "completion_tokens": 41,
+        "total_tokens": 510,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 7.731908207992092,
+  "system": "text-to-sql-chatbot",
+  "id": "NI25",
+  "question": "Quantos registros do procedimento 0310010039 estão ligados a internações com alta em 2012? Conte linhas de procedimento, inclusive repetições na mesma AIH."
+}

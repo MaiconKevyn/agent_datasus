@@ -1,0 +1,58 @@
+{
+  "id": "NI31",
+  "system": "text-to-sql-chatbot",
+  "category": "Indicadores",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_municipal",
+      "municipio",
+      "nascidos_vivos"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        230440,
+        "Fortaleza",
+        36718
+      ],
+      [
+        230370,
+        "Caucaia",
+        5428
+      ],
+      [
+        230765,
+        "Maracanaú",
+        4420
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa os três municípios e seus números corretamente para 2017 no Ceará: Fortaleza (36.718), Caucaia (5.428) e Maracanaú (4.420). O SQL retorna esses mesmos resultados na ordem solicitada e usa o menor código municipal para desempatar. A coluna de código é apenas auxiliar.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os três municípios, seus valores e a ordem apresentada correspondem às linhas retornadas pela execução SQL. O indicador de 2017 está disponível na tabela socioeconomico, e a consulta aplica o desempate pelo menor código municipal."
+  }
+}

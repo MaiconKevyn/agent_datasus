@@ -1,0 +1,65 @@
+{
+  "id": "GT107",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "obitos",
+      "_base",
+      "_validos_obitos"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        null,
+        0,
+        0
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": {
+    "expected": 5303,
+    "literal_found": false
+  },
+  "label": "Incorrect",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta afirma que não houve registros, mas o resultado esperado é 5.303 internações com óbito. O SQL filtra pela descrição da tabela de especialidades, embora o catálogo indique que a codificação de internacao.ESPEC difere da dimensão; portanto, esse filtro não calcula corretamente o critério pedido. A afirmação de que a consulta executada retornou zero registros é sustentada pelo resultado próprio.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta retornou zero registros para o filtro aplicado e a resposta relata que nenhum registro correspondeu a esses filtros. O catálogo alerta que internacao.ESPEC usa uma codificação diferente da dimensão especialidade; isso pode tornar o filtro inadequado à pergunta, mas não torna falsa a descrição do resultado da consulta. A afirmação sobre anos disponíveis é compatível com o catálogo."
+  },
+  "answer_reconciliation": {
+    "first_label": "Incorrect",
+    "first_reason": "A resposta afirma que não houve registros, mas o resultado esperado para ESPEC = 5 e MORTE = true é 5303 internações. O SQL executado filtrou pela descrição da especialidade em uma junção, e retornou base zero; esse filtro não corresponde ao da referência.",
+    "review": {
+      "label": "Incorrect",
+      "complete": false,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": false,
+      "sql_equivalent_representation": false,
+      "cause": "filtro",
+      "reason": "A resposta afirma que não houve registros, mas o resultado esperado é 5.303 internações com óbito. O SQL filtra pela descrição da tabela de especialidades, embora o catálogo indique que a codificação de internacao.ESPEC difere da dimensão; portanto, esse filtro não calcula corretamente o critério pedido. A afirmação de que a consulta executada retornou zero registros é sustentada pelo resultado próprio."
+    }
+  }
+}

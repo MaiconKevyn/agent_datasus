@@ -1,0 +1,87 @@
+{
+  "id": "GT132",
+  "system": "health-system-chatbot",
+  "category": "hospital",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf",
+      "cnes",
+      "hospital",
+      "internacoes_com_val_sh",
+      "valor_medio_val_sh"
+    ],
+    "row_count": 6,
+    "rows": [
+      [
+        "MA",
+        "2455781",
+        "CLINICA SAO FRANCISCO",
+        18854,
+        3872.27
+      ],
+      [
+        "MA",
+        "0145602",
+        "UTI GRAJAU",
+        972,
+        3839.19
+      ],
+      [
+        "MA",
+        "2698056",
+        "CLINICA LA RAVARDIERE LTDA",
+        28954,
+        3259.43
+      ],
+      [
+        "RS",
+        "2237849",
+        "INSTITUTO DE CARDIOLOGIA",
+        109084,
+        5167.94
+      ],
+      [
+        "RS",
+        "2237121",
+        "HOSPITAL SANATORIO PARTENON",
+        3471,
+        3934.13
+      ],
+      [
+        "RS",
+        "9575936",
+        "HOSPITAL REGIONAL DE SANTA MARIA",
+        12987,
+        3030.63
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta lista os três hospitais de cada estado, com nomes, médias de VAL_SH e contagens de internações que correspondem aos resultados da execução. Todos superam 500 internações com VAL_SH informado. Também identifica corretamente o estado pelo município onde o estabelecimento está localizado. O SQL calcula os filtros, agrupamentos e rankings solicitados; as colunas adicionais de CNES e contagem são auxiliares.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os seis hospitais, estados, médias arredondadas e contagens correspondem às linhas retornadas pela execução. O filtro considera VAL_SH não nulo e mais de 500 internações; a observação de que zeros seriam incluídos é compatível com a consulta. A moeda em reais e o caráter nominal de VAL_SH são respaldados pelo catálogo, assim como a classificação do estado pelo município do estabelecimento (hospital.MUNIC_MOV)."
+  }
+}

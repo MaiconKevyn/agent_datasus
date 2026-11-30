@@ -1,0 +1,120 @@
+{
+  "id": "GT195",
+  "original": {
+    "id": "GT195",
+    "difficulty": "medium",
+    "question": "Qual a evolucao anual dos casos com VDRL positivo?",
+    "query": "SELECT EXTRACT(YEAR FROM \"DT_INTER\") AS ano, COUNT(*) AS casos_vdrl_positivo FROM internacoes WHERE \"IND_VDRL\" = true AND \"DT_INTER\" IS NOT NULL GROUP BY ano ORDER BY ano;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Tema: saude materno-infantil. Metrica: time_series. Denominador/escopo: internacoes com IND_VDRL=true. Conta IND_VDRL=true por ano de entrada.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... FROM \"DT_INTER\") AS ano, COUNT(*) AS casos_vdrl_positivo FROM internacoes WHERE \"IND_VDRL\" = true AND \"DT_INTER\" IS NOT...\n                                                                          ^",
+    "seconds": 0.0005948330508545041,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual a evolução anual das internações com registro de exame VDRL?",
+    "sql": "SELECT year(DT_SAIDA) AS ano, COUNT(*) AS casos_vdrl_positivo FROM internacao WHERE \"IND_VDRL\" = true AND DT_SAIDA IS NOT NULL GROUP BY ano ORDER BY ano",
+    "category": "temporal",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Invalid",
+    "question": "Qual a evolução anual dos casos com VDRL positivo?",
+    "reason": "IND_VDRL indica apenas que o exame VDRL foi registrado; não informa resultado positivo. Portanto, a base não mede o construto solicitado. A redação candidata troca “VDRL positivo” por exame registrado, alterando a intenção. Além disso, usa o ano da alta, enquanto a intenção original especifica o ano de entrada. Não é possível corrigir a consulta para identificar positividade com os dados disponíveis."
+  },
+  "status": "Invalid",
+  "question": "Qual a evolução anual dos casos com VDRL positivo?",
+  "sql": "SELECT year(DT_SAIDA) AS ano, COUNT(*) AS casos_vdrl_positivo FROM internacao WHERE \"IND_VDRL\" = true AND DT_SAIDA IS NOT NULL GROUP BY ano ORDER BY ano",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "ano",
+      "casos_vdrl_positivo"
+    ],
+    "rows": [
+      [
+        2008,
+        2072010
+      ],
+      [
+        2009,
+        2082360
+      ],
+      [
+        2010,
+        2065543
+      ],
+      [
+        2011,
+        2056029
+      ],
+      [
+        2012,
+        1998290
+      ],
+      [
+        2013,
+        1981716
+      ],
+      [
+        2014,
+        2026051
+      ],
+      [
+        2015,
+        1977036
+      ],
+      [
+        2016,
+        1786688
+      ],
+      [
+        2017,
+        1751151
+      ],
+      [
+        2018,
+        1699768
+      ],
+      [
+        2019,
+        1608068
+      ],
+      [
+        2020,
+        1460135
+      ],
+      [
+        2021,
+        1391655
+      ],
+      [
+        2022,
+        1273490
+      ],
+      [
+        2023,
+        1217691
+      ],
+      [
+        2024,
+        1136769
+      ],
+      [
+        2025,
+        1052621
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.25326729100197554
+  },
+  "difficulty": "medium",
+  "category": "temporal"
+}

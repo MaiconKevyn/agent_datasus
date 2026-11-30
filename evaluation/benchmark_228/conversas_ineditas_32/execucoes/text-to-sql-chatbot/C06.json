@@ -1,0 +1,83 @@
+[
+  {
+    "state": "refused",
+    "answer": "Não é possível saber o número exato de internações futuras com esta base. Posso consultar a série histórica observada de internações iniciadas em setembro, usando DT_INTER.",
+    "history_used": 0,
+    "history_turns": [],
+    "question": "Qual será o número exato de internações iniciadas no Brasil em setembro de 2031?",
+    "seconds": 2.779492790927179
+  },
+  {
+    "state": "answered",
+    "answer": "Internações com entrada no país em setembro de 2016: 932.211. “Por data de entrada” significa filtrar por DT_INTER, não por DT_SAIDA. “No país” significa considerar todas as internações registradas, sem filtro geográfico adicional.",
+    "history_used": 0,
+    "history_turns": [],
+    "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao\nWHERE DT_INTER >= DATE '2016-09-01'\n  AND DT_INTER < DATE '2016-10-01';",
+    "assumptions": [
+      "“Por data de entrada” significa filtrar por DT_INTER, não por DT_SAIDA.",
+      "“No país” significa considerar todas as internações registradas, sem filtro geográfico adicional."
+    ],
+    "result": {
+      "columns": [
+        "internacoes"
+      ],
+      "rows": [
+        [
+          932211
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.093,
+      "truncated": false
+    },
+    "question": "Então me dê o total observado no país para setembro de 2016, por data de entrada.",
+    "seconds": 4.206175624975003
+  },
+  {
+    "state": "answered",
+    "answer": "Internações de pessoas com 70 anos ou mais, setembro de 2016, por data de entrada: 133.696. “Naquele mês” refere-se a setembro de 2016. Mantido o critério da pergunta anterior: mês definido pela data de entrada, DT_INTER.",
+    "history_used": 1,
+    "history_turns": [
+      "Então me dê o total observado no país para setembro de 2016, por data de entrada."
+    ],
+    "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao\nWHERE DT_INTER >= DATE '2016-09-01'\n  AND DT_INTER < DATE '2016-10-01'\n  AND IDADE >= 70;",
+    "continuity": {
+      "kind": "acompanhamento",
+      "kept": [
+        "Período: setembro de 2016.",
+        "Data de entrada: DT_INTER."
+      ],
+      "dropped": []
+    },
+    "assumptions": [
+      "“Naquele mês” refere-se a setembro de 2016.",
+      "Mantido o critério da pergunta anterior: mês definido pela data de entrada, DT_INTER."
+    ],
+    "result": {
+      "columns": [
+        "internacoes"
+      ],
+      "rows": [
+        [
+          133696
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.12,
+      "truncated": false
+    },
+    "question": "Naquele mês, quantas das admissões eram de pessoas com 70 anos ou mais?",
+    "seconds": 3.518928000004962
+  },
+  {
+    "state": "refused",
+    "answer": "A base não permite estimar quantas dessas pessoas precisarão de internação em setembro de 2031: seria necessário um modelo estatístico de previsão e dados que permitissem acompanhar essas pessoas. Posso consultar internações observadas em períodos disponíveis, até 2025.",
+    "history_used": 2,
+    "history_turns": [
+      "Então me dê o total observado no país para setembro de 2016, por data de entrada.",
+      "Naquele mês, quantas das admissões eram de pessoas com 70 anos ou mais?"
+    ],
+    "question": "Entre essas pessoas, quantas vão precisar de internação em setembro de 2031?",
+    "seconds": 4.420690125087276
+  }
+]

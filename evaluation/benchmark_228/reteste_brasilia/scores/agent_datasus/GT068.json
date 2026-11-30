@@ -1,0 +1,92 @@
+{
+  "id": "GT068",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "procedimento",
+      "codigo_proc",
+      "aihs_distintas",
+      "_base"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "PARTO NORMAL",
+        "0310010039",
+        17714531,
+        17714531
+      ],
+      [
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        "0303140151",
+        11962505,
+        11962505
+      ],
+      [
+        "PARTO CESARIANO",
+        "0411010034",
+        11426853,
+        11426854
+      ],
+      [
+        "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+        "0303010061",
+        4765150,
+        4765150
+      ],
+      [
+        "TRATAMENTO DE OUTRAS DOENCAS BACTERIANAS",
+        "0303010037",
+        4592711,
+        4592711
+      ],
+      [
+        "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+        "0415010012",
+        4393964,
+        4393964
+      ],
+      [
+        "TRATAMENTO DAS DOENCAS CRONICAS DAS VIAS AEREAS INFERIORES",
+        "0303140046",
+        4058453,
+        4058453
+      ],
+      [
+        "TRATAMENTO DE INSUFICIENCIA CARDIACA",
+        "0303060212",
+        4041532,
+        4041532
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 10 procedimentos mais comuns e suas contagens de AIHs distintas, correspondendo aos resultados esperados. Os códigos são informações adicionais sustentadas pela execução. O SQL calcula a contagem distinta por procedimento; a diferença de uma unidade em _base para PARTO CESARIANO não afeta a contagem solicitada.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez nomes, códigos e contagens apresentados coincidem com as linhas retornadas na execução SQL (`native_rows`). A consulta conta AIHs distintas por procedimento; a ressalva de que uma AIH pode aparecer em mais de um grupo é sustentada pelo contexto."
+  }
+}

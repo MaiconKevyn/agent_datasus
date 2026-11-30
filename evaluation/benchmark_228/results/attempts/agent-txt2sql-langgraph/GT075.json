@@ -1,0 +1,89 @@
+{
+  "state": "answerable",
+  "answer": "Entre 2008 e 2025, foram registradas **190.961 internações com óbito** de residentes no Maranhão (MA) e **700.133** de residentes no Rio Grande do Sul (RS).",
+  "sql": "SELECT m.SG_UF AS estado_residencia, COUNT(*) AS total_internacoes_com_obito FROM internacao AS i JOIN municipios AS m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D WHERE i.MORTE = TRUE AND m.SG_UF IN ('MA', 'RS') AND i.DT_SAIDA >= DATE '2008-01-01' AND i.DT_SAIDA < DATE '2026-01-01' GROUP BY m.SG_UF ORDER BY m.SG_UF;",
+  "rows": [
+    {
+      "estado_residencia": "MA",
+      "total_internacoes_com_obito": 190961
+    },
+    {
+      "estado_residencia": "RS",
+      "total_internacoes_com_obito": 700133
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.24062013626098633,
+  "executed": true,
+  "kind": "answered",
+  "latency": 8.10164900001837,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8700,
+        "completion_tokens": 306,
+        "total_tokens": 9006,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 55,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 71,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 9039,
+        "completion_tokens": 419,
+        "total_tokens": 9458,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 394,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 199,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 312,
+        "completion_tokens": 48,
+        "total_tokens": 360,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 9.074316291953437,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT075",
+  "question": "Quantas internações com óbito foram registradas entre pacientes residentes no Maranhão (MA) e no Rio Grande do Sul (RS), separadas por estado de residência, no período disponível (altas de 2008 a 2025)?"
+}

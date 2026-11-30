@@ -1,0 +1,50 @@
+{
+  "id": "GT150",
+  "original": {
+    "id": "GT150",
+    "difficulty": "easy",
+    "question": "Quantas internacoes tiveram permanencia de pelo menos 15 dias?",
+    "query": "SELECT COUNT(*) AS internacoes_15_dias_ou_mais FROM internacoes WHERE \"DIAS_PERM\" >= 15;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Tema: permanencia. Metrica: count. Denominador/escopo: internacoes com DIAS_PERM>=15. Conta permanencias prolongadas de 15 dias ou mais.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT COUNT(*) AS internacoes_15_dias_ou_mais FROM internacoes WHERE \"DIAS_PERM\" >= 15;\n                                                            ^",
+    "seconds": 0.0006064159679226577,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantas internacoes tiveram permanencia de pelo menos 15 dias?",
+    "sql": "SELECT COUNT(*) AS internacoes_15_dias_ou_mais FROM internacao WHERE \"DIAS_PERM\" >= 15",
+    "category": "filtro",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Quantas internações tiveram permanência de pelo menos 15 dias?",
+    "reason": "A consulta conta cada linha de internacao, correspondente a uma AIH, e filtra corretamente DIAS_PERM >= 15. A redação preserva a intenção original."
+  },
+  "status": "Corrected",
+  "question": "Quantas internações tiveram permanência de pelo menos 15 dias?",
+  "sql": "SELECT COUNT(*) AS internacoes_15_dias_ou_mais FROM internacao WHERE \"DIAS_PERM\" >= 15",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "internacoes_15_dias_ou_mais"
+    ],
+    "rows": [
+      [
+        14701605
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.21874379098881036
+  },
+  "difficulty": "easy",
+  "category": "filtro"
+}

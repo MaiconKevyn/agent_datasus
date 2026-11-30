@@ -1,0 +1,112 @@
+{
+  "id": "GT209",
+  "system": "health-system-chatbot",
+  "category": "outros",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_especialidade",
+      "especialidade",
+      "cnes",
+      "hospital",
+      "internacoes",
+      "taxa_mortalidade_pct"
+    ],
+    "row_count": 15,
+    "rows": [
+      [
+        1,
+        "Cirúrgico",
+        "2561417",
+        "HOSPITAL SAO JOSE DE DOENCAS INFECCIOSAS",
+        1622,
+        29.59
+      ],
+      [
+        2,
+        "Obstétrico",
+        "5597501",
+        "HOSPITAL REGIONAL PUBLICO DA TRANSAMAZONICA",
+        1224,
+        0.82
+      ],
+      [
+        3,
+        "Clínico",
+        "2649527",
+        "HOSPITAL DE APOIO DE BRASILIA HAB",
+        1264,
+        68.83
+      ],
+      [
+        4,
+        "Crônicos",
+        "0000582",
+        "HOSPITAL DE CANCER DE PERNAMBUCO",
+        9139,
+        70.95
+      ],
+      [
+        5,
+        "Psiquiatria",
+        "2248190",
+        "SANTA CASA DE URUGUAIANA",
+        3167,
+        1.67
+      ],
+      [
+        6,
+        "Pneumologia sanitária",
+        "2720035",
+        "HOSPITAL ESCOLA DR HELVIO AUTO",
+        3404,
+        11.93
+      ],
+      [
+        7,
+        "Pediátrico",
+        "5599504",
+        "HOSPITAL REGIONAL DO SUDESTE DO PARA DR GERALDO VELOSO",
+        2801,
+        19.1
+      ],
+      [
+        8,
+        "Reabilitação",
+        "2275619",
+        "HOSPITAL CLINICO DE CORREAS H C C",
+        3800,
+        6.24
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": true,
+  "cause": "juncao",
+  "reason": "A resposta lista os 15 hospitais e suas especialidades e taxas conforme os resultados esperados, incluindo a observação de que não houve empates. Porém, o período «2008–2025» não é sustentado pelos resultados apresentados. O SQL da resposta usa LEFT JOIN, podendo incluir internações sem hospital correspondente, ao contrário do JOIN interno da referência. Apesar disso, as linhas exibidas coincidem nos dados solicitados; as diferenças de rótulo são apenas de formatação, e a coluna de código é auxiliar.",
+  "projection_match": null,
+  "representation_only": true,
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os rótulos, hospitais, contagens e taxas apresentados correspondem às linhas da execução. A consulta usa os códigos e rótulos de ESPEC previstos no catálogo, agrupa por hospital e especialidade, aplica o corte de mais de 1.000 internações e seleciona a maior taxa por especialidade. A especialidade 11 não aparece entre os resultados retornados; dizer que não aparece na amostra é compatível com a execução. O período 2008–2025 e a definição da taxa como proporção de internações com óbito também são sustentados pela consulta e pelos metadados. A afirmação de que não houve empates corresponde ao resultado de 15 linhas, uma por código de especialidade retornado."
+  }
+}

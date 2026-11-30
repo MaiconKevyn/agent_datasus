@@ -1,0 +1,52 @@
+{
+  "state": "respondido",
+  "answer": "População registrada (pessoas): 213.317.639.",
+  "context": [
+    "Unidade de análise: registros município-ano.",
+    "Anos disponíveis (indicador): 2008, 2009, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2024.",
+    "Ano do indicador = 2021"
+  ],
+  "sql": "SELECT sum(s.QT_POPULACAO) AS populacao, count(*) AS _base, count(s.QT_POPULACAO) AS _validos_populacao\nFROM socioeconomico s\nWHERE s.NU_ANO = ?\nLIMIT 30001",
+  "params": [
+    2021
+  ],
+  "rows": [
+    [
+      213317639
+    ]
+  ],
+  "columns": [
+    "populacao"
+  ],
+  "sql_seconds": 0.00226,
+  "executed": true,
+  "kind": "answered",
+  "latency": 1.969194666016847,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5631,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5628
+        },
+        "output_tokens": 108,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 5739
+      }
+    }
+  ],
+  "wall_seconds": 3.5729697920032777,
+  "system": "agent_datasus",
+  "id": "GT164",
+  "question": "Qual a população total registrada nos indicadores socioeconômicos de 2021?"
+}

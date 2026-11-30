@@ -1,0 +1,54 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 163.384.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Ano de entrada = 2019",
+    "Nome do diagnóstico principal para resolução no dicionário = acidente vascular cerebral inespecifico"
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE year(i.DT_INTER) = ? AND upper(left(i.DIAG_PRINC, 3)) = ?\nLIMIT 51",
+  "params": [
+    2019,
+    "I64"
+  ],
+  "rows": [
+    [
+      163384
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.71153,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.490100584051106,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 4555,
+        "input_tokens_details": {
+          "cache_write_tokens": 61,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 61
+          },
+          "cached_tokens": 4491
+        },
+        "output_tokens": 247,
+        "output_tokens_details": {
+          "reasoning_tokens": 123
+        },
+        "total_tokens": 4802
+      }
+    }
+  ],
+  "wall_seconds": 5.729879375023302,
+  "system": "agent_datasus",
+  "id": "termo_com_periodo",
+  "question": "Em 2019, quantas admissões tiveram acidente vascular cerebral inespecífico como diagnóstico principal? Use o ano da entrada."
+}

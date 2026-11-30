@@ -1,0 +1,58 @@
+{
+  "id": "GT170",
+  "system": "text-to-sql-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_complexidade",
+      "complexidade",
+      "internacoes"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        0,
+        "Sem classificação",
+        12
+      ],
+      [
+        2,
+        "Média complexidade",
+        197160052
+      ],
+      [
+        3,
+        "Alta complexidade",
+        14664431
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa todas as categorias e quantidades exibidas na execução: média complexidade, 197.160.052; alta complexidade, 14.664.431; e sem classificação, 12. A execução também confirma que os 12 registros sem classificação têm código de complexidade 0. O SQL agrupa adicionalmente por código, mas retorna as mesmas categorias e contagens solicitadas.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As contagens e os rótulos correspondem às linhas retornadas pela execução. O catálogo também confirma que COMPLEX = 2 representa média complexidade, COMPLEX = 3 alta complexidade e há 12 registros com código 0, ausente da dimensão; chamar esses registros de “sem classificação” é compatível com o resultado."
+  }
+}

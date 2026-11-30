@@ -1,0 +1,56 @@
+{
+  "id": "GT175",
+  "system": "agent_datasus",
+  "category": "taxa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "Feminino",
+        3.412303994516851,
+        123759548,
+        123759548
+      ],
+      [
+        "Masculino",
+        5.572806397078738,
+        88064947,
+        88064947
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa as taxas por sexo: 3,41% para Feminino e 5,57% para Masculino, correspondentes aos resultados obtidos (3,4123% e 5,5728%, respectivamente). A consulta agrupa por sexo e calcula a proporção de óbitos; os totais de registros e de valores não nulos de MORTE coincidem para ambos os sexos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As taxas informadas correspondem ao resultado da execução, arredondado para duas casas decimais: 3,41% para Feminino e 5,57% para Masculino. O agrupamento por sexo é compatível com o mapeamento fornecido no catálogo, e a base de análise são AIHs. A menção a desfecho informado também é sustentada: o denominador usa count(i.MORTE), que inclui todas as AIHs com MORTE preenchido; o catálogo indica que MORTE é booleana."
+  }
+}

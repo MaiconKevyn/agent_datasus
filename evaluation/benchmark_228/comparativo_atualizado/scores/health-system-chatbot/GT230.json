@@ -1,0 +1,103 @@
+{
+  "id": "GT230",
+  "system": "health-system-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_especialidade",
+      "especialidade_leito",
+      "desfecho",
+      "internacoes",
+      "custo_medio_por_dia_calendario"
+    ],
+    "row_count": 32,
+    "rows": [
+      [
+        1,
+        "Cirúrgico",
+        "Não óbito",
+        66544303,
+        493.79
+      ],
+      [
+        1,
+        "Cirúrgico",
+        "Óbito",
+        1409582,
+        1330.02
+      ],
+      [
+        2,
+        "Obstétrico",
+        "Não óbito",
+        37811332,
+        195.96
+      ],
+      [
+        2,
+        "Obstétrico",
+        "Óbito",
+        11108,
+        512.87
+      ],
+      [
+        3,
+        "Clínico",
+        "Não óbito",
+        69401186,
+        151.42
+      ],
+      [
+        3,
+        "Clínico",
+        "Óbito",
+        7241505,
+        487.24
+      ],
+      [
+        4,
+        "Crônicos",
+        "Não óbito",
+        308622,
+        189.95
+      ],
+      [
+        4,
+        "Crônicos",
+        "Óbito",
+        95580,
+        85.21
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": true,
+  "cause": "filtro",
+  "reason": "A resposta apresenta valores corretos para alguns grupos citados, mas não fornece o detalhamento de todas as especialidades e desfechos solicitado. As quantidades e médias mencionadas coincidem com os resultados obtidos. O SQL, porém, não aplica os filtros da referência para excluir VAL_TOT nulo e internações com duração negativa; a coincidência dos resultados exibidos não comprova que esses filtros sejam dispensáveis. Os resultados apresentados têm as mesmas entidades e valores da referência, apesar de diferenças de rótulo, alias e ordenação.",
+  "projection_match": null,
+  "representation_only": true,
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores, rótulos e contagens citados correspondem às linhas da execução. A classificação de especialidade segue os códigos de leito da AIH; o custo é nominal, conforme o catálogo, e a fórmula SQL usa dias-calendário inclusivos. «Não houve recorte temporal» é compatível com a consulta sem filtro de datas."
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "state": "respondido",
+  "answer": "Regiões de saúde distintas com nome informado: 10.",
+  "context": [
+    "Unidade de análise: registros do cadastro de municípios.",
+    "UF = AL",
+    "Região de saúde com informação"
+  ],
+  "sql": "SELECT count(distinct nullif(trim(d.NO_REGIAO_SAUDE), '')) AS regioes_distintas, count(*) AS _base\nFROM municipios d\nWHERE lower(strip_accents(d.SG_UF)) = lower(strip_accents(?)) AND nullif(trim(d.NO_REGIAO_SAUDE), '') IS NOT NULL\nLIMIT 30001",
+  "params": [
+    "AL"
+  ],
+  "rows": [
+    [
+      10
+    ]
+  ],
+  "columns": [
+    "regioes_distintas"
+  ],
+  "sql_seconds": 0.0017900000000000001,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.9104651249945164,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8543,
+        "input_tokens_details": {
+          "cache_write_tokens": 8540,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 8540
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 187,
+        "output_tokens_details": {
+          "reasoning_tokens": 53
+        },
+        "total_tokens": 8730
+      }
+    }
+  ],
+  "wall_seconds": 4.148868958000094,
+  "system": "agent_datasus",
+  "id": "NI23",
+  "question": "No cadastro de municípios de Alagoas, quantas regiões de saúde diferentes têm nome informado?"
+}

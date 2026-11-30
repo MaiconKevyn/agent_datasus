@@ -1,0 +1,101 @@
+{
+  "id": "GT122",
+  "system": "text-to-sql-chatbot",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_procedimento",
+      "procedimento",
+      "registros",
+      "registros_acumulados",
+      "percentual_acumulado"
+    ],
+    "row_count": 112,
+    "rows": [
+      [
+        "0310010039",
+        "PARTO NORMAL",
+        17714531,
+        17714531,
+        8.2
+      ],
+      [
+        "0303140151",
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        11962505,
+        29677036,
+        13.73
+      ],
+      [
+        "0411010034",
+        "PARTO CESARIANO",
+        11426854,
+        41103890,
+        19.02
+      ],
+      [
+        "0303010061",
+        "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+        4765150,
+        45869040,
+        21.22
+      ],
+      [
+        "0303010037",
+        "TRATAMENTO DE OUTRAS DOENCAS BACTERIANAS",
+        4592711,
+        50461751,
+        23.34
+      ],
+      [
+        "0415010012",
+        "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+        4393964,
+        54855715,
+        25.38
+      ],
+      [
+        "0303170093",
+        "TRATAMENTO EM PSIQUIATRIA (POR DIA)",
+        4282808,
+        59138523,
+        27.36
+      ],
+      [
+        "0303140046",
+        "TRATAMENTO DAS DOENCAS CRONICAS DAS VIAS AEREAS INFERIORES",
+        4058453,
+        63196976,
+        29.24
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "agregacao",
+  "reason": "A resposta identifica corretamente os três procedimentos mais frequentes e seus volumes, mas não apresenta a lista solicitada; dizer que ela aparece em uma tabela não substitui os itens no texto avaliado. Além disso, a consulta seleciona 112 procedimentos e inclui o que ultrapassa 80%, enquanto a referência seleciona apenas os que têm percentual acumulado de até 80% (111 linhas).",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As afirmações são sustentadas pela execução: há 112 procedimentos no resultado; os primeiros 50 acumulam 63,52%; os três primeiros têm os nomes e volumes informados, e os percentuais correspondem aos valores retornados. O filtro inclui o procedimento que ultrapassa 80%, chegando a 80,12%. A observação de que cada linha da tabela de procedimentos conta como registro é coerente com o COUNT(*) aplicado a internacao_procedimento, incluindo linhas repetidas."
+  }
+}

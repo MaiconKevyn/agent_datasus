@@ -1,0 +1,54 @@
+{
+  "id": "NI15",
+  "system": "agent-txt2sql-langgraph",
+  "category": "Território",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio",
+      "quantidade_internacoes"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        "Recife",
+        108805
+      ],
+      [
+        "Jaboatão dos Guararapes",
+        42335
+      ],
+      [
+        "Olinda",
+        27514
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa os três municípios e as respectivas quantidades, correspondendo aos resultados: Recife (108.805), Jaboatão dos Guararapes (42.335) e Olinda (27.514). O SQL aplica o filtro de Pernambuco e de datas de 2022, conta as internações por município e desempata pelo menor código municipal.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os três municípios e as quantidades reproduzem exatamente o resultado da execução SQL. O filtro usa a data de entrada (DT_INTER), conforme o pedido por internações iniciadas em 2022, e a ordenação aplica o código municipal como desempate."
+  }
+}

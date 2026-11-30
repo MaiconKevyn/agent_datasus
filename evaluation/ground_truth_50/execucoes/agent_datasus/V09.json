@@ -1,0 +1,18 @@
+{
+  "state": "respondido",
+  "answer": "Percentual de AIHs com uma diária de acompanhante por dia de permanência — alta em setembro de 2012: 31,84%.",
+  "context": [],
+  "sql": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE DIAR_ACOM = DIAS_PERM) / COUNT(*), 2) AS percentual\nFROM internacao\nWHERE DT_SAIDA >= DATE '2012-09-01'\n  AND DT_SAIDA < DATE '2012-10-01'\n  AND DIAS_PERM > 0;",
+  "rows": [
+    [
+      31.84
+    ]
+  ],
+  "columns": [
+    "percentual"
+  ],
+  "truncated": false,
+  "id": "V09",
+  "pergunta": "Das AIHs com alta em setembro de 2012 e permanência positiva, que percentual teve exatamente uma diária de acompanhante para cada dia de permanência? Dê duas casas decimais.",
+  "segundos": 3.2061066249152645
+}

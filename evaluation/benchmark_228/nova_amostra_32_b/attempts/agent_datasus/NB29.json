@@ -1,0 +1,56 @@
+{
+  "state": "respondido",
+  "answer": "Médicos informados: 3.982.",
+  "context": [
+    "Unidade de análise: registros município-ano.",
+    "Anos disponíveis (indicador): 2008, 2009, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2024.",
+    "Município do indicador = Niterói",
+    "UF do município = RJ",
+    "Ano do indicador = 2014"
+  ],
+  "sql": "SELECT sum(s.QT_MEDICOS) AS medicos, count(*) AS _base, count(s.QT_MEDICOS) AS _validos_medicos\nFROM socioeconomico s\nLEFT JOIN municipios ms ON ms.CO_MUNICIPIO_6D = s.CO_MUNICIPIO_6D\nWHERE lower(strip_accents(ms.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(ms.SG_UF)) = lower(strip_accents(?)) AND s.NU_ANO = ?\nLIMIT 30001",
+  "params": [
+    "Niterói",
+    "RJ",
+    2014
+  ],
+  "rows": [
+    [
+      3982
+    ]
+  ],
+  "columns": [
+    "medicos"
+  ],
+  "sql_seconds": 0.0039900000000000005,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.594888042076491,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8382,
+        "input_tokens_details": {
+          "cache_write_tokens": 35,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 35
+          },
+          "cached_tokens": 8344
+        },
+        "output_tokens": 192,
+        "output_tokens_details": {
+          "reasoning_tokens": 47
+        },
+        "total_tokens": 8574
+      }
+    }
+  ],
+  "wall_seconds": 4.9626313330372795,
+  "system": "agent_datasus",
+  "id": "NB29",
+  "question": "Quantos médicos foram registrados no indicador municipal de Niterói (RJ) de 2014?"
+}

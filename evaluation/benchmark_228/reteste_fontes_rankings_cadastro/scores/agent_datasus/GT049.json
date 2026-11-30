@@ -1,0 +1,51 @@
+{
+  "id": "GT049",
+  "system": "agent_datasus",
+  "category": "taxa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        7.839529250222019,
+        719533,
+        719533
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 7.84,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 7,84 óbitos por 100 AIHs. A execução retorna 7,839529% para 719.533 internações com desfecho informado, que arredonda para 7,84%; a população e o período correspondem ao pedido.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A taxa informada, 7,84%, corresponde ao resultado SQL de 7,839529% arredondado para duas casas decimais. A consulta calcula óbitos por 100 AIHs e encontrou 719.533 AIHs, todas com desfecho válido. O recorte por data de entrada e residência no RS está explícito na consulta e no contexto."
+  }
+}

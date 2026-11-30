@@ -1,0 +1,46 @@
+{
+  "state": "answered",
+  "answer": "Leitos SUS por 10 mil habitantes em MS, 2019: 11,82. “Leitos SUS informado” significa que QT_LEITOS_SUS não é NULL; valores iguais a zero permanecem elegíveis. O cálculo considera apenas municípios de Mato Grosso do Sul presentes nas dimensões e indicadores para 2019.",
+  "sql": "SELECT ROUND(10000.0 * SUM(s.QT_LEITOS_SUS) / SUM(s.QT_POPULACAO), 2) AS leitos_sus_por_10_mil_habitantes\nFROM socioeconomico s\nJOIN municipios m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D\nWHERE m.SG_UF = 'MS'\n  AND s.NU_ANO = 2019\n  AND s.QT_POPULACAO > 0\n  AND s.QT_LEITOS_SUS IS NOT NULL",
+  "rows": [
+    [
+      11.82
+    ]
+  ],
+  "columns": [
+    "leitos_sus_por_10_mil_habitantes"
+  ],
+  "sql_seconds": 0.0021585419308394194,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.0410579580347985,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 13043,
+        "completion_tokens": 514,
+        "total_tokens": 13557,
+        "prompt_tokens_details": {
+          "cached_tokens": 12574,
+          "cache_write_tokens": 466,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 125,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 5.795762333087623,
+  "system": "text-to-sql-chatbot",
+  "id": "NB32",
+  "question": "Para o conjunto dos municípios de Mato Grosso do Sul em 2019 com população positiva e número de leitos SUS informado, calcule os leitos SUS por 10 mil habitantes. Use a soma de leitos dividida pela soma da população dos municípios elegíveis."
+}

@@ -1,0 +1,56 @@
+{
+  "id": "NB08",
+  "system": "agent_datasus",
+  "category": "Perfil",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "idade",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "Feminino",
+        60,
+        64505,
+        64505
+      ],
+      [
+        "Masculino",
+        60,
+        73206,
+        73206
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": true,
+  "cause": "outro",
+  "reason": "A resposta informa corretamente, para cada sexo, a idade mais frequente e a contagem: Feminino, 60 anos, 64.505 AIHs; Masculino, 60 anos, 73.206 AIHs. Os resultados exibidos coincidem com os esperados. Porém, o SQL usa RANK() apenas pela contagem e incluiria todas as idades empatadas, em vez de selecionar a menor idade no empate como solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As idades, contagens e rótulos de sexo apresentados correspondem às linhas retornadas pela execução. A observação de que a idade está em anos completos é respaldada pelo catálogo. O filtro usa o ano de entrada (DT_INTER), em consonância com o pedido por AIHs iniciadas em 2018; idade 60 aparece como a mais frequente para ambos os sexos no resultado."
+  }
+}

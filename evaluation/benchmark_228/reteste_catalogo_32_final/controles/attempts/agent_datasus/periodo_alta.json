@@ -1,0 +1,56 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 2.878.559.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (saida): 2008–2025.",
+    "Ano de saída ≥ 2016",
+    "Ano de saída ≤ 2016",
+    "Trimestre civil da saída (1–4) = 3"
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE year(i.DT_SAIDA) >= ? AND year(i.DT_SAIDA) <= ? AND quarter(i.DT_SAIDA) = ?\nLIMIT 30001",
+  "params": [
+    2016,
+    2016,
+    3
+  ],
+  "rows": [
+    [
+      2878559
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.14587999999999998,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.7981391670182347,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 6476,
+        "input_tokens_details": {
+          "cache_write_tokens": 29,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 29
+          },
+          "cached_tokens": 6444
+        },
+        "output_tokens": 213,
+        "output_tokens_details": {
+          "reasoning_tokens": 69
+        },
+        "total_tokens": 6689
+      }
+    }
+  ],
+  "wall_seconds": 5.032532416051254,
+  "system": "agent_datasus",
+  "id": "periodo_alta",
+  "question": "Quantas AIHs tiveram alta no terceiro trimestre de 2016?"
+}

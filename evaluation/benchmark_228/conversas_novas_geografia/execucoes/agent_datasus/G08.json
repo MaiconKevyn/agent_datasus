@@ -1,0 +1,90 @@
+[
+  {
+    "state": "fora",
+    "answer": "O extrato não contém registros de vacinação contra a gripe nem permite contar pessoas únicas, inclusive as que nunca foram internadas.",
+    "choices": [],
+    "result": null,
+    "context": [],
+    "history_used": false,
+    "question": "Quantas pessoas que moravam no Ceará tomaram vacina contra a gripe em março de 2020, incluindo quem nunca foi internado?",
+    "seconds": 4.894498375011608
+  },
+  {
+    "state": "respondido",
+    "answer": "Internações (AIHs): 40.532.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "aihs"
+      ],
+      "rotulos": [
+        "Internações (AIHs)"
+      ],
+      "linhas": [
+        [
+          40532
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nWHERE lower(strip_accents(mr.SG_UF)) = lower(strip_accents(?)) AND (i.DT_INTER BETWEEN ? AND ?)\nLIMIT 30001",
+      "parametros": [
+        "CE",
+        "2020-03-01",
+        "2020-03-31"
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (entrada): 2008–2025.",
+      "UF de residência = CE",
+      "Mês de entrada (AAAA-MM) = 2020-03"
+    ],
+    "history_used": true,
+    "question": "Mude para um dado hospitalar: quantas internações de moradores do Ceará começaram em março de 2020?",
+    "seconds": 2.9443663340061903
+  },
+  {
+    "state": "respondido",
+    "answer": "Internações (AIHs): 40.501.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "aihs"
+      ],
+      "rotulos": [
+        "Internações (AIHs)"
+      ],
+      "linhas": [
+        [
+          40501
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN hospital h ON h.CNES = i.CNES\nLEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END\nWHERE lower(strip_accents(mh.SG_UF)) = lower(strip_accents(?)) AND (i.DT_INTER BETWEEN ? AND ?)\nLIMIT 30001",
+      "parametros": [
+        "CE",
+        "2020-03-01",
+        "2020-03-31"
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (entrada): 2008–2025.",
+      "UF do hospital = CE",
+      "Mês de entrada (AAAA-MM) = 2020-03"
+    ],
+    "history_used": true,
+    "question": "Agora conte pelo estado do hospital, ainda no Ceará e no mesmo mês de entrada.",
+    "seconds": 3.206958041060716
+  },
+  {
+    "state": "fora",
+    "answer": "O extrato não registra a cobertura de plano de saúde privado nem identifica pessoas únicas; não é possível determinar esse dado para cada pessoa do conjunto anterior.",
+    "choices": [],
+    "result": null,
+    "context": [],
+    "history_used": true,
+    "question": "Qual era a cobertura do plano de saúde privado de cada pessoa desse último conjunto?",
+    "seconds": 3.7312190419761464
+  }
+]

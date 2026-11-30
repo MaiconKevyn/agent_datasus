@@ -1,0 +1,49 @@
+{
+  "id": "GT111",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "hospitais",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1052,
+        3061041
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1052,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 1.052 hospitais distintos sem óbito registrado, igual ao resultado esperado e ao valor calculado pela execução. A coluna auxiliar do SQL não altera a resposta pedida.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A execução retornou 1.052 hospitais distintos, e o filtro seleciona estabelecimentos cujo CNES não aparece em nenhuma internação com MORTE. A formulação corresponde ao resultado e ao critério informado."
+  }
+}

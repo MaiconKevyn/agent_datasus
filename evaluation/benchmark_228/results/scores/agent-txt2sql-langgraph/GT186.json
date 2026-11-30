@@ -1,0 +1,83 @@
+{
+  "id": "GT186",
+  "system": "agent-txt2sql-langgraph",
+  "category": "hospital",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "CNES",
+      "hospital",
+      "total_mortes"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "0000655",
+        "HOSPITAL DA RESTAURACAO",
+        59978
+      ],
+      [
+        "2077396",
+        "HOSPITAL DE BASE DE SAO JOSE DO RIO PRETO",
+        42062
+      ],
+      [
+        "6123740",
+        "INSTITUTO DO CANCER DO ESTADO DE SAO PAULO",
+        39888
+      ],
+      [
+        "2798662",
+        "HGNI HOSPITAL GERAL DE NOVA IGUACU",
+        38185
+      ],
+      [
+        "2237571",
+        "HOSPITAL NOSSA SENHORA DA CONCEICAO",
+        38183
+      ],
+      [
+        "2078015",
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        37063
+      ],
+      [
+        "0027014",
+        "SANTA CASA DE BELO HORIZONTE",
+        36918
+      ],
+      [
+        "2077477",
+        "HOSP STA MARCELINA SAO PAULO",
+        36647
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta lista os 10 hospitais e seus números absolutos de mortes, todos correspondentes aos resultados obtidos, na mesma ordem. A consulta também calcula essa contagem; CNES é apenas uma coluna auxiliar.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez hospitais e suas contagens correspondem exatamente às linhas retornadas pela execução SQL. A consulta conta AIHs com MORTE = true por hospital, e a base tem uma linha por AIH; a junção por CNES é respaldada pelo catálogo."
+  }
+}

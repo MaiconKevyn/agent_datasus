@@ -1,0 +1,84 @@
+{
+  "state": "answerable",
+  "answer": "A permanência média foi de aproximadamente **3,6 dias**.",
+  "sql": "SELECT AVG(i.DIAS_PERM) AS permanencia_media_dias FROM internacao AS i WHERE EXTRACT(YEAR FROM i.DT_INTER) = 2015 AND i.DIAG_PRINC LIKE 'K35%';",
+  "rows": [
+    {
+      "permanencia_media_dias": 3.6018108512387688
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.6334578990936279,
+  "executed": true,
+  "kind": "answered",
+  "latency": 14.318488000077195,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8682,
+        "completion_tokens": 148,
+        "total_tokens": 8830,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 37,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8890,
+        "completion_tokens": 362,
+        "total_tokens": 9252,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 245,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 225,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 194,
+        "completion_tokens": 17,
+        "total_tokens": 211,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 15.369967499980703,
+  "system": "agent-txt2sql-langgraph",
+  "id": "NI18",
+  "question": "Qual foi a permanência média em dias das internações iniciadas em 2015 com diagnóstico principal na categoria K35, incluindo suas subcategorias?"
+}

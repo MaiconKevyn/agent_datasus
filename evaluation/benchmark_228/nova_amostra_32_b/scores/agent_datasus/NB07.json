@@ -1,0 +1,49 @@
+{
+  "id": "NB07",
+  "system": "agent_datasus",
+  "category": "Perfil",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "percentual_aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        null,
+        0
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": {
+    "expected": 35.56,
+    "literal_found": false
+  },
+  "label": "Incorrect",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A consulta filtra toda a base pela descrição de raça/cor igual a “99”, em vez de calcular a proporção de AIHs com código 99 entre todas as internações com saída em 2011 e idade de 18 a 24 anos. Por isso, retornou base zero e a resposta não informa o percentual solicitado, que é 35,56%. A afirmação de que nenhum registro corresponde aos filtros executados é compatível com o resultado obtido.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta filtrou a descrição da dimensão raca_cor pelo texto \"99\". Como o código 99 não existe nessa dimensão, o LEFT JOIN não fornece essa descrição e nenhum registro atende ao filtro; a resposta corresponde ao resultado executado. Embora isso não responda ao recorte pretendido por código, essa falta de cobertura não é alucinação."
+  }
+}

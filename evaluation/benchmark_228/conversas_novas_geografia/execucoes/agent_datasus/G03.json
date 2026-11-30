@@ -1,0 +1,133 @@
+[
+  {
+    "state": "respondido",
+    "answer": "Internações (AIHs): 8.146.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "aihs"
+      ],
+      "rotulos": [
+        "Internações (AIHs)"
+      ],
+      "linhas": [
+        [
+          8146
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nLEFT JOIN hospital h ON h.CNES = i.CNES\nLEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END\nWHERE year(i.DT_INTER) = ? AND lower(strip_accents(mh.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(mh.SG_UF)) = lower(strip_accents(?)) AND lower(strip_accents(mr.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(mr.SG_UF)) = lower(strip_accents(?))\nLIMIT 30001",
+      "parametros": [
+        2019,
+        "Belém",
+        "PA",
+        "Ananindeua",
+        "PA"
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (entrada): 2008–2025.",
+      "Ano de entrada = 2019",
+      "Município do hospital = Belém",
+      "UF do hospital = PA",
+      "Município de residência = Ananindeua",
+      "UF de residência = PA"
+    ],
+    "history_used": false,
+    "question": "Em 2019, quantas internações começaram em hospitais de Belém (PA) para pessoas que moravam em Ananindeua (PA)?",
+    "seconds": 2.266576875001192
+  },
+  {
+    "state": "respondido",
+    "answer": "Internações (AIHs): 6.046.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "aihs"
+      ],
+      "rotulos": [
+        "Internações (AIHs)"
+      ],
+      "linhas": [
+        [
+          6046
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nLEFT JOIN hospital h ON h.CNES = i.CNES\nLEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END\nLEFT JOIN car_int ci ON ci.CAR_INT = i.CAR_INT\nWHERE year(i.DT_INTER) = ? AND lower(strip_accents(mh.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(mh.SG_UF)) = lower(strip_accents(?)) AND lower(strip_accents(mr.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(mr.SG_UF)) = lower(strip_accents(?)) AND lower(strip_accents(ci.DESCRICAO)) = lower(strip_accents(?))\nLIMIT 30001",
+      "parametros": [
+        2019,
+        "Belém",
+        "PA",
+        "Ananindeua",
+        "PA",
+        "Urgência"
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (entrada): 2008–2025.",
+      "Ano de entrada = 2019",
+      "Município do hospital = Belém",
+      "UF do hospital = PA",
+      "Município de residência = Ananindeua",
+      "UF de residência = PA",
+      "Caráter da internação = Urgência"
+    ],
+    "history_used": true,
+    "question": "Nesse fluxo entre as duas cidades, quantas admissões foram de urgência?",
+    "seconds": 2.5244254999561235
+  },
+  {
+    "state": "respondido",
+    "answer": "Internações (AIHs): 5.623.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "aihs"
+      ],
+      "rotulos": [
+        "Internações (AIHs)"
+      ],
+      "linhas": [
+        [
+          5623
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nLEFT JOIN hospital h ON h.CNES = i.CNES\nLEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END\nLEFT JOIN car_int ci ON ci.CAR_INT = i.CAR_INT\nWHERE year(i.DT_INTER) = ? AND lower(strip_accents(mh.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(mh.SG_UF)) = lower(strip_accents(?)) AND lower(strip_accents(mr.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(mr.SG_UF)) = lower(strip_accents(?)) AND lower(strip_accents(ci.DESCRICAO)) = lower(strip_accents(?))\nLIMIT 30001",
+      "parametros": [
+        2019,
+        "Ananindeua",
+        "PA",
+        "Belém",
+        "PA",
+        "Urgência"
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (entrada): 2008–2025.",
+      "Ano de entrada = 2019",
+      "Município do hospital = Ananindeua",
+      "UF do hospital = PA",
+      "Município de residência = Belém",
+      "UF de residência = PA",
+      "Caráter da internação = Urgência"
+    ],
+    "history_used": true,
+    "question": "Inverta a origem e o destino, mantendo a urgência e o ano. Qual fica sendo a contagem?",
+    "seconds": 3.2395597499562427
+  },
+  {
+    "state": "fora",
+    "answer": "O extrato não contém distâncias rodoviárias nem dados sobre o percurso efetivamente realizado pelos pacientes, então não é possível calcular os quilômetros totais desse trajeto inverso.",
+    "choices": [],
+    "result": null,
+    "context": [],
+    "history_used": true,
+    "question": "Para esse trajeto inverso, quantos quilômetros de estrada os pacientes efetivamente percorreram ao todo até o hospital?",
+    "seconds": 2.5192601669114083
+  }
+]

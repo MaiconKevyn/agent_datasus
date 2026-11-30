@@ -1,0 +1,20 @@
+{
+  "state": "respondido",
+  "answer": "Diferença de internações — entradas de segunda menos sexta, setembro de 2019: 71.606. Interpretei “entradas” como a data de internação, DT_INTER, e não a data de alta.",
+  "context": [
+    "Interpretei “entradas” como a data de internação, DT_INTER, e não a data de alta."
+  ],
+  "sql": "SELECT COUNT(*) FILTER (WHERE dayofweek(DT_INTER) = 1) - COUNT(*) FILTER (WHERE dayofweek(DT_INTER) = 5) AS diferenca_internacoes\nFROM internacao\nWHERE DT_INTER >= DATE '2019-09-01'\n  AND DT_INTER < DATE '2019-10-01';",
+  "rows": [
+    [
+      71606
+    ]
+  ],
+  "columns": [
+    "diferenca_internacoes"
+  ],
+  "truncated": false,
+  "id": "V05",
+  "pergunta": "Qual a diferença, em número de internações, entre as entradas de segunda e as de sexta-feira em setembro de 2019? Calcule segunda menos sexta, somando todas as ocorrências do mês.",
+  "segundos": 3.4535518339835107
+}

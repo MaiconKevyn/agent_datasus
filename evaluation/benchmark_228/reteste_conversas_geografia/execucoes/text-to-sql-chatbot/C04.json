@@ -1,0 +1,105 @@
+[
+  {
+    "state": "answered",
+    "answer": "AIHs com saída hospitalar em fevereiro de 2018 — Brasil: 873.642.",
+    "history_used": 0,
+    "history_turns": [],
+    "sql": "SELECT COUNT(*) AS aihs\nFROM internacao\nWHERE year(DT_SAIDA) = 2018\n  AND month(DT_SAIDA) = 2;",
+    "result": {
+      "columns": [
+        "aihs"
+      ],
+      "rows": [
+        [
+          873642
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.162,
+      "truncated": false
+    },
+    "question": "Considerando o país inteiro, quantas AIHs tiveram saída hospitalar em fevereiro de 2018?",
+    "seconds": 3.2378477919846773
+  },
+  {
+    "state": "answered",
+    "answer": "Internações com óbito na própria internação, fevereiro de 2018: 36.017.",
+    "history_used": 1,
+    "history_turns": [
+      "Considerando o país inteiro, quantas AIHs tiveram saída hospitalar em fevereiro de 2018?"
+    ],
+    "sql": "SELECT COUNT(*) AS internacoes_com_obito\nFROM internacao\nWHERE year(DT_SAIDA) = 2018\n  AND month(DT_SAIDA) = 2\n  AND MORTE = TRUE;",
+    "continuity": {
+      "kind": "acompanhamento",
+      "kept": [
+        "Recorte nacional de AIHs, sem filtro geográfico.",
+        "Saída hospitalar em fevereiro de 2018: year(DT_SAIDA) = 2018 e month(DT_SAIDA) = 2."
+      ],
+      "dropped": []
+    },
+    "result": {
+      "columns": [
+        "internacoes_com_obito"
+      ],
+      "rows": [
+        [
+          36017
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.182,
+      "truncated": false
+    },
+    "question": "E quantas dessas terminaram em óbito na própria internação?",
+    "seconds": 3.6526992090512067
+  },
+  {
+    "state": "refused",
+    "answer": "O SIH/SUS disponível não permite contar mortes em casa nos 15 dias após a alta: não registra esse desfecho pós-alta nem fornece identificação de pacientes para vinculá-los a registros de óbito.",
+    "history_used": 2,
+    "history_turns": [
+      "Considerando o país inteiro, quantas AIHs tiveram saída hospitalar em fevereiro de 2018?",
+      "E quantas dessas terminaram em óbito na própria internação?"
+    ],
+    "question": "Para as que tiveram alta com vida nesse mesmo mês, quantas pessoas morreram em casa nos 15 dias seguintes?",
+    "seconds": 4.645251958980225
+  },
+  {
+    "state": "answered",
+    "answer": "AIHs com paciente vivo na alta, fevereiro de 2018: 837.625. Interpretei “terminaram com o paciente vivo” como MORTE = FALSE durante a internação.",
+    "history_used": 2,
+    "history_turns": [
+      "Considerando o país inteiro, quantas AIHs tiveram saída hospitalar em fevereiro de 2018?",
+      "E quantas dessas terminaram em óbito na própria internação?"
+    ],
+    "sql": "SELECT COUNT(*) AS aihs_com_paciente_vivo\nFROM internacao\nWHERE year(DT_SAIDA) = 2018\n  AND month(DT_SAIDA) = 2\n  AND MORTE = FALSE;",
+    "continuity": {
+      "kind": "acompanhamento",
+      "kept": [
+        "Período de alta: fevereiro de 2018 (year(DT_SAIDA) = 2018 e month(DT_SAIDA) = 2).",
+        "Universo: país inteiro, sem filtro geográfico."
+      ],
+      "dropped": [
+        "Filtro de óbito (MORTE = TRUE) da pergunta imediatamente anterior: substituído por MORTE = FALSE para contar altas com paciente vivo."
+      ]
+    },
+    "assumptions": [
+      "Interpretei “terminaram com o paciente vivo” como MORTE = FALSE durante a internação."
+    ],
+    "result": {
+      "columns": [
+        "aihs_com_paciente_vivo"
+      ],
+      "rows": [
+        [
+          837625
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.181,
+      "truncated": false
+    },
+    "question": "Então volte às saídas daquele fevereiro: quantas AIHs terminaram com o paciente vivo?",
+    "seconds": 4.541912624961697
+  }
+]

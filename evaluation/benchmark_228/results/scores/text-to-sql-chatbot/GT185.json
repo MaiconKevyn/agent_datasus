@@ -1,0 +1,83 @@
+{
+  "id": "GT185",
+  "system": "text-to-sql-chatbot",
+  "category": "hospital",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cnes",
+      "hospital",
+      "internacoes_em_uti"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "0013846",
+        "HOSPITAL DO ROCIO",
+        150919
+      ],
+      [
+        "0027014",
+        "SANTA CASA DE BELO HORIZONTE",
+        148080
+      ],
+      [
+        "2078015",
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        140982
+      ],
+      [
+        "2077396",
+        "HOSPITAL DE BASE DE SAO JOSE DO RIO PRETO",
+        110335
+      ],
+      [
+        "0013633",
+        "HOSPITAL ANGELINA CARON",
+        110198
+      ],
+      [
+        "0000434",
+        "IMIP",
+        90156
+      ],
+      [
+        "2071568",
+        "HC DA FMUSP INSTITUTO DO CORACAO INCOR SAO PAULO",
+        83320
+      ],
+      [
+        "2082187",
+        "HOSPITAL DAS CLINICAS FAEPA RIBEIRAO PRETO",
+        81403
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente o líder (Hospital do Rocio, 150.919), o segundo (Santa Casa de Belo Horizonte, 148.080), o terceiro (HC da FMUSP Hospital das Clínicas São Paulo, 140.982) e o décimo (Hospital de Clínicas, 78.902), mas omite os hospitais em 4º a 9º lugar. Portanto, não apresenta os 10 solicitados. O SQL calcula corretamente a contagem de internações com MARCA_UTI > 0 e retorna os mesmos hospitais e valores da referência; a coluna adicional CNES é auxiliar.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os nomes e as contagens citados correspondem às linhas fornecidas: Hospital do Rocio, 150.919; Santa Casa de Belo Horizonte, 148.080; HC da FMUSP, 140.982; e Hospital de Clínicas, 78.902. A observação sobre o critério MARCA_UTI > 0 corresponde ao filtro SQL e ao significado da coluna no catálogo. A afirmação de liderança e de décimo lugar é consistente com a ordenação e as dez linhas retornadas."
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "id": "GT118",
+  "system": "health-system-chatbot",
+  "category": "agregacao_simples",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cnes",
+      "hospital",
+      "internacoes"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "0010529",
+        "HRPL",
+        197493
+      ],
+      [
+        "2082209",
+        "PS E MATERNIDADE NAIR FONSECA LEITAO ARANTES",
+        171611
+      ],
+      [
+        "2338114",
+        "HOSPITAL SANTA LUCIA",
+        140128
+      ],
+      [
+        "2351994",
+        "HOSPITAL DE CARUARU JESUS NAZARENO",
+        128663
+      ],
+      [
+        "2772299",
+        "HOSPITAL MUNICIPAL SANTA INES",
+        125309
+      ],
+      [
+        "6303153",
+        "HOSPITAL NOSSA SENHORA DA GUIA",
+        122035
+      ],
+      [
+        "2006340",
+        "CASA DE SAUDE SANTO ANTONIO",
+        117395
+      ],
+      [
+        "2328003",
+        "HOSPITAL E CASA DE SAUDE DE RUSSAS",
+        115356
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente a faixa de volumes e identifica os três primeiros hospitais com seus valores, mas omite os outros sete hospitais solicitados. A execução retorna os dez resultados e eles correspondem aos valores esperados; essa lista, porém, não aparece no texto entregue.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os três hospitais citados e seus volumes correspondem às linhas retornadas pela execução. A faixa de 113.056 a 197.493 confere com o menor e o maior volume entre os dez resultados. A consulta conta internações por hospital no período completo disponível e define ausência de uso de UTI como nenhuma linha com MARCA_UTI > 0, conforme a definição do catálogo."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta informa corretamente o intervalo de volumes e os três primeiros hospitais: 197.493, 171.611 e 140.128 internações, todos compatíveis com os resultados. Porém, a pergunta solicita os dez hospitais, e a resposta não apresenta os outros sete. A afirmação de que o período disponível é 2008–2025 não é comprovada pelos resultados fornecidos. O SQL retorna os dez CNES e respectivos volumes esperados; a coluna com o nome do hospital é apenas adicional.",
+    "review": {
+      "label": "Partially Correct",
+      "complete": false,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": true,
+      "sql_equivalent_representation": true,
+      "cause": "redacao",
+      "reason": "A resposta informa corretamente a faixa de volumes e identifica os três primeiros hospitais com seus valores, mas omite os outros sete hospitais solicitados. A execução retorna os dez resultados e eles correspondem aos valores esperados; essa lista, porém, não aparece no texto entregue."
+    }
+  }
+}

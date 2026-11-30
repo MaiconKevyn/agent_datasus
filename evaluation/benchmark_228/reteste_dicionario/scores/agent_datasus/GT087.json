@@ -1,0 +1,101 @@
+{
+  "id": "GT087",
+  "system": "agent_datasus",
+  "category": "taxa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano_entrada",
+      "uf_res",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 36,
+    "rows": [
+      [
+        2008,
+        "MA",
+        1.3610287888514652,
+        341139,
+        341139
+      ],
+      [
+        2008,
+        "RS",
+        4.32524652528657,
+        719196,
+        719196
+      ],
+      [
+        2009,
+        "MA",
+        1.4393541855497427,
+        377322,
+        377322
+      ],
+      [
+        2009,
+        "RS",
+        4.485298249990747,
+        729539,
+        729539
+      ],
+      [
+        2010,
+        "MA",
+        1.4240385208963515,
+        404975,
+        404975
+      ],
+      [
+        2010,
+        "RS",
+        4.597212862731206,
+        722677,
+        722677
+      ],
+      [
+        2011,
+        "MA",
+        1.5804426889361733,
+        412163,
+        412163
+      ],
+      [
+        2011,
+        "RS",
+        4.622384753331692,
+        710975,
+        710975
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta apresenta corretamente as taxas de MA e RS para 2008 e 2009, e a de MA para 2010. Porém, omite os demais anos de 2010 a 2025, remetendo o leitor aos detalhes da consulta, que não contam como parte do texto da resposta. O SQL calcula a taxa anual por UF de residência; os valores retornados, arredondados a duas casas, correspondem aos esperados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores apresentados para 2008–2010 correspondem aos resultados da consulta, arredondados para duas casas decimais. A consulta calcula a taxa por ano de entrada (DT_INTER), apesar do catálogo recomendar DT_SAIDA como competência padrão; isso é compatível com o pedido de considerar o ano de internação. A observação de que os demais grupos estão nos detalhes não acrescenta valores factuais não sustentados."
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "GT026",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "valor_medio",
+      "_base",
+      "_validos_valor_medio"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        5360.046977060723,
+        9130741,
+        9130741
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 5360.0469770629425,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta informa R$ 5.360,05, arredondamento razoável da média esperada de R$ 5.360,046977. O SQL calcula a média de VAL_TOT para AIHs com MORTE=true; o AVG exclui valores nulos, como pede a referência. O resultado executado difere da referência apenas em casas decimais além do arredondamento exibido, mas os resultados não foram comprovados como equivalentes exatos pelo comparador.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A média informada (R$ 5.360,05) corresponde ao arredondamento de R$ 5.360,0469 calculado para AIHs com MORTE = true. As 9.130.741 AIHs do subconjunto têm VAL_TOT informado. A unidade por AIH é compatível com a granularidade da tabela."
+  }
+}

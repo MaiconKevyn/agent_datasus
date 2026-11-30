@@ -1,0 +1,47 @@
+{
+  "id": "GT023",
+  "system": "agent-txt2sql-langgraph",
+  "category": "filtro",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "total_internacoes_uti_com_obito"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        3300129
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": {
+    "expected": 3298368,
+    "literal_found": false
+  },
+  "label": "Incorrect",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta fornece um total, mas o SQL usa VAL_UTI > 0 em vez de MARCA_UTI > 0, como na referência. O resultado executado foi 3.300.129, enquanto o esperado é 3.298.368; portanto, a conclusão numérica não responde corretamente à contagem solicitada. O texto é fiel ao resultado da execução, e a divergência decorre do filtro usado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O número 3.300.129 corresponde ao resultado da consulta. A consulta define internações com UTI por VAL_UTI > 0; embora o catálogo recomende MARCA_UTI > 0 para identificar uso de UTI, a resposta descreve fielmente o filtro e a contagem executados."
+  }
+}

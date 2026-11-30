@@ -1,0 +1,53 @@
+{
+  "id": "GT072",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf_res",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "MA",
+        7794187,
+        7794187
+      ],
+      [
+        "RS",
+        13478037,
+        13478037
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa corretamente as internações por estado de residência: MA, 7.794.187, e RS, 13.478.037. Também apresenta o total combinado de 21.272.224, que confere com a soma dos valores. O SQL executado calcula a contagem por UF e os resultados correspondem aos esperados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores de MA (7.794.187) e RS (13.478.037) correspondem às linhas retornadas pela execução, filtradas pelo município de residência do paciente. A soma, 21.272.224, está aritmeticamente correta. A unidade AIH também é compatível com os dados."
+  }
+}

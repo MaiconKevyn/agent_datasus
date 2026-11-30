@@ -1,0 +1,115 @@
+{
+  "state": "answered",
+  "answer": "O Hospital da Restauração lidera, com 59.978 mortes registradas. Em seguida aparecem o Hospital de Base de São José do Rio Preto (42.062) e o Instituto do Câncer do Estado de São Paulo (39.888). A lista considera mortes durante internações e hospitais onde ocorreu o atendimento, em todo o período disponível (2008 a 2025).",
+  "sql": "SELECT i.CNES AS cnes,\n       h.NO_HOSPITAL AS hospital,\n       COUNT(*) FILTER (WHERE i.MORTE) AS mortes\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nGROUP BY i.CNES, h.NO_HOSPITAL\nORDER BY mortes DESC\nLIMIT 10",
+  "rows": [
+    {
+      "cnes": "0000655",
+      "hospital": "HOSPITAL DA RESTAURACAO",
+      "mortes": 59978
+    },
+    {
+      "cnes": "2077396",
+      "hospital": "HOSPITAL DE BASE DE SAO JOSE DO RIO PRETO",
+      "mortes": 42062
+    },
+    {
+      "cnes": "6123740",
+      "hospital": "INSTITUTO DO CANCER DO ESTADO DE SAO PAULO",
+      "mortes": 39888
+    },
+    {
+      "cnes": "2798662",
+      "hospital": "HGNI HOSPITAL GERAL DE NOVA IGUACU",
+      "mortes": 38185
+    },
+    {
+      "cnes": "2237571",
+      "hospital": "HOSPITAL NOSSA SENHORA DA CONCEICAO",
+      "mortes": 38183
+    },
+    {
+      "cnes": "2078015",
+      "hospital": "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+      "mortes": 37063
+    },
+    {
+      "cnes": "0027014",
+      "hospital": "SANTA CASA DE BELO HORIZONTE",
+      "mortes": 36918
+    },
+    {
+      "cnes": "2077477",
+      "hospital": "HOSP STA MARCELINA SAO PAULO",
+      "mortes": 36647
+    },
+    {
+      "cnes": "2497654",
+      "hospital": "HGF HOSPITAL GERAL DE FORTALEZA",
+      "mortes": 36544
+    },
+    {
+      "cnes": "2006510",
+      "hospital": "HOSPITAL GERAL DO ESTADO DR OSVALDO BRANDAO VILELA",
+      "mortes": 34095
+    }
+  ],
+  "columns": [
+    "cnes",
+    "hospital",
+    "mortes"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.995173082977999,
+  "executed": true,
+  "kind": "answered",
+  "latency": 6.280610250018071,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12313,
+        "completion_tokens": 321,
+        "total_tokens": 12634,
+        "prompt_tokens_details": {
+          "cached_tokens": 12310,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 83,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 732,
+        "completion_tokens": 83,
+        "total_tokens": 815,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 6.93925566598773,
+  "system": "health-system-chatbot",
+  "id": "GT186",
+  "question": "Quais sao os 10 hospitais com maior numero absoluto de mortes?"
+}

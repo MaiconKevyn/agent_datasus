@@ -1,0 +1,51 @@
+{
+  "id": "GT165",
+  "system": "agent_datasus",
+  "category": "socioeconomico",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "maior_pib_per_capita",
+      "_base",
+      "_validos_maior_pib_per_capita"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        828980747.0,
+        77965,
+        72389
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 828980747.0,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa o maior PIB per capita disponível, R$ 828.980.747,00, igual ao máximo obtido na execução. A ressalva sobre valores ausentes consta no contexto; o cálculo usa os valores disponíveis. As colunas auxiliares do resultado não alteram o valor solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O valor máximo de 828.980.747,00 corresponde ao resultado de MAX(VL_PIB_PERCAPITA) na tabela socioeconomica. O catálogo identifica essa coluna como PIB per capita. A observação de que há registros sem valor informado é confirmada pelos 72.389 valores não nulos entre 77.965 registros; os anos listados também são compatíveis com os metadados de cobertura."
+  }
+}

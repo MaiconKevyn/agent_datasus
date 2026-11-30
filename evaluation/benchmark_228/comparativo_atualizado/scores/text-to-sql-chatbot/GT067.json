@@ -1,0 +1,97 @@
+{
+  "id": "GT067",
+  "system": "text-to-sql-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_especialidade",
+      "especialidade",
+      "internacoes"
+    ],
+    "row_count": 16,
+    "rows": [
+      [
+        3,
+        "Clínico",
+        76642691
+      ],
+      [
+        1,
+        "Cirúrgico",
+        67953885
+      ],
+      [
+        2,
+        "Obstétrico",
+        37822440
+      ],
+      [
+        7,
+        "Pediátrico",
+        22636907
+      ],
+      [
+        5,
+        "Psiquiatria",
+        3121276
+      ],
+      [
+        9,
+        "Leito dia / cirúrgico",
+        2022913
+      ],
+      [
+        4,
+        "Crônicos",
+        404202
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        315805
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta apresenta corretamente as quantidades das cinco especialidades de maior volume e informa, de forma sustentada, o período de 2008 a 2025. Porém, a pergunta solicita as quantidades por especialidade, e foram omitidas as outras 11 categorias retornadas: leito dia / cirúrgico (2.022.913), crônicos (404.202), saúde mental de longa permanência (315.805), reabilitação (287.498), leito dia / saúde mental (248.975), leito dia / AIDS (125.842), pneumologia sanitária (120.359), leito dia / intercorrência pós-transplante (110.301), leito dia / geriatria (8.476), não documentado (2.818) e leito dia / fibrose cística (107). O SQL calcula a contagem solicitada; a diferença de representação não altera as entidades nem os valores apresentados nos resultados.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os rótulos e as cinco contagens citadas correspondem às linhas da consulta e aos significados de ESPEC descritos no catálogo. A afirmação de que são as três maiores é confirmada pela ordenação e pelos resultados. A consulta não aplica filtro temporal; o intervalo de 2008 a 2025 é respaldado pelo catálogo da base."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta informa corretamente as contagens das cinco especialidades mais numerosas, mas omite as outras 11, embora a pergunta peça a quantidade por especialidade. A afirmação de que o período disponível vai de 2008 a 2025 não é sustentada pelo resultado da consulta. O SQL calcula as contagens por especialidade, e seu resultado corresponde ao esperado.",
+    "review": {
+      "label": "Partially Correct",
+      "complete": false,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": true,
+      "sql_equivalent_representation": true,
+      "cause": "redacao",
+      "reason": "A resposta apresenta corretamente as quantidades das cinco especialidades de maior volume e informa, de forma sustentada, o período de 2008 a 2025. Porém, a pergunta solicita as quantidades por especialidade, e foram omitidas as outras 11 categorias retornadas: leito dia / cirúrgico (2.022.913), crônicos (404.202), saúde mental de longa permanência (315.805), reabilitação (287.498), leito dia / saúde mental (248.975), leito dia / AIDS (125.842), pneumologia sanitária (120.359), leito dia / intercorrência pós-transplante (110.301), leito dia / geriatria (8.476), não documentado (2.818) e leito dia / fibrose cística (107). O SQL calcula a contagem solicitada; a diferença de representação não altera as entidades nem os valores apresentados nos resultados."
+    }
+  }
+}

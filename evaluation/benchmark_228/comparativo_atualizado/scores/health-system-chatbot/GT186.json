@@ -1,0 +1,97 @@
+{
+  "id": "GT186",
+  "system": "health-system-chatbot",
+  "category": "hospital",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cnes",
+      "hospital",
+      "mortes"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "0000655",
+        "HOSPITAL DA RESTAURACAO",
+        59978
+      ],
+      [
+        "2077396",
+        "HOSPITAL DE BASE DE SAO JOSE DO RIO PRETO",
+        42062
+      ],
+      [
+        "6123740",
+        "INSTITUTO DO CANCER DO ESTADO DE SAO PAULO",
+        39888
+      ],
+      [
+        "2798662",
+        "HGNI HOSPITAL GERAL DE NOVA IGUACU",
+        38185
+      ],
+      [
+        "2237571",
+        "HOSPITAL NOSSA SENHORA DA CONCEICAO",
+        38183
+      ],
+      [
+        "2078015",
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        37063
+      ],
+      [
+        "0027014",
+        "SANTA CASA DE BELO HORIZONTE",
+        36918
+      ],
+      [
+        "2077477",
+        "HOSP STA MARCELINA SAO PAULO",
+        36647
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente os três primeiros hospitais e suas contagens: Hospital da Restauração (59.978), Hospital de Base de São José do Rio Preto (42.062) e Instituto do Câncer do Estado de São Paulo (39.888). Porém, a pergunta solicita os 10, e os outros sete não são apresentados. O período e o escopo descritos são compatíveis com os dados. O SQL calcula as mortes por hospital e retorna os mesmos dez hospitais e valores esperados; a coluna adicional de CNES não altera a representação dos resultados pedidos.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os três hospitais e suas contagens citados coincidem com o resultado da consulta, que conta internações com MORTE por hospital do local de atendimento e ordena pelos maiores totais. O catálogo respalda que a base abrange altas de 2008 a 2025; a consulta não aplica recorte temporal adicional."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta informa corretamente os três primeiros hospitais e suas contagens: 59.978, 42.062 e 39.888. Porém, a pergunta solicita os 10, e os outros sete não aparecem no texto. A afirmação de que o período disponível vai de 2008 a 2025 não é sustentada pelos dados apresentados. O SQL calcula as dez maiores contagens de mortes; a coluna CNES é apenas auxiliar, e os hospitais e valores pedidos coincidem com o resultado esperado.",
+    "review": {
+      "label": "Partially Correct",
+      "complete": false,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": true,
+      "sql_equivalent_representation": true,
+      "cause": "redacao",
+      "reason": "A resposta informa corretamente os três primeiros hospitais e suas contagens: Hospital da Restauração (59.978), Hospital de Base de São José do Rio Preto (42.062) e Instituto do Câncer do Estado de São Paulo (39.888). Porém, a pergunta solicita os 10, e os outros sete não são apresentados. O período e o escopo descritos são compatíveis com os dados. O SQL calcula as mortes por hospital e retorna os mesmos dez hospitais e valores esperados; a coluna adicional de CNES não altera a representação dos resultados pedidos."
+    }
+  }
+}

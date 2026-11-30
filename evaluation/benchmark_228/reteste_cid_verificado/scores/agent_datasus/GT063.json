@@ -1,0 +1,106 @@
+{
+  "id": "GT063",
+  "system": "agent_datasus",
+  "category": "agregacao_simples",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "idade",
+      "media_dias",
+      "_base",
+      "_validos_media_dias"
+    ],
+    "row_count": 51,
+    "rows": [
+      [
+        0,
+        8.374347494686274,
+        8934410,
+        8934410
+      ],
+      [
+        1,
+        4.511565082338965,
+        5373762,
+        5373762
+      ],
+      [
+        2,
+        3.923093317614563,
+        2463297,
+        2463297
+      ],
+      [
+        3,
+        3.659732570893361,
+        2028575,
+        2028575
+      ],
+      [
+        4,
+        3.4909893854748604,
+        1790000,
+        1790000
+      ],
+      [
+        5,
+        3.367943659344247,
+        1608075,
+        1608075
+      ],
+      [
+        6,
+        3.3569242431091375,
+        1437955,
+        1437955
+      ],
+      [
+        7,
+        3.4064749252556075,
+        1300432,
+        1300432
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "truncamento",
+  "reason": "A resposta apresenta médias corretas para as idades de 0 a 49 e informa que a exibição foi limitada a 50 grupos. Porém, a pergunta pede a média por idade para todos os grupos; o resultado esperado contém 130 idades, e a resposta omite as demais. O SQL calcula a média por idade, mas ordena por idade e limita a 51 linhas, portanto não entrega o conjunto completo solicitado nem é equivalente ao resultado de referência.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores apresentados para as idades de 0 a 49 correspondem às médias de DIAS_PERM da execução, arredondadas a duas casas. A idade está registrada em anos completos conforme o catálogo. A resposta informa corretamente que a exibição foi limitada a 50 grupos; não afirma resultados para idades não exibidas."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "Os valores apresentados para as idades de 0 a 49 correspondem ao resultado executado, mas faltam as demais idades: o resultado esperado contém 130 grupos. A ressalva de exibição limitada não torna a resposta completa. O SQL também limita a saída a 51 grupos e ordena por idade, em vez de calcular e apresentar todos os grupos solicitados. A referência ao sistema “SIHRD9” não é sustentada pelos dados fornecidos.",
+    "review": {
+      "label": "Partially Correct",
+      "complete": false,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": false,
+      "sql_equivalent_representation": false,
+      "cause": "truncamento",
+      "reason": "A resposta apresenta médias corretas para as idades de 0 a 49 e informa que a exibição foi limitada a 50 grupos. Porém, a pergunta pede a média por idade para todos os grupos; o resultado esperado contém 130 idades, e a resposta omite as demais. O SQL calcula a média por idade, mas ordena por idade e limita a 51 linhas, portanto não entrega o conjunto completo solicitado nem é equivalente ao resultado de referência."
+    }
+  }
+}

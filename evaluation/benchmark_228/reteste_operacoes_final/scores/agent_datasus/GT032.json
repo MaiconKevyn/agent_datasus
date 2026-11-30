@@ -1,0 +1,100 @@
+{
+  "id": "GT032",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio",
+      "cadastrados",
+      "_base"
+    ],
+    "row_count": 497,
+    "rows": [
+      [
+        "Aceguá",
+        1,
+        1
+      ],
+      [
+        "Agudo",
+        1,
+        1
+      ],
+      [
+        "Ajuricaba",
+        1,
+        1
+      ],
+      [
+        "Alecrim",
+        1,
+        1
+      ],
+      [
+        "Alegrete",
+        1,
+        1
+      ],
+      [
+        "Alegria",
+        1,
+        1
+      ],
+      [
+        "Almirante Tamandaré do Sul",
+        1,
+        1
+      ],
+      [
+        "Alpestre",
+        1,
+        1
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": {
+    "expected": 497,
+    "literal_found": false
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta enumera os municípios do RS, cada um com contagem 1; a verificação indica que a lista contém 497 nomes, respondendo ao total pedido, embora não o declare em uma linha agregada. A consulta própria retorna 497 registros agrupados por município, correspondentes ao total esperado.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta retornou 497 municípios no RS, e a resposta lista 497 nomes, cada qual com contagem 1. Isso corresponde aos dados da dimensão municipios filtrados por UF = RS; a prévia truncada não é motivo para contestar linhas não exibidas nela."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta lista municípios e informa 1 para cada um, mas não apresenta diretamente o total pedido: 497. A execução mostra 497 linhas, porém a consulta agrupa por município e conta registros em cada grupo, em vez de calcular a contagem total solicitada; além disso, a prévia está truncada, então não comprova todos os itens da lista exibida.",
+    "review": {
+      "label": "Correct",
+      "complete": true,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": true,
+      "sql_equivalent_representation": true,
+      "cause": "nenhum",
+      "reason": "A resposta enumera os municípios do RS, cada um com contagem 1; a verificação indica que a lista contém 497 nomes, respondendo ao total pedido, embora não o declare em uma linha agregada. A consulta própria retorna 497 registros agrupados por município, correspondentes ao total esperado."
+    }
+  }
+}

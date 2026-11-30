@@ -1,0 +1,111 @@
+{
+  "state": "respondido",
+  "answer": "Especialidade do leito da AIH: Cirúrgico — Óbitos por 100 AIHs com desfecho informado (%): 2,07.\nEspecialidade do leito da AIH: Clínico — Óbitos por 100 AIHs com desfecho informado (%): 9,45.\nEspecialidade do leito da AIH: Crônicos — Óbitos por 100 AIHs com desfecho informado (%): 23,65.\nEspecialidade do leito da AIH: Leito dia / AIDS — Óbitos por 100 AIHs com desfecho informado (%): 0,06.\nEspecialidade do leito da AIH: Leito dia / cirúrgico — Óbitos por 100 AIHs com desfecho informado (%): 0,13.\nEspecialidade do leito da AIH: Leito dia / fibrose cística — Óbitos por 100 AIHs com desfecho informado (%): 2,80.\nEspecialidade do leito da AIH: Leito dia / geriatria — Óbitos por 100 AIHs com desfecho informado (%): 0,01.\nEspecialidade do leito da AIH: Leito dia / intercorrência pós-transplante — Óbitos por 100 AIHs com desfecho informado (%): 0,33.\nEspecialidade do leito da AIH: Leito dia / saúde mental — Óbitos por 100 AIHs com desfecho informado (%): 0,02.\nEspecialidade do leito da AIH: Não documentado — Óbitos por 100 AIHs com desfecho informado (%): 44,64.\nEspecialidade do leito da AIH: Obstétrico — Óbitos por 100 AIHs com desfecho informado (%): 0,03.\nEspecialidade do leito da AIH: Pediátrico — Óbitos por 100 AIHs com desfecho informado (%): 1,56.\nEspecialidade do leito da AIH: Pneumologia sanitária — Óbitos por 100 AIHs com desfecho informado (%): 6,43.\nEspecialidade do leito da AIH: Psiquiatria — Óbitos por 100 AIHs com desfecho informado (%): 0,17.\nEspecialidade do leito da AIH: Reabilitação — Óbitos por 100 AIHs com desfecho informado (%): 0,23.\nEspecialidade do leito da AIH: Saúde mental (longa permanência) — Óbitos por 100 AIHs com desfecho informado (%): 0,32.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025."
+  ],
+  "sql": "SELECT CASE i.ESPEC WHEN 1 THEN 'Cirúrgico' WHEN 2 THEN 'Obstétrico' WHEN 3 THEN 'Clínico' WHEN 4 THEN 'Crônicos' WHEN 5 THEN 'Psiquiatria' WHEN 6 THEN 'Pneumologia sanitária' WHEN 7 THEN 'Pediátrico' WHEN 8 THEN 'Reabilitação' WHEN 9 THEN 'Leito dia / cirúrgico' WHEN 10 THEN 'Leito dia / AIDS' WHEN 11 THEN 'Leito dia / fibrose cística' WHEN 12 THEN 'Leito dia / intercorrência pós-transplante' WHEN 13 THEN 'Leito dia / geriatria' WHEN 14 THEN 'Leito dia / saúde mental' WHEN 17 THEN 'Não documentado' WHEN 87 THEN 'Saúde mental (longa permanência)' ELSE 'Código ' || cast(i.ESPEC as varchar) END AS especialidade, 100.0 * count(*) FILTER (WHERE i.MORTE) / nullif(count(i.MORTE), 0) AS mortalidade, count(*) AS _base, count(i.MORTE) AS _validos_mortalidade\nFROM internacao i\nGROUP BY 1\nORDER BY especialidade ASC NULLS LAST\nLIMIT 30001",
+  "params": [],
+  "rows": [
+    [
+      "Cirúrgico",
+      2.0743214313648144
+    ],
+    [
+      "Clínico",
+      9.448396064277023
+    ],
+    [
+      "Crônicos",
+      23.646592545311503
+    ],
+    [
+      "Leito dia / AIDS",
+      0.05800924969406081
+    ],
+    [
+      "Leito dia / cirúrgico",
+      0.1262535759076144
+    ],
+    [
+      "Leito dia / fibrose cística",
+      2.803738317757009
+    ],
+    [
+      "Leito dia / geriatria",
+      0.011798017932987258
+    ],
+    [
+      "Leito dia / intercorrência pós-transplante",
+      0.32547302381664717
+    ],
+    [
+      "Leito dia / saúde mental",
+      0.018475750577367205
+    ],
+    [
+      "Não documentado",
+      44.64158977998581
+    ],
+    [
+      "Obstétrico",
+      0.02936880856972739
+    ],
+    [
+      "Pediátrico",
+      1.563654433885336
+    ],
+    [
+      "Pneumologia sanitária",
+      6.4332538489020346
+    ],
+    [
+      "Psiquiatria",
+      0.16989846460229727
+    ],
+    [
+      "Reabilitação",
+      0.22574070080487516
+    ],
+    [
+      "Saúde mental (longa permanência)",
+      0.3210842133595098
+    ]
+  ],
+  "columns": [
+    "especialidade",
+    "mortalidade"
+  ],
+  "sql_seconds": 0.97875,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.0765565409092233,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 7023,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 7020
+        },
+        "output_tokens": 131,
+        "output_tokens_details": {
+          "reasoning_tokens": 34
+        },
+        "total_tokens": 7154
+      }
+    }
+  ],
+  "wall_seconds": 4.266567290993407,
+  "system": "agent_datasus",
+  "id": "GT085",
+  "question": "Qual é a taxa de mortalidade hospitalar por especialidade do leito registrada na AIH, considerando as internações disponíveis na base?"
+}

@@ -1,0 +1,67 @@
+{
+  "id": "GT166",
+  "original": {
+    "id": "GT166",
+    "difficulty": "easy",
+    "question": "Quantos registros de procedimento estao sem codigo de procedimento realizado?",
+    "query": "SELECT COUNT(*) AS procedimentos_sem_codigo FROM internacao_procedimento WHERE \"PROC_REA\" IS NULL;",
+    "tables": [
+      "internacao_procedimento"
+    ],
+    "notes": "Tema: procedimentos. Metrica: count. Denominador/escopo: registros de procedimento com PROC_REA nulo. Conta registros em internacao_procedimento sem PROC_REA.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": true,
+    "columns": [
+      "procedimentos_sem_codigo"
+    ],
+    "rows": [
+      [
+        0
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.0005690420512109995
+  },
+  "candidate": {
+    "question": "Quantos registros de procedimento realizado têm um código que não consta na tabela procedimentos?",
+    "sql": "SELECT COUNT(*) AS sem_correspondencia\nFROM internacao_procedimento ip LEFT JOIN procedimentos p ON ip.PROC_REA = p.PROC_REA\nWHERE p.PROC_REA IS NULL",
+    "category": "join_dimensao",
+    "prior_reason": "Pergunta antiga não batia com o gold (que contava códigos sem correspondência). Reescrita para o que o gold mede, agora em internacao_procedimento."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quantos registros de procedimento estão sem código de procedimento realizado?",
+    "sql": "SELECT COUNT(*) AS procedimentos_sem_codigo FROM internacao_procedimento WHERE PROC_REA IS NULL;",
+    "reason": "A redação candidata mudou a intenção original: contou códigos sem correspondência na tabela procedimentos, não registros com PROC_REA nulo. Além disso, há códigos válidos presentes apenas em procedimentos_manuais, então ausência em procedimentos não significa ausência de código.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Quantos registros de procedimento estão sem código de procedimento realizado?",
+      "reason": "A consulta conta as linhas de internacao_procedimento cujo PROC_REA é nulo, conforme a intenção. O resultado zero é compatível com a consulta; ela conta registros de procedimento, não internações."
+    }
+  },
+  "status": "Corrected",
+  "question": "Quantos registros de procedimento estão sem código de procedimento realizado?",
+  "sql": "SELECT COUNT(*) AS procedimentos_sem_codigo FROM internacao_procedimento WHERE PROC_REA IS NULL;",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "procedimentos_sem_codigo"
+    ],
+    "rows": [
+      [
+        0
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.0005329159903340042
+  },
+  "difficulty": "easy",
+  "category": "join_dimensao",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta pede a contagem de registros na tabela de procedimentos sem código realizado. O SQL consulta a tabela adequada e conta as linhas cujo PROC_REA é NULL; esse critério corresponde a “sem código” e não há necessidade de joins ou denominador adicional. O resultado 0 é coerente com o esquema, que descreve PROC_REA como código presente nas linhas da tabela."
+  }
+}

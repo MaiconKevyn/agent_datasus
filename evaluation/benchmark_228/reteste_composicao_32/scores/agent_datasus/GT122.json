@@ -1,0 +1,119 @@
+{
+  "id": "GT122",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_proc",
+      "procedimento",
+      "vinculos",
+      "_base",
+      "soma",
+      "total",
+      "percentual_acumulado"
+    ],
+    "row_count": 111,
+    "rows": [
+      [
+        "0310010039",
+        "PARTO NORMAL",
+        17714531,
+        17714531,
+        17714531,
+        216161697,
+        8.195036977342012
+      ],
+      [
+        "0303140151",
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        11962505,
+        11962505,
+        29677036,
+        216161697,
+        13.729090959162853
+      ],
+      [
+        "0411010034",
+        "PARTO CESARIANO",
+        11426854,
+        11426854,
+        41103890,
+        216161697,
+        19.015343870102946
+      ],
+      [
+        "0303010061",
+        "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+        4765150,
+        4765150,
+        45869040,
+        216161697,
+        21.21978159710691
+      ],
+      [
+        "0303010037",
+        "TRATAMENTO DE OUTRAS DOENCAS BACTERIANAS",
+        4592711,
+        4592711,
+        50461751,
+        216161697,
+        23.34444617170081
+      ],
+      [
+        "0415010012",
+        "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+        4393964,
+        4393964,
+        54855715,
+        216161697,
+        25.377167075071583
+      ],
+      [
+        "0303170093",
+        "TRATAMENTO EM PSIQUIATRIA (POR DIA)",
+        4282808,
+        4282808,
+        59138523,
+        216161697,
+        27.35846536215896
+      ],
+      [
+        "0303140046",
+        "TRATAMENTO DAS DOENCAS CRONICAS DAS VIAS AEREAS INFERIORES",
+        4058453,
+        4058453,
+        63196976,
+        216161697,
+        29.235973290864756
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta lista os procedimentos em ordem decrescente de volume, com contagens e participação acumulada até 79,96%, e informa 111 grupos. Os valores e a ordenação coincidem com as linhas verificáveis da execução e do resultado esperado; códigos adicionais e formatação numérica são representações equivalentes. A prévia está truncada, mas não contradiz os itens restantes apresentados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": false,
+    "reason": "Os registros, códigos, rótulos, percentuais acumulados e a quantidade de 111 grupos apresentados correspondem à execução SQL. Porém, a resposta diz que os grupos somam «até 80%», mas termina em 79,96%. Isso decorre do filtro da própria consulta (só inclui grupos cuja soma acumulada não ultrapassa 80%), portanto não é uma invenção factual; ainda assim, a formulação pode sugerir que os grupos alcançam ou cobrem 80%, o que os dados apresentados não mostram."
+  }
+}

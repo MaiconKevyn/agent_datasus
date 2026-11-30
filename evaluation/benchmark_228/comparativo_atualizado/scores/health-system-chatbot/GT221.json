@@ -1,0 +1,107 @@
+{
+  "id": "GT221",
+  "system": "health-system-chatbot",
+  "category": "hospital",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf",
+      "cnes",
+      "hospital",
+      "internacoes_com_uti",
+      "taxa_obito_pct"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "MA",
+        "9161449",
+        "HOSPITAL DE CUIDADOS INTENSIVOS HCI",
+        2448,
+        61.4
+      ],
+      [
+        "MA",
+        "9065768",
+        "HOSPITAL MACRORREGIONAL DRA RUTH NOLETO",
+        3302,
+        47.49
+      ],
+      [
+        "MA",
+        "2308800",
+        "HOSPITAL DA CIDADE DR JACKSON LAGO",
+        12949,
+        47.19
+      ],
+      [
+        "MA",
+        "3388301",
+        "COMPLEXO HOSPITALAR GENTIL FILHO",
+        9779,
+        46.13
+      ],
+      [
+        "MA",
+        "2531208",
+        "INCOR SANTA MONICA",
+        984,
+        45.53
+      ],
+      [
+        "RS",
+        "2693801",
+        "ASSOCIACAO HOSPITALAR VILA NOVA",
+        21972,
+        53.71
+      ],
+      [
+        "RS",
+        "2257815",
+        "HOSPITAL SAO VICENTE DE PAULO",
+        1208,
+        46.61
+      ],
+      [
+        "RS",
+        "2263858",
+        "HOSPITAL DE CARIDADE SAO VICENTE DE PAULO",
+        7669,
+        46.43
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": true,
+  "cause": "outro",
+  "reason": "A resposta apresenta os cinco hospitais de cada estado, com nomes, taxas e números de internações com UTI corretos; também descreve corretamente o percentual e o estado do estabelecimento. O SQL executado retorna os mesmos hospitais e valores esperados, mas ordena pelo percentual arredondado e usa hospital como desempate, em vez de ordenar pela taxa não arredondada, depois pelo total de internações e pelo CNES. Assim, não garante semanticamente a mesma seleção em casos de empate ou arredondamento. As diferenças de colunas não afetam os itens solicitados: as entidades, taxas e contagens exibidas correspondem integralmente ao esperado.",
+  "projection_match": [
+    "uf",
+    "CNES",
+    "taxa_mortalidade"
+  ],
+  "representation_only": false,
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez hospitais, estados, contagens e taxas apresentados correspondem às linhas retornadas pela execução SQL. A taxa é calculada como percentual de óbitos entre internações com MARCA_UTI > 0, e o estado é atribuído pelo município do estabelecimento. A prévia de replay está truncada, mas a execução completa informa 10 linhas e native_rows confirma os cinco resultados de cada estado."
+  }
+}

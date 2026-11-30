@@ -1,0 +1,68 @@
+{
+  "id": "GT197",
+  "system": "text-to-sql-chatbot",
+  "category": "filtro",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "faixa_etaria",
+      "internacoes",
+      "percentual"
+    ],
+    "row_count": 5,
+    "rows": [
+      [
+        "Menores de 15",
+        454693,
+        1.09
+      ],
+      [
+        "15–19",
+        8065587,
+        19.28
+      ],
+      [
+        "20–34",
+        28348816,
+        67.77
+      ],
+      [
+        "35–49",
+        4940962,
+        11.81
+      ],
+      [
+        "50 anos ou mais",
+        17862,
+        0.04
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta apresenta todas as faixas solicitadas e seus totais, que coincidem com os resultados esperados e com a execução. Os percentuais também são compatíveis com esses totais, considerando arredondamento. Porém, o SQL não exclui IDADE nula: o CASE classifica esses registros como “50 anos ou mais”, ao contrário da consulta de referência, que filtra IDADE IS NOT NULL. Assim, não está demonstrado que o resultado do SQL represente integralmente as faixas etárias pedidas.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Todas as faixas etárias, contagens e percentuais coincidem com as linhas retornadas pela execução SQL. A observação de que diferenças de arredondamento podem impedir que os percentuais somem exatamente 100% é compatível com os valores apresentados."
+  }
+}

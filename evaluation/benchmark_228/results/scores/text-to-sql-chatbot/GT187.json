@@ -1,0 +1,50 @@
+{
+  "id": "GT187",
+  "system": "text-to-sql-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf_residencia",
+      "valor_total_internacoes"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "MA",
+        7780473718.579058
+      ],
+      [
+        "RS",
+        23982815639.138687
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": true,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "agregacao",
+  "reason": "A resposta informa os totais dos dois estados pedidos e seus valores são sustentados pelo resultado da execução quando arredondados para centavos: MA R$ 7.780.473.718,58 e RS R$ 23.982.815.639,14. Porém, diferem dos valores de referência, R$ 7.780.473.718,55 e R$ 23.982.815.639,20. O SQL soma VAL_TOT, mas não reproduz a agregação decimal da referência; as diferenças são de centavos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores apresentados correspondem, com arredondamento para centavos, aos resultados da consulta para MA e RS. A consulta usa MUNIC_RES, portanto os estados se referem à residência. A caracterização dos valores como nominais e do período da base como 2008–2025 é respaldada pelo catálogo."
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "state": "answered",
+  "answer": "A taxa sobe do 1º ao 4º quintil de PIB per capita — de 52,82 para 61,00 AIHs por mil habitantes — e cai para 52,67 no 5º quintil. O 5º quintil também concentra o maior número de internações iniciadas: 8.313.765, entre 1.114 municípios.\n\nA taxa é ponderada pela população; os quintis têm aproximadamente o mesmo número de municípios e incluem apenas municípios com PIB per capita e população disponíveis em 2021.",
+  "sql": "WITH municipios_validos AS (\n    SELECT\n        CO_MUNICIPIO_6D,\n        VL_PIB_PERCAPITA,\n        QT_POPULACAO\n    FROM socioeconomico\n    WHERE NU_ANO = 2021\n      AND VL_PIB_PERCAPITA IS NOT NULL\n      AND QT_POPULACAO IS NOT NULL\n      AND QT_POPULACAO > 0\n), municipios_quintil AS (\n    SELECT\n        CO_MUNICIPIO_6D,\n        QT_POPULACAO,\n        NTILE(5) OVER (ORDER BY VL_PIB_PERCAPITA) AS quintil\n    FROM municipios_validos\n), aih_por_municipio AS (\n    SELECT\n        MUNIC_RES AS CO_MUNICIPIO_6D,\n        COUNT(*) AS internacoes\n    FROM internacao\n    WHERE DT_INTER >= DATE '2021-01-01'\n      AND DT_INTER < DATE '2022-01-01'\n    GROUP BY MUNIC_RES\n)\nSELECT\n    mq.quintil AS quintil_pib_per_capita,\n    COUNT(*) AS municipios,\n    SUM(COALESCE(a.internacoes, 0)) AS internacoes_iniciadas,\n    SUM(mq.QT_POPULACAO) AS populacao,\n    ROUND(1000.0 * SUM(COALESCE(a.internacoes, 0)) / SUM(mq.QT_POPULACAO), 2) AS aihs_por_mil_habitantes\nFROM municipios_quintil mq\nLEFT JOIN aih_por_municipio a\n    ON a.CO_MUNICIPIO_6D = mq.CO_MUNICIPIO_6D\nGROUP BY mq.quintil\nORDER BY mq.quintil\nLIMIT 10000",
+  "rows": [
+    [
+      1,
+      1114,
+      276564,
+      5236111,
+      52.82
+    ],
+    [
+      2,
+      1114,
+      543566,
+      9664862,
+      56.24
+    ],
+    [
+      3,
+      1114,
+      907877,
+      15561823,
+      58.34
+    ],
+    [
+      4,
+      1114,
+      1524756,
+      24995075,
+      61.0
+    ],
+    [
+      5,
+      1114,
+      8313765,
+      157859768,
+      52.67
+    ]
+  ],
+  "columns": [
+    "quintil_pib_per_capita",
+    "municipios",
+    "internacoes_iniciadas",
+    "populacao",
+    "aihs_por_mil_habitantes"
+  ],
+  "sql_seconds": 0.149660584051162,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 9.831619541044347,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12799,
+        "completion_tokens": 1093,
+        "total_tokens": 13892,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 507,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 409,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 1042,
+        "completion_tokens": 116,
+        "total_tokens": 1158,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1039,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 10.433960041031241,
+  "system": "text-to-sql-chatbot",
+  "id": "GT223",
+  "question": "Como varia, por quintil de PIB per capita de 2021, a taxa de AIHs por mil habitantes entre os municípios com PIB per capita e população disponíveis nesse ano? Considere as internações iniciadas em 2021 e o município de residência do paciente."
+}

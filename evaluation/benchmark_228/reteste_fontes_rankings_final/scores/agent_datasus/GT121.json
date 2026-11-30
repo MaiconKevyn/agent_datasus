@@ -1,0 +1,70 @@
+{
+  "id": "GT121",
+  "system": "agent_datasus",
+  "category": "outros",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio_res",
+      "uf_res",
+      "aihs",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        "Bagé",
+        "RS",
+        136302,
+        7.219996771874221,
+        136302,
+        136302
+      ],
+      [
+        "Rio Grande",
+        "RS",
+        241710,
+        6.552066526002234,
+        241710,
+        241710
+      ],
+      [
+        "São Leopoldo",
+        "RS",
+        208175,
+        6.88315119490813,
+        208175,
+        208175
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": true,
+  "cause": "agregacao",
+  "reason": "A resposta lista os três municípios esperados — Bagé, Rio Grande e São Leopoldo, todos no RS — e os valores exibidos correspondem ao resultado da execução. Porém, o SQL calcula a taxa usando count(i.MORTE) como denominador, excluindo internações com MORTE nulo; a referência divide os óbitos pelo total de internações. Embora, para os três municípios retornados, os totais e os denominadores coincidam, não há comprovação de que essa diferença não altere a classificação dos demais municípios.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os três municípios, UFs, totais de AIHs e taxas apresentados correspondem às linhas retornadas pela execução, com arredondamento das taxas para duas casas decimais. A execução confirma que todos os registros do grupo têm valor de MORTE informado; portanto, o denominador indicado no cabeçalho é compatível com os dados."
+  }
+}

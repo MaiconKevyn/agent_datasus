@@ -1,0 +1,83 @@
+{
+  "id": "GT051",
+  "system": "health-system-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio",
+      "uf",
+      "internacoes"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "São Paulo",
+        "SP",
+        10422020
+      ],
+      [
+        "Rio de Janeiro",
+        "RJ",
+        3969784
+      ],
+      [
+        "Brasília",
+        "DF",
+        2910843
+      ],
+      [
+        "Salvador",
+        "BA",
+        2576301
+      ],
+      [
+        "Fortaleza",
+        "CE",
+        2529412
+      ],
+      [
+        "Belo Horizonte",
+        "MG",
+        2456799
+      ],
+      [
+        "Curitiba",
+        "PR",
+        2034729
+      ],
+      [
+        "Manaus",
+        "AM",
+        1941940
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": true,
+  "cause": "juncao",
+  "reason": "A resposta apresenta os dez municípios e os totais corretos, incluindo Brasília com as regiões administrativas agrupadas, e esclarece corretamente que a contagem é de internações, não de pacientes únicos. O SQL executado retorna os mesmos municípios e valores da referência, embora em outra ordem de colunas. Porém, o LEFT JOIN com COALESCE atribui a Brasília (DF) qualquer internação sem correspondência na tabela de municípios, o que pode misturar residências não identificadas com Brasília e não corresponde à junção interna da referência.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez municípios e suas contagens correspondem às linhas retornadas pela execução SQL. A consulta agrupa por município de residência e remapeia os códigos de regiões administrativas do DF para Brasília. A ressalva de que se contam internações, não pacientes únicos, é compatível com o grão da tabela: uma linha por AIH."
+  }
+}

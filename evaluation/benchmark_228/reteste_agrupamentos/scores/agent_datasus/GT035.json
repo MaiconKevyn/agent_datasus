@@ -1,0 +1,53 @@
+{
+  "id": "GT035",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid_principal",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        "O800",
+        13546739,
+        13546739
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "rotulo",
+  "reason": "A resposta informa corretamente o diagnóstico O800, Parto espontâneo cefálico, com 13.546.739 internações; os dados esperados mostram um único diagnóstico no primeiro lugar. Porém, o SQL efetivo retorna apenas código e contagem, sem a descrição do diagnóstico, e usa LIMIT 1, que não garantiria listar todos os empatados.",
+  "projection_match": [
+    "codigo_diagnostico",
+    "total"
+  ],
+  "representation_only": false,
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O SQL agrupa por diagnóstico principal e ordena pelo total de AIHs; o resultado retornado é O800 com 13.546.739 internações. O rótulo “Parto espontâneo cefálico” é compatível com os dados fornecidos, que identificam O800 como esse diagnóstico. A resposta não afirma que há empate."
+  }
+}

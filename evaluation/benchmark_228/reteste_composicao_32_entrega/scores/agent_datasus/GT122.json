@@ -1,0 +1,119 @@
+{
+  "id": "GT122",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_proc",
+      "procedimento",
+      "vinculos",
+      "_base",
+      "soma",
+      "total",
+      "percentual_acumulado"
+    ],
+    "row_count": 111,
+    "rows": [
+      [
+        "0310010039",
+        "PARTO NORMAL",
+        17714531,
+        17714531,
+        17714531,
+        216161697,
+        8.195036977342012
+      ],
+      [
+        "0303140151",
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        11962505,
+        11962505,
+        29677036,
+        216161697,
+        13.729090959162853
+      ],
+      [
+        "0411010034",
+        "PARTO CESARIANO",
+        11426854,
+        11426854,
+        41103890,
+        216161697,
+        19.015343870102946
+      ],
+      [
+        "0303010061",
+        "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+        4765150,
+        4765150,
+        45869040,
+        216161697,
+        21.21978159710691
+      ],
+      [
+        "0303010037",
+        "TRATAMENTO DE OUTRAS DOENCAS BACTERIANAS",
+        4592711,
+        4592711,
+        50461751,
+        216161697,
+        23.34444617170081
+      ],
+      [
+        "0415010012",
+        "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+        4393964,
+        4393964,
+        54855715,
+        216161697,
+        25.377167075071583
+      ],
+      [
+        "0303170093",
+        "TRATAMENTO EM PSIQUIATRIA (POR DIA)",
+        4282808,
+        4282808,
+        59138523,
+        216161697,
+        27.35846536215896
+      ],
+      [
+        "0303140046",
+        "TRATAMENTO DAS DOENCAS CRONICAS DAS VIAS AEREAS INFERIORES",
+        4058453,
+        4058453,
+        63196976,
+        216161697,
+        29.235973290864756
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "truncamento",
+  "reason": "A resposta apresenta os procedimentos em ordem decrescente e informa 111 grupos; os registros e percentuais acumulados visíveis coincidem com os resultados esperados. Porém, a prévia da execução está truncada após 69 linhas, então não é possível confirmar, com os dados exibidos, os itens restantes da lista. Isso torna a fidelidade integral não verificável, mas não demonstra que haja alegações inventadas. O SQL calcula contagens por procedimento e o acumulado até 80%; a equivalência integral entre os resultados não foi comprovada.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os códigos, nomes, contagens e percentuais apresentados correspondem à execução, com arredondamento a duas casas. A tabela mostra os 111 procedimentos cuja participação acumulada não ultrapassa 80%, terminando em 79,96%. O total de grupos também confere com a execução. A unidade “registros de procedimento” está de acordo com a contagem de linhas da tabela de vínculos AIH–procedimento."
+  }
+}

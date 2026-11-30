@@ -1,0 +1,131 @@
+{
+  "state": "answered",
+  "answer": "Entre as internações obstétricas (ESPEC = 2), 37.020.978 (97,88%) não têm informação sobre o método contraceptivo. Entre os métodos identificados, os mais frequentes são preservativo, com 351.270 (0,93%), e hormônio oral, com 316.376 (0,84%); os demais aparecem em proporções de 0,10% ou menos. A distribuição considera todas as internações como denominador e agrupa valores ausentes ou sem correspondência como “Sem informação”.",
+  "sql": "WITH distribuicao AS (\n    SELECT\n        CASE\n            WHEN i.CONTRACEP1 IS NULL OR c.DESCRICAO IS NULL THEN 'Sem informação'\n            ELSE c.DESCRICAO\n        END AS metodo_contraceptivo,\n        COUNT(*) AS internacoes\n    FROM internacao i\n    LEFT JOIN contraceptivos c\n        ON i.CONTRACEP1 = c.CONTRACEPTIVO\n    WHERE i.ESPEC = 2\n    GROUP BY 1\n)\nSELECT\n    metodo_contraceptivo,\n    internacoes,\n    ROUND(100.0 * internacoes / SUM(internacoes) OVER (), 2) AS percentual\nFROM distribuicao\nORDER BY internacoes DESC\nLIMIT 10000",
+  "rows": [
+    [
+      "Sem informação",
+      37020978,
+      97.88
+    ],
+    [
+      "Preservativo",
+      351270,
+      0.93
+    ],
+    [
+      "Hormônio oral",
+      316376,
+      0.84
+    ],
+    [
+      "Coito interrompido",
+      37108,
+      0.1
+    ],
+    [
+      "LAM",
+      29925,
+      0.08
+    ],
+    [
+      "DIU",
+      24195,
+      0.06
+    ],
+    [
+      "Hormônio injetável",
+      22155,
+      0.06
+    ],
+    [
+      "Diafragma",
+      6754,
+      0.02
+    ],
+    [
+      "Ogino Knaus",
+      5058,
+      0.01
+    ],
+    [
+      "Billings",
+      3256,
+      0.01
+    ],
+    [
+      "Espermicida",
+      2799,
+      0.01
+    ],
+    [
+      "Cinto térmico",
+      1723,
+      0.0
+    ],
+    [
+      "Temperatura basal",
+      843,
+      0.0
+    ]
+  ],
+  "columns": [
+    "metodo_contraceptivo",
+    "internacoes",
+    "percentual"
+  ],
+  "sql_seconds": 0.26675683399662375,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 8.079028165957425,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12732,
+        "completion_tokens": 653,
+        "total_tokens": 13385,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 440,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 298,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 817,
+        "completion_tokens": 118,
+        "total_tokens": 935,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 8.707202916033566,
+  "system": "text-to-sql-chatbot",
+  "id": "GT114",
+  "question": "Qual a distribuição dos métodos contraceptivos registrados no campo CONTRACEP1 por internação obstétrica (ESPEC = 2), incluindo os casos sem informação?"
+}

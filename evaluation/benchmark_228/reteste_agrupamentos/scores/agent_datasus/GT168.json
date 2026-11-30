@@ -1,0 +1,53 @@
+{
+  "id": "GT168",
+  "system": "agent_datasus",
+  "category": "armadilha",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "Feminino",
+        123759548,
+        123759548
+      ],
+      [
+        "Masculino",
+        88064947,
+        88064947
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "agregacao",
+  "reason": "A resposta informa corretamente os números de internações por sexo: 123.759.548 para Feminino e 88.064.947 para Masculino. Porém, omite os percentuais solicitados. O SQL efetivamente executado calcula apenas as contagens, sem calcular o percentual do total.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os números e rótulos correspondem às linhas da execução e às descrições do catálogo. A resposta não informa percentuais solicitados, mas a falta de cobertura não é alucinação."
+  }
+}

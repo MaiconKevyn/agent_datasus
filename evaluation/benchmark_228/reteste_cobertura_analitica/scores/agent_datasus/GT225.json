@@ -1,0 +1,44 @@
+{
+  "id": "GT225",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "faixa_idade",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Incorrect",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta afirma que não há registros, mas o resultado esperado contém oito combinações de sexo e faixa etária, com taxas de óbito. O SQL filtra pelos códigos com ponto (B34.2 e B97.2), enquanto os dados de referência usam B342 e B972; por isso, a consulta retornou zero linhas. A afirmação reproduz o resultado da execução, mas não responde corretamente ao pedido.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A execução retornou zero linhas para os filtros usados, e a resposta relata exatamente isso. O CID armazenado não tem ponto, então esses filtros podem não localizar os códigos; isso não torna a resposta infiel ao resultado da consulta executada."
+  }
+}

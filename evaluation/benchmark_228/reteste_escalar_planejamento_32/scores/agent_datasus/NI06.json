@@ -1,0 +1,51 @@
+{
+  "id": "NI06",
+  "system": "agent_datasus",
+  "category": "Assistência",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "taxa_uti",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        14.928059614294142,
+        1396712,
+        1396712
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 14.93,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 14,93%, correspondente a 14,9280596% arredondado a duas casas, entre internações de pessoas com 75 anos ou mais iniciadas em 2022. Também informa 1.396.712 AIHs, valor confirmado pela execução.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O resultado informa 1.396.712 AIHs e taxa de uso de UTI de 14,928%, arredondada corretamente para 14,93%. O filtro usa idade registrada ≥75, ano de entrada 2022 e MARCA_UTI > 0, que corresponde ao uso de UTI independentemente da cobrança."
+  }
+}

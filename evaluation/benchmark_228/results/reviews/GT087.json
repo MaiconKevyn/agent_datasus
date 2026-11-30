@@ -1,0 +1,236 @@
+{
+  "id": "GT087",
+  "original": {
+    "id": "GT087",
+    "difficulty": "hard",
+    "question": "Qual a evolução anual da taxa de mortalidade por estado (MA e RS)?",
+    "query": "SELECT mu.\"SG_UF\", EXTRACT(YEAR FROM i.\"DT_INTER\") AS ano, COUNT(*) AS total_internacoes, SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS taxa_mortalidade FROM internacoes i JOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\" WHERE mu.\"SG_UF\" IN ('MA', 'RS') AND i.\"DT_INTER\" IS NOT NULL GROUP BY mu.\"SG_UF\", ano ORDER BY mu.\"SG_UF\", ano;",
+    "tables": [
+      "internacoes",
+      "municipios"
+    ],
+    "notes": "HARD: computed CASE WHEN mortality rate + EXTRACT temporal + JOIN municipios + GROUP BY 2 dimensions (estado, ano). Returns 32 rows (16 years x 2 states). RS 2021: 7.84%.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS taxa_mortalidade FROM internacoes i JOIN municipios mu ON i.\"MUNIC_RES\" = mu....\n                                                                          ^",
+    "seconds": 0.0008474169881083071,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual a evolução anual da taxa de mortalidade por estado (MA e RS)?",
+    "sql": "SELECT mu.\"SG_UF\", year(i.DT_SAIDA) AS ano, ROUND(SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS taxa_mortalidade FROM internacao i JOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\" WHERE mu.\"SG_UF\" IN ('MA', 'RS') AND i.DT_SAIDA IS NOT NULL GROUP BY mu.\"SG_UF\", ano ORDER BY mu.\"SG_UF\", ano",
+    "category": "taxa",
+    "prior_reason": "'Por estado' aceita residência ou local do atendimento."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual a evolução anual da taxa de mortalidade por UF de residência do paciente (MA e RS), considerando o ano de internação?",
+    "sql": "SELECT mu.SG_UF, year(i.DT_INTER) AS ano, ROUND(SUM(CASE WHEN i.MORTE = true THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS taxa_mortalidade FROM internacao i JOIN municipios mu ON i.MUNIC_RES = mu.CO_MUNICIPIO_6D WHERE mu.SG_UF IN ('MA', 'RS') GROUP BY mu.SG_UF, ano ORDER BY mu.SG_UF, ano",
+    "reason": "A consulta candidata usa o ano da alta (DT_SAIDA), mas a intenção original especifica o ano da entrada (DT_INTER). Também esclareci que “estado” se refere à UF de residência, pois a consulta original associa a internação ao município de residência. A taxa é calculada sobre AIHs, a granularidade de internacao.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Qual a evolução anual da taxa de mortalidade entre as internações de pacientes residentes no Maranhão (MA) e no Rio Grande do Sul (RS), considerando o ano de internação?",
+      "reason": "A consulta calcula, por ano de entrada e UF de residência, a proporção de internações com óbito entre todas as internações. A redação explicita essas convenções sem alterar o construto original. A junção por código municipal e o agrupamento não multiplicam os registros para MA e RS."
+    }
+  },
+  "status": "Corrected",
+  "question": "Qual a evolução anual da taxa de mortalidade por UF de residência do paciente (MA e RS), considerando o ano de internação?",
+  "sql": "SELECT mu.SG_UF, year(i.DT_INTER) AS ano, ROUND(SUM(CASE WHEN i.MORTE = true THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS taxa_mortalidade FROM internacao i JOIN municipios mu ON i.MUNIC_RES = mu.CO_MUNICIPIO_6D WHERE mu.SG_UF IN ('MA', 'RS') GROUP BY mu.SG_UF, ano ORDER BY mu.SG_UF, ano",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "SG_UF",
+      "ano",
+      "taxa_mortalidade"
+    ],
+    "rows": [
+      [
+        "MA",
+        2008,
+        1.36
+      ],
+      [
+        "MA",
+        2009,
+        1.44
+      ],
+      [
+        "MA",
+        2010,
+        1.42
+      ],
+      [
+        "MA",
+        2011,
+        1.58
+      ],
+      [
+        "MA",
+        2012,
+        1.9
+      ],
+      [
+        "MA",
+        2013,
+        2.11
+      ],
+      [
+        "MA",
+        2014,
+        2.2
+      ],
+      [
+        "MA",
+        2015,
+        2.35
+      ],
+      [
+        "MA",
+        2016,
+        2.5
+      ],
+      [
+        "MA",
+        2017,
+        2.42
+      ],
+      [
+        "MA",
+        2018,
+        2.34
+      ],
+      [
+        "MA",
+        2019,
+        2.45
+      ],
+      [
+        "MA",
+        2020,
+        3.74
+      ],
+      [
+        "MA",
+        2021,
+        3.88
+      ],
+      [
+        "MA",
+        2022,
+        2.91
+      ],
+      [
+        "MA",
+        2023,
+        2.91
+      ],
+      [
+        "MA",
+        2024,
+        2.94
+      ],
+      [
+        "MA",
+        2025,
+        2.93
+      ],
+      [
+        "RS",
+        2008,
+        4.33
+      ],
+      [
+        "RS",
+        2009,
+        4.49
+      ],
+      [
+        "RS",
+        2010,
+        4.6
+      ],
+      [
+        "RS",
+        2011,
+        4.62
+      ],
+      [
+        "RS",
+        2012,
+        4.62
+      ],
+      [
+        "RS",
+        2013,
+        4.8
+      ],
+      [
+        "RS",
+        2014,
+        4.71
+      ],
+      [
+        "RS",
+        2015,
+        4.81
+      ],
+      [
+        "RS",
+        2016,
+        5.12
+      ],
+      [
+        "RS",
+        2017,
+        5.06
+      ],
+      [
+        "RS",
+        2018,
+        5.22
+      ],
+      [
+        "RS",
+        2019,
+        5.17
+      ],
+      [
+        "RS",
+        2020,
+        6.41
+      ],
+      [
+        "RS",
+        2021,
+        7.84
+      ],
+      [
+        "RS",
+        2022,
+        5.9
+      ],
+      [
+        "RS",
+        2023,
+        5.26
+      ],
+      [
+        "RS",
+        2024,
+        5.48
+      ],
+      [
+        "RS",
+        2025,
+        5.14
+      ]
+    ],
+    "truncated": false,
+    "seconds": 1.9858440000098199
+  },
+  "difficulty": "hard",
+  "category": "taxa"
+}

@@ -1,0 +1,67 @@
+{
+  "state": "answered",
+  "answer": "Foram registradas **11.591.052 internações** com diagnóstico principal nas categorias CID-10 J12 a J18, incluindo suas subcategorias. A contagem considera todas as internações disponíveis, sem restrição de período.",
+  "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao\nWHERE DIAG_PRINC LIKE 'J12%'\n   OR DIAG_PRINC LIKE 'J13%'\n   OR DIAG_PRINC LIKE 'J14%'\n   OR DIAG_PRINC LIKE 'J15%'\n   OR DIAG_PRINC LIKE 'J16%'\n   OR DIAG_PRINC LIKE 'J17%'\n   OR DIAG_PRINC LIKE 'J18%'",
+  "rows": [
+    [
+      11591052
+    ]
+  ],
+  "columns": [
+    "internacoes"
+  ],
+  "sql_seconds": 0.6703207499813288,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.32928908301983,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12682,
+        "completion_tokens": 328,
+        "total_tokens": 13010,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 390,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 78,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 532,
+        "completion_tokens": 52,
+        "total_tokens": 584,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 6.073371917009354,
+  "system": "text-to-sql-chatbot",
+  "id": "GT139",
+  "question": "Quantas internações tiveram pneumonia como diagnóstico principal, considerando as categorias CID-10 J12 a J18?"
+}

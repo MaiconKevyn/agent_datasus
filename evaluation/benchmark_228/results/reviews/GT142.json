@@ -1,0 +1,50 @@
+{
+  "id": "GT142",
+  "original": {
+    "id": "GT142",
+    "difficulty": "easy",
+    "question": "Quantas internacoes por hipertensao essencial foram registradas?",
+    "query": "SELECT COUNT(*) AS total_hipertensao_essencial FROM internacoes WHERE \"DIAG_PRINC\" LIKE 'I10%';",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Tema: doencas especificas. Metrica: count. Denominador/escopo: internacoes com CID I10%. Usa CID I10 para hipertensao essencial.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT COUNT(*) AS total_hipertensao_essencial FROM internacoes WHERE \"DIAG_PRINC\" LIKE 'I10%';\n                                                            ^",
+    "seconds": 0.0005750840064138174,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantas internacoes por hipertensao essencial foram registradas?",
+    "sql": "SELECT COUNT(*) AS total_hipertensao_essencial FROM internacao WHERE \"DIAG_PRINC\" LIKE 'I10%'",
+    "category": "filtro",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quantas internações do SUS tiveram hipertensão essencial (CID-10 I10) como diagnóstico principal?",
+    "reason": "A consulta conta AIHs cujo diagnóstico principal começa com I10, compatível com o escopo original. A pergunta foi ajustada para explicitar que se trata do diagnóstico principal, evitando sugerir que o dado identifique qualquer menção à hipertensão durante a internação."
+  },
+  "status": "Corrected",
+  "question": "Quantas internações do SUS tiveram hipertensão essencial (CID-10 I10) como diagnóstico principal?",
+  "sql": "SELECT COUNT(*) AS total_hipertensao_essencial FROM internacao WHERE \"DIAG_PRINC\" LIKE 'I10%'",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "total_hipertensao_essencial"
+    ],
+    "rows": [
+      [
+        1149239
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.25036887504393235
+  },
+  "difficulty": "easy",
+  "category": "filtro"
+}

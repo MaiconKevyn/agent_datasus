@@ -1,0 +1,34 @@
+{
+  "pergunta": "Quantas AIHs com saída em 2019 tiveram a categoria I50 como diagnóstico principal e a categoria I10 no primeiro campo novo de diagnóstico secundário (DIAGSEC1)?",
+  "segundos": 4.110488791950047,
+  "estado": "respondido",
+  "resposta": "AIHs com saída em 2019, diagnóstico principal I50 e DIAGSEC1 I10: 4.686. Interpreto «categoria I50» e «categoria I10» como todos os códigos que começam pelos respectivos códigos de categoria.",
+  "turno": "8858fec26630444b9822a973e14b9e99",
+  "contexto": [
+    "Interpreto «categoria I50» e «categoria I10» como todos os códigos que começam pelos respectivos códigos de categoria."
+  ],
+  "consulta": {
+    "linhas": [
+      [
+        4686
+      ]
+    ],
+    "colunas": [
+      "total_aih"
+    ],
+    "rotulos": [
+      "total_aih"
+    ],
+    "sql": "SELECT COUNT(*) AS total_aih\nFROM internacao i\nWHERE year(i.DT_SAIDA) = 2019\n  AND i.DIAG_PRINC LIKE 'I50%'\n  AND i.DIAGSEC1 IS NOT NULL\n  AND i.DIAGSEC1 <> ''\n  AND i.DIAGSEC1 LIKE 'I10%';",
+    "parametros": [],
+    "truncado": false
+  },
+  "opcoes": [],
+  "metricas": {
+    "modelo_ms": 3620.26,
+    "chamadas": 1,
+    "sql_ms": 488.83,
+    "total_ms": 4109.3,
+    "app_ms": 0.21
+  }
+}

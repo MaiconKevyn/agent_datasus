@@ -1,0 +1,101 @@
+{
+  "id": "GT081",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "procedimento",
+      "codigo_proc",
+      "aihs_distintas",
+      "_base"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "Feminino",
+        "PARTO NORMAL",
+        "0310010039",
+        17712676,
+        17712676
+      ],
+      [
+        "Feminino",
+        "PARTO CESARIANO",
+        "0411010034",
+        11425181,
+        11425182
+      ],
+      [
+        "Feminino",
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        "0303140151",
+        5730851,
+        5730851
+      ],
+      [
+        "Feminino",
+        "TRATAMENTO DE INTERCORRENCIAS CLINICAS NA GRAVIDEZ",
+        "0303100044",
+        3641746,
+        3641746
+      ],
+      [
+        "Feminino",
+        "CURETAGEM POS-ABORTAMENTO / PUERPERAL",
+        "0411020013",
+        3096343,
+        3096343
+      ],
+      [
+        "Masculino",
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        "0303140151",
+        6231654,
+        6231654
+      ],
+      [
+        "Masculino",
+        "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+        "0415010012",
+        2530770,
+        2530770
+      ],
+      [
+        "Masculino",
+        "TRATAMENTO DE OUTRAS DOENCAS BACTERIANAS",
+        "0303010037",
+        2418076,
+        2418076
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta lista os cinco procedimentos mais frequentes para cada sexo e informa as contagens de AIHs distintas. Os dez nomes e valores coincidem com os resultados esperados e com a execução. Os códigos adicionais também estão presentes na execução.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": false,
+    "reason": "A resposta reproduz corretamente os dez procedimentos, rótulos e contagens mostrados nas linhas nativas da consulta. Porém, o SQL divide os dados em intervalos de N_AIH e soma contagens distintas por intervalo; isso não garante contar cada AIH uma única vez no total, pois uma mesma AIH pode aparecer em mais de um intervalo com o mesmo procedimento. O replay confirma uma duplicação para PARTO CESARIANO feminino: _base é 11.425.182, enquanto a soma das contagens distintas por intervalo apresentada como AIHs distintas é 11.425.181. Portanto, a afirmação de que as contagens são AIHs distintas globais não está sustentada pelo método executado. Não há evidência suficiente para determinar se os demais números também têm duplicações."
+  }
+}

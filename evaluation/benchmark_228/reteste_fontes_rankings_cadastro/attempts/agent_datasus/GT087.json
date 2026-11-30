@@ -1,0 +1,232 @@
+{
+  "state": "respondido",
+  "answer": "Ano de entrada: 2008 · UF de residência: MA — Óbitos por 100 AIHs com desfecho informado (%): 1,36.\nAno de entrada: 2008 · UF de residência: RS — Óbitos por 100 AIHs com desfecho informado (%): 4,33.\nAno de entrada: 2009 · UF de residência: MA — Óbitos por 100 AIHs com desfecho informado (%): 1,44.\nAno de entrada: 2009 · UF de residência: RS — Óbitos por 100 AIHs com desfecho informado (%): 4,49.\nAno de entrada: 2010 · UF de residência: MA — Óbitos por 100 AIHs com desfecho informado (%): 1,42.\nAno de entrada: 2010 · UF de residência: RS — Óbitos por 100 AIHs com desfecho informado (%): 4,60.\nAno de entrada: 2011 · UF de residência: MA — Óbitos por 100 AIHs com desfecho informado (%): 1,58.\nAno de entrada: 2011 · UF de residência: RS — Óbitos por 100 AIHs com desfecho informado (%): 4,62.\nAno de entrada: 2012 · UF de residência: MA — Óbitos por 100 AIHs com desfecho informado (%): 1,90.\nAno de entrada: 2012 · UF de residência: RS — Óbitos por 100 AIHs com desfecho informado (%): 4,62.\nAno de entrada: 2013 · UF de residência: MA — Óbitos por 100 AIHs com desfecho informado (%): 2,11.\nAno de entrada: 2013 · UF de residência: RS — Óbitos por 100 AIHs com desfecho informado (%): 4,80.\nAno de entrada: 2014 · UF de residência: MA — Óbitos por 100 AIHs com desfecho informado (%): 2,20.\nAno de entrada: 2014 · UF de residência: RS — Óbitos por 100 AIHs com desfecho informado (%): 4,71.\nAno de entrada: 2015 · UF de residência: MA — Óbitos por 100 AIHs com desfecho informado (%): 2,35.\nAno de entrada: 2015 · UF de residência: RS — Óbitos por 100 AIHs com desfecho informado (%): 4,81.\nAno de entrada: 2016 · UF de residência: MA — Óbitos por 100 AIHs com desfecho informado (%): 2,50.\nAno de entrada: 2016 · UF de residência: RS — Óbitos por 100 AIHs com desfecho informado (%): 5,12.\nAno de entrada: 2017 · UF de residência: MA — Óbitos por 100 AIHs com desfecho informado (%): 2,42.\nAno de entrada: 2017 · UF de residência: RS — Óbitos por 100 AIHs com desfecho informado (%): 5,06.\nAno de entrada: 2018 · UF de residência: MA — Óbitos por 100 AIHs com desfecho informado (%): 2,34.\nAno de entrada: 2018 · UF de residência: RS — Óbitos por 100 AIHs com desfecho informado (%): 5,22.\nAno de entrada: 2019 · UF de residência: MA — Óbitos por 100 AIHs com desfecho informado (%): 2,45.\nAno de entrada: 2019 · UF de residência: RS — Óbitos por 100 AIHs com desfecho informado (%): 5,17.\nAno de entrada: 2020 · UF de residência: MA — Óbitos por 100 AIHs com desfecho informado (%): 3,74.\nAno de entrada: 2020 · UF de residência: RS — Óbitos por 100 AIHs com desfecho informado (%): 6,41.\nAno de entrada: 2021 · UF de residência: MA — Óbitos por 100 AIHs com desfecho informado (%): 3,88.\nAno de entrada: 2021 · UF de residência: RS — Óbitos por 100 AIHs com desfecho informado (%): 7,84.\nAno de entrada: 2022 · UF de residência: MA — Óbitos por 100 AIHs com desfecho informado (%): 2,91.\nAno de entrada: 2022 · UF de residência: RS — Óbitos por 100 AIHs com desfecho informado (%): 5,90.\nAno de entrada: 2023 · UF de residência: MA — Óbitos por 100 AIHs com desfecho informado (%): 2,91.\nAno de entrada: 2023 · UF de residência: RS — Óbitos por 100 AIHs com desfecho informado (%): 5,26.\nAno de entrada: 2024 · UF de residência: MA — Óbitos por 100 AIHs com desfecho informado (%): 2,94.\nAno de entrada: 2024 · UF de residência: RS — Óbitos por 100 AIHs com desfecho informado (%): 5,48.\nAno de entrada: 2025 · UF de residência: MA — Óbitos por 100 AIHs com desfecho informado (%): 2,93.\nAno de entrada: 2025 · UF de residência: RS — Óbitos por 100 AIHs com desfecho informado (%): 5,14.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "UF de residência em MA / RS"
+  ],
+  "sql": "SELECT year(i.DT_INTER) AS ano_entrada, mr.SG_UF AS uf_res, 100.0 * count(*) FILTER (WHERE i.MORTE) / nullif(count(i.MORTE), 0) AS mortalidade, count(*) AS _base, count(i.MORTE) AS _validos_mortalidade\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nWHERE lower(strip_accents(mr.SG_UF)) IN (lower(strip_accents(?)), lower(strip_accents(?)))\nGROUP BY 1, 2\nORDER BY ano_entrada ASC NULLS LAST, uf_res ASC NULLS LAST\nLIMIT 30001",
+  "params": [
+    "MA",
+    "RS"
+  ],
+  "rows": [
+    [
+      2008,
+      "MA",
+      1.3610287888514652
+    ],
+    [
+      2008,
+      "RS",
+      4.32524652528657
+    ],
+    [
+      2009,
+      "MA",
+      1.4393541855497427
+    ],
+    [
+      2009,
+      "RS",
+      4.485298249990747
+    ],
+    [
+      2010,
+      "MA",
+      1.4240385208963515
+    ],
+    [
+      2010,
+      "RS",
+      4.597212862731206
+    ],
+    [
+      2011,
+      "MA",
+      1.5804426889361733
+    ],
+    [
+      2011,
+      "RS",
+      4.622384753331692
+    ],
+    [
+      2012,
+      "MA",
+      1.9026024739878569
+    ],
+    [
+      2012,
+      "RS",
+      4.615420762897513
+    ],
+    [
+      2013,
+      "MA",
+      2.1084157932232386
+    ],
+    [
+      2013,
+      "RS",
+      4.796913502478382
+    ],
+    [
+      2014,
+      "MA",
+      2.2046950396132163
+    ],
+    [
+      2014,
+      "RS",
+      4.706973774254203
+    ],
+    [
+      2015,
+      "MA",
+      2.3491192268899677
+    ],
+    [
+      2015,
+      "RS",
+      4.808976756612343
+    ],
+    [
+      2016,
+      "MA",
+      2.4960693743225164
+    ],
+    [
+      2016,
+      "RS",
+      5.124207047283971
+    ],
+    [
+      2017,
+      "MA",
+      2.416565520136525
+    ],
+    [
+      2017,
+      "RS",
+      5.061531352574384
+    ],
+    [
+      2018,
+      "MA",
+      2.336042865664798
+    ],
+    [
+      2018,
+      "RS",
+      5.224018389229777
+    ],
+    [
+      2019,
+      "MA",
+      2.449624654286843
+    ],
+    [
+      2019,
+      "RS",
+      5.171721372731231
+    ],
+    [
+      2020,
+      "MA",
+      3.739684740881703
+    ],
+    [
+      2020,
+      "RS",
+      6.409807039369865
+    ],
+    [
+      2021,
+      "MA",
+      3.878747513342506
+    ],
+    [
+      2021,
+      "RS",
+      7.839529250222019
+    ],
+    [
+      2022,
+      "MA",
+      2.9055725211413312
+    ],
+    [
+      2022,
+      "RS",
+      5.900300577196279
+    ],
+    [
+      2023,
+      "MA",
+      2.908918971702283
+    ],
+    [
+      2023,
+      "RS",
+      5.261367615426942
+    ],
+    [
+      2024,
+      "MA",
+      2.9355011043512236
+    ],
+    [
+      2024,
+      "RS",
+      5.483413488208309
+    ],
+    [
+      2025,
+      "MA",
+      2.9336525532124234
+    ],
+    [
+      2025,
+      "RS",
+      5.144557400204912
+    ]
+  ],
+  "columns": [
+    "ano_entrada",
+    "uf_res",
+    "mortalidade"
+  ],
+  "sql_seconds": 0.31026,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.7070842079701833,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 6634,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 6631
+        },
+        "output_tokens": 189,
+        "output_tokens_details": {
+          "reasoning_tokens": 70
+        },
+        "total_tokens": 6823
+      }
+    }
+  ],
+  "wall_seconds": 4.458061874960549,
+  "system": "agent_datasus",
+  "id": "GT087",
+  "question": "Qual a evolução anual da taxa de mortalidade por UF de residência do paciente (MA e RS), considerando o ano de internação?"
+}

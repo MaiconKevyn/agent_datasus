@@ -1,0 +1,74 @@
+{
+  "id": "GT129",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid_principal",
+      "_base"
+    ],
+    "row_count": 8571,
+    "rows": [
+      [
+        "A00",
+        13
+      ],
+      [
+        "A000",
+        312
+      ],
+      [
+        "A001",
+        14
+      ],
+      [
+        "A009",
+        189
+      ],
+      [
+        "A01",
+        1
+      ],
+      [
+        "A010",
+        46
+      ],
+      [
+        "A011",
+        12
+      ],
+      [
+        "A012",
+        5
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta apresenta códigos distintos de diagnóstico principal e os valores exibidos coincidem com o início da lista esperada. Porém, o texto visível termina em Z999, sem informar que a lista está incompleta, e a consulta executada não aplica os filtros de código não nulo, vazio, '0' e '0000' usados na referência; agrupa também os códigos nulos e inválidos. Portanto, não é garantido que a lista responda exatamente ao escopo solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A resposta lista códigos de diagnóstico principal, e os dados mostram que foram obtidos agrupando DIAG_PRINC nas AIHs com MORTE=true. A execução retornou 8.571 códigos distintos; a lista apresentada corresponde à amostra inicial e final exibida, e a resposta não afirma que a listagem está completa nem acrescenta contagens ou interpretações sem suporte."
+  }
+}

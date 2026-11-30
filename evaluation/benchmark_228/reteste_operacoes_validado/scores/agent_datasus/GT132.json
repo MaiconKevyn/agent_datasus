@@ -1,0 +1,94 @@
+{
+  "id": "GT132",
+  "system": "agent_datasus",
+  "category": "hospital",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf_hosp",
+      "cnes",
+      "hospital",
+      "servico_hospitalar_medio",
+      "_base",
+      "_validos_servico_hospitalar_medio"
+    ],
+    "row_count": 6,
+    "rows": [
+      [
+        "MA",
+        "2455781",
+        "CLINICA SAO FRANCISCO",
+        3872.2694292988053,
+        18854,
+        18854
+      ],
+      [
+        "MA",
+        "0145602",
+        "UTI GRAJAU",
+        3839.19093621399,
+        972,
+        972
+      ],
+      [
+        "MA",
+        "2698056",
+        "CLINICA LA RAVARDIERE LTDA",
+        3259.42819057806,
+        28954,
+        28954
+      ],
+      [
+        "RS",
+        "2237849",
+        "INSTITUTO DE CARDIOLOGIA",
+        5167.941618569342,
+        109084,
+        109084
+      ],
+      [
+        "RS",
+        "2237121",
+        "HOSPITAL SANATORIO PARTENON",
+        3934.126755978105,
+        3471,
+        3471
+      ],
+      [
+        "RS",
+        "9575936",
+        "HOSPITAL REGIONAL DE SANTA MARIA",
+        3030.629031339038,
+        12987,
+        12987
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os três hospitais de cada UF, com os nomes e as médias de VAL_SH por AIH, e os seis pares de valores correspondem aos resultados esperados após arredondamento para centavos. O SQL aplica as UFs MA e RS, exclui VAL_SH nulo, exige pelo menos 501 AIHs válidas por hospital e seleciona os três primeiros por média em cada UF. Os CNES adicionais na resposta são sustentados pelos dados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os seis hospitais, as UFs, os nomes e os valores médios apresentados correspondem às linhas retornadas pela consulta; os valores foram arredondados corretamente para centavos. A consulta filtra MA e RS pela localização do estabelecimento, considera VAL_SH não nulo e exige ao menos 501 internações válidas. As contagens de cada hospital no replay superam esse limite."
+  }
+}

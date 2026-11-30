@@ -1,0 +1,46 @@
+{
+  "state": "answered",
+  "answer": "Códigos distintos de diagnóstico principal da categoria C50 em AIHs encerradas em 2012: 9. Interpreto a categoria C50 como incluindo todos os códigos de subcategoria iniciados por C50.",
+  "sql": "SELECT COUNT(DISTINCT DIAG_PRINC) AS codigos_distintos\nFROM internacao\nWHERE DIAG_PRINC LIKE 'C50%'\n  AND year(DT_SAIDA) = 2012",
+  "rows": [
+    [
+      9
+    ]
+  ],
+  "columns": [
+    "codigos_distintos"
+  ],
+  "sql_seconds": 0.3224889999255538,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.372723125037737,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12808,
+        "completion_tokens": 314,
+        "total_tokens": 13122,
+        "prompt_tokens_details": {
+          "cached_tokens": 12574,
+          "cache_write_tokens": 231,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 63,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 3.990726458025165,
+  "system": "text-to-sql-chatbot",
+  "id": "NB21",
+  "question": "Quantos códigos distintos de diagnóstico principal da categoria C50 aparecem nas AIHs encerradas em 2012?"
+}

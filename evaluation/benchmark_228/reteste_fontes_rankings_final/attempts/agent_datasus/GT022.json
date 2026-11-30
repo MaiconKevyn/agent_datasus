@@ -1,0 +1,52 @@
+{
+  "state": "respondido",
+  "answer": "Hospitais distintos com pelo menos um óbito registrado no recorte: 6.019.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Óbito na AIH = true"
+  ],
+  "sql": "SELECT count(distinct i.CNES) AS hospitais, count(*) AS _base\nFROM internacao i\nWHERE i.MORTE = ?\nLIMIT 30001",
+  "params": [
+    true
+  ],
+  "rows": [
+    [
+      6019
+    ]
+  ],
+  "columns": [
+    "hospitais"
+  ],
+  "sql_seconds": 0.17136,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.082988584006671,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5625,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5622
+        },
+        "output_tokens": 111,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 5736
+      }
+    }
+  ],
+  "wall_seconds": 4.052267916034907,
+  "system": "agent_datasus",
+  "id": "GT022",
+  "question": "Quantos hospitais registraram pelo menos uma morte?"
+}

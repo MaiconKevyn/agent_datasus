@@ -1,0 +1,56 @@
+{
+  "id": "GT177",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "valor_medio",
+      "_base",
+      "_validos_valor_medio"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "Feminino",
+        1336.0413861586164,
+        123759548,
+        123759548
+      ],
+      [
+        "Masculino",
+        1974.7408307170035,
+        88064947,
+        88064947
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa o custo médio por AIH para ambos os sexos: R$ 1.336,04 para Feminino e R$ 1.974,74 para Masculino. Os valores correspondem às médias executadas, arredondadas a duas casas decimais, e o SQL calcula a média de VAL_TOT por sexo.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os rótulos de sexo e as médias por AIH correspondem ao resultado da consulta; os valores foram arredondados corretamente para centavos. A unidade de análise como AIHs é compatível com o catálogo e com a consulta. A nota sobre anos disponíveis não afirma uma cobertura específica do subconjunto e é compatível com o intervalo da base."
+  }
+}

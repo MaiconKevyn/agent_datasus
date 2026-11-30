@@ -1,0 +1,48 @@
+{
+  "id": "NB03",
+  "system": "agent_datasus",
+  "category": "Calendário",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "mes_saida",
+      "altas",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        "2010-01",
+        156239,
+        156239
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa janeiro de 2010 e 156.239 altas eletivas, correspondendo ao resultado esperado (mês 1, 156.239). O SQL apresenta o mês como “2010-01”, representação equivalente para o ano filtrado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O SQL filtra internações eletivas com saída em 2010, agrupa por mês e ordena pela menor quantidade de altas, usando o mês como desempate. O resultado da execução sustenta janeiro de 2010 e 156.239 AIHs."
+  }
+}

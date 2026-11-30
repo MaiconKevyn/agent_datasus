@@ -1,0 +1,95 @@
+{
+  "id": "GT086",
+  "original": {
+    "id": "GT086",
+    "difficulty": "hard",
+    "question": "Quais são os 3 hospitais com maior custo médio de UTI por estado (MA e RS)?",
+    "query": "SELECT estado, \"CNES\", ROUND(custo_medio_uti, 2) AS custo_medio_uti\nFROM (\n    SELECT mu.\"SG_UF\" AS estado,\n           h.\"CNES\",\n           AVG(i.\"VAL_UTI\") AS custo_medio_uti,\n           ROW_NUMBER() OVER (PARTITION BY mu.\"SG_UF\" ORDER BY AVG(i.\"VAL_UTI\") DESC) AS rn\n    FROM internacoes i\n    JOIN hospital h ON i.\"CNES\" = h.\"CNES\"\n    JOIN municipios mu ON h.\"MUNIC_MOV\" = mu.\"CO_MUNICIPIO_6D\"\n    WHERE i.\"VAL_UTI\" > 0 AND mu.\"SG_UF\" IN ('MA', 'RS')\n    GROUP BY mu.\"SG_UF\", h.\"CNES\"\n    HAVING COUNT(*) > 100\n) sub\nWHERE rn <= 3\nORDER BY estado, rn;",
+    "tables": [
+      "internacoes",
+      "hospital",
+      "municipios"
+    ],
+    "notes": "HARD: ROW_NUMBER() OVER (PARTITION BY estado) + 2 JOINs (hospital + municipios via MUNIC_MOV) + HAVING. MA top CNES 180637 ~R$24314; RS top CNES 9563873 ~R$37172.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 7:     FROM internacoes i\n                 ^",
+    "seconds": 0.0008968749898485839,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais são os 3 hospitais com maior custo médio de UTI por estado (MA e RS)?",
+    "sql": "SELECT uf, hospital, custo_medio_uti FROM (\n  SELECT m.SG_UF AS uf, h.NO_HOSPITAL AS hospital, ROUND(AVG(i.VAL_UTI), 2) AS custo_medio_uti\n  FROM internacao i JOIN hospital h ON i.CNES = h.CNES JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\n  WHERE m.SG_UF IN ('MA', 'RS') AND i.VAL_UTI > 0 GROUP BY 1, h.CNES, 2)\nQUALIFY ROW_NUMBER() OVER (PARTITION BY uf ORDER BY custo_medio_uti DESC) <= 3\nORDER BY uf, custo_medio_uti DESC",
+    "category": "hospital",
+    "prior_reason": "hospital tem UF. 'Custo médio de UTI' aceita base VAL_UTI > 0 ou MARCA_UTI > 0."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais são os 3 hospitais com maior custo médio registrado de UTI por internação, no Maranhão e no Rio Grande do Sul, considerando o estado do estabelecimento e apenas internações com valor de UTI positivo? Em caso de empate, desempate pelo código CNES.",
+    "sql": "SELECT uf, cnes, hospital, ROUND(custo_medio_uti, 2) AS custo_medio_uti\nFROM (\n  SELECT m.SG_UF AS uf,\n         h.CNES AS cnes,\n         h.NO_HOSPITAL AS hospital,\n         AVG(i.VAL_UTI) AS custo_medio_uti\n  FROM internacao i\n  JOIN hospital h ON i.CNES = h.CNES\n  JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\n  WHERE m.SG_UF IN ('MA', 'RS')\n    AND i.VAL_UTI > 0\n  GROUP BY m.SG_UF, h.CNES, h.NO_HOSPITAL\n)\nQUALIFY ROW_NUMBER() OVER (\n  PARTITION BY uf\n  ORDER BY custo_medio_uti DESC, cnes\n) <= 3\nORDER BY uf, custo_medio_uti DESC, cnes",
+    "reason": "A consulta candidata calcula a média de VAL_UTI positivo por estabelecimento, mas identifica o hospital apenas pelo nome; inclui o CNES para identificar cada estabelecimento e define desempate determinístico. O filtro de mais de 100 internações da consulta original não está especificado na pergunta e é um corte arbitrário, então foi removido. A redação explicita que a UF é a do estabelecimento e que a média considera somente internações com valor de UTI positivo.",
+    "second_review": {
+      "status": "Corrected",
+      "question": "Quais são os 3 hospitais com maior custo médio registrado de UTI por internação no Maranhão e no Rio Grande do Sul, considerando o estado do estabelecimento e apenas internações com valor de UTI positivo? Inclua apenas hospitais com mais de 100 dessas internações. Em caso de empate, desempate pelo código CNES.",
+      "sql": "SELECT uf, cnes, hospital, ROUND(custo_medio_uti, 2) AS custo_medio_uti\nFROM (\n  SELECT m.SG_UF AS uf,\n         h.CNES AS cnes,\n         h.NO_HOSPITAL AS hospital,\n         AVG(i.VAL_UTI) AS custo_medio_uti\n  FROM internacao i\n  JOIN hospital h ON i.CNES = h.CNES\n  JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\n  WHERE m.SG_UF IN ('MA', 'RS')\n    AND i.VAL_UTI > 0\n  GROUP BY m.SG_UF, h.CNES, h.NO_HOSPITAL\n  HAVING COUNT(*) > 100\n)\nQUALIFY ROW_NUMBER() OVER (\n  PARTITION BY uf\n  ORDER BY custo_medio_uti DESC, cnes\n) <= 3\nORDER BY uf, custo_medio_uti DESC, cnes",
+      "reason": "A consulta candidata omitiu o critério da consulta original que exige mais de 100 internações com valor de UTI positivo por hospital; sem ele, a classificação pode incluir médias baseadas em poucos casos. Explicitei esse critério na pergunta e restaurei-o no SQL. O desempate por CNES torna a seleção determinística; o uso do município do estabelecimento e do valor de UTI positivo está alinhado à intenção."
+    }
+  },
+  "status": "Unverifiable",
+  "question": "Quais são os 3 hospitais com maior custo médio registrado de UTI por internação, no Maranhão e no Rio Grande do Sul, considerando o estado do estabelecimento e apenas internações com valor de UTI positivo? Em caso de empate, desempate pelo código CNES.",
+  "sql": "SELECT uf, cnes, hospital, ROUND(custo_medio_uti, 2) AS custo_medio_uti\nFROM (\n  SELECT m.SG_UF AS uf,\n         h.CNES AS cnes,\n         h.NO_HOSPITAL AS hospital,\n         AVG(i.VAL_UTI) AS custo_medio_uti\n  FROM internacao i\n  JOIN hospital h ON i.CNES = h.CNES\n  JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\n  WHERE m.SG_UF IN ('MA', 'RS')\n    AND i.VAL_UTI > 0\n  GROUP BY m.SG_UF, h.CNES, h.NO_HOSPITAL\n)\nQUALIFY ROW_NUMBER() OVER (\n  PARTITION BY uf\n  ORDER BY custo_medio_uti DESC, cnes\n) <= 3\nORDER BY uf, custo_medio_uti DESC, cnes",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "uf",
+      "cnes",
+      "hospital",
+      "custo_medio_uti"
+    ],
+    "rows": [
+      [
+        "MA",
+        "0180637",
+        "HOSPITAL DR RAIMUNDO LIMA SLZ",
+        12156.86
+      ],
+      [
+        "MA",
+        "7077378",
+        "HOSPITAL REGIONAL DE PERITORO",
+        12014.55
+      ],
+      [
+        "MA",
+        "9161449",
+        "HOSPITAL DE CUIDADOS INTENSIVOS HCI",
+        10746.49
+      ],
+      [
+        "RS",
+        "2237598",
+        "HOSPITAL DIVINA PROVIDENCIA",
+        25881.29
+      ],
+      [
+        "RS",
+        "2235609",
+        "HOSPITAL DE CANELA",
+        22725.0
+      ],
+      [
+        "RS",
+        "2227908",
+        "HOSPITAL SAGRADA FAMILIA",
+        20685.71
+      ]
+    ],
+    "truncated": false,
+    "seconds": 1.6348444579634815
+  },
+  "difficulty": "hard",
+  "category": "hospital"
+}

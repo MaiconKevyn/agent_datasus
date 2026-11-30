@@ -1,0 +1,119 @@
+{
+  "id": "GT119",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "especialidade",
+      "sexo",
+      "uti_valor_medio_positivo",
+      "uti_valor_medio",
+      "_base",
+      "_validos_uti_valor_medio_positivo",
+      "_validos_uti_valor_medio"
+    ],
+    "row_count": 32,
+    "rows": [
+      [
+        "Cirúrgico",
+        "Feminino",
+        2799.3187434244055,
+        217.33924251893725,
+        34030646,
+        2642141,
+        34030646
+      ],
+      [
+        "Cirúrgico",
+        "Masculino",
+        3053.91539855805,
+        316.2336238448038,
+        33923239,
+        3512759,
+        33923239
+      ],
+      [
+        "Clínico",
+        "Feminino",
+        5016.912318658127,
+        364.18244258315747,
+        38647833,
+        2805483,
+        38647833
+      ],
+      [
+        "Clínico",
+        "Masculino",
+        5150.811819932831,
+        459.40261638248677,
+        37994858,
+        3388774,
+        37994858
+      ],
+      [
+        "Crônicos",
+        "Feminino",
+        null,
+        0.0,
+        181457,
+        0,
+        181457
+      ],
+      [
+        "Crônicos",
+        "Masculino",
+        null,
+        0.0,
+        222745,
+        0,
+        222745
+      ],
+      [
+        "Leito dia / AIDS",
+        "Feminino",
+        2523.236666666666,
+        0.3928337528218168,
+        38539,
+        6,
+        38539
+      ],
+      [
+        "Leito dia / AIDS",
+        "Masculino",
+        1025.528888888889,
+        0.10572099469663128,
+        87303,
+        9,
+        87303
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta informa as médias com cobrança positiva para todos os grupos, incluindo «Sem cobrança positiva» onde não há valores maiores que zero. Esses valores correspondem aos resultados da execução. Também apresenta, como métrica adicional e explicitamente diferenciada, a média incluindo zeros. O SQL calcula a média positiva pedida, mas seu filtro mantém todos os valores não nulos e, por isso, retorna 32 grupos, incluindo 10 sem cobrança positiva, enquanto a referência retorna 22.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os rótulos de especialidade e sexo, e todos os valores médios apresentados, correspondem às linhas do resultado SQL, com arredondamento para centavos. A resposta também identifica corretamente os grupos sem valores positivos como “Sem cobrança positiva”; a média incluindo zeros é 0,00 nesses grupos. A consulta filtra VAL_UTI não nulo e calcula as médias positiva e geral conforme descrito no contexto."
+  }
+}

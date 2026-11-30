@@ -1,0 +1,111 @@
+[
+  {
+    "state": "answered",
+    "answer": "Internações iniciadas no Brasil em novembro de 2015: 913.472. O período se refere à data de entrada (DT_INTER), não à data de saída/competência (DT_SAIDA).",
+    "history_used": 0,
+    "history_turns": [],
+    "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao\nWHERE DT_INTER >= DATE '2015-11-01'\n  AND DT_INTER < DATE '2015-12-01';",
+    "assumptions": [
+      "O período se refere à data de entrada (DT_INTER), não à data de saída/competência (DT_SAIDA)."
+    ],
+    "result": {
+      "columns": [
+        "internacoes"
+      ],
+      "rows": [
+        [
+          913472
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.093,
+      "truncated": false
+    },
+    "question": "Qual é a contagem nacional de internações iniciadas em novembro de 2015?",
+    "seconds": 3.216104249935597
+  },
+  {
+    "state": "esclarecer",
+    "answer": "Você quer considerar o local de residência do paciente ou o local da internação (município do hospital)?",
+    "history_used": 1,
+    "history_turns": [
+      "Qual é a contagem nacional de internações iniciadas em novembro de 2015?"
+    ],
+    "question": "E se eu olhar apenas Pelotas, no Rio Grande do Sul?",
+    "seconds": 3.8855575409252197
+  },
+  {
+    "state": "answered",
+    "answer": "Internações iniciadas em novembro de 2015 de residentes de Pelotas (RS): 1.755. “Moradores de lá” significa pacientes cuja residência registrada é Pelotas, RS; o local do hospital não restringe a consulta.",
+    "history_used": 2,
+    "history_turns": [
+      "Qual é a contagem nacional de internações iniciadas em novembro de 2015?",
+      "E se eu olhar apenas Pelotas, no Rio Grande do Sul?"
+    ],
+    "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao i\nJOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D\nWHERE strip_accents(m.NO_MUNICIPIO) = strip_accents('Pelotas')\n  AND m.SG_UF = 'RS'\n  AND i.DT_INTER >= DATE '2015-11-01'\n  AND i.DT_INTER < DATE '2015-12-01';",
+    "continuity": {
+      "kind": "acompanhamento",
+      "kept": [
+        "Métrica: contagem de internações",
+        "Período de entrada: DT_INTER de 2015-11-01 até antes de 2015-12-01"
+      ],
+      "dropped": []
+    },
+    "assumptions": [
+      "“Moradores de lá” significa pacientes cuja residência registrada é Pelotas, RS; o local do hospital não restringe a consulta."
+    ],
+    "result": {
+      "columns": [
+        "internacoes"
+      ],
+      "rows": [
+        [
+          1755
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.098,
+      "truncated": false
+    },
+    "question": "Considere os moradores de lá, onde quer que tenham se internado.",
+    "seconds": 4.372326125041582
+  },
+  {
+    "state": "answered",
+    "answer": "AIHs de residentes de Pelotas com 60 anos ou mais, iniciadas em novembro de 2015: 499. “Nesse grupo” refere-se às internações de moradores de Pelotas (RS) iniciadas em novembro de 2015. Idade é considerada em anos completos, conforme o campo IDADE.",
+    "history_used": 3,
+    "history_turns": [
+      "Qual é a contagem nacional de internações iniciadas em novembro de 2015?",
+      "E se eu olhar apenas Pelotas, no Rio Grande do Sul?",
+      "Considere os moradores de lá, onde quer que tenham se internado."
+    ],
+    "sql": "SELECT COUNT(*) AS aihs_com_60_anos_ou_mais\nFROM internacao i\nJOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D\nWHERE strip_accents(m.NO_MUNICIPIO) = strip_accents('Pelotas')\n  AND m.SG_UF = 'RS'\n  AND i.DT_INTER >= DATE '2015-11-01'\n  AND i.DT_INTER < DATE '2015-12-01'\n  AND i.IDADE >= 60;",
+    "continuity": {
+      "kind": "acompanhamento",
+      "kept": [
+        "município de residência: Pelotas, RS (MUNIC_RES e municípios)",
+        "período de entrada: novembro de 2015 (DT_INTER)"
+      ],
+      "dropped": []
+    },
+    "assumptions": [
+      "“Nesse grupo” refere-se às internações de moradores de Pelotas (RS) iniciadas em novembro de 2015.",
+      "Idade é considerada em anos completos, conforme o campo IDADE."
+    ],
+    "result": {
+      "columns": [
+        "aihs_com_60_anos_ou_mais"
+      ],
+      "rows": [
+        [
+          499
+        ]
+      ],
+      "nRows": 1,
+      "elapsed": 0.2,
+      "truncated": false
+    },
+    "question": "Nesse grupo, quantas AIHs eram de pessoas com pelo menos 60 anos completos?",
+    "seconds": 5.408272083033808
+  }
+]

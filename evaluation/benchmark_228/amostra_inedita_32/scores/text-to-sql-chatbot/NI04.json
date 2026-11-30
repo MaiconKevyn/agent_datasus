@@ -1,0 +1,58 @@
+{
+  "id": "NI04",
+  "system": "text-to-sql-chatbot",
+  "category": "Produção",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "trimestre_entrada",
+      "aihs"
+    ],
+    "row_count": 4,
+    "rows": [
+      [
+        1,
+        561083
+      ],
+      [
+        2,
+        249036
+      ],
+      [
+        3,
+        371275
+      ],
+      [
+        4,
+        471383
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa os quatro trimestres e seus totais, todos iguais aos resultados esperados: 561.083, 249.036, 371.275 e 471.383 AIHs. As afirmações sobre o menor e o maior trimestre também são corretas. O SQL calcula os totais por trimestre para internações de 2020 com CAR_INT = 1; o alias da coluna não altera a equivalência.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os quatro totais e a identificação dos trimestres correspondem às linhas retornadas pela execução. A afirmação de que o 2º trimestre teve o menor total e o 1º o maior é verificável pela comparação dos valores. O SQL filtra CAR_INT = 1, respaldado pelo catálogo como internação eletiva, e define 2020 e o trimestre pela data de entrada DT_INTER, conforme o pedido."
+  }
+}

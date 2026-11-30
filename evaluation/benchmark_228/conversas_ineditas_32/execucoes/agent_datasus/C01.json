@@ -1,0 +1,127 @@
+[
+  {
+    "state": "esclarecer",
+    "answer": "Para Joinville (SC), escolha o recorte da consulta: local de residência da pessoa ou local do hospital.",
+    "choices": [
+      "Local de residência",
+      "Local do hospital"
+    ],
+    "result": null,
+    "context": [],
+    "history_used": false,
+    "question": "Estou levantando números de Joinville (SC). Quantas internações começaram em maio de 2017 em Joinville?",
+    "seconds": 3.1345163750229403
+  },
+  {
+    "state": "respondido",
+    "answer": "Internações (AIHs): 3.086.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "aihs"
+      ],
+      "rotulos": [
+        "Internações (AIHs)"
+      ],
+      "linhas": [
+        [
+          3086
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nWHERE lower(strip_accents(mr.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(mr.SG_UF)) = lower(strip_accents(?)) AND (i.DT_INTER BETWEEN ? AND ?)\nLIMIT 30001",
+      "parametros": [
+        "Joinville",
+        "SC",
+        "2017-05-01",
+        "2017-05-31"
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (entrada): 2008–2025.",
+      "Município de residência = Joinville",
+      "UF de residência = SC",
+      "Mês de entrada (AAAA-MM) = 2017-05"
+    ],
+    "history_used": true,
+    "question": "Pela residência de quem foi internado, por favor.",
+    "seconds": 2.868428708985448
+  },
+  {
+    "state": "respondido",
+    "answer": "Internações (AIHs): 806.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "aihs"
+      ],
+      "rotulos": [
+        "Internações (AIHs)"
+      ],
+      "linhas": [
+        [
+          806
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nLEFT JOIN car_int ci ON ci.CAR_INT = i.CAR_INT\nWHERE lower(strip_accents(mr.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(mr.SG_UF)) = lower(strip_accents(?)) AND (i.DT_INTER BETWEEN ? AND ?) AND lower(strip_accents(ci.DESCRICAO)) = lower(strip_accents(?))\nLIMIT 30001",
+      "parametros": [
+        "Joinville",
+        "SC",
+        "2017-05-01",
+        "2017-05-31",
+        "Eletivo"
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (entrada): 2008–2025.",
+      "Município de residência = Joinville",
+      "UF de residência = SC",
+      "Mês de entrada (AAAA-MM) = 2017-05",
+      "Caráter da internação = Eletivo"
+    ],
+    "history_used": true,
+    "question": "Dessas, quantas foram eletivas?",
+    "seconds": 2.297218875028193
+  },
+  {
+    "state": "respondido",
+    "answer": "Internações (AIHs): 982.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "aihs"
+      ],
+      "rotulos": [
+        "Internações (AIHs)"
+      ],
+      "linhas": [
+        [
+          982
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN hospital h ON h.CNES = i.CNES\nLEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END\nLEFT JOIN car_int ci ON ci.CAR_INT = i.CAR_INT\nWHERE lower(strip_accents(mh.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(mh.SG_UF)) = lower(strip_accents(?)) AND (i.DT_INTER BETWEEN ? AND ?) AND lower(strip_accents(ci.DESCRICAO)) = lower(strip_accents(?))\nLIMIT 30001",
+      "parametros": [
+        "Joinville",
+        "SC",
+        "2017-05-01",
+        "2017-05-31",
+        "Eletivo"
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (entrada): 2008–2025.",
+      "Município do hospital = Joinville",
+      "UF do hospital = SC",
+      "Mês de entrada (AAAA-MM) = 2017-05",
+      "Caráter da internação = Eletivo"
+    ],
+    "history_used": true,
+    "question": "E se eu trocar só a referência geográfica para o endereço do hospital?",
+    "seconds": 2.872945790993981
+  }
+]

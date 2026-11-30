@@ -1,0 +1,73 @@
+{
+  "id": "GT108",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "raca",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 6,
+    "rows": [
+      [
+        "Amarela",
+        2680163,
+        2680163
+      ],
+      [
+        "Branca",
+        70083044,
+        70083044
+      ],
+      [
+        "Indígena",
+        588244,
+        588244
+      ],
+      [
+        "Parda",
+        81997213,
+        81997213
+      ],
+      [
+        "Preta",
+        7966355,
+        7966355
+      ],
+      [
+        null,
+        48509476,
+        48509476
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa as seis categorias e suas contagens corretamente. O grupo nulo do resultado corresponde a «Sem informação» e tem 48.509.476 internações. O SQL agrupa esse grupo como NULL em vez de aplicar o rótulo da referência, mas as linhas exibidas confirmam que categorias e valores são equivalentes.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Todos os rótulos e valores correspondem às linhas da execução. A categoria sem informação aparece como NULL após a junção, mas o catálogo confirma que o código 99 representa «Sem informação» e não existe na dimensão; portanto, o rótulo usado na resposta é fundamentado. «Internações (AIHs)» também é compatível com a unidade de análise indicada."
+  }
+}

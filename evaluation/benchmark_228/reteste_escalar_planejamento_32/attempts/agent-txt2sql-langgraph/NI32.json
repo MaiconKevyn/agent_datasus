@@ -1,0 +1,63 @@
+{
+  "state": "answerable",
+  "answer": "Dois municípios da Bahia tinham população positiva e zero leitos SUS registrados em 2021.",
+  "sql": "SELECT COUNT(*) AS total_municipios FROM socioeconomico s JOIN municipios m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D WHERE s.NU_ANO = 2021 AND m.SG_UF = 'BA' AND s.QT_POPULACAO > 0 AND s.QT_LEITOS_SUS = 0;",
+  "rows": [
+    {
+      "total_municipios": 2
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.005110025405883789,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.712141167023219,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8684,
+        "completion_tokens": 188,
+        "total_tokens": 8872,
+        "prompt_tokens_details": {
+          "cached_tokens": 8681,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 217,
+        "completion_tokens": 22,
+        "total_tokens": 239,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 4.716843958944082,
+  "system": "agent-txt2sql-langgraph",
+  "id": "NI32",
+  "question": "No indicador municipal de 2021, quantos municípios da Bahia tinham população positiva e zero leitos SUS registrados? Exclua registros sem informação de leitos."
+}

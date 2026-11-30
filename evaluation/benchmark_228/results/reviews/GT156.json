@@ -1,0 +1,50 @@
+{
+  "id": "GT156",
+  "original": {
+    "id": "GT156",
+    "difficulty": "easy",
+    "question": "Quantas internacoes foram de pacientes com 80 anos ou mais?",
+    "query": "SELECT COUNT(*) AS internacoes_80_mais FROM internacoes WHERE \"IDADE\" >= 80;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Tema: perfil demografico. Metrica: count. Denominador/escopo: internacoes com IDADE>=80. Conta internacoes de pacientes com 80 anos ou mais.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT COUNT(*) AS internacoes_80_mais FROM internacoes WHERE \"IDADE\" >= 80;\n                                                    ^",
+    "seconds": 0.0005929169710725546,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantas internacoes foram de pacientes com 80 anos ou mais?",
+    "sql": "SELECT COUNT(*) AS internacoes_80_mais FROM internacao WHERE \"IDADE\" >= 80",
+    "category": "filtro",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Quantas internações foram de pacientes com 80 anos ou mais?",
+    "reason": "A consulta conta linhas da tabela internacao, cujo grão é uma AIH, e filtra IDADE >= 80. O catálogo confirma que IDADE está em anos completos; portanto, o filtro corresponde à intenção original."
+  },
+  "status": "Corrected",
+  "question": "Quantas internações foram de pacientes com 80 anos ou mais?",
+  "sql": "SELECT COUNT(*) AS internacoes_80_mais FROM internacao WHERE \"IDADE\" >= 80",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "internacoes_80_mais"
+    ],
+    "rows": [
+      [
+        12573952
+      ]
+    ],
+    "truncated": false,
+    "seconds": 2.1483630419825204
+  },
+  "difficulty": "easy",
+  "category": "filtro"
+}

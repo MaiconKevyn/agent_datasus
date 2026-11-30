@@ -1,0 +1,47 @@
+{
+  "id": "NI14",
+  "system": "text-to-sql-chatbot",
+  "category": "Território",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "altas"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        60314
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 60314,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 60.314 altas, valor sustentado pela execução. O SQL filtra hospitais de Curitiba e, como o município do hospital é 410690, comparar a residência com h.MUNIC_MOV equivale a comparar com 410690.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O número de 60.314 corresponde ao resultado da consulta. O filtro usa o ano de alta (DT_SAIDA), hospitais localizados em Curitiba pelo código municipal 410690 e exclui pacientes cujo município de residência é igual ao município do hospital. A distinção entre local do hospital e residência também é sustentada pela consulta e pelo catálogo."
+  }
+}

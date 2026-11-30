@@ -1,0 +1,117 @@
+{
+  "id": "GT116",
+  "original": {
+    "id": "GT116",
+    "difficulty": "hard",
+    "question": "Quais são os 10 diagnósticos com maior crescimento absoluto de internações entre os períodos 2008-2012 e 2019-2023, considerando diagnósticos com mais de 1000 internações no primeiro período?",
+    "query": "WITH p1 AS (SELECT \"DIAG_PRINC\", COUNT(*) AS n1 FROM internacoes WHERE EXTRACT(YEAR FROM \"DT_INTER\") BETWEEN 2008 AND 2012 AND \"DIAG_PRINC\" IS NOT NULL GROUP BY \"DIAG_PRINC\"), p2 AS (SELECT \"DIAG_PRINC\", COUNT(*) AS n2 FROM internacoes WHERE EXTRACT(YEAR FROM \"DT_INTER\") BETWEEN 2019 AND 2023 AND \"DIAG_PRINC\" IS NOT NULL GROUP BY \"DIAG_PRINC\") SELECT c.\"DESCRICAO\", p1.n1 AS periodo_2008_2012, p2.n2 AS periodo_2019_2023, (p2.n2 - p1.n1) AS crescimento_absoluto FROM p1 JOIN p2 ON p1.\"DIAG_PRINC\" = p2.\"DIAG_PRINC\" JOIN cid c ON p1.\"DIAG_PRINC\" = c.\"CID\" WHERE p1.n1 > 1000 ORDER BY crescimento_absoluto DESC LIMIT 10;",
+    "tables": [
+      "internacoes",
+      "cid"
+    ],
+    "notes": "HARD: two CTEs aggregating two distinct 5-year periods, joined on DIAG_PRINC, then joined with cid for descriptions. Threshold p1.n1 > 1000 filters rare diagnoses. Top: Parto por cesariana eletiva +41,812; Infecção bacteriana NE +38,204; Infecção trato urinário +34,449.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: WITH p1 AS (SELECT \"DIAG_PRINC\", COUNT(*) AS n1 FROM internacoes WHERE EXTRACT(YEAR FROM \"DT_INTER\") BETWEEN...\n                                                             ^",
+    "seconds": 0.0008762500365264714,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais são os 10 diagnósticos com maior crescimento absoluto de internações entre os períodos 2008-2012 e 2019-2023, considerando diagnósticos com mais de 1000 internações no primeiro período?",
+    "sql": "WITH p1 AS (SELECT \"DIAG_PRINC\", COUNT(*) AS n1 FROM internacao WHERE year(DT_SAIDA) BETWEEN 2008 AND 2012 AND \"DIAG_PRINC\" IS NOT NULL GROUP BY \"DIAG_PRINC\"), p2 AS (SELECT \"DIAG_PRINC\", COUNT(*) AS n2 FROM internacao WHERE year(DT_SAIDA) BETWEEN 2019 AND 2023 AND \"DIAG_PRINC\" IS NOT NULL GROUP BY \"DIAG_PRINC\") SELECT c.\"DESCRICAO\", p1.n1 AS periodo_2008_2012, p2.n2 AS periodo_2019_2023, (p2.n2 - p1.n1) AS crescimento_absoluto FROM p1 JOIN p2 ON p1.\"DIAG_PRINC\" = p2.\"DIAG_PRINC\" LEFT JOIN cid c ON p1.\"DIAG_PRINC\" = c.\"CID\" WHERE p1.n1 > 1000 ORDER BY crescimento_absoluto DESC LIMIT 10",
+    "category": "agregacao_complexa",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais são os 10 diagnósticos principais com maior crescimento absoluto no número de internações iniciadas nos períodos de 2008–2012 e 2019–2023, considerando apenas diagnósticos com mais de 1.000 internações no primeiro período?",
+    "sql": "WITH p1 AS (SELECT DIAG_PRINC, COUNT(*) AS n1 FROM internacao WHERE year(DT_INTER) BETWEEN 2008 AND 2012 GROUP BY DIAG_PRINC), p2 AS (SELECT DIAG_PRINC, COUNT(*) AS n2 FROM internacao WHERE year(DT_INTER) BETWEEN 2019 AND 2023 GROUP BY DIAG_PRINC), diagnosticos AS (SELECT CID, DESCRICAO FROM cid UNION ALL SELECT CID, DESCRICAO FROM cid_manuais) SELECT d.DESCRICAO, p1.n1 AS periodo_2008_2012, COALESCE(p2.n2, 0) AS periodo_2019_2023, (COALESCE(p2.n2, 0) - p1.n1) AS crescimento_absoluto FROM p1 LEFT JOIN p2 ON p1.DIAG_PRINC = p2.DIAG_PRINC LEFT JOIN diagnosticos d ON p1.DIAG_PRINC = d.CID WHERE p1.n1 > 1000 ORDER BY crescimento_absoluto DESC LIMIT 10",
+    "reason": "A consulta candidata usa DT_SAIDA, mas a intenção original especifica DT_INTER; a pergunta foi explicitada como internações iniciadas nesses períodos. O LEFT JOIN entre períodos permite comparar também diagnósticos sem ocorrências no segundo período, e a união com cid_manuais evita descrições ausentes para códigos que não constam em cid. A contagem é por linha de internacao, isto é, por AIH.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Quais são os 10 diagnósticos principais com maior crescimento absoluto no número de internações iniciadas nos períodos de 2008–2012 e 2019–2023, considerando apenas diagnósticos com mais de 1.000 internações no primeiro período?",
+      "reason": "A redação preserva a intenção original e explicita que os períodos se referem ao início das internações. O SQL conta AIHs por diagnóstico principal e período, aplica o limite no primeiro período e ordena pelo crescimento absoluto. O LEFT JOIN com o segundo período trata como zero diagnósticos sem internações naquele intervalo; a junção com cid_manuais também contempla códigos ausentes de cid. A consulta não depende de uma convenção temporal indefinida."
+    }
+  },
+  "status": "Corrected",
+  "question": "Quais são os 10 diagnósticos principais com maior crescimento absoluto no número de internações iniciadas nos períodos de 2008–2012 e 2019–2023, considerando apenas diagnósticos com mais de 1.000 internações no primeiro período?",
+  "sql": "WITH p1 AS (SELECT DIAG_PRINC, COUNT(*) AS n1 FROM internacao WHERE year(DT_INTER) BETWEEN 2008 AND 2012 GROUP BY DIAG_PRINC), p2 AS (SELECT DIAG_PRINC, COUNT(*) AS n2 FROM internacao WHERE year(DT_INTER) BETWEEN 2019 AND 2023 GROUP BY DIAG_PRINC), diagnosticos AS (SELECT CID, DESCRICAO FROM cid UNION ALL SELECT CID, DESCRICAO FROM cid_manuais) SELECT d.DESCRICAO, p1.n1 AS periodo_2008_2012, COALESCE(p2.n2, 0) AS periodo_2019_2023, (COALESCE(p2.n2, 0) - p1.n1) AS crescimento_absoluto FROM p1 LEFT JOIN p2 ON p1.DIAG_PRINC = p2.DIAG_PRINC LEFT JOIN diagnosticos d ON p1.DIAG_PRINC = d.CID WHERE p1.n1 > 1000 ORDER BY crescimento_absoluto DESC LIMIT 10",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "DESCRICAO",
+      "periodo_2008_2012",
+      "periodo_2019_2023",
+      "crescimento_absoluto"
+    ],
+    "rows": [
+      [
+        "Parto p/cesariana eletiva",
+        173224,
+        560920,
+        387696
+      ],
+      [
+        "Infarto agudo do miocardio NE",
+        233888,
+        528527,
+        294639
+      ],
+      [
+        "Acid vasc cerebr NE como hemorrag isquemico",
+        570769,
+        862461,
+        291692
+      ],
+      [
+        "Septicemia NE",
+        216587,
+        503673,
+        287086
+      ],
+      [
+        "Infecc bacter NE",
+        120224,
+        400736,
+        280512
+      ],
+      [
+        "Infecc do trato urinario de localiz NE",
+        586235,
+        851831,
+        265596
+      ],
+      [
+        "Pneumonia bacter NE",
+        205867,
+        426065,
+        220198
+      ],
+      [
+        "Frat da extremidade distal do radio",
+        158652,
+        363046,
+        204394
+      ],
+      [
+        "Ictericia neonatal NE",
+        141364,
+        343636,
+        202272
+      ],
+      [
+        "Esterilizacao",
+        419360,
+        609826,
+        190466
+      ]
+    ],
+    "truncated": false,
+    "seconds": 13.021801750001032
+  },
+  "difficulty": "hard",
+  "category": "agregacao_complexa"
+}

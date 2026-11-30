@@ -1,0 +1,92 @@
+{
+  "id": "GT106",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "especialidade",
+      "valor_medio",
+      "_base",
+      "_validos_valor_medio"
+    ],
+    "row_count": 16,
+    "rows": [
+      [
+        "Cirúrgico",
+        2168.901969197068,
+        67953885,
+        67953885
+      ],
+      [
+        "Clínico",
+        1499.2464226838104,
+        76642691,
+        76642691
+      ],
+      [
+        "Crônicos",
+        7351.48021434822,
+        404202,
+        404202
+      ],
+      [
+        "Leito dia / AIDS",
+        152.97951812593615,
+        125842,
+        125842
+      ],
+      [
+        "Leito dia / cirúrgico",
+        556.1751073288325,
+        2022913,
+        2022913
+      ],
+      [
+        "Leito dia / fibrose cística",
+        1282.1157009345795,
+        107,
+        107
+      ],
+      [
+        "Leito dia / geriatria",
+        63.74398301085408,
+        8476,
+        8476
+      ],
+      [
+        "Leito dia / intercorrência pós-transplante",
+        1012.1775385535442,
+        110301,
+        110301
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa o custo médio por AIH para as 16 especialidades, com rótulos e valores correspondentes aos resultados obtidos. O SQL calcula a média de VAL_TOT por especialidade; embora não exiba os códigos ESPEC nem arredonde os valores, os grupos e as médias correspondem aos da referência, considerando o arredondamento apresentado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os rótulos seguem o mapeamento de internacao.ESPEC fornecido no catálogo, e todos os valores médios informados correspondem às médias de VAL_TOT retornadas pela execução, arredondadas para centavos. A unidade por AIH é compatível com a granularidade da tabela."
+  }
+}

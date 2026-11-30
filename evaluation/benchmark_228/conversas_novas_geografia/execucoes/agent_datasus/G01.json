@@ -1,0 +1,154 @@
+[
+  {
+    "state": "respondido",
+    "answer": "Internações (AIHs): 1.649.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "aihs"
+      ],
+      "rotulos": [
+        "Internações (AIHs)"
+      ],
+      "linhas": [
+        [
+          1649
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nWHERE (i.DT_INTER BETWEEN ? AND ?) AND lower(strip_accents(mr.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(mr.SG_UF)) = lower(strip_accents(?))\nLIMIT 30001",
+      "parametros": [
+        "2021-07-01",
+        "2021-07-31",
+        "Niterói",
+        "RJ"
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (entrada): 2008–2025.",
+      "Mês de entrada (AAAA-MM) = 2021-07",
+      "Município de residência = Niterói",
+      "UF de residência = RJ"
+    ],
+    "history_used": false,
+    "question": "Quantas internações começaram em julho de 2021 entre moradores de Niterói (RJ), mesmo que tenham procurado um hospital em outra cidade?",
+    "seconds": 2.39663179195486
+  },
+  {
+    "state": "respondido",
+    "answer": "Internações (AIHs): 341.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "aihs"
+      ],
+      "rotulos": [
+        "Internações (AIHs)"
+      ],
+      "linhas": [
+        [
+          341
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nWHERE (i.DT_INTER BETWEEN ? AND ?) AND lower(strip_accents(mr.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(mr.SG_UF)) = lower(strip_accents(?)) AND i.IDADE >= ? AND i.IDADE <= ?\nLIMIT 30001",
+      "parametros": [
+        "2021-07-01",
+        "2021-07-31",
+        "Niterói",
+        "RJ",
+        40,
+        59
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (entrada): 2008–2025.",
+      "Mês de entrada (AAAA-MM) = 2021-07",
+      "Município de residência = Niterói",
+      "UF de residência = RJ",
+      "Idade registrada em anos completos no SIHRD9 ≥ 40",
+      "Idade registrada em anos completos no SIHRD9 ≤ 59"
+    ],
+    "history_used": true,
+    "question": "Separe para mim só as de pessoas de 40 a 59 anos completos: quantas ficam?",
+    "seconds": 5.34521900000982
+  },
+  {
+    "state": "respondido",
+    "answer": "Permanência total (dias): 2.867.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "total_dias"
+      ],
+      "rotulos": [
+        "Permanência total (dias)"
+      ],
+      "linhas": [
+        [
+          2867
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT sum(i.DIAS_PERM) AS total_dias, count(*) AS _base, count(i.DIAS_PERM) AS _validos_total_dias\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nWHERE (i.DT_INTER BETWEEN ? AND ?) AND lower(strip_accents(mr.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(mr.SG_UF)) = lower(strip_accents(?)) AND i.IDADE >= ? AND i.IDADE <= ?\nLIMIT 30001",
+      "parametros": [
+        "2021-07-01",
+        "2021-07-31",
+        "Niterói",
+        "RJ",
+        40,
+        59
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (entrada): 2008–2025.",
+      "Mês de entrada (AAAA-MM) = 2021-07",
+      "Município de residência = Niterói",
+      "UF de residência = RJ",
+      "Idade registrada em anos completos no SIHRD9 ≥ 40",
+      "Idade registrada em anos completos no SIHRD9 ≤ 59"
+    ],
+    "history_used": true,
+    "question": "Nessa faixa, qual foi o total de dias de permanência somados?",
+    "seconds": 2.8123805000213906
+  },
+  {
+    "state": "respondido",
+    "answer": "Permanência total (dias): 11.859.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "total_dias"
+      ],
+      "rotulos": [
+        "Permanência total (dias)"
+      ],
+      "linhas": [
+        [
+          11859
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT sum(i.DIAS_PERM) AS total_dias, count(*) AS _base, count(i.DIAS_PERM) AS _validos_total_dias\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nWHERE (i.DT_INTER BETWEEN ? AND ?) AND lower(strip_accents(mr.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(mr.SG_UF)) = lower(strip_accents(?))\nLIMIT 30001",
+      "parametros": [
+        "2021-07-01",
+        "2021-07-31",
+        "Niterói",
+        "RJ"
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (entrada): 2008–2025.",
+      "Mês de entrada (AAAA-MM) = 2021-07",
+      "Município de residência = Niterói",
+      "UF de residência = RJ"
+    ],
+    "history_used": true,
+    "question": "Tire a restrição de idade e refaça a soma para o mesmo mês.",
+    "seconds": 2.2408688340801746
+  }
+]

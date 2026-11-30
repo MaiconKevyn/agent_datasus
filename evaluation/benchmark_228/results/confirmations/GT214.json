@@ -1,0 +1,3803 @@
+{
+  "id": "GT214",
+  "original": {
+    "id": "GT214",
+    "difficulty": "hard",
+    "question": "Quais hospitais com mais de 5000 internacoes tem custo medio e taxa de mortalidade acima da media geral?",
+    "query": "WITH por_hospital AS (SELECT i.\"CNES\", COALESCE(h.\"NO_HOSPITAL\", 'Sem nome cadastrado') AS hospital, COUNT(*) AS total_internacoes, AVG(i.\"VAL_TOT\") AS custo_medio, SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0) AS taxa_mortalidade FROM internacoes i JOIN hospital h ON i.\"CNES\" = h.\"CNES\" WHERE i.\"VAL_TOT\" IS NOT NULL GROUP BY i.\"CNES\", h.\"NO_HOSPITAL\" HAVING COUNT(*) > 5000), medias AS (SELECT AVG(\"VAL_TOT\") AS custo_medio_geral, SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0) AS taxa_mortalidade_geral FROM internacoes WHERE \"VAL_TOT\" IS NOT NULL) SELECT p.\"CNES\", p.hospital, p.total_internacoes, ROUND(p.custo_medio, 2) AS custo_medio, ROUND(p.taxa_mortalidade, 2) AS taxa_mortalidade FROM por_hospital p, medias m WHERE p.custo_medio > m.custo_medio_geral AND p.taxa_mortalidade > m.taxa_mortalidade_geral ORDER BY p.taxa_mortalidade DESC LIMIT 10;",
+    "tables": [
+      "internacoes",
+      "hospital"
+    ],
+    "notes": "Tema: hospital. Metrica: above_average_multi_metric. Denominador/escopo: hospitais com >5000 internacoes. Compara cada hospital com medias gerais de custo e mortalidade.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... 0 END) * 100.0 / NULLIF(COUNT(*), 0) AS taxa_mortalidade FROM internacoes i JOIN hospital h ON i.\"CNES\" = h.\"CNES\" WHERE...\n                                                                          ^",
+    "seconds": 0.0008095839875750244,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantos hospitais com mais de 5000 internações têm custo médio e taxa de mortalidade acima da média geral?",
+    "sql": "WITH g AS (SELECT AVG(VAL_TOT) AS c, AVG(MORTE::INT) AS t FROM internacao),\nh AS (SELECT CNES, AVG(VAL_TOT) AS c, AVG(MORTE::INT) AS t FROM internacao GROUP BY CNES HAVING COUNT(*) > 5000)\nSELECT COUNT(*) AS hospitais FROM h, g WHERE h.c > g.c AND h.t > g.t",
+    "category": "hospital",
+    "prior_reason": "hospital tem dados; lista longa reescrita como contagem."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais hospitais com mais de 5.000 internações na base SIHRD9, de 2008 a 2025, têm custo médio da AIH e taxa de mortalidade acima das respectivas médias gerais?",
+    "sql": "WITH por_hospital AS (\n  SELECT\n    i.CNES,\n    COALESCE(h.NO_HOSPITAL, 'Sem nome cadastrado') AS hospital,\n    COUNT(*) AS total_internacoes,\n    AVG(i.VAL_TOT) AS custo_medio,\n    AVG(CASE WHEN i.MORTE THEN 1.0 ELSE 0.0 END) * 100.0 AS taxa_mortalidade\n  FROM internacao i\n  JOIN hospital h ON i.CNES = h.CNES\n  GROUP BY i.CNES, h.NO_HOSPITAL\n  HAVING COUNT(*) > 5000\n), medias_gerais AS (\n  SELECT\n    AVG(VAL_TOT) AS custo_medio_geral,\n    AVG(CASE WHEN MORTE THEN 1.0 ELSE 0.0 END) * 100.0 AS taxa_mortalidade_geral\n  FROM internacao\n)\nSELECT\n  p.CNES,\n  p.hospital,\n  p.total_internacoes,\n  ROUND(p.custo_medio, 2) AS custo_medio,\n  ROUND(p.taxa_mortalidade, 2) AS taxa_mortalidade\nFROM por_hospital p\nCROSS JOIN medias_gerais m\nWHERE p.custo_medio > m.custo_medio_geral\n  AND p.taxa_mortalidade > m.taxa_mortalidade_geral\nORDER BY p.taxa_mortalidade DESC;",
+    "reason": "A candidata mudou a intenção de listar os hospitais para contar quantos são, então restaurei a listagem e removi o limite arbitrário de 10 resultados. A consulta usa a tabela correta e compara a mortalidade sobre todas as internações, sem restringir o denominador às linhas com VAL_TOT informado; a média de custo considera os valores não nulos. O corte de mais de 5.000 internações também conta todas as AIHs por hospital.",
+    "second_review": {
+      "status": "Corrected",
+      "question": "Quais hospitais com mais de 5.000 internações na base SIHRD9, entre 2008 e 2025 (período de 2025 incompleto), têm custo médio da AIH acima da média geral dos valores registrados e taxa de mortalidade acima da média geral, considerando todas as internações?",
+      "reason": "A consulta corresponde à intenção: conta todas as internações para o limite e para a mortalidade; AVG(VAL_TOT) desconsidera valores nulos no cálculo do custo. A redação explicita essa diferença de denominadores e que 2025 está incompleto. A junção com hospital não exclui internações, pois a cobertura de CNES é total. A candidata também não impõe o limite arbitrário de 10 resultados presente no SQL original."
+    }
+  },
+  "status": "Unverifiable",
+  "question": "Quais hospitais com mais de 5.000 internações na base SIHRD9, de 2008 a 2025, têm custo médio da AIH e taxa de mortalidade acima das respectivas médias gerais?",
+  "sql": "WITH por_hospital AS (\n  SELECT\n    i.CNES,\n    COALESCE(h.NO_HOSPITAL, 'Sem nome cadastrado') AS hospital,\n    COUNT(*) AS total_internacoes,\n    AVG(i.VAL_TOT) AS custo_medio,\n    AVG(CASE WHEN i.MORTE THEN 1.0 ELSE 0.0 END) * 100.0 AS taxa_mortalidade\n  FROM internacao i\n  JOIN hospital h ON i.CNES = h.CNES\n  GROUP BY i.CNES, h.NO_HOSPITAL\n  HAVING COUNT(*) > 5000\n), medias_gerais AS (\n  SELECT\n    AVG(VAL_TOT) AS custo_medio_geral,\n    AVG(CASE WHEN MORTE THEN 1.0 ELSE 0.0 END) * 100.0 AS taxa_mortalidade_geral\n  FROM internacao\n)\nSELECT\n  p.CNES,\n  p.hospital,\n  p.total_internacoes,\n  ROUND(p.custo_medio, 2) AS custo_medio,\n  ROUND(p.taxa_mortalidade, 2) AS taxa_mortalidade\nFROM por_hospital p\nCROSS JOIN medias_gerais m\nWHERE p.custo_medio > m.custo_medio_geral\n  AND p.taxa_mortalidade > m.taxa_mortalidade_geral\nORDER BY p.taxa_mortalidade DESC;",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "CNES",
+      "hospital",
+      "total_internacoes",
+      "custo_medio",
+      "taxa_mortalidade"
+    ],
+    "rows": [
+      [
+        "5707234",
+        "HOSPITAL NOSSA SENHORA DO O PAULISTA",
+        10947,
+        10875.02,
+        47.84
+      ],
+      [
+        "0105805",
+        "HOSPITAL SAO JOSE",
+        5501,
+        23634.22,
+        45.65
+      ],
+      [
+        "6730914",
+        "HOSPITAL SAO MATEUS",
+        5411,
+        9613.79,
+        41.18
+      ],
+      [
+        "7551584",
+        "HOSPITAL DO VALE",
+        5990,
+        11412.92,
+        34.31
+      ],
+      [
+        "0103284",
+        "HOSPITAL DE CAMPANHA COVID 19 BELEM",
+        5170,
+        2483.99,
+        30.89
+      ],
+      [
+        "9074457",
+        "SES RJ HOSP REGIONAL MEDIO PARAIBA DRA ZILDA ARNS NEUMANN",
+        29101,
+        7098.32,
+        28.16
+      ],
+      [
+        "0147028",
+        "SOCIEDADE HOSPITALAR MARIA VITORIA",
+        8057,
+        11992.04,
+        28.16
+      ],
+      [
+        "0147907",
+        "HOSPITAL GERAL E DO CANCER DR STENIO HOLANDA FILHO",
+        6017,
+        6228.05,
+        27.72
+      ],
+      [
+        "0679550",
+        "SES RJ HOSPITAL ESTADUAL DR RICARDO CRUZ",
+        20668,
+        2145.79,
+        26.92
+      ],
+      [
+        "3791130",
+        "HOSPITAL GERAL DAS CANDEIAS",
+        7853,
+        9047.95,
+        25.89
+      ],
+      [
+        "0113115",
+        "HOSPITAL MUNICIPAL RETAGUARDA GONCALENSE",
+        8889,
+        2392.44,
+        25.36
+      ],
+      [
+        "6525296",
+        "SOCIEDADE HOSPITALAR MARIA VITORIA",
+        5580,
+        7424.9,
+        25.22
+      ],
+      [
+        "0086126",
+        "HOSPITAL DE ENFRENTAMENTO AO CORONAVIRUS DE GOIANIA",
+        7243,
+        15388.84,
+        22.95
+      ],
+      [
+        "0134252",
+        "HOSPITAL NOSSA SENHORA DAS GRACAS",
+        33361,
+        6115.15,
+        22.65
+      ],
+      [
+        "2458292",
+        "HOSPITAL PRESIDENTE VARGAS",
+        9285,
+        4342.25,
+        20.98
+      ],
+      [
+        "0019445",
+        "CEPONSC",
+        45752,
+        2056.87,
+        20.62
+      ],
+      [
+        "2309475",
+        "HOSPITAL DR GENESIO REGO",
+        6806,
+        5475.49,
+        20.42
+      ],
+      [
+        "0105759",
+        "HOSPITAL DE CAMPANHA COVID 19 HOSPITAL DE URGENCIA",
+        5305,
+        12633.97,
+        19.81
+      ],
+      [
+        "9161449",
+        "HOSPITAL DE CUIDADOS INTENSIVOS HCI",
+        15713,
+        4389.5,
+        19.54
+      ],
+      [
+        "2151855",
+        "HOSPITAL SANTA CATARINA ANEXO HMMDOLC",
+        16544,
+        9610.24,
+        17.97
+      ],
+      [
+        "2078465",
+        "REAL SOCIEDADE PORTUGUESA DE BENEFICENCIA",
+        13101,
+        3726.89,
+        17.93
+      ],
+      [
+        "3708926",
+        "HOSPITAL MUNICIPAL DE NATAL",
+        14730,
+        3514.22,
+        17.84
+      ],
+      [
+        "2515369",
+        "HOSPITAL SAMAR",
+        15218,
+        11826.64,
+        17.74
+      ],
+      [
+        "0136581",
+        "HOSPITAL METROPOLITANO DE ALAGOAS",
+        23519,
+        3842.54,
+        16.86
+      ],
+      [
+        "6633064",
+        "CHS NOSSA SENHORA DAS GRACAS",
+        10389,
+        5572.1,
+        16.83
+      ],
+      [
+        "2153025",
+        "ASCOMCER INSTITUTO DE PREVENCAO E TRATAMENTO DO CANCER",
+        27474,
+        2460.57,
+        16.65
+      ],
+      [
+        "2344858",
+        "MATERNIDADE BRITES DE ALBUQUERQUE",
+        15429,
+        4211.17,
+        16.21
+      ],
+      [
+        "0220027",
+        "HOSPITAL REGIONAL PUBLICO DE CASTANHAL",
+        18529,
+        3674.5,
+        15.63
+      ],
+      [
+        "2334321",
+        "HOSPITAL OPHIR LOYOLA",
+        101190,
+        3181.95,
+        15.56
+      ],
+      [
+        "2298724",
+        "SES RJ HOSPITAL ESTADUAL ANCHIETA",
+        8177,
+        4094.3,
+        15.15
+      ],
+      [
+        "2080125",
+        "INSTITUTO DO CANCER ARNALDO VIEIRA DE CARVALHO",
+        75285,
+        2281.91,
+        14.96
+      ],
+      [
+        "2278162",
+        "CLINICA SAO MIGUEL",
+        11938,
+        3190.81,
+        14.62
+      ],
+      [
+        "2646536",
+        "HOSPITAL DE ONCOLOGIA DO MARANHAO DR TARQUINIO LOPES FILHO",
+        59268,
+        2595.85,
+        14.51
+      ],
+      [
+        "5717256",
+        "SMS HOSPITAL MUNICIPAL RONALDO GAZOLLA AP 33",
+        197250,
+        3427.78,
+        14.35
+      ],
+      [
+        "2694778",
+        "HPSM DR HUMBERTO MARADEI PEREIRA",
+        59209,
+        1677.69,
+        14.35
+      ],
+      [
+        "2479214",
+        "HM HOSPITAL DE MESSEJANA DR CARLOS ALBERTO STUDART GOMES",
+        199372,
+        4573.85,
+        14.25
+      ],
+      [
+        "2022648",
+        "HOSPITAL IRMAOS PENTEADO E SANTA CASA DE CAMPINAS",
+        24849,
+        2134.62,
+        14.14
+      ],
+      [
+        "2270234",
+        "SES RJ HOSPITAL ESTADUAL GETULIO VARGAS",
+        186502,
+        1923.5,
+        13.93
+      ],
+      [
+        "9141839",
+        "HOSPITAL REGIONAL JOSE ALENCAR",
+        31794,
+        3445.87,
+        13.81
+      ],
+      [
+        "2337800",
+        "HOSPITAL JACOB FACURI",
+        13397,
+        11256.54,
+        13.77
+      ],
+      [
+        "2292386",
+        "HOSPITAL SAO JOSE",
+        37294,
+        3349.55,
+        13.5
+      ],
+      [
+        "0181927",
+        "HOSPITAL REGIONAL NELSON CORNETET",
+        10168,
+        3085.47,
+        13.26
+      ],
+      [
+        "7166494",
+        "SMS HOSPITAL MUNICIPAL EVANDRO FREIRE AP 31",
+        39528,
+        2058.65,
+        13.25
+      ],
+      [
+        "2799758",
+        "HOSPITAL GERAL CLERISTON ANDRADE",
+        182261,
+        2165.94,
+        12.79
+      ],
+      [
+        "2639009",
+        "CASA DE SAUDE PERPETUO SOCORRO",
+        25177,
+        2312.68,
+        12.78
+      ],
+      [
+        "2816210",
+        "HOSPITAL GOVERNADOR JOAO ALVES FILHO",
+        264709,
+        2479.48,
+        12.77
+      ],
+      [
+        "7160488",
+        "INSTITUTO DE NEFROLOGIA ALAYDE COSTA",
+        21360,
+        5021.49,
+        12.75
+      ],
+      [
+        "2332981",
+        "HOSPITAL UNIVERSITARIO JOAO DE BARROS BARRETO",
+        72445,
+        1606.69,
+        12.7
+      ],
+      [
+        "2012677",
+        "FUNDACAO CECON",
+        60655,
+        2194.17,
+        12.66
+      ],
+      [
+        "2296306",
+        "SMS HOSPITAL MUNICIPAL SALGADO FILHO AP 32",
+        160146,
+        1917.15,
+        12.63
+      ],
+      [
+        "6388671",
+        "HOSPITAL DO IDOSO ZILDA ARNS",
+        83944,
+        3716.11,
+        12.6
+      ],
+      [
+        "2308762",
+        "HOSPITAL MUNICIPAL DJALMA MARQUES SOCORRAO I",
+        140460,
+        1774.83,
+        12.57
+      ],
+      [
+        "2272784",
+        "HOSPITAL MUNICIPAL RAUL SERTA",
+        114731,
+        2161.82,
+        12.37
+      ],
+      [
+        "2503654",
+        "HOSPITAL RAFAEL FERNANDES",
+        7153,
+        3667.93,
+        12.3
+      ],
+      [
+        "2385171",
+        "HOSPITAL DE BASE LUIS EDUARDO MAGALHAES",
+        123262,
+        1962.31,
+        12.26
+      ],
+      [
+        "2339722",
+        "HOSPITAL DA CRIANCA",
+        14169,
+        10999.51,
+        12.05
+      ],
+      [
+        "2252295",
+        "SOCIEDADE PORTUGUESA DE BENEFICENCIA",
+        62903,
+        3695.19,
+        12.0
+      ],
+      [
+        "7544529",
+        "INST DE INFECT EMILIO RIBAS II BAIXADA SANTISTA",
+        8094,
+        3849.27,
+        11.98
+      ],
+      [
+        "6123740",
+        "INSTITUTO DO CANCER DO ESTADO DE SAO PAULO",
+        334405,
+        2290.27,
+        11.93
+      ],
+      [
+        "6201059",
+        "HOSPITAL CASSEMS UNIDADE DOURADOS",
+        10601,
+        2621.88,
+        11.9
+      ],
+      [
+        "2531348",
+        "HOSPITAL SAO RAFAEL",
+        29791,
+        3068.35,
+        11.85
+      ],
+      [
+        "0086673",
+        "HOSPITAL ESTADUAL LEONARDO DA VINCI",
+        37733,
+        5264.79,
+        11.81
+      ],
+      [
+        "2080354",
+        "HOSPITAL SANTO ANTONIO SANTOS",
+        31982,
+        2149.66,
+        11.78
+      ],
+      [
+        "2013649",
+        "HOSPITAL PRONTO SOCORRO 28 DE AGOSTO",
+        222053,
+        2174.36,
+        11.78
+      ],
+      [
+        "0102105",
+        "HOSPITAL MUNICIPAL BRASILANDIA",
+        31059,
+        5223.9,
+        11.73
+      ],
+      [
+        "2323338",
+        "INSTITUTO DE DOENCAS TROPICAIS NATAN PORTELLA",
+        34585,
+        3358.19,
+        11.7
+      ],
+      [
+        "2577623",
+        "HCL HOSPITAL DO CANCER DE LONDRINA",
+        122825,
+        2352.58,
+        11.64
+      ],
+      [
+        "2165058",
+        "HOSPITAL DOUTOR HELIO ANGOTTI",
+        51909,
+        1788.11,
+        11.54
+      ],
+      [
+        "0161438",
+        "HOSPITAL MUNICIPAL GUARAPIRANGA",
+        10637,
+        7504.34,
+        11.47
+      ],
+      [
+        "6779522",
+        "HOSPITAL REGIONAL DO CARIRI",
+        129692,
+        2290.85,
+        11.46
+      ],
+      [
+        "2019574",
+        "HOSPITAL E PRONTO SOCORRO DR JOAO LUCIO PEREIRA MACHADO",
+        144970,
+        1820.05,
+        11.41
+      ],
+      [
+        "5610044",
+        "HOSPITAL DA VIDA",
+        89294,
+        2086.04,
+        11.39
+      ],
+      [
+        "2442019",
+        "HOSPITAL SAGRADO CORACAO DE JESUS NEROPOLIS",
+        55641,
+        3766.89,
+        11.35
+      ],
+      [
+        "2402076",
+        "COMPLEXO HOSPITALAR DE VITORIA DA CONQUISTA CHVC",
+        165524,
+        2195.03,
+        11.33
+      ],
+      [
+        "2079410",
+        "COMPLEXO HOSPITALAR PADRE BENTO DE GUARULHOS",
+        90552,
+        1680.91,
+        11.3
+      ],
+      [
+        "9467718",
+        "HOSPITAL METROPOLITANO DOM JOSE MARIA PIRES",
+        27608,
+        9235.31,
+        11.23
+      ],
+      [
+        "2528843",
+        "HOSPITAL DISTRITAL DR FERNANDES TAVORA",
+        62591,
+        2642.96,
+        11.19
+      ],
+      [
+        "2089335",
+        "HOSP ESCOLA EMILIO CARLOS CATANDUVA",
+        102974,
+        1664.78,
+        11.18
+      ],
+      [
+        "2280183",
+        "SMS HOSPITAL MUNICIPAL SOUZA AGUIAR AP 10",
+        161233,
+        2571.05,
+        11.16
+      ],
+      [
+        "9575936",
+        "HOSPITAL REGIONAL DE SANTA MARIA",
+        12987,
+        5824.47,
+        11.13
+      ],
+      [
+        "0105317",
+        "HOSPITAL MUNICIPAL OCEANICO DR GILSON CANTARINO HMOGC",
+        16760,
+        1851.92,
+        11.09
+      ],
+      [
+        "0009776",
+        "HOSPITAL DO CANCER DR ALFREDO ABRAO",
+        47726,
+        1986.28,
+        11.05
+      ],
+      [
+        "2275619",
+        "HOSPITAL CLINICO DE CORREAS H C C",
+        29050,
+        4980.71,
+        10.99
+      ],
+      [
+        "2503689",
+        "HOSPITAL REGIONAL DR TARCISIO DE VASCONCELOS MAIA",
+        99520,
+        1650.47,
+        10.99
+      ],
+      [
+        "6697054",
+        "HOSPITAL UNIVERSITARIO IRMA DENISE",
+        19657,
+        5464.95,
+        10.92
+      ],
+      [
+        "2298031",
+        "SES RJ HOSPITAL ESTADUAL ALBERTO TORRES GERAL SAO GONCALO",
+        158709,
+        2355.42,
+        10.85
+      ],
+      [
+        "6848710",
+        "HOSPITAL REGIONAL NORTE",
+        152048,
+        2338.77,
+        10.7
+      ],
+      [
+        "2273454",
+        "MS INCA HOSPITAL DO CANCER I",
+        106147,
+        2404.59,
+        10.67
+      ],
+      [
+        "2196972",
+        "HOSPITAL SAO LUCAS",
+        50341,
+        3749.46,
+        10.64
+      ],
+      [
+        "2493853",
+        "HOSPITAL CEMETRON",
+        26992,
+        2417.31,
+        10.63
+      ],
+      [
+        "2287285",
+        "HOSPITAL DR BEDA",
+        18858,
+        2692.6,
+        10.61
+      ],
+      [
+        "2561417",
+        "HOSPITAL SAO JOSE DE DOENCAS INFECCIOSAS",
+        55958,
+        2147.34,
+        10.57
+      ],
+      [
+        "2613743",
+        "SAS",
+        32704,
+        4981.92,
+        10.53
+      ],
+      [
+        "4010868",
+        "HOSPITAL DO CORACAO DO CARIRI",
+        33082,
+        5745.54,
+        10.5
+      ],
+      [
+        "7498810",
+        "HOSPITAL MESTRE VITALINO",
+        129810,
+        2291.77,
+        10.49
+      ],
+      [
+        "2078775",
+        "SANTA CASA DE ARACATUBA HOSPITAL SAGRADO CORACAO DE JESUS",
+        210386,
+        3370.13,
+        10.48
+      ],
+      [
+        "0004065",
+        "HOSPITAL ESPECIALIZADO OCTAVIO MANGABEIRA",
+        35997,
+        1986.91,
+        10.42
+      ],
+      [
+        "9465464",
+        "HOSP MUN JOSANIAS CASTANHA BRAGA",
+        54486,
+        3206.04,
+        10.36
+      ],
+      [
+        "7563701",
+        "HOSPITAL REGIONAL PUBLICO DO LESTE DO PARA",
+        27393,
+        1709.12,
+        10.31
+      ],
+      [
+        "0005428",
+        "INSTITUTO COUTO MAIA",
+        35038,
+        3946.61,
+        10.27
+      ],
+      [
+        "2593262",
+        "HOSPITAL DE EMERGENCIA E TRAUMA SENADOR HUMBERTO LUCENA",
+        158068,
+        2526.26,
+        10.27
+      ],
+      [
+        "0000655",
+        "HOSPITAL DA RESTAURACAO",
+        588204,
+        2275.06,
+        10.2
+      ],
+      [
+        "2269821",
+        "MS INCA II HOSPITAL DO CANCER II",
+        45703,
+        1709.66,
+        10.17
+      ],
+      [
+        "2589265",
+        "HOSPITAL ESTADUAL DE ITUMBIARA SAO MARCOS",
+        32929,
+        3139.38,
+        10.16
+      ],
+      [
+        "3698548",
+        "HOSPITAL REGIONAL DE BARBACENA DR JOSE AMERICO",
+        44305,
+        2354.56,
+        10.16
+      ],
+      [
+        "2493888",
+        "HOSPITAL JOAO PAULO II PORTO VELHO",
+        111938,
+        2851.69,
+        10.14
+      ],
+      [
+        "7400926",
+        "FUNDACAO HOSPITAL REGIONAL DO CANCER",
+        8371,
+        2713.48,
+        10.13
+      ],
+      [
+        "2308800",
+        "HOSPITAL DA CIDADE DR JACKSON LAGO",
+        134917,
+        1834.76,
+        10.09
+      ],
+      [
+        "2497654",
+        "HGF HOSPITAL GERAL DE FORTALEZA",
+        363180,
+        2955.83,
+        10.06
+      ],
+      [
+        "2464594",
+        "HOSPITAL DE REF EST DE ALTA COMPLEXIDADE DR CARLOS MACIEIRA",
+        84098,
+        4939.78,
+        10.03
+      ],
+      [
+        "0012769",
+        "SES RJ INSTITUTO ESTADUAL DE DOENCAS DO TORAX ARY PARREIRAS",
+        6440,
+        4123.62,
+        10.02
+      ],
+      [
+        "0008052",
+        "HOSPITAL REGIONAL DR VIVALDO MARTINS SIMOES OSASCO",
+        91071,
+        1933.37,
+        10.02
+      ],
+      [
+        "4028155",
+        "HOSPITAL REGIONAL DE JUAZEIRO",
+        121494,
+        1636.1,
+        9.95
+      ],
+      [
+        "2506815",
+        "HOSPITAL DE CANCER",
+        175284,
+        2764.84,
+        9.93
+      ],
+      [
+        "2200473",
+        "HOSPITAL MUNICIPAL DE CONTAGEM",
+        147098,
+        2565.82,
+        9.91
+      ],
+      [
+        "2273756",
+        "HOSPITAL EUFRASIA TEIXEIRA LEITE",
+        9254,
+        3069.56,
+        9.9
+      ],
+      [
+        "0226491",
+        "HOSPITAL EDUARDO CAMPOS",
+        23381,
+        2527.38,
+        9.9
+      ],
+      [
+        "2135132",
+        "SANTA CASA DE CARIDADE",
+        72884,
+        3417.46,
+        9.85
+      ],
+      [
+        "2287579",
+        "HOSPITAL FERREIRA MACHADO",
+        79412,
+        2523.98,
+        9.85
+      ],
+      [
+        "2495015",
+        "HOSPITAL E PRONTO SOCORRO MUNICIPAL DE CUIABA",
+        165076,
+        2680.78,
+        9.77
+      ],
+      [
+        "7753470",
+        "HOSPITAL REGIONAL DA MATA",
+        16647,
+        1765.29,
+        9.74
+      ],
+      [
+        "2028840",
+        "INSTITUTO DE INFECTOLOGIA EMILIO RIBAS",
+        48301,
+        4256.89,
+        9.72
+      ],
+      [
+        "7082886",
+        "HOSPITAL DR JOSE MARIA MORAIS",
+        41092,
+        2310.28,
+        9.71
+      ],
+      [
+        "9543767",
+        "HOSPITAL MUNICIPAL DE RETAGUARDA ALLAN BRAME PINHO",
+        11090,
+        4985.94,
+        9.7
+      ],
+      [
+        "5828856",
+        "UNIDADE DE URGENCIA DE TERESINA PROF ZENON ROCHA HUT",
+        340518,
+        1682.35,
+        9.68
+      ],
+      [
+        "2098938",
+        "HOSPITAL IBIAPABA CEBAMS",
+        62893,
+        3901.17,
+        9.62
+      ],
+      [
+        "0607126",
+        "HOSPITAL METROPOLITANO",
+        26961,
+        4290.82,
+        9.61
+      ],
+      [
+        "7564546",
+        "HOSPITAL DELPHINA RINALDI AZIZ",
+        87987,
+        4076.57,
+        9.6
+      ],
+      [
+        "9388133",
+        "HOSPITAL REGIONAL COSTA DO CACAU",
+        71904,
+        1788.56,
+        9.59
+      ],
+      [
+        "2001578",
+        "HOSPITAL GERAL DE CLINICAS DE RIO BRANCO",
+        121633,
+        1608.88,
+        9.59
+      ],
+      [
+        "5597501",
+        "HOSPITAL REGIONAL PUBLICO DA TRANSAMAZONICA",
+        70310,
+        2600.62,
+        9.58
+      ],
+      [
+        "2181770",
+        "HOSPITAL EDUARDO DE MENEZES",
+        36776,
+        3664.37,
+        9.54
+      ],
+      [
+        "2080532",
+        "SANTA CASA HOSP DR ARISTOTELES OLIVEIRA MARTINS PRES PRUDENT",
+        81707,
+        2997.95,
+        9.53
+      ],
+      [
+        "2711362",
+        "CASA DE SAUDE E MATERNIDADE DE LIMOEIRO",
+        10067,
+        2108.43,
+        9.53
+      ],
+      [
+        "0004979",
+        "HOSPITAL EVANGELICO DA BAHIA HEB",
+        5835,
+        2818.12,
+        9.49
+      ],
+      [
+        "2371375",
+        "HOSPITAL PRESBITERIANO MACKENZIE DR E SRA GOLDSBY KING",
+        40527,
+        4803.06,
+        9.46
+      ],
+      [
+        "2439360",
+        "HNSG HOSPITAL DA PROVIDENCIA",
+        143335,
+        2085.7,
+        9.44
+      ],
+      [
+        "2081644",
+        "HOSPITAL FREI GALVAO",
+        41225,
+        2225.81,
+        9.43
+      ],
+      [
+        "0106526",
+        "HOSPITAL ESTADUAL 2 DE JULHO",
+        17061,
+        2940.67,
+        9.38
+      ],
+      [
+        "2006960",
+        "HOSPITAL VIDA",
+        21254,
+        1986.55,
+        9.37
+      ],
+      [
+        "2534444",
+        "HOSPITAL DE CANCER DE MATO GROSSO",
+        71602,
+        2468.35,
+        9.37
+      ],
+      [
+        "0004073",
+        "HOSPITAL GERAL ERNESTO SIMOES FILHO",
+        101916,
+        2817.93,
+        9.29
+      ],
+      [
+        "2713497",
+        "PRONTO SOCORRO SAO FRANCISCO LTDA",
+        19974,
+        3098.26,
+        9.28
+      ],
+      [
+        "2362856",
+        "HOSPITAL EMERGENCIA E TRAUMA DOM LUIZ GONZAGA FERNANDES",
+        149107,
+        1718.58,
+        9.23
+      ],
+      [
+        "6295320",
+        "AESC HOSPITAL SANTA ANA",
+        24656,
+        2227.0,
+        9.19
+      ],
+      [
+        "2577380",
+        "CEGEN",
+        12273,
+        3366.22,
+        9.17
+      ],
+      [
+        "9528792",
+        "HOSPITAL DE CHARQUEADAS",
+        8493,
+        2563.65,
+        9.16
+      ],
+      [
+        "2255936",
+        "HOSPITAL ANA NERY",
+        56797,
+        1972.9,
+        9.16
+      ],
+      [
+        "2442108",
+        "HOSPITAL EVANGELICO GOIANO SA",
+        56754,
+        4494.21,
+        9.12
+      ],
+      [
+        "2427419",
+        "HOSPITAL REGIONAL DO AGRESTE DR WALDEMIRO FERREIRA",
+        147988,
+        1783.58,
+        9.11
+      ],
+      [
+        "2098326",
+        "HOSPITAL E MATERNIDADE SAO JOSE",
+        46048,
+        2423.96,
+        9.08
+      ],
+      [
+        "0003786",
+        "HOSPITAL ARISTIDES MALTEZ",
+        244954,
+        3948.23,
+        9.07
+      ],
+      [
+        "2081695",
+        "CONJUNTO HOSPITALAR SOROCABA",
+        270822,
+        2388.07,
+        9.07
+      ],
+      [
+        "2184834",
+        "HOSPITAL BOM SAMARITANO",
+        45141,
+        2230.44,
+        9.03
+      ],
+      [
+        "2221756",
+        "HOSPITAL ANA NERY DE JUIZ DE FORA",
+        25013,
+        4561.26,
+        9.01
+      ],
+      [
+        "9065768",
+        "HOSPITAL MACRORREGIONAL DRA RUTH NOLETO",
+        28290,
+        2206.94,
+        8.96
+      ],
+      [
+        "0004987",
+        "HOSPITAL PROFESSOR CARVALHO LUZ",
+        17363,
+        1749.33,
+        8.95
+      ],
+      [
+        "3983730",
+        "PROCAPE",
+        135150,
+        5374.56,
+        8.92
+      ],
+      [
+        "2343525",
+        "HOSPITAL DE CARIDADE SAO PEDRO D ALCANTARA",
+        20907,
+        2173.26,
+        8.86
+      ],
+      [
+        "2399741",
+        "FUNDACAO NAPOLEAO LAUREANO",
+        87256,
+        3024.44,
+        8.85
+      ],
+      [
+        "2442620",
+        "HOSPITAL E MATERNIDADE SAO NICOLAU",
+        16785,
+        2575.95,
+        8.83
+      ],
+      [
+        "2200457",
+        "ASSOCIACAO MARIO PENNA",
+        160757,
+        2413.83,
+        8.83
+      ],
+      [
+        "0011738",
+        "HOSPITAL SANTA RITA DE CASSIA",
+        126289,
+        2020.06,
+        8.81
+      ],
+      [
+        "6920977",
+        "HOSPITAL REGIONAL DE JANAUBA",
+        60095,
+        1864.64,
+        8.8
+      ],
+      [
+        "2195453",
+        "HOSPITAL DO CANCER DE MURIAE",
+        126438,
+        2571.78,
+        8.79
+      ],
+      [
+        "2025507",
+        "HOSPITAL DAS CLINICAS HCFAMEMA",
+        175612,
+        2938.97,
+        8.77
+      ],
+      [
+        "2772280",
+        "HOSPITAL CALIXTO MIDLEJ FILHO",
+        46079,
+        3820.26,
+        8.77
+      ],
+      [
+        "0015644",
+        "HOSPITAL ERASTO GAERTNER",
+        192689,
+        2144.83,
+        8.74
+      ],
+      [
+        "2580055",
+        "ISCAL",
+        133380,
+        5294.41,
+        8.73
+      ],
+      [
+        "2081164",
+        "HOSPITAL SANTA LYDIA RIBEIRAO PRETO",
+        41430,
+        3213.71,
+        8.73
+      ],
+      [
+        "0009601",
+        "HOSPITAL PIO XII",
+        59766,
+        4504.85,
+        8.72
+      ],
+      [
+        "9895124",
+        "ERNESTO CHE GUEVARA SMSM",
+        24676,
+        3401.23,
+        8.68
+      ],
+      [
+        "6908268",
+        "HOSPITAL PELOPIDAS SILVEIRA",
+        109319,
+        2576.03,
+        8.67
+      ],
+      [
+        "4013484",
+        "HOSPITAL GISELDA TRIGUEIRO",
+        41846,
+        2711.06,
+        8.65
+      ],
+      [
+        "2750988",
+        "SANTA CASA DE DRACENA",
+        63450,
+        1766.04,
+        8.64
+      ],
+      [
+        "2696932",
+        "SES RJ HOSPITAL ESTADUAL ROBERTO CHABO",
+        33137,
+        2889.55,
+        8.63
+      ],
+      [
+        "2590182",
+        "INSTITUTO LUCENA SANCHEZ",
+        37534,
+        2335.71,
+        8.62
+      ],
+      [
+        "2080346",
+        "HOSP MUN DR CARMINO CARICCHIO",
+        192815,
+        1871.86,
+        8.6
+      ],
+      [
+        "2090236",
+        "FUNDACAO PIO XII BARRETOS",
+        294554,
+        2500.56,
+        8.57
+      ],
+      [
+        "0102075",
+        "HOSPITAL MUNICIPAL DA BELA VISTA SANTA DULCE DOS POBRES",
+        5340,
+        5174.03,
+        8.56
+      ],
+      [
+        "2653923",
+        "HOSPITAL MONSENHOR WALFREDO GURGEL",
+        234783,
+        2284.31,
+        8.53
+      ],
+      [
+        "0000582",
+        "HOSPITAL DE CANCER DE PERNAMBUCO",
+        217728,
+        2614.83,
+        8.51
+      ],
+      [
+        "3675580",
+        "HOSPITAL DA LMECC",
+        29724,
+        2742.98,
+        8.47
+      ],
+      [
+        "9680500",
+        "SANTA CASA DE GARCA HOSPITAL SAO LUCAS HSL",
+        12310,
+        1926.15,
+        8.43
+      ],
+      [
+        "6559379",
+        "HOSPITAL DOM HELDER CAMARA",
+        143186,
+        2480.22,
+        8.43
+      ],
+      [
+        "2410265",
+        "CENTRO DE ONCOLOGIA E HEMATOLOGIA DE MOSSORO EIRELI",
+        12853,
+        2287.4,
+        8.41
+      ],
+      [
+        "2219646",
+        "HOSPITAL DILSON GODINHO",
+        81656,
+        2853.39,
+        8.41
+      ],
+      [
+        "2206382",
+        "HOSPITAL ARNALDO GAVAZZA FILHO",
+        83328,
+        3393.6,
+        8.41
+      ],
+      [
+        "2786435",
+        "HCSVP HOSPITAL SAO VICENTE",
+        300478,
+        1982.43,
+        8.35
+      ],
+      [
+        "5599504",
+        "HOSPITAL REGIONAL DO SUDESTE DO PARA DR GERALDO VELOSO",
+        64177,
+        3562.51,
+        8.35
+      ],
+      [
+        "2273748",
+        "HUV HOSPITAL UNIVERSITARIO DE VASSOURAS",
+        80276,
+        3657.07,
+        8.34
+      ],
+      [
+        "0026964",
+        "HOSPITAL ALBERTO CAVALCANTI",
+        67075,
+        1857.75,
+        8.34
+      ],
+      [
+        "5585422",
+        "HOSPITAL REGIONAL DO BAIXO AMAZONAS DO PA DR WALDEMAR PENNA",
+        80271,
+        3793.07,
+        8.34
+      ],
+      [
+        "2793008",
+        "HOSPITAL TRAMANDAI",
+        90136,
+        2155.93,
+        8.32
+      ],
+      [
+        "3015408",
+        "UNIDADE DE EMERGENCIA DR DANIEL HOULY",
+        61451,
+        1929.48,
+        8.3
+      ],
+      [
+        "0009725",
+        "HOSPITAL REGIONAL DE MATO GROSSO DO SUL",
+        250034,
+        2597.0,
+        8.28
+      ],
+      [
+        "2180766",
+        "UNIDADE CASA DO CAMINHO",
+        31660,
+        2286.44,
+        8.28
+      ],
+      [
+        "7068336",
+        "HOSPITAL DE AMOR AMAZONIA",
+        33461,
+        2580.62,
+        8.25
+      ],
+      [
+        "9650105",
+        "SANTA CASA DE MISERICORDIA DE PATOS DE MINAS",
+        32061,
+        2968.76,
+        8.24
+      ],
+      [
+        "2287447",
+        "HOSPITAL ESCOLA ALVARO ALVIM",
+        67958,
+        2975.13,
+        8.24
+      ],
+      [
+        "2506661",
+        "HOSPITAL ESTADUAL DOENCAS TROPICAIS DR ANUAR AUAD HDT",
+        51212,
+        2365.85,
+        8.24
+      ],
+      [
+        "2697696",
+        "INSTITUTO MARANHENSE DE ONCOLOGIA ALDENORA BELO IMOAB",
+        128273,
+        3250.83,
+        8.16
+      ],
+      [
+        "2275627",
+        "CLINICA VISTA ALEGRE",
+        13562,
+        8916.28,
+        8.15
+      ],
+      [
+        "2083094",
+        "HOSPITAL REGIONAL DE ASSIS",
+        73953,
+        2333.6,
+        8.13
+      ],
+      [
+        "9563873",
+        "HOSPITAL SAO JOSE",
+        8083,
+        1753.94,
+        8.13
+      ],
+      [
+        "2399717",
+        "COMPLEXO DE DOENCAS INFECTO CONTAGIOSAS CLEMENTINO FRAGA",
+        27467,
+        2099.16,
+        8.13
+      ],
+      [
+        "3771962",
+        "HOSPITAL ESTADUAL DE ANAPOLIS DR HENRIQUE SANTILLO HEANA",
+        106291,
+        1929.31,
+        8.12
+      ],
+      [
+        "7866801",
+        "HOSPITAL METROPOLITANO DOUTOR CELIO DE CASTRO HMDCC",
+        150158,
+        2698.65,
+        8.11
+      ],
+      [
+        "6595197",
+        "HOSPITAL DO SUBURBIO",
+        225164,
+        3094.77,
+        8.06
+      ],
+      [
+        "9680977",
+        "HMAP HOSP MUN DE AP DE GOIANIA IRIS REZENDE MACHADO",
+        54282,
+        3507.74,
+        8.03
+      ],
+      [
+        "2232995",
+        "SANTA CASA DO RIO GRANDE",
+        159320,
+        2149.65,
+        8.02
+      ],
+      [
+        "0025186",
+        "H FOA ECOSSISTEMA EM SAUDE E EDUCACAO ESCOLA MEDICA",
+        19436,
+        2491.58,
+        8.01
+      ],
+      [
+        "2664879",
+        "HOSPITAL NEREU RAMOS",
+        36704,
+        2116.71,
+        8.0
+      ],
+      [
+        "2077590",
+        "IBCC",
+        66261,
+        2062.33,
+        7.99
+      ],
+      [
+        "2338262",
+        "HOSPITAL DE URGENCIAS DE GOIAS DR VALDEMIRO CRUZ HUGO",
+        238612,
+        2450.64,
+        7.98
+      ],
+      [
+        "2743469",
+        "HOSPITAL SANTA RITA",
+        117642,
+        4198.01,
+        7.94
+      ],
+      [
+        "2227932",
+        "HOSPITAL BOM JESUS",
+        55595,
+        1722.67,
+        7.92
+      ],
+      [
+        "2600536",
+        "HOSPITAL REGIONAL DE ARAGUAINA",
+        162606,
+        1855.31,
+        7.9
+      ],
+      [
+        "2261987",
+        "SANTA CASA DE CARIDADE DE BAGE",
+        119310,
+        1883.42,
+        7.86
+      ],
+      [
+        "2082527",
+        "SANTA CASA DE ARARAQUARA",
+        155998,
+        2528.04,
+        7.84
+      ],
+      [
+        "2193310",
+        "HOSPITAL MUNICIPAL ELIANE MARTINS",
+        109544,
+        1604.94,
+        7.83
+      ],
+      [
+        "2232014",
+        "HOSPITAL NOSSA SENHORA DAS GRACAS",
+        177175,
+        1852.02,
+        7.81
+      ],
+      [
+        "2338106",
+        "HOSPITAL SANTA GENOVEVA",
+        8590,
+        8066.53,
+        7.78
+      ],
+      [
+        "2442604",
+        "HOSPITAL NASR FAIAD",
+        11516,
+        6249.97,
+        7.77
+      ],
+      [
+        "2758164",
+        "HOSPITAL SAO JOSE",
+        253554,
+        2743.98,
+        7.73
+      ],
+      [
+        "2436450",
+        "HOSPITAL REGIONAL HANS DIETER SCHIMIDT",
+        187315,
+        3253.16,
+        7.69
+      ],
+      [
+        "2219638",
+        "HOSPITAL AROLDO TOURINHO",
+        112096,
+        3078.72,
+        7.68
+      ],
+      [
+        "7349270",
+        "HOSPITAL MUNICIPAL SAO BENEDITO DE CUIABA",
+        13250,
+        3008.01,
+        7.68
+      ],
+      [
+        "2114267",
+        "HOSPITAL EVANGELICO DE CARANGOLA",
+        21034,
+        2699.39,
+        7.68
+      ],
+      [
+        "2814218",
+        "HOSPITAL DO CANCER DE RIO VERDE",
+        15742,
+        1611.32,
+        7.67
+      ],
+      [
+        "2153106",
+        "INSTITUTO ONCOLOGICO DO BRASIL",
+        47596,
+        2282.34,
+        7.64
+      ],
+      [
+        "3075516",
+        "HOSPITAL SAO VICENTE",
+        56971,
+        4649.4,
+        7.64
+      ],
+      [
+        "9262407",
+        "HOSPITAL DOM TOMAS",
+        13848,
+        2970.25,
+        7.63
+      ],
+      [
+        "0179817",
+        "HOSPITAL REGIONAL PUBLICO DO TAPAJOS ITAITUBA",
+        23341,
+        2010.6,
+        7.61
+      ],
+      [
+        "2114763",
+        "HOSPITAL PADRE JULIO MARIA",
+        47949,
+        1617.14,
+        7.57
+      ],
+      [
+        "2248190",
+        "SANTA CASA DE URUGUAIANA",
+        121756,
+        1637.13,
+        7.55
+      ],
+      [
+        "0003859",
+        "HOSPITAL GERAL ROBERTO SANTOS",
+        347722,
+        3571.21,
+        7.52
+      ],
+      [
+        "2726998",
+        "ASSOCIACAO PIAUIENSE DE COMBATE AO CANCER ALCENOR ALMEIDA",
+        120348,
+        3046.75,
+        7.51
+      ],
+      [
+        "2586169",
+        "HOSPITAL DO CANCER DE MARINGA",
+        86505,
+        1987.93,
+        7.44
+      ],
+      [
+        "2339218",
+        "HOSPITAL SAO FRANCISCO",
+        9338,
+        7330.83,
+        7.4
+      ],
+      [
+        "4049020",
+        "SANTA CASA DE OURINHOS",
+        140540,
+        2160.29,
+        7.38
+      ],
+      [
+        "2077477",
+        "HOSP STA MARCELINA SAO PAULO",
+        496527,
+        3322.68,
+        7.38
+      ],
+      [
+        "2786117",
+        "HOSPITAL GERAL DE PALMAS DR FRANCISCO AYRES",
+        254727,
+        2085.09,
+        7.37
+      ],
+      [
+        "2486199",
+        "HOSPITAL DOUTOR DORIO SILVA",
+        122401,
+        2311.66,
+        7.36
+      ],
+      [
+        "7845138",
+        "UOPECCAN FILIAL UMUARAMA",
+        57681,
+        2442.04,
+        7.32
+      ],
+      [
+        "2228726",
+        "HOSPITAL CARIDADE TRES PASSOS",
+        53381,
+        1634.53,
+        7.32
+      ],
+      [
+        "2088193",
+        "IRMANDADE DA STA CASA DE MISERICORD DE MOGI MIRIM MOGI MIRIM",
+        75956,
+        1750.23,
+        7.3
+      ],
+      [
+        "2399776",
+        "HOSPITAL SAO VICENTE DE PAULO",
+        119289,
+        2221.9,
+        7.29
+      ],
+      [
+        "2092611",
+        "SANTA CASA DE BARRETOS",
+        165809,
+        2472.62,
+        7.28
+      ],
+      [
+        "6853781",
+        "METROPOLITANO HOSPITAL ESTADUAL LOUSITE FERREIRA DA SILVA",
+        47334,
+        4031.2,
+        7.27
+      ],
+      [
+        "2738252",
+        "HOSPITAL DO CORACAO",
+        51161,
+        4023.4,
+        7.27
+      ],
+      [
+        "6053858",
+        "COMPLEXO HOSPITALAR PREFEITO EDIVALDO ORSI",
+        161623,
+        2122.35,
+        7.27
+      ],
+      [
+        "2099438",
+        "HOSPITAL SAO JOAO BATISTA",
+        42551,
+        1868.05,
+        7.26
+      ],
+      [
+        "2263858",
+        "HOSPITAL DE CARIDADE SAO VICENTE DE PAULO",
+        91422,
+        1883.62,
+        7.2
+      ],
+      [
+        "2283328",
+        "HOSPITAL ARMANDO VIDAL",
+        44297,
+        1709.61,
+        7.19
+      ],
+      [
+        "2802783",
+        "HOSPITAL GETULIO VARGAS",
+        315555,
+        2166.23,
+        7.18
+      ],
+      [
+        "2761092",
+        "HOSPITAL BOM PASTOR",
+        93168,
+        2644.98,
+        7.17
+      ],
+      [
+        "0008923",
+        "CENTRO HOSPITALAR DE SANTO ANDRE DR NEWTON DA COSTA BRANDAO",
+        235486,
+        2521.45,
+        7.13
+      ],
+      [
+        "2162377",
+        "CASA DE SAUDE SANTA LUCIA LTDA",
+        8670,
+        2935.11,
+        7.13
+      ],
+      [
+        "0014109",
+        "HOSPITAL SANTA CASA DE MISERICORDIA",
+        139416,
+        1726.11,
+        7.12
+      ],
+      [
+        "2142376",
+        "HOSPITAL SAO LUIZ DE FORMIGA",
+        68050,
+        2440.37,
+        7.12
+      ],
+      [
+        "2695375",
+        "CLINICA DE TRANSICAO PAULO DE TARSO",
+        10348,
+        3162.07,
+        7.11
+      ],
+      [
+        "2425300",
+        "HOSPITAL DO CORACAO",
+        38254,
+        7578.27,
+        7.11
+      ],
+      [
+        "2025361",
+        "HOSPITAL DE CANCER DE SAO BERNARDO DO CAMPO PADRE ANCHIETA",
+        123885,
+        2029.34,
+        7.1
+      ],
+      [
+        "5498465",
+        "HOSPITAL REGIONAL PUBLICO DO ARAGUAIA",
+        81717,
+        2428.27,
+        7.1
+      ],
+      [
+        "2129566",
+        "HOSPITAL SANTA LUCIA HOSPITAL DO CORACAO",
+        63377,
+        5155.61,
+        7.08
+      ],
+      [
+        "2344254",
+        "HOSPITAL JESUS PEQUENINO",
+        36247,
+        3922.25,
+        7.08
+      ],
+      [
+        "9847227",
+        "HOSPITAL MUNICIPAL ALBERTO NOGUEIRA",
+        15447,
+        1623.38,
+        7.06
+      ],
+      [
+        "2436469",
+        "HOSPITAL MUNICIPAL SAO JOSE",
+        245379,
+        2888.15,
+        7.05
+      ],
+      [
+        "7257406",
+        "HOSPITAL ESTADUAL DR JAYME SANTOS NEVES",
+        158358,
+        3746.4,
+        7.04
+      ],
+      [
+        "3870197",
+        "ORTOFORT",
+        8524,
+        3198.47,
+        7.04
+      ],
+      [
+        "2232146",
+        "FUNDACAO DE SAUDE PUBLICA DE NOVO HAMBURGO FSNH",
+        195146,
+        2205.23,
+        7.03
+      ],
+      [
+        "2077574",
+        "CONJUNTO HOSPITALAR DO MANDAQUI SAO PAULO",
+        332068,
+        1817.33,
+        7.03
+      ],
+      [
+        "2058391",
+        "HOSPITAL ISRAELITA ALBERT EINSTEIN",
+        7545,
+        13221.81,
+        7.02
+      ],
+      [
+        "2127881",
+        "HOSPITAL E MATERN SAO LUCAS DE EXTREMA",
+        27900,
+        1928.71,
+        7.01
+      ],
+      [
+        "0265500",
+        "US 111 HOSPITAL EDUARDO CAMPOS DA PESSOA IDOSA DO RECIFE",
+        20423,
+        2142.68,
+        7.01
+      ],
+      [
+        "2446030",
+        "HOSPITAL E MATERNIDADE SILVIO AVIDOS",
+        62738,
+        1687.14,
+        7.01
+      ],
+      [
+        "2338203",
+        "HOSPITAL LUCIO REBELO",
+        5596,
+        7665.24,
+        7.01
+      ],
+      [
+        "2270269",
+        "SMS HOSPITAL MUNICIPAL MIGUEL COUTO AP 21",
+        182005,
+        2153.23,
+        6.95
+      ],
+      [
+        "3972925",
+        "HOSPITAL DO OESTE",
+        189831,
+        1903.98,
+        6.95
+      ],
+      [
+        "3285391",
+        "HOSPITAL UNIVERSITARIO DA UNIVERSIDADE FEDERAL DO PIAUI",
+        58925,
+        3161.37,
+        6.94
+      ],
+      [
+        "2222043",
+        "HOSPITAL MUNICIPAL",
+        271928,
+        2530.04,
+        6.91
+      ],
+      [
+        "2105780",
+        "HOSPITAL MANOEL GONCALVES",
+        79839,
+        1773.84,
+        6.91
+      ],
+      [
+        "2195437",
+        "HOSPITAL SANTA ISABEL",
+        126959,
+        1894.56,
+        6.89
+      ],
+      [
+        "2550792",
+        "HOSPITAL EVANGELICO DE LONDRINA",
+        139376,
+        2439.52,
+        6.88
+      ],
+      [
+        "2576341",
+        "HONPAR HOSPITAL NORTE PARANAENSE",
+        228487,
+        5679.9,
+        6.88
+      ],
+      [
+        "2781859",
+        "HOSPITAL UNIVERSITARIO REGIONAL DO NORTE DO PARANA",
+        271028,
+        3078.47,
+        6.87
+      ],
+      [
+        "2557509",
+        "PROMATRE DE JUAZEIRO",
+        46641,
+        2611.35,
+        6.85
+      ],
+      [
+        "2223562",
+        "HOSPITAL VIRVI RAMOS",
+        37458,
+        1863.15,
+        6.84
+      ],
+      [
+        "2280051",
+        "SANTA CASA DE MISERICORDIA DE BARRA MANSA",
+        166152,
+        2117.94,
+        6.82
+      ],
+      [
+        "2153114",
+        "IBG SAUDE",
+        39437,
+        6971.41,
+        6.81
+      ],
+      [
+        "2206595",
+        "HOSPITAL DE CLINICAS DA UFTM",
+        226740,
+        3142.33,
+        6.8
+      ],
+      [
+        "2306336",
+        "HOSPITAL SAO JOSE",
+        153273,
+        2489.64,
+        6.8
+      ],
+      [
+        "2686953",
+        "SANTA CASA DE MISERICORDIA DE PONTA GROSSA",
+        113272,
+        2547.83,
+        6.78
+      ],
+      [
+        "7061021",
+        "HOSPITAL REGIONAL DO SERTAO CENTRAL",
+        54770,
+        2220.96,
+        6.78
+      ],
+      [
+        "7319770",
+        "HOSPITAL ESTADUAL DE ONCOLOGIA ALTO SERTAO",
+        16001,
+        2272.88,
+        6.78
+      ],
+      [
+        "2704900",
+        "HOSPITAL UNIVERSITARIO SAO FRANCISCO NA PROV DE DEUS",
+        159061,
+        2544.02,
+        6.77
+      ],
+      [
+        "2705982",
+        "SANTA CASA DE FRANCA",
+        330298,
+        2472.34,
+        6.76
+      ],
+      [
+        "3126838",
+        "HOSPITAL REGIONAL DO VALE DO PARAIBA",
+        188584,
+        3048.76,
+        6.76
+      ],
+      [
+        "2391635",
+        "HOSPITAL E PRONTO SOCORRO MUNICIPAL DE VARZEA GRANDE",
+        153142,
+        1697.64,
+        6.75
+      ],
+      [
+        "0012505",
+        "HOSPITAL UNIVERSITARIO ANTONIO PEDRO",
+        111887,
+        2805.01,
+        6.75
+      ],
+      [
+        "0000426",
+        "HOSPITAL OTAVIO DE FREITAS",
+        325980,
+        2238.36,
+        6.74
+      ],
+      [
+        "7891067",
+        "HOSPITAL MACRORREGIONAL DE CAXIAS DR EVERALDO F ARAGAO",
+        43480,
+        1825.67,
+        6.74
+      ],
+      [
+        "2028204",
+        "SANTA CASA DE MONTE ALTO",
+        39579,
+        2001.87,
+        6.74
+      ],
+      [
+        "2278855",
+        "HOSPITAL SAO JOSE DO AVAI",
+        177015,
+        5089.78,
+        6.73
+      ],
+      [
+        "2696940",
+        "HOSPITAL SAO VICENTE DE PAULO",
+        72904,
+        2396.24,
+        6.7
+      ],
+      [
+        "0014125",
+        "CENTER CLINICAS",
+        70490,
+        2266.01,
+        6.68
+      ],
+      [
+        "2178559",
+        "HOSPITAL SANTO ANTONIO",
+        46606,
+        2156.77,
+        6.68
+      ],
+      [
+        "2081490",
+        "HOSPITAL MUNICIPAL DR MARIO GATTI CAMPINAS",
+        189750,
+        2143.27,
+        6.68
+      ],
+      [
+        "2362848",
+        "HOSPITAL GERAL ANTONIO TARGINO",
+        41418,
+        3571.02,
+        6.68
+      ],
+      [
+        "0010456",
+        "HOSPITAL DE BASE DO DISTRITO FEDERAL",
+        403719,
+        2653.13,
+        6.66
+      ],
+      [
+        "2338173",
+        "HOSPITAL SANTA ROSA",
+        15587,
+        2235.89,
+        6.66
+      ],
+      [
+        "3017060",
+        "HOSPITAL VIDA SAUDE FILIAL 01",
+        16434,
+        3331.33,
+        6.65
+      ],
+      [
+        "2077531",
+        "A C CAMARGO CANCER CENTER",
+        70872,
+        2823.09,
+        6.64
+      ],
+      [
+        "2129469",
+        "SANTA CASA DE POCOS DE CALDAS",
+        137373,
+        2502.61,
+        6.64
+      ],
+      [
+        "3021114",
+        "SANTA CASA DE MISERICORDIA DE SOBRAL",
+        349011,
+        2014.1,
+        6.62
+      ],
+      [
+        "0213845",
+        "HOSPITAL REGIONAL DE GUARAPUAVA",
+        17067,
+        2510.5,
+        6.6
+      ],
+      [
+        "2522691",
+        "HOSPITAL E MATERNIDADE MARIETA KONDER BORNHAUSEN",
+        299418,
+        3217.61,
+        6.59
+      ],
+      [
+        "2686791",
+        "HOSPITAL DO CORACAO BOM JESUS",
+        78648,
+        3061.77,
+        6.59
+      ],
+      [
+        "2127989",
+        "COMPLEXO HOSPITALAR SAMUEL LIBANIO",
+        255225,
+        3274.85,
+        6.57
+      ],
+      [
+        "0024074",
+        "HOSPITAL MUNICIPAL DA MULHER E MATERNIDADE CELIA CAMARA",
+        28100,
+        4290.25,
+        6.56
+      ],
+      [
+        "2112175",
+        "HOSPITAL VAZ MONTEIRO",
+        47689,
+        2333.24,
+        6.55
+      ],
+      [
+        "2080273",
+        "HOSPITAL ESTADUAL MARIO COVAS DE SANTO ANDRE",
+        236521,
+        2619.8,
+        6.55
+      ],
+      [
+        "2594366",
+        "INSTITUTO NOSSA SENHORA APARECIDA",
+        68821,
+        2148.39,
+        6.55
+      ],
+      [
+        "2118661",
+        "HOSPITAL BOM SAMARITANO",
+        110364,
+        3050.09,
+        6.54
+      ],
+      [
+        "2253054",
+        "SANTA CASA DE MISERICORDIA DE PELOTAS",
+        105408,
+        2303.26,
+        6.54
+      ],
+      [
+        "2083116",
+        "SANTA CASA DE MARILIA",
+        77902,
+        4350.3,
+        6.54
+      ],
+      [
+        "2741989",
+        "HOSPITAL DE CARIDADE SAO VICENTE DE PAULO",
+        135195,
+        2240.58,
+        6.52
+      ],
+      [
+        "2266474",
+        "HOSPITAL DE CARIDADE E BENEFICENCIA",
+        123369,
+        1761.22,
+        6.48
+      ],
+      [
+        "2447029",
+        "SANTA CASA DE MISERICORDIA DE GUACUI",
+        51539,
+        1924.41,
+        6.48
+      ],
+      [
+        "2080400",
+        "HOSPITAL IMACULADA CONCEICAO",
+        149040,
+        1651.24,
+        6.45
+      ],
+      [
+        "2248328",
+        "SANTA CASA DE ALEGRETE",
+        102163,
+        1620.56,
+        6.44
+      ],
+      [
+        "2785900",
+        "HOSPITAL GERAL DR WALDEMAR ALCANTARA",
+        155628,
+        2072.75,
+        6.42
+      ],
+      [
+        "0000981",
+        "HOSPITAL CORREIA PICANCO",
+        37046,
+        1903.71,
+        6.42
+      ],
+      [
+        "2081253",
+        "HOSPITAL SAO LUIZ DE ARARAS",
+        104802,
+        2338.21,
+        6.4
+      ],
+      [
+        "2090961",
+        "HOSPITAL CARLOS FERNANDO MALZONI MATAO",
+        99144,
+        2163.68,
+        6.38
+      ],
+      [
+        "2399555",
+        "HOSPITAL MUNICIPAL SANTA ISABEL",
+        60913,
+        2501.89,
+        6.37
+      ],
+      [
+        "2775999",
+        "IRMANDADE DA SANTA CASA DE MISERICORDIA DE PASSOS",
+        248737,
+        3028.56,
+        6.34
+      ],
+      [
+        "2760657",
+        "HOSPITAL SAO SEBASTIAO",
+        96968,
+        1679.78,
+        6.33
+      ],
+      [
+        "2088495",
+        "INSTITUTO DANTE PAZZANESE DE CARDIOLOGIA IDPC SAO PAULO",
+        173843,
+        7585.89,
+        6.31
+      ],
+      [
+        "0011819",
+        "HOSPITAL SAO LUCAS",
+        46632,
+        1615.56,
+        6.29
+      ],
+      [
+        "2748029",
+        "SANTA CASA DE SAO JOSE CAMPOS",
+        66711,
+        5116.9,
+        6.26
+      ],
+      [
+        "2485680",
+        "SANTA CASA DE MISERICORDIA DE CACHOEIRO DE ITAPEMIRIM",
+        174129,
+        1905.42,
+        6.22
+      ],
+      [
+        "2340704",
+        "HOSPITAL PRESBITERIANO DR GORDON",
+        36193,
+        1755.2,
+        6.2
+      ],
+      [
+        "2082594",
+        "COMPLEXO HOSPITALAR DE CLINICAS",
+        110678,
+        2019.36,
+        6.2
+      ],
+      [
+        "7967012",
+        "HOSPITAL JEAN BITAR",
+        24412,
+        1820.31,
+        6.19
+      ],
+      [
+        "2558246",
+        "HOSPITAL SANTA ISABEL",
+        182107,
+        5324.58,
+        6.18
+      ],
+      [
+        "2521296",
+        "HOSPITAL BETHESDA",
+        65551,
+        1989.08,
+        6.18
+      ],
+      [
+        "2740338",
+        "HOSPITAL DO CANCER DE CASCAVEL UOPECCAN",
+        107441,
+        2252.06,
+        6.18
+      ],
+      [
+        "2457768",
+        "HOSPITAL NINA RODRIGUES",
+        15664,
+        2097.1,
+        6.17
+      ],
+      [
+        "2790602",
+        "HOSPITAL ESTADUAL BAURU",
+        273354,
+        1843.55,
+        6.17
+      ],
+      [
+        "7826060",
+        "HOSPITAL MACRORREGIONAL DA BAIXADA DR JACKSON LAGO",
+        41458,
+        1628.01,
+        6.17
+      ],
+      [
+        "2408260",
+        "HOSPITAL GERAL DR JOAO MACHADO",
+        26996,
+        2824.74,
+        6.15
+      ],
+      [
+        "2173565",
+        "HOSPITAL NOSSA SENHORA DAS MERCES",
+        51507,
+        2593.56,
+        6.14
+      ],
+      [
+        "2379333",
+        "HOSPITAL SAO VICENTE DE PAULO",
+        83467,
+        3118.07,
+        6.12
+      ],
+      [
+        "0026859",
+        "HOSPITAL FELICIO ROCHO",
+        55693,
+        6039.08,
+        6.12
+      ],
+      [
+        "5356067",
+        "HOSPITAL MEMORIAL JABOATAO",
+        117800,
+        2608.11,
+        6.11
+      ],
+      [
+        "2077396",
+        "HOSPITAL DE BASE DE SAO JOSE DO RIO PRETO",
+        689236,
+        3998.72,
+        6.1
+      ],
+      [
+        "2504332",
+        "HOSPITAL E MATERNIDADE TEREZA RAMOS",
+        157242,
+        1869.87,
+        6.08
+      ],
+      [
+        "4042107",
+        "HOSPITAL PRONTOCOR DE MURIAE",
+        32837,
+        4626.61,
+        6.08
+      ],
+      [
+        "6945368",
+        "HOSPITAL EVANGELICO LITORAL SUL",
+        36693,
+        1637.98,
+        6.07
+      ],
+      [
+        "2080931",
+        "SANTA CASA DE SAO CARLOS",
+        217574,
+        2017.64,
+        6.07
+      ],
+      [
+        "2460262",
+        "HOSPITAL REGIONAL LAURA VASCONCELOS",
+        31613,
+        1634.93,
+        6.07
+      ],
+      [
+        "2371707",
+        "HOSPITAL WILSON ROSADO",
+        53703,
+        5578.71,
+        6.05
+      ],
+      [
+        "2564211",
+        "HOSPITAL MATERNIDADE SAO VICENTE DE PAULO HMSVP",
+        131164,
+        2482.47,
+        6.04
+      ],
+      [
+        "2754843",
+        "HOSPITAL SANTO AMARO",
+        197409,
+        1893.61,
+        6.03
+      ],
+      [
+        "7267975",
+        "SES RJ INSTITUTO ESTADUAL DO CEREBRO PAULO NIEMEYER",
+        9666,
+        9482.93,
+        6.03
+      ],
+      [
+        "2171988",
+        "HOSPITAL UNIVERSITARIO ALZIRA VELANO",
+        107510,
+        2139.3,
+        6.02
+      ],
+      [
+        "2287382",
+        "SANTA CASA DE MISERICORDIA DE CAMPOS",
+        99683,
+        3299.78,
+        6.02
+      ],
+      [
+        "2825589",
+        "METROPOLITANA DE SARANDI",
+        121281,
+        2669.87,
+        6.01
+      ],
+      [
+        "2491710",
+        "HOSPITAL NOSSA SENHORA DA CONCEICAO",
+        259849,
+        2563.59,
+        6.01
+      ],
+      [
+        "2280167",
+        "HOSPITAL UNIVERSITARIO CLEMENTINO FRAGA FILHO",
+        127970,
+        2573.28,
+        6.01
+      ],
+      [
+        "2007037",
+        "SANTA CASA DE MISERICORDIA DE MACEIO",
+        137168,
+        3990.95,
+        6.0
+      ],
+      [
+        "2679736",
+        "ASSOCIACAO BENEFICENTE SAO FRANCISCO DE ASSIS",
+        67525,
+        2019.27,
+        6.0
+      ],
+      [
+        "2208172",
+        "HOSPITAL SANTA ROSALIA",
+        143725,
+        2803.52,
+        5.99
+      ],
+      [
+        "2791722",
+        "SANTA CASA DE JAU",
+        202514,
+        1814.9,
+        5.99
+      ],
+      [
+        "2259907",
+        "HOSPITAL REGIONAL DAS MISSOES",
+        127209,
+        1826.27,
+        5.98
+      ],
+      [
+        "2146525",
+        "SANTA CASA DE PARAISO",
+        120634,
+        2516.36,
+        5.97
+      ],
+      [
+        "0015334",
+        "HOSPITAL SANTA CASA DE CURITIBA",
+        222114,
+        3913.32,
+        5.96
+      ],
+      [
+        "0019402",
+        "INSTITUTO DE ENSINO E PESQUISA DR IRINEU MAY BRODBECK",
+        33367,
+        5349.17,
+        5.95
+      ],
+      [
+        "2161354",
+        "SANTA CASA DA MISERICORDIA DE SAO JOAO DEL REI",
+        83768,
+        2515.89,
+        5.95
+      ],
+      [
+        "7530706",
+        "HOSPITAL DR NILTON DE BARROS",
+        33856,
+        1724.51,
+        5.95
+      ],
+      [
+        "0015423",
+        "CRUZ VERMELHA BRASILEIRA FILIAL DO ESTADO DO PARANA",
+        65050,
+        3062.38,
+        5.94
+      ],
+      [
+        "2082888",
+        "SANTA CASA DE RIO CLARO",
+        120897,
+        1970.24,
+        5.93
+      ],
+      [
+        "2529149",
+        "IJF INSTITUTO DR JOSE FROTA CENTRAL",
+        312074,
+        2430.07,
+        5.92
+      ],
+      [
+        "2590727",
+        "HOSPITAL BOM JESUS",
+        50096,
+        2772.45,
+        5.92
+      ],
+      [
+        "2208857",
+        "AISI HOSPITAL DE CLINICAS DE ITAJUBA",
+        140711,
+        2288.21,
+        5.91
+      ],
+      [
+        "2688689",
+        "SANTA CASA DE SAO PAULO HOSPITAL CENTRAL SAO PAULO",
+        521528,
+        3140.97,
+        5.89
+      ],
+      [
+        "2081377",
+        "SANTA CASA DE VOTUPORANGA",
+        163755,
+        1830.35,
+        5.89
+      ],
+      [
+        "2084236",
+        "CENTRO ESP EM REABILITACAO DR ARNALDO PEZZUTI CAVALCANTI MOG",
+        10160,
+        20819.67,
+        5.88
+      ],
+      [
+        "0013838",
+        "HOSPITAL SAO LUCAS",
+        110277,
+        3046.99,
+        5.86
+      ],
+      [
+        "8013543",
+        "HOSPITAL MUNICIPAL DR EVARISTO VILELA MACHADO",
+        10884,
+        2686.59,
+        5.86
+      ],
+      [
+        "5654319",
+        "HOSPITAL NOVA ESPERANCA HNE",
+        27616,
+        5401.05,
+        5.85
+      ],
+      [
+        "2338734",
+        "HOSPITAL ESTADUAL DR ALBERTO RASSI HGG",
+        106907,
+        2221.91,
+        5.85
+      ],
+      [
+        "2333031",
+        "HOSPITAL DE CLINICAS GASPAR VIANA",
+        152387,
+        3971.56,
+        5.85
+      ],
+      [
+        "2504316",
+        "HOSPITAL NOSSA SENHORA DOS PRAZERES",
+        115808,
+        2681.51,
+        5.85
+      ],
+      [
+        "2092298",
+        "SANTA CASA DE ITU",
+        122510,
+        2120.71,
+        5.84
+      ],
+      [
+        "2292912",
+        "HOSPITAL ESCOLA LUIZ GIOSEFFI JANNUZZI",
+        97246,
+        1705.4,
+        5.82
+      ],
+      [
+        "2071568",
+        "HC DA FMUSP INSTITUTO DO CORACAO INCOR SAO PAULO",
+        226355,
+        9617.07,
+        5.81
+      ],
+      [
+        "2084414",
+        "SANTA CASA DE RIBEIRAO PRETO",
+        196497,
+        2150.33,
+        5.8
+      ],
+      [
+        "2280132",
+        "MS INC INSTITUTO NACIONAL DE CARDIOLOGIA",
+        48674,
+        7418.4,
+        5.8
+      ],
+      [
+        "2252287",
+        "HOSPITAL BRUNO BORN",
+        127193,
+        2846.36,
+        5.77
+      ],
+      [
+        "2772310",
+        "SANTA CASA DE PIRACICABA",
+        212521,
+        2736.13,
+        5.75
+      ],
+      [
+        "2764814",
+        "CASA DE CARIDADE DE SAO LOURENCO",
+        108714,
+        2198.56,
+        5.73
+      ],
+      [
+        "2237571",
+        "HOSPITAL NOSSA SENHORA DA CONCEICAO",
+        667163,
+        2121.74,
+        5.72
+      ],
+      [
+        "2547821",
+        "HOSPITAL EVANGELICO DE CACHOEIRO DE ITAPEMIRIM",
+        153151,
+        2981.52,
+        5.72
+      ],
+      [
+        "2411393",
+        "HOSPITAL REGIONAL SAO PAULO ASSEC",
+        128670,
+        3304.83,
+        5.7
+      ],
+      [
+        "2089327",
+        "HOSPITAL PADRE ALBINO CATANDUVA",
+        152510,
+        3048.67,
+        5.69
+      ],
+      [
+        "9443665",
+        "HOSPITAL MUNICIPAL DE SALVADOR HMS",
+        80286,
+        2040.38,
+        5.68
+      ],
+      [
+        "2761106",
+        "HOSPITAL CONEGO MONTE RASO",
+        43900,
+        2016.53,
+        5.66
+      ],
+      [
+        "2079720",
+        "HOSPITAL GUILHERME ALVARO SANTOS",
+        142119,
+        2021.24,
+        5.62
+      ],
+      [
+        "9672427",
+        "HOSPITAL REGIONAL VALE DO JAGUARIBE",
+        14419,
+        2336.15,
+        5.62
+      ],
+      [
+        "2081458",
+        "SANTA CASA DE LIMEIRA",
+        217995,
+        2699.96,
+        5.62
+      ],
+      [
+        "2083086",
+        "HOSPITAL AMARAL CARVALHO JAU",
+        218293,
+        3158.39,
+        5.61
+      ],
+      [
+        "2210924",
+        "HOSPITAL PHILADELFIA",
+        13436,
+        1881.11,
+        5.6
+      ],
+      [
+        "2339110",
+        "GASTRO SALUSTIANO HOSPITAL",
+        56800,
+        2052.4,
+        5.59
+      ],
+      [
+        "5061989",
+        "HOSPITAL MUNICIPAL PADRE GERMANO LAUCK",
+        161353,
+        1811.77,
+        5.58
+      ],
+      [
+        "2407205",
+        "SAMUR",
+        11996,
+        2526.47,
+        5.55
+      ],
+      [
+        "2339234",
+        "HOSPITAL RUY AZEREDO",
+        82912,
+        4271.01,
+        5.55
+      ],
+      [
+        "2223538",
+        "HOSPITAL GERAL",
+        227368,
+        2611.24,
+        5.54
+      ],
+      [
+        "2087057",
+        "HOSPITAL DOS FORNECEDORES DE CANA DE PIRACICABA",
+        174989,
+        2174.85,
+        5.54
+      ],
+      [
+        "2261057",
+        "HOSPITAL DE CLINICAS IJUI",
+        165197,
+        3073.02,
+        5.53
+      ],
+      [
+        "7066376",
+        "HOSPITAL DE AMOR JALES",
+        24206,
+        2322.6,
+        5.52
+      ],
+      [
+        "2171945",
+        "SANTA CASA DE ALFENAS",
+        117034,
+        2397.8,
+        5.51
+      ],
+      [
+        "2081512",
+        "SANTA CASA DE MISERICORDIA DE GUARATINGUETA",
+        87064,
+        1848.58,
+        5.51
+      ],
+      [
+        "2025752",
+        "SANTA CASA DE SANTOS",
+        208285,
+        3170.33,
+        5.49
+      ],
+      [
+        "7621442",
+        "HOSPITAL ESTADUAL DE URGENCIA E EMERGENCIA",
+        88053,
+        1875.43,
+        5.48
+      ],
+      [
+        "5860490",
+        "HOSPITAL BENEFICENTE UNIMAR",
+        59636,
+        2196.18,
+        5.48
+      ],
+      [
+        "6665322",
+        "HOSPITAL ESTADUAL DE SANTA HELENA DE GOIAS HERSO",
+        46346,
+        2150.75,
+        5.47
+      ],
+      [
+        "2252694",
+        "HOSPITAL ESCOLA DA UFPEL",
+        87303,
+        1863.85,
+        5.44
+      ],
+      [
+        "2246929",
+        "HOSPITAL DE CLINICAS",
+        193127,
+        2764.94,
+        5.43
+      ],
+      [
+        "2115654",
+        "CASA DE SAUDE SANTA IZABEL CSSI",
+        14286,
+        1991.47,
+        5.39
+      ],
+      [
+        "2254611",
+        "HOSPITAL VIDA SAUDE",
+        112834,
+        1966.86,
+        5.38
+      ],
+      [
+        "2149990",
+        "HOSPITAL SANTA CASA DE MONTES CLAROS",
+        318537,
+        2504.64,
+        5.37
+      ],
+      [
+        "7711980",
+        "HOSP MUN GILSON DE CASSIA MARQUES DE CARVALHO",
+        90174,
+        1754.89,
+        5.37
+      ],
+      [
+        "2253046",
+        "UCPEL HOSPITAL UNIVERSITARIO SAO FRANCISCO DE PAULA",
+        130704,
+        2139.78,
+        5.36
+      ],
+      [
+        "6599877",
+        "HOSPITAL REGIONAL DE CACOAL HRC",
+        65605,
+        1956.26,
+        5.33
+      ],
+      [
+        "2237660",
+        "HOSPITAL PARQUE BELEM",
+        28499,
+        2410.37,
+        5.3
+      ],
+      [
+        "2077485",
+        "HOSPITAL SAO PAULO HOSPITAL DE ENSINO DA UNIFESP",
+        420955,
+        3261.55,
+        5.29
+      ],
+      [
+        "3987884",
+        "HOSPITAL METROPOLITANO DE URGENCIA E EMERGENCIA",
+        159943,
+        1917.18,
+        5.27
+      ],
+      [
+        "0009717",
+        "SANTA CASA",
+        496635,
+        3413.17,
+        5.27
+      ],
+      [
+        "2945622",
+        "HOSPITAL REGIONAL DA COSTA LESTE MAGID THOME",
+        10801,
+        1687.19,
+        5.27
+      ],
+      [
+        "9077413",
+        "HOSPITAL MACRORREGIONAL TOMAS MARTINS",
+        42128,
+        1694.36,
+        5.26
+      ],
+      [
+        "9917322",
+        "HOSPITAL REGIONAL PUBLICO DR ABELARDO SANTOS",
+        76892,
+        2429.03,
+        5.24
+      ],
+      [
+        "7373465",
+        "HOSPITAL DE CLINICAS MUNICIPAL",
+        117160,
+        3171.24,
+        5.24
+      ],
+      [
+        "2361787",
+        "SANTA CASA DE MISERICORDIA DE ANAPOLIS",
+        169431,
+        1783.88,
+        5.23
+      ],
+      [
+        "2262568",
+        "HOSPITAL SAO LUCAS DA PUCRS",
+        244530,
+        3076.44,
+        5.23
+      ],
+      [
+        "4056752",
+        "HOESP",
+        158225,
+        2038.76,
+        5.22
+      ],
+      [
+        "2748223",
+        "HOSPITAL DAS CLINICAS DA FACULDADE DE MEDICINA DE BOTUCATU",
+        414317,
+        3044.94,
+        5.21
+      ],
+      [
+        "7743068",
+        "HOSPITAL ESTADUAL DE URGENCIAS GOV OTAVIO LAG SIQUEIRA HUGOL",
+        192371,
+        2241.83,
+        5.21
+      ],
+      [
+        "0026840",
+        "COMPLEXO HOSPITALAR SAO FRANCISCO",
+        236797,
+        2649.75,
+        5.2
+      ],
+      [
+        "2252260",
+        "HOSPITAL ESTRELA",
+        58848,
+        2227.4,
+        5.2
+      ],
+      [
+        "2494442",
+        "HOSPITAL EVANGELICO DE VILA VELHA",
+        159123,
+        3989.45,
+        5.18
+      ],
+      [
+        "2205440",
+        "HOSPITAL MARCIO CUNHA",
+        373055,
+        2269.06,
+        5.18
+      ],
+      [
+        "7065515",
+        "HOSPITAL SAO FRANCISCO NA PROVIDENCIA DE DEUS",
+        17583,
+        16459.57,
+        5.18
+      ],
+      [
+        "2409194",
+        "HOSPITAL DR LUIZ ANTONIO",
+        184635,
+        2480.98,
+        5.17
+      ],
+      [
+        "0000418",
+        "HOSPITAL AGAMENON MAGALHAES",
+        300201,
+        2298.12,
+        5.16
+      ],
+      [
+        "2755483",
+        "CLINICA DOM RODRIGO LTDA",
+        15117,
+        10815.29,
+        5.16
+      ],
+      [
+        "2223546",
+        "POMPEIA ECOSSISTEMA DE SAUDE",
+        165370,
+        2699.82,
+        5.14
+      ],
+      [
+        "2159252",
+        "HOSPITAL SAO JOAO DE DEUS",
+        224585,
+        2977.2,
+        5.13
+      ],
+      [
+        "2790556",
+        "HOSPITAL DE BASE DE BAURU",
+        169727,
+        2432.42,
+        5.09
+      ],
+      [
+        "2315343",
+        "HVU HOSPITAL VALE DO UNA",
+        54942,
+        1902.78,
+        5.06
+      ],
+      [
+        "2601680",
+        "HOSPITAL DOM PEDRO DE ALCANTARA",
+        121104,
+        2240.23,
+        5.06
+      ],
+      [
+        "0027014",
+        "SANTA CASA DE BELO HORIZONTE",
+        730711,
+        3739.57,
+        5.05
+      ],
+      [
+        "2656930",
+        "HOSPITAL RIO GRANDE",
+        20372,
+        6008.16,
+        5.04
+      ],
+      [
+        "2244306",
+        "HOSPITAL UNIVERSITARIO SANTA MARIA",
+        231849,
+        2117.06,
+        5.03
+      ],
+      [
+        "9923837",
+        "HOSPITAL DA MULHER DRA NISE DA SILVEIRA",
+        40234,
+        2854.11,
+        5.02
+      ],
+      [
+        "2301830",
+        "HOSPITAL MAICE",
+        93098,
+        1873.7,
+        5.01
+      ],
+      [
+        "2237253",
+        "IRMANDADE DA SANTA CASA DE MISERICORDIA DE PORTO ALEGRE",
+        400491,
+        4141.23,
+        5.0
+      ],
+      [
+        "0027022",
+        "HOSPITAL JULIA KUBITSCHEK",
+        178399,
+        2219.52,
+        5.0
+      ],
+      [
+        "0547484",
+        "HOSPITAL ESTADUAL DO CENTRO NORTE GOIANO",
+        64334,
+        1683.7,
+        4.99
+      ],
+      [
+        "2079798",
+        "HOSPITAL DAS CLINICAS DA UNICAMP DE CAMPINAS",
+        502900,
+        3301.43,
+        4.98
+      ],
+      [
+        "0017868",
+        "HOSPITAL FILANTROPICO POLICLINICA",
+        122357,
+        2619.25,
+        4.97
+      ],
+      [
+        "2163829",
+        "OURO PRETO SANTA CASA DE OURO PRETO",
+        71310,
+        1902.34,
+        4.95
+      ],
+      [
+        "7088302",
+        "HOSPITAL MACRORREGIONAL ALEXANDRE MAMEDE TROVAO DE COROATA",
+        57904,
+        2463.63,
+        4.94
+      ],
+      [
+        "2655519",
+        "SANTA CASA DE MISERICORDIA DE CUIABA",
+        65007,
+        2067.01,
+        4.93
+      ],
+      [
+        "2537788",
+        "HOSPITAL REGIONAL DO OESTE",
+        329253,
+        2157.26,
+        4.93
+      ],
+      [
+        "2338351",
+        "SANTA CASA DE MISERICORDIA DE GOIANIA",
+        182781,
+        2768.82,
+        4.92
+      ],
+      [
+        "0108375",
+        "HOSPITAL MUNICIPAL DO HOMEM HMH",
+        18106,
+        3907.34,
+        4.91
+      ],
+      [
+        "2287250",
+        "SOCIEDADE PORTUGUESA DE BENEFICENCIA DE CAMPOS",
+        91005,
+        2340.52,
+        4.9
+      ],
+      [
+        "2798298",
+        "SANTA CASA DE MISERICORDIA DE SAO JOSE DO RIO PRETO",
+        260294,
+        1997.01,
+        4.88
+      ],
+      [
+        "2882655",
+        "HOSPITAL DA ILHA",
+        19061,
+        2245.37,
+        4.88
+      ],
+      [
+        "2591049",
+        "HOSPITAL ITAMED",
+        142275,
+        2259.33,
+        4.87
+      ],
+      [
+        "0003808",
+        "HOSPITAL SAO RAFAEL",
+        35305,
+        3234.94,
+        4.87
+      ],
+      [
+        "2206064",
+        "HOSPITAL NOSSA SENHORA DA CONCEICAO",
+        93274,
+        1765.25,
+        4.87
+      ],
+      [
+        "2278286",
+        "HOSPITAL SANTA IZABEL",
+        38819,
+        2440.33,
+        4.86
+      ],
+      [
+        "2686759",
+        "HOSPITAL VICENTINO",
+        14827,
+        2007.2,
+        4.86
+      ],
+      [
+        "0092894",
+        "HOSPITAL REGIONAL DO LITORAL NORTE",
+        39468,
+        2573.09,
+        4.85
+      ],
+      [
+        "2077426",
+        "HOSPITAL GERAL HENRIQUE ALTIMEYER DE VILA ALPINA",
+        274577,
+        1707.12,
+        4.84
+      ],
+      [
+        "2145960",
+        "SANTA CASA DE MISERICORDIA DE ARAGUARI",
+        89995,
+        2156.86,
+        4.83
+      ],
+      [
+        "0002283",
+        "HOSPITAL DE CIRURGIA",
+        163186,
+        3445.72,
+        4.8
+      ],
+      [
+        "0026921",
+        "HOSPITAL JOAO XXIII",
+        320729,
+        3558.03,
+        4.74
+      ],
+      [
+        "2195429",
+        "HUBA CASA DE SAUDE PADRE DAMIAO",
+        7391,
+        4850.44,
+        4.74
+      ],
+      [
+        "2246988",
+        "HOSPITAL SAO VICENTE DE PAULO",
+        404303,
+        3324.16,
+        4.72
+      ],
+      [
+        "9491112",
+        "HOSPITAL REGIONAL DE SOROCABA",
+        69718,
+        1904.67,
+        4.72
+      ],
+      [
+        "2340194",
+        "HOSPITAL ESTADUAL DE LUZIANIA",
+        29881,
+        2142.91,
+        4.67
+      ],
+      [
+        "3005011",
+        "NOROSPAR",
+        94248,
+        1701.92,
+        4.67
+      ],
+      [
+        "0013633",
+        "HOSPITAL ANGELINA CARON",
+        526695,
+        4215.39,
+        4.67
+      ],
+      [
+        "2297795",
+        "HOSPITAL DAS CLINICAS DE TERESOPOLIS",
+        105603,
+        1801.8,
+        4.66
+      ],
+      [
+        "2568713",
+        "HOSPITAL REGIONAL ALTO VALE",
+        157516,
+        3425.92,
+        4.66
+      ],
+      [
+        "9209352",
+        "HOSPITAL MUNICIPAL DE CUIABA E P S DR LEONY PALMA CARVALHO",
+        57478,
+        1996.29,
+        4.65
+      ],
+      [
+        "6542638",
+        "HOSPITAL UNIVERSITARIO REGIONAL DOS CAMPOS GERAIS",
+        140760,
+        1998.19,
+        4.65
+      ],
+      [
+        "2146355",
+        "HOSPITAL DE CLINICAS DE UBERLANDIA",
+        386475,
+        3379.0,
+        4.64
+      ],
+      [
+        "0004294",
+        "HOSPITAL GERAL DO ESTADO",
+        239663,
+        2401.16,
+        4.63
+      ],
+      [
+        "2005417",
+        "CHAMA",
+        145695,
+        2681.06,
+        4.62
+      ],
+      [
+        "2209195",
+        "HOSPITAL SANTA CASA DE PATROCINIO",
+        106226,
+        1695.71,
+        4.61
+      ],
+      [
+        "2695634",
+        "BIOCOR INSTITUTO",
+        11712,
+        10747.18,
+        4.61
+      ],
+      [
+        "6601804",
+        "HOSPITAL E MATERNIDADE MUNICIPAL DR ODELMO LEAO CARNEIRO",
+        187629,
+        2175.72,
+        4.59
+      ],
+      [
+        "2018403",
+        "HOSPITAL DONA FRANCISCA MENDES",
+        57563,
+        6118.14,
+        4.58
+      ],
+      [
+        "2494450",
+        "HOSPITAL MERIDIONAL",
+        6215,
+        18569.03,
+        4.57
+      ],
+      [
+        "2340992",
+        "HOSPITAL ORDEM TERCEIRA",
+        106444,
+        2890.57,
+        4.57
+      ],
+      [
+        "2302101",
+        "HOSPITAL HELIO ANJOS ORTIZ",
+        98725,
+        1790.19,
+        4.55
+      ],
+      [
+        "2338424",
+        "HOSPITAL DAS CLINICAS",
+        174604,
+        2389.74,
+        4.54
+      ],
+      [
+        "2522411",
+        "HOSPITAL AZAMBUJA",
+        136906,
+        1726.44,
+        4.49
+      ],
+      [
+        "2586142",
+        "HOSPITAL MEMORIAL UNINGA",
+        40562,
+        1706.48,
+        4.49
+      ],
+      [
+        "2302969",
+        "ICSC",
+        71744,
+        7056.85,
+        4.48
+      ],
+      [
+        "2192896",
+        "HOSPITAL METROPOLITANO ODILON BEHRENS HOB",
+        401015,
+        2461.24,
+        4.48
+      ],
+      [
+        "2726734",
+        "HOSPITAL VERA CRUZ",
+        12449,
+        5500.67,
+        4.47
+      ],
+      [
+        "2138875",
+        "SANTA CASA MISERICORDIA BARBACENA",
+        96670,
+        2197.67,
+        4.45
+      ],
+      [
+        "2195585",
+        "CLINICAS INTEGRADAS HOSPITAL UNIVERSITARIO MARIO PALMERIO",
+        71466,
+        1899.93,
+        4.45
+      ],
+      [
+        "2241021",
+        "HOSPITAL TACCHINI",
+        135455,
+        1932.5,
+        4.45
+      ],
+      [
+        "9773657",
+        "HOSPITAL ESTADUAL DE SERRANA",
+        20082,
+        1670.06,
+        4.44
+      ],
+      [
+        "2237849",
+        "INSTITUTO DE CARDIOLOGIA",
+        109084,
+        7180.07,
+        4.43
+      ],
+      [
+        "2560771",
+        "HOSPITAL UNIVERSITARIO SANTA TEREZINHA",
+        142476,
+        2316.37,
+        4.43
+      ],
+      [
+        "4042085",
+        "CASA DE CARIDADE DE MURIAE HOSPITAL SAO PAULO",
+        161490,
+        1932.89,
+        4.42
+      ],
+      [
+        "2555646",
+        "HOSPITAL REGIONAL DE SAO JOSE DRHOMERO MIRANDA GOMES",
+        295724,
+        1713.73,
+        4.41
+      ],
+      [
+        "2764776",
+        "CASA DE CARIDADE DE CARANGOLA",
+        114635,
+        2796.08,
+        4.41
+      ],
+      [
+        "0009709",
+        "EBSERH HOSP UNIV MARIA APARECIDA PEDROSSIAN",
+        173483,
+        1834.74,
+        4.39
+      ],
+      [
+        "0013846",
+        "HOSPITAL DO ROCIO",
+        665496,
+        4160.63,
+        4.38
+      ],
+      [
+        "2802104",
+        "HOSPITAL SANTO ANTONIO",
+        338938,
+        1954.67,
+        4.38
+      ],
+      [
+        "2269783",
+        "UERJ HOSPITAL UNIV PEDRO ERNESTO",
+        215942,
+        3064.91,
+        4.36
+      ],
+      [
+        "3157245",
+        "HOSPITAL UNIV PROFESSOR POLYDORO ERNANI DE SAO THIAGO",
+        181234,
+        2036.7,
+        4.35
+      ],
+      [
+        "2111624",
+        "HOSPITAL REGIONAL JOAO PENIDO",
+        85397,
+        3059.18,
+        4.34
+      ],
+      [
+        "2737434",
+        "CEONC",
+        180155,
+        1807.55,
+        4.32
+      ],
+      [
+        "2398877",
+        "HOSPITAL SANTA PAULA LTDA",
+        8776,
+        3241.81,
+        4.32
+      ]
+    ],
+    "truncated": false,
+    "seconds": 5.802538082993124
+  },
+  "difficulty": "hard",
+  "category": "hospital"
+}

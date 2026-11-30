@@ -1,0 +1,54 @@
+{
+  "id": "NI28",
+  "system": "health-system-chatbot",
+  "category": "Procedimento",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_procedimento",
+      "quantidade_linhas"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        "0310010039",
+        17180
+      ],
+      [
+        "0411010034",
+        5705
+      ],
+      [
+        "0411020013",
+        3321
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa os três códigos e suas quantidades, na ordem solicitada e com desempate por código. Os valores (17.180, 5.705 e 3.321) coincidem com o resultado da execução. O SQL aplica o recorte de altas em 2015 em hospitais de Sergipe e conta as linhas associadas a cada procedimento.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os códigos e as quantidades correspondem às linhas retornadas pela execução, na ordem indicada. O SQL seleciona altas em 2015 e hospitais localizados em Sergipe; contar COUNT(*) em internacao_procedimento conta linhas, inclusive repetições, como a resposta esclarece. O desempate por código está configurado no SQL, embora não tenha sido necessário entre os três resultados exibidos."
+  }
+}

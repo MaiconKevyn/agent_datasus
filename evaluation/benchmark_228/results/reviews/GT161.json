@@ -1,0 +1,70 @@
+{
+  "id": "GT161",
+  "original": {
+    "id": "GT161",
+    "difficulty": "medium",
+    "question": "Quantos hospitais cadastrados existem no MA e no RS?",
+    "query": "SELECT m.\"SG_UF\" AS uf, COUNT(*) AS total_hospitais\nFROM hospital h\nJOIN municipios m ON h.\"MUNIC_MOV\" = m.\"CO_MUNICIPIO_6D\"\nWHERE m.\"SG_UF\" IN ('MA', 'RS')\nGROUP BY m.\"SG_UF\"\nORDER BY m.\"SG_UF\";",
+    "tables": [
+      "hospital",
+      "municipios"
+    ],
+    "notes": "Compara o volume de hospitais cadastrados por UF de movimentacao hospitalar para MA e RS.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": true,
+    "columns": [
+      "uf",
+      "total_hospitais"
+    ],
+    "rows": [
+      [
+        "MA",
+        353
+      ],
+      [
+        "RS",
+        371
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.04762299999129027
+  },
+  "candidate": {
+    "question": "Quantos hospitais cadastrados existem no MA e no RS?",
+    "sql": "SELECT m.SG_UF AS uf, COUNT(*) AS hospitais FROM hospital h JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE m.SG_UF IN ('MA', 'RS') GROUP BY 1 ORDER BY 1",
+    "category": "hospital",
+    "prior_reason": "hospital tem UF (via MUNIC_MOV)."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quantos hospitais cadastrados estão localizados no Maranhão (MA) e no Rio Grande do Sul (RS), segundo o município do estabelecimento?",
+    "reason": "A consulta conta corretamente os estabelecimentos por UF usando o município do hospital. A pergunta foi esclarecida para indicar que se trata da localização do estabelecimento."
+  },
+  "status": "Corrected",
+  "question": "Quantos hospitais cadastrados estão localizados no Maranhão (MA) e no Rio Grande do Sul (RS), segundo o município do estabelecimento?",
+  "sql": "SELECT m.SG_UF AS uf, COUNT(*) AS hospitais FROM hospital h JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE m.SG_UF IN ('MA', 'RS') GROUP BY 1 ORDER BY 1",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "uf",
+      "hospitais"
+    ],
+    "rows": [
+      [
+        "MA",
+        353
+      ],
+      [
+        "RS",
+        371
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.0014079169486649334
+  },
+  "difficulty": "medium",
+  "category": "hospital"
+}

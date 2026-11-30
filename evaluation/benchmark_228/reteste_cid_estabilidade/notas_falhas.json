@@ -1,0 +1,87 @@
+{
+  "GT019": [
+    "Geografia e referência",
+    "O texto deixa Brasília fora do top 5. A regra aplicada consolida 412.231 AIHs obstétricas com MUNIC_RES entre 530000 e 530099. A referência desta questão inclui mais 205.733 nos códigos entre 530100 e 539999 e chega a 617.964. GT051 usa o intervalo mais estreito.",
+    "Validar uma única correspondência por código administrativo com a fonte municipal e reconciliar os dois gabaritos."
+  ],
+  "GT063": [
+    "Limite de entrega",
+    "A referência tem 130 idades. O limite corta grupos após a agregação.",
+    "Entregar todas as idades em tabela paginada ou arquivo e conferir quantidade, rótulos e médias."
+  ],
+  "GT068": [
+    "Memória de execução",
+    "Contar AIHs distintas por procedimento na tabela com mais de 216 milhões de linhas excede a memória da consulta.",
+    "Validar deduplicação exata em partições por código e AIH antes de consolidar o top 10."
+  ],
+  "GT077": [
+    "Limite de entrega",
+    "A SQL com código, UF e nome distingue municípios; o limite de 50 linhas deixa a maior parte dos 5.588 grupos de fora.",
+    "Entregar resultado integral por páginas ou arquivo e conferir as chaves que o usuário efetivamente recebe."
+  ],
+  "GT081": [
+    "Memória de execução",
+    "O ranking exige contar AIHs distintas em grupos de procedimentos após relacioná-los às internações. O DuckDB registrou esgotamento da memória.",
+    "Deduplicar pares AIH–procedimento em partições exatas, aplicar os recortes demográficos e só então classificar."
+  ],
+  "GT113": [
+    "Comparação entre agregações",
+    "A referência compara a taxa municipal à taxa estadual ponderada por internações, calculada antes de excluir municípios pequenos. O plano só aceita um nível de agregação para a taxa.",
+    "Modelar a população do denominador estadual separadamente e aplicar o mínimo municipal apenas no resultado local."
+  ],
+  "GT115": [
+    "Empates e limite de entrega",
+    "ROW_NUMBER escolheu só um hospital por leito. No leito 87 há 169 hospitais empatados com receita máxima zero. O agente entregou 15 linhas das 183 na referência.",
+    "Usar RANK para vencedores sem critério de desempate e disponibilizar todas as linhas do empate."
+  ],
+  "GT116": [
+    "Comparação entre períodos",
+    "O pedido exige somar admissões por diagnóstico em dois intervalos e ordenar a diferença, com elegibilidade baseada no primeiro intervalo.",
+    "Implementar medidas condicionadas por período e testar limites, empates e diagnósticos ausentes."
+  ],
+  "GT121": [
+    "Interseção de rankings",
+    "É necessário construir dois rankings sobre o mesmo conjunto de municípios elegíveis, com os desempates solicitados, e intersectá-los.",
+    "Permitir dois critérios independentes de posição, preservando as chaves municipais e a população compartilhada."
+  ],
+  "GT126": [
+    "Quartis e janelas",
+    "Os quartis são calculados sobre hospitais após agregar seu volume. Há ainda uma segunda agregação por quartil.",
+    "Introduzir NTILE sobre uma tabela agregada e resumir os volumes dentro de cada quartil."
+  ],
+  "GT127": [
+    "Comparação entre períodos",
+    "A queda por diagnóstico precisa incluir ausência no segundo intervalo como zero e usar o volume do primeiro para elegibilidade.",
+    "Alinhar as chaves dos períodos, preencher somente a contagem ausente com zero e ordenar a queda."
+  ],
+  "GT129": [
+    "Limite de entrega",
+    "A lista completa contém 8.571 códigos distintos nas AIHs com óbito; o limite da aplicação só entrega uma fração.",
+    "Oferecer listagem paginada/exportável com contagem total e validação das chaves."
+  ],
+  "GT190": [
+    "Escolha de medida disponível",
+    "O planejador recusou calcular o ranking. A tabela contém VL_MORT_INFANTIL por município e ano, com chave única. A versão anterior usou o mesmo arquivo e respondeu corretamente à pergunta.",
+    "Descrever a taxa registrada na granularidade município-ano e selecionar o valor do registro antes da ordenação."
+  ],
+  "GT205": [
+    "Comparação entre agregações",
+    "A taxa de uso de UTI municipal deve ser comparada à referência estadual calculada com todas as AIHs de residentes. A saída esperada contém 114 municípios.",
+    "Calcular numerador/denominador por município e estado, aplicar o corte local e paginar a lista."
+  ],
+  "GT211": [
+    "Limite de entrega",
+    "Cada capítulo tem percentual calculado sobre o próprio ano. A resposta exibe 50 de 105 pares ano/capítulo, com o restante do período omitido.",
+    "Oferecer a matriz inteira e testar que os percentuais totalizam aproximadamente 100% por ano antes do arredondamento."
+  ],
+  "GT216": [
+    "Quartis e janelas",
+    "A média móvel opera sobre proporções anuais de alta, com janelas iniciais de um e dois anos. A consulta tipada não representa a segunda etapa.",
+    "Agregar por ano de saída e aplicar janela móvel ordenada, com validação explícita de anos ausentes."
+  ],
+  "GT227": [
+    "Memória de execução",
+    "O ranking exige contar AIHs distintas em grupos de procedimentos após relacioná-los às internações. O DuckDB registrou esgotamento da memória.",
+    "Deduplicar pares AIH–procedimento em partições exatas, aplicar os recortes demográficos e só então classificar."
+  ]
+}

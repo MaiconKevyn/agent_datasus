@@ -1,0 +1,151 @@
+{
+  "state": "answerable",
+  "answer": "Os 10 diagnósticos com maior crescimento absoluto nas internações foram:\n\n| Código | Diagnóstico principal | 2008–2012 | 2019–2023 | Crescimento |\n|---|---|---:|---:|---:|\n| O820 | Parto p/cesariana eletiva | 173.224 | 560.920 | **387.696** |\n| I219 | Infarto agudo do miocárdio NE | 233.888 | 528.527 | **294.639** |\n| I64 | Acid. vasc. cerebr. NE como hemorrágico/isquêmico | 570.769 | 862.461 | **291.692** |\n| A419 | Septicemia NE | 216.587 | 503.673 | **287.086** |\n| A499 | Infecção bacteriana NE | 120.224 | 400.736 | **280.512** |\n| N390 | Infecção do trato urinário de localização NE | 586.235 | 851.831 | **265.596** |\n| J159 | Pneumonia bacteriana NE | 205.867 | 426.065 | **220.198** |\n| S525 | Fratura da extremidade distal do rádio | 158.652 | 363.046 | **204.394** |\n| P599 | Icterícia neonatal NE | 141.364 | 343.636 | **202.272** |\n| Z302 | Esterilização | 419.360 | 609.826 | **190.466** |",
+  "sql": "WITH contagens AS ( SELECT i.DIAG_PRINC, COUNT(*) FILTER (WHERE i.DT_INTER >= DATE '2008-01-01' AND i.DT_INTER < DATE '2013-01-01') AS internacoes_2008_2012, COUNT(*) FILTER (WHERE i.DT_INTER >= DATE '2019-01-01' AND i.DT_INTER < DATE '2024-01-01') AS internacoes_2019_2023 FROM internacao AS i WHERE i.DT_INTER >= DATE '2008-01-01' AND i.DT_INTER < DATE '2024-01-01' GROUP BY i.DIAG_PRINC ), crescimentos AS ( SELECT c.DIAG_PRINC AS codigo_diagnostico, cid.DESCRICAO AS diagnostico_principal, c.internacoes_2008_2012, c.internacoes_2019_2023, c.internacoes_2019_2023 - c.internacoes_2008_2012 AS crescimento_absoluto FROM contagens AS c JOIN cid ON c.DIAG_PRINC = cid.CID WHERE c.internacoes_2008_2012 > 1000 ) SELECT codigo_diagnostico, diagnostico_principal, internacoes_2008_2012, internacoes_2019_2023, crescimento_absoluto FROM crescimentos ORDER BY crescimento_absoluto DESC LIMIT 10;",
+  "rows": [
+    {
+      "codigo_diagnostico": "O820",
+      "diagnostico_principal": "Parto p/cesariana eletiva",
+      "internacoes_2008_2012": 173224,
+      "internacoes_2019_2023": 560920,
+      "crescimento_absoluto": 387696
+    },
+    {
+      "codigo_diagnostico": "I219",
+      "diagnostico_principal": "Infarto agudo do miocardio NE",
+      "internacoes_2008_2012": 233888,
+      "internacoes_2019_2023": 528527,
+      "crescimento_absoluto": 294639
+    },
+    {
+      "codigo_diagnostico": "I64",
+      "diagnostico_principal": "Acid vasc cerebr NE como hemorrag isquemico",
+      "internacoes_2008_2012": 570769,
+      "internacoes_2019_2023": 862461,
+      "crescimento_absoluto": 291692
+    },
+    {
+      "codigo_diagnostico": "A419",
+      "diagnostico_principal": "Septicemia NE",
+      "internacoes_2008_2012": 216587,
+      "internacoes_2019_2023": 503673,
+      "crescimento_absoluto": 287086
+    },
+    {
+      "codigo_diagnostico": "A499",
+      "diagnostico_principal": "Infecc bacter NE",
+      "internacoes_2008_2012": 120224,
+      "internacoes_2019_2023": 400736,
+      "crescimento_absoluto": 280512
+    },
+    {
+      "codigo_diagnostico": "N390",
+      "diagnostico_principal": "Infecc do trato urinario de localiz NE",
+      "internacoes_2008_2012": 586235,
+      "internacoes_2019_2023": 851831,
+      "crescimento_absoluto": 265596
+    },
+    {
+      "codigo_diagnostico": "J159",
+      "diagnostico_principal": "Pneumonia bacter NE",
+      "internacoes_2008_2012": 205867,
+      "internacoes_2019_2023": 426065,
+      "crescimento_absoluto": 220198
+    },
+    {
+      "codigo_diagnostico": "S525",
+      "diagnostico_principal": "Frat da extremidade distal do radio",
+      "internacoes_2008_2012": 158652,
+      "internacoes_2019_2023": 363046,
+      "crescimento_absoluto": 204394
+    },
+    {
+      "codigo_diagnostico": "P599",
+      "diagnostico_principal": "Ictericia neonatal NE",
+      "internacoes_2008_2012": 141364,
+      "internacoes_2019_2023": 343636,
+      "crescimento_absoluto": 202272
+    },
+    {
+      "codigo_diagnostico": "Z302",
+      "diagnostico_principal": "Esterilizacao",
+      "internacoes_2008_2012": 419360,
+      "internacoes_2019_2023": 609826,
+      "crescimento_absoluto": 190466
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.5611629486083984,
+  "executed": true,
+  "kind": "answered",
+  "latency": 11.85920420801267,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8707,
+        "completion_tokens": 552,
+        "total_tokens": 9259,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 62,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 89,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 9395,
+        "completion_tokens": 644,
+        "total_tokens": 10039,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 750,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 182,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 1154,
+        "completion_tokens": 342,
+        "total_tokens": 1496,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1151,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 12.815735832962673,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT116",
+  "question": "Quais são os 10 diagnósticos principais com maior crescimento absoluto no número de internações iniciadas nos períodos de 2008–2012 e 2019–2023, considerando apenas diagnósticos com mais de 1.000 internações no primeiro período?"
+}

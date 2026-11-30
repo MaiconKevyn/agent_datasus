@@ -1,0 +1,46 @@
+{
+  "state": "answered",
+  "answer": "Soma dos dias de permanência em leitos de reabilitação, altas de 2015: 175.420 dias. Interpretei “registros encerrados em 2015” como internações com DT_SAIDA em 2015. Interpretei “leitos de reabilitação” como ESPEC = 8, conforme o domínio da especialidade do leito na AIH.",
+  "sql": "SELECT SUM(DIAS_PERM) AS dias_permanencia\nFROM internacao\nWHERE year(DT_SAIDA) = 2015\n  AND ESPEC = 8",
+  "rows": [
+    [
+      175420
+    ]
+  ],
+  "columns": [
+    "dias_permanencia"
+  ],
+  "sql_seconds": 0.14406812493689358,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.3597283749841154,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12987,
+        "completion_tokens": 369,
+        "total_tokens": 13356,
+        "prompt_tokens_details": {
+          "cached_tokens": 12574,
+          "cache_write_tokens": 410,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 55,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 3.9399835829390213,
+  "system": "text-to-sql-chatbot",
+  "id": "NB09",
+  "question": "Quantos dias de permanência somaram, juntos, os registros encerrados em 2015 em leitos de reabilitação?"
+}

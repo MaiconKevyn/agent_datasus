@@ -1,0 +1,101 @@
+{
+  "id": "GT190",
+  "system": "agent_datasus",
+  "category": "socioeconomico",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio",
+      "uf",
+      "maior_taxa_infantil",
+      "_base",
+      "_validos_maior_taxa_infantil"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "Rio da Conceição",
+        "TO",
+        96.77,
+        1,
+        1
+      ],
+      [
+        "Mirim Doce",
+        "SC",
+        95.24,
+        1,
+        1
+      ],
+      [
+        "Capão Alto",
+        "SC",
+        90.91,
+        1,
+        1
+      ],
+      [
+        "Coronel Pilar",
+        "RS",
+        90.91,
+        1,
+        1
+      ],
+      [
+        "Cruzália",
+        "SP",
+        90.91,
+        1,
+        1
+      ],
+      [
+        "Porto Vera Cruz",
+        "RS",
+        90.91,
+        1,
+        1
+      ],
+      [
+        "Maurilândia do Tocantins",
+        "TO",
+        83.33,
+        1,
+        1
+      ],
+      [
+        "Presidente Kubitschek",
+        "MG",
+        83.33,
+        1,
+        1
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta lista os 10 municípios e suas UFs e taxas, com valores iguais aos esperados. A ordem dos municípios empatados em 90,91 e 83,33 difere, mas todos os pares município-valor estão corretos. O SQL retorna as mesmas entidades e valores; a agregação não altera esses resultados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez municípios, UFs e taxas apresentados correspondem às linhas retornadas pela consulta. O contexto confirma que o ranking usa indicadores município-ano de 2021, e a prévia truncada não contradiz os demais resultados: ela mostra as oito primeiras linhas, enquanto a execução informa dez no total."
+  }
+}

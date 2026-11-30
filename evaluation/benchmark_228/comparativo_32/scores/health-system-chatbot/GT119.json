@@ -1,0 +1,106 @@
+{
+  "id": "GT119",
+  "system": "health-system-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_especialidade",
+      "especialidade_leito",
+      "sexo",
+      "custo_medio_uti"
+    ],
+    "row_count": 22,
+    "rows": [
+      [
+        1,
+        "Cirúrgico",
+        "Feminino",
+        2799.32
+      ],
+      [
+        1,
+        "Cirúrgico",
+        "Masculino",
+        3053.92
+      ],
+      [
+        3,
+        "Clínico",
+        "Feminino",
+        5016.91
+      ],
+      [
+        3,
+        "Clínico",
+        "Masculino",
+        5150.81
+      ],
+      [
+        10,
+        "Leito dia / AIDS",
+        "Feminino",
+        2523.24
+      ],
+      [
+        10,
+        "Leito dia / AIDS",
+        "Masculino",
+        1025.53
+      ],
+      [
+        9,
+        "Leito dia / cirúrgico",
+        "Feminino",
+        1725.15
+      ],
+      [
+        9,
+        "Leito dia / cirúrgico",
+        "Masculino",
+        1238.66
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta apresenta corretamente alguns destaques: os maiores valores em “Não documentado” (R$ 13.588,50 para mulheres e R$ 13.345,59 para homens), os maiores entre as especialidades identificadas para cada sexo e os menores valores. Porém, a pergunta solicita o custo médio por especialidade e sexo, e a resposta omite a maioria dos 22 pares de valores. O SQL calcula a média de VAL_UTI por especialidade e sexo, filtrando valores positivos; seus resultados correspondem integralmente aos esperados, apesar da ordenação diferente.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores e os rótulos citados correspondem às linhas retornadas pela execução. O SQL calcula a média de VAL_UTI por especialidade do leito e sexo, filtrando VAL_UTI > 0; os metadados respaldam os rótulos usados no CASE e o caráter nominal dos valores monetários. As comparações de maiores e menores valores citadas são verificáveis na tabela completa de 22 linhas."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta informa corretamente os maiores e menores custos médios citados, com valores e pares de especialidade/sexo que correspondem ao resultado. Porém, a pergunta pede os custos por especialidade e sexo, e a resposta não apresenta todos os 22 pares. A afirmação de que os valores são nominais e sem correção inflacionária não é estabelecida pelos dados ou pela consulta.",
+    "review": {
+      "label": "Partially Correct",
+      "complete": false,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": true,
+      "sql_equivalent_representation": true,
+      "cause": "redacao",
+      "reason": "A resposta apresenta corretamente alguns destaques: os maiores valores em “Não documentado” (R$ 13.588,50 para mulheres e R$ 13.345,59 para homens), os maiores entre as especialidades identificadas para cada sexo e os menores valores. Porém, a pergunta solicita o custo médio por especialidade e sexo, e a resposta omite a maioria dos 22 pares de valores. O SQL calcula a média de VAL_UTI por especialidade e sexo, filtrando valores positivos; seus resultados correspondem integralmente aos esperados, apesar da ordenação diferente."
+    }
+  }
+}

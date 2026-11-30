@@ -1,0 +1,51 @@
+{
+  "id": "GT152",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "valor_mediano",
+      "_base",
+      "_validos_valor_mediano"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        572.1400000000001,
+        211824495,
+        211824495
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 572.1400000000001,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa a mediana do valor total das AIHs com valor informado como R$ 572,14, equivalente ao resultado executado de 572,1400000000001. O SQL calcula a mediana sobre VAL_TOT não nulo, conforme solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta retorna mediana de VAL_TOT igual a 572,1400000000001, arredondada corretamente para R$ 572,14. O catálogo confirma que VAL_TOT é o valor total da AIH em reais e que cada linha de internacao corresponde a uma AIH. A execução informa 211.824.495 valores não nulos; a resposta não faz afirmações adicionais sobre a cobertura temporal do subconjunto."
+  }
+}

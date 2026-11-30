@@ -1,0 +1,80 @@
+{
+  "id": "GT223",
+  "system": "health-system-chatbot",
+  "category": "outros",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "quintil",
+      "municipios",
+      "aihs",
+      "habitantes",
+      "aihs_por_mil_habitantes"
+    ],
+    "row_count": 5,
+    "rows": [
+      [
+        1,
+        1114,
+        276564,
+        5236111,
+        52.82
+      ],
+      [
+        2,
+        1114,
+        543566,
+        9664862,
+        56.24
+      ],
+      [
+        3,
+        1114,
+        907877,
+        15561823,
+        58.34
+      ],
+      [
+        4,
+        1114,
+        1524756,
+        24995075,
+        61.0
+      ],
+      [
+        5,
+        1114,
+        8313765,
+        157859768,
+        52.67
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta descreve corretamente a variação: a taxa sobe de 52,82 no 1º quintil para 61,00 no 4º e cai para 52,67 no 5º, a menor taxa. Também informa 1.114 municípios por quintil e a base de cálculo, com o período e o município de residência especificados. O SQL calcula os quintis e as taxas solicitadas, e seus resultados coincidem com os esperados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As taxas, a direção da variação e os 1.114 municípios por quintil correspondem aos resultados da execução. O cálculo usa internações iniciadas em 2021 (DT_INTER), agrupa pelo município de residência e divide o total de AIHs pela população total de cada quintil."
+  }
+}

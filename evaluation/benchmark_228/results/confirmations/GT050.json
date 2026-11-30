@@ -1,0 +1,54 @@
+{
+  "id": "GT050",
+  "original": {
+    "id": "GT050",
+    "difficulty": "medium",
+    "question": "Qual a taxa de mortalidade para faixa etária 30-45?",
+    "query": "SELECT '30-45 anos' AS faixa_etaria, COUNT(*) AS total_internacoes, SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS taxa_mortalidade FROM internacoes WHERE \"IDADE\" BETWEEN 30 AND 45;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "CRITICAL: mortes table absorbed. Use MORTE boolean directly in internacoes. Label '30 a 45 anos' is standard agent output. Result: ~1.64%",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS taxa_mortalidade FROM internacoes WHERE \"IDADE\" BETWEEN 30 AND 45;\n                                                                          ^",
+    "seconds": 0.0006386670283973217,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual a taxa de mortalidade para faixa etária 30-45?",
+    "sql": "SELECT ROUND(SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS taxa_mortalidade FROM internacao WHERE \"IDADE\" BETWEEN 30 AND 45",
+    "category": "taxa",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual percentual das internações SUS de pacientes com idade registrada de 30 a 45 anos, inclusive, terminou em óbito durante a internação?",
+    "reason": "A consulta calcula corretamente a proporção de AIHs com MORTE = true entre as internações cuja IDADE está entre 30 e 45, inclusive. A redação foi esclarecida para explicitar o denominador e que o óbito é durante a internação. A nota original de aproximadamente 1,64% não substitui a semântica da consulta; a execução candidata retorna 1,75%."
+  },
+  "status": "Corrected",
+  "question": "Qual percentual das internações SUS de pacientes com idade registrada de 30 a 45 anos, inclusive, terminou em óbito durante a internação?",
+  "sql": "SELECT ROUND(SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS taxa_mortalidade FROM internacao WHERE \"IDADE\" BETWEEN 30 AND 45",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "taxa_mortalidade"
+    ],
+    "rows": [
+      [
+        1.75
+      ]
+    ],
+    "truncated": false,
+    "seconds": 1.710848791000899
+  },
+  "difficulty": "medium",
+  "category": "taxa",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta esclarece que pede o percentual de internações, não de pessoas únicas, e o SQL calcula óbitos durante a internação sobre todas as internações com IDADE entre 30 e 45 anos, inclusive. IDADE está normalizada em anos no SIHRD9; MORTE é o indicador de óbito na internação. A consulta usa a tabela e os identificadores válidos, sem joins que dupliquem linhas nem filtros não solicitados. O resultado abrange a cobertura disponível da base (2008–2025); 2025 está incompleto."
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "GT110",
+  "original": {
+    "id": "GT110",
+    "difficulty": "easy",
+    "question": "Qual o total gasto em serviços profissionais nas internações?",
+    "query": "SELECT SUM(\"VAL_SP\") AS total_val_sp FROM internacoes WHERE \"VAL_SP\" IS NOT NULL;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "VAL_SP is the professional services value column in internacoes. Simple SUM aggregation. Result: ~R$ 8.12 billion.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT SUM(\"VAL_SP\") AS total_val_sp FROM internacoes WHERE \"VAL_SP\" IS NOT NULL;\n                                                  ^",
+    "seconds": 0.0009528340306133032,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual o total gasto em serviços profissionais nas internações?",
+    "sql": "SELECT SUM(\"VAL_SP\") AS total_val_sp FROM internacao WHERE \"VAL_SP\" IS NOT NULL",
+    "category": "filtro",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Qual o total gasto em serviços profissionais nas internações?",
+    "reason": "A consulta soma VAL_SP em todas as linhas de internacao, cuja granularidade é uma AIH. Isso corresponde ao total registrado em serviços profissionais; o SUM já ignora valores nulos. O valor é nominal, sem ajuste pela inflação."
+  },
+  "status": "Corrected",
+  "question": "Qual o total gasto em serviços profissionais nas internações?",
+  "sql": "SELECT SUM(\"VAL_SP\") AS total_val_sp FROM internacao WHERE \"VAL_SP\" IS NOT NULL",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "total_val_sp"
+    ],
+    "rows": [
+      [
+        54555954754.7002
+      ]
+    ],
+    "truncated": false,
+    "seconds": 2.43711037497269
+  },
+  "difficulty": "easy",
+  "category": "filtro"
+}

@@ -1,0 +1,24 @@
+{
+  "state": "respondido",
+  "answer": "1 — 50.350 AIHs; 2 — 38.902 AIHs.",
+  "context": [],
+  "sql": "SELECT month(DT_SAIDA) AS mes,\n       COUNT(*) AS total_aih\nFROM internacao\nWHERE year(DT_SAIDA) = 2020\n  AND month(DT_SAIDA) IN (1, 2)\n  AND DT_SAIDA = last_day(DT_SAIDA)\nGROUP BY month(DT_SAIDA)\nORDER BY mes;",
+  "rows": [
+    [
+      1,
+      50350
+    ],
+    [
+      2,
+      38902
+    ]
+  ],
+  "columns": [
+    "mes",
+    "total_aih"
+  ],
+  "truncated": false,
+  "id": "V04",
+  "pergunta": "Para cada um dos dois primeiros meses de 2020, quantas AIHs tiveram alta no último dia civil do mês? Informe mês numérico e total em ordem cronológica.",
+  "segundos": 21.48854637495242
+}

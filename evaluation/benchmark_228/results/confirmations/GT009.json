@@ -1,0 +1,67 @@
+{
+  "id": "GT009",
+  "original": {
+    "id": "GT009",
+    "difficulty": "easy",
+    "question": "Quantas especialidades médicas estão cadastradas?",
+    "query": "SELECT COUNT(*) AS total_especialidades FROM especialidade;",
+    "tables": [
+      "especialidade"
+    ],
+    "notes": "CRITICAL: cbor table was removed. Use especialidade lookup table. Result: 33 specialties",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": true,
+    "columns": [
+      "total_especialidades"
+    ],
+    "rows": [
+      [
+        70
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.0003562920028343797
+  },
+  "candidate": {
+    "question": "Quantas especialidades médicas estão cadastradas?",
+    "sql": "SELECT COUNT(*) AS total_especialidades FROM especialidade",
+    "category": "agregacao_simples",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quantas especialidades de leito estão cadastradas na tabela de especialidades do CNES?",
+    "sql": "SELECT COUNT(*) AS total_especialidades FROM especialidade;",
+    "reason": "A tabela especialidade é um cadastro de especialidades de leito do CNES, não necessariamente de especialidades médicas em geral. A consulta conta suas 70 linhas; o resultado informado como 33 não corresponde ao catálogo SIHRD9. A redação foi ajustada para explicitar o que a tabela mede.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Quantas especialidades de leito estão cadastradas na tabela de especialidades do CNES?",
+      "reason": "A redação especifica o conteúdo da tabela consultada: especialidades de leito do CNES. A consulta conta suas 70 linhas, conforme o catálogo. A anotação de 33 especialidades não corresponde à dimensão atual."
+    }
+  },
+  "status": "Corrected",
+  "question": "Quantas especialidades de leito estão cadastradas na tabela de especialidades do CNES?",
+  "sql": "SELECT COUNT(*) AS total_especialidades FROM especialidade;",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "total_especialidades"
+    ],
+    "rows": [
+      [
+        70
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.0006736670038662851
+  },
+  "difficulty": "easy",
+  "category": "agregacao_simples",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta final delimita a contagem às especialidades cadastradas na tabela `especialidade` do CNES. `COUNT(*)` nessa tabela corresponde a esse escopo e retorna 70 registros; não confunde essa contagem cadastral com internações nem junta a tabela a `internacao.ESPEC`."
+  }
+}

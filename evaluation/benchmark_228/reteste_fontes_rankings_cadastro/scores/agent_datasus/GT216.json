@@ -1,0 +1,101 @@
+{
+  "id": "GT216",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano_saida",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade",
+      "media_movel"
+    ],
+    "row_count": 16,
+    "rows": [
+      [
+        2008,
+        4.28455430745284,
+        711836,
+        711836,
+        4.28455430745284
+      ],
+      [
+        2009,
+        4.48412763784327,
+        728436,
+        728436,
+        4.3843409726480544
+      ],
+      [
+        2010,
+        4.5965954011931025,
+        723492,
+        723492,
+        4.455092448829737
+      ],
+      [
+        2011,
+        4.621650710130349,
+        710785,
+        710785,
+        4.567457916388907
+      ],
+      [
+        2012,
+        4.604373449560415,
+        723182,
+        723182,
+        4.607539853627956
+      ],
+      [
+        2013,
+        4.786988764898309,
+        737332,
+        737332,
+        4.671004308196358
+      ],
+      [
+        2014,
+        4.716770083950501,
+        764379,
+        764379,
+        4.702710766136408
+      ],
+      [
+        2015,
+        4.801781713741152,
+        759718,
+        759718,
+        4.768513520863321
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta a média móvel solicitada para todos os anos de 2008 a 2023, com os valores corretos: de 4,28 em 2008 a 6,35 em 2023, conforme o resultado executado e o esperado. O SQL calcula a proporção anual de internações encerradas por óbito e sua média móvel de até três anos. A coluna adicional de taxas anuais não prejudica a resposta.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os anos, percentuais anuais e médias móveis apresentados correspondem aos resultados da execução, arredondados a duas casas decimais. O cálculo usa a janela móvel de até três anos e a proporção de óbitos entre AIHs com desfecho informado; os dados mostram o mesmo número de AIHs com MORTE informado e de AIHs no grupo anual."
+  }
+}

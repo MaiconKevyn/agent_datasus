@@ -1,0 +1,76 @@
+{
+  "state": "answered",
+  "answer": "A taxa de mortalidade hospitalar foi de **3,41% entre mulheres** e **5,57% entre homens**. Foram consideradas 123.759.548 internações femininas e 88.064.947 masculinas. A taxa corresponde à proporção de internações com óbito em cada sexo.",
+  "sql": "SELECT s.DESCRICAO AS sexo,\n       COUNT(*) AS internacoes,\n       ROUND(100.0 * AVG(i.MORTE::INT), 2) AS taxa_mortalidade_pct\nFROM internacao i\nJOIN sexo s ON i.SEXO = s.SEXO\nGROUP BY s.DESCRICAO\nORDER BY s.DESCRICAO\nLIMIT 10000",
+  "rows": [
+    [
+      "Feminino",
+      123759548,
+      3.41
+    ],
+    [
+      "Masculino",
+      88064947,
+      5.57
+    ]
+  ],
+  "columns": [
+    "sexo",
+    "internacoes",
+    "taxa_mortalidade_pct"
+  ],
+  "sql_seconds": 0.39332554093562067,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.497347042080946,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12310,
+        "completion_tokens": 370,
+        "total_tokens": 12680,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 18,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 108,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 532,
+        "completion_tokens": 68,
+        "total_tokens": 600,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 6.146076958044432,
+  "system": "text-to-sql-chatbot",
+  "id": "GT175",
+  "question": "Qual a taxa de mortalidade hospitalar por sexo?"
+}

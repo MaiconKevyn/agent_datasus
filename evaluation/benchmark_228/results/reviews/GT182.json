@@ -1,0 +1,146 @@
+{
+  "id": "GT182",
+  "original": {
+    "id": "GT182",
+    "difficulty": "medium",
+    "question": "Qual a evolucao anual de internacoes e mortes por COVID ou coronavirus?",
+    "query": "SELECT EXTRACT(YEAR FROM \"DT_INTER\") AS ano, COUNT(*) AS total_internacoes, SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes FROM internacoes WHERE \"DIAG_PRINC\" IN ('B342', 'B972') AND \"DT_INTER\" IS NOT NULL GROUP BY ano ORDER BY ano;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Tema: doencas especificas. Metrica: time_series_deaths. Denominador/escopo: internacoes por B342/B972 por ano. Usa B342/B972 e agrega internacoes e mortes por ano.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... WHEN \"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes FROM internacoes WHERE \"DIAG_PRINC\" IN ('B342', 'B972') AND ...\n                                                                        ^",
+    "seconds": 0.0009133330313488841,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual a evolucao anual de internacoes e mortes por COVID ou coronavirus?",
+    "sql": "SELECT year(DT_SAIDA) AS ano, COUNT(*) AS total_internacoes, SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes FROM internacao WHERE \"DIAG_PRINC\" IN ('B342', 'B972') AND DT_SAIDA IS NOT NULL GROUP BY ano ORDER BY ano",
+    "category": "temporal",
+    "prior_reason": "COVID aceita B342 só ou B342+B972."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual foi a evolução anual, por ano de internação (entrada), do número de internações por coronavírus e das mortes durante essas internações, considerando os códigos B342 e B972?",
+    "sql": "SELECT year(DT_INTER) AS ano, COUNT(*) AS total_internacoes, SUM(CASE WHEN MORTE = true THEN 1 ELSE 0 END) AS total_mortes FROM internacao WHERE DIAG_PRINC IN ('B342', 'B972') GROUP BY ano ORDER BY ano",
+    "reason": "A candidata agrupa pelo ano de alta (DT_SAIDA), mas a intenção original e a consulta de referência usam o ano de entrada (DT_INTER). A pergunta explicita essa convenção. Também ajustei o nome da tabela para internacao, conforme o catálogo.",
+    "second_review": {
+      "status": "Corrected",
+      "question": "Qual foi a evolução anual, por ano de internação (entrada), do número de internações por coronavírus e das mortes durante essas internações, considerando os códigos B342 e B972?",
+      "sql": "SELECT year(DT_INTER) AS ano, COUNT(*) AS total_internacoes, SUM(CASE WHEN MORTE = true THEN 1 ELSE 0 END) AS total_mortes FROM internacao WHERE DIAG_PRINC IN ('B342', 'B972') GROUP BY ano ORDER BY ano",
+      "reason": "A consulta candidata corresponde à intenção: conta AIHs cujo diagnóstico principal é B342 ou B972 e as mortes ocorridas durante essas internações, agrupadas pelo ano de entrada. A tabela correta é `internacao`, e `DT_INTER` atende ao recorte por ano de internação. O SQL candidato é semanticamente adequado; a redação foi esclarecida para explicitar entrada e mortes durante a internação."
+    }
+  },
+  "status": "Corrected",
+  "question": "Qual foi a evolução anual, por ano de internação (entrada), do número de internações por coronavírus e das mortes durante essas internações, considerando os códigos B342 e B972?",
+  "sql": "SELECT year(DT_INTER) AS ano, COUNT(*) AS total_internacoes, SUM(CASE WHEN MORTE = true THEN 1 ELSE 0 END) AS total_mortes FROM internacao WHERE DIAG_PRINC IN ('B342', 'B972') GROUP BY ano ORDER BY ano",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "ano",
+      "total_internacoes",
+      "total_mortes"
+    ],
+    "rows": [
+      [
+        2008,
+        4,
+        0
+      ],
+      [
+        2009,
+        3,
+        0
+      ],
+      [
+        2010,
+        7,
+        0
+      ],
+      [
+        2011,
+        6,
+        0
+      ],
+      [
+        2012,
+        1,
+        0
+      ],
+      [
+        2013,
+        6,
+        0
+      ],
+      [
+        2014,
+        6,
+        0
+      ],
+      [
+        2015,
+        6,
+        0
+      ],
+      [
+        2016,
+        15,
+        0
+      ],
+      [
+        2017,
+        16,
+        0
+      ],
+      [
+        2018,
+        8,
+        0
+      ],
+      [
+        2019,
+        12,
+        0
+      ],
+      [
+        2020,
+        542705,
+        115829
+      ],
+      [
+        2021,
+        1153020,
+        246511
+      ],
+      [
+        2022,
+        153443,
+        29447
+      ],
+      [
+        2023,
+        13957,
+        1734
+      ],
+      [
+        2024,
+        5919,
+        559
+      ],
+      [
+        2025,
+        2654,
+        211
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.4200707080308348
+  },
+  "difficulty": "medium",
+  "category": "temporal"
+}

@@ -1,0 +1,179 @@
+{
+  "state": "answered",
+  "answer": "A taxa de mortalidade hospitalar foi mais alta entre as internações com especialidade **não documentada** (44,64%; 1.258 óbitos em 2.818 internações) e de **leitos crônicos** (23,65%; 95.580 em 404.202). Entre as especialidades com maior volume, foi de **9,45%** na clínica, **2,07%** na cirúrgica, **1,56%** na pediátrica e **0,03%** na obstétrica; a menor taxa registrada foi a de leito-dia/geriatria (0,01%). A taxa corresponde aos óbitos durante a internação divididos pelo total de internações de cada especialidade, considerando todo o período disponível (2008 a 2025); 2025 está incompleto.",
+  "sql": "SELECT i.ESPEC AS codigo_especialidade,\n       CASE i.ESPEC\n         WHEN 1 THEN 'Cirúrgico'\n         WHEN 2 THEN 'Obstétrico'\n         WHEN 3 THEN 'Clínico'\n         WHEN 4 THEN 'Crônicos'\n         WHEN 5 THEN 'Psiquiatria'\n         WHEN 6 THEN 'Pneumologia sanitária'\n         WHEN 7 THEN 'Pediátrico'\n         WHEN 8 THEN 'Reabilitação'\n         WHEN 9 THEN 'Leito dia / cirúrgico'\n         WHEN 10 THEN 'Leito dia / AIDS'\n         WHEN 11 THEN 'Leito dia / fibrose cística'\n         WHEN 12 THEN 'Leito dia / intercorrência pós-transplante'\n         WHEN 13 THEN 'Leito dia / geriatria'\n         WHEN 14 THEN 'Leito dia / saúde mental'\n         WHEN 17 THEN 'Não documentado'\n         WHEN 87 THEN 'Saúde mental (longa permanência)'\n       END AS especialidade_do_leito,\n       COUNT(*) AS internacoes,\n       COUNT(*) FILTER (WHERE i.MORTE) AS obitos,\n       ROUND(100.0 * COUNT(*) FILTER (WHERE i.MORTE) / COUNT(*), 2) AS taxa_mortalidade_pct\nFROM internacao i\nGROUP BY i.ESPEC\nORDER BY taxa_mortalidade_pct DESC",
+  "rows": [
+    {
+      "codigo_especialidade": 17,
+      "especialidade_do_leito": "Não documentado",
+      "internacoes": 2818,
+      "obitos": 1258,
+      "taxa_mortalidade_pct": 44.64
+    },
+    {
+      "codigo_especialidade": 4,
+      "especialidade_do_leito": "Crônicos",
+      "internacoes": 404202,
+      "obitos": 95580,
+      "taxa_mortalidade_pct": 23.65
+    },
+    {
+      "codigo_especialidade": 3,
+      "especialidade_do_leito": "Clínico",
+      "internacoes": 76642691,
+      "obitos": 7241505,
+      "taxa_mortalidade_pct": 9.45
+    },
+    {
+      "codigo_especialidade": 6,
+      "especialidade_do_leito": "Pneumologia sanitária",
+      "internacoes": 120359,
+      "obitos": 7743,
+      "taxa_mortalidade_pct": 6.43
+    },
+    {
+      "codigo_especialidade": 11,
+      "especialidade_do_leito": "Leito dia / fibrose cística",
+      "internacoes": 107,
+      "obitos": 3,
+      "taxa_mortalidade_pct": 2.8
+    },
+    {
+      "codigo_especialidade": 1,
+      "especialidade_do_leito": "Cirúrgico",
+      "internacoes": 67953885,
+      "obitos": 1409582,
+      "taxa_mortalidade_pct": 2.07
+    },
+    {
+      "codigo_especialidade": 7,
+      "especialidade_do_leito": "Pediátrico",
+      "internacoes": 22636907,
+      "obitos": 353963,
+      "taxa_mortalidade_pct": 1.56
+    },
+    {
+      "codigo_especialidade": 12,
+      "especialidade_do_leito": "Leito dia / intercorrência pós-transplante",
+      "internacoes": 110301,
+      "obitos": 359,
+      "taxa_mortalidade_pct": 0.33
+    },
+    {
+      "codigo_especialidade": 87,
+      "especialidade_do_leito": "Saúde mental (longa permanência)",
+      "internacoes": 315805,
+      "obitos": 1014,
+      "taxa_mortalidade_pct": 0.32
+    },
+    {
+      "codigo_especialidade": 8,
+      "especialidade_do_leito": "Reabilitação",
+      "internacoes": 287498,
+      "obitos": 649,
+      "taxa_mortalidade_pct": 0.23
+    },
+    {
+      "codigo_especialidade": 5,
+      "especialidade_do_leito": "Psiquiatria",
+      "internacoes": 3121276,
+      "obitos": 5303,
+      "taxa_mortalidade_pct": 0.17
+    },
+    {
+      "codigo_especialidade": 9,
+      "especialidade_do_leito": "Leito dia / cirúrgico",
+      "internacoes": 2022913,
+      "obitos": 2554,
+      "taxa_mortalidade_pct": 0.13
+    },
+    {
+      "codigo_especialidade": 10,
+      "especialidade_do_leito": "Leito dia / AIDS",
+      "internacoes": 125842,
+      "obitos": 73,
+      "taxa_mortalidade_pct": 0.06
+    },
+    {
+      "codigo_especialidade": 2,
+      "especialidade_do_leito": "Obstétrico",
+      "internacoes": 37822440,
+      "obitos": 11108,
+      "taxa_mortalidade_pct": 0.03
+    },
+    {
+      "codigo_especialidade": 14,
+      "especialidade_do_leito": "Leito dia / saúde mental",
+      "internacoes": 248975,
+      "obitos": 46,
+      "taxa_mortalidade_pct": 0.02
+    },
+    {
+      "codigo_especialidade": 13,
+      "especialidade_do_leito": "Leito dia / geriatria",
+      "internacoes": 8476,
+      "obitos": 1,
+      "taxa_mortalidade_pct": 0.01
+    }
+  ],
+  "columns": [
+    "codigo_especialidade",
+    "especialidade_do_leito",
+    "internacoes",
+    "obitos",
+    "taxa_mortalidade_pct"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.34710916702169925,
+  "executed": true,
+  "kind": "answered",
+  "latency": 9.405905916937627,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12327,
+        "completion_tokens": 576,
+        "total_tokens": 12903,
+        "prompt_tokens_details": {
+          "cached_tokens": 12324,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 73,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 1110,
+        "completion_tokens": 178,
+        "total_tokens": 1288,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1107,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 10.017009916016832,
+  "system": "health-system-chatbot",
+  "id": "GT085",
+  "question": "Qual é a taxa de mortalidade hospitalar por especialidade do leito registrada na AIH, considerando as internações disponíveis na base?"
+}

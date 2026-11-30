@@ -1,0 +1,53 @@
+{
+  "state": "respondido",
+  "answer": "Valor total das AIHs (R$): 3.156.243.536,03.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (saida): 2008–2025.",
+    "Mês de saída (AAAA-MM) = 2021-04"
+  ],
+  "sql": "SELECT cast(sum(cast(i.VAL_TOT as decimal(18,2))) as double) AS valor_total, count(*) AS _base, count(i.VAL_TOT) AS _validos_valor_total\nFROM internacao i\nWHERE (i.DT_SAIDA BETWEEN ? AND ?)\nLIMIT 30001",
+  "params": [
+    "2021-04-01",
+    "2021-04-30"
+  ],
+  "rows": [
+    [
+      3156243536.03
+    ]
+  ],
+  "columns": [
+    "valor_total"
+  ],
+  "sql_seconds": 0.13747,
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.801678750081919,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8555,
+        "input_tokens_details": {
+          "cache_write_tokens": 89,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 89
+          },
+          "cached_tokens": 8463
+        },
+        "output_tokens": 115,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 8670
+      }
+    }
+  ],
+  "wall_seconds": 7.078198582981713,
+  "system": "agent_datasus",
+  "id": "NI10",
+  "question": "Somando o valor total de todas as AIHs com alta em abril de 2021, quanto foi faturado em reais?"
+}

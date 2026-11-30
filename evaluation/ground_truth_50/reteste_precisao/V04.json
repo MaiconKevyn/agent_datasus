@@ -1,0 +1,39 @@
+{
+  "pergunta": "Para cada um dos dois primeiros meses de 2020, quantas AIHs tiveram alta no último dia civil do mês? Informe mês numérico e total em ordem cronológica.",
+  "segundos": 4.044233749969862,
+  "estado": "respondido",
+  "resposta": "Mês 1: 50.350 AIHs; mês 2: 38.902 AIHs.",
+  "turno": "d8dd80bc31204fdebcbf09b275f15511",
+  "contexto": [],
+  "consulta": {
+    "linhas": [
+      [
+        1,
+        50350
+      ],
+      [
+        2,
+        38902
+      ]
+    ],
+    "colunas": [
+      "mes",
+      "total_aih"
+    ],
+    "rotulos": [
+      "mes",
+      "total_aih"
+    ],
+    "sql": "SELECT month(DT_SAIDA) AS mes,\n       COUNT(*) AS total_aih\nFROM internacao\nWHERE DT_SAIDA >= DATE '2020-01-01'\n  AND DT_SAIDA < DATE '2020-03-01'\n  AND day(DT_SAIDA) = day(last_day(DT_SAIDA))\nGROUP BY month(DT_SAIDA)\nORDER BY mes;",
+    "parametros": [],
+    "truncado": false
+  },
+  "opcoes": [],
+  "metricas": {
+    "modelo_ms": 3939.74,
+    "chamadas": 2,
+    "sql_ms": 101.72,
+    "total_ms": 4041.64,
+    "app_ms": 0.18
+  }
+}

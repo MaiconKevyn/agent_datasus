@@ -1,0 +1,169 @@
+{
+  "state": "answered",
+  "answer": "A maioria das internações não utilizou UTI: 197.029.005 (93,02%). Entre as internações com registro de uso, predominou UTI adulto tipo II, com 9.001.779 (4,25%), seguida de UTI adulto tipo III, com 1.764.054 (0,83%), e UTI neonatal tipo II, com 1.430.221 (0,68%). A distribuição considera todas as internações, incluindo a categoria “Não utilizou UTI”.",
+  "sql": "SELECT i.MARCA_UTI AS codigo_tipo_uti,\n       COALESCE(u.DESCRICAO, 'Tipo não descrito') AS tipo_uti,\n       COUNT(*) AS internacoes,\n       ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 2) AS percentual\nFROM internacao i\nLEFT JOIN marca_uti u ON i.MARCA_UTI = u.MARCA_UTI\nGROUP BY i.MARCA_UTI, u.DESCRICAO\nORDER BY internacoes DESC\nLIMIT 10000",
+  "rows": [
+    [
+      0,
+      "Não utilizou UTI",
+      197029005,
+      93.02
+    ],
+    [
+      75,
+      "UTI adulto - tipo II",
+      9001779,
+      4.25
+    ],
+    [
+      76,
+      "UTI adulto - tipo III",
+      1764054,
+      0.83
+    ],
+    [
+      81,
+      "UTI neonatal - tipo II",
+      1430221,
+      0.68
+    ],
+    [
+      78,
+      "UTI infantil - tipo II",
+      821093,
+      0.39
+    ],
+    [
+      51,
+      "UTI adulto - tipo II COVID 19",
+      477515,
+      0.23
+    ],
+    [
+      74,
+      "UTI adulto - tipo I",
+      319858,
+      0.15
+    ],
+    [
+      79,
+      "UTI infantil - tipo III",
+      296712,
+      0.14
+    ],
+    [
+      82,
+      "UTI neonatal - tipo III",
+      246761,
+      0.12
+    ],
+    [
+      85,
+      "UTI coronariana tipo II - UCO tipo II",
+      209764,
+      0.1
+    ],
+    [
+      1,
+      "Utilizou mais de um tipo de UTI",
+      65263,
+      0.03
+    ],
+    [
+      99,
+      "UTI Doador",
+      51976,
+      0.02
+    ],
+    [
+      83,
+      "UTI de queimados",
+      36012,
+      0.02
+    ],
+    [
+      77,
+      "UTI infantil - tipo I",
+      30649,
+      0.01
+    ],
+    [
+      86,
+      "UTI coronariana tipo III - UCO tipo III",
+      23708,
+      0.01
+    ],
+    [
+      80,
+      "UTI neonatal - tipo I",
+      14861,
+      0.01
+    ],
+    [
+      52,
+      "UTI pediátrica - tipo II COVID 19",
+      5264,
+      0.0
+    ]
+  ],
+  "columns": [
+    "codigo_tipo_uti",
+    "tipo_uti",
+    "internacoes",
+    "percentual"
+  ],
+  "sql_seconds": 0.7646758749615401,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 6.636581750004552,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12312,
+        "completion_tokens": 449,
+        "total_tokens": 12761,
+        "prompt_tokens_details": {
+          "cached_tokens": 12309,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 174,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 892,
+        "completion_tokens": 111,
+        "total_tokens": 1003,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 7.2125954169314355,
+  "system": "text-to-sql-chatbot",
+  "id": "GT200",
+  "question": "Qual a distribuição de internações por tipo de UTI registrada?"
+}

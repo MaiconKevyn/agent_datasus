@@ -1,0 +1,53 @@
+{
+  "id": "GT072",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf_res",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "MA",
+        7794187,
+        7794187
+      ],
+      [
+        "RS",
+        13478037,
+        13478037
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa os totais solicitados por estado de residência: MA, 7.794.187, e RS, 13.478.037. Ambos correspondem aos resultados da execução. O total combinado de 21.272.224 também está correto. A coluna auxiliar _base não altera os valores pedidos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores de MA (7.794.187) e RS (13.478.037) coincidem com as linhas retornadas pela execução, e a soma está correta: 21.272.224. O recorte usa a UF de residência do paciente. A menção a AIHs como unidade também é compatível com a base, em que cada linha de internacao corresponde a uma AIH."
+  }
+}

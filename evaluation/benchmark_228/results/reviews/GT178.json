@@ -1,0 +1,81 @@
+{
+  "id": "GT178",
+  "original": {
+    "id": "GT178",
+    "difficulty": "medium",
+    "question": "Qual a distribuicao percentual de internacoes por raca/cor, excluindo sem informacao?",
+    "query": "SELECT r.\"DESCRICAO\" AS raca_cor, COUNT(*) AS total_internacoes, ROUND(COUNT(*) * 100.0 / SUM(COUNT(*)) OVER (), 2) AS percentual FROM internacoes i JOIN raca_cor r ON i.\"RACA_COR\" = r.\"RACA_COR\" WHERE i.\"RACA_COR\" IN (1, 2, 3, 4, 5) GROUP BY r.\"DESCRICAO\" ORDER BY total_internacoes DESC;",
+    "tables": [
+      "internacoes",
+      "raca_cor"
+    ],
+    "notes": "Tema: perfil demografico. Metrica: distribution_pct. Denominador/escopo: internacoes com raca/cor identificada. Exclui RACA_COR=99 e agrupa categorias validas.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...(*) * 100.0 / SUM(COUNT(*)) OVER (), 2) AS percentual FROM internacoes i JOIN raca_cor r ON i.\"RACA_COR\" = r.\"RACA_COR...\n                                                                      ^",
+    "seconds": 0.0005980420392006636,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual a distribuicao percentual de internacoes por raca/cor, excluindo sem informacao?",
+    "sql": "SELECT r.\"DESCRICAO\" AS raca_cor, COUNT(*) AS total_internacoes, ROUND(COUNT(*) * 100.0 / SUM(COUNT(*)) OVER (), 2) AS percentual FROM internacao i JOIN raca_cor r ON i.\"RACA_COR\" = r.\"RACA_COR\" WHERE i.\"RACA_COR\" IN (1, 2, 3, 4, 5) GROUP BY r.\"DESCRICAO\" ORDER BY total_internacoes DESC",
+    "category": "agregacao_complexa",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual a distribuição percentual das internações por raça/cor, excluindo as sem informação?",
+    "sql": "SELECT CASE i.RACA_COR WHEN 1 THEN 'Branca' WHEN 2 THEN 'Preta' WHEN 3 THEN 'Parda' WHEN 4 THEN 'Amarela' WHEN 5 THEN 'Indígena' END AS raca_cor, COUNT(*) AS total_internacoes, ROUND(COUNT(*) * 100.0 / SUM(COUNT(*)) OVER (), 2) AS percentual FROM internacao i WHERE i.RACA_COR IN (1, 2, 3, 4, 5) GROUP BY i.RACA_COR ORDER BY total_internacoes DESC",
+    "reason": "A consulta candidata retorna apenas quatro categorias, embora o catálogo registre internações indígenas (RACA_COR = 5). O INNER JOIN está excluindo essa categoria; agrupar os códigos válidos e rotulá-los conforme o catálogo preserva a população solicitada, excluindo apenas sem informação.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Qual a distribuição percentual das internações por raça/cor, excluindo as sem informação?",
+      "reason": "A consulta conta internações, inclui as categorias válidas de RACA_COR (1 a 5) e exclui 99, correspondente a “Sem informação”. O percentual usa como denominador as internações incluídas nessas categorias, conforme a intenção original. O catálogo informa que a categoria indígena (código 5) existe; sua ausência nas linhas de execução fornecidas não altera a semântica da consulta."
+    }
+  },
+  "status": "Corrected",
+  "question": "Qual a distribuição percentual das internações por raça/cor, excluindo as sem informação?",
+  "sql": "SELECT CASE i.RACA_COR WHEN 1 THEN 'Branca' WHEN 2 THEN 'Preta' WHEN 3 THEN 'Parda' WHEN 4 THEN 'Amarela' WHEN 5 THEN 'Indígena' END AS raca_cor, COUNT(*) AS total_internacoes, ROUND(COUNT(*) * 100.0 / SUM(COUNT(*)) OVER (), 2) AS percentual FROM internacao i WHERE i.RACA_COR IN (1, 2, 3, 4, 5) GROUP BY i.RACA_COR ORDER BY total_internacoes DESC",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "raca_cor",
+      "total_internacoes",
+      "percentual"
+    ],
+    "rows": [
+      [
+        "Parda",
+        81997213,
+        50.21
+      ],
+      [
+        "Branca",
+        70083044,
+        42.91
+      ],
+      [
+        "Preta",
+        7966355,
+        4.88
+      ],
+      [
+        "Amarela",
+        2680163,
+        1.64
+      ],
+      [
+        "Indígena",
+        588244,
+        0.36
+      ]
+    ],
+    "truncated": false,
+    "seconds": 6.482672457990702
+  },
+  "difficulty": "medium",
+  "category": "agregacao_complexa"
+}

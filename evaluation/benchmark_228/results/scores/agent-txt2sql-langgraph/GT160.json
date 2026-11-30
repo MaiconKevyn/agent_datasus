@@ -1,0 +1,47 @@
+{
+  "id": "GT160",
+  "system": "agent-txt2sql-langgraph",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "total_internacoes_fora_periodo"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        27769321
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 27769321,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta informa 27.769.321 internações, igual ao resultado esperado. O filtro SQL usado é equivalente ao da referência: para datas, DT_INTER >= 2024-01-01 corresponde a DT_INTER > 2023-12-31.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A contagem de 27.769.321 é sustentada diretamente pelo resultado da consulta. O filtro conta datas anteriores a 2007-01-01 ou a partir de 2024-01-01; como o catálogo informa que a base começa em 2008, isso corresponde às entradas de 2024 e 2025."
+  }
+}

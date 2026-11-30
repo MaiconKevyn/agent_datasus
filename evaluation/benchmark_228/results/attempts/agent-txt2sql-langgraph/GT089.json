@@ -1,0 +1,141 @@
+{
+  "state": "answerable",
+  "answer": "Os 10 hospitais com maior percentual de óbitos em internações obstétricas, entre os que tiveram mais de 500 internações, foram:\n\n| Hospital | Internações | Óbitos | Percentual |\n|---|---:|---:|---:|\n| Hospital Regional do Baixo Amazonas do PA Dr. Waldemar Penna | 706 | 7 | 0,99% |\n| Hospital Regional do Sudeste do Pará Dr. Geraldo Veloso | 522 | 5 | 0,96% |\n| Hospital Regional Público da Transamazônica | 1.224 | 10 | 0,82% |\n| Unidade Hospitalar de Canutama | 2.464 | 19 | 0,77% |\n| Santa Casa de Bom Sucesso | 1.120 | 7 | 0,63% |\n| Hospital Municipal Augustinho Gesuald Blanc | 1.354 | 8 | 0,59% |\n| Hospital Santa Lucia Casca | 683 | 4 | 0,59% |\n| Hospital Getuinar Davila do Nascimento | 519 | 3 | 0,58% |\n| Hospital da Colonia Nova | 1.019 | 5 | 0,49% |\n| Hospital Santo Antonio | 650 | 3 | 0,46% |",
+  "sql": "SELECT h.NO_HOSPITAL AS hospital, COUNT(*) AS internacoes_obstetricas, COUNT(*) FILTER (WHERE i.MORTE = true) AS obitos, 100.0 * COUNT(*) FILTER (WHERE i.MORTE = true) / COUNT(*) AS percentual_obitos FROM main.internacao AS i JOIN main.hospital AS h ON i.CNES = h.CNES WHERE i.ESPEC = 2 GROUP BY h.CNES, h.NO_HOSPITAL HAVING COUNT(*) > 500 ORDER BY percentual_obitos DESC, internacoes_obstetricas DESC LIMIT 10;",
+  "rows": [
+    {
+      "hospital": "HOSPITAL REGIONAL DO BAIXO AMAZONAS DO PA DR WALDEMAR PENNA",
+      "internacoes_obstetricas": 706,
+      "obitos": 7,
+      "percentual_obitos": 0.9915014164305949
+    },
+    {
+      "hospital": "HOSPITAL REGIONAL DO SUDESTE DO PARA DR GERALDO VELOSO",
+      "internacoes_obstetricas": 522,
+      "obitos": 5,
+      "percentual_obitos": 0.9578544061302682
+    },
+    {
+      "hospital": "HOSPITAL REGIONAL PUBLICO DA TRANSAMAZONICA",
+      "internacoes_obstetricas": 1224,
+      "obitos": 10,
+      "percentual_obitos": 0.8169934640522876
+    },
+    {
+      "hospital": "UNIDADE HOSPITALAR DE CANUTAMA",
+      "internacoes_obstetricas": 2464,
+      "obitos": 19,
+      "percentual_obitos": 0.7711038961038961
+    },
+    {
+      "hospital": "SANTA CASA DE BOM SUCESSO",
+      "internacoes_obstetricas": 1120,
+      "obitos": 7,
+      "percentual_obitos": 0.625
+    },
+    {
+      "hospital": "HOSPITAL MUNICIPAL AUGUSTINHO GESUALD BLANC",
+      "internacoes_obstetricas": 1354,
+      "obitos": 8,
+      "percentual_obitos": 0.5908419497784343
+    },
+    {
+      "hospital": "HOSPITAL SANTA LUCIA CASCA",
+      "internacoes_obstetricas": 683,
+      "obitos": 4,
+      "percentual_obitos": 0.5856515373352855
+    },
+    {
+      "hospital": "HOSPITAL GETUINAR DAVILA DO NASCIMENTO",
+      "internacoes_obstetricas": 519,
+      "obitos": 3,
+      "percentual_obitos": 0.5780346820809249
+    },
+    {
+      "hospital": "HOSPITAL DA COLONIA NOVA",
+      "internacoes_obstetricas": 1019,
+      "obitos": 5,
+      "percentual_obitos": 0.49067713444553485
+    },
+    {
+      "hospital": "HOSPITAL SANTO ANTONIO",
+      "internacoes_obstetricas": 650,
+      "obitos": 3,
+      "percentual_obitos": 0.46153846153846156
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.5525960922241211,
+  "executed": true,
+  "kind": "answered",
+  "latency": 11.92291791702155,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8688,
+        "completion_tokens": 356,
+        "total_tokens": 9044,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 43,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 95,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 9037,
+        "completion_tokens": 619,
+        "total_tokens": 9656,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 392,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 369,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 783,
+        "completion_tokens": 283,
+        "total_tokens": 1066,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 12.94260629202472,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT089",
+  "question": "Quais são os 10 hospitais com maior percentual de óbitos durante internações em leitos obstétricos, entre os hospitais com mais de 500 internações obstétricas?"
+}

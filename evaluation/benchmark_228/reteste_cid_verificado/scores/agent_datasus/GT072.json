@@ -1,0 +1,53 @@
+{
+  "id": "GT072",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf_res",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "MA",
+        7794187,
+        7794187
+      ],
+      [
+        "RS",
+        13478037,
+        13478037
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa os totais pedidos por UF de residência: MA, 7.794.187, e RS, 13.478.037. A soma apresentada, 21.272.224, também está correta. O resultado da execução coincide com os valores esperados; a coluna auxiliar _base não altera a representação dos dados solicitados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os totais por UF reproduzem exatamente as linhas da execução: MA, 7.794.187 AIHs; RS, 13.478.037 AIHs. A soma é 21.272.224, aritmeticamente correta. O recorte é por residência do paciente, conforme solicitado. O intervalo 2008–2025 também é respaldado pelo catálogo; a ressalva sobre anos disponíveis não afirma contagens específicas por ano."
+  }
+}

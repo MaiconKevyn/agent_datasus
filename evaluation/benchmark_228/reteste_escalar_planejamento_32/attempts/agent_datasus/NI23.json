@@ -1,0 +1,51 @@
+{
+  "state": "respondido",
+  "answer": "Regiões de saúde distintas com nome informado: 10.",
+  "context": [
+    "Unidade de análise: registros do cadastro de municípios.",
+    "UF = AL"
+  ],
+  "sql": "SELECT count(distinct nullif(trim(d.NO_REGIAO_SAUDE), '')) AS regioes_distintas, count(*) AS _base\nFROM municipios d\nWHERE lower(strip_accents(d.SG_UF)) = lower(strip_accents(?))\nLIMIT 30001",
+  "params": [
+    "AL"
+  ],
+  "rows": [
+    [
+      10
+    ]
+  ],
+  "columns": [
+    "regioes_distintas"
+  ],
+  "sql_seconds": 0.00281,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.559190000058152,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8376,
+        "input_tokens_details": {
+          "cache_write_tokens": 8373,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 8373
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 178,
+        "output_tokens_details": {
+          "reasoning_tokens": 60
+        },
+        "total_tokens": 8554
+      }
+    }
+  ],
+  "wall_seconds": 3.724016916938126,
+  "system": "agent_datasus",
+  "id": "NI23",
+  "question": "No cadastro de municípios de Alagoas, quantas regiões de saúde diferentes têm nome informado?"
+}

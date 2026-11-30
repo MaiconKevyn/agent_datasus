@@ -1,0 +1,116 @@
+{
+  "state": "answered",
+  "answer": "O Hospital do Rocio lidera com 150.919 internações em UTI, seguido pela Santa Casa de Belo Horizonte, com 148.080, e pelo HC da FMUSP — Hospital das Clínicas de São Paulo, com 140.982. O décimo colocado, Hospital de Clínicas, registrou 78.902 internações.\n\nA contagem considera internações com uso de UTI (MARCA_UTI > 0), não valores faturados por UTI.",
+  "sql": "SELECT i.CNES AS cnes,\n       h.NO_HOSPITAL AS hospital,\n       COUNT(*) AS internacoes_em_uti\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nWHERE i.MARCA_UTI > 0\nGROUP BY i.CNES, h.NO_HOSPITAL\nORDER BY internacoes_em_uti DESC\nLIMIT 10",
+  "rows": [
+    [
+      "0013846",
+      "HOSPITAL DO ROCIO",
+      150919
+    ],
+    [
+      "0027014",
+      "SANTA CASA DE BELO HORIZONTE",
+      148080
+    ],
+    [
+      "2078015",
+      "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+      140982
+    ],
+    [
+      "2077396",
+      "HOSPITAL DE BASE DE SAO JOSE DO RIO PRETO",
+      110335
+    ],
+    [
+      "0013633",
+      "HOSPITAL ANGELINA CARON",
+      110198
+    ],
+    [
+      "0000434",
+      "IMIP",
+      90156
+    ],
+    [
+      "2071568",
+      "HC DA FMUSP INSTITUTO DO CORACAO INCOR SAO PAULO",
+      83320
+    ],
+    [
+      "2082187",
+      "HOSPITAL DAS CLINICAS FAEPA RIBEIRAO PRETO",
+      81403
+    ],
+    [
+      "2080575",
+      "HOSPITAL BP",
+      79462
+    ],
+    [
+      "2237601",
+      "HOSPITAL DE CLINICAS",
+      78902
+    ]
+  ],
+  "columns": [
+    "cnes",
+    "hospital",
+    "internacoes_em_uti"
+  ],
+  "sql_seconds": 0.4105379579705186,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.103725499997381,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12462,
+        "completion_tokens": 307,
+        "total_tokens": 12769,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 170,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 76,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 711,
+        "completion_tokens": 104,
+        "total_tokens": 815,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 5.699128790991381,
+  "system": "text-to-sql-chatbot",
+  "id": "GT185",
+  "question": "Quais são os 10 hospitais com maior volume de internações em UTI?"
+}

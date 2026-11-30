@@ -1,0 +1,52 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 8.934.410.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Idade registrada em anos completos no SIHRD9 < 1"
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE i.IDADE < ?\nLIMIT 30001",
+  "params": [
+    1
+  ],
+  "rows": [
+    [
+      8934410
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.23618,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.252550082979724,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 6477,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 6474
+        },
+        "output_tokens": 188,
+        "output_tokens_details": {
+          "reasoning_tokens": 79
+        },
+        "total_tokens": 6665
+      }
+    }
+  ],
+  "wall_seconds": 4.508013584068976,
+  "system": "agent_datasus",
+  "id": "GT109",
+  "question": "Quantas internações foram de bebês com menos de 1 ano?"
+}

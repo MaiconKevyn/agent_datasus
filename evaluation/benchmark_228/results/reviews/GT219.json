@@ -1,0 +1,151 @@
+{
+  "id": "GT219",
+  "original": {
+    "id": "GT219",
+    "difficulty": "hard",
+    "question": "Quais diagnosticos tiveram maior aumento na taxa de mortalidade entre 2008-2012 e 2019-2023?",
+    "query": "WITH p1 AS (SELECT \"DIAG_PRINC\" AS cid, COUNT(*) AS n1, SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) AS m1 FROM internacoes WHERE EXTRACT(YEAR FROM \"DT_INTER\") BETWEEN 2008 AND 2012 GROUP BY \"DIAG_PRINC\"), p2 AS (SELECT \"DIAG_PRINC\" AS cid, COUNT(*) AS n2, SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) AS m2 FROM internacoes WHERE EXTRACT(YEAR FROM \"DT_INTER\") BETWEEN 2019 AND 2023 GROUP BY \"DIAG_PRINC\") SELECT c.\"DESCRICAO\" AS diagnostico, n1 AS internacoes_2008_2012, n2 AS internacoes_2019_2023, ROUND(m1 * 100.0 / NULLIF(n1, 0), 2) AS taxa_2008_2012, ROUND(m2 * 100.0 / NULLIF(n2, 0), 2) AS taxa_2019_2023, ROUND((m2 * 100.0 / NULLIF(n2, 0)) - (m1 * 100.0 / NULLIF(n1, 0)), 2) AS aumento_pontos_percentuais FROM p1 JOIN p2 ON p1.cid = p2.cid JOIN cid c ON p1.cid = c.\"CID\" WHERE n1 >= 1000 AND n2 >= 1000 ORDER BY aumento_pontos_percentuais DESC LIMIT 10;",
+    "tables": [
+      "internacoes",
+      "cid"
+    ],
+    "notes": "Tema: mortalidade hospitalar. Metrica: mortality_rate_delta. Denominador/escopo: diagnosticos com >=1000 em ambos periodos. Compara taxas de mortalidade entre dois periodos por CID.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ..., SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) AS m1 FROM internacoes WHERE EXTRACT(YEAR FROM \"DT_INTER\") BETWEEN...\n                                                                        ^",
+    "seconds": 0.001076042011845857,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais diagnósticos, entre os que tiveram pelo menos 1000 internações em cada período, tiveram maior aumento na taxa de mortalidade entre 2008-2012 e 2019-2023? Liste os 10 primeiros.",
+    "sql": "WITH p1 AS (SELECT \"DIAG_PRINC\" AS cid, COUNT(*) AS n1, SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) AS m1 FROM internacao WHERE year(DT_SAIDA) BETWEEN 2008 AND 2012 GROUP BY \"DIAG_PRINC\"), p2 AS (SELECT \"DIAG_PRINC\" AS cid, COUNT(*) AS n2, SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) AS m2 FROM internacao WHERE year(DT_SAIDA) BETWEEN 2019 AND 2023 GROUP BY \"DIAG_PRINC\") SELECT c.\"DESCRICAO\" AS diagnostico, n1 AS internacoes_2008_2012, n2 AS internacoes_2019_2023, ROUND(m1 * 100.0 / NULLIF(n1, 0), 2) AS taxa_2008_2012, ROUND(m2 * 100.0 / NULLIF(n2, 0), 2) AS taxa_2019_2023, ROUND((m2 * 100.0 / NULLIF(n2, 0)) - (m1 * 100.0 / NULLIF(n1, 0)), 2) AS aumento_pontos_percentuais FROM p1 JOIN p2 ON p1.cid = p2.cid LEFT JOIN cid c ON p1.cid = c.\"CID\" WHERE n1 >= 1000 AND n2 >= 1000 ORDER BY aumento_pontos_percentuais DESC\nLIMIT 10",
+    "category": "agregacao_complexa",
+    "prior_reason": "Gold aplicava um mínimo de 1000 internações por período que a pergunta não dizia; mínimo explicitado."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais diagnósticos, entre os que tiveram pelo menos 1.000 internações em cada período, apresentaram o maior aumento, em pontos percentuais, na taxa de óbito durante a internação? Considere o período pela data de alta: 2008–2012 versus 2019–2023. Liste os 10 primeiros.",
+    "sql": "WITH p1 AS (SELECT DIAG_PRINC AS cid, COUNT(*) AS n1, SUM(CASE WHEN MORTE THEN 1 ELSE 0 END) AS m1 FROM internacao WHERE year(DT_SAIDA) BETWEEN 2008 AND 2012 GROUP BY DIAG_PRINC), p2 AS (SELECT DIAG_PRINC AS cid, COUNT(*) AS n2, SUM(CASE WHEN MORTE THEN 1 ELSE 0 END) AS m2 FROM internacao WHERE year(DT_SAIDA) BETWEEN 2019 AND 2023 GROUP BY DIAG_PRINC), taxas AS (SELECT p1.cid, n1, n2, m1, m2, m1 * 100.0 / NULLIF(n1, 0) AS taxa1, m2 * 100.0 / NULLIF(n2, 0) AS taxa2 FROM p1 JOIN p2 ON p1.cid = p2.cid WHERE n1 >= 1000 AND n2 >= 1000) SELECT taxas.cid, COALESCE(c.DESCRICAO, cm.DESCRICAO, taxas.cid) AS diagnostico, n1 AS internacoes_2008_2012, n2 AS internacoes_2019_2023, ROUND(taxa1, 2) AS taxa_2008_2012, ROUND(taxa2, 2) AS taxa_2019_2023, ROUND(taxa2 - taxa1, 2) AS aumento_pontos_percentuais FROM taxas LEFT JOIN cid c ON taxas.cid = c.CID LEFT JOIN cid_manuais cm ON taxas.cid = cm.CID ORDER BY aumento_pontos_percentuais DESC, taxas.cid LIMIT 10",
+    "reason": "A intenção original compara taxas por período, mas não definia se o ano era o da admissão ou o da alta. O catálogo recomenda usar DT_SAIDA para recortes temporais; por isso a pergunta explicita o critério de alta. A redação candidata já esclarece corretamente o limite de 1.000 internações e o resultado solicitado. A consulta passa a identificar os diagnósticos pelo código, evita excluir códigos ausentes da dimensão principal e usa o código como rótulo alternativo quando não há descrição nas dimensões.",
+    "second_review": {
+      "status": "Corrected",
+      "question": "Quais diagnósticos, entre os que tiveram pelo menos 1.000 internações em cada período, apresentaram o maior aumento, em pontos percentuais, na taxa de óbito durante a internação? Considere a data de internação (entrada): 2008–2012 versus 2019–2023. Liste os 10 primeiros.",
+      "sql": "WITH p1 AS (SELECT DIAG_PRINC AS cid, COUNT(*) AS n1, COUNT(*) FILTER (WHERE MORTE) AS m1 FROM internacao WHERE year(DT_INTER) BETWEEN 2008 AND 2012 GROUP BY DIAG_PRINC), p2 AS (SELECT DIAG_PRINC AS cid, COUNT(*) AS n2, COUNT(*) FILTER (WHERE MORTE) AS m2 FROM internacao WHERE year(DT_INTER) BETWEEN 2019 AND 2023 GROUP BY DIAG_PRINC), taxas AS (SELECT p1.cid, n1, n2, m1, m2, m1 * 100.0 / NULLIF(n1, 0) AS taxa1, m2 * 100.0 / NULLIF(n2, 0) AS taxa2 FROM p1 JOIN p2 ON p1.cid = p2.cid WHERE n1 >= 1000 AND n2 >= 1000) SELECT taxas.cid, COALESCE(c.DESCRICAO, cm.DESCRICAO, taxas.cid) AS diagnostico, n1 AS internacoes_2008_2012, n2 AS internacoes_2019_2023, ROUND(taxa1, 2) AS taxa_2008_2012, ROUND(taxa2, 2) AS taxa_2019_2023, ROUND(taxa2 - taxa1, 2) AS aumento_pontos_percentuais FROM taxas LEFT JOIN cid c ON taxas.cid = c.CID LEFT JOIN cid_manuais cm ON taxas.cid = cm.CID ORDER BY taxa2 - taxa1 DESC, taxas.cid LIMIT 10",
+      "reason": "A candidata mudou a convenção temporal da intenção: o SQL original recorta pela data de internação, mas a candidata usa a data de alta. A pergunta final explicita a data de entrada e o SQL foi ajustado para corresponder. Os LEFT JOINs preservam diagnósticos ausentes da dimensão principal, usando o complemento cid_manuais ou o código como rótulo; o limiar de 1.000 internações em ambos os períodos e a ordenação por aumento em pontos percentuais mantêm o construto original."
+    }
+  },
+  "status": "Unverifiable",
+  "question": "Quais diagnósticos, entre os que tiveram pelo menos 1.000 internações em cada período, apresentaram o maior aumento, em pontos percentuais, na taxa de óbito durante a internação? Considere o período pela data de alta: 2008–2012 versus 2019–2023. Liste os 10 primeiros.",
+  "sql": "WITH p1 AS (SELECT DIAG_PRINC AS cid, COUNT(*) AS n1, SUM(CASE WHEN MORTE THEN 1 ELSE 0 END) AS m1 FROM internacao WHERE year(DT_SAIDA) BETWEEN 2008 AND 2012 GROUP BY DIAG_PRINC), p2 AS (SELECT DIAG_PRINC AS cid, COUNT(*) AS n2, SUM(CASE WHEN MORTE THEN 1 ELSE 0 END) AS m2 FROM internacao WHERE year(DT_SAIDA) BETWEEN 2019 AND 2023 GROUP BY DIAG_PRINC), taxas AS (SELECT p1.cid, n1, n2, m1, m2, m1 * 100.0 / NULLIF(n1, 0) AS taxa1, m2 * 100.0 / NULLIF(n2, 0) AS taxa2 FROM p1 JOIN p2 ON p1.cid = p2.cid WHERE n1 >= 1000 AND n2 >= 1000) SELECT taxas.cid, COALESCE(c.DESCRICAO, cm.DESCRICAO, taxas.cid) AS diagnostico, n1 AS internacoes_2008_2012, n2 AS internacoes_2019_2023, ROUND(taxa1, 2) AS taxa_2008_2012, ROUND(taxa2, 2) AS taxa_2019_2023, ROUND(taxa2 - taxa1, 2) AS aumento_pontos_percentuais FROM taxas LEFT JOIN cid c ON taxas.cid = c.CID LEFT JOIN cid_manuais cm ON taxas.cid = cm.CID ORDER BY aumento_pontos_percentuais DESC, taxas.cid LIMIT 10",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "cid",
+      "diagnostico",
+      "internacoes_2008_2012",
+      "internacoes_2019_2023",
+      "taxa_2008_2012",
+      "taxa_2019_2023",
+      "aumento_pontos_percentuais"
+    ],
+    "rows": [
+      [
+        "E872",
+        "Acidose",
+        1485,
+        2653,
+        9.29,
+        34.3,
+        25.01
+      ],
+      [
+        "R579",
+        "Choque NE",
+        2752,
+        8667,
+        51.2,
+        66.67,
+        15.47
+      ],
+      [
+        "C768",
+        "Lesao invasiva outr localiz e mal definidas",
+        8749,
+        2969,
+        13.34,
+        26.91,
+        13.57
+      ],
+      [
+        "R570",
+        "Choque cardiogenico",
+        24215,
+        29392,
+        61.5,
+        74.4,
+        12.89
+      ],
+      [
+        "A408",
+        "Outr septicemias estreptococicas",
+        19070,
+        5918,
+        29.48,
+        41.5,
+        12.02
+      ],
+      [
+        "I713",
+        "Aneurisma da aorta abdominal roto",
+        3458,
+        3787,
+        27.67,
+        39.19,
+        11.51
+      ],
+      [
+        "C23",
+        "Neopl malig da vesicula biliar",
+        19001,
+        11822,
+        6.01,
+        17.21,
+        11.2
+      ],
+      [
+        "I130",
+        "Doenc cardiaca e renal hipert c/insufic card",
+        2035,
+        1158,
+        1.67,
+        12.26,
+        10.59
+      ],
+      [
+        "J171",
+        "Pneumonia em doenc virais COP",
+        1745,
+        1116,
+        3.72,
+        14.16,
+        10.43
+      ],
+      [
+        "J182",
+        "Pneumonia hipostatica NE",
+        1288,
+        1122,
+        4.35,
+        14.71,
+        10.36
+      ]
+    ],
+    "truncated": false,
+    "seconds": 14.323060666967649
+  },
+  "difficulty": "hard",
+  "category": "agregacao_complexa"
+}

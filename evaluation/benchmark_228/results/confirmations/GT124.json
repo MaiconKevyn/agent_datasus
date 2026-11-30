@@ -1,0 +1,141 @@
+{
+  "id": "GT124",
+  "original": {
+    "id": "GT124",
+    "difficulty": "hard",
+    "question": "Qual a média móvel de 3 anos de internações no estado do RS por ano (2008-2023)?",
+    "query": "SELECT ano, total_internacoes, ROUND(AVG(total_internacoes) OVER (ORDER BY ano ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), 0) AS media_movel_3anos FROM (SELECT EXTRACT(YEAR FROM i.\"DT_INTER\") AS ano, COUNT(*) AS total_internacoes FROM internacoes i JOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\" WHERE mu.\"SG_UF\" = 'RS' AND i.\"DT_INTER\" IS NOT NULL AND EXTRACT(YEAR FROM i.\"DT_INTER\") BETWEEN 2008 AND 2023 GROUP BY ano) sub ORDER BY ano;",
+    "tables": [
+      "internacoes",
+      "municipios"
+    ],
+    "notes": "HARD: AVG() OVER (ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) window function over a subquery with JOIN + EXTRACT. First 2 rows have partial windows (1 and 2 years respectively). Result: 16 rows; 2010: 722,515 avg; 2023: ~736k avg (3-year smoothed trend).",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... FROM i.\"DT_INTER\") AS ano, COUNT(*) AS total_internacoes FROM internacoes i JOIN municipios mu ON i.\"MUNIC_RES\" = mu....\n                                                                          ^",
+    "seconds": 0.0006901249871589243,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual a média móvel de 3 anos de internações no estado do RS por ano (2008-2023)?",
+    "sql": "SELECT ano, total_internacoes, ROUND(AVG(total_internacoes) OVER (ORDER BY ano ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), 0) AS media_movel_3anos FROM (SELECT year(i.DT_SAIDA) AS ano, COUNT(*) AS total_internacoes FROM internacao i JOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\" WHERE mu.\"SG_UF\" = 'RS' AND i.DT_SAIDA IS NOT NULL AND year(i.DT_SAIDA) BETWEEN 2008 AND 2023 GROUP BY ano) sub ORDER BY ano",
+    "category": "agregacao_complexa",
+    "prior_reason": "'No estado do RS' aceita residência ou local do atendimento."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual foi a média móvel de 3 anos das internações de residentes no estado do RS, agrupadas pelo ano de admissão, de 2008 a 2023?",
+    "sql": "SELECT ano, total_internacoes, ROUND(AVG(total_internacoes) OVER (ORDER BY ano ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), 0) AS media_movel_3anos FROM (SELECT year(i.DT_INTER) AS ano, COUNT(*) AS total_internacoes FROM internacao i JOIN municipios mu ON i.MUNIC_RES = mu.CO_MUNICIPIO_6D WHERE mu.SG_UF = 'RS' AND year(i.DT_INTER) BETWEEN 2008 AND 2023 GROUP BY ano) sub ORDER BY ano",
+    "reason": "A candidata usa o ano de alta (DT_SAIDA), mas a consulta original agrupava pelo ano de admissão (DT_INTER); foi restaurada essa escolha. O filtro por MUNIC_RES representa residência no RS, não localização do hospital, e isso foi explicitado na pergunta. A junção com municipios pode excluir registros de regiões administrativas do DF, mas não afeta o recorte de residentes no RS. As primeiras duas médias móveis usam janelas parciais, conforme a janela SQL especificada.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Qual foi a média móvel de 3 anos das internações de residentes no estado do RS, agrupadas pelo ano de admissão, de 2008 a 2023?",
+      "reason": "A redação candidata esclarece que o recorte estadual é pela residência do paciente e que o ano é o da admissão, conforme MUNIC_RES e DT_INTER na consulta. A contagem é por AIH, e a janela calcula a média móvel dos três anos disponíveis até cada ano; nos dois primeiros anos, a janela é parcial."
+    }
+  },
+  "status": "Invalid",
+  "question": "Qual foi a média móvel de 3 anos das internações de residentes no estado do RS, agrupadas pelo ano de admissão, de 2008 a 2023?",
+  "sql": "SELECT ano, total_internacoes, ROUND(AVG(total_internacoes) OVER (ORDER BY ano ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), 0) AS media_movel_3anos FROM (SELECT year(i.DT_INTER) AS ano, COUNT(*) AS total_internacoes FROM internacao i JOIN municipios mu ON i.MUNIC_RES = mu.CO_MUNICIPIO_6D WHERE mu.SG_UF = 'RS' AND year(i.DT_INTER) BETWEEN 2008 AND 2023 GROUP BY ano) sub ORDER BY ano",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "ano",
+      "total_internacoes",
+      "media_movel_3anos"
+    ],
+    "rows": [
+      [
+        2008,
+        719196,
+        719196.0
+      ],
+      [
+        2009,
+        729539,
+        724368.0
+      ],
+      [
+        2010,
+        722677,
+        723804.0
+      ],
+      [
+        2011,
+        710975,
+        721064.0
+      ],
+      [
+        2012,
+        723531,
+        719061.0
+      ],
+      [
+        2013,
+        738183,
+        724230.0
+      ],
+      [
+        2014,
+        764249,
+        741988.0
+      ],
+      [
+        2015,
+        759829,
+        754087.0
+      ],
+      [
+        2016,
+        750360,
+        758146.0
+      ],
+      [
+        2017,
+        753112,
+        754434.0
+      ],
+      [
+        2018,
+        747394,
+        750289.0
+      ],
+      [
+        2019,
+        769415,
+        756640.0
+      ],
+      [
+        2020,
+        664747,
+        727185.0
+      ],
+      [
+        2021,
+        719533,
+        717898.0
+      ],
+      [
+        2022,
+        772181,
+        718820.0
+      ],
+      [
+        2023,
+        799640,
+        763785.0
+      ]
+    ],
+    "truncated": false,
+    "seconds": 14.774102540977765
+  },
+  "difficulty": "hard",
+  "category": "agregacao_complexa",
+  "confirmation": {
+    "ok": false,
+    "status": "Invalid",
+    "reason": "O recorte por ano de admissão é uma interpretação explicitada pela pergunta reformulada, e a consulta conta internações de residentes no RS. Porém, a janela `ROWS BETWEEN 2 PRECEDING AND CURRENT ROW` calcula médias com apenas 1 ou 2 anos nas primeiras linhas; esses valores não são médias de 3 anos."
+  }
+}

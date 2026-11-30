@@ -1,0 +1,97 @@
+{
+  "state": "answered",
+  "answer": "Entre as internações com raça/cor informada, 50,21% foram de pessoas pardas, 42,91% de pessoas brancas, 4,88% de pessoas pretas, 1,64% de pessoas amarelas e 0,36% de pessoas indígenas. O cálculo exclui os registros sem informação do numerador e do denominador.",
+  "sql": "WITH contagens AS (\n    SELECT i.RACA_COR AS codigo_raca_cor,\n           COALESCE(r.DESCRICAO, 'Não informado') AS raca_cor,\n           COUNT(*) AS internacoes\n    FROM internacao i\n    LEFT JOIN raca_cor r ON r.RACA_COR = i.RACA_COR\n    WHERE i.RACA_COR <> 99\n    GROUP BY i.RACA_COR, COALESCE(r.DESCRICAO, 'Não informado')\n)\nSELECT codigo_raca_cor,\n       raca_cor,\n       internacoes,\n       ROUND(100.0 * internacoes / SUM(internacoes) OVER (), 2) AS percentual\nFROM contagens\nORDER BY percentual DESC\nLIMIT 10000",
+  "rows": [
+    [
+      3,
+      "Parda",
+      81997213,
+      50.21
+    ],
+    [
+      1,
+      "Branca",
+      70083044,
+      42.91
+    ],
+    [
+      2,
+      "Preta",
+      7966355,
+      4.88
+    ],
+    [
+      4,
+      "Amarela",
+      2680163,
+      1.64
+    ],
+    [
+      5,
+      "Indígena",
+      588244,
+      0.36
+    ]
+  ],
+  "columns": [
+    "codigo_raca_cor",
+    "raca_cor",
+    "internacoes",
+    "percentual"
+  ],
+  "sql_seconds": 0.745936207997147,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.803548166004475,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12317,
+        "completion_tokens": 401,
+        "total_tokens": 12718,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 25,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 82,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 680,
+        "completion_tokens": 80,
+        "total_tokens": 760,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 6.413651083013974,
+  "system": "text-to-sql-chatbot",
+  "id": "GT178",
+  "question": "Qual a distribuição percentual das internações por raça/cor, excluindo as sem informação?"
+}

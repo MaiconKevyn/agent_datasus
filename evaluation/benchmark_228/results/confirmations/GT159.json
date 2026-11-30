@@ -1,0 +1,54 @@
+{
+  "id": "GT159",
+  "original": {
+    "id": "GT159",
+    "difficulty": "easy",
+    "question": "Quantas internacoes estao com valor total nulo?",
+    "query": "SELECT COUNT(*) AS internacoes_valor_total_nulo FROM internacoes WHERE \"VAL_TOT\" IS NULL;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Tema: qualidade de dados. Metrica: count. Denominador/escopo: internacoes com VAL_TOT nulo. Conta registros sem VAL_TOT informado.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT COUNT(*) AS internacoes_valor_total_nulo FROM internacoes WHERE \"VAL_TOT\" IS NULL;\n                                                             ^",
+    "seconds": 0.0006132920389063656,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantas internacoes estao com valor total nulo?",
+    "sql": "SELECT COUNT(*) AS internacoes_valor_total_nulo FROM internacao WHERE \"VAL_TOT\" IS NULL",
+    "category": "filtro",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Quantas internações estão com valor total nulo?",
+    "reason": "A consulta conta diretamente as internações com VAL_TOT nulo na tabela internacao, preservando a intenção original. O resultado é 0."
+  },
+  "status": "Corrected",
+  "question": "Quantas internações estão com valor total nulo?",
+  "sql": "SELECT COUNT(*) AS internacoes_valor_total_nulo FROM internacao WHERE \"VAL_TOT\" IS NULL",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "internacoes_valor_total_nulo"
+    ],
+    "rows": [
+      [
+        0
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.000324999971780926
+  },
+  "difficulty": "easy",
+  "category": "filtro",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta pede a contagem de internações cujo VAL_TOT é nulo. O SQL consulta a tabela correta, aplica exatamente esse filtro e COUNT(*) conta linhas de internação; como cada linha representa uma AIH única, não há duplicação por joins nem problema de unidade. Não acrescenta filtros de período ou de população que alterem o escopo. O resultado informado, 0, corresponde à ausência de valores nulos."
+  }
+}

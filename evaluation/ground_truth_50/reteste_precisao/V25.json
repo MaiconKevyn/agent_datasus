@@ -1,0 +1,32 @@
+{
+  "pergunta": "Entre as internações com alta em 2014 por óbito e CID de causa da morte preenchido, quantas tinham a mesma categoria de três caracteres no CID de morte e no diagnóstico principal, mas códigos completos diferentes? Ignore causa nula, vazia ou 0000.",
+  "segundos": 3.60639899992384,
+  "estado": "respondido",
+  "resposta": "Internações com alta em 2014 por óbito, com CID de causa preenchido e mesma categoria CID de três caracteres, mas código completo diferente: 6.239.",
+  "turno": "70cf1486926f4f089d1ebd688dafc130",
+  "contexto": [],
+  "consulta": {
+    "linhas": [
+      [
+        6239
+      ]
+    ],
+    "colunas": [
+      "internacoes"
+    ],
+    "rotulos": [
+      "internacoes"
+    ],
+    "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao i\nWHERE year(i.DT_SAIDA) = 2014\n  AND i.MORTE = TRUE\n  AND i.CID_MORTE NOT IN ('', '0000')\n  AND substr(i.CID_MORTE, 1, 3) = substr(i.DIAG_PRINC, 1, 3)\n  AND i.CID_MORTE <> i.DIAG_PRINC;",
+    "parametros": [],
+    "truncado": false
+  },
+  "opcoes": [],
+  "metricas": {
+    "modelo_ms": 2975.62,
+    "chamadas": 1,
+    "sql_ms": 628.87,
+    "total_ms": 3604.74,
+    "app_ms": 0.25
+  }
+}

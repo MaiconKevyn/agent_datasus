@@ -1,0 +1,56 @@
+{
+  "id": "GT187",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf_res",
+      "valor_total",
+      "_base",
+      "_validos_valor_total"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "MA",
+        7780473718.578686,
+        7794187,
+        7794187
+      ],
+      [
+        "RS",
+        23982815639.138626,
+        13478037,
+        13478037
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": true,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "agregacao",
+  "reason": "A resposta apresenta os dois estados e seus totais, compatíveis com o resultado efetivamente obtido ao arredondar as somas: MA R$ 7.780.473.718,58 e RS R$ 23.982.815.639,14. Porém, diferem dos valores de referência calculados com precisão decimal: MA R$ 7.780.473.718,55 e RS R$ 23.982.815.639,20. A diferença de poucos centavos decorre da agregação sem conversão decimal no SQL executado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores informados correspondem aos resultados SQL para MA e RS, arredondados para centavos. O filtro identifica a UF de residência pela junção com municípios; a consulta não indica uma afirmação adicional sobre período além do intervalo geral da base."
+  }
+}

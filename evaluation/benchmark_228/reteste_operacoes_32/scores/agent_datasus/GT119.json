@@ -1,0 +1,119 @@
+{
+  "id": "GT119",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "especialidade",
+      "sexo",
+      "uti_valor_medio_positivo",
+      "uti_valor_medio",
+      "_base",
+      "_validos_uti_valor_medio_positivo",
+      "_validos_uti_valor_medio"
+    ],
+    "row_count": 32,
+    "rows": [
+      [
+        "Cirúrgico",
+        "Feminino",
+        2799.3187434243987,
+        217.33924251893671,
+        34030646,
+        2642141,
+        34030646
+      ],
+      [
+        "Cirúrgico",
+        "Masculino",
+        3053.9153985580274,
+        316.23362384480146,
+        33923239,
+        3512759,
+        33923239
+      ],
+      [
+        "Clínico",
+        "Feminino",
+        5016.912318658141,
+        364.1824425831585,
+        38647833,
+        2805483,
+        38647833
+      ],
+      [
+        "Clínico",
+        "Masculino",
+        5150.811819932837,
+        459.4026163824874,
+        37994858,
+        3388774,
+        37994858
+      ],
+      [
+        "Crônicos",
+        "Feminino",
+        null,
+        0.0,
+        181457,
+        0,
+        181457
+      ],
+      [
+        "Crônicos",
+        "Masculino",
+        null,
+        0.0,
+        222745,
+        0,
+        222745
+      ],
+      [
+        "Leito dia / AIDS",
+        "Feminino",
+        2523.236666666667,
+        0.39283375282181693,
+        38539,
+        6,
+        38539
+      ],
+      [
+        "Leito dia / AIDS",
+        "Masculino",
+        1025.528888888889,
+        0.10572099469663128,
+        87303,
+        9,
+        87303
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta, para cada especialidade e sexo, a média do valor de UTI entre AIHs com valor registrado, incluindo zeros, que corresponde ao pedido e aos resultados da execução. Também informa separadamente a média considerando apenas valores positivos; essa informação extra está corretamente identificada e sustentada pelos dados. O SQL agrupa por especialidade e sexo e calcula ambas as médias, incluindo a solicitada. A representação não é equivalente à saída esperada no comparador, que contém somente a média positiva e 22 grupos, enquanto o SQL executado inclui a média com zeros e 32 grupos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os rótulos de especialidade e sexo correspondem ao mapeamento da consulta e aos metadados; as médias apresentadas correspondem aos resultados nativos, arredondados a duas casas. A coluna de média positiva considera VAL_UTI > 0; a outra inclui zeros. Os grupos sem cobrança positiva são corretamente indicados como sem média nessa coluna. A observação de que a unidade de análise são AIHs e a referência a 2008–2025 são compatíveis com o catálogo."
+  }
+}

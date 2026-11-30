@@ -1,0 +1,126 @@
+{
+  "state": "answerable",
+  "answer": "A taxa aumentou dos três primeiros quintis até o quarto e caiu no quinto:\n\n| Quintil de PIB per capita | AIHs por mil habitantes |\n|---|---:|\n| 1º | 52,8 |\n| 2º | 56,2 |\n| 3º | 58,3 |\n| 4º | 61,0 |\n| 5º | 52,7 |\n\nAssim, o quarto quintil teve a maior taxa; o quinto, a menor. Cada quintil reúne 1.114 municípios.",
+  "sql": "WITH municipios_elegiveis AS ( SELECT s.CO_MUNICIPIO_6D, s.VL_PIB_PERCAPITA, s.QT_POPULACAO, NTILE(5) OVER ( ORDER BY s.VL_PIB_PERCAPITA, s.CO_MUNICIPIO_6D ) AS quintil FROM socioeconomico s WHERE s.NU_ANO = 2021 AND s.VL_PIB_PERCAPITA IS NOT NULL AND s.QT_POPULACAO IS NOT NULL ), aihs_por_municipio AS ( SELECT i.MUNIC_RES AS CO_MUNICIPIO_6D, COUNT(*) AS total_aihs FROM internacao i WHERE i.DT_INTER >= DATE '2021-01-01' AND i.DT_INTER < DATE '2022-01-01' GROUP BY i.MUNIC_RES ) SELECT m.quintil, COUNT(*) AS total_municipios, MIN(m.VL_PIB_PERCAPITA) AS pib_per_capita_minimo, MAX(m.VL_PIB_PERCAPITA) AS pib_per_capita_maximo, SUM(COALESCE(a.total_aihs, 0)) AS total_aihs, SUM(m.QT_POPULACAO) AS populacao_total, SUM(COALESCE(a.total_aihs, 0)) * 1000.0 / NULLIF(SUM(m.QT_POPULACAO), 0) AS aihs_por_mil_habitantes FROM municipios_elegiveis m LEFT JOIN aihs_por_municipio a ON a.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D GROUP BY m.quintil ORDER BY m.quintil;",
+  "rows": [
+    {
+      "quintil": 1,
+      "total_municipios": 1114,
+      "pib_per_capita_minimo": 18051.0,
+      "pib_per_capita_maximo": 94741.0,
+      "total_aihs": 276564,
+      "populacao_total": 5236111,
+      "aihs_por_mil_habitantes": 52.81858998023533
+    },
+    {
+      "quintil": 2,
+      "total_municipios": 1114,
+      "pib_per_capita_minimo": 94776.0,
+      "pib_per_capita_maximo": 184400.0,
+      "total_aihs": 543566,
+      "populacao_total": 9664862,
+      "aihs_por_mil_habitantes": 56.24146521698913
+    },
+    {
+      "quintil": 3,
+      "total_municipios": 1114,
+      "pib_per_capita_minimo": 184428.0,
+      "pib_per_capita_maximo": 351480.0,
+      "total_aihs": 907877,
+      "populacao_total": 15561823,
+      "aihs_por_mil_habitantes": 58.34001581948336
+    },
+    {
+      "quintil": 4,
+      "total_municipios": 1114,
+      "pib_per_capita_minimo": 352243.0,
+      "pib_per_capita_maximo": 924146.0,
+      "total_aihs": 1524756,
+      "populacao_total": 24995075,
+      "aihs_por_mil_habitantes": 61.00225744471661
+    },
+    {
+      "quintil": 5,
+      "total_municipios": 1114,
+      "pib_per_capita_minimo": 924897.0,
+      "pib_per_capita_maximo": 828980747.0,
+      "total_aihs": 8313765,
+      "populacao_total": 157859768,
+      "aihs_por_mil_habitantes": 52.66550879512252
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.17416620254516602,
+  "executed": true,
+  "kind": "answered",
+  "latency": 14.701865041046403,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8706,
+        "completion_tokens": 748,
+        "total_tokens": 9454,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 61,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 179,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 9532,
+        "completion_tokens": 817,
+        "total_tokens": 10349,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 887,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 290,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 992,
+        "completion_tokens": 117,
+        "total_tokens": 1109,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 15.77149674994871,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT223",
+  "question": "Como varia, por quintil de PIB per capita de 2021, a taxa de AIHs por mil habitantes entre os municípios com PIB per capita e população disponíveis nesse ano? Considere as internações iniciadas em 2021 e o município de residência do paciente."
+}

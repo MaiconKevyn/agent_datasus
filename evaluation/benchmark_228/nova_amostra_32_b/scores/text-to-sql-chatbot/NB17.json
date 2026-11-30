@@ -1,0 +1,47 @@
+{
+  "id": "NB17",
+  "system": "text-to-sql-chatbot",
+  "category": "Território",
+  "difficulty": "fácil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cnes_diferentes"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        74
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 74,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 74 CNES distintos, correspondendo ao resultado obtido e ao esperado. O SQL conta CNES distintos para internações com MUNIC_RES = 120040 e DT_INTER no ano de 2012, sem restringir a UF. A ressalva sobre usar a data de entrada esclarece a interpretação de “iniciadas” e é compatível com a consulta.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O SQL retorna 74 CNES distintos para internações com MUNIC_RES = 120040 e DT_INTER em 2012, sustentando a contagem e o critério descrito. A residência como geografia do paciente e a contagem de estabelecimentos pelo CNES são compatíveis com o catálogo. A ressalva de que o resultado pode diferir do recorte por DT_SAIDA também é correta."
+  }
+}

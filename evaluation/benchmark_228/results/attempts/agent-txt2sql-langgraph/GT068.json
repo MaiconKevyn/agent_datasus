@@ -1,0 +1,100 @@
+{
+  "state": "answerable",
+  "answer": "Os 10 procedimentos mais comuns, contando cada internação uma única vez por procedimento, são:\n\n1. Parto normal — 17.714.531 internações\n2. Tratamento de pneumonias ou influenza (gripe) — 11.962.505\n3. Parto cesariano — 11.426.853\n4. Tratamento de doenças infecciosas intestinais — 4.765.150\n5. Tratamento de outras doenças bacterianas — 4.592.711\n6. Tratamento c/ cirurgias múltiplas — 4.393.964\n7. Tratamento das doenças crônicas das vias aéreas inferiores — 4.058.453\n8. Tratamento de insuficiência cardíaca — 4.041.532\n9. Diagnóstico e/ou atendimento de urgência em clínica médica — 3.735.057\n10. Tratamento de intercorrências clínicas na gravidez — 3.642.515",
+  "sql": "WITH internacoes_por_procedimento AS ( SELECT DISTINCT N_AIH, PROC_REA FROM internacao_procedimento WHERE N_AIH IS NOT NULL AND PROC_REA IS NOT NULL ) SELECT p.NOME_PROC AS procedimento, COUNT(*) AS total_internacoes FROM internacoes_por_procedimento ip JOIN procedimentos p ON ip.PROC_REA = p.PROC_REA GROUP BY p.PROC_REA, p.NOME_PROC ORDER BY total_internacoes DESC, procedimento LIMIT 10;",
+  "rows": [
+    {
+      "procedimento": "PARTO NORMAL",
+      "total_internacoes": 17714531
+    },
+    {
+      "procedimento": "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+      "total_internacoes": 11962505
+    },
+    {
+      "procedimento": "PARTO CESARIANO",
+      "total_internacoes": 11426853
+    },
+    {
+      "procedimento": "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+      "total_internacoes": 4765150
+    },
+    {
+      "procedimento": "TRATAMENTO DE OUTRAS DOENCAS BACTERIANAS",
+      "total_internacoes": 4592711
+    },
+    {
+      "procedimento": "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+      "total_internacoes": 4393964
+    },
+    {
+      "procedimento": "TRATAMENTO DAS DOENCAS CRONICAS DAS VIAS AEREAS INFERIORES",
+      "total_internacoes": 4058453
+    },
+    {
+      "procedimento": "TRATAMENTO DE INSUFICIENCIA CARDIACA",
+      "total_internacoes": 4041532
+    },
+    {
+      "procedimento": "DIAGNOSTICO E/OU ATENDIMENTO DE URGENCIA EM CLINICA MEDICA",
+      "total_internacoes": 3735057
+    },
+    {
+      "procedimento": "TRATAMENTO DE INTERCORRENCIAS CLINICAS NA GRAVIDEZ",
+      "total_internacoes": 3642515
+    }
+  ],
+  "error": null,
+  "sql_seconds": 9.15524673461914,
+  "executed": true,
+  "kind": "answered",
+  "latency": 13.978187792003155,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8675,
+        "completion_tokens": 218,
+        "total_tokens": 8893,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 30,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 531,
+        "completion_tokens": 208,
+        "total_tokens": 739,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 15.441792334022466,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT068",
+  "question": "Quais são os 10 procedimentos mais comuns entre as internações, contando cada internação uma única vez por procedimento?"
+}

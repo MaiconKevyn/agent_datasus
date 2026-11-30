@@ -1,0 +1,54 @@
+{
+  "id": "GT030",
+  "original": {
+    "id": "GT030",
+    "difficulty": "easy",
+    "question": "Quantas mulheres foram internadas?",
+    "query": "SELECT COUNT(*) AS total_mulheres FROM internacoes WHERE \"SEXO\" = 3;",
+    "tables": [
+      "internacoes"
+    ],
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT COUNT(*) AS total_mulheres FROM internacoes WHERE \"SEXO\" = 3;\n                                               ^",
+    "seconds": 0.0006217079935595393,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantas mulheres foram internadas?",
+    "sql": "SELECT COUNT(*) AS total_mulheres FROM internacao WHERE \"SEXO\" = 3",
+    "category": "filtro",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Quantas mulheres foram internadas?",
+    "reason": "O fato contém os códigos de sexo 1 e 3, e 3 corresponde a feminino. Como cada linha representa uma AIH, a contagem com SEXO = 3 mede o número de internações de mulheres."
+  },
+  "status": "Corrected",
+  "question": "Quantas internações de pacientes do sexo feminino foram registradas?",
+  "sql": "SELECT COUNT(*) AS internacoes_femininas FROM internacao WHERE SEXO IN (2,3)",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "internacoes_femininas"
+    ],
+    "rows": [
+      [
+        123759548
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.15952787501737475
+  },
+  "difficulty": "easy",
+  "category": "filtro",
+  "manual_reason": "Contar AIHs femininas; não há identificador para deduplicar mulheres.",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta final preserva o sentido da original ao interpretar “quantas mulheres foram internadas” como contagem de internações de pacientes do sexo feminino; o SQL conta linhas da tabela internacao, cuja unidade é uma AIH/internação, não pessoas únicas. SEXO IN (2,3) é um filtro seguro para feminino: no fato só ocorre o código 3, e o 2 não altera o resultado. Não há joins, duplicação, denominador ou recorte temporal não solicitado. A resposta deve ser entendida como contagem de internações na cobertura da base, não de mulheres únicas."
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "id": "GT213",
+  "system": "agent-txt2sql-langgraph",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "faixa_etaria",
+      "caracter_internacao",
+      "total_internacoes",
+      "obitos",
+      "taxa_mortalidade"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "Menores de 18",
+        "Eletivo",
+        6253221,
+        34183,
+        0.00546646280372947
+      ],
+      [
+        "Menores de 18",
+        "Urgência",
+        33085473,
+        423080,
+        0.012787485311151514
+      ],
+      [
+        "18-39",
+        "Eletivo",
+        11762067,
+        49312,
+        0.004192460389827741
+      ],
+      [
+        "18-39",
+        "Urgência",
+        60450294,
+        572250,
+        0.009466455200366767
+      ],
+      [
+        "40-59",
+        "Eletivo",
+        14132750,
+        168681,
+        0.011935469034688931
+      ],
+      [
+        "40-59",
+        "Urgência",
+        30291208,
+        1718215,
+        0.05672322477201966
+      ],
+      [
+        "60-79",
+        "Eletivo",
+        10474315,
+        311411,
+        0.029730917964563792
+      ],
+      [
+        "60-79",
+        "Urgência",
+        30963315,
+        3558360,
+        0.11492180343093109
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta compara as taxas de urgência e eletivas nas cinco faixas etárias, com valores que correspondem aos resultados arredondados em porcentagem. As taxas são maiores em urgências em todas as faixas e aumentam com a idade nos dois tipos. A diferença também cresce a partir dos 40 anos. O SQL retorna as mesmas taxas como frações — por exemplo, 0,00547 equivale a 0,55% — e usa rótulos equivalentes para as faixas e os tipos de internação.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As taxas apresentadas correspondem às taxas calculadas na execução, arredondadas para porcentagens. A afirmação de que a mortalidade é maior nas urgências em todas as faixas e de que as taxas sobem com a idade nos dois grupos também é sustentada pelos resultados. A diferença entre os grupos é maior a partir de 40 anos."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 2.703.251.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "CID principal (código) = I64 (Acidente vascular cerebral, não especificado como hemorrágico ou isquêmico)",
+    "Descrições dos diagnósticos: DATASUS CID-10 V2008."
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE lower(strip_accents(i.DIAG_PRINC)) = lower(strip_accents(?))\nLIMIT 30001",
+  "params": [
+    "I64"
+  ],
+  "rows": [
+    [
+      2703251
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.28825,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.777954375022091,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5715,
+        "input_tokens_details": {
+          "cache_write_tokens": 50,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 50
+          },
+          "cached_tokens": 5662
+        },
+        "output_tokens": 191,
+        "output_tokens_details": {
+          "reasoning_tokens": 80
+        },
+        "total_tokens": 5906
+      }
+    }
+  ],
+  "wall_seconds": 4.114561875001527,
+  "system": "agent_datasus",
+  "id": "GT143",
+  "question": "Quantas internações por acidente vascular cerebral inespecífico foram registradas?"
+}

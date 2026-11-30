@@ -1,0 +1,121 @@
+{
+  "state": "answerable",
+  "answer": "Os dez capítulos CID-10 com mais internações pelo diagnóstico principal são:\n\n1. **XV. Gravidez, parto e puerpério** — 41.827.920\n2. **X. Doenças do aparelho respiratório** — 22.409.110\n3. **XIX. Lesões, envenenamento e outras consequências de causas externas** — 20.987.126\n4. **IX. Doenças do aparelho circulatório** — 20.838.983\n5. **XI. Doenças do aparelho digestivo** — 20.304.448\n6. **I. Algumas doenças infecciosas e parasitárias** — 16.650.558\n7. **XIV. Doenças do aparelho geniturinário** — 14.817.348\n8. **II. Neoplasias [tumores]** — 14.187.094\n9. **XVI. Algumas afecções originadas no período perinatal** — 4.904.104\n10. **XXI. Fatores que influenciam o estado de saúde** — 4.872.336",
+  "sql": "SELECT c.DS_CAPITULO AS capitulo_cid10, COUNT(*) AS total_internacoes FROM internacao AS i JOIN cid AS c ON i.DIAG_PRINC = c.CID GROUP BY c.DS_CAPITULO ORDER BY total_internacoes DESC LIMIT 10;",
+  "rows": [
+    {
+      "capitulo_cid10": "XV. Gravidez, parto e puerpério",
+      "total_internacoes": 41827920
+    },
+    {
+      "capitulo_cid10": "X. Doenças do aparelho respiratório",
+      "total_internacoes": 22409110
+    },
+    {
+      "capitulo_cid10": "XIX. Lesões, envenenamento e outras consequências de causas externas",
+      "total_internacoes": 20987126
+    },
+    {
+      "capitulo_cid10": "IX. Doenças do aparelho circulatório",
+      "total_internacoes": 20838983
+    },
+    {
+      "capitulo_cid10": "XI. Doenças do aparelho digestivo",
+      "total_internacoes": 20304448
+    },
+    {
+      "capitulo_cid10": "I. Algumas doenças infecciosas e parasitárias",
+      "total_internacoes": 16650558
+    },
+    {
+      "capitulo_cid10": "XIV. Doenças do aparelho geniturinário",
+      "total_internacoes": 14817348
+    },
+    {
+      "capitulo_cid10": "II. Neoplasias [tumores]",
+      "total_internacoes": 14187094
+    },
+    {
+      "capitulo_cid10": "XVI. Algumas afecções originadas no período perinatal",
+      "total_internacoes": 4904104
+    },
+    {
+      "capitulo_cid10": "XXI. Fatores que influenciam o estado de saúde",
+      "total_internacoes": 4872336
+    }
+  ],
+  "error": null,
+  "sql_seconds": 1.6230661869049072,
+  "executed": true,
+  "kind": "answered",
+  "latency": 9.3714216669905,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8670,
+        "completion_tokens": 205,
+        "total_tokens": 8875,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 25,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 43,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8902,
+        "completion_tokens": 280,
+        "total_tokens": 9182,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 257,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 131,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 493,
+        "completion_tokens": 249,
+        "total_tokens": 742,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 10.564551333955023,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT174",
+  "question": "Quais são os dez capítulos CID-10 do diagnóstico principal com maior número de internações?"
+}

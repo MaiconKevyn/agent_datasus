@@ -1,0 +1,115 @@
+{
+  "id": "GT078",
+  "system": "text-to-sql-chatbot",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "faixa_etaria",
+      "posicao",
+      "cid",
+      "diagnostico",
+      "internacoes"
+    ],
+    "row_count": 30,
+    "rows": [
+      [
+        "18 a 64 anos",
+        1,
+        "O800",
+        "Parto espontaneo cefalico",
+        11925481
+      ],
+      [
+        "18 a 64 anos",
+        2,
+        "O809",
+        "Parto unico espontaneo NE",
+        3026140
+      ],
+      [
+        "18 a 64 anos",
+        3,
+        "Z302",
+        "Esterilizacao",
+        2101812
+      ],
+      [
+        "18 a 64 anos",
+        4,
+        "O829",
+        "Parto p/cesariana NE",
+        1601452
+      ],
+      [
+        "18 a 64 anos",
+        5,
+        "O821",
+        "Parto p/cesariana de emergencia",
+        1566789
+      ],
+      [
+        "18 a 64 anos",
+        6,
+        "N390",
+        "Infecc do trato urinario de localiz NE",
+        1333748
+      ],
+      [
+        "18 a 64 anos",
+        7,
+        "O820",
+        "Parto p/cesariana eletiva",
+        1291337
+      ],
+      [
+        "18 a 64 anos",
+        8,
+        "J189",
+        "Pneumonia NE",
+        1266812
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "O texto informa corretamente os três principais diagnósticos e suas contagens em cada faixa etária, mas a pergunta solicita os dez de cada faixa. Dizer que a lista completa está no resultado não substitui apresentar os itens na resposta textual. Os valores citados coincidem com a execução; o SQL calcula os dez diagnósticos por faixa, e as 30 linhas exibidas correspondem aos diagnósticos e contagens esperados, apesar de diferenças nos rótulos das faixas e de colunas auxiliares.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As contagens e os diagnósticos citados coincidem com as linhas do resultado SQL. As faixas etárias correspondem aos filtros usados: menos de 18, de 18 a 64 e, pelo rótulo “acima de 64”, 65 anos ou mais. O texto também identifica corretamente o diagnóstico principal como critério e a data de alta como referência do período. A resposta não reproduz os dez itens de cada faixa, mas essa falta de cobertura não constitui alucinação."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta informa corretamente os três primeiros motivos e suas contagens em cada faixa etária. Porém, não apresenta os dez motivos solicitados: dizer que a lista completa está no resultado não substitui enumerá-la no texto. Também afirma que o período observado é definido pela data de alta, mas a consulta executada não contém filtro ou definição de período por data de alta. O SQL calcula os dez diagnósticos principais por faixa etária; seus rótulos diferem, mas correspondem às faixas pedidas, e os diagnósticos e valores exibidos coincidem com os esperados.",
+    "review": {
+      "label": "Partially Correct",
+      "complete": false,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": true,
+      "sql_equivalent_representation": true,
+      "cause": "redacao",
+      "reason": "O texto informa corretamente os três principais diagnósticos e suas contagens em cada faixa etária, mas a pergunta solicita os dez de cada faixa. Dizer que a lista completa está no resultado não substitui apresentar os itens na resposta textual. Os valores citados coincidem com a execução; o SQL calcula os dez diagnósticos por faixa, e as 30 linhas exibidas correspondem aos diagnósticos e contagens esperados, apesar de diferenças nos rótulos das faixas e de colunas auxiliares."
+    }
+  }
+}

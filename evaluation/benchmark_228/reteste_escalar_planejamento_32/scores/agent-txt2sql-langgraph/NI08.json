@@ -1,0 +1,58 @@
+{
+  "id": "NI08",
+  "system": "agent-txt2sql-langgraph",
+  "category": "Assistência",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano_alta",
+      "diferenca_pontos_percentuais"
+    ],
+    "row_count": 4,
+    "rows": [
+      [
+        2016,
+        19.27102189904278
+      ],
+      [
+        2017,
+        18.4910458959628
+      ],
+      [
+        2018,
+        18.172264546592544
+      ],
+      [
+        2019,
+        17.512290700358058
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta apresenta as quatro diferenças esperadas, arredondadas a duas casas decimais, e a conclusão de que foram positivas em todos os anos é sustentada pelos resultados. Porém, o SQL usa VAL_UTI > 0 e VAL_UTI <= 0, enquanto a referência define os grupos por marca_uti > 0 e marca_uti = 0. A coincidência dos valores arredondados não comprova que os filtros selecionam as mesmas AIHs.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os quatro valores arredondados correspondem aos resultados da execução, e a afirmação de que a taxa com UTI foi maior em todos os anos decorre das diferenças positivas. Observação: a consulta define UTI por VAL_UTI > 0, isto é, valor de UTI faturado, não pelo indicador de uso MARCA_UTI; a resposta descreve fielmente o resultado desse filtro."
+  }
+}

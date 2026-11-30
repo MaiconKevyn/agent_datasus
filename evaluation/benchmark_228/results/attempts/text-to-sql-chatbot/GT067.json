@@ -1,0 +1,146 @@
+{
+  "state": "answered",
+  "answer": "Foram registradas **76.642.691 internações clínicas**, **67.953.885 cirúrgicas** e **37.822.440 obstétricas** — as três especialidades com maior volume. Em seguida aparecem pediatria, com **22.636.907**, e psiquiatria, com **3.121.276**. A contagem abrange todo o período disponível, de 2008 a 2025, sem filtro por ano.",
+  "sql": "SELECT i.ESPEC AS codigo_especialidade,\n       CASE i.ESPEC\n         WHEN 1 THEN 'Cirúrgico'\n         WHEN 2 THEN 'Obstétrico'\n         WHEN 3 THEN 'Clínico'\n         WHEN 4 THEN 'Crônicos'\n         WHEN 5 THEN 'Psiquiatria'\n         WHEN 6 THEN 'Pneumologia sanitária'\n         WHEN 7 THEN 'Pediátrico'\n         WHEN 8 THEN 'Reabilitação'\n         WHEN 9 THEN 'Leito dia / cirúrgico'\n         WHEN 10 THEN 'Leito dia / AIDS'\n         WHEN 11 THEN 'Leito dia / fibrose cística'\n         WHEN 12 THEN 'Leito dia / intercorrência pós-transplante'\n         WHEN 13 THEN 'Leito dia / geriatria'\n         WHEN 14 THEN 'Leito dia / saúde mental'\n         WHEN 17 THEN 'Não documentado'\n         WHEN 87 THEN 'Saúde mental (longa permanência)'\n         ELSE 'Outro / não identificado'\n       END AS especialidade,\n       COUNT(*) AS internacoes\nFROM internacao i\nGROUP BY i.ESPEC, especialidade\nORDER BY internacoes DESC\nLIMIT 10000",
+  "rows": [
+    [
+      3,
+      "Clínico",
+      76642691
+    ],
+    [
+      1,
+      "Cirúrgico",
+      67953885
+    ],
+    [
+      2,
+      "Obstétrico",
+      37822440
+    ],
+    [
+      7,
+      "Pediátrico",
+      22636907
+    ],
+    [
+      5,
+      "Psiquiatria",
+      3121276
+    ],
+    [
+      9,
+      "Leito dia / cirúrgico",
+      2022913
+    ],
+    [
+      4,
+      "Crônicos",
+      404202
+    ],
+    [
+      87,
+      "Saúde mental (longa permanência)",
+      315805
+    ],
+    [
+      8,
+      "Reabilitação",
+      287498
+    ],
+    [
+      14,
+      "Leito dia / saúde mental",
+      248975
+    ],
+    [
+      10,
+      "Leito dia / AIDS",
+      125842
+    ],
+    [
+      6,
+      "Pneumologia sanitária",
+      120359
+    ],
+    [
+      12,
+      "Leito dia / intercorrência pós-transplante",
+      110301
+    ],
+    [
+      13,
+      "Leito dia / geriatria",
+      8476
+    ],
+    [
+      17,
+      "Não documentado",
+      2818
+    ],
+    [
+      11,
+      "Leito dia / fibrose cística",
+      107
+    ]
+  ],
+  "columns": [
+    "codigo_especialidade",
+    "especialidade",
+    "internacoes"
+  ],
+  "sql_seconds": 0.8938124579726718,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 6.957863459014334,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12309,
+        "completion_tokens": 498,
+        "total_tokens": 12807,
+        "prompt_tokens_details": {
+          "cached_tokens": 12306,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 95,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 876,
+        "completion_tokens": 99,
+        "total_tokens": 975,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 7.544364499975927,
+  "system": "text-to-sql-chatbot",
+  "id": "GT067",
+  "question": "Qual a quantidade de internações por especialidade?"
+}

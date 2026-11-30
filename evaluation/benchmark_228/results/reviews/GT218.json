@@ -1,0 +1,118 @@
+{
+  "id": "GT218",
+  "original": {
+    "id": "GT218",
+    "difficulty": "hard",
+    "question": "Quais diagnosticos tiveram maior crescimento percentual de internacoes do periodo 2015-2019 para 2020-2023?",
+    "query": "WITH p1 AS (SELECT \"DIAG_PRINC\" AS cid, COUNT(*) AS total_2015_2019 FROM internacoes WHERE EXTRACT(YEAR FROM \"DT_INTER\") BETWEEN 2015 AND 2019 GROUP BY \"DIAG_PRINC\"), p2 AS (SELECT \"DIAG_PRINC\" AS cid, COUNT(*) AS total_2020_2023 FROM internacoes WHERE EXTRACT(YEAR FROM \"DT_INTER\") BETWEEN 2020 AND 2023 GROUP BY \"DIAG_PRINC\") SELECT c.\"DESCRICAO\" AS diagnostico, p1.total_2015_2019, p2.total_2020_2023, ROUND((p2.total_2020_2023 - p1.total_2015_2019) * 100.0 / NULLIF(p1.total_2015_2019, 0), 2) AS crescimento_percentual FROM p1 JOIN p2 ON p1.cid = p2.cid JOIN cid c ON p1.cid = c.\"CID\" WHERE p1.total_2015_2019 >= 1000 ORDER BY crescimento_percentual DESC LIMIT 10;",
+    "tables": [
+      "internacoes",
+      "cid"
+    ],
+    "notes": "Tema: temporal. Metrica: period_growth_pct. Denominador/escopo: diagnosticos com >=1000 no periodo base. Compara periodos 2015-2019 e 2020-2023 por CID.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... (SELECT \"DIAG_PRINC\" AS cid, COUNT(*) AS total_2015_2019 FROM internacoes WHERE EXTRACT(YEAR FROM \"DT_INTER\") BETWEEN...\n                                                                          ^",
+    "seconds": 0.0007711250218562782,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais diagnósticos, entre os que tiveram pelo menos 1000 internações em 2015-2019, tiveram maior crescimento percentual de internações do período 2015-2019 para 2020-2023? Liste os 10 primeiros.",
+    "sql": "WITH p1 AS (SELECT \"DIAG_PRINC\" AS cid, COUNT(*) AS total_2015_2019 FROM internacao WHERE year(DT_SAIDA) BETWEEN 2015 AND 2019 GROUP BY \"DIAG_PRINC\"), p2 AS (SELECT \"DIAG_PRINC\" AS cid, COUNT(*) AS total_2020_2023 FROM internacao WHERE year(DT_SAIDA) BETWEEN 2020 AND 2023 GROUP BY \"DIAG_PRINC\") SELECT c.\"DESCRICAO\" AS diagnostico, p1.total_2015_2019, p2.total_2020_2023, ROUND((p2.total_2020_2023 - p1.total_2015_2019) * 100.0 / NULLIF(p1.total_2015_2019, 0), 2) AS crescimento_percentual FROM p1 JOIN p2 ON p1.cid = p2.cid LEFT JOIN cid c ON p1.cid = c.\"CID\" WHERE p1.total_2015_2019 >= 1000 ORDER BY crescimento_percentual DESC\nLIMIT 10",
+    "category": "agregacao_complexa",
+    "prior_reason": "Gold aplicava um mínimo de 1000 internações que a pergunta não dizia; mínimo explicitado no enunciado."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais diagnósticos, entre os que tiveram pelo menos 1000 internações com alta em 2015-2019, tiveram maior crescimento percentual no número de internações com alta em 2020-2023? Liste os 10 primeiros.",
+    "sql": "WITH p1 AS (SELECT DIAG_PRINC AS cid, COUNT(*) AS total_2015_2019 FROM internacao WHERE year(DT_SAIDA) BETWEEN 2015 AND 2019 GROUP BY DIAG_PRINC), p2 AS (SELECT DIAG_PRINC AS cid, COUNT(*) AS total_2020_2023 FROM internacao WHERE year(DT_SAIDA) BETWEEN 2020 AND 2023 GROUP BY DIAG_PRINC), diagnosticos AS (SELECT CID, DESCRICAO FROM cid UNION ALL SELECT CID, DESCRICAO FROM cid_manuais) SELECT d.DESCRICAO AS diagnostico, p1.total_2015_2019, COALESCE(p2.total_2020_2023, 0) AS total_2020_2023, ROUND((COALESCE(p2.total_2020_2023, 0) - p1.total_2015_2019) * 100.0 / p1.total_2015_2019, 2) AS crescimento_percentual FROM p1 LEFT JOIN p2 ON p1.cid = p2.cid LEFT JOIN diagnosticos d ON p1.cid = d.CID WHERE p1.total_2015_2019 >= 1000 ORDER BY crescimento_percentual DESC, p1.cid LIMIT 10",
+    "reason": "O SQL candidato usa DT_SAIDA, enquanto a pergunta não dizia se os períodos eram definidos pela entrada ou pela alta; a versão final explicita a convenção de alta, adequada ao recorte temporal padrão do catálogo. A junção interna entre os períodos excluía diagnósticos sem internações no segundo período, embora estes devam ter contagem zero para calcular o crescimento. A junção apenas com cid também deixava sem descrição códigos presentes em cid_manuais; a consulta revisada inclui esses códigos e usa ordenação secundária para desempatar.",
+    "second_review": {
+      "status": "Corrected",
+      "question": "Quais diagnósticos principais, entre os que tiveram pelo menos 1000 internações iniciadas em 2015-2019, tiveram maior crescimento percentual no número de internações iniciadas em 2020-2023? Liste os 10 primeiros.",
+      "sql": "WITH p1 AS (SELECT DIAG_PRINC AS cid, COUNT(*) AS total_2015_2019 FROM internacao WHERE year(DT_INTER) BETWEEN 2015 AND 2019 GROUP BY DIAG_PRINC), p2 AS (SELECT DIAG_PRINC AS cid, COUNT(*) AS total_2020_2023 FROM internacao WHERE year(DT_INTER) BETWEEN 2020 AND 2023 GROUP BY DIAG_PRINC), diagnosticos AS (SELECT CID, DESCRICAO FROM cid UNION ALL SELECT CID, DESCRICAO FROM cid_manuais) SELECT d.DESCRICAO AS diagnostico, p1.total_2015_2019, COALESCE(p2.total_2020_2023, 0) AS total_2020_2023, ROUND((COALESCE(p2.total_2020_2023, 0) - p1.total_2015_2019) * 100.0 / p1.total_2015_2019, 2) AS crescimento_percentual FROM p1 LEFT JOIN p2 ON p1.cid = p2.cid LEFT JOIN diagnosticos d ON p1.cid = d.CID WHERE p1.total_2015_2019 >= 1000 ORDER BY crescimento_percentual DESC, p1.cid LIMIT 10",
+      "reason": "A intenção original e o SQL original comparam períodos pelo ano de internação (DT_INTER); a candidata alterou isso para o ano da alta (DT_SAIDA), o que pode mudar a classificação temporal. A pergunta final explicita a convenção de internação iniciada. O SQL também inclui os códigos complementares de cid_manuais, evita excluir diagnósticos sem ocorrências no segundo período e mantém o limite de pelo menos 1000 internações no período-base."
+    }
+  },
+  "status": "Unverifiable",
+  "question": "Quais diagnósticos, entre os que tiveram pelo menos 1000 internações com alta em 2015-2019, tiveram maior crescimento percentual no número de internações com alta em 2020-2023? Liste os 10 primeiros.",
+  "sql": "WITH p1 AS (SELECT DIAG_PRINC AS cid, COUNT(*) AS total_2015_2019 FROM internacao WHERE year(DT_SAIDA) BETWEEN 2015 AND 2019 GROUP BY DIAG_PRINC), p2 AS (SELECT DIAG_PRINC AS cid, COUNT(*) AS total_2020_2023 FROM internacao WHERE year(DT_SAIDA) BETWEEN 2020 AND 2023 GROUP BY DIAG_PRINC), diagnosticos AS (SELECT CID, DESCRICAO FROM cid UNION ALL SELECT CID, DESCRICAO FROM cid_manuais) SELECT d.DESCRICAO AS diagnostico, p1.total_2015_2019, COALESCE(p2.total_2020_2023, 0) AS total_2020_2023, ROUND((COALESCE(p2.total_2020_2023, 0) - p1.total_2015_2019) * 100.0 / p1.total_2015_2019, 2) AS crescimento_percentual FROM p1 LEFT JOIN p2 ON p1.cid = p2.cid LEFT JOIN diagnosticos d ON p1.cid = d.CID WHERE p1.total_2015_2019 >= 1000 ORDER BY crescimento_percentual DESC, p1.cid LIMIT 10",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "diagnostico",
+      "total_2015_2019",
+      "total_2020_2023",
+      "crescimento_percentual"
+    ],
+    "rows": [
+      [
+        "Parto unico espontaneo",
+        1106,
+        34858,
+        3051.72
+      ],
+      [
+        "Outr transt do trato urinario",
+        1238,
+        17530,
+        1315.99
+      ],
+      [
+        "Colelitiase",
+        2178,
+        28110,
+        1190.63
+      ],
+      [
+        "Dor abdominal e pelvica",
+        1529,
+        19080,
+        1147.87
+      ],
+      [
+        "Leiomioma do utero",
+        1081,
+        13126,
+        1114.25
+      ],
+      [
+        "Esquizofrenia",
+        1598,
+        14767,
+        824.09
+      ],
+      [
+        "Outr transt respirat espec",
+        1036,
+        8822,
+        751.54
+      ],
+      [
+        "Transt respirat NE",
+        1496,
+        12333,
+        724.4
+      ],
+      [
+        "Pneumonia bacter NCOP",
+        1320,
+        10824,
+        720.0
+      ],
+      [
+        "Laceracao perineo 2. grau durante o parto",
+        5980,
+        28069,
+        369.38
+      ]
+    ],
+    "truncated": false,
+    "seconds": 1.3543676670524292
+  },
+  "difficulty": "hard",
+  "category": "agregacao_complexa"
+}

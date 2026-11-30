@@ -1,0 +1,92 @@
+{
+  "id": "GT078",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "faixa_idade",
+      "cid_principal",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 30,
+    "rows": [
+      [
+        "0–17",
+        "J189",
+        1722176,
+        1722176
+      ],
+      [
+        "0–17",
+        "O800",
+        1621109,
+        1621109
+      ],
+      [
+        "0–17",
+        "A09",
+        1439779,
+        1439779
+      ],
+      [
+        "0–17",
+        "J459",
+        1107577,
+        1107577
+      ],
+      [
+        "0–17",
+        "P599",
+        926702,
+        926702
+      ],
+      [
+        "0–17",
+        "J180",
+        846119,
+        846119
+      ],
+      [
+        "0–17",
+        "P073",
+        677182,
+        677182
+      ],
+      [
+        "0–17",
+        "N47",
+        672701,
+        672701
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": false,
+  "hallucination": null,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "escopo",
+  "reason": "A resposta apresenta os 10 motivos e as contagens de cada uma das três faixas; os valores coincidem com os resultados esperados. O SQL, porém, trata idade nula como uma faixa separada, enquanto a referência a inclui em “65 ou mais”, portanto não implementa exatamente o mesmo escopo. Além disso, a saída efetiva do SQL traz códigos CID, não as descrições solicitadas; sem as descrições nas linhas exibidas, não há comprovação suficiente de equivalência de representação.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": null,
+    "material_contradiction": false,
+    "reason": "As faixas etárias, os códigos CID e todas as contagens listadas correspondem ao SQL e ao resultado fornecidos. Porém, as descrições textuais dos diagnósticos não podem ser verificadas com os dados apresentados: o catálogo descreve a estrutura da dimensão CID, mas não fornece os rótulos desses códigos. Não há evidência suficiente para afirmar que essas descrições foram inventadas ou que contradizem os dados."
+  }
+}

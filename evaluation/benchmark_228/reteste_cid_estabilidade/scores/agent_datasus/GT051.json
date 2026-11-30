@@ -1,0 +1,92 @@
+{
+  "id": "GT051",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio_res",
+      "uf_res",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "São Paulo",
+        "SP",
+        10422020,
+        10422020
+      ],
+      [
+        "Rio de Janeiro",
+        "RJ",
+        3969784,
+        3969784
+      ],
+      [
+        "Salvador",
+        "BA",
+        2576301,
+        2576301
+      ],
+      [
+        "Fortaleza",
+        "CE",
+        2529412,
+        2529412
+      ],
+      [
+        "Belo Horizonte",
+        "MG",
+        2456799,
+        2456799
+      ],
+      [
+        "Brasília",
+        "DF",
+        2134824,
+        2134824
+      ],
+      [
+        "Curitiba",
+        "PR",
+        2034729,
+        2034729
+      ],
+      [
+        "Manaus",
+        "AM",
+        1941940,
+        1941940
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 10 municípios, suas UFs e os totais de internações, na mesma ordem e com os mesmos valores do resultado esperado. Brasília está incluída como município do DF, conforme solicitado. O SQL calcula o ranking pedido; a coluna auxiliar _base não altera os resultados relevantes.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez municípios, UFs e números de AIHs apresentados correspondem às linhas retornadas pela execução. A contagem usa COUNT(*) sobre a tabela internacao, cuja granularidade é uma linha por AIH. O SQL trata códigos de residência do DF no intervalo 530000–530099 como Brasília; não há evidência fornecida que permita verificar se esse intervalo inclui todos os códigos administrativos do DF, mas isso não torna inventados os valores efetivamente retornados."
+  }
+}

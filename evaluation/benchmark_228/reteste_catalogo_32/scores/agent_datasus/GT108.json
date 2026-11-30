@@ -1,0 +1,73 @@
+{
+  "id": "GT108",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "raca",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 6,
+    "rows": [
+      [
+        "Amarela",
+        2680163,
+        2680163
+      ],
+      [
+        "Branca",
+        70083044,
+        70083044
+      ],
+      [
+        "Indígena",
+        588244,
+        588244
+      ],
+      [
+        "Parda",
+        81997213,
+        81997213
+      ],
+      [
+        "Preta",
+        7966355,
+        7966355
+      ],
+      [
+        null,
+        48509476,
+        48509476
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "rotulo",
+  "reason": "A resposta apresenta todas as seis categorias e seus totais corretamente, incluindo 48.509.476 para “Sem informação”. Porém, o SQL retorna NULL para esse grupo, em vez do rótulo “Sem informação” solicitado pela referência; portanto, a consulta não representa integralmente a categoria com o rótulo esperado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os cinco rótulos e suas contagens correspondem às linhas retornadas pela consulta. A linha sem rótulo na consulta tem 48.509.476 AIHs; o catálogo informa que RACA_COR = 99 significa “Sem informação” e confirma essa contagem."
+  }
+}

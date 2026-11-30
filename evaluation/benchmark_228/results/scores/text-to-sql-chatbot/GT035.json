@@ -1,0 +1,48 @@
+{
+  "id": "GT035",
+  "system": "text-to-sql-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid",
+      "diagnostico",
+      "internacoes"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        "O800",
+        "Parto espontaneo cefalico",
+        13546739
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta identifica corretamente parto espontâneo cefálico (CID O800), com 13.546.739 internações, e informa que não houve empate. A execução retornou exatamente esse diagnóstico e total, em uma única linha. O SQL calcula o máximo e inclui todos os diagnósticos empatados; os nomes das colunas diferem dos da referência, mas os valores correspondem.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O resultado da execução sustenta o diagnóstico O800, a descrição «Parto espontaneo cefalico», a contagem de 13.546.739 internações e a ausência de empate: a consulta retornou uma única linha no máximo."
+  }
+}

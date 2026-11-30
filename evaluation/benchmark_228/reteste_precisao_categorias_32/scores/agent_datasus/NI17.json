@@ -1,0 +1,49 @@
+{
+  "id": "NI17",
+  "system": "agent_datasus",
+  "category": "Diagnóstico",
+  "difficulty": "fácil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "altas",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        268385,
+        268385
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 268385,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 268.385 internações, igual ao resultado esperado de 268.385 AIHs com saída em 2017 e diagnóstico principal J189. A consulta executada confirma esse valor; «saídas hospitalares» corresponde ao escopo solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A resposta informa 268.385 saídas. A execução retorna 268.385 AIHs com DT_SAIDA em 2017 e DIAG_PRINC exatamente J189; o catálogo confirma que cada linha da tabela internacao corresponde a uma AIH. «Saídas hospitalares» é uma descrição compatível com o critério de data de saída usado."
+  }
+}

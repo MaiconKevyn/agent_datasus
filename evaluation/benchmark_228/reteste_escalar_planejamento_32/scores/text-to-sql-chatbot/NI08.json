@@ -1,0 +1,58 @@
+{
+  "id": "NI08",
+  "system": "text-to-sql-chatbot",
+  "category": "Assistência",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano",
+      "diferenca_mortalidade_pp"
+    ],
+    "row_count": 4,
+    "rows": [
+      [
+        2016,
+        19.27
+      ],
+      [
+        2017,
+        18.49
+      ],
+      [
+        2018,
+        18.169999999999998
+      ],
+      [
+        2019,
+        17.52
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "agregacao",
+  "reason": "A resposta cobre os quatro anos e os valores de 2016 a 2018 correspondem à execução. Para 2019, informa 17,52 p.p.; o resultado esperado é 17,51 p.p. A diferença decorre de arredondar cada taxa antes da subtração, em vez de subtrair as taxas e arredondar o resultado final, como pede a referência. O SQL executado reproduz os valores informados no texto, mas não calcula exatamente a diferença solicitada.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os quatro valores e os anos correspondem ao resultado da execução. A afirmação de que a diferença diminuiu ao longo do período é sustentada pelos valores apresentados. A classificação de UTI por MARCA_UTI > 0 e o arredondamento antes da subtração também correspondem à consulta."
+  }
+}

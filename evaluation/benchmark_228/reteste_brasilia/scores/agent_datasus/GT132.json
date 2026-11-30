@@ -1,0 +1,101 @@
+{
+  "id": "GT132",
+  "system": "agent_datasus",
+  "category": "hospital",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf_hosp",
+      "hospital",
+      "cnes",
+      "servico_hospitalar_medio",
+      "aihs",
+      "_base",
+      "_validos_servico_hospitalar_medio"
+    ],
+    "row_count": 6,
+    "rows": [
+      [
+        "MA",
+        "CLINICA SAO FRANCISCO",
+        "2455781",
+        3872.269429298805,
+        18854,
+        18854,
+        18854
+      ],
+      [
+        "MA",
+        "UTI GRAJAU",
+        "0145602",
+        3839.1909362139895,
+        972,
+        972,
+        972
+      ],
+      [
+        "MA",
+        "CLINICA LA RAVARDIERE LTDA",
+        "2698056",
+        3259.42819057806,
+        28954,
+        28954,
+        28954
+      ],
+      [
+        "RS",
+        "INSTITUTO DE CARDIOLOGIA",
+        "2237849",
+        5167.9416185693435,
+        109084,
+        109084,
+        109084
+      ],
+      [
+        "RS",
+        "HOSPITAL SANATORIO PARTENON",
+        "2237121",
+        3934.1267559781063,
+        3471,
+        3471,
+        3471
+      ],
+      [
+        "RS",
+        "HOSPITAL REGIONAL DE SANTA MARIA",
+        "9575936",
+        3030.6290313390396,
+        12987,
+        12987,
+        12987
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os três hospitais de cada estado, com os valores médios e a quantidade de internações. Os seis hospitais, as médias arredondadas a centavos e as contagens correspondem aos resultados esperados; todos superam 500 internações com VAL_SH informado. O SQL aplica o limite equivalente (pelo menos 501) e calcula a média por hospital e UF.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Todos os hospitais, UFs, CNES, valores médios e contagens apresentados correspondem às linhas da execução. O filtro exige pelo menos 501 AIHs com VAL_SH informado, e a consulta retorna os três maiores por UF entre MA e RS, conforme solicitado. Os valores monetários estão arredondados corretamente para centavos."
+  }
+}

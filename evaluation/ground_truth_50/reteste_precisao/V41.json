@@ -1,0 +1,34 @@
+{
+  "pergunta": "No cadastro principal de procedimentos, quantos códigos distintos iniciados por 04 têm a palavra literal TRANSPLANTE no nome? Considere qualquer ocorrência dessa sequência de letras e ignore maiúsculas.",
+  "segundos": 2.262751333997585,
+  "estado": "respondido",
+  "resposta": "Códigos distintos de procedimentos iniciados por 04 com TRANSPLANTE no nome: 9. “Cadastro principal” refere-se à tabela `procedimentos`, excluindo o complemento `procedimentos_manuais`.",
+  "turno": "bcee62e557c7445b82b428facf0090c3",
+  "contexto": [
+    "“Cadastro principal” refere-se à tabela `procedimentos`, excluindo o complemento `procedimentos_manuais`."
+  ],
+  "consulta": {
+    "linhas": [
+      [
+        9
+      ]
+    ],
+    "colunas": [
+      "codigos_distintos"
+    ],
+    "rotulos": [
+      "codigos_distintos"
+    ],
+    "sql": "SELECT COUNT(DISTINCT PROC_REA) AS codigos_distintos\nFROM procedimentos\nWHERE PROC_REA LIKE '04%'\n  AND NOME_PROC ILIKE '%TRANSPLANTE%';",
+    "parametros": [],
+    "truncado": false
+  },
+  "opcoes": [],
+  "metricas": {
+    "modelo_ms": 2251.8,
+    "chamadas": 1,
+    "sql_ms": 8.75,
+    "total_ms": 2260.79,
+    "app_ms": 0.24
+  }
+}

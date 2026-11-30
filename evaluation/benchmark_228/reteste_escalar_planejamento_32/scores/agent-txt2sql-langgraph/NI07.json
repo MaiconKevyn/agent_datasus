@@ -1,0 +1,47 @@
+{
+  "id": "NI07",
+  "system": "agent-txt2sql-langgraph",
+  "category": "Assistência",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "mediana_dias_permanencia"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        9.0
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 9.0,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa mediana de 9 dias, igual ao resultado esperado (9,0). A consulta filtra internações de urgência (CAR_INT = 2), alta em 2018 e uso de UTI (VAL_UTI > 0), calculando a mediana dos dias de permanência.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A afirmação de que a mediana foi 9 dias corresponde ao resultado da execução SQL (9,0). O filtro de uso de UTI foi VAL_UTI > 0; portanto, a resposta é fiel ao subconjunto consultado, sem afirmar que esse critério equivale a MARCA_UTI > 0."
+  }
+}

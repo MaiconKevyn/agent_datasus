@@ -1,0 +1,47 @@
+{
+  "id": "NI22",
+  "system": "text-to-sql-chatbot",
+  "category": "Cadastro",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "estabelecimentos"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        175
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 175,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 175 estabelecimentos de Santa Catarina com código de gestão 2, contando CNES distintos. O resultado da execução é 175 e o SQL aplica os filtros de UF e gestão solicitados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O resultado da execução retorna 175 CNES distintos para o filtro de código de gestão '2' e UF SC. A resposta reproduz esse número e o critério informado. A junção usa o município do estabelecimento (MUNIC_MOV), coerente com a pergunta sobre estabelecimentos localizados em Santa Catarina; contar o cadastro hospitalar não exige que haja internações."
+  }
+}

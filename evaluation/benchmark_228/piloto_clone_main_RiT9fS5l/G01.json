@@ -1,0 +1,138 @@
+[
+  {
+    "question": "Quantas internações começaram em julho de 2021 entre moradores de Niterói (RJ), mesmo que tenham procurado um hospital em outra cidade?",
+    "state": "respondido",
+    "answer": "Internações iniciadas em julho de 2021 entre moradores de Niterói: 1.649. “Começaram em julho” refere-se à data de entrada (DT_INTER).",
+    "result": {
+      "linhas": [
+        [
+          1649
+        ]
+      ],
+      "colunas": [
+        "internacoes"
+      ],
+      "rotulos": [
+        "internacoes"
+      ],
+      "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao\nWHERE MUNIC_RES = 330330\n  AND DT_INTER >= DATE '2021-07-01'\n  AND DT_INTER < DATE '2021-08-01';",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 3.8281389999901876,
+    "metrics": {
+      "modelo_ms": 3647.53,
+      "chamadas": 1,
+      "sql_ms": 151.62,
+      "total_ms": 3799.35,
+      "app_ms": 0.2
+    },
+    "context": [
+      "“Começaram em julho” refere-se à data de entrada (DT_INTER)."
+    ]
+  },
+  {
+    "question": "Separe para mim só as de pessoas de 40 a 59 anos completos: quantas ficam?",
+    "state": "respondido",
+    "answer": "Internações iniciadas em julho de 2021 de moradores de Niterói, com 40 a 59 anos completos: 341. A faixa etária é inclusiva: de 40 a 59 anos completos. Mantida a data de entrada (DT_INTER), conforme o recorte original.",
+    "result": {
+      "linhas": [
+        [
+          341
+        ]
+      ],
+      "colunas": [
+        "internacoes"
+      ],
+      "rotulos": [
+        "internacoes"
+      ],
+      "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao\nWHERE MUNIC_RES = 330330\n  AND DT_INTER >= DATE '2021-07-01'\n  AND DT_INTER < DATE '2021-08-01'\n  AND IDADE BETWEEN 40 AND 59;",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 3.3782087499275804,
+    "metrics": {
+      "modelo_ms": 3254.64,
+      "chamadas": 1,
+      "sql_ms": 99.34,
+      "total_ms": 3354.23,
+      "app_ms": 0.26
+    },
+    "context": [
+      "A faixa etária é inclusiva: de 40 a 59 anos completos.",
+      "Mantida a data de entrada (DT_INTER), conforme o recorte original."
+    ]
+  },
+  {
+    "question": "Nessa faixa, qual foi o total de dias de permanência somados?",
+    "state": "respondido",
+    "answer": "Dias de permanência somados — residentes de Niterói, 40 a 59 anos, entradas em julho de 2021: 2.867 dias. A faixa etária de 40 a 59 anos completos e os demais filtros da pergunta anterior continuam aplicáveis. O período continua definido pela data de entrada, não pela data de alta.",
+    "result": {
+      "linhas": [
+        [
+          2867
+        ]
+      ],
+      "colunas": [
+        "dias_permanencia"
+      ],
+      "rotulos": [
+        "dias_permanencia"
+      ],
+      "sql": "SELECT SUM(DIAS_PERM) AS dias_permanencia\nFROM internacao\nWHERE MUNIC_RES = 330330\n  AND DT_INTER >= DATE '2021-07-01'\n  AND DT_INTER < DATE '2021-08-01'\n  AND IDADE BETWEEN 40 AND 59;",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 3.2305882080690935,
+    "metrics": {
+      "modelo_ms": 3126.97,
+      "chamadas": 1,
+      "sql_ms": 98.39,
+      "total_ms": 3225.53,
+      "app_ms": 0.17
+    },
+    "context": [
+      "A faixa etária de 40 a 59 anos completos e os demais filtros da pergunta anterior continuam aplicáveis.",
+      "O período continua definido pela data de entrada, não pela data de alta."
+    ]
+  },
+  {
+    "question": "Tire a restrição de idade e refaça a soma para o mesmo mês.",
+    "state": "respondido",
+    "answer": "Soma dos dias de permanência — residentes de Niterói, internações iniciadas em julho de 2021: 11.859 dias. Mantidos os filtros de residência em Niterói (RJ) e início da internação em julho de 2021. Removida a restrição de idade de 40 a 59 anos. DIAS_PERM representa os dias de permanência registrados nas internações incluídas.",
+    "result": {
+      "linhas": [
+        [
+          11859
+        ]
+      ],
+      "colunas": [
+        "dias_permanencia"
+      ],
+      "rotulos": [
+        "dias_permanencia"
+      ],
+      "sql": "SELECT SUM(DIAS_PERM) AS dias_permanencia\nFROM internacao\nWHERE MUNIC_RES = 330330\n  AND DT_INTER >= DATE '2021-07-01'\n  AND DT_INTER < DATE '2021-08-01';",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 3.9762069169664755,
+    "metrics": {
+      "modelo_ms": 3874.47,
+      "chamadas": 1,
+      "sql_ms": 96.26,
+      "total_ms": 3970.91,
+      "app_ms": 0.17
+    },
+    "context": [
+      "Mantidos os filtros de residência em Niterói (RJ) e início da internação em julho de 2021.",
+      "Removida a restrição de idade de 40 a 59 anos.",
+      "DIAS_PERM representa os dias de permanência registrados nas internações incluídas."
+    ]
+  }
+]

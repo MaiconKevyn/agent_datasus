@@ -1,0 +1,51 @@
+{
+  "id": "GT050",
+  "system": "agent_datasus",
+  "category": "taxa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1.7460138517769461,
+        42054821,
+        42054821
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1.75,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 1,75%, arredondando 1,746% para duas casas decimais. O cálculo considera AIHs de pacientes com idade entre 30 e 45 anos, inclusive, e a consulta encontrou 42.054.821 registros, todos com desfecho de mortalidade informado. Portanto, o denominador usado coincide com o total de AIHs nessa faixa etária.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O percentual calculado é 1,7460138518%, que arredondado a duas casas decimais resulta em 1,75%. O denominador é de 42.054.821 AIHs de pacientes com idade registrada entre 30 e 45 anos, inclusive; todas têm o desfecho MORTE informado."
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "id": "GT116",
+  "system": "text-to-sql-chatbot",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid",
+      "diagnostico",
+      "internacoes_2008_2012",
+      "internacoes_2019_2023",
+      "crescimento_absoluto"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "O820",
+        "Parto p/cesariana eletiva",
+        173224,
+        560920,
+        387696
+      ],
+      [
+        "I219",
+        "Infarto agudo do miocardio NE",
+        233888,
+        528527,
+        294639
+      ],
+      [
+        "I64",
+        "Acid vasc cerebr NE como hemorrag isquemico",
+        570769,
+        862461,
+        291692
+      ],
+      [
+        "A419",
+        "Septicemia NE",
+        216587,
+        503673,
+        287086
+      ],
+      [
+        "A499",
+        "Infecc bacter NE",
+        120224,
+        400736,
+        280512
+      ],
+      [
+        "N390",
+        "Infecc do trato urinario de localiz NE",
+        586235,
+        851831,
+        265596
+      ],
+      [
+        "J159",
+        "Pneumonia bacter NE",
+        205867,
+        426065,
+        220198
+      ],
+      [
+        "S525",
+        "Frat da extremidade distal do radio",
+        158652,
+        363046,
+        204394
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A consulta retorna corretamente os 10 diagnósticos e seus valores, mas a resposta em texto não os lista todos: identifica os três maiores e informa apenas que os demais crescimentos ficaram entre 190.466 e 287.086, sem nomear cada diagnóstico nem apresentar seus valores pareados. Os valores citados estão de acordo com a execução; o SQL calcula os períodos, o filtro de mais de 1.000 internações e o crescimento absoluto pedidos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As contagens, diferenças e descrições citadas correspondem às linhas retornadas. O maior crescimento é O820, com 387.696; os aumentos mencionados para I219 e I64 também conferem. Para os demais resultados, o intervalo informado — de 190.466 a 287.086 — coincide com os valores retornados. O SQL usa DT_INTER, conforme a resposta indica ao falar de internações iniciadas pela data de entrada."
+  }
+}

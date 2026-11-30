@@ -1,0 +1,47 @@
+{
+  "id": "NB21",
+  "system": "text-to-sql-chatbot",
+  "category": "Diagnósticos",
+  "difficulty": "fácil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigos_distintos"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        9
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 9,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 9 códigos distintos, conforme o resultado da consulta e o esperado. O filtro considera diagnósticos principais iniciados por C50 e AIHs encerradas em 2012, cobrindo as subcategorias da categoria.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta filtra os diagnósticos principais iniciados por C50 e as AIHs com alta em 2012; o resultado da execução é 9 códigos distintos. A interpretação de C50 incluindo subcategorias corresponde ao filtro LIKE 'C50%'."
+  }
+}

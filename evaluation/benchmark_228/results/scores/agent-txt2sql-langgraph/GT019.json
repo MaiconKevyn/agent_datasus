@@ -1,0 +1,68 @@
+{
+  "id": "GT019",
+  "system": "agent-txt2sql-langgraph",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio_residencia",
+      "uf",
+      "total_internacoes"
+    ],
+    "row_count": 5,
+    "rows": [
+      [
+        "São Paulo",
+        "SP",
+        1854412
+      ],
+      [
+        "Rio de Janeiro",
+        "RJ",
+        932469
+      ],
+      [
+        "Manaus",
+        "AM",
+        560836
+      ],
+      [
+        "Salvador",
+        "BA",
+        511551
+      ],
+      [
+        "Fortaleza",
+        "CE",
+        510286
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "juncao",
+  "reason": "A resposta acerta São Paulo (1.854.412), Rio de Janeiro (932.469), Manaus (560.836) e Salvador (511.551), mas omite Brasília (617.964) e inclui Fortaleza (510.286) entre os cinco primeiros. O SQL usa uma junção direta por código de município, sem o tratamento de códigos de residência do Distrito Federal presente na referência; por isso, não calcula corretamente o ranking solicitado. A lista apresentada coincide com o resultado efetivo desse SQL, então não há alegação inventada em relação aos dados disponíveis ao sistema.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os cinco municípios, UFs e totais reproduzem exatamente as linhas retornadas pela execução SQL. O filtro ESPEC = 2 corresponde a leito obstétrico segundo o catálogo; a consulta conta internações por município de residência."
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "state": "technical_error",
+  "answer": "Nao foi possivel executar a consulta SQL: (_duckdb.CatalogException) Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... AS ( SELECT ip.N_AIH FROM internacao_procedimento AS ip JOIN internacoes AS i ON i.N_AIH = ip.N_AIH WHERE i.DT_INTER...\n                                                                         ^\n[SQL: EXPLAIN WITH aihs_com_varias_linhas AS ( SELECT ip.N_AIH FROM internacao_procedimento AS ip JOIN internacoes AS i ON i.N_AIH = ip.N_AIH WHERE i.DT_INTER >= DATE '2019-01-01' AND i.DT_INTER < DATE '2020-01-01' GROUP BY ip.N_AIH HAVING COUNT(*) > 1 ) SELECT COUNT(*) AS total_aihs FROM aihs_com_varias_linhas;]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+  "sql": "WITH aihs_com_varias_linhas AS ( SELECT ip.N_AIH FROM internacao_procedimento AS ip JOIN internacoes AS i ON i.N_AIH = ip.N_AIH WHERE i.DT_INTER >= DATE '2019-01-01' AND i.DT_INTER < DATE '2020-01-01' GROUP BY ip.N_AIH HAVING COUNT(*) > 1 ) SELECT COUNT(*) AS total_aihs FROM aihs_com_varias_linhas;",
+  "rows": [],
+  "error": "(_duckdb.CatalogException) Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... AS ( SELECT ip.N_AIH FROM internacao_procedimento AS ip JOIN internacoes AS i ON i.N_AIH = ip.N_AIH WHERE i.DT_INTER...\n                                                                         ^\n[SQL: EXPLAIN WITH aihs_com_varias_linhas AS ( SELECT ip.N_AIH FROM internacao_procedimento AS ip JOIN internacoes AS i ON i.N_AIH = ip.N_AIH WHERE i.DT_INTER >= DATE '2019-01-01' AND i.DT_INTER < DATE '2020-01-01' GROUP BY ip.N_AIH HAVING COUNT(*) > 1 ) SELECT COUNT(*) AS total_aihs FROM aihs_com_varias_linhas;]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+  "sql_seconds": 0.0038933753967285156,
+  "executed": false,
+  "kind": "error",
+  "latency": 7.028164874995127,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8681,
+        "completion_tokens": 203,
+        "total_tokens": 8884,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 36,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8947,
+        "completion_tokens": 287,
+        "total_tokens": 9234,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 302,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 82,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 7.898051124997437,
+  "system": "agent-txt2sql-langgraph",
+  "id": "NI27",
+  "question": "Entre as AIHs com entrada em 2019, quantas tiveram mais de uma linha de procedimento realizado, mesmo quando o código se repetiu?"
+}

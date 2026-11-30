@@ -1,0 +1,70 @@
+{
+  "state": "respondido",
+  "answer": "Raça/cor (dicionário): Amarela — Óbitos por 100 AIHs com desfecho informado (%): 4,30.\nRaça/cor (dicionário): Branca — Óbitos por 100 AIHs com desfecho informado (%): 4,94.\nRaça/cor (dicionário): Indígena — Óbitos por 100 AIHs com desfecho informado (%): 2,06.\nRaça/cor (dicionário): Parda — Óbitos por 100 AIHs com desfecho informado (%): 3,70.\nRaça/cor (dicionário): Preta — Óbitos por 100 AIHs com desfecho informado (%): 5,20.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Preenchimento de raça/cor (sim/não) = true"
+  ],
+  "sql": "SELECT rc.DESCRICAO AS raca, 100.0 * count(*) FILTER (WHERE i.MORTE) / nullif(count(i.MORTE), 0) AS mortalidade, count(*) AS _base, count(i.MORTE) AS _validos_mortalidade\nFROM internacao i\nLEFT JOIN raca_cor rc ON rc.RACA_COR = i.RACA_COR\nWHERE coalesce(rc.RACA_COR BETWEEN 1 AND 5, false) = ?\nGROUP BY 1\nORDER BY raca ASC NULLS LAST\nLIMIT 30001",
+  "params": [
+    true
+  ],
+  "rows": [
+    [
+      "Amarela",
+      4.299999664199528
+    ],
+    [
+      "Branca",
+      4.937022998030736
+    ],
+    [
+      "Indígena",
+      2.057139554334596
+    ],
+    [
+      "Parda",
+      3.7037222228516473
+    ],
+    [
+      "Preta",
+      5.20383538017073
+    ]
+  ],
+  "columns": [
+    "raca",
+    "mortalidade"
+  ],
+  "sql_seconds": 0.48167000000000004,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.5851379579980858,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5665,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5662
+        },
+        "output_tokens": 174,
+        "output_tokens_details": {
+          "reasoning_tokens": 59
+        },
+        "total_tokens": 5839
+      }
+    }
+  ],
+  "wall_seconds": 4.161399792006705,
+  "system": "agent_datasus",
+  "id": "GT179",
+  "question": "Qual a taxa de mortalidade por raça/cor identificada?"
+}

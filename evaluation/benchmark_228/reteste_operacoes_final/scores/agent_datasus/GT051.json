@@ -1,0 +1,92 @@
+{
+  "id": "GT051",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio_res",
+      "uf_res",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "São Paulo",
+        "SP",
+        10422020,
+        10422020
+      ],
+      [
+        "Rio de Janeiro",
+        "RJ",
+        3969784,
+        3969784
+      ],
+      [
+        "Brasília",
+        "DF",
+        2910843,
+        2910843
+      ],
+      [
+        "Salvador",
+        "BA",
+        2576301,
+        2576301
+      ],
+      [
+        "Fortaleza",
+        "CE",
+        2529412,
+        2529412
+      ],
+      [
+        "Belo Horizonte",
+        "MG",
+        2456799,
+        2456799
+      ],
+      [
+        "Curitiba",
+        "PR",
+        2034729,
+        2034729
+      ],
+      [
+        "Manaus",
+        "AM",
+        1941940,
+        1941940
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "escopo",
+  "reason": "A resposta lista os mesmos 10 municípios e apresenta valores que correspondem à execução. Porém, Brasília aparece com 2.910.843 internações, enquanto a referência indica 2.134.824. O SQL agrupou como Brasília todos os códigos de residência entre 530000 e 539999; a regra de referência limita essa conversão a 530000–530099. Assim, o resultado de Brasília tem escopo incorreto e a resposta não atende integralmente ao pedido.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez municípios, UFs e totais apresentados correspondem às linhas do resultado da execução SQL. A consulta também consolida os códigos de regiões administrativas do DF em Brasília, conforme solicitado. Embora a evidência de replay mostre apenas oito linhas, a prévia pode ser truncada; as duas últimas linhas constam no resultado nativo fornecido."
+  }
+}

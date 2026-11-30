@@ -1,0 +1,121 @@
+{
+  "state": "answerable",
+  "answer": "Os 10 capítulos CID com mais internações de alto custo foram:\n\n1. **I. Algumas doenças infecciosas e parasitárias** — 501.318\n2. **IX. Doenças do aparelho circulatório** — 443.207\n3. **XVI. Algumas afecções originadas no período perinatal** — 280.884\n4. **X. Doenças do aparelho respiratório** — 232.159\n5. **XIX. Lesões, envenenamento e outras consequências de causas externas** — 120.541\n6. **XIV. Doenças do aparelho geniturinário** — 113.966\n7. **XI. Doenças do aparelho digestivo** — 89.112\n8. **II. Neoplasias [tumores]** — 86.820\n9. **XVII. Malformações congênitas, deformidades e anomalias cromossômicas** — 78.076\n10. **VI. Doenças do sistema nervoso** — 55.785",
+  "sql": "WITH limite AS ( SELECT quantile_cont(VAL_TOT, 0.99) AS p99_val_tot FROM internacao ), internacoes_alto_custo AS ( SELECT i.N_AIH, i.DIAG_PRINC FROM internacao AS i CROSS JOIN limite AS l WHERE i.VAL_TOT > l.p99_val_tot ) SELECT c.DS_CAPITULO AS capitulo_cid, COUNT(*) AS total_internacoes FROM internacoes_alto_custo AS a JOIN cid AS c ON a.DIAG_PRINC = c.CID GROUP BY c.DS_CAPITULO ORDER BY total_internacoes DESC LIMIT 10;",
+  "rows": [
+    {
+      "capitulo_cid": "I. Algumas doenças infecciosas e parasitárias",
+      "total_internacoes": 501318
+    },
+    {
+      "capitulo_cid": "IX. Doenças do aparelho circulatório",
+      "total_internacoes": 443207
+    },
+    {
+      "capitulo_cid": "XVI. Algumas afecções originadas no período perinatal",
+      "total_internacoes": 280884
+    },
+    {
+      "capitulo_cid": "X. Doenças do aparelho respiratório",
+      "total_internacoes": 232159
+    },
+    {
+      "capitulo_cid": "XIX. Lesões, envenenamento e outras consequências de causas externas",
+      "total_internacoes": 120541
+    },
+    {
+      "capitulo_cid": "XIV. Doenças do aparelho geniturinário",
+      "total_internacoes": 113966
+    },
+    {
+      "capitulo_cid": "XI. Doenças do aparelho digestivo",
+      "total_internacoes": 89112
+    },
+    {
+      "capitulo_cid": "II. Neoplasias [tumores]",
+      "total_internacoes": 86820
+    },
+    {
+      "capitulo_cid": "XVII. Malformações congênitas, deformidades e anomalias cromossômicas",
+      "total_internacoes": 78076
+    },
+    {
+      "capitulo_cid": "VI. Doenças do sistema nervoso",
+      "total_internacoes": 55785
+    }
+  ],
+  "error": null,
+  "sql_seconds": 3.9180409908294678,
+  "executed": true,
+  "kind": "answered",
+  "latency": 15.692890582955442,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8683,
+        "completion_tokens": 387,
+        "total_tokens": 9070,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 38,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 118,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 9059,
+        "completion_tokens": 433,
+        "total_tokens": 9492,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 414,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 161,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 564,
+        "completion_tokens": 234,
+        "total_tokens": 798,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 16.92319316708017,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT234",
+  "question": "Quais são os 10 capítulos CID com mais internações de alto custo, considerando internações com valor total acima do percentil 99 do valor total?"
+}

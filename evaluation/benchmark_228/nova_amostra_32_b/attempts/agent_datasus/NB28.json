@@ -1,0 +1,53 @@
+{
+  "state": "respondido",
+  "answer": "Quantidade de grupos (Chave de AIH para contar grupos de registros (uso agregado))\n0",
+  "context": [
+    "Unidade de análise: vínculos AIH–procedimento.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Ano de entrada = 2021"
+  ],
+  "sql": "WITH grupos AS (SELECT p.N_AIH AS aih, count(distinct p.PROC_REA) AS codigos_distintos, count(*) AS _base\nFROM internacao_procedimento p\nLEFT JOIN internacao i ON i.N_AIH = p.N_AIH\nWHERE year(i.DT_INTER) = ?\nGROUP BY 1) SELECT count(*) AS quantidade FROM grupos WHERE codigos_distintos >= ?",
+  "params": [
+    2021,
+    2
+  ],
+  "rows": [
+    [
+      0
+    ]
+  ],
+  "columns": [
+    "quantidade"
+  ],
+  "sql_seconds": 1.43122,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.883873041952029,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8402,
+        "input_tokens_details": {
+          "cache_write_tokens": 55,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 55
+          },
+          "cached_tokens": 8344
+        },
+        "output_tokens": 336,
+        "output_tokens_details": {
+          "reasoning_tokens": 169
+        },
+        "total_tokens": 8738
+      }
+    }
+  ],
+  "wall_seconds": 6.102036833064631,
+  "system": "agent_datasus",
+  "id": "NB28",
+  "question": "Entre as internações iniciadas em 2021, quantas AIHs tiveram pelo menos dois códigos de procedimento distintos? Linhas repetidas do mesmo código devem contar uma única vez para essa decisão."
+}

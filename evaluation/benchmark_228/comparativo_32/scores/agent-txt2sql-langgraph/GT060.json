@@ -1,0 +1,47 @@
+{
+  "id": "GT060",
+  "system": "agent-txt2sql-langgraph",
+  "category": "agregacao_simples",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "valor_medio_nominal_por_internacao"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1601.5774033673088
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1601.5774033675011,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa aproximadamente R$ 1.601,58, compatível com a média esperada de 1601,5774033675011. O SQL calcula a média de VAL_TOT na tabela de internações; a pequena diferença numérica no resultado executado não altera o valor arredondado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A média calculada pela execução é R$ 1.601,5774 por internação, que arredondada a centavos resulta em R$ 1.601,58. O catálogo confirma que VAL_TOT é o valor total da AIH em reais, nominal e sem deflação, e que a base cobre altas de 2008 a 2025."
+  }
+}

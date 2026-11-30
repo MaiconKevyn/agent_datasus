@@ -1,0 +1,51 @@
+{
+  "id": "GT151",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "idade_mediana",
+      "_base",
+      "_validos_idade_mediana"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        37.0,
+        211824495,
+        211824495
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 37.0,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa mediana de 37 anos, igual ao resultado esperado. A mediana ignora valores nulos, portanto a ausência de um filtro explícito para IDADE não altera o cálculo.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A mediana calculada de IDADE é 37,0, e a execução mostra 211.824.495 registros, todos com idade válida. O catálogo confirma que IDADE é expressa em anos completos e que cada linha representa uma AIH; portanto, “37,00 anos” está fundamentado."
+  }
+}

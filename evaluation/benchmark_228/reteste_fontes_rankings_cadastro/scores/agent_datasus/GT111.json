@@ -1,0 +1,49 @@
+{
+  "id": "GT111",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "hospitais",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1052,
+        3061041
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1052,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 1.052 hospitais distintos sem óbito, correspondendo ao resultado esperado. A consulta retorna 1.052 na coluna solicitada; a coluna auxiliar _base não altera esse valor.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A execução retorna 1.052 hospitais distintos, e a condição seleciona estabelecimentos sem nenhuma AIH com MORTE registrada. A afirmação sobre os anos disponíveis também é compatível com o catálogo."
+  }
+}

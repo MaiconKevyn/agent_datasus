@@ -1,0 +1,65 @@
+{
+  "id": "GT044",
+  "original": {
+    "id": "GT044",
+    "difficulty": "hard",
+    "question": "Qual o custo médio de UTI por faixa etária dos pacientes?",
+    "query": "SELECT CASE WHEN \"IDADE\" < 18 THEN 'Menor' WHEN \"IDADE\" < 60 THEN 'Adulto' ELSE 'Idoso' END AS faixa_etaria, AVG(\"VAL_UTI\") AS custo_medio_uti FROM internacoes WHERE \"VAL_UTI\" > 0 GROUP BY CASE WHEN \"IDADE\" < 18 THEN 'Menor' WHEN \"IDADE\" < 60 THEN 'Adulto' ELSE 'Idoso' END;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "CRITICAL: uti_detalhes absorbed. VAL_UTI column is in internacoes directly. Filter VAL_UTI > 0 for UTI records only. Result: Menor ~10625.78, Adulto ~7756.06, Idoso ~7628.91",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...' END AS faixa_etaria, AVG(\"VAL_UTI\") AS custo_medio_uti FROM internacoes WHERE \"VAL_UTI\" > 0 GROUP BY CASE WHEN \"IDADE...\n                                                                         ^",
+    "seconds": 0.0006263749673962593,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual o custo médio de UTI por faixa etária dos pacientes (menores de 18, 18 a 59, 60 ou mais)?",
+    "sql": "SELECT CASE WHEN \"IDADE\" < 18 THEN 'Menor' WHEN \"IDADE\" < 60 THEN 'Adulto' ELSE 'Idoso' END AS faixa_etaria, AVG(\"VAL_UTI\") AS custo_medio_uti FROM internacao WHERE \"VAL_UTI\" > 0 GROUP BY CASE WHEN \"IDADE\" < 18 THEN 'Menor' WHEN \"IDADE\" < 60 THEN 'Adulto' ELSE 'Idoso' END",
+    "category": "filtro",
+    "prior_reason": "Faixas etárias não definidas na pergunta (explicitadas); rótulo CASE fora da comparação; base de UTI aceita VAL_UTI > 0 ou MARCA_UTI > 0."
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Qual o custo médio de UTI por faixa etária dos pacientes (menores de 18, 18 a 59, 60 ou mais)?",
+    "reason": "A redação esclarece as faixas etárias sem alterar a intenção original. O SQL usa IDADE, registrada em anos completos, e calcula a média de VAL_UTI entre internações com valor de UTI positivo, conforme o construto de custo solicitado. A tabela internacao e a granularidade por AIH estão corretas."
+  },
+  "status": "Ambiguous",
+  "question": "Qual o custo médio de UTI por faixa etária dos pacientes (menores de 18, 18 a 59, 60 ou mais)?",
+  "sql": "SELECT CASE WHEN \"IDADE\" < 18 THEN 'Menor' WHEN \"IDADE\" < 60 THEN 'Adulto' ELSE 'Idoso' END AS faixa_etaria, AVG(\"VAL_UTI\") AS custo_medio_uti FROM internacao WHERE \"VAL_UTI\" > 0 GROUP BY CASE WHEN \"IDADE\" < 18 THEN 'Menor' WHEN \"IDADE\" < 60 THEN 'Adulto' ELSE 'Idoso' END",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "faixa_etaria",
+      "custo_medio_uti"
+    ],
+    "rows": [
+      [
+        "Idoso",
+        3983.040775973246
+      ],
+      [
+        "Adulto",
+        3920.208189332716
+      ],
+      [
+        "Menor",
+        5585.117604612215
+      ]
+    ],
+    "truncated": false,
+    "seconds": 2.047995417029597
+  },
+  "difficulty": "hard",
+  "category": "filtro",
+  "confirmation": {
+    "ok": false,
+    "status": "Ambiguous",
+    "reason": "As faixas etárias estão corretamente implementadas: IDADE já está em anos, e os limites correspondem a menores de 18, 18–59 e 60 ou mais. VAL_UTI é a variável adequada para valores faturados, mas o filtro VAL_UTI > 0 calcula a média apenas entre internações com valor positivo de UTI, não entre todas as internações com uso de UTI. MARCA_UTI indica uso; há internações com valor lançado sem essa marca e internações marcadas sem valor positivo. Como a pergunta não define o denominador, o SQL é válido apenas para a interpretação de média dos valores positivos faturados, não necessariamente custo médio entre pacientes que usaram UTI."
+  }
+}

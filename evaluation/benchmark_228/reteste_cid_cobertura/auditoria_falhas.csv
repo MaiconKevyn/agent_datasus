@@ -1,0 +1,413 @@
+﻿id,classe,pergunta,familia,diagnostico,mudanca_a_validar,texto,parecer,estado,sql,parametros,linhas_entregues,linhas_referencia,sql_referencia
+GT051,Partially Correct,Quais são os 10 municípios de residência dos pacientes com mais internações? Considere as regiões administrativas do Distrito Federal como Brasília.,Geografia e referência,"O agente aplicou a mesma regra de Brasília usada na GT019. Essa regra retorna 2.910.843 AIHs de residência em Brasília, enquanto o intervalo mais estreito da referência GT051 retorna 2.134.824.",Reconciliar a definição de regiões administrativas nas referências antes de interpretar a mudança de posição no ranking.,"Município de residência: São Paulo · UF de residência: SP — Internações (AIHs): 10.422.020.
+Município de residência: Rio de Janeiro · UF de residência: RJ — Internações (AIHs): 3.969.784.
+Município de residência: Brasília · UF de residência: DF — Internações (AIHs): 2.910.843.
+Município de residência: Salvador · UF de residência: BA — Internações (AIHs): 2.576.301.
+Município de residência: Fortaleza · UF de residência: CE — Internações (AIHs): 2.529.412.
+Município de residência: Belo Horizonte · UF de residência: MG — Internações (AIHs): 2.456.799.
+Município de residência: Curitiba · UF de residência: PR — Internações (AIHs): 2.034.729.
+Município de residência: Manaus · UF de residência: AM — Internações (AIHs): 1.941.940.
+Município de residência: Recife · UF de residência: PE — Internações (AIHs): 1.875.925.
+Município de residência: Porto Alegre · UF de residência: RS — Internações (AIHs): 1.786.945.","A resposta lista dez municípios, mas Brasília aparece com 2.910.843 internações, acima do valor esperado de 2.134.824, e é colocada em 3º lugar, em vez de 6º. O SQL efetivamente executado agrupa como Brasília todo código MUNIC_RES entre 530000 e 539999, enquanto a referência limita a conversão a 530000–530099. Os demais municípios e valores coincidem com o esperado. A resposta reproduz o resultado obtido, mas o escopo usado pelo SQL altera o total e a ordenação de Brasília.",respondido,"SELECT mr.NO_MUNICIPIO AS municipio_res, mr.SG_UF AS uf_res, count(*) AS aihs, count(*) AS _base
+FROM internacao i
+LEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END
+GROUP BY 1, 2
+ORDER BY aihs DESC NULLS LAST, municipio_res ASC NULLS LAST, uf_res ASC NULLS LAST
+LIMIT 10",[],10,10,"SELECT m.SG_UF AS uf, m.NO_MUNICIPIO AS municipio, COUNT(*) AS total_internacoes
+FROM internacao i
+JOIN municipios m
+  ON m.CO_MUNICIPIO_6D = CASE
+    WHEN i.MUNIC_RES BETWEEN 530000 AND 530099 THEN 530010
+    ELSE i.MUNIC_RES
+  END
+GROUP BY m.SG_UF, m.NO_MUNICIPIO
+ORDER BY total_internacoes DESC
+LIMIT 10;"
+GT063,Partially Correct,Qual a média de dias internados por idade?,Limite de entrega,A referência tem 130 idades. O limite corta grupos após a agregação.,"Entregar todas as idades em tabela paginada ou arquivo e conferir quantidade, rótulos e médias.","Idade registrada em anos completos no SIHRD9: 0 — Permanência média (dias): 8,37.
+Idade registrada em anos completos no SIHRD9: 1 — Permanência média (dias): 4,51.
+Idade registrada em anos completos no SIHRD9: 2 — Permanência média (dias): 3,92.
+Idade registrada em anos completos no SIHRD9: 3 — Permanência média (dias): 3,66.
+Idade registrada em anos completos no SIHRD9: 4 — Permanência média (dias): 3,49.
+Idade registrada em anos completos no SIHRD9: 5 — Permanência média (dias): 3,37.
+Idade registrada em anos completos no SIHRD9: 6 — Permanência média (dias): 3,36.
+Idade registrada em anos completos no SIHRD9: 7 — Permanência média (dias): 3,41.
+Idade registrada em anos completos no SIHRD9: 8 — Permanência média (dias): 3,49.
+Idade registrada em anos completos no SIHRD9: 9 — Permanência média (dias): 3,57.
+Idade registrada em anos completos no SIHRD9: 10 — Permanência média (dias): 3,67.
+Idade registrada em anos completos no SIHRD9: 11 — Permanência média (dias): 3,76.
+Idade registrada em anos completos no SIHRD9: 12 — Permanência média (dias): 3,86.
+Idade registrada em anos completos no SIHRD9: 13 — Permanência média (dias): 3,87.
+Idade registrada em anos completos no SIHRD9: 14 — Permanência média (dias): 3,71.
+Idade registrada em anos completos no SIHRD9: 15 — Permanência média (dias): 3,47.
+Idade registrada em anos completos no SIHRD9: 16 — Permanência média (dias): 3,31.
+Idade registrada em anos completos no SIHRD9: 17 — Permanência média (dias): 3,25.
+Idade registrada em anos completos no SIHRD9: 18 — Permanência média (dias): 3,23.
+Idade registrada em anos completos no SIHRD9: 19 — Permanência média (dias): 3,24.
+Idade registrada em anos completos no SIHRD9: 20 — Permanência média (dias): 3,26.
+Idade registrada em anos completos no SIHRD9: 21 — Permanência média (dias): 3,28.
+Idade registrada em anos completos no SIHRD9: 22 — Permanência média (dias): 3,30.
+Idade registrada em anos completos no SIHRD9: 23 — Permanência média (dias): 3,34.
+Idade registrada em anos completos no SIHRD9: 24 — Permanência média (dias): 3,38.
+Idade registrada em anos completos no SIHRD9: 25 — Permanência média (dias): 3,41.
+Idade registrada em anos completos no SIHRD9: 26 — Permanência média (dias): 3,45.
+Idade registrada em anos completos no SIHRD9: 27 — Permanência média (dias): 3,51.
+Idade registrada em anos completos no SIHRD9: 28 — Permanência média (dias): 3,56.
+Idade registrada em anos completos no SIHRD9: 29 — Permanência média (dias): 3,63.
+Idade registrada em anos completos no SIHRD9: 30 — Permanência média (dias): 3,72.
+Idade registrada em anos completos no SIHRD9: 31 — Permanência média (dias): 3,79.
+Idade registrada em anos completos no SIHRD9: 32 — Permanência média (dias): 3,89.
+Idade registrada em anos completos no SIHRD9: 33 — Permanência média (dias): 3,97.
+Idade registrada em anos completos no SIHRD9: 34 — Permanência média (dias): 4,07.
+Idade registrada em anos completos no SIHRD9: 35 — Permanência média (dias): 4,17.
+Idade registrada em anos completos no SIHRD9: 36 — Permanência média (dias): 4,27.
+Idade registrada em anos completos no SIHRD9: 37 — Permanência média (dias): 4,39.
+Idade registrada em anos completos no SIHRD9: 38 — Permanência média (dias): 4,50.
+Idade registrada em anos completos no SIHRD9: 39 — Permanência média (dias): 4,61.
+Idade registrada em anos completos no SIHRD9: 40 — Permanência média (dias): 4,76.
+Idade registrada em anos completos no SIHRD9: 41 — Permanência média (dias): 4,88.
+Idade registrada em anos completos no SIHRD9: 42 — Permanência média (dias): 5,00.
+Idade registrada em anos completos no SIHRD9: 43 — Permanência média (dias): 5,13.
+Idade registrada em anos completos no SIHRD9: 44 — Permanência média (dias): 5,23.
+Idade registrada em anos completos no SIHRD9: 45 — Permanência média (dias): 5,31.
+Idade registrada em anos completos no SIHRD9: 46 — Permanência média (dias): 5,38.
+Idade registrada em anos completos no SIHRD9: 47 — Permanência média (dias): 5,45.
+Idade registrada em anos completos no SIHRD9: 48 — Permanência média (dias): 5,51.
+Idade registrada em anos completos no SIHRD9: 49 — Permanência média (dias): 5,56.
+Exibição limitada a 50 grupos após agregação e ordenação.","A resposta apresenta médias corretas para as idades de 0 a 49 e informa que a exibição foi limitada a 50 grupos. Porém, o pedido abrange a média por idade, e há 130 grupos; portanto, faltam as demais idades. O SQL também limita o resultado a 50 linhas e ordena por idade crescente, em vez de cobrir todos os grupos. A ressalva torna a limitação explícita, mas não completa a resposta.",respondido,"SELECT i.IDADE AS idade, avg(i.DIAS_PERM) AS media_dias, count(*) AS _base, count(i.DIAS_PERM) AS _validos_media_dias
+FROM internacao i
+GROUP BY 1
+ORDER BY idade ASC NULLS LAST
+LIMIT 51",[],50,130,"SELECT ""IDADE"", AVG(""DIAS_PERM"") AS media_dias_internados FROM internacao GROUP BY ""IDADE"" ORDER BY media_dias_internados DESC"
+GT068,Execution Error,"Quais são os 10 procedimentos mais comuns entre as internações, contando cada internação uma única vez por procedimento?",Memória de execução,Contar AIHs distintas por procedimento na tabela com mais de 216 milhões de linhas excede a memória da consulta.,Validar deduplicação exata em partições por código e AIH antes de consolidar o top 10.,A consulta excedeu a memória disponível para o DuckDB.,A consulta excedeu a memória disponível para o DuckDB.,erro,,,0,10,"SELECT COALESCE(p.NOME_PROC, pm.NOME_PROC, ip.PROC_REA) AS procedimento, COUNT(DISTINCT ip.N_AIH) AS total_internacoes FROM internacao_procedimento ip LEFT JOIN procedimentos p ON ip.PROC_REA = p.PROC_REA LEFT JOIN procedimentos_manuais pm ON ip.PROC_REA = pm.PROC_REA GROUP BY ip.PROC_REA, COALESCE(p.NOME_PROC, pm.NOME_PROC, ip.PROC_REA) ORDER BY total_internacoes DESC LIMIT 10;"
+GT077,Partially Correct,"Qual é a média de dias de internação por município de residência do paciente? Apresente os municípios separadamente, sem agrupar municípios de mesmo nome.",Limite de entrega,"A SQL com código, UF e nome distingue municípios; o limite de 50 linhas deixa a maior parte dos 5.588 grupos de fora.",Entregar resultado integral por páginas ou arquivo e conferir as chaves que o usuário efetivamente recebe.,"Código municipal de residência (6 dígitos): 110001 · Município de residência: Alta Floresta D'Oeste · UF de residência: RO — Permanência média (dias): 3,25.
+Código municipal de residência (6 dígitos): 110002 · Município de residência: Ariquemes · UF de residência: RO — Permanência média (dias): 4,17.
+Código municipal de residência (6 dígitos): 110003 · Município de residência: Cabixi · UF de residência: RO — Permanência média (dias): 3,76.
+Código municipal de residência (6 dígitos): 110004 · Município de residência: Cacoal · UF de residência: RO — Permanência média (dias): 4,51.
+Código municipal de residência (6 dígitos): 110005 · Município de residência: Cerejeiras · UF de residência: RO — Permanência média (dias): 3,83.
+Código municipal de residência (6 dígitos): 110006 · Município de residência: Colorado do Oeste · UF de residência: RO — Permanência média (dias): 4,10.
+Código municipal de residência (6 dígitos): 110007 · Município de residência: Corumbiara · UF de residência: RO — Permanência média (dias): 4,16.
+Código municipal de residência (6 dígitos): 110008 · Município de residência: Costa Marques · UF de residência: RO — Permanência média (dias): 3,83.
+Código municipal de residência (6 dígitos): 110009 · Município de residência: Espigão D'Oeste · UF de residência: RO — Permanência média (dias): 4,02.
+Código municipal de residência (6 dígitos): 110010 · Município de residência: Guajará-Mirim · UF de residência: RO — Permanência média (dias): 4,40.
+Código municipal de residência (6 dígitos): 110011 · Município de residência: Jaru · UF de residência: RO — Permanência média (dias): 3,85.
+Código municipal de residência (6 dígitos): 110012 · Município de residência: Ji-Paraná · UF de residência: RO — Permanência média (dias): 4,04.
+Código municipal de residência (6 dígitos): 110013 · Município de residência: Machadinho D'Oeste · UF de residência: RO — Permanência média (dias): 4,08.
+Código municipal de residência (6 dígitos): 110014 · Município de residência: Nova Brasilândia D'Oeste · UF de residência: RO — Permanência média (dias): 3,67.
+Código municipal de residência (6 dígitos): 110015 · Município de residência: Ouro Preto do Oeste · UF de residência: RO — Permanência média (dias): 3,43.
+Código municipal de residência (6 dígitos): 110018 · Município de residência: Pimenta Bueno · UF de residência: RO — Permanência média (dias): 3,14.
+Código municipal de residência (6 dígitos): 110020 · Município de residência: Porto Velho · UF de residência: RO — Permanência média (dias): 6,31.
+Código municipal de residência (6 dígitos): 110025 · Município de residência: Presidente Médici · UF de residência: RO — Permanência média (dias): 4,30.
+Código municipal de residência (6 dígitos): 110026 · Município de residência: Rio Crespo · UF de residência: RO — Permanência média (dias): 4,23.
+Código municipal de residência (6 dígitos): 110028 · Município de residência: Rolim de Moura · UF de residência: RO — Permanência média (dias): 3,67.
+Código municipal de residência (6 dígitos): 110029 · Município de residência: Santa Luzia D'Oeste · UF de residência: RO — Permanência média (dias): 4,08.
+Código municipal de residência (6 dígitos): 110030 · Município de residência: Vilhena · UF de residência: RO — Permanência média (dias): 4,15.
+Código municipal de residência (6 dígitos): 110032 · Município de residência: São Miguel do Guaporé · UF de residência: RO — Permanência média (dias): 3,17.
+Código municipal de residência (6 dígitos): 110033 · Município de residência: Nova Mamoré · UF de residência: RO — Permanência média (dias): 4,65.
+Código municipal de residência (6 dígitos): 110034 · Município de residência: Alvorada D'Oeste · UF de residência: RO — Permanência média (dias): 3,82.
+Código municipal de residência (6 dígitos): 110037 · Município de residência: Alto Alegre dos Parecis · UF de residência: RO — Permanência média (dias): 3,47.
+Código municipal de residência (6 dígitos): 110040 · Município de residência: Alto Paraíso · UF de residência: RO — Permanência média (dias): 4,30.
+Código municipal de residência (6 dígitos): 110045 · Município de residência: Buritis · UF de residência: RO — Permanência média (dias): 5,22.
+Código municipal de residência (6 dígitos): 110050 · Município de residência: Novo Horizonte do Oeste · UF de residência: RO — Permanência média (dias): 3,62.
+Código municipal de residência (6 dígitos): 110060 · Município de residência: Cacaulândia · UF de residência: RO — Permanência média (dias): 4,88.
+Código municipal de residência (6 dígitos): 110070 · Município de residência: Campo Novo de Rondônia · UF de residência: RO — Permanência média (dias): 3,72.
+Código municipal de residência (6 dígitos): 110080 · Município de residência: Candeias do Jamari · UF de residência: RO — Permanência média (dias): 6,44.
+Código municipal de residência (6 dígitos): 110090 · Município de residência: Castanheiras · UF de residência: RO — Permanência média (dias): 4,09.
+Código municipal de residência (6 dígitos): 110092 · Município de residência: Chupinguaia · UF de residência: RO — Permanência média (dias): 4,72.
+Código municipal de residência (6 dígitos): 110094 · Município de residência: Cujubim · UF de residência: RO — Permanência média (dias): 3,49.
+Código municipal de residência (6 dígitos): 110100 · Município de residência: Governador Jorge Teixeira · UF de residência: RO — Permanência média (dias): 4,00.
+Código municipal de residência (6 dígitos): 110110 · Município de residência: Itapuã do Oeste · UF de residência: RO — Permanência média (dias): 5,92.
+Código municipal de residência (6 dígitos): 110120 · Município de residência: Ministro Andreazza · UF de residência: RO — Permanência média (dias): 4,09.
+Código municipal de residência (6 dígitos): 110130 · Município de residência: Mirante da Serra · UF de residência: RO — Permanência média (dias): 3,68.
+Código municipal de residência (6 dígitos): 110140 · Município de residência: Monte Negro · UF de residência: RO — Permanência média (dias): 3,34.
+Código municipal de residência (6 dígitos): 110143 · Município de residência: Nova União · UF de residência: RO — Permanência média (dias): 3,49.
+Código municipal de residência (6 dígitos): 110145 · Município de residência: Parecis · UF de residência: RO — Permanência média (dias): 2,35.
+Código municipal de residência (6 dígitos): 110146 · Município de residência: Pimenteiras do Oeste · UF de residência: RO — Permanência média (dias): 3,91.
+Código municipal de residência (6 dígitos): 110147 · Município de residência: Primavera de Rondônia · UF de residência: RO — Permanência média (dias): 3,82.
+Código municipal de residência (6 dígitos): 110148 · Município de residência: São Felipe D'Oeste · UF de residência: RO — Permanência média (dias): 5,00.
+Código municipal de residência (6 dígitos): 110149 · Município de residência: São Francisco do Guaporé · UF de residência: RO — Permanência média (dias): 3,52.
+Código municipal de residência (6 dígitos): 110150 · Município de residência: Seringueiras · UF de residência: RO — Permanência média (dias): 3,40.
+Código municipal de residência (6 dígitos): 110155 · Município de residência: Teixeirópolis · UF de residência: RO — Permanência média (dias): 3,79.
+Código municipal de residência (6 dígitos): 110160 · Município de residência: Theobroma · UF de residência: RO — Permanência média (dias): 4,35.
+Código municipal de residência (6 dígitos): 110170 · Município de residência: Urupá · UF de residência: RO — Permanência média (dias): 3,81.
+Exibição limitada a 50 grupos após agregação e ordenação.","A resposta apresenta médias por código municipal para 50 municípios de Rondônia, e os valores exibidos correspondem ao resultado executado. Porém, o pedido abrange todos os municípios: o resultado de referência tem 5.588 grupos, enquanto a resposta informa que exibiu apenas 50. Portanto, há uma omissão material, apesar de a limitação ter sido explicitada. Além disso, o SQL limita os resultados e substitui códigos de residência do DF por um único código no vínculo com a tabela de municípios, divergindo do agrupamento e da identificação exatos da referência.",respondido,"SELECT i.MUNIC_RES AS codigo_res, mr.NO_MUNICIPIO AS municipio_res, mr.SG_UF AS uf_res, avg(i.DIAS_PERM) AS media_dias, count(*) AS _base, count(i.DIAS_PERM) AS _validos_media_dias
+FROM internacao i
+LEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END
+GROUP BY 1, 2, 3
+ORDER BY codigo_res ASC NULLS LAST, municipio_res ASC NULLS LAST, uf_res ASC NULLS LAST
+LIMIT 51",[],50,5588,"SELECT i.""MUNIC_RES"" AS codigo_municipio_residencia, mu.""NO_MUNICIPIO"" AS municipio, mu.""SG_UF"" AS uf, AVG(i.""DIAS_PERM"") AS media_dias_internacao FROM internacao i LEFT JOIN municipios mu ON i.""MUNIC_RES"" = mu.""CO_MUNICIPIO_6D"" GROUP BY i.""MUNIC_RES"", mu.""NO_MUNICIPIO"", mu.""SG_UF"" ORDER BY media_dias_internacao DESC;"
+GT081,Execution Error,"Para cada sexo, quais são os cinco procedimentos registrados no maior número de internações? Conte cada internação uma única vez por procedimento.",Memória de execução,O ranking exige contar AIHs distintas em grupos de procedimentos após relacioná-los às internações. O DuckDB registrou esgotamento da memória.,"Deduplicar pares AIH–procedimento em partições exatas, aplicar os recortes demográficos e só então classificar.",A consulta excedeu a memória disponível para o DuckDB.,A consulta excedeu a memória disponível para o DuckDB.,erro,,,0,10,"WITH procedimentos_dim AS (
+  SELECT PROC_REA, NOME_PROC FROM procedimentos
+  UNION ALL
+  SELECT PROC_REA, NOME_PROC FROM procedimentos_manuais
+), contagens AS (
+  SELECT
+    CASE WHEN i.SEXO = 1 THEN 'Masculino' ELSE 'Feminino' END AS sexo,
+    ip.PROC_REA,
+    p.NOME_PROC AS procedimento,
+    COUNT(DISTINCT ip.N_AIH) AS total
+  FROM internacao_procedimento ip
+  JOIN internacao i ON i.N_AIH = ip.N_AIH
+  JOIN procedimentos_dim p ON p.PROC_REA = ip.PROC_REA
+  GROUP BY i.SEXO, ip.PROC_REA, p.NOME_PROC
+), ranqueados AS (
+  SELECT *, ROW_NUMBER() OVER (
+    PARTITION BY sexo ORDER BY total DESC, procedimento, PROC_REA
+  ) AS rn
+  FROM contagens
+)
+SELECT sexo, procedimento, total
+FROM ranqueados
+WHERE rn <= 5
+ORDER BY sexo, rn;"
+GT113,Unanswered,"Quais são os 10 municípios do RS com taxa de mortalidade acima da média estadual, considerando internações de pacientes residentes em cada município, apenas municípios com mais de 500 internações e todo o período disponível na base? A mortalidade corresponde a óbitos durante a internação.",Comparação entre agregações,"A referência compara a taxa municipal à taxa estadual ponderada por internações, calculada antes de excluir municípios pequenos. O plano só aceita um nível de agregação para a taxa.",Modelar a população do denominador estadual separadamente e aplicar o mínimo municipal apenas no resultado local.,"O catálogo não permite comparar, na mesma consulta, a mortalidade de cada município com a média estadual. Assim, não é possível identificar exatamente os municípios que atendem a esse critério sem omitir a comparação solicitada.","O catálogo não permite comparar, na mesma consulta, a mortalidade de cada município com a média estadual. Assim, não é possível identificar exatamente os municípios que atendem a esse critério sem omitir a comparação solicitada.",fora,,,0,10,"WITH internacoes_rs AS (
+    SELECT i.N_AIH, i.MORTE, i.MUNIC_RES, mu.NO_MUNICIPIO
+    FROM internacao i
+    JOIN municipios mu ON i.MUNIC_RES = mu.CO_MUNICIPIO_6D
+    WHERE mu.SG_UF = 'RS'
+), media_rs AS (
+    SELECT SUM(CASE WHEN MORTE THEN 1 ELSE 0 END) * 100.0 / COUNT(*) AS taxa_media
+    FROM internacoes_rs
+), por_municipio AS (
+    SELECT MUNIC_RES, NO_MUNICIPIO AS nome,
+           COUNT(*) AS total_internacoes,
+           SUM(CASE WHEN MORTE THEN 1 ELSE 0 END) * 100.0 / COUNT(*) AS taxa_mortalidade
+    FROM internacoes_rs
+    GROUP BY MUNIC_RES, NO_MUNICIPIO
+    HAVING COUNT(*) > 500
+)
+SELECT pm.nome, pm.total_internacoes,
+       ROUND(pm.taxa_mortalidade, 2) AS taxa_mortalidade
+FROM por_municipio pm
+CROSS JOIN media_rs mr
+WHERE pm.taxa_mortalidade > mr.taxa_media
+ORDER BY pm.taxa_mortalidade DESC
+LIMIT 10;"
+GT116,Unanswered,"Quais são os 10 diagnósticos principais com maior crescimento absoluto no número de internações iniciadas nos períodos de 2008–2012 e 2019–2023, considerando apenas diagnósticos com mais de 1.000 internações no primeiro período?",Comparação entre períodos,"O pedido exige somar admissões por diagnóstico em dois intervalos e ordenar a diferença, com elegibilidade baseada no primeiro intervalo.","Implementar medidas condicionadas por período e testar limites, empates e diagnósticos ausentes.",O catálogo não permite calcular o crescimento absoluto entre os dois períodos nem ranquear diagnósticos por essa diferença.,O catálogo não permite calcular o crescimento absoluto entre os dois períodos nem ranquear diagnósticos por essa diferença.,fora,,,0,10,"WITH p1 AS (SELECT DIAG_PRINC, COUNT(*) AS n1 FROM internacao WHERE year(DT_INTER) BETWEEN 2008 AND 2012 GROUP BY DIAG_PRINC), p2 AS (SELECT DIAG_PRINC, COUNT(*) AS n2 FROM internacao WHERE year(DT_INTER) BETWEEN 2019 AND 2023 GROUP BY DIAG_PRINC), diagnosticos AS (SELECT CID, DESCRICAO FROM cid UNION ALL SELECT CID, DESCRICAO FROM cid_manuais) SELECT d.DESCRICAO, p1.n1 AS periodo_2008_2012, COALESCE(p2.n2, 0) AS periodo_2019_2023, (COALESCE(p2.n2, 0) - p1.n1) AS crescimento_absoluto FROM p1 LEFT JOIN p2 ON p1.DIAG_PRINC = p2.DIAG_PRINC LEFT JOIN diagnosticos d ON p1.DIAG_PRINC = d.CID WHERE p1.n1 > 1000 ORDER BY crescimento_absoluto DESC LIMIT 10"
+GT121,Unanswered,"Considerando as internações SUS por município de residência, quais municípios dos estados do MA e RS, cada um com mais de 500 internações, aparecem simultaneamente entre os 20 primeiros no volume de internações e na taxa de óbitos durante a internação? Faça as classificações em conjunto para os dois estados; em caso de empate, desempate pelo nome do município e, depois, pela sigla da UF.",Interseção de rankings,"É necessário construir dois rankings sobre o mesmo conjunto de municípios elegíveis, com os desempates solicitados, e intersectá-los.","Permitir dois critérios independentes de posição, preservando as chaves municipais e a população compartilhada.","O catálogo não permite calcular, numa mesma consulta, a interseção dos dois rankings independentes de 20 municípios nem aplicar o desempate solicitado por nome do município e sigla da UF.","O catálogo não permite calcular, numa mesma consulta, a interseção dos dois rankings independentes de 20 municípios nem aplicar o desempate solicitado por nome do município e sigla da UF.",fora,,,0,3,"WITH municipio AS (
+    SELECT
+        mu.CO_MUNICIPIO_6D AS codigo,
+        mu.NO_MUNICIPIO AS nome,
+        mu.SG_UF AS uf,
+        COUNT(*) AS internacoes,
+        SUM(CASE WHEN i.MORTE THEN 1 ELSE 0 END) * 1.0 / COUNT(*) AS taxa_obitos
+    FROM internacao i
+    JOIN municipios mu ON i.MUNIC_RES = mu.CO_MUNICIPIO_6D
+    WHERE mu.SG_UF IN ('MA', 'RS')
+    GROUP BY mu.CO_MUNICIPIO_6D, mu.NO_MUNICIPIO, mu.SG_UF
+    HAVING COUNT(*) > 500
+), top_volume AS (
+    SELECT codigo, nome, uf
+    FROM municipio
+    ORDER BY internacoes DESC, nome, uf
+    LIMIT 20
+), top_mortalidade AS (
+    SELECT codigo, nome, uf
+    FROM municipio
+    ORDER BY taxa_obitos DESC, nome, uf
+    LIMIT 20
+)
+SELECT tv.nome, tv.uf
+FROM top_volume tv
+JOIN top_mortalidade tm ON tv.codigo = tm.codigo
+ORDER BY tv.nome, tv.uf;"
+GT126,Unanswered,Como se distribuem os hospitais em quartis de volume de internações? Mostre o número de hospitais e o intervalo de internações por quartil.,Quartis e janelas,Os quartis são calculados sobre hospitais após agregar seu volume. Há ainda uma segunda agregação por quartil.,Introduzir NTILE sobre uma tabela agregada e resumir os volumes dentro de cada quartil.,O catálogo não permite calcular quartis do volume de internações por hospital nem apresentar os limites de cada quartil.,O catálogo não permite calcular quartis do volume de internações por hospital nem apresentar os limites de cada quartil.,fora,,,0,4,"SELECT ntile_grupo, COUNT(*) AS total_hospitais, MIN(total_internacoes) AS min_internacoes, MAX(total_internacoes) AS max_internacoes, ROUND(AVG(total_internacoes), 0) AS media_internacoes FROM (SELECT ""CNES"", total_internacoes, NTILE(4) OVER (ORDER BY total_internacoes) AS ntile_grupo FROM (SELECT ""CNES"", COUNT(*) AS total_internacoes FROM internacao GROUP BY ""CNES"") sub) ranked GROUP BY ntile_grupo ORDER BY ntile_grupo"
+GT127,Unanswered,"Quais são os 10 diagnósticos principais com maior queda absoluta no número de internações SUS, contando as internações pela data de entrada, entre 2008–2012 e 2019–2023? Considere apenas diagnósticos com mais de 1.000 internações no primeiro período; diagnósticos sem internações no segundo período contam como zero.",Comparação entre períodos,A queda por diagnóstico precisa incluir ausência no segundo intervalo como zero e usar o volume do primeiro para elegibilidade.,"Alinhar as chaves dos períodos, preencher somente a contagem ausente com zero e ordenar a queda.","O catálogo não permite calcular nem ranquear a queda absoluta entre dois períodos, embora permita contar internações por diagnóstico em cada período separadamente.","O catálogo não permite calcular nem ranquear a queda absoluta entre dois períodos, embora permita contar internações por diagnóstico em cada período separadamente.",fora,,,0,10,"WITH p1 AS (SELECT DIAG_PRINC, COUNT(*) AS n1 FROM internacao WHERE year(DT_INTER) BETWEEN 2008 AND 2012 GROUP BY DIAG_PRINC), p2 AS (SELECT DIAG_PRINC, COUNT(*) AS n2 FROM internacao WHERE year(DT_INTER) BETWEEN 2019 AND 2023 GROUP BY DIAG_PRINC) SELECT c.DESCRICAO, p1.n1 AS periodo_2008_2012, COALESCE(p2.n2, 0) AS periodo_2019_2023, p1.n1 - COALESCE(p2.n2, 0) AS queda_absoluta FROM p1 LEFT JOIN p2 ON p1.DIAG_PRINC = p2.DIAG_PRINC LEFT JOIN cid c ON p1.DIAG_PRINC = c.CID WHERE p1.n1 > 1000 ORDER BY queda_absoluta DESC, p1.DIAG_PRINC LIMIT 10"
+GT129,Partially Correct,Quais códigos distintos de diagnóstico principal aparecem nas internações com óbito registrado?,Limite de entrega,A lista completa contém 8.571 códigos distintos nas AIHs com óbito; o limite da aplicação só entrega uma fração.,Oferecer listagem paginada/exportável com contagem total e validação das chaves.,"CID principal (código): A00 (Cólera) — Internações (AIHs): 13.
+CID principal (código): A000 (Cólera devida a Vibrio cholerae 01, biótipo cholerae) — Internações (AIHs): 312.
+CID principal (código): A001 (Cólera devida a Vibrio cholerae 01, biótipo El Tor) — Internações (AIHs): 14.
+CID principal (código): A009 (Cólera não especificada) — Internações (AIHs): 189.
+CID principal (código): A01 (Febres tifóide e paratifóide) — Internações (AIHs): 1.
+CID principal (código): A010 (Febre tifóide) — Internações (AIHs): 46.
+CID principal (código): A011 (Febre paratifóide A) — Internações (AIHs): 12.
+CID principal (código): A012 (Febre paratifóide B) — Internações (AIHs): 5.
+CID principal (código): A013 (Febre paratifóide C) — Internações (AIHs): 3.
+CID principal (código): A014 (Febre paratifóide não especificada) — Internações (AIHs): 23.
+CID principal (código): A02 (Outras infecções por Salmonella) — Internações (AIHs): 2.
+CID principal (código): A020 (Enterite por salmonela) — Internações (AIHs): 155.
+CID principal (código): A021 (Septicemia por salmonela) — Internações (AIHs): 127.
+CID principal (código): A022 (Infecções localizadas por salmonela) — Internações (AIHs): 35.
+CID principal (código): A028 (Outras infecções especificadas por salmonela) — Internações (AIHs): 102.
+CID principal (código): A029 (Infecção não especificada por salmonela) — Internações (AIHs): 65.
+CID principal (código): A03 (Shiguelose) — Internações (AIHs): 1.
+CID principal (código): A030 (Shiguelose devida a Shigella dysenteriae) — Internações (AIHs): 2.
+CID principal (código): A031 (Shiguelose devida a Shigella flexneri) — Internações (AIHs): 1.
+CID principal (código): A032 (Shiguelose devida a Shigella boydii) — Internações (AIHs): 1.
+CID principal (código): A033 (Shiguelose devida a Shigella sonnei) — Internações (AIHs): 1.
+CID principal (código): A038 (Outras shigueloses) — Internações (AIHs): 14.
+CID principal (código): A039 (Shiguelose não especificada) — Internações (AIHs): 33.
+CID principal (código): A04 (Outras infecções intestinais bacterianas) — Internações (AIHs): 37.
+CID principal (código): A040 (Infecção por Escherichia coli enteropatogênica) — Internações (AIHs): 63.
+CID principal (código): A041 (Infecção por Escherichia coli enterotoxigênica) — Internações (AIHs): 51.
+CID principal (código): A042 (Infecção por Escherichia coli enteroinvasiva) — Internações (AIHs): 18.
+CID principal (código): A043 (Infecção por Escherichia coli enterohemorrágica) — Internações (AIHs): 7.
+CID principal (código): A044 (Outras infecções intestinais por Escherichia coli) — Internações (AIHs): 99.
+CID principal (código): A045 (Enterite por Campylobacter) — Internações (AIHs): 10.
+CID principal (código): A046 (Enterite devida a Yersinia enterocolítica) — Internações (AIHs): 25.
+CID principal (código): A047 (Enterocolite devida a Clostridium difficile) — Internações (AIHs): 136.
+CID principal (código): A048 (Outras infecções bacterianas intestinais especificadas) — Internações (AIHs): 938.
+CID principal (código): A049 (Infecção intestinal bacteriana não especificada) — Internações (AIHs): 5.597.
+CID principal (código): A05 (Outras intoxicações alimentares bacterianas, não classificadas em outra parte) — Internações (AIHs): 1.
+CID principal (código): A050 (Intoxicação alimentar estafilocócica) — Internações (AIHs): 44.
+CID principal (código): A051 (Botulismo) — Internações (AIHs): 5.
+CID principal (código): A052 (Intoxicação alimentar devida a Clostridium perfringens [Clostridium welchii]) — Internações (AIHs): 4.
+CID principal (código): A053 (Intoxicação alimentar devida a Vibrio parahemolyticus) — Internações (AIHs): 4.
+CID principal (código): A054 (Intoxicação alimentar devida a Bacillus cereus) — Internações (AIHs): 3.
+CID principal (código): A058 (Outras intoxicações alimentares bacterianas especificadas) — Internações (AIHs): 57.
+CID principal (código): A059 (Intoxicação alimentar bacteriana não especificada) — Internações (AIHs): 210.
+CID principal (código): A06 (Amebíase) — Internações (AIHs): 1.
+CID principal (código): A060 (Disenteria amebiana aguda) — Internações (AIHs): 99.
+CID principal (código): A061 (Amebíase intestinal crônica) — Internações (AIHs): 13.
+CID principal (código): A062 (Colite amebiana não-disentérica) — Internações (AIHs): 18.
+CID principal (código): A063 (Ameboma intestinal) — Internações (AIHs): 12.
+CID principal (código): A064 (Abscesso amebiano do fígado) — Internações (AIHs): 20.
+CID principal (código): A065 (Abscesso amebiano do pulmão) — Internações (AIHs): 14.
+CID principal (código): A066 (Abscesso amebiano do cérebro) — Internações (AIHs): 29.
+Exibição limitada a 50 grupos após agregação e ordenação.","A resposta lista 50 códigos e as contagens correspondem às linhas exibidas na execução, mas o pedido é pelos códigos distintos, e não pelas contagens de internações. Além disso, a exibição é limitada a 50 grupos, enquanto o resultado esperado contém 8.571 códigos; portanto, a lista está incompleta. O SQL também aplica LIMIT 51 e não reproduz os filtros de diagnóstico nulo, vazio ou igual a '0'/'0000' da referência.",respondido,"SELECT i.DIAG_PRINC AS cid_principal, count(*) AS aihs, count(*) AS _base
+FROM internacao i
+WHERE i.MORTE = ?
+GROUP BY 1
+ORDER BY cid_principal ASC NULLS LAST
+LIMIT 51",[True],50,8571,"SELECT DISTINCT DIAG_PRINC AS cid FROM internacao WHERE MORTE AND DIAG_PRINC IS NOT NULL AND TRIM(DIAG_PRINC) NOT IN ('','0','0000') ORDER BY cid"
+GT192,Partially Correct,Qual a distribuição das internações por vínculo previdenciário informado?,Filtro de informação presente,"A pergunta pede vínculos previdenciários informados. O LEFT JOIN conservou 211.802.327 AIHs sem vínculo identificado. As seis contagens válidas estão certas, mas o grupo adicional também distorce o denominador dos percentuais.",Resolver “informado” pela presença de correspondência no dicionário e calcular os percentuais sobre o mesmo recorte.,"Vínculo previdenciário informado no dicionário: Aposentado — Internações (AIHs): 487, Percentual do total de AIHs no recorte (%): 0,00.
+Vínculo previdenciário informado no dicionário: Autônomo — Internações (AIHs): 15.839, Percentual do total de AIHs no recorte (%): 0,01.
+Vínculo previdenciário informado no dicionário: Desempregado — Internações (AIHs): 552, Percentual do total de AIHs no recorte (%): 0,00.
+Vínculo previdenciário informado no dicionário: Empregado — Internações (AIHs): 2.017, Percentual do total de AIHs no recorte (%): 0,00.
+Vínculo previdenciário informado no dicionário: Empregador — Internações (AIHs): 131, Percentual do total de AIHs no recorte (%): 0,00.
+Vínculo previdenciário informado no dicionário: Não segurado — Internações (AIHs): 3.142, Percentual do total de AIHs no recorte (%): 0,00.
+Vínculo previdenciário informado no dicionário: Sem informação — Internações (AIHs): 211.802.327, Percentual do total de AIHs no recorte (%): 99,99.","A resposta apresenta corretamente os seis vínculos e suas contagens esperadas: Autônomo 15.839, Não segurado 3.142, Empregado 2.017, Desempregado 552, Aposentado 487 e Empregador 131. Porém, acrescenta “Sem informação” com 211.802.327 AIHs, que não faz parte da distribuição de vínculos informados solicitada na referência, que usa junção interna e retorna seis categorias. O rótulo adicional é sustentado pelo catálogo para o código não informado, e as contagens e percentuais apresentados correspondem à execução; portanto, não há alegação inventada. O SQL usa junção à esquerda e inclui o grupo sem correspondência, alterando o escopo pedido.",respondido,"SELECT vp.DESCRICAO AS vinculo_previdenciario, count(*) AS aihs, 100.0 * count(*) / nullif(sum(count(*)) over (), 0) AS percentual_aihs, count(*) AS _base
+FROM internacao i
+LEFT JOIN vincprev vp ON vp.VINCPREV = i.VINCPREV
+GROUP BY 1
+ORDER BY vinculo_previdenciario ASC NULLS LAST
+LIMIT 51",[],7,6,"SELECT v.""DESCRICAO"" AS vinculo_previdenciario, COUNT(*) AS total_internacoes FROM internacao i JOIN vincprev v ON i.""VINCPREV"" = v.""VINCPREV"" GROUP BY v.""DESCRICAO"" ORDER BY total_internacoes DESC"
+GT205,Unanswered,"Quais municípios do RS de residência dos pacientes têm taxa de uso de UTI acima da média estadual, considerando apenas municípios com mais de 1.000 internações de residentes?",Comparação entre agregações,A taxa de uso de UTI municipal deve ser comparada à referência estadual calculada com todas as AIHs de residentes. A saída esperada contém 114 municípios.,"Calcular numerador/denominador por município e estado, aplicar o corte local e paginar a lista.","O esquema permite contar internações com e sem UTI por município, mas não calcular nem comparar a taxa municipal de uso de UTI com a média estadual. Portanto, não é possível aplicar o limite de mais de 1.000 internações e identificar os municípios solicitados.","O esquema permite contar internações com e sem UTI por município, mas não calcular nem comparar a taxa municipal de uso de UTI com a média estadual. Portanto, não é possível aplicar o limite de mais de 1.000 internações e identificar os municípios solicitados.",fora,,,0,114,"WITH rs AS (SELECT m.""NO_MUNICIPIO"" AS municipio, COUNT(*) AS total_internacoes, SUM(CASE WHEN i.""MARCA_UTI"" <> 0 THEN 1 ELSE 0 END) AS internacoes_uti FROM internacao i LEFT JOIN municipios m ON i.""MUNIC_RES"" = m.""CO_MUNICIPIO_6D"" WHERE m.""SG_UF"" = 'RS' GROUP BY m.""NO_MUNICIPIO""), media AS (SELECT SUM(internacoes_uti) * 100.0 / NULLIF(SUM(total_internacoes), 0) AS taxa_media_rs FROM rs) SELECT rs.municipio, rs.total_internacoes, rs.internacoes_uti, ROUND(rs.internacoes_uti * 100.0 / NULLIF(rs.total_internacoes, 0), 2) AS taxa_uti FROM rs, media WHERE rs.total_internacoes > 1000 AND rs.internacoes_uti * 100.0 / NULLIF(rs.total_internacoes, 0) > media.taxa_media_rs ORDER BY taxa_uti DESC"
+GT209,Unanswered,"Para cada especialidade de leito registrada na AIH, qual hospital executante teve a maior taxa de mortalidade entre as combinações hospital-especialidade com mais de 1.000 internações? Inclua todos os hospitais empatados na maior taxa.",Recusa do planejador,"O planejador recusou ordenar pela taxa de mortalidade. O catálogo e o compilador permitem agregar por hospital e especialidade, aplicar o mínimo por grupo e obter os líderes com empates. Em outra rodada o agente respondeu à mesma pergunta.","Antes de recusar, conferir a capacidade declarada pelo compilador e validar uma composição de taxa, volume mínimo e ranking por especialidade com empates.","O catálogo não permite ordenar os hospitais pela taxa de mortalidade, embora disponibilize essa medida; por isso não é possível identificar o maior valor nem incluir todos os empatados.","O catálogo não permite ordenar os hospitais pela taxa de mortalidade, embora disponibilize essa medida; por isso não é possível identificar o maior valor nem incluir todos os empatados.",fora,,,0,15,"WITH agg AS (
+    SELECT
+        i.ESPEC AS codigo_especialidade,
+        CASE i.ESPEC
+            WHEN 1 THEN 'Cirúrgico'
+            WHEN 2 THEN 'Obstétrico'
+            WHEN 3 THEN 'Clínico'
+            WHEN 4 THEN 'Crônicos'
+            WHEN 5 THEN 'Psiquiatria'
+            WHEN 6 THEN 'Pneumologia sanitária'
+            WHEN 7 THEN 'Pediátrico'
+            WHEN 8 THEN 'Reabilitação'
+            WHEN 9 THEN 'Leito dia/cirúrgico'
+            WHEN 10 THEN 'Leito dia/AIDS'
+            WHEN 11 THEN 'Leito dia/fibrose cística'
+            WHEN 12 THEN 'Leito dia/intercorrência pós-transplante'
+            WHEN 13 THEN 'Leito dia/geriatria'
+            WHEN 14 THEN 'Leito dia/saúde mental'
+            WHEN 17 THEN 'Não documentado'
+            WHEN 87 THEN 'Saúde mental (longa permanência)'
+            ELSE 'Outro'
+        END AS especialidade,
+        i.CNES,
+        COALESCE(h.NO_HOSPITAL, 'Sem nome cadastrado') AS hospital,
+        COUNT(*) AS total_internacoes,
+        COUNT(*) FILTER (WHERE i.MORTE = TRUE) AS total_mortes
+    FROM internacao i
+    JOIN hospital h ON i.CNES = h.CNES
+    GROUP BY i.ESPEC, i.CNES, h.NO_HOSPITAL
+    HAVING COUNT(*) > 1000
+), ranked AS (
+    SELECT *,
+        total_mortes * 100.0 / total_internacoes AS taxa_mortalidade,
+        RANK() OVER (
+            PARTITION BY codigo_especialidade
+            ORDER BY total_mortes * 1.0 / total_internacoes DESC
+        ) AS posicao
+    FROM agg
+)
+SELECT especialidade, CNES, hospital, total_internacoes, total_mortes,
+       ROUND(taxa_mortalidade, 2) AS taxa_mortalidade
+FROM ranked
+WHERE posicao = 1
+ORDER BY taxa_mortalidade DESC;"
+GT211,Partially Correct,"Qual percentual das internações ocorridas em cada ano de 2019 a 2023 corresponde a cada capítulo CID, considerando o ano da data de internação?",Limite de entrega,"Cada capítulo tem percentual calculado sobre o próprio ano. A resposta exibe 50 de 105 pares ano/capítulo, com o restante do período omitido.",Oferecer a matriz inteira e testar que os percentuais totalizam aproximadamente 100% por ano antes do arredondamento.,"Ano de entrada: 2019 · Capítulo do diagnóstico principal: I. Algumas doenças infecciosas e parasitárias — Percentual do total de AIHs no recorte (%): 6,64 (808.752 AIHs).
+Ano de entrada: 2019 · Capítulo do diagnóstico principal: II. Neoplasias [tumores] — Percentual do total de AIHs no recorte (%): 7,28 (886.757 AIHs).
+Ano de entrada: 2019 · Capítulo do diagnóstico principal: III. Doenças do sangue e dos órgãos hematopoéticos — Percentual do total de AIHs no recorte (%): 0,91 (110.789 AIHs).
+Ano de entrada: 2019 · Capítulo do diagnóstico principal: IV. Doenças endócrinas, nutricionais e metabólicas — Percentual do total de AIHs no recorte (%): 2,03 (247.137 AIHs).
+Ano de entrada: 2019 · Capítulo do diagnóstico principal: IX. Doenças do aparelho circulatório — Percentual do total de AIHs no recorte (%): 9,69 (1.180.508 AIHs).
+Ano de entrada: 2019 · Capítulo do diagnóstico principal: V. Transtornos mentais e comportamentais — Percentual do total de AIHs no recorte (%): 1,95 (237.225 AIHs).
+Ano de entrada: 2019 · Capítulo do diagnóstico principal: VI. Doenças do sistema nervoso — Percentual do total de AIHs no recorte (%): 1,67 (203.923 AIHs).
+Ano de entrada: 2019 · Capítulo do diagnóstico principal: VII. Doenças do olho e anexos — Percentual do total de AIHs no recorte (%): 1,11 (134.964 AIHs).
+Ano de entrada: 2019 · Capítulo do diagnóstico principal: VIII. Doenças do ouvido e da apófise mastóide — Percentual do total de AIHs no recorte (%): 0,18 (21.868 AIHs).
+Ano de entrada: 2019 · Capítulo do diagnóstico principal: X. Doenças do aparelho respiratório — Percentual do total de AIHs no recorte (%): 9,77 (1.190.791 AIHs).
+Ano de entrada: 2019 · Capítulo do diagnóstico principal: XI. Doenças do aparelho digestivo — Percentual do total de AIHs no recorte (%): 9,95 (1.213.057 AIHs).
+Ano de entrada: 2019 · Capítulo do diagnóstico principal: XII. Doenças da pele e do tecido subcutâneo — Percentual do total de AIHs no recorte (%): 2,33 (283.950 AIHs).
+Ano de entrada: 2019 · Capítulo do diagnóstico principal: XIII. Doenças do sistema osteomuscular e do tecido conjuntivo — Percentual do total de AIHs no recorte (%): 1,80 (219.803 AIHs).
+Ano de entrada: 2019 · Capítulo do diagnóstico principal: XIV. Doenças do aparelho geniturinário — Percentual do total de AIHs no recorte (%): 7,18 (874.684 AIHs).
+Ano de entrada: 2019 · Capítulo do diagnóstico principal: XIX. Lesões, envenenamento e outras consequências de causas externas — Percentual do total de AIHs no recorte (%): 10,17 (1.238.969 AIHs).
+Ano de entrada: 2019 · Capítulo do diagnóstico principal: XV. Gravidez, parto e puerpério — Percentual do total de AIHs no recorte (%): 20,08 (2.446.396 AIHs).
+Ano de entrada: 2019 · Capítulo do diagnóstico principal: XVI. Algumas afecções originadas no período perinatal — Percentual do total de AIHs no recorte (%): 2,51 (306.230 AIHs).
+Ano de entrada: 2019 · Capítulo do diagnóstico principal: XVII. Malformações congênitas, deformidades e anomalias cromossômicas — Percentual do total de AIHs no recorte (%): 0,75 (91.268 AIHs).
+Ano de entrada: 2019 · Capítulo do diagnóstico principal: XVIII. Sintomas, sinais e achados anormais — Percentual do total de AIHs no recorte (%): 1,78 (217.043 AIHs).
+Ano de entrada: 2019 · Capítulo do diagnóstico principal: XXI. Fatores que influenciam o estado de saúde — Percentual do total de AIHs no recorte (%): 2,23 (271.301 AIHs).
+Ano de entrada: 2019 · Capítulo do diagnóstico principal: XXII. Códigos para propósitos especiais — Percentual do total de AIHs no recorte (%): 0,00 (22 AIHs).
+Ano de entrada: 2020 · Capítulo do diagnóstico principal: I. Algumas doenças infecciosas e parasitárias — Percentual do total de AIHs no recorte (%): 10,97 (1.155.078 AIHs).
+Ano de entrada: 2020 · Capítulo do diagnóstico principal: II. Neoplasias [tumores] — Percentual do total de AIHs no recorte (%): 7,14 (751.515 AIHs).
+Ano de entrada: 2020 · Capítulo do diagnóstico principal: III. Doenças do sangue e dos órgãos hematopoéticos — Percentual do total de AIHs no recorte (%): 0,87 (91.140 AIHs).
+Ano de entrada: 2020 · Capítulo do diagnóstico principal: IV. Doenças endócrinas, nutricionais e metabólicas — Percentual do total de AIHs no recorte (%): 1,89 (198.738 AIHs).
+Ano de entrada: 2020 · Capítulo do diagnóstico principal: IX. Doenças do aparelho circulatório — Percentual do total de AIHs no recorte (%): 9,37 (986.437 AIHs).
+Ano de entrada: 2020 · Capítulo do diagnóstico principal: V. Transtornos mentais e comportamentais — Percentual do total de AIHs no recorte (%): 1,86 (196.383 AIHs).
+Ano de entrada: 2020 · Capítulo do diagnóstico principal: VI. Doenças do sistema nervoso — Percentual do total de AIHs no recorte (%): 1,56 (163.772 AIHs).
+Ano de entrada: 2020 · Capítulo do diagnóstico principal: VII. Doenças do olho e anexos — Percentual do total de AIHs no recorte (%): 0,78 (82.224 AIHs).
+Ano de entrada: 2020 · Capítulo do diagnóstico principal: VIII. Doenças do ouvido e da apófise mastóide — Percentual do total de AIHs no recorte (%): 0,11 (11.302 AIHs).
+Ano de entrada: 2020 · Capítulo do diagnóstico principal: X. Doenças do aparelho respiratório — Percentual do total de AIHs no recorte (%): 7,08 (745.729 AIHs).
+Ano de entrada: 2020 · Capítulo do diagnóstico principal: XI. Doenças do aparelho digestivo — Percentual do total de AIHs no recorte (%): 8,36 (880.913 AIHs).
+Ano de entrada: 2020 · Capítulo do diagnóstico principal: XII. Doenças da pele e do tecido subcutâneo — Percentual do total de AIHs no recorte (%): 1,96 (206.445 AIHs).
+Ano de entrada: 2020 · Capítulo do diagnóstico principal: XIII. Doenças do sistema osteomuscular e do tecido conjuntivo — Percentual do total de AIHs no recorte (%): 1,36 (143.201 AIHs).
+Ano de entrada: 2020 · Capítulo do diagnóstico principal: XIV. Doenças do aparelho geniturinário — Percentual do total de AIHs no recorte (%): 6,15 (647.371 AIHs).
+Ano de entrada: 2020 · Capítulo do diagnóstico principal: XIX. Lesões, envenenamento e outras consequências de causas externas — Percentual do total de AIHs no recorte (%): 11,30 (1.189.764 AIHs).
+Ano de entrada: 2020 · Capítulo do diagnóstico principal: XV. Gravidez, parto e puerpério — Percentual do total de AIHs no recorte (%): 22,07 (2.324.800 AIHs).
+Ano de entrada: 2020 · Capítulo do diagnóstico principal: XVI. Algumas afecções originadas no período perinatal — Percentual do total de AIHs no recorte (%): 2,95 (310.647 AIHs).
+Ano de entrada: 2020 · Capítulo do diagnóstico principal: XVII. Malformações congênitas, deformidades e anomalias cromossômicas — Percentual do total de AIHs no recorte (%): 0,58 (61.523 AIHs).
+Ano de entrada: 2020 · Capítulo do diagnóstico principal: XVIII. Sintomas, sinais e achados anormais — Percentual do total de AIHs no recorte (%): 1,77 (185.931 AIHs).
+Ano de entrada: 2020 · Capítulo do diagnóstico principal: XXI. Fatores que influenciam o estado de saúde — Percentual do total de AIHs no recorte (%): 1,87 (197.155 AIHs).
+Ano de entrada: 2020 · Capítulo do diagnóstico principal: XXII. Códigos para propósitos especiais — Percentual do total de AIHs no recorte (%): 0,02 (1.775 AIHs).
+Ano de entrada: 2021 · Capítulo do diagnóstico principal: I. Algumas doenças infecciosas e parasitárias — Percentual do total de AIHs no recorte (%): 15,11 (1.747.710 AIHs).
+Ano de entrada: 2021 · Capítulo do diagnóstico principal: II. Neoplasias [tumores] — Percentual do total de AIHs no recorte (%): 7,00 (809.660 AIHs).
+Ano de entrada: 2021 · Capítulo do diagnóstico principal: III. Doenças do sangue e dos órgãos hematopoéticos — Percentual do total de AIHs no recorte (%): 0,86 (99.277 AIHs).
+Ano de entrada: 2021 · Capítulo do diagnóstico principal: IV. Doenças endócrinas, nutricionais e metabólicas — Percentual do total de AIHs no recorte (%): 1,79 (206.663 AIHs).
+Ano de entrada: 2021 · Capítulo do diagnóstico principal: IX. Doenças do aparelho circulatório — Percentual do total de AIHs no recorte (%): 8,87 (1.025.656 AIHs).
+Ano de entrada: 2021 · Capítulo do diagnóstico principal: V. Transtornos mentais e comportamentais — Percentual do total de AIHs no recorte (%): 1,77 (205.000 AIHs).
+Ano de entrada: 2021 · Capítulo do diagnóstico principal: VI. Doenças do sistema nervoso — Percentual do total de AIHs no recorte (%): 1,57 (181.217 AIHs).
+Ano de entrada: 2021 · Capítulo do diagnóstico principal: VII. Doenças do olho e anexos — Percentual do total de AIHs no recorte (%): 0,89 (102.863 AIHs).
+Exibição limitada a 50 grupos após agregação e ordenação.","Os percentuais e as contagens apresentados correspondem aos dados para os grupos exibidos, mas a resposta cobre somente todos os capítulos de 2019 e 2020 e parte de 2021; faltam os demais capítulos de 2021 e todos os resultados de 2022 e 2023. O SQL calcula percentuais por ano corretamente, mas o LIMIT 51 restringe o resultado e impede cobrir os 105 grupos solicitados.",respondido,"SELECT year(i.DT_INTER) AS ano_entrada, cd.DS_CAPITULO AS capitulo_cid, 100.0 * count(*) / nullif(sum(count(*)) over (partition by year(i.DT_INTER)), 0) AS percentual_aihs, count(*) AS _base
+FROM internacao i
+LEFT JOIN (SELECT CID, DS_CAPITULO FROM cid UNION ALL SELECT m.CID, m.DS_CAPITULO FROM cid_manuais m ANTI JOIN cid USING (CID)) cd ON cd.CID = i.DIAG_PRINC
+WHERE year(i.DT_INTER) >= ? AND year(i.DT_INTER) <= ?
+GROUP BY 1, 2
+ORDER BY ano_entrada ASC NULLS LAST, capitulo_cid ASC NULLS LAST
+LIMIT 51","[2019, 2023]",50,105,"WITH agg AS (SELECT year(i.DT_INTER) AS ano, COALESCE(c.DS_CAPITULO, cm.DS_CAPITULO) AS capitulo_cid, COUNT(*) AS total_internacoes FROM internacao i LEFT JOIN cid c ON i.DIAG_PRINC = c.CID LEFT JOIN cid_manuais cm ON i.DIAG_PRINC = cm.CID WHERE year(i.DT_INTER) BETWEEN 2019 AND 2023 GROUP BY ano, capitulo_cid) SELECT ano, capitulo_cid, total_internacoes, ROUND(total_internacoes * 100.0 / SUM(total_internacoes) OVER (PARTITION BY ano), 2) AS percentual_no_ano FROM agg ORDER BY ano, percentual_no_ano DESC"
+GT216,Unanswered,"Qual é, de 2008 a 2023, a média móvel simples de até três anos da proporção anual de internações encerradas por óbito entre as internações de residentes no Rio Grande do Sul, agrupadas pelo ano da alta?",Quartis e janelas,"A média móvel opera sobre proporções anuais de alta, com janelas iniciais de um e dois anos. A consulta tipada não representa a segunda etapa.","Agregar por ano de saída e aplicar janela móvel ordenada, com validação explícita de anos ausentes.",O catálogo não permite calcular média móvel simples de até três anos sobre proporções anuais.,O catálogo não permite calcular média móvel simples de até três anos sobre proporções anuais.,fora,,,0,16,"WITH anual AS (SELECT year(i.DT_SAIDA) AS ano, COUNT(*) AS total_internacoes, SUM(CASE WHEN i.""MORTE"" = true THEN 1 ELSE 0 END) AS total_mortes FROM internacao i LEFT JOIN municipios m ON i.""MUNIC_RES"" = m.""CO_MUNICIPIO_6D"" WHERE m.""SG_UF"" = 'RS' AND year(i.DT_SAIDA) BETWEEN 2008 AND 2023 GROUP BY ano), taxas AS (SELECT ano, total_internacoes, total_mortes, total_mortes * 100.0 / NULLIF(total_internacoes, 0) AS taxa_mortalidade FROM anual) SELECT ano, ROUND(AVG(taxa_mortalidade) OVER (ORDER BY ano ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), 2) AS media_movel_3_anos_taxa_mortalidade FROM taxas ORDER BY ano"
+GT227,Execution Error,"Quais são os três procedimentos com maior número de internações para cada combinação de sexo e faixa etária (menor de 18 anos, 18 a 64 anos e 65 anos ou mais)? Conte cada AIH uma única vez por procedimento.",Memória de execução,O ranking exige contar AIHs distintas em grupos de procedimentos após relacioná-los às internações. O DuckDB registrou esgotamento da memória.,"Deduplicar pares AIH–procedimento em partições exatas, aplicar os recortes demográficos e só então classificar.",A consulta excedeu a memória disponível para o DuckDB.,A consulta excedeu a memória disponível para o DuckDB.,erro,,,0,18,"WITH base AS (
+  SELECT
+    s.DESCRICAO AS sexo,
+    CASE
+      WHEN i.IDADE < 18 THEN '<18'
+      WHEN i.IDADE <= 64 THEN '18-64'
+      ELSE '65+'
+    END AS faixa_etaria,
+    ip.PROC_REA,
+    COALESCE(p.NOME_PROC, pm.NOME_PROC, ip.PROC_REA) AS procedimento,
+    COUNT(DISTINCT i.N_AIH) AS total_internacoes
+  FROM internacao_procedimento ip
+  JOIN internacao i ON i.N_AIH = ip.N_AIH
+  JOIN sexo s ON i.SEXO = s.SEXO
+  LEFT JOIN procedimentos p ON ip.PROC_REA = p.PROC_REA
+  LEFT JOIN procedimentos_manuais pm ON ip.PROC_REA = pm.PROC_REA
+  GROUP BY 1, 2, 3, 4
+), ranked AS (
+  SELECT *, ROW_NUMBER() OVER (
+    PARTITION BY sexo, faixa_etaria
+    ORDER BY total_internacoes DESC, PROC_REA
+  ) AS rn
+  FROM base
+)
+SELECT sexo, faixa_etaria, procedimento, total_internacoes
+FROM ranked
+WHERE rn <= 3
+ORDER BY sexo, faixa_etaria, rn;"

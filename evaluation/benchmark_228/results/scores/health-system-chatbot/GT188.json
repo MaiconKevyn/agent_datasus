@@ -1,0 +1,88 @@
+{
+  "id": "GT188",
+  "system": "health-system-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "regiao_de_saude",
+      "internacoes"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "Região 10 - Capital e Vale do Gravataí",
+        2718214
+      ],
+      [
+        "Região 08 - Vale do Caí e Metropolitana",
+        971380
+      ],
+      [
+        "Região 21 - Sul",
+        938095
+      ],
+      [
+        "Região 07 - Vale dos Sinos",
+        866291
+      ],
+      [
+        "Região 17 - Planalto",
+        577772
+      ],
+      [
+        "Região 03 - Fronteira Oeste",
+        556795
+      ],
+      [
+        "Região 23 - Caxias e Hortênsias",
+        509976
+      ],
+      [
+        "Região 01 - Verdes Campos",
+        463791
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente as três primeiras regiões e a décima, com valores iguais aos resultados da execução. Porém, a pergunta solicita as 10 regiões, e a resposta omite as regiões e contagens das posições 4 a 9. A afirmação sobre não haver recorte de ano é compatível com a consulta; a observação sobre 2025 é respaldada pelo catálogo.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os nomes, as três primeiras contagens e a contagem da décima região correspondem à execução SQL. A frase de que a contagem considera todas as internações disponíveis, sem recorte de ano, é compatível com a consulta, que não aplica filtro temporal. O agrupamento é por região de residência no RS, conforme o filtro de UF e a junção por MUNIC_RES. A observação de que os últimos meses de 2025 estão incompletos é respaldada pelo catálogo."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta informa corretamente as três primeiras regiões e a décima, com valores iguais aos resultados. Porém, omite as outras seis regiões solicitadas. A afirmação de que os últimos meses de 2025 estão incompletos não é sustentada pelos dados disponíveis na execução. O SQL retornou as mesmas dez linhas e valores do esperado, mas não exclui regiões com nome nulo, como faz a consulta de referência; por isso, não calcula exatamente o escopo solicitado. A equivalência dos resultados exibidos é verdadeira: as dez regiões e respectivas contagens coincidem integralmente.",
+    "review": {
+      "label": "Partially Correct",
+      "complete": false,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": true,
+      "sql_equivalent_representation": true,
+      "cause": "redacao",
+      "reason": "A resposta informa corretamente as três primeiras regiões e a décima, com valores iguais aos resultados da execução. Porém, a pergunta solicita as 10 regiões, e a resposta omite as regiões e contagens das posições 4 a 9. A afirmação sobre não haver recorte de ano é compatível com a consulta; a observação sobre 2025 é respaldada pelo catálogo."
+    }
+  }
+}

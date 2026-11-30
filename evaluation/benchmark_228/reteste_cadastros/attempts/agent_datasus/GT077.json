@@ -1,0 +1,248 @@
+{
+  "state": "respondido",
+  "answer": "Código municipal de residência (6 dígitos): 110001 — Permanência média (dias): 3,25.\nCódigo municipal de residência (6 dígitos): 110002 — Permanência média (dias): 4,17.\nCódigo municipal de residência (6 dígitos): 110003 — Permanência média (dias): 3,76.\nCódigo municipal de residência (6 dígitos): 110004 — Permanência média (dias): 4,51.\nCódigo municipal de residência (6 dígitos): 110005 — Permanência média (dias): 3,83.\nOs demais grupos exibidos estão nos detalhes da consulta.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Exibição limitada a 50 grupos após agregação e ordenação."
+  ],
+  "sql": "SELECT i.MUNIC_RES AS codigo_res, avg(i.DIAS_PERM) AS media_dias, count(*) AS _base, count(i.DIAS_PERM) AS _validos_media_dias\nFROM internacao i\nGROUP BY 1\nORDER BY codigo_res ASC NULLS LAST\nLIMIT 51",
+  "params": [],
+  "rows": [
+    [
+      110001,
+      3.2503684858763906
+    ],
+    [
+      110002,
+      4.174912647238933
+    ],
+    [
+      110003,
+      3.7644927536231885
+    ],
+    [
+      110004,
+      4.50836191728722
+    ],
+    [
+      110005,
+      3.8320669158649427
+    ],
+    [
+      110006,
+      4.097063711911358
+    ],
+    [
+      110007,
+      4.157022390229718
+    ],
+    [
+      110008,
+      3.8256284798380293
+    ],
+    [
+      110009,
+      4.015699572971615
+    ],
+    [
+      110010,
+      4.397532036070242
+    ],
+    [
+      110011,
+      3.854487329434698
+    ],
+    [
+      110012,
+      4.043255324743623
+    ],
+    [
+      110013,
+      4.082525781829493
+    ],
+    [
+      110014,
+      3.668456012975979
+    ],
+    [
+      110015,
+      3.4344311089774364
+    ],
+    [
+      110018,
+      3.138880778588808
+    ],
+    [
+      110020,
+      6.312781031213101
+    ],
+    [
+      110025,
+      4.302518579686209
+    ],
+    [
+      110026,
+      4.22992299229923
+    ],
+    [
+      110028,
+      3.6716957278820694
+    ],
+    [
+      110029,
+      4.082773026959984
+    ],
+    [
+      110030,
+      4.148061312512442
+    ],
+    [
+      110032,
+      3.170503944614394
+    ],
+    [
+      110033,
+      4.64938051784257
+    ],
+    [
+      110034,
+      3.8196148809235098
+    ],
+    [
+      110037,
+      3.4677838949724724
+    ],
+    [
+      110040,
+      4.304242344764278
+    ],
+    [
+      110045,
+      5.222592318447241
+    ],
+    [
+      110050,
+      3.617064262957495
+    ],
+    [
+      110060,
+      4.8835227272727275
+    ],
+    [
+      110070,
+      3.717618664521319
+    ],
+    [
+      110080,
+      6.442158783468607
+    ],
+    [
+      110090,
+      4.087018040325433
+    ],
+    [
+      110092,
+      4.721738015893361
+    ],
+    [
+      110094,
+      3.4890705914418096
+    ],
+    [
+      110100,
+      3.996205893512078
+    ],
+    [
+      110110,
+      5.92021625163827
+    ],
+    [
+      110120,
+      4.086801649793776
+    ],
+    [
+      110130,
+      3.6770996348461136
+    ],
+    [
+      110140,
+      3.342726513386381
+    ],
+    [
+      110143,
+      3.493247298919568
+    ],
+    [
+      110145,
+      2.345399698340875
+    ],
+    [
+      110146,
+      3.9090665953463493
+    ],
+    [
+      110147,
+      3.818801089918256
+    ],
+    [
+      110148,
+      5.001355380862022
+    ],
+    [
+      110149,
+      3.5176913186342205
+    ],
+    [
+      110150,
+      3.401132029039006
+    ],
+    [
+      110155,
+      3.7856773526370215
+    ],
+    [
+      110160,
+      4.345747422680413
+    ],
+    [
+      110170,
+      3.809083333333333
+    ]
+  ],
+  "columns": [
+    "codigo_res",
+    "media_dias"
+  ],
+  "sql_seconds": 0.6704199999999999,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.1950344999786466,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 3204,
+        "input_tokens_details": {
+          "cache_write_tokens": 46,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 46
+          },
+          "cached_tokens": 3155
+        },
+        "output_tokens": 63,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 3267
+      }
+    }
+  ],
+  "wall_seconds": 3.5108241249690764,
+  "system": "agent_datasus",
+  "id": "GT077",
+  "question": "Qual é a média de dias de internação por município de residência do paciente? Apresente os municípios separadamente, sem agrupar municípios de mesmo nome."
+}

@@ -1,0 +1,101 @@
+{
+  "id": "GT089",
+  "system": "agent_datasus",
+  "category": "hospital",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "hospital",
+      "cnes",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "HOSPITAL REGIONAL DO BAIXO AMAZONAS DO PA DR WALDEMAR PENNA",
+        "5585422",
+        0.9915014164305949,
+        706,
+        706
+      ],
+      [
+        "HOSPITAL REGIONAL DO SUDESTE DO PARA DR GERALDO VELOSO",
+        "5599504",
+        0.9578544061302682,
+        522,
+        522
+      ],
+      [
+        "HOSPITAL REGIONAL PUBLICO DA TRANSAMAZONICA",
+        "5597501",
+        0.8169934640522876,
+        1224,
+        1224
+      ],
+      [
+        "UNIDADE HOSPITALAR DE CANUTAMA",
+        "2016419",
+        0.7711038961038961,
+        2464,
+        2464
+      ],
+      [
+        "SANTA CASA DE BOM SUCESSO",
+        "2179628",
+        0.625,
+        1120,
+        1120
+      ],
+      [
+        "HOSPITAL MUNICIPAL AUGUSTINHO GESUALD BLANC",
+        "2267454",
+        0.5908419497784343,
+        1354,
+        1354
+      ],
+      [
+        "HOSPITAL SANTA LUCIA CASCA",
+        "2246872",
+        0.5856515373352855,
+        683,
+        683
+      ],
+      [
+        "HOSPITAL GETUINAR DAVILA DO NASCIMENTO",
+        "2244314",
+        0.5780346820809249,
+        519,
+        519
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta lista os 10 hospitais corretos e suas taxas de óbito, arredondadas para duas casas decimais. Os valores correspondem aos resultados obtidos, por exemplo, 0,9915% arredondado para 0,99%. O SQL usa especialidade 2 e o limite de 501 internações, equivalente a mais de 500; as colunas auxiliares não alteram os itens solicitados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez hospitais, nomes, CNES e percentuais correspondem às linhas retornadas pela execução, arredondados a duas casas decimais. O filtro ESPEC = 2 corresponde a leitos obstétricos segundo o catálogo, e o mínimo de 501 AIHs implementa o critério de mais de 500. A contagem de desfechos informados coincide com a base de AIHs nas linhas evidenciadas."
+  }
+}

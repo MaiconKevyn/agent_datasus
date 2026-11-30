@@ -1,0 +1,110 @@
+{
+  "id": "GT115",
+  "system": "health-system-chatbot",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_especialidade",
+      "especialidade",
+      "cnes",
+      "hospital",
+      "internacoes",
+      "receita_total_nominal"
+    ],
+    "row_count": 15,
+    "rows": [
+      [
+        1,
+        "Cirúrgico",
+        "2078015",
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        402874,
+        1830467859.02
+      ],
+      [
+        2,
+        "Obstétrico",
+        "2323397",
+        "MATERNIDADE DONA EVANGELINA ROSA",
+        200431,
+        158162596.62
+      ],
+      [
+        3,
+        "Clínico",
+        "2078015",
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        347061,
+        1186730005.36
+      ],
+      [
+        4,
+        "Crônicos",
+        "2082276",
+        "CASAS ANDRE LUIZ GUARULHOS",
+        1177,
+        262814507.23
+      ],
+      [
+        5,
+        "Psiquiatria",
+        "2085143",
+        "INSTITUTO AMERICO BAIRRAL DE PSIQUIATRIA",
+        30669,
+        119991061.9
+      ],
+      [
+        6,
+        "Pneumologia sanitária",
+        "3753433",
+        "HOSPITAL LEONOR MENDES DE BARROS",
+        4518,
+        50899716.85
+      ],
+      [
+        7,
+        "Pediátrico",
+        "0000434",
+        "IMIP",
+        236082,
+        452379934.68
+      ],
+      [
+        8,
+        "Reabilitação",
+        "2673916",
+        "SARAH BRASILIA",
+        56861,
+        36854290.4
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "outro",
+  "reason": "A resposta informa corretamente os vencedores e as receitas das especialidades apresentadas. Porém, para a especialidade 87, a referência retorna todos os hospitais empatados na maior receita (R$ 0,00), enquanto a resposta lista apenas o Hospital São José. O SQL usa ROW_NUMBER e escolhe um único hospital no empate, em vez de preservar todos os vencedores como faz a referência com RANK. Assim, a resposta omite entidades solicitadas; não há, contudo, afirmação factual inventada ou contradita pela execução.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os rótulos de especialidade, hospitais, contagens e receitas apresentados correspondem às linhas do resultado SQL. O filtro de mais de 500 internações por hospital e especialidade e a seleção do maior valor de receita por especialidade estão implementados na consulta; a desempate por CNES também está explícita. A observação de que os valores são nominais é respaldada pelo catálogo, que define VAL_TOT como nominal, sem deflação. A consulta e o resultado abrangem as linhas disponíveis, sem recorte temporal adicional."
+  }
+}

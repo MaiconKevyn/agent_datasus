@@ -1,0 +1,66 @@
+{
+  "state": "answered",
+  "answer": "Foram 3.298.368 internações com registro de UTI que resultaram em óbito.",
+  "sql": "SELECT COUNT(*) AS internacoes_com_uti_que_resultaram_em_obito\nFROM internacao\nWHERE MARCA_UTI > 0\n  AND MORTE = TRUE",
+  "rows": [
+    {
+      "internacoes_com_uti_que_resultaram_em_obito": 3298368
+    }
+  ],
+  "columns": [
+    "internacoes_com_uti_que_resultaram_em_obito"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.3999264590675011,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.523303332971409,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12312,
+        "completion_tokens": 155,
+        "total_tokens": 12467,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 12309,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 25,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 436,
+        "completion_tokens": 25,
+        "total_tokens": 461,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 5.535467291949317,
+  "system": "health-system-chatbot",
+  "id": "GT023",
+  "question": "Quantas internações de UTI resultaram em óbito?"
+}

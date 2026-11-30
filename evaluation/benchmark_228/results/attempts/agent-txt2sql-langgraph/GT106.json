@@ -1,0 +1,141 @@
+{
+  "state": "answerable",
+  "answer": "O custo médio varia por especialidade. Os maiores valores registrados foram em **Endocrinologia** (R$ 7.351,48), **Ginecologia** (R$ 2.948,31) e **Buco Maxilo Facial** (R$ 2.168,90). O menor foi em **Saúde Mental** (R$ 0,00).",
+  "sql": "SELECT e.DESCRICAO AS especialidade, AVG(i.VAL_TOT) AS custo_medio_internacao FROM internacao AS i JOIN especialidade AS e ON i.ESPEC = e.ESPEC GROUP BY e.DESCRICAO ORDER BY e.DESCRICAO;",
+  "rows": [
+    {
+      "especialidade": "BUCO MAXILO FACIAL",
+      "custo_medio_internacao": 2168.9019691970097
+    },
+    {
+      "especialidade": "CARDIOLOGIA",
+      "custo_medio_internacao": 609.9760208834342
+    },
+    {
+      "especialidade": "CIRURGIA GERAL",
+      "custo_medio_internacao": 1499.246422683809
+    },
+    {
+      "especialidade": "CIRURGICO/DIAGNOSTICO/TERAPEUTICO",
+      "custo_medio_internacao": 1876.6941099676787
+    },
+    {
+      "especialidade": "ENDOCRINOLOGIA",
+      "custo_medio_internacao": 7351.480214348204
+    },
+    {
+      "especialidade": "GASTROENTEROLOGIA",
+      "custo_medio_internacao": 2047.7345844682993
+    },
+    {
+      "especialidade": "GINECOLOGIA",
+      "custo_medio_internacao": 2948.3100806753996
+    },
+    {
+      "especialidade": "NEFROLOGIAUROLOGIA",
+      "custo_medio_internacao": 629.4035468767206
+    },
+    {
+      "especialidade": "NEUROCIRURGIA",
+      "custo_medio_internacao": 556.1751073288381
+    },
+    {
+      "especialidade": "OBSTETRICIA CIRURGICA",
+      "custo_medio_internacao": 152.97951812593513
+    },
+    {
+      "especialidade": "OFTALMOLOGIA",
+      "custo_medio_internacao": 1282.1157009345795
+    },
+    {
+      "especialidade": "ONCOLOGIA",
+      "custo_medio_internacao": 1012.1775385535443
+    },
+    {
+      "especialidade": "ORTOPEDIATRAUMATOLOGIA",
+      "custo_medio_internacao": 63.743983010854066
+    },
+    {
+      "especialidade": "OTORRINOLARINGOLOGIA",
+      "custo_medio_internacao": 690.8900916959643
+    },
+    {
+      "especialidade": "SAUDE MENTAL",
+      "custo_medio_internacao": 0.0
+    }
+  ],
+  "error": null,
+  "sql_seconds": 1.129692792892456,
+  "executed": true,
+  "kind": "answered",
+  "latency": 7.402932874974795,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8670,
+        "completion_tokens": 163,
+        "total_tokens": 8833,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 25,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8902,
+        "completion_tokens": 309,
+        "total_tokens": 9211,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 257,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 148,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 646,
+        "completion_tokens": 84,
+        "total_tokens": 730,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 8.336544625053648,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT106",
+  "question": "Qual é o custo médio das internações por especialidade do leito registrada na AIH?"
+}

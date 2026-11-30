@@ -1,0 +1,62 @@
+{
+  "id": "GT197",
+  "system": "agent-txt2sql-langgraph",
+  "category": "filtro",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "faixa_etaria",
+      "total_internacoes"
+    ],
+    "row_count": 5,
+    "rows": [
+      [
+        "Menores de 15",
+        454693
+      ],
+      [
+        "15–19",
+        8065587
+      ],
+      [
+        "20–34",
+        28348816
+      ],
+      [
+        "35–49",
+        4940962
+      ],
+      [
+        "50 anos ou mais",
+        17862
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta todas as cinco faixas etárias solicitadas e os valores correspondem aos resultados esperados: 454.693, 8.065.587, 28.348.816, 4.940.962 e 17.862. O SQL calcula as mesmas faixas, embora use rótulos diferentes, semanticamente equivalentes.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As faixas etárias, os rótulos e as contagens reproduzem exatamente os resultados da consulta apresentada. O filtro DIAG_PRINC LIKE 'O%' seleciona diagnósticos iniciados por O, e a resposta não acrescenta afirmações sem suporte."
+  }
+}

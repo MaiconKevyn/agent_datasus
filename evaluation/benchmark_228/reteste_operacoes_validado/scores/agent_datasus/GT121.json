@@ -1,0 +1,70 @@
+{
+  "id": "GT121",
+  "system": "agent_datasus",
+  "category": "outros",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio_res",
+      "uf_res",
+      "aihs",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        "Bagé",
+        "RS",
+        136302,
+        7.219996771874221,
+        136302,
+        136302
+      ],
+      [
+        "Rio Grande",
+        "RS",
+        241710,
+        6.552066526002234,
+        241710,
+        241710
+      ],
+      [
+        "São Leopoldo",
+        "RS",
+        208175,
+        6.88315119490813,
+        208175,
+        208175
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": true,
+  "cause": "agregacao",
+  "reason": "A resposta lista os três municípios esperados — Bagé, Rio Grande e São Leopoldo, todos do RS — e os valores informados correspondem aos dados obtidos. O SQL retorna os mesmos municípios e inclui colunas auxiliares, mas calcula a taxa usando count(i.MORTE) como denominador, excluindo internações com MORTE nulo; a referência usa todas as internações como denominador. Essa diferença pode alterar a classificação por taxa, portanto o SQL não implementa exatamente o cálculo solicitado pela referência.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os três municípios e seus valores correspondem às linhas retornadas pela execução. As taxas estão arredondadas corretamente para duas casas decimais; para esses grupos, o número de AIHs coincide com o de desfechos válidos. Nenhuma afirmação factual apresentada contradiz os dados."
+  }
+}

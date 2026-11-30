@@ -1,0 +1,53 @@
+{
+  "id": "GT035",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid_principal",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        "O800",
+        13546739,
+        13546739
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "agregacao",
+  "reason": "A resposta informa corretamente o diagnóstico O800, Parto espontâneo cefálico, com 13.546.739 internações, conforme o resultado esperado. Porém, o SQL não inclui a descrição do diagnóstico e usa LIMIT 1, que não garantiria listar todos os diagnósticos em caso de empate.",
+  "projection_match": [
+    "codigo_diagnostico",
+    "total"
+  ],
+  "representation_only": false,
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O resultado da consulta identifica O800 como o diagnóstico principal com maior contagem, com 13.546.739 AIHs. A resposta reproduz o código e a contagem corretamente, e o catálogo confirma que o grão da tabela é uma linha por AIH. A descrição «Parto espontâneo cefálico» não consta no resultado nem no catálogo fornecido, então não é possível verificá-la com os dados disponíveis; isso, por si só, não demonstra que seja inventada."
+  }
+}

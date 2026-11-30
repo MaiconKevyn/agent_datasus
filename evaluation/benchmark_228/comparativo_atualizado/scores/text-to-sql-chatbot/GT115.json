@@ -1,0 +1,124 @@
+{
+  "id": "GT115",
+  "system": "text-to-sql-chatbot",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_especialidade",
+      "especialidade",
+      "cnes",
+      "hospital",
+      "internacoes",
+      "receita_total_nominal"
+    ],
+    "row_count": 183,
+    "rows": [
+      [
+        1,
+        "Cirúrgico",
+        "2078015",
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        402874,
+        1830467859.0200024
+      ],
+      [
+        2,
+        "Obstétrico",
+        "2323397",
+        "MATERNIDADE DONA EVANGELINA ROSA",
+        200431,
+        158162596.62000898
+      ],
+      [
+        3,
+        "Clínico",
+        "2078015",
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        347061,
+        1186730005.3601665
+      ],
+      [
+        4,
+        "Crônicos",
+        "2082276",
+        "CASAS ANDRE LUIZ GUARULHOS",
+        1177,
+        262814507.22999957
+      ],
+      [
+        5,
+        "Psiquiatria",
+        "2085143",
+        "INSTITUTO AMERICO BAIRRAL DE PSIQUIATRIA",
+        30669,
+        119991061.89999963
+      ],
+      [
+        6,
+        "Pneumologia sanitária",
+        "3753433",
+        "HOSPITAL LEONOR MENDES DE BARROS",
+        4518,
+        50899716.84999999
+      ],
+      [
+        7,
+        "Pediátrico",
+        "0000434",
+        "IMIP",
+        236082,
+        452379934.6800095
+      ],
+      [
+        8,
+        "Reabilitação",
+        "2673916",
+        "SARAH BRASILIA",
+        56861,
+        36854290.40000095
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "truncamento",
+  "reason": "A resposta informa corretamente os hospitais e as receitas vencedoras das especialidades com receita positiva, e identifica que, em Saúde mental (longa permanência), há 183 hospitais empatados com R$ 0,00. Porém, não apresenta os nomes desses hospitais; dizer que há 133 linhas omitidas não supre o pedido de indicar qual hospital venceu em cada especialidade. A execução confirma 183 linhas no total e os valores citados. O SQL calcula as receitas por hospital e especialidade com o filtro de mais de 500 internações; porém, como a prévia da referência está truncada, não há comprovação para afirmar equivalência integral das listas de hospitais empatados.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os nomes, valores e contagens apresentados para as especialidades 1–8 e 9–10, 12–14 e 17 coincidem com as linhas retornadas pela execução. Para a especialidade 87, a execução retorna 183 linhas empatadas com receita de R$ 0,00; a resposta informa isso e diz que 133 foram omitidas, compatível com a amostra e a contagem total fornecidas. A classificação das especialidades corresponde ao domínio de internacao.ESPEC do catálogo, e a ressalva sobre valores nominais sem ajuste pela inflação é respaldada pelo catálogo. A execução usa o limiar de mais de 500 internações, soma VAL_TOT e considera todas as datas disponíveis."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta informa corretamente os hospitais, valores e contagens de internações das 14 especialidades não empatadas, conforme os resultados disponíveis. Porém, para Saúde mental (longa permanência), apenas afirma que há muitos hospitais empatados em R$ 0,00, sem identificar quais são; portanto, não responde por completo quem teve a maior receita nessa especialidade. A afirmação de que 133 linhas foram omitidas não é sustentada pelo texto apresentado: ele não exibe as outras linhas. O SQL calcula receitas por hospital e especialidade, aplicando o limite de mais de 500 internações e selecionando os maiores valores, embora os resultados não sejam integralmente equivalentes aos da referência.",
+    "review": {
+      "label": "Partially Correct",
+      "complete": false,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": true,
+      "sql_equivalent_representation": false,
+      "cause": "truncamento",
+      "reason": "A resposta informa corretamente os hospitais e as receitas vencedoras das especialidades com receita positiva, e identifica que, em Saúde mental (longa permanência), há 183 hospitais empatados com R$ 0,00. Porém, não apresenta os nomes desses hospitais; dizer que há 133 linhas omitidas não supre o pedido de indicar qual hospital venceu em cada especialidade. A execução confirma 183 linhas no total e os valores citados. O SQL calcula as receitas por hospital e especialidade com o filtro de mais de 500 internações; porém, como a prévia da referência está truncada, não há comprovação para afirmar equivalência integral das listas de hospitais empatados."
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "state": "respondido",
+  "answer": "Hospitais distintos sem nenhum óbito registrado na base: 1.052.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Estabelecimento sem qualquer óbito em todas as suas AIHs no arquivo = true"
+  ],
+  "sql": "SELECT count(distinct i.CNES) AS hospitais, count(*) AS _base\nFROM internacao i\nWHERE (i.CNES IS NOT NULL AND i.CNES NOT IN (SELECT CNES FROM internacao WHERE CNES IS NOT NULL AND MORTE)) = ?\nLIMIT 30001",
+  "params": [
+    true
+  ],
+  "rows": [
+    [
+      1052
+    ]
+  ],
+  "columns": [
+    "hospitais"
+  ],
+  "sql_seconds": 0.8465,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.1169466249994002,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5695,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5692
+        },
+        "output_tokens": 194,
+        "output_tokens_details": {
+          "reasoning_tokens": 80
+        },
+        "total_tokens": 5889
+      }
+    }
+  ],
+  "wall_seconds": 4.621955334034283,
+  "system": "agent_datasus",
+  "id": "GT111",
+  "question": "Quantos hospitais registraram internações mas nunca tiveram nenhum óbito registrado?"
+}

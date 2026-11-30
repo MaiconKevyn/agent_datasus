@@ -1,0 +1,50 @@
+{
+  "id": "GT062",
+  "original": {
+    "id": "GT062",
+    "difficulty": "easy",
+    "question": "Qual a média de valor de serviço hospitalar por paciente?",
+    "query": "SELECT AVG(\"VAL_SH\") AS media_valor FROM internacoes WHERE \"VAL_SH\" IS NOT NULL;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Average hospital service value (VAL_SH). Result: ~R$ 1,912.34",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT AVG(\"VAL_SH\") AS media_valor FROM internacoes WHERE \"VAL_SH\" IS NOT NULL;\n                                                 ^",
+    "seconds": 0.000764791970141232,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual a média de valor de serviço hospitalar por paciente?",
+    "sql": "SELECT AVG(\"VAL_SH\") AS media_valor FROM internacao WHERE \"VAL_SH\" IS NOT NULL",
+    "category": "filtro",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Invalid",
+    "question": "Qual a média de valor de serviço hospitalar por paciente?",
+    "reason": "A tabela registra uma linha por AIH, mas não fornece identificador de paciente para agrupar internações da mesma pessoa. A consulta candidata calcula a média de VAL_SH por AIH, não por paciente; portanto, não mede o construto solicitado."
+  },
+  "status": "Invalid",
+  "question": "Qual a média de valor de serviço hospitalar por paciente?",
+  "sql": "SELECT AVG(\"VAL_SH\") AS media_valor FROM internacao WHERE \"VAL_SH\" IS NOT NULL",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "media_valor"
+    ],
+    "rows": [
+      [
+        1041.9408788754024
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.25590791599825025
+  },
+  "difficulty": "easy",
+  "category": "filtro"
+}

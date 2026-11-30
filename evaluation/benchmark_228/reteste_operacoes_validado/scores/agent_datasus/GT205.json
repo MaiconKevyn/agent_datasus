@@ -1,0 +1,110 @@
+{
+  "id": "GT205",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio_res",
+      "taxa_uti",
+      "aihs",
+      "uso_uti",
+      "_base",
+      "referencia"
+    ],
+    "row_count": 114,
+    "rows": [
+      [
+        "Bagé",
+        13.179557159836246,
+        136302,
+        17964,
+        136302,
+        7.820530541650835
+      ],
+      [
+        "Cidreira",
+        12.501517911353977,
+        16470,
+        2059,
+        16470,
+        7.820530541650835
+      ],
+      [
+        "Imbé",
+        12.126913853532558,
+        27105,
+        3287,
+        27105,
+        7.820530541650835
+      ],
+      [
+        "Rosário do Sul",
+        12.003308146310289,
+        53202,
+        6386,
+        53202,
+        7.820530541650835
+      ],
+      [
+        "Tramandaí",
+        11.927046233869499,
+        60367,
+        7200,
+        60367,
+        7.820530541650835
+      ],
+      [
+        "São Borja",
+        11.903645278192283,
+        93820,
+        11168,
+        93820,
+        7.820530541650835
+      ],
+      [
+        "Barra do Ribeiro",
+        11.779661016949152,
+        11800,
+        1390,
+        11800,
+        7.820530541650835
+      ],
+      [
+        "Balneário Pinhal",
+        11.558232931726907,
+        12450,
+        1439,
+        12450,
+        7.820530541650835
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "outro",
+  "reason": "A resposta apresenta os municípios, as taxas, as contagens e a referência estadual de 7,82%, atendendo ao pedido; também informa 114 grupos, compatível com a contagem retornada. As linhas visíveis coincidem com a execução, admitindo arredondamento e diferenças de ordenação entre taxas empatadas. Porém, o sistema registra que os resultados não são equivalentes após a comparação decimal, e as prévias truncadas não permitem identificar nem confirmar a diferença nas linhas restantes.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores apresentados correspondem à execução: taxas, contagens de AIHs e contagens com uso de UTI são consistentes com os resultados, e a referência estadual de 7,82% arredonda 7,8205305%. O total de 114 grupos também é informado pela execução. O filtro de pelo menos 1.001 AIHs equivale a mais de 1.000. Não há afirmações factuais sem suporte identificáveis."
+  }
+}

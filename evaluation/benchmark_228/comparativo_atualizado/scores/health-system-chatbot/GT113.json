@@ -1,0 +1,119 @@
+{
+  "id": "GT113",
+  "system": "health-system-chatbot",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_municipio",
+      "municipio",
+      "uf",
+      "internacoes",
+      "obitos",
+      "taxa_mortalidade_pct",
+      "media_estadual_pct"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        431450,
+        "Pinheiro Machado",
+        "RS",
+        12580,
+        972,
+        7.73,
+        5.19
+      ],
+      [
+        431455,
+        "Pirapó",
+        "RS",
+        2972,
+        227,
+        7.64,
+        5.19
+      ],
+      [
+        431245,
+        "Morro Redondo",
+        "RS",
+        6100,
+        461,
+        7.56,
+        5.19
+      ],
+      [
+        431770,
+        "Santo Antônio das Missões",
+        "RS",
+        10637,
+        804,
+        7.56,
+        5.19
+      ],
+      [
+        432240,
+        "Uruguaiana",
+        "RS",
+        118716,
+        8701,
+        7.33,
+        5.19
+      ],
+      [
+        431640,
+        "Rosário do Sul",
+        "RS",
+        53202,
+        3867,
+        7.27,
+        5.19
+      ],
+      [
+        430160,
+        "Bagé",
+        "RS",
+        136302,
+        9841,
+        7.22,
+        5.19
+      ],
+      [
+        430258,
+        "Bozano",
+        "RS",
+        2322,
+        166,
+        7.15,
+        5.19
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta lista os mesmos 10 municípios e as mesmas taxas do resultado esperado; a ordem de Morro Redondo e Santo Antônio das Missões é aceitável, pois ambos têm 7,56%. Também informa corretamente a média estadual de 5,19%, o critério de mais de 500 internações, o município de residência e a definição de óbito durante a internação. O SQL calcula o período completo, restringe os municípios ao RS, aplica o limite de internações e compara as taxas com a média estadual. As colunas adicionais do resultado são auxiliares; município, número de internações e taxa correspondem aos valores pedidos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez municípios, as taxas e a média estadual de 5,19% coincidem com a execução SQL. O filtro usa municípios do RS com mais de 500 internações, agrupa pela residência e calcula óbitos durante a internação; essas condições e a descrição da taxa bruta também são compatíveis com a consulta. A execução cobre todo o período disponível por não aplicar filtro temporal."
+  }
+}

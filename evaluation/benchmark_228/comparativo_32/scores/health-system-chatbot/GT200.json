@@ -1,0 +1,92 @@
+{
+  "id": "GT200",
+  "system": "health-system-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_uti",
+      "tipo_uti",
+      "internacoes",
+      "percentual"
+    ],
+    "row_count": 17,
+    "rows": [
+      [
+        0,
+        "Não utilizou UTI",
+        197029005,
+        93.02
+      ],
+      [
+        75,
+        "UTI adulto - tipo II",
+        9001779,
+        4.25
+      ],
+      [
+        76,
+        "UTI adulto - tipo III",
+        1764054,
+        0.83
+      ],
+      [
+        81,
+        "UTI neonatal - tipo II",
+        1430221,
+        0.68
+      ],
+      [
+        78,
+        "UTI infantil - tipo II",
+        821093,
+        0.39
+      ],
+      [
+        51,
+        "UTI adulto - tipo II COVID 19",
+        477515,
+        0.23
+      ],
+      [
+        74,
+        "UTI adulto - tipo I",
+        319858,
+        0.15
+      ],
+      [
+        79,
+        "UTI infantil - tipo III",
+        296712,
+        0.14
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta informa corretamente os três tipos mais frequentes e suas contagens: UTI adulto tipo II (9.001.779), UTI adulto tipo III (1.764.054) e UTI neonatal tipo II (1.430.221). Também apresenta corretamente as 197.029.005 internações sem uso de UTI, conforme a execução. Porém, omite os outros 13 tipos registrados, portanto não apresenta a distribuição completa. Além disso, o SQL inclui MARCA_UTI = 0, embora a referência exclua esse código; assim, não calcula a distribuição solicitada apenas entre internações com tipo de UTI registrado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os números, percentuais e rótulos apresentados correspondem às linhas da execução. A afirmação de que a distribuição considera todas as internações também é sustentada pela consulta, que calcula percentuais sobre o total retornado e inclui MARCA_UTI = 0."
+  }
+}

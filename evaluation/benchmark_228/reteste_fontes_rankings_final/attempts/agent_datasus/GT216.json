@@ -1,0 +1,135 @@
+{
+  "state": "respondido",
+  "answer": "Ano de saída\tÓbitos por 100 AIHs com desfecho informado (%)\tMédia móvel (3 anos)\n2008\t4,28\t4,28\n2009\t4,48\t4,38\n2010\t4,60\t4,46\n2011\t4,62\t4,57\n2012\t4,60\t4,61\n2013\t4,79\t4,67\n2014\t4,72\t4,70\n2015\t4,80\t4,77\n2016\t5,13\t4,88\n2017\t5,06\t5,00\n2018\t5,22\t5,14\n2019\t5,17\t5,15\n2020\t6,34\t5,58\n2021\t7,88\t6,46\n2022\t5,92\t6,71\n2023\t5,26\t6,35",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (saida): 2008–2025.",
+    "UF de residência = RS",
+    "Ano de saída ≥ 2008",
+    "Ano de saída ≤ 2023"
+  ],
+  "sql": "WITH grupos AS (SELECT year(i.DT_SAIDA) AS ano_saida, 100.0 * count(*) FILTER (WHERE i.MORTE) / nullif(count(i.MORTE), 0) AS mortalidade, count(*) AS _base, count(i.MORTE) AS _validos_mortalidade\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nWHERE lower(strip_accents(mr.SG_UF)) = lower(strip_accents(?)) AND year(i.DT_SAIDA) >= ? AND year(i.DT_SAIDA) <= ?\nGROUP BY 1)\nSELECT *, avg(mortalidade) OVER (ORDER BY ano_saida RANGE BETWEEN 2 PRECEDING AND CURRENT ROW) AS media_movel FROM grupos ORDER BY ano_saida LIMIT 30001",
+  "params": [
+    "RS",
+    2008,
+    2023
+  ],
+  "rows": [
+    [
+      2008,
+      4.28455430745284,
+      4.28455430745284
+    ],
+    [
+      2009,
+      4.48412763784327,
+      4.3843409726480544
+    ],
+    [
+      2010,
+      4.5965954011931025,
+      4.455092448829737
+    ],
+    [
+      2011,
+      4.621650710130349,
+      4.567457916388907
+    ],
+    [
+      2012,
+      4.604373449560415,
+      4.607539853627956
+    ],
+    [
+      2013,
+      4.786988764898309,
+      4.671004308196358
+    ],
+    [
+      2014,
+      4.716770083950501,
+      4.702710766136408
+    ],
+    [
+      2015,
+      4.801781713741152,
+      4.768513520863321
+    ],
+    [
+      2016,
+      5.130784038152838,
+      4.883111945281497
+    ],
+    [
+      2017,
+      5.059139699282463,
+      4.997235150392151
+    ],
+    [
+      2018,
+      5.218801602573539,
+      5.136241780002947
+    ],
+    [
+      2019,
+      5.1720954424289705,
+      5.150012248094991
+    ],
+    [
+      2020,
+      6.344130017509762,
+      5.578342354170758
+    ],
+    [
+      2021,
+      7.876043862001131,
+      6.464089773979954
+    ],
+    [
+      2022,
+      5.917087705661355,
+      6.712420528390749
+    ],
+    [
+      2023,
+      5.260193596351357,
+      6.351108388004614
+    ]
+  ],
+  "columns": [
+    "ano_saida",
+    "mortalidade",
+    "media_movel"
+  ],
+  "sql_seconds": 0.7646499999999999,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.136604667000938,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5666,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5663
+        },
+        "output_tokens": 318,
+        "output_tokens_details": {
+          "reasoning_tokens": 141
+        },
+        "total_tokens": 5984
+      }
+    }
+  ],
+  "wall_seconds": 6.579875666007865,
+  "system": "agent_datasus",
+  "id": "GT216",
+  "question": "Qual é, de 2008 a 2023, a média móvel simples de até três anos da proporção anual de internações encerradas por óbito entre as internações de residentes no Rio Grande do Sul, agrupadas pelo ano da alta?"
+}

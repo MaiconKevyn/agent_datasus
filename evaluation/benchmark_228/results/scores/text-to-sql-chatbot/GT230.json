@@ -1,0 +1,103 @@
+{
+  "id": "GT230",
+  "system": "text-to-sql-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_especialidade_leito",
+      "especialidade_leito",
+      "desfecho",
+      "internacoes",
+      "custo_medio_por_dia_calendario"
+    ],
+    "row_count": 32,
+    "rows": [
+      [
+        1,
+        "Cirúrgico",
+        "Não óbito",
+        66544303,
+        493.79
+      ],
+      [
+        1,
+        "Cirúrgico",
+        "Óbito",
+        1409582,
+        1330.02
+      ],
+      [
+        2,
+        "Obstétrico",
+        "Não óbito",
+        37811332,
+        195.96
+      ],
+      [
+        2,
+        "Obstétrico",
+        "Óbito",
+        11108,
+        512.87
+      ],
+      [
+        3,
+        "Clínico",
+        "Não óbito",
+        69401186,
+        151.42
+      ],
+      [
+        3,
+        "Clínico",
+        "Óbito",
+        7241505,
+        487.24
+      ],
+      [
+        4,
+        "Crônicos",
+        "Não óbito",
+        308622,
+        189.95
+      ],
+      [
+        4,
+        "Crônicos",
+        "Óbito",
+        95580,
+        85.21
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": true,
+  "cause": "filtro",
+  "reason": "A resposta informa corretamente os maiores e menores valores para cada desfecho, com contagens compatíveis com os resultados, mas omite os valores e as contagens dos demais grupos solicitados. O SQL executado apresenta os 32 grupos e seus valores, equivalentes aos esperados apesar de diferenças de rótulo e ordenação. Porém, não aplica os filtros da referência para VAL_TOT não nulo e duração não negativa; por isso, não calcula necessariamente a métrica solicitada, mesmo que os resultados exibidos coincidam com os esperados.",
+  "projection_match": null,
+  "representation_only": true,
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os extremos e as contagens citados correspondem às linhas da execução: sem óbito, “Não documentado” tem R$ 2.861,50 e 1.560 internações, e saúde mental de longa permanência tem R$ 0,00 e 314.791; com óbito, os valores são R$ 3.012,50 e 1.258, e R$ 0,00 e 1.014, respectivamente. Os rótulos seguem a classificação de ESPEC descrita no catálogo. A observação de que VAL_TOT é nominal também é respaldada pelo catálogo. A fórmula da consulta usa dias corridos inclusivos, coerente com a nota sobre entrada e saída, inclusive quando coincidem."
+  }
+}

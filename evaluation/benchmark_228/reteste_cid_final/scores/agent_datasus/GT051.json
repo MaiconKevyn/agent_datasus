@@ -1,0 +1,92 @@
+{
+  "id": "GT051",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio_res",
+      "uf_res",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "São Paulo",
+        "SP",
+        10422020,
+        10422020
+      ],
+      [
+        "Rio de Janeiro",
+        "RJ",
+        3969784,
+        3969784
+      ],
+      [
+        "Salvador",
+        "BA",
+        2576301,
+        2576301
+      ],
+      [
+        "Fortaleza",
+        "CE",
+        2529412,
+        2529412
+      ],
+      [
+        "Belo Horizonte",
+        "MG",
+        2456799,
+        2456799
+      ],
+      [
+        "Brasília",
+        "DF",
+        2134824,
+        2134824
+      ],
+      [
+        "Curitiba",
+        "PR",
+        2034729,
+        2034729
+      ],
+      [
+        "Manaus",
+        "AM",
+        1941940,
+        1941940
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 10 municípios, suas UFs e os totais de internações, todos correspondentes aos resultados esperados. Brasília aparece como município de residência no DF, conforme solicitado. O SQL agrupa por município e UF, conta as internações e retorna os 10 maiores; a coluna auxiliar _base não altera os resultados pedidos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os 10 municípios, UFs e valores apresentados correspondem exatamente às linhas retornadas na execução SQL. A contagem é de AIHs, coerente com a unidade solicitada e com o fato de que cada linha da tabela internacao representa uma AIH. O SQL também agrupou as regiões administrativas do DF sob Brasília, conforme solicitado."
+  }
+}

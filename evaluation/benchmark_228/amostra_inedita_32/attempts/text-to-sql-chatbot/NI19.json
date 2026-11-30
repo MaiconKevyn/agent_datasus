@@ -1,0 +1,67 @@
+{
+  "state": "answered",
+  "answer": "1.633.079 AIHs encerradas em 2013 tinham o campo DIAG_SECUN preenchido com um código diferente do diagnóstico principal, desconsiderados os vazios e o marcador 0000.",
+  "sql": "SELECT COUNT(*) AS aihs_com_diagnostico_secundario_diferente\nFROM internacao\nWHERE year(DT_SAIDA) = 2013\n  AND DIAG_SECUN NOT IN ('', '0000')\n  AND DIAG_SECUN <> DIAG_PRINC",
+  "rows": [
+    [
+      1633079
+    ]
+  ],
+  "columns": [
+    "aihs_com_diagnostico_secundario_diferente"
+  ],
+  "sql_seconds": 0.691378999967128,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 9.637853124993853,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12784,
+        "completion_tokens": 224,
+        "total_tokens": 13008,
+        "prompt_tokens_details": {
+          "cached_tokens": 12781,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 51,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 488,
+        "completion_tokens": 46,
+        "total_tokens": 534,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 10.29137225006707,
+  "system": "text-to-sql-chatbot",
+  "id": "NI19",
+  "question": "Entre as AIHs encerradas em 2013, quantas tinham diagnóstico secundário preenchido no campo DIAG_SECUN com um código diferente do diagnóstico principal? Desconsidere vazios e o marcador 0000."
+}

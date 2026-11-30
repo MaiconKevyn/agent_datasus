@@ -1,0 +1,94 @@
+{
+  "id": "GT132",
+  "system": "agent_datasus",
+  "category": "hospital",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf_hosp",
+      "hospital",
+      "cnes",
+      "servico_hospitalar_medio",
+      "_base",
+      "_validos_servico_hospitalar_medio"
+    ],
+    "row_count": 6,
+    "rows": [
+      [
+        "MA",
+        "CLINICA SAO FRANCISCO",
+        "2455781",
+        3872.269429298805,
+        18854,
+        18854
+      ],
+      [
+        "MA",
+        "UTI GRAJAU",
+        "0145602",
+        3839.19093621399,
+        972,
+        972
+      ],
+      [
+        "MA",
+        "CLINICA LA RAVARDIERE LTDA",
+        "2698056",
+        3259.42819057806,
+        28954,
+        28954
+      ],
+      [
+        "RS",
+        "INSTITUTO DE CARDIOLOGIA",
+        "2237849",
+        5167.941618569347,
+        109084,
+        109084
+      ],
+      [
+        "RS",
+        "HOSPITAL SANATORIO PARTENON",
+        "2237121",
+        3934.1267559781054,
+        3471,
+        3471
+      ],
+      [
+        "RS",
+        "HOSPITAL REGIONAL DE SANTA MARIA",
+        "9575936",
+        3030.6290313390405,
+        12987,
+        12987
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os três hospitais de cada estado, com os nomes e médias de VAL_SH correspondentes aos resultados: MA — CLINICA SAO FRANCISCO (R$ 3.872,27), UTI GRAJAU (R$ 3.839,19) e CLINICA LA RAVARDIERE LTDA (R$ 3.259,43); RS — INSTITUTO DE CARDIOLOGIA (R$ 5.167,94), HOSPITAL SANATORIO PARTENON (R$ 3.934,13) e HOSPITAL REGIONAL DE SANTA MARIA (R$ 3.030,63). O contexto esclarece que o ranking é por UF do hospital, com pelo menos 501 AIHs e VAL_SH informado. As médias e a ordenação estão sustentadas pela execução; os CNES adicionais não contradizem o pedido.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os seis hospitais, as UFs, os nomes, os CNES e as médias reproduzem os resultados da execução, com arredondamento para centavos. A execução aplicou o corte de pelo menos 501 internações válidas por hospital; as contagens válidas dos seis grupos são todas superiores a esse limite. O estado foi associado pelo município do estabelecimento, conforme solicitado. Embora a consulta não corrija códigos de regiões administrativas do DF ausentes na dimensão de municípios, isso não afeta MA ou RS."
+  }
+}

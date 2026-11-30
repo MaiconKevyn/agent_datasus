@@ -1,0 +1,48 @@
+{
+  "id": "GT035",
+  "system": "health-system-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_cid",
+      "diagnostico",
+      "internacoes"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        "O800",
+        "Parto espontaneo cefalico",
+        13546739
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta identifica corretamente o diagnóstico mais frequente — parto espontâneo cefálico (O800), com 13.546.739 internações — e não há empate nos resultados. A consulta efetivamente conta registros de internação e retorna esse mesmo resultado. Porém, a afirmação adicional de que a contagem abrange altas de 2008 a 2025 não é verificável pelos dados e pela consulta apresentados.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O resultado da consulta sustenta o diagnóstico O800, rotulado como “Parto espontaneo cefalico”, com 13.546.739 internações, e não indica empate. O catálogo confirma que cada linha de internacao corresponde a uma AIH, não a uma pessoa única, e que a base cobre altas de 2008 a 2025."
+  }
+}

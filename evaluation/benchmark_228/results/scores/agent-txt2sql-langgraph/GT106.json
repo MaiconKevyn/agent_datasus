@@ -1,0 +1,74 @@
+{
+  "id": "GT106",
+  "system": "agent-txt2sql-langgraph",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "especialidade",
+      "custo_medio_internacao"
+    ],
+    "row_count": 15,
+    "rows": [
+      [
+        "BUCO MAXILO FACIAL",
+        2168.9019691969957
+      ],
+      [
+        "CARDIOLOGIA",
+        609.9760208834092
+      ],
+      [
+        "CIRURGIA GERAL",
+        1499.2464226838329
+      ],
+      [
+        "CIRURGICO/DIAGNOSTICO/TERAPEUTICO",
+        1876.694109967668
+      ],
+      [
+        "ENDOCRINOLOGIA",
+        7351.480214348208
+      ],
+      [
+        "GASTROENTEROLOGIA",
+        2047.734584468299
+      ],
+      [
+        "GINECOLOGIA",
+        2948.3100806753996
+      ],
+      [
+        "NEFROLOGIAUROLOGIA",
+        629.4035468767221
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "rotulo",
+  "reason": "A resposta apresenta alguns valores médios que aparecem na execução, mas associa-os a especialidades que não correspondem às categorias da AIH. Por exemplo, R$ 7.351,48 é de Crônicos, não Endocrinologia; R$ 2.948,31 é de Pneumologia sanitária, não Ginecologia. Além disso, omite o maior valor esperado: R$ 28.701,56 para Não documentado. O SQL agrupa pelos rótulos de outra tabela de especialidades e não reproduz as categorias pedidas.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": true,
+    "reason": "Os valores médios citados correspondem ao resultado da consulta, mas os rótulos foram tratados incorretamente como especialidades do leito registradas na AIH. O catálogo informa que internacao.ESPEC e a dimensão especialidade usam codificações diferentes e que essa junção troca os rótulos; portanto, a interpretação central da resposta é contradita pelos metadados."
+  }
+}

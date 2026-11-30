@@ -1,0 +1,25 @@
+{
+  "state": "answered",
+  "answer": "1 — 50.350 AIHs tiveram alta em 31 de janeiro de 2020.  \n2 — 38.902 AIHs tiveram alta em 29 de fevereiro de 2020.",
+  "context": [],
+  "sql": "SELECT month(DT_SAIDA) AS mes,\n       COUNT(*) AS total_aih\nFROM internacao\nWHERE DT_SAIDA IN (DATE '2020-01-31', DATE '2020-02-29')\nGROUP BY mes\nORDER BY mes;",
+  "rows": [
+    [
+      1,
+      50350
+    ],
+    [
+      2,
+      38902
+    ]
+  ],
+  "columns": [
+    "mes",
+    "total_aih"
+  ],
+  "truncated": false,
+  "error": null,
+  "id": "V04",
+  "pergunta": "Para cada um dos dois primeiros meses de 2020, quantas AIHs tiveram alta no último dia civil do mês? Informe mês numérico e total em ordem cronológica.",
+  "segundos": 4.007027458050288
+}

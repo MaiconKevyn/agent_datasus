@@ -1,0 +1,97 @@
+{
+  "id": "GT229",
+  "system": "agent-txt2sql-langgraph",
+  "category": "hospital",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf_residencia",
+      "uf_hospital",
+      "total_internacoes"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "GO",
+        "DF",
+        222061
+      ],
+      [
+        "MA",
+        "PI",
+        152276
+      ],
+      [
+        "MG",
+        "SP",
+        141547
+      ],
+      [
+        "BA",
+        "PE",
+        128697
+      ],
+      [
+        "PE",
+        "BA",
+        78724
+      ],
+      [
+        "SC",
+        "PR",
+        58944
+      ],
+      [
+        "BA",
+        "SE",
+        52131
+      ],
+      [
+        "PB",
+        "PE",
+        48319
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "juncao",
+  "reason": "A resposta acerta oito pares e suas contagens, mas informa GO–DF com 222.061 em vez de 687.190 e inclui PA–AP, que não está entre os dez primeiros esperados; MG–DF, com 38.936, deveria ocupar essa posição. A resposta reproduz os resultados da execução própria, mas esses resultados divergem do esperado porque a consulta não normaliza os códigos municipais do DF antes das junções, ao contrário da referência. Assim, o SQL não calcula corretamente o ranking solicitado, e a lista não é equivalente à esperada. A observação de que 2025 está incompleto é respaldada pelo catálogo.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os pares e as contagens apresentados correspondem exatamente às linhas retornadas pela execução SQL. A observação de que 2025 está incompleto é respaldada pelo catálogo. A consulta usa junções internas com municípios, que podem excluir registros com códigos de regiões administrativas do DF; isso limita a cobertura do resultado, mas não torna inventadas as contagens exibidas."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta apresenta 10 pares, e 8 deles têm os mesmos valores do resultado esperado. Porém, o primeiro par GO–DF aparece com 222.061, em vez de 687.190, e o último é PA–AP (37.836), em vez de MG–DF (38.936). A resposta reproduz os resultados da consulta executada, mas diverge dos resultados esperados. A consulta não aplica o tratamento de códigos municipais especiais usado na referência, o que pode alterar as correspondências dos joins; além disso, restringe as datas de saída a 2008–2025, filtro ausente na SQL de referência. Portanto, não calcula os resultados esperados e a divergência não é apenas de representação.",
+    "review": {
+      "label": "Partially Correct",
+      "complete": false,
+      "faithful": true,
+      "hallucination": true,
+      "sql_semantic": false,
+      "sql_equivalent_representation": false,
+      "cause": "juncao",
+      "reason": "A resposta acerta oito pares e suas contagens, mas informa GO–DF com 222.061 em vez de 687.190 e inclui PA–AP, que não está entre os dez primeiros esperados; MG–DF, com 38.936, deveria ocupar essa posição. A resposta reproduz os resultados da execução própria, mas esses resultados divergem do esperado porque a consulta não normaliza os códigos municipais do DF antes das junções, ao contrário da referência. Assim, o SQL não calcula corretamente o ranking solicitado, e a lista não é equivalente à esperada. A observação de que 2025 está incompleto é respaldada pelo catálogo."
+    }
+  }
+}

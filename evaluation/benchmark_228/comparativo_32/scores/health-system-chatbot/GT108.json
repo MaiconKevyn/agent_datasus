@@ -1,0 +1,73 @@
+{
+  "id": "GT108",
+  "system": "health-system-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_raca_cor",
+      "raca_cor",
+      "internacoes"
+    ],
+    "row_count": 6,
+    "rows": [
+      [
+        3,
+        "Parda",
+        81997213
+      ],
+      [
+        1,
+        "Branca",
+        70083044
+      ],
+      [
+        99,
+        "Sem informação",
+        48509476
+      ],
+      [
+        2,
+        "Preta",
+        7966355
+      ],
+      [
+        4,
+        "Amarela",
+        2680163
+      ],
+      [
+        5,
+        "Indígena",
+        588244
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente as seis categorias e suas contagens: Parda 81.997.213, Branca 70.083.044, Sem informação 48.509.476, Preta 7.966.355, Amarela 2.680.163 e Indígena 588.244. Porém, a afirmação de que o período disponível vai de 2008 a 2025 não é sustentada pelo resultado da execução. O SQL calcula as contagens solicitadas; a coluna auxiliar com o código da raça/cor não altera os pares de rótulo e valor apresentados.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Todas as contagens e categorias correspondem ao resultado da consulta e aos rótulos da dimensão. A observação de que são internações, não pacientes únicos, é respaldada pela granularidade da tabela; o período de 2008 a 2025 é respaldado pelo catálogo da base."
+  }
+}

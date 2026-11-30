@@ -1,0 +1,67 @@
+{
+  "state": "answered",
+  "answer": "Há 0 registros de procedimento sem código de procedimento realizado. Foram considerados sem código os campos nulos ou vazios; valores preenchidos, mesmo que inválidos, não foram contados.",
+  "sql": "SELECT COUNT(*) AS registros_sem_codigo\nFROM internacao_procedimento\nWHERE PROC_REA IS NULL OR PROC_REA = ''",
+  "rows": [
+    [
+      0
+    ]
+  ],
+  "columns": [
+    "registros_sem_codigo"
+  ],
+  "sql_seconds": 0.26304233400151134,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.4197420419659466,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12631,
+        "completion_tokens": 236,
+        "total_tokens": 12867,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 339,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 84,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 453,
+        "completion_tokens": 41,
+        "total_tokens": 494,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 5.055486708995886,
+  "system": "text-to-sql-chatbot",
+  "id": "GT166",
+  "question": "Quantos registros de procedimento estão sem código de procedimento realizado?"
+}

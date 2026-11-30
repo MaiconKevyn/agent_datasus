@@ -1,0 +1,32 @@
+{
+  "pergunta": "Qual foi o maior número de UFs de residência distintas atendidas por um único hospital do município de São Paulo (SP) nas altas de fevereiro de 2018? Informe somente esse máximo; use os dois primeiros dígitos do município de residência como UF.",
+  "segundos": 4.892384042032063,
+  "estado": "respondido",
+  "resposta": "Máximo de UFs de residência distintas atendidas por um hospital de São Paulo (SP), altas em fevereiro de 2018: 20.",
+  "turno": "3f09bdef31464069bfa91c986f5450dc",
+  "contexto": [],
+  "consulta": {
+    "linhas": [
+      [
+        20
+      ]
+    ],
+    "colunas": [
+      "maximo_ufs_residencia"
+    ],
+    "rotulos": [
+      "maximo_ufs_residencia"
+    ],
+    "sql": "WITH ufs_por_hospital AS (\n    SELECT i.CNES,\n           COUNT(DISTINCT substr(CAST(i.MUNIC_RES AS VARCHAR), 1, 2)) AS ufs_residencia\n    FROM internacao i\n    JOIN hospital h ON i.CNES = h.CNES\n    JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\n    WHERE strip_accents(m.NO_MUNICIPIO) = strip_accents('São Paulo')\n      AND m.SG_UF = 'SP'\n      AND year(i.DT_SAIDA) = 2018\n      AND month(i.DT_SAIDA) = 2\n    GROUP BY i.CNES\n)\nSELECT MAX(ufs_residencia) AS maximo_ufs_residencia\nFROM ufs_por_hospital;",
+    "parametros": [],
+    "truncado": false
+  },
+  "opcoes": [],
+  "metricas": {
+    "modelo_ms": 4563.76,
+    "chamadas": 1,
+    "sql_ms": 327.22,
+    "total_ms": 4891.19,
+    "app_ms": 0.21
+  }
+}

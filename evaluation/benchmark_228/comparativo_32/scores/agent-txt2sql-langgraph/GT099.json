@@ -1,0 +1,61 @@
+{
+  "id": "GT099",
+  "system": "agent-txt2sql-langgraph",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "valor_total_faturado"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        174472227989.0
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": {
+    "expected": 174226967528.23,
+    "literal_found": false
+  },
+  "label": "Incorrect",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta fornece um valor para o único componente solicitado, e ele coincide com o resultado da consulta executada: R$ 174.472.227.989. Porém, essa consulta filtra por VAL_UTI > 0; o indicador de uso de UTI indicado pela referência é MARCA_UTI > 0, cujo total é R$ 174.226.967.528,23. Assim, o valor está sustentado pela execução, mas não responde corretamente à pergunta.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O valor informado corresponde ao resultado da consulta, que soma VAL_TOT e arredonda para reais inteiros. A resposta acompanha o filtro executado, VAL_UTI > 0; portanto, é fiel a esse resultado. O catálogo distingue esse filtro de MARCA_UTI > 0 como indicador de uso de UTI, mas não há afirmação adicional sobre a definição do filtro na resposta."
+  },
+  "answer_reconciliation": {
+    "first_label": "Incorrect",
+    "first_reason": "A pergunta pede a soma de VAL_TOT para internações com MARCA_UTI > 0; o SQL filtrou por VAL_UTI > 0, portanto não calcula a população solicitada. A referência retorna R$ 174.226.967.528,23, enquanto a resposta informa R$ 174.472.227.989, valor que corresponde à execução do filtro diferente. A diferença não é explicada pelo arredondamento. Não marco hallucination, pois o valor informado é sustentado pela execução do SQL apresentado; o problema é o filtro incorreto.",
+    "review": {
+      "label": "Incorrect",
+      "complete": true,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": false,
+      "sql_equivalent_representation": false,
+      "cause": "filtro",
+      "reason": "A resposta fornece um valor para o único componente solicitado, e ele coincide com o resultado da consulta executada: R$ 174.472.227.989. Porém, essa consulta filtra por VAL_UTI > 0; o indicador de uso de UTI indicado pela referência é MARCA_UTI > 0, cujo total é R$ 174.226.967.528,23. Assim, o valor está sustentado pela execução, mas não responde corretamente à pergunta."
+    }
+  }
+}

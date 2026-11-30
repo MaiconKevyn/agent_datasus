@@ -1,0 +1,75 @@
+{
+  "id": "GT108",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "raca",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 6,
+    "rows": [
+      [
+        "Amarela",
+        2680163,
+        2680163
+      ],
+      [
+        "Branca",
+        70083044,
+        70083044
+      ],
+      [
+        "Indígena",
+        588244,
+        588244
+      ],
+      [
+        "Parda",
+        81997213,
+        81997213
+      ],
+      [
+        "Preta",
+        7966355,
+        7966355
+      ],
+      [
+        null,
+        48509476,
+        48509476
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": true,
+  "cause": "rotulo",
+  "reason": "A resposta apresenta todas as seis categorias e as contagens correspondentes, inclusive 48.509.476 para “Sem informação”; os valores e rótulos são sustentados pelos resultados e pela referência. O SQL efetivamente executado retorna essa categoria como NULL, em vez de aplicar o COALESCE da referência. Como as linhas exibidas confirmam que o NULL tem a mesma contagem da categoria “Sem informação”, a diferença de representação não altera os resultados pedidos.",
+  "projection_match": null,
+  "representation_only": true,
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os rótulos e as contagens correspondem ao resultado da consulta. A linha sem rótulo na dimensão foi apresentada como “Sem informação”, o que é respaldado pelo catálogo: RACA_COR = 99 significa “Sem informação” e não existe na dimensão raca_cor. A unidade AIH também é compatível com os dados."
+  }
+}

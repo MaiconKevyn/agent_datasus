@@ -1,0 +1,61 @@
+{
+  "id": "GT038",
+  "original": {
+    "id": "GT038",
+    "difficulty": "medium",
+    "question": "Qual município teve o maior número de internações masculinas em 2020?",
+    "query": "SELECT mu.\"NO_MUNICIPIO\", COUNT(i.\"N_AIH\") AS total_internacoes FROM internacoes i JOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\" WHERE EXTRACT(YEAR FROM i.\"DT_INTER\") = 2020 AND i.\"SEXO\" = 1 GROUP BY mu.\"NO_MUNICIPIO\" ORDER BY total_internacoes DESC LIMIT 1;",
+    "tables": [
+      "municipios",
+      "internacoes"
+    ],
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... mu.\"NO_MUNICIPIO\", COUNT(i.\"N_AIH\") AS total_internacoes FROM internacoes i JOIN municipios mu ON i.\"MUNIC_RES\" = mu....\n                                                                          ^",
+    "seconds": 0.0006172920111566782,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual município teve o maior número de internações masculinas em 2020?",
+    "sql": "SELECT mu.\"SG_UF\" AS uf, mu.\"NO_MUNICIPIO\", COUNT(i.\"N_AIH\") AS total_internacoes FROM internacao i JOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\" WHERE year(i.DT_SAIDA) = 2020 AND i.\"SEXO\" = 1 GROUP BY mu.\"SG_UF\", mu.\"NO_MUNICIPIO\" ORDER BY total_internacoes DESC LIMIT 1",
+    "category": "temporal",
+    "prior_reason": "Pergunta pede o município (São Paulo por residência e por hospital)."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Entre os municípios identificáveis na dimensão de municípios, qual teve o maior número de internações de pacientes do sexo masculino iniciadas em 2020, considerando o município de residência do paciente?",
+    "sql": "SELECT mu.\"SG_UF\" AS uf, mu.\"NO_MUNICIPIO\", COUNT(i.\"N_AIH\") AS total_internacoes FROM internacao i JOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\" WHERE year(i.\"DT_INTER\") = 2020 AND i.\"SEXO\" = 1 GROUP BY mu.\"SG_UF\", mu.\"NO_MUNICIPIO\" ORDER BY total_internacoes DESC LIMIT 1;",
+    "reason": "A consulta candidata usa DT_SAIDA, mas a consulta original define o período pela data de internação (DT_INTER); a pergunta foi esclarecida para explicitar essa convenção e o município de residência, conforme MUNIC_RES na intenção original. O JOIN interno deixa de fora códigos de residência que não têm correspondência na dimensão, incluindo regiões administrativas do DF; o texto limita, portanto, a comparação aos municípios identificáveis nessa dimensão.",
+    "second_review": {
+      "status": "Corrected",
+      "question": "Entre os municípios de residência identificáveis na dimensão de municípios, quais tiveram o maior número de internações de pacientes do sexo masculino com entrada em 2020?",
+      "sql": "WITH totais AS (SELECT mu.\"SG_UF\" AS uf, mu.\"NO_MUNICIPIO\", COUNT(*) AS total_internacoes FROM internacao i JOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\" WHERE year(i.\"DT_INTER\") = 2020 AND i.\"SEXO\" = 1 GROUP BY mu.\"SG_UF\", mu.\"NO_MUNICIPIO\") SELECT uf, \"NO_MUNICIPIO\", total_internacoes FROM totais QUALIFY RANK() OVER (ORDER BY total_internacoes DESC) = 1;",
+      "reason": "A candidata esclarece de forma coerente com a consulta original que se trata do município de residência e de internações com entrada em 2020; a junção interna limita os resultados aos municípios identificáveis na dimensão, como explicita a pergunta. Agrupar também por UF evita combinar municípios homônimos. Porém, LIMIT 1 pode omitir outros municípios empatados no maior total; a consulta corrigida retorna todos os primeiros colocados."
+    }
+  },
+  "status": "Unverifiable",
+  "question": "Entre os municípios identificáveis na dimensão de municípios, qual teve o maior número de internações de pacientes do sexo masculino iniciadas em 2020, considerando o município de residência do paciente?",
+  "sql": "SELECT mu.\"SG_UF\" AS uf, mu.\"NO_MUNICIPIO\", COUNT(i.\"N_AIH\") AS total_internacoes FROM internacao i JOIN municipios mu ON i.\"MUNIC_RES\" = mu.\"CO_MUNICIPIO_6D\" WHERE year(i.\"DT_INTER\") = 2020 AND i.\"SEXO\" = 1 GROUP BY mu.\"SG_UF\", mu.\"NO_MUNICIPIO\" ORDER BY total_internacoes DESC LIMIT 1;",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "uf",
+      "NO_MUNICIPIO",
+      "total_internacoes"
+    ],
+    "rows": [
+      [
+        "SP",
+        "São Paulo",
+        224625
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.8247240000055172
+  },
+  "difficulty": "medium",
+  "category": "temporal"
+}

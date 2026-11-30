@@ -1,0 +1,110 @@
+{
+  "id": "GT230",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "especialidade",
+      "obito_registrado",
+      "custo_dia_calendario",
+      "aihs",
+      "_base",
+      "_validos_custo_dia_calendario"
+    ],
+    "row_count": 32,
+    "rows": [
+      [
+        "Cirúrgico",
+        false,
+        493.78533411880255,
+        66544303,
+        66544303,
+        66544303
+      ],
+      [
+        "Cirúrgico",
+        true,
+        1330.0213469615667,
+        1409582,
+        1409582,
+        1409582
+      ],
+      [
+        "Clínico",
+        false,
+        151.41806597347414,
+        69401186,
+        69401186,
+        69401186
+      ],
+      [
+        "Clínico",
+        true,
+        487.23707289910675,
+        7241505,
+        7241505,
+        7241505
+      ],
+      [
+        "Crônicos",
+        false,
+        189.94513739848117,
+        308622,
+        308622,
+        308622
+      ],
+      [
+        "Crônicos",
+        true,
+        85.20706652842551,
+        95580,
+        95580,
+        95580
+      ],
+      [
+        "Leito dia / AIDS",
+        false,
+        12.768112377974548,
+        125769,
+        125769,
+        125769
+      ],
+      [
+        "Leito dia / AIDS",
+        true,
+        58.06442932992798,
+        73,
+        73,
+        73
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 32 grupos por especialidade e desfecho, com a média do custo diário e a quantidade de internações. Os valores correspondem aos resultados esperados, incluindo, por exemplo, Cirúrgico sem óbito (R$ 493,79; 66.544.303 AIHs) e Não documentado com óbito (R$ 3.012,50; 1.258 AIHs). O SQL calcula a média por AIH usando dias-calendário inclusivos e agrupa pelos campos solicitados; os rótulos e a ordem diferem apenas na apresentação.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os rótulos de especialidade seguem a classificação da AIH indicada no catálogo, e os valores médios e as quantidades de AIHs correspondem às linhas retornadas pela execução. O texto não acrescenta afirmações sem sustentação."
+  }
+}

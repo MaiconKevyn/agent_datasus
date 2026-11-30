@@ -1,0 +1,74 @@
+{
+  "state": "respondido",
+  "answer": "Latitude (graus): -30,112199783325195.\nLongitude (graus): -51,16339874267578.",
+  "context": [
+    "Unidade de análise: registros do cadastro de municípios.",
+    "Município = Porto Alegre"
+  ],
+  "sql": "SELECT min(d.latitude) AS latitude, min(d.longitude) AS longitude, count(*) AS _base\nFROM municipios d\nWHERE lower(strip_accents(d.NO_MUNICIPIO)) = lower(strip_accents(?))\nLIMIT 30001",
+  "params": [
+    "Porto Alegre"
+  ],
+  "rows": [
+    [
+      -30.112199783325195,
+      -51.16339874267578
+    ]
+  ],
+  "columns": [
+    "latitude",
+    "longitude"
+  ],
+  "sql_seconds": 0.0023599999999999997,
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.371665416052565,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5687,
+        "input_tokens_details": {
+          "cache_write_tokens": 37,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 37
+          },
+          "cached_tokens": 5647
+        },
+        "output_tokens": 174,
+        "output_tokens_details": {
+          "reasoning_tokens": 57
+        },
+        "total_tokens": 5861
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5854,
+        "input_tokens_details": {
+          "cache_write_tokens": 204,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 204
+          },
+          "cached_tokens": 5647
+        },
+        "output_tokens": 272,
+        "output_tokens_details": {
+          "reasoning_tokens": 158
+        },
+        "total_tokens": 6126
+      }
+    }
+  ],
+  "wall_seconds": 8.70419766701525,
+  "system": "agent_datasus",
+  "id": "GT031",
+  "question": "Qual a latitude e longitude de Porto Alegre?"
+}

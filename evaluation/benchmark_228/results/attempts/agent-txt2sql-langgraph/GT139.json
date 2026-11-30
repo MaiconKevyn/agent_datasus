@@ -1,0 +1,84 @@
+{
+  "state": "answerable",
+  "answer": "Foram **11.591.052 internações** com pneumonia (CID-10 J12 a J18) como diagnóstico principal.",
+  "sql": "SELECT COUNT(*) AS total_internacoes FROM internacao WHERE DIAG_PRINC LIKE 'J12%' OR DIAG_PRINC LIKE 'J13%' OR DIAG_PRINC LIKE 'J14%' OR DIAG_PRINC LIKE 'J15%' OR DIAG_PRINC LIKE 'J16%' OR DIAG_PRINC LIKE 'J17%' OR DIAG_PRINC LIKE 'J18%';",
+  "rows": [
+    {
+      "total_internacoes": 11591052
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.6890401840209961,
+  "executed": true,
+  "kind": "answered",
+  "latency": 8.388836709025782,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8673,
+        "completion_tokens": 197,
+        "total_tokens": 8870,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 28,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8946,
+        "completion_tokens": 356,
+        "total_tokens": 9302,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 301,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 163,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 211,
+        "completion_tokens": 30,
+        "total_tokens": 241,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 9.582289749989286,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT139",
+  "question": "Quantas internações tiveram pneumonia como diagnóstico principal, considerando as categorias CID-10 J12 a J18?"
+}

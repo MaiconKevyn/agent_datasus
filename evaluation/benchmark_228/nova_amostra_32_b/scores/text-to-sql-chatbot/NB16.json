@@ -1,0 +1,46 @@
+{
+  "id": "NB16",
+  "system": "text-to-sql-chatbot",
+  "category": "Financeiro",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cnes",
+      "media_valor_total_reais"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        "2077507",
+        13557.42
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa o CNES 2077507 e a média de R$ 13.557,42, em concordância com o resultado esperado. O SQL considera altas com data de saída em 2019, exige pelo menos 1.000 registros por CNES e desempata pela média integral e, depois, pelo menor CNES.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O SQL e a execução sustentam o CNES 2077507 e a média arredondada de R$ 13.557,42, após filtrar altas em 2019 e hospitais com pelo menos 1.000 altas. O desempate usa a média integral antes do arredondamento e o menor CNES, conforme a ordenação. A observação de que os valores são nominais está respaldada pelo catálogo."
+  }
+}

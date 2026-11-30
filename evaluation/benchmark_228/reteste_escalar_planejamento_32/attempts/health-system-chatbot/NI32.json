@@ -1,0 +1,66 @@
+{
+  "state": "answered",
+  "answer": "Em 2021, **2 municípios da Bahia** tinham população positiva e zero leitos SUS registrados. registros sem informação de leitos foram excluídos.",
+  "sql": "SELECT COUNT(DISTINCT s.CO_MUNICIPIO_6D) AS municipios\nFROM socioeconomico s\nJOIN municipios m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D\nWHERE s.NU_ANO = 2021\n  AND m.SG_UF = 'BA'\n  AND s.QT_POPULACAO > 0\n  AND s.QT_LEITOS_SUS = 0",
+  "rows": [
+    {
+      "municipios": 2
+    }
+  ],
+  "columns": [
+    "municipios"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.042744125006720424,
+  "executed": true,
+  "kind": "answered",
+  "latency": 13.657995291054249,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12675,
+        "completion_tokens": 282,
+        "total_tokens": 12957,
+        "prompt_tokens_details": {
+          "cached_tokens": 12672,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 84,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 502,
+        "completion_tokens": 35,
+        "total_tokens": 537,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 14.443963874946348,
+  "system": "health-system-chatbot",
+  "id": "NI32",
+  "question": "No indicador municipal de 2021, quantos municípios da Bahia tinham população positiva e zero leitos SUS registrados? Exclua registros sem informação de leitos."
+}

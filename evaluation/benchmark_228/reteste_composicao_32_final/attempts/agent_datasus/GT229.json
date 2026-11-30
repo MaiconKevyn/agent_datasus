@@ -1,0 +1,106 @@
+{
+  "state": "respondido",
+  "answer": "UF de residência: GO · UF do hospital: DF — Internações (AIHs): 687.190.\nUF de residência: MA · UF do hospital: PI — Internações (AIHs): 152.276.\nUF de residência: MG · UF do hospital: SP — Internações (AIHs): 141.547.\nUF de residência: BA · UF do hospital: PE — Internações (AIHs): 128.697.\nUF de residência: PE · UF do hospital: BA — Internações (AIHs): 78.724.\nUF de residência: SC · UF do hospital: PR — Internações (AIHs): 58.944.\nUF de residência: BA · UF do hospital: SE — Internações (AIHs): 52.131.\nUF de residência: PB · UF do hospital: PE — Internações (AIHs): 48.319.\nUF de residência: PR · UF do hospital: SC — Internações (AIHs): 43.608.\nUF de residência: MG · UF do hospital: DF — Internações (AIHs): 38.936.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (saida): 2008–2025.",
+    "O pedido informa que a cobertura de 2025 é parcial.",
+    "Ano de saída ≥ 2008",
+    "Ano de saída ≤ 2025",
+    "UF de residência diferente do campo UF do hospital",
+    "Ranking solicitado: 10 grupos por Internações (AIHs)."
+  ],
+  "sql": "SELECT mr.SG_UF AS uf_res, mh.SG_UF AS uf_hosp, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nLEFT JOIN hospital h ON h.CNES = i.CNES\nLEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END\nWHERE year(i.DT_SAIDA) >= ? AND year(i.DT_SAIDA) <= ? AND mr.SG_UF <> mh.SG_UF\nGROUP BY 1, 2\nORDER BY aihs DESC NULLS LAST, uf_res ASC NULLS LAST, uf_hosp ASC NULLS LAST\nLIMIT 10",
+  "params": [
+    2008,
+    2025
+  ],
+  "rows": [
+    [
+      "GO",
+      "DF",
+      687190
+    ],
+    [
+      "MA",
+      "PI",
+      152276
+    ],
+    [
+      "MG",
+      "SP",
+      141547
+    ],
+    [
+      "BA",
+      "PE",
+      128697
+    ],
+    [
+      "PE",
+      "BA",
+      78724
+    ],
+    [
+      "SC",
+      "PR",
+      58944
+    ],
+    [
+      "BA",
+      "SE",
+      52131
+    ],
+    [
+      "PB",
+      "PE",
+      48319
+    ],
+    [
+      "PR",
+      "SC",
+      43608
+    ],
+    [
+      "MG",
+      "DF",
+      38936
+    ]
+  ],
+  "columns": [
+    "uf_res",
+    "uf_hosp",
+    "aihs"
+  ],
+  "sql_seconds": 1.57294,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.636120332987048,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 7941,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 7938
+        },
+        "output_tokens": 232,
+        "output_tokens_details": {
+          "reasoning_tokens": 75
+        },
+        "total_tokens": 8173
+      }
+    }
+  ],
+  "wall_seconds": 5.907119582989253,
+  "system": "agent_datasus",
+  "id": "GT229",
+  "question": "Quais são os 10 pares de UF de residência do paciente e UF do hospital com maior volume de internações interestaduais, considerando as altas de 2008 a 2025? O ano de 2025 está incompleto."
+}

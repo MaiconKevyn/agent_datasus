@@ -1,0 +1,101 @@
+{
+  "id": "GT186",
+  "system": "agent_datasus",
+  "category": "hospital",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "hospital",
+      "cnes",
+      "obitos",
+      "_base",
+      "_validos_obitos"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "HOSPITAL DA RESTAURACAO",
+        "0000655",
+        59978,
+        588204,
+        588204
+      ],
+      [
+        "HOSPITAL DE BASE DE SAO JOSE DO RIO PRETO",
+        "2077396",
+        42062,
+        689236,
+        689236
+      ],
+      [
+        "INSTITUTO DO CANCER DO ESTADO DE SAO PAULO",
+        "6123740",
+        39888,
+        334405,
+        334405
+      ],
+      [
+        "HGNI HOSPITAL GERAL DE NOVA IGUACU",
+        "2798662",
+        38185,
+        372315,
+        372315
+      ],
+      [
+        "HOSPITAL NOSSA SENHORA DA CONCEICAO",
+        "2237571",
+        38183,
+        667163,
+        667163
+      ],
+      [
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        "2078015",
+        37063,
+        871017,
+        871017
+      ],
+      [
+        "SANTA CASA DE BELO HORIZONTE",
+        "0027014",
+        36918,
+        730711,
+        730711
+      ],
+      [
+        "HOSP STA MARCELINA SAO PAULO",
+        "2077477",
+        36647,
+        496527,
+        496527
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 10 hospitais e os números absolutos de mortes, todos correspondentes aos resultados esperados. O SQL retorna colunas auxiliares, mas os nomes e valores pedidos coincidem integralmente; a execução exibida também sustenta a lista.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez nomes, códigos CNES e contagens de AIHs com óbito correspondem às linhas retornadas pela execução SQL. A consulta agrupa por estabelecimento e CNES e ordena pela contagem de óbitos; a prévia de replay truncada não contradiz as linhas restantes, que também aparecem no resultado nativo."
+  }
+}

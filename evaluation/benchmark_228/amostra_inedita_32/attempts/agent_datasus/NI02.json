@@ -1,0 +1,65 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 71.501.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (saida): 2008–2025.",
+    "Idade registrada em anos completos no SIHRD9 ≥ 90",
+    "Mês de saída (AAAA-MM) em 2019-01 / 2019-02 / 2019-03 / 2019-04 / 2019-05 / 2019-06"
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE i.IDADE >= ? AND (i.DT_SAIDA BETWEEN ? AND ? OR i.DT_SAIDA BETWEEN ? AND ? OR i.DT_SAIDA BETWEEN ? AND ? OR i.DT_SAIDA BETWEEN ? AND ? OR i.DT_SAIDA BETWEEN ? AND ? OR i.DT_SAIDA BETWEEN ? AND ?)\nLIMIT 30001",
+  "params": [
+    90,
+    "2019-01-01",
+    "2019-01-31",
+    "2019-02-01",
+    "2019-02-28",
+    "2019-03-01",
+    "2019-03-31",
+    "2019-04-01",
+    "2019-04-30",
+    "2019-05-01",
+    "2019-05-31",
+    "2019-06-01",
+    "2019-06-30"
+  ],
+  "rows": [
+    [
+      71501
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.6728200000000001,
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.727320333011448,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 6970,
+        "input_tokens_details": {
+          "cache_write_tokens": 37,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 37
+          },
+          "cached_tokens": 6930
+        },
+        "output_tokens": 282,
+        "output_tokens_details": {
+          "reasoning_tokens": 131
+        },
+        "total_tokens": 7252
+      }
+    }
+  ],
+  "wall_seconds": 7.189852999988943,
+  "system": "agent_datasus",
+  "id": "NI02",
+  "question": "Quantas altas de pacientes com 90 anos completos ou mais ocorreram no primeiro semestre de 2019?"
+}

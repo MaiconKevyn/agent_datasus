@@ -1,0 +1,49 @@
+{
+  "state": "respondido",
+  "answer": "Permanência total (dias): 1.042.157.458.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025."
+  ],
+  "sql": "SELECT sum(i.DIAS_PERM) AS total_dias, count(*) AS _base, count(i.DIAS_PERM) AS _validos_total_dias\nFROM internacao i\nLIMIT 51",
+  "params": [],
+  "rows": [
+    [
+      1042157458
+    ]
+  ],
+  "columns": [
+    "total_dias"
+  ],
+  "sql_seconds": 0.056409999999999995,
+  "executed": true,
+  "kind": "answered",
+  "latency": 1.5650345829781145,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 2348,
+        "input_tokens_details": {
+          "cache_write_tokens": 25,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 25
+          },
+          "cached_tokens": 2320
+        },
+        "output_tokens": 60,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 2408
+      }
+    }
+  ],
+  "wall_seconds": 2.7032976670307107,
+  "system": "agent_datasus",
+  "id": "GT058",
+  "question": "Qual o total de dias de internação registrados?"
+}

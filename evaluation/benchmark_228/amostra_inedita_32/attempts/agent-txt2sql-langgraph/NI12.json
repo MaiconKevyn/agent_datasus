@@ -1,0 +1,84 @@
+{
+  "state": "answerable",
+  "answer": "Os serviços profissionais corresponderam a **22,05%** do valor total faturado pelas AIHs eletivas encerradas em 2023.",
+  "sql": "SELECT 100.0 * SUM(i.VAL_SP) / NULLIF(SUM(i.VAL_TOT), 0) AS percentual_servicos_profissionais FROM internacao AS i WHERE i.CAR_INT = 1 AND EXTRACT(YEAR FROM i.DT_SAIDA) = 2023;",
+  "rows": [
+    {
+      "percentual_servicos_profissionais": 22.050384292646417
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.7638039588928223,
+  "executed": true,
+  "kind": "answered",
+  "latency": 8.446501124999486,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8691,
+        "completion_tokens": 164,
+        "total_tokens": 8855,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 46,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8932,
+        "completion_tokens": 302,
+        "total_tokens": 9234,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 287,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 144,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 218,
+        "completion_tokens": 33,
+        "total_tokens": 251,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 9.508785666082986,
+  "system": "agent-txt2sql-langgraph",
+  "id": "NI12",
+  "question": "Entre as AIHs eletivas encerradas em 2023, que percentual do valor total faturado correspondeu a serviços profissionais? Divida a soma dos valores profissionais pela soma dos valores totais."
+}

@@ -1,0 +1,44 @@
+{
+  "id": "GT072",
+  "system": "text-to-sql-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "total_internacoes"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        21272224
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "granularidade",
+  "reason": "O total combinado de 21.272.224 está correto: corresponde à soma de 7.794.187 internações de residentes no Maranhão e 13.478.037 no Rio Grande do Sul. Porém, a resposta não informa os totais de cada estado separadamente, como solicitado pelos resultados agrupados, e o SQL também retorna apenas o total combinado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O total de 21.272.224 corresponde ao resultado da consulta. O filtro usa MUNIC_RES e, portanto, considera o município/estado de residência do paciente, conforme informado. A referência à competência temporal pela data de saída é compatível com a regra do catálogo; não afirma um período específico."
+  }
+}

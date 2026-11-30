@@ -1,0 +1,66 @@
+{
+  "state": "answered",
+  "answer": "Foram registradas **6.246.063 internações** por doença respiratória nos meses de junho a agosto, considerando a data de entrada e todo o período de 2008 a 2025. “Doença respiratória” foi interpretada como diagnóstico principal do capítulo J da CID-10; esse critério não inclui o código B342, usado para COVID-19 nesta base.",
+  "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao i\nWHERE month(i.DT_INTER) IN (6, 7, 8)\n  AND i.DIAG_PRINC LIKE 'J%'",
+  "rows": [
+    {
+      "internacoes": 6246063
+    }
+  ],
+  "columns": [
+    "internacoes"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.4014337079715915,
+  "executed": true,
+  "kind": "answered",
+  "latency": 7.150476750044618,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12674,
+        "completion_tokens": 420,
+        "total_tokens": 13094,
+        "prompt_tokens_details": {
+          "cached_tokens": 12671,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 184,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 518,
+        "completion_tokens": 83,
+        "total_tokens": 601,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 7.78996179200476,
+  "system": "health-system-chatbot",
+  "id": "GT047",
+  "question": "Quantas internações por doença respiratória ocorrem no inverno (junho a agosto)? Considere a data de internação (entrada)."
+}

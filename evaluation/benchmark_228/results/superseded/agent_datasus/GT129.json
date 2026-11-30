@@ -1,0 +1,91 @@
+{
+  "state": "respondido",
+  "answer": "CID principal (código): A419 (Septicemia não especificada) — AIHs com óbito: 680.939.\nCID principal (código): J189 (Pneumonia não especificada) — AIHs com óbito: 449.206.\nCID principal (código): I64 (Acidente vascular cerebral, não especificado como hemorrágico ou isquêmico) — AIHs com óbito: 419.416.\nCID principal (código): B342 (Infecção por coronavírus de localização não especificada) — AIHs com óbito: 394.001.\nCID principal (código): J960 (Insuficiência respiratória aguda) — AIHs com óbito: 260.604.\nOs demais grupos exibidos estão nos detalhes da consulta.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Ranking solicitado: 10 grupos por AIHs com óbito.",
+    "O ranking por contagem descreve os diagnósticos principais registrados nas AIHs com óbito.",
+    "Estabelecer a causa do óbito requer informação específica sobre a causa de morte.",
+    "Descrições dos diagnósticos: DATASUS CID-10 V2008."
+  ],
+  "sql": "SELECT i.DIAG_PRINC AS cid_principal, CASE WHEN count(i.MORTE) > 0 THEN count(*) FILTER (WHERE i.MORTE) END AS obitos, count(*) AS _base, count(i.MORTE) AS _validos_obitos\nFROM internacao i\nGROUP BY 1\nORDER BY obitos DESC NULLS LAST, cid_principal ASC NULLS LAST\nLIMIT 10",
+  "params": [],
+  "rows": [
+    [
+      "A419",
+      680939
+    ],
+    [
+      "J189",
+      449206
+    ],
+    [
+      "I64",
+      419416
+    ],
+    [
+      "B342",
+      394001
+    ],
+    [
+      "J960",
+      260604
+    ],
+    [
+      "I500",
+      229732
+    ],
+    [
+      "I509",
+      178232
+    ],
+    [
+      "A499",
+      160991
+    ],
+    [
+      "I219",
+      153559
+    ],
+    [
+      "A418",
+      144695
+    ]
+  ],
+  "columns": [
+    "cid_principal",
+    "obitos"
+  ],
+  "sql_seconds": 0.34775,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.221404333016835,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 2362,
+        "input_tokens_details": {
+          "cache_write_tokens": 39,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 39
+          },
+          "cached_tokens": 2320
+        },
+        "output_tokens": 119,
+        "output_tokens_details": {
+          "reasoning_tokens": 51
+        },
+        "total_tokens": 2481
+      }
+    }
+  ],
+  "wall_seconds": 3.2799551250063814,
+  "system": "agent_datasus",
+  "id": "GT129",
+  "question": "Quais são os 10 códigos CID mais frequentes como diagnóstico principal nas internações que terminaram em óbito?"
+}

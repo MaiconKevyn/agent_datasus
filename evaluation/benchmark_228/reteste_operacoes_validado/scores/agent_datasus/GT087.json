@@ -1,0 +1,128 @@
+{
+  "id": "GT087",
+  "system": "agent_datasus",
+  "category": "taxa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano_entrada",
+      "uf_res",
+      "mortalidade",
+      "aihs",
+      "obitos",
+      "_base",
+      "_validos_mortalidade",
+      "_validos_obitos"
+    ],
+    "row_count": 36,
+    "rows": [
+      [
+        2008,
+        "MA",
+        1.3610287888514652,
+        341139,
+        4643,
+        341139,
+        341139,
+        341139
+      ],
+      [
+        2008,
+        "RS",
+        4.32524652528657,
+        719196,
+        31107,
+        719196,
+        719196,
+        719196
+      ],
+      [
+        2009,
+        "MA",
+        1.4393541855497427,
+        377322,
+        5431,
+        377322,
+        377322,
+        377322
+      ],
+      [
+        2009,
+        "RS",
+        4.485298249990747,
+        729539,
+        32722,
+        729539,
+        729539,
+        729539
+      ],
+      [
+        2010,
+        "MA",
+        1.4240385208963515,
+        404975,
+        5767,
+        404975,
+        404975,
+        404975
+      ],
+      [
+        2010,
+        "RS",
+        4.597212862731206,
+        722677,
+        33223,
+        722677,
+        722677,
+        722677
+      ],
+      [
+        2011,
+        "MA",
+        1.5804426889361733,
+        412163,
+        6514,
+        412163,
+        412163,
+        412163
+      ],
+      [
+        2011,
+        "RS",
+        4.622384753331692,
+        710975,
+        32864,
+        710975,
+        710975,
+        710975
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta a taxa para MA e RS em todos os anos de 2008 a 2025, com os valores correspondentes à execução arredondados a duas casas decimais. Também informa os totais de AIHs e óbitos, coerentes com os resultados. O SQL calcula a taxa por UF e ano; a diferença entre contar todas as internações e contar apenas desfechos informados não altera os resultados nesta execução, em que as contagens são iguais.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os anos, UFs, taxas, totais de AIHs e óbitos apresentados correspondem às linhas da execução; as taxas também são compatíveis com óbitos divididos pelas AIHs com desfecho informado. O uso do ano de entrada corresponde ao recorte pedido. Não há afirmação factual inventada ou contradita pelos dados."
+  }
+}

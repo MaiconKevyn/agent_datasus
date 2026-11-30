@@ -1,0 +1,110 @@
+{
+  "id": "GT209",
+  "system": "agent-txt2sql-langgraph",
+  "category": "outros",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "especialidade",
+      "hospital",
+      "CNES",
+      "total_internacoes",
+      "total_obitos",
+      "taxa_mortalidade"
+    ],
+    "row_count": 14,
+    "rows": [
+      [
+        "BUCO MAXILO FACIAL",
+        "HOSPITAL SAO JOSE DE DOENCAS INFECCIOSAS",
+        "2561417",
+        1622,
+        480,
+        0.2959309494451295
+      ],
+      [
+        "CARDIOLOGIA",
+        "HOSPITAL REGIONAL PUBLICO DA TRANSAMAZONICA",
+        "5597501",
+        1224,
+        10,
+        0.008169934640522876
+      ],
+      [
+        "CIRURGIA GERAL",
+        "HOSPITAL DE APOIO DE BRASILIA HAB",
+        "2649527",
+        1264,
+        870,
+        0.6882911392405063
+      ],
+      [
+        "CIRURGICO/DIAGNOSTICO/TERAPEUTICO",
+        "HOSPITAL REGIONAL DO SUDESTE DO PARA DR GERALDO VELOSO",
+        "5599504",
+        2801,
+        535,
+        0.19100321313816493
+      ],
+      [
+        "ENDOCRINOLOGIA",
+        "HOSPITAL DE CANCER DE PERNAMBUCO",
+        "0000582",
+        9139,
+        6484,
+        0.7094868147499727
+      ],
+      [
+        "GASTROENTEROLOGIA",
+        "SANTA CASA DE URUGUAIANA",
+        "2248190",
+        3167,
+        53,
+        0.01673508051784023
+      ],
+      [
+        "GINECOLOGIA",
+        "HOSPITAL ESCOLA DR HELVIO AUTO",
+        "2720035",
+        3404,
+        406,
+        0.11927144535840188
+      ],
+      [
+        "NEFROLOGIAUROLOGIA",
+        "HOSPITAL CLINICO DE CORREAS H C C",
+        "2275619",
+        3800,
+        237,
+        0.06236842105263158
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "rotulo",
+  "reason": "A resposta apresenta corretamente os hospitais, internações, óbitos e taxas que aparecem na execução, mas associa esses resultados a nomes de especialidades diferentes dos solicitados: por exemplo, o hospital com 9.139 internações e 6.484 óbitos deveria aparecer em “Crônicos”, não “Endocrinologia”. Além disso, a execução retorna 14 linhas e omite “Não documentado”, que deveria ter 1.613 internações, 618 óbitos e taxa de 38,31%. O SQL usa descrições da tabela especialidade em vez do mapeamento das especialidades de leito da AIH; por isso, não calcula nem rotula corretamente o resultado pedido. A observação de que não mostra empates não corrige essas falhas.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": true,
+    "reason": "Os números, nomes dos hospitais e taxas apresentados correspondem às linhas retornadas pela execução, e as taxas são compatíveis com óbitos divididos por internações. Porém, o SQL junta `internacao.ESPEC` à dimensão `especialidade`, embora o catálogo diga que essas codificações não correspondem; portanto, os rótulos não sustentam a afirmação de que são especialidades de leito registradas na AIH. Além disso, a observação de que o resultado não mostra outros hospitais empatados não é sustentada: a consulta usa `RANK()` e seleciona todas as linhas com posição 1, incluindo eventuais empates."
+  }
+}

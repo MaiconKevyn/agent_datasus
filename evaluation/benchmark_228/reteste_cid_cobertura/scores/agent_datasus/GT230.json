@@ -1,0 +1,110 @@
+{
+  "id": "GT230",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "especialidade",
+      "obito_registrado",
+      "custo_dia_calendario",
+      "aihs",
+      "_base",
+      "_validos_custo_dia_calendario"
+    ],
+    "row_count": 32,
+    "rows": [
+      [
+        "Cirúrgico",
+        false,
+        493.7853341188333,
+        66544303,
+        66544303,
+        66544303
+      ],
+      [
+        "Cirúrgico",
+        true,
+        1330.0213469615662,
+        1409582,
+        1409582,
+        1409582
+      ],
+      [
+        "Clínico",
+        false,
+        151.41806597345763,
+        69401186,
+        69401186,
+        69401186
+      ],
+      [
+        "Clínico",
+        true,
+        487.23707289909225,
+        7241505,
+        7241505,
+        7241505
+      ],
+      [
+        "Crônicos",
+        false,
+        189.9451373984814,
+        308622,
+        308622,
+        308622
+      ],
+      [
+        "Crônicos",
+        true,
+        85.20706652842551,
+        95580,
+        95580,
+        95580
+      ],
+      [
+        "Leito dia / AIDS",
+        false,
+        12.76811237797454,
+        125769,
+        125769,
+        125769
+      ],
+      [
+        "Leito dia / AIDS",
+        true,
+        58.06442932992798,
+        73,
+        73,
+        73
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 32 grupos por especialidade e desfecho, com médias e quantidades de internações correspondentes aos resultados esperados. Os rótulos «Sim/Não» equivalem a óbito/não óbito; os valores monetários estão arredondados a duas casas. O SQL agrupa pelas mesmas dimensões e calcula a média por dia-calendário. Embora use COUNT(*), no resultado obtido essa contagem coincide, em todos os grupos, com a quantidade de registros válidos para o cálculo.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os rótulos de especialidade, os desfechos, as médias arredondadas para centavos e as contagens reproduzem as 32 linhas retornadas pela execução. O custo médio foi calculado por AIH como VAL_TOT dividido pelo número de dias-calendário inclusivo entre entrada e saída, conforme a consulta; a execução indica que todas as AIHs dos grupos foram consideradas válidas para esse cálculo. A unidade monetária em reais é respaldada pelo catálogo."
+  }
+}

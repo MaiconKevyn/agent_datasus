@@ -1,0 +1,97 @@
+{
+  "id": "GT067",
+  "system": "health-system-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_especialidade",
+      "especialidade",
+      "internacoes"
+    ],
+    "row_count": 16,
+    "rows": [
+      [
+        3,
+        "Clínico",
+        76642691
+      ],
+      [
+        1,
+        "Cirúrgico",
+        67953885
+      ],
+      [
+        2,
+        "Obstétrico",
+        37822440
+      ],
+      [
+        7,
+        "Pediátrico",
+        22636907
+      ],
+      [
+        5,
+        "Psiquiatria",
+        3121276
+      ],
+      [
+        9,
+        "Leito dia / cirúrgico",
+        2022913
+      ],
+      [
+        4,
+        "Crônicos",
+        404202
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        315805
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "As contagens informadas estão corretas: Clínico 76.642.691, Cirúrgico 67.953.885, Obstétrico 37.822.440, Pediátrico 22.636.907 e Leito dia / fibrose cística 107. Porém, a pergunta pede a quantidade por especialidade, e o texto omite as contagens das demais especialidades. O período de 2008 a 2025 é compatível com a cobertura informada. O SQL calcula as contagens por especialidade e seus resultados correspondem aos da referência.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Todas as contagens citadas correspondem à execução do SQL, inclusive a menor contagem de 107 para Leito dia / fibrose cística. Os rótulos seguem o mapeamento de ESPEC fornecido no catálogo, e o período de 2008 a 2025 é respaldado pela cobertura da base."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta informa corretamente as quatro maiores contagens — Clínico (76.642.691), Cirúrgico (67.953.885), Obstétrico (37.822.440) e Pediátrico (22.636.907) — e a menor, Leito dia / fibrose cística (107). Porém, omite as demais especialidades e suas quantidades, solicitadas pela pergunta. Também afirma que o período disponível vai de 2008 a 2025, informação que não é sustentada pelos resultados apresentados. O SQL calcula as internações por especialidade e seus resultados correspondem integralmente às linhas esperadas.",
+    "review": {
+      "label": "Partially Correct",
+      "complete": false,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": true,
+      "sql_equivalent_representation": true,
+      "cause": "redacao",
+      "reason": "As contagens informadas estão corretas: Clínico 76.642.691, Cirúrgico 67.953.885, Obstétrico 37.822.440, Pediátrico 22.636.907 e Leito dia / fibrose cística 107. Porém, a pergunta pede a quantidade por especialidade, e o texto omite as contagens das demais especialidades. O período de 2008 a 2025 é compatível com a cobertura informada. O SQL calcula as contagens por especialidade e seus resultados correspondem aos da referência."
+    }
+  }
+}

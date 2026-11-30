@@ -1,0 +1,53 @@
+{
+  "state": "respondido",
+  "answer": "Latitude (graus): -30,112199783325195.\nLongitude (graus): -51,16339874267578.",
+  "context": [
+    "Unidade de análise: registros do cadastro de municípios.",
+    "Município = Porto Alegre"
+  ],
+  "sql": "SELECT min(d.latitude) AS latitude, min(d.longitude) AS longitude, count(*) AS _base\nFROM municipios d\nWHERE lower(strip_accents(d.NO_MUNICIPIO)) = lower(strip_accents(?))\nLIMIT 51",
+  "params": [
+    "Porto Alegre"
+  ],
+  "rows": [
+    [
+      -30.112199783325195,
+      -51.16339874267578
+    ]
+  ],
+  "columns": [
+    "latitude",
+    "longitude"
+  ],
+  "sql_seconds": 0.00212,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.059330707998015,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5009,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5006
+        },
+        "output_tokens": 266,
+        "output_tokens_details": {
+          "reasoning_tokens": 157
+        },
+        "total_tokens": 5275
+      }
+    }
+  ],
+  "wall_seconds": 4.918878333992325,
+  "system": "agent_datasus",
+  "id": "GT031",
+  "question": "Qual a latitude e longitude de Porto Alegre?"
+}

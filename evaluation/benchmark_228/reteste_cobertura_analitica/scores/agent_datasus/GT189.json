@@ -1,0 +1,92 @@
+{
+  "id": "GT189",
+  "system": "agent_datasus",
+  "category": "socioeconomico",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf",
+      "media_medicos_por_mil",
+      "_base",
+      "_validos_media_medicos_por_mil"
+    ],
+    "row_count": 27,
+    "rows": [
+      [
+        "AC",
+        0.8197045454545456,
+        22,
+        22
+      ],
+      [
+        "AL",
+        1.5681549019607839,
+        102,
+        102
+      ],
+      [
+        "AM",
+        0.7720532258064516,
+        62,
+        62
+      ],
+      [
+        "AP",
+        0.79815625,
+        16,
+        16
+      ],
+      [
+        "BA",
+        1.3541318944844112,
+        417,
+        417
+      ],
+      [
+        "CE",
+        1.319524456521739,
+        184,
+        184
+      ],
+      [
+        "DF",
+        3.922,
+        1,
+        1
+      ],
+      [
+        "ES",
+        2.5559294871794878,
+        78,
+        78
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta as 27 UFs e suas médias simples municipais para 2021. Os valores correspondem aos resultados esperados arredondados a duas casas decimais; a ordem alfabética, em vez de decrescente, não prejudica a resposta. A consulta executada agrupa por UF e calcula a média para 2021; AVG desconsidera valores nulos, como pede o contexto. Embora a comparação estruturada não marque equivalência, as linhas exibidas confirmam as mesmas UFs e médias após arredondamento.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As 27 UFs e as médias exibidas, arredondadas a duas casas decimais, correspondem aos resultados da consulta. A consulta calcula a média simples de VL_MEDICOS_1000 por UF para 2021; a observação de que o cálculo usa valores disponíveis também está respaldada pelo contexto."
+  }
+}

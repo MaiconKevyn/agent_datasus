@@ -1,0 +1,49 @@
+{
+  "id": "NI21",
+  "system": "agent_datasus",
+  "category": "Cadastro",
+  "difficulty": "fácil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cadastrados",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        224,
+        224
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 224,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "granularidade",
+  "reason": "A resposta informa 224, valor que coincide com o resultado esperado e com a execução. Porém, o SQL executado conta registros (count(*)), não códigos distintos; os resultados disponíveis não comprovam que cada código aparece uma única vez. Portanto, a resposta está correta, mas o SQL não implementa semanticamente a contagem solicitada.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta filtra o cadastro de municípios pela UF PI e retorna 224. Como cada município possui um código no cadastro, a contagem é compatível com a afirmação de 224 municípios."
+  }
+}

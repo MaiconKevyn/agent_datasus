@@ -1,0 +1,54 @@
+{
+  "id": "GT057",
+  "original": {
+    "id": "GT057",
+    "difficulty": "easy",
+    "question": "Qual a menor idade registrada nas internações?",
+    "query": "SELECT MIN(\"IDADE\") FROM internacoes;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Simple aggregation - minimum age",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT MIN(\"IDADE\") FROM internacoes;\n                                 ^",
+    "seconds": 0.0005460410029627383,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual a menor idade registrada nas internações?",
+    "sql": "SELECT MIN(\"IDADE\") FROM internacao",
+    "category": "agregacao_simples",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Qual a menor idade registrada nas internações?",
+    "reason": "A pergunta corresponde à menor idade em anos completos registrada no campo IDADE. O SQL calcula o mínimo sobre todas as internações, sem filtros ou junções que alterem a população; idade zero é um valor válido para menores de um ano."
+  },
+  "status": "Corrected",
+  "question": "Qual a menor idade registrada nas internações?",
+  "sql": "SELECT MIN(\"IDADE\") FROM internacao",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "min(IDADE)"
+    ],
+    "rows": [
+      [
+        0
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.006708249973598868
+  },
+  "difficulty": "easy",
+  "category": "agregacao_simples",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta pede a menor idade registrada entre as internações, e `MIN(IDADE)` sobre `internacao` corresponde diretamente à unidade de análise (uma linha por internação), sem joins que dupliquem linhas, filtros ou restrições temporais não solicitados. No SIHRD9, `IDADE` está normalizada em anos completos; portanto, o resultado 0 significa idade registrada como menos de um ano, não necessariamente idade exata de zero anos."
+  }
+}

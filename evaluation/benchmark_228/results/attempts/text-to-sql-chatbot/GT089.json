@@ -1,0 +1,127 @@
+{
+  "state": "answered",
+  "answer": "Entre os hospitais com mais de 500 internações obstétricas, os maiores percentuais de óbitos foram registrados no Hospital Regional do Baixo Amazonas do Pará Dr. Waldemar Penna (0,99% em 706 internações), no Hospital Regional do Sudeste do Pará Dr. Geraldo Veloso (0,96% em 522) e no Hospital Regional Público da Transamazônica (0,82% em 1.224). Os outros sete hospitais tiveram percentuais entre 0,77% e 0,46%.\n\nA análise considera leitos obstétricos como ESPEC = 2 e todo o período disponível, de 2008 a 2025; os dados de 2025 estão incompletos.",
+  "sql": "SELECT i.CNES AS cnes,\n       h.NO_HOSPITAL AS hospital,\n       COUNT(*) AS internacoes_obstetricas,\n       ROUND(100.0 * AVG(i.MORTE::INT), 2) AS obitos_pct\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nWHERE i.ESPEC = 2\nGROUP BY i.CNES, h.NO_HOSPITAL\nHAVING COUNT(*) > 500\nORDER BY obitos_pct DESC, internacoes_obstetricas DESC\nLIMIT 10",
+  "rows": [
+    [
+      "5585422",
+      "HOSPITAL REGIONAL DO BAIXO AMAZONAS DO PA DR WALDEMAR PENNA",
+      706,
+      0.99
+    ],
+    [
+      "5599504",
+      "HOSPITAL REGIONAL DO SUDESTE DO PARA DR GERALDO VELOSO",
+      522,
+      0.96
+    ],
+    [
+      "5597501",
+      "HOSPITAL REGIONAL PUBLICO DA TRANSAMAZONICA",
+      1224,
+      0.82
+    ],
+    [
+      "2016419",
+      "UNIDADE HOSPITALAR DE CANUTAMA",
+      2464,
+      0.77
+    ],
+    [
+      "2179628",
+      "SANTA CASA DE BOM SUCESSO",
+      1120,
+      0.63
+    ],
+    [
+      "2267454",
+      "HOSPITAL MUNICIPAL AUGUSTINHO GESUALD BLANC",
+      1354,
+      0.59
+    ],
+    [
+      "2246872",
+      "HOSPITAL SANTA LUCIA CASCA",
+      683,
+      0.59
+    ],
+    [
+      "2244314",
+      "HOSPITAL GETUINAR DAVILA DO NASCIMENTO",
+      519,
+      0.58
+    ],
+    [
+      "2262010",
+      "HOSPITAL DA COLONIA NOVA",
+      1019,
+      0.49
+    ],
+    [
+      "2557088",
+      "HOSPITAL SANTO ANTONIO",
+      650,
+      0.46
+    ]
+  ],
+  "columns": [
+    "cnes",
+    "hospital",
+    "internacoes_obstetricas",
+    "obitos_pct"
+  ],
+  "sql_seconds": 0.5541762919747271,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 6.680103084014263,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12650,
+        "completion_tokens": 422,
+        "total_tokens": 13072,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 358,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 95,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 858,
+        "completion_tokens": 154,
+        "total_tokens": 1012,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 7.3151010000146925,
+  "system": "text-to-sql-chatbot",
+  "id": "GT089",
+  "question": "Quais são os 10 hospitais com maior percentual de óbitos durante internações em leitos obstétricos, entre os hospitais com mais de 500 internações obstétricas?"
+}

@@ -1,0 +1,71 @@
+{
+  "state": "respondido",
+  "answer": "Raça/cor (dicionário): Amarela — Internações (AIHs): 2.680.163.\nRaça/cor (dicionário): Branca — Internações (AIHs): 70.083.044.\nRaça/cor (dicionário): Indígena — Internações (AIHs): 588.244.\nRaça/cor (dicionário): Parda — Internações (AIHs): 81.997.213.\nRaça/cor (dicionário): Preta — Internações (AIHs): 7.966.355.\nRaça/cor (dicionário): Sem informação — Internações (AIHs): 48.509.476.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025."
+  ],
+  "sql": "SELECT rc.DESCRICAO AS raca, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN raca_cor rc ON rc.RACA_COR = i.RACA_COR\nGROUP BY 1\nORDER BY raca ASC NULLS LAST\nLIMIT 30001",
+  "params": [],
+  "rows": [
+    [
+      "Amarela",
+      2680163
+    ],
+    [
+      "Branca",
+      70083044
+    ],
+    [
+      "Indígena",
+      588244
+    ],
+    [
+      "Parda",
+      81997213
+    ],
+    [
+      "Preta",
+      7966355
+    ],
+    [
+      null,
+      48509476
+    ]
+  ],
+  "columns": [
+    "raca",
+    "aihs"
+  ],
+  "sql_seconds": 1.0474700000000001,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.8893888329621404,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 6475,
+        "input_tokens_details": {
+          "cache_write_tokens": 26,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 26
+          },
+          "cached_tokens": 6446
+        },
+        "output_tokens": 94,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 6569
+      }
+    }
+  ],
+  "wall_seconds": 4.136079584015533,
+  "system": "agent_datasus",
+  "id": "GT108",
+  "question": "Quantas internações por raça/cor do paciente?"
+}

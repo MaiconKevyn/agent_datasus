@@ -1,0 +1,92 @@
+{
+  "id": "GT085",
+  "system": "agent_datasus",
+  "category": "taxa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "especialidade",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 16,
+    "rows": [
+      [
+        "Cirúrgico",
+        2.0743214313648144,
+        67953885,
+        67953885
+      ],
+      [
+        "Clínico",
+        9.448396064277023,
+        76642691,
+        76642691
+      ],
+      [
+        "Crônicos",
+        23.646592545311503,
+        404202,
+        404202
+      ],
+      [
+        "Leito dia / AIDS",
+        0.05800924969406081,
+        125842,
+        125842
+      ],
+      [
+        "Leito dia / cirúrgico",
+        0.1262535759076144,
+        2022913,
+        2022913
+      ],
+      [
+        "Leito dia / fibrose cística",
+        2.803738317757009,
+        107,
+        107
+      ],
+      [
+        "Leito dia / geriatria",
+        0.011798017932987258,
+        8476,
+        8476
+      ],
+      [
+        "Leito dia / intercorrência pós-transplante",
+        0.32547302381664717,
+        110301,
+        110301
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa as taxas para as 16 especialidades, com valores que correspondem aos resultados esperados arredondados a duas casas decimais. O SQL calcula óbitos como percentual das AIHs com desfecho de mortalidade informado; no resultado, todas as internações têm esse campo informado, então o denominador coincide com o total de AIHs. A ordenação diferente não altera a resposta.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os rótulos e percentuais apresentados correspondem aos resultados da consulta, arredondados a duas casas decimais. A consulta calcula óbitos por 100 AIHs usando MORTE; os registros válidos coincidem com a base nos dados de replay visíveis."
+  }
+}

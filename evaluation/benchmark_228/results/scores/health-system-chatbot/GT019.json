@@ -1,0 +1,74 @@
+{
+  "id": "GT019",
+  "system": "health-system-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_municipio",
+      "municipio",
+      "uf",
+      "internacoes"
+    ],
+    "row_count": 5,
+    "rows": [
+      [
+        355030,
+        "São Paulo",
+        "SP",
+        1854412
+      ],
+      [
+        330455,
+        "Rio de Janeiro",
+        "RJ",
+        932469
+      ],
+      [
+        530010,
+        "Brasília",
+        "DF",
+        617964
+      ],
+      [
+        130260,
+        "Manaus",
+        "AM",
+        560836
+      ],
+      [
+        292740,
+        "Salvador",
+        "BA",
+        511551
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente os cinco municípios e seus totais: São Paulo (1.854.412), Rio de Janeiro (932.469), Brasília (617.964), Manaus (560.836) e Salvador (511.551). A consolidação dos códigos do DF também corresponde à consulta. Porém, a afirmação de que o período disponível vai de 2008 a 2025 não é sustentada pelos resultados exibidos; ela não está contradita por eles.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os cinco municípios, UFs e valores correspondem exatamente às linhas retornadas pela execução. O SQL filtra ESPEC = 2 e consolida códigos de regiões administrativas do DF em Brasília, como afirma a resposta. A nota sobre o período de 2008 a 2025 é respaldada pela cobertura da base; não atribui uma cobertura específica não evidenciada ao subconjunto."
+  }
+}

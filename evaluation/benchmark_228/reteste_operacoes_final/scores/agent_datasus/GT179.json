@@ -1,0 +1,92 @@
+{
+  "id": "GT179",
+  "system": "agent_datasus",
+  "category": "taxa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "raca",
+      "mortalidade",
+      "aihs",
+      "obitos",
+      "_base",
+      "_validos_mortalidade",
+      "_validos_obitos"
+    ],
+    "row_count": 5,
+    "rows": [
+      [
+        "Amarela",
+        4.299999664199528,
+        2680163,
+        115247,
+        2680163,
+        2680163,
+        2680163
+      ],
+      [
+        "Branca",
+        4.937022998030736,
+        70083044,
+        3460016,
+        70083044,
+        70083044,
+        70083044
+      ],
+      [
+        "Indígena",
+        2.057139554334596,
+        588244,
+        12101,
+        588244,
+        588244,
+        588244
+      ],
+      [
+        "Parda",
+        3.7037222228516473,
+        81997213,
+        3036949,
+        81997213,
+        81997213,
+        81997213
+      ],
+      [
+        "Preta",
+        5.20383538017073,
+        7966355,
+        414556,
+        7966355,
+        7966355,
+        7966355
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa as taxas para as cinco categorias: Amarela 4,30%, Branca 4,94%, Indígena 2,06%, Parda 3,70% e Preta 5,20%. Todas correspondem aos resultados obtidos, arredondados a duas casas decimais; os totais de internações e óbitos também coincidem. O SQL calcula a taxa de óbitos entre registros com desfecho informado e retorna as mesmas categorias e valores pedidos, embora sem arredondar a taxa na consulta.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As cinco categorias, contagens de AIHs, óbitos e taxas apresentadas correspondem às linhas retornadas pela execução, com taxas arredondadas para duas casas decimais. O recorte exclui a categoria «Sem informação» e a taxa usa todas as AIHs de cada categoria como denominador; isso está de acordo com a consulta executada. O contexto também identifica a unidade como AIHs."
+  }
+}

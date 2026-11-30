@@ -1,0 +1,47 @@
+{
+  "id": "NI02",
+  "system": "agent-txt2sql-langgraph",
+  "category": "Produção",
+  "difficulty": "fácil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "total_altas"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        71501
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 71501,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 71.501 altas, correspondendo ao resultado obtido para pacientes com idade >= 90 e data de saída entre 1º de janeiro e 30 de junho de 2019. O SQL calcula corretamente esse período e retorna 71.501.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A resposta repete a contagem retornada pela execução (71.501) e corresponde ao filtro de idade e às datas de alta de 1º de janeiro a 30 de junho de 2019. A unidade — altas/internações, não pessoas únicas — é compatível com o grão da tabela."
+  }
+}

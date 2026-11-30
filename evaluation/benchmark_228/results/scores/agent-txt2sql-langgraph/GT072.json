@@ -1,0 +1,50 @@
+{
+  "id": "GT072",
+  "system": "agent-txt2sql-langgraph",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "estado_residencia",
+      "total_internacoes"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "MA",
+        7794187
+      ],
+      [
+        "RS",
+        13478037
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 7.794.187 internações no Maranhão e 13.478.037 no Rio Grande do Sul, valores que correspondem às linhas retornadas para MA e RS. O SQL filtra pelo estado de residência e apresenta os totais pedidos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dois totais correspondem exatamente aos resultados da execução SQL para MA e RS. A consulta usa MUNIC_RES e, portanto, conta por estado de residência do paciente, conforme solicitado. Embora a junção interna possa excluir registros com códigos de residência sem correspondência na dimensão, isso não contradiz os totais apresentados para essa execução."
+  }
+}

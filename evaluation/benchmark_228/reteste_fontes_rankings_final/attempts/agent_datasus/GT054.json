@@ -1,0 +1,70 @@
+{
+  "state": "respondido",
+  "answer": "Maior valor nominal de uma AIH (R$): 546.207,48.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025."
+  ],
+  "sql": "SELECT max(i.VAL_TOT) AS valor_maximo, count(*) AS _base, count(i.VAL_TOT) AS _validos_valor_maximo\nFROM internacao i\nLIMIT 30001",
+  "params": [],
+  "rows": [
+    [
+      546207.48
+    ]
+  ],
+  "columns": [
+    "valor_maximo"
+  ],
+  "sql_seconds": 0.01445,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.7014639580156654,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5631,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5628
+        },
+        "output_tokens": 96,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 5727
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5764,
+        "input_tokens_details": {
+          "cache_write_tokens": 164,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 164
+          },
+          "cached_tokens": 5597
+        },
+        "output_tokens": 174,
+        "output_tokens_details": {
+          "reasoning_tokens": 80
+        },
+        "total_tokens": 5938
+      }
+    }
+  ],
+  "wall_seconds": 5.0709039170178585,
+  "system": "agent_datasus",
+  "id": "GT054",
+  "question": "Qual foi o maior valor total nominal de uma AIH de internação registrado?"
+}

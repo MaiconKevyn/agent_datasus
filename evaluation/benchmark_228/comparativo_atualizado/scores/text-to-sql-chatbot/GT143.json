@@ -1,0 +1,47 @@
+{
+  "id": "GT143",
+  "system": "text-to-sql-chatbot",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "internacoes"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        2703251
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 2703251,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta informa a contagem esperada de 2.703.251 e responde à pergunta. Porém, o SQL usa igualdade exata (DIAG_PRINC = 'I64'), enquanto a referência inclui qualquer código com prefixo I64; a coincidência do total não comprova que os filtros selecionam as mesmas internações. A afirmação adicional de que o período disponível é de 2008 a 2025 não é sustentada pelos resultados apresentados.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta retorna 2.703.251 linhas de internacao com diagnóstico principal I64, e o texto reproduz essa contagem. O catálogo confirma que a base contém altas entre 2008 e 2025; a afirmação sobre o período disponível é compatível com esse intervalo."
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "id": "GT205",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio_res",
+      "taxa_uti",
+      "aihs",
+      "uso_uti",
+      "_base",
+      "referencia"
+    ],
+    "row_count": 114,
+    "rows": [
+      [
+        "Bagé",
+        13.179557159836246,
+        136302,
+        17964,
+        136302,
+        7.820530541650835
+      ],
+      [
+        "Cidreira",
+        12.501517911353977,
+        16470,
+        2059,
+        16470,
+        7.820530541650835
+      ],
+      [
+        "Imbé",
+        12.126913853532558,
+        27105,
+        3287,
+        27105,
+        7.820530541650835
+      ],
+      [
+        "Rosário do Sul",
+        12.003308146310289,
+        53202,
+        6386,
+        53202,
+        7.820530541650835
+      ],
+      [
+        "Tramandaí",
+        11.927046233869499,
+        60367,
+        7200,
+        60367,
+        7.820530541650835
+      ],
+      [
+        "São Borja",
+        11.903645278192283,
+        93820,
+        11168,
+        93820,
+        7.820530541650835
+      ],
+      [
+        "Barra do Ribeiro",
+        11.779661016949152,
+        11800,
+        1390,
+        11800,
+        7.820530541650835
+      ],
+      [
+        "Balneário Pinhal",
+        11.558232931726907,
+        12450,
+        1439,
+        12450,
+        7.820530541650835
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os municípios, as taxas e as contagens de internações com UTI e totais de AIHs, usando como referência a média estadual de 7,82%. Os valores exibidos correspondem à execução, e a lista cobre os 114 resultados informados. A nomenclatura de AIHs é compatível com a unidade de análise indicada.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os municípios, taxas, totais de AIHs e contagens de uso de UTI apresentados correspondem à execução; as taxas são compatíveis com contagem de uso de UTI dividida pelo total de AIHs, e a referência estadual de 7,82% corresponde ao valor calculado. A prévia omite linhas intermediárias, mas a execução informa 114 resultados e a tabela foi exibida por amostra; isso não indica invenção."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta apresenta corretamente os municípios e valores que podem ser conferidos nas linhas exibidas, e a referência estadual de 7,82% é compatível com a execução (7,8205%). Porém, a execução e o resultado esperado estão truncados; não é possível confirmar, pelas prévias disponíveis, os itens e valores apresentados na continuação da lista. Assim, não há base para considerar comprovada a cobertura integral dos 114 municípios, e a equivalência tabular indicada também é falsa.",
+    "review": {
+      "label": "Correct",
+      "complete": true,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": true,
+      "sql_equivalent_representation": true,
+      "cause": "nenhum",
+      "reason": "A resposta apresenta os municípios, as taxas e as contagens de internações com UTI e totais de AIHs, usando como referência a média estadual de 7,82%. Os valores exibidos correspondem à execução, e a lista cobre os 114 resultados informados. A nomenclatura de AIHs é compatível com a unidade de análise indicada."
+    }
+  }
+}

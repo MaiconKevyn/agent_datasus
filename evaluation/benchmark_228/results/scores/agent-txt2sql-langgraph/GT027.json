@@ -1,0 +1,47 @@
+{
+  "id": "GT027",
+  "system": "agent-txt2sql-langgraph",
+  "category": "filtro",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "total_internacoes_obstetricas_com_uti"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        169161
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": {
+    "expected": 168889,
+    "literal_found": false
+  },
+  "label": "Incorrect",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta informa 169.161, valor retornado pela consulta executada, que filtra por VAL_UTI > 0. Porém, a consulta de referência define utilização de UTI por MARCA_UTI > 0 e retorna 168.889. Assim, a resposta cobre a pergunta, mas usa um critério diferente e dá uma contagem incorreta para o critério solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A resposta reproduz exatamente o resultado da consulta (169.161). O filtro ESPEC = 2 corresponde a leitos obstétricos, e VAL_UTI > 0 seleciona internações com valor de UTI faturado; a formulação «utilizaram UTI» é um rótulo potencialmente impreciso para esse filtro, mas não há evidência fornecida de que contradiga o resultado. ∅"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "state": "respondido",
+  "answer": "Método contraceptivo registrado em CONTRACEP1: Billings — Internações (AIHs): 3.256.\nMétodo contraceptivo registrado em CONTRACEP1: Cinto térmico — Internações (AIHs): 1.723.\nMétodo contraceptivo registrado em CONTRACEP1: Coito interrompido — Internações (AIHs): 37.108.\nMétodo contraceptivo registrado em CONTRACEP1: DIU — Internações (AIHs): 24.195.\nMétodo contraceptivo registrado em CONTRACEP1: Diafragma — Internações (AIHs): 6.754.\nMétodo contraceptivo registrado em CONTRACEP1: Espermicida — Internações (AIHs): 2.799.\nMétodo contraceptivo registrado em CONTRACEP1: Hormônio injetável — Internações (AIHs): 22.155.\nMétodo contraceptivo registrado em CONTRACEP1: Hormônio oral — Internações (AIHs): 316.376.\nMétodo contraceptivo registrado em CONTRACEP1: LAM — Internações (AIHs): 29.925.\nMétodo contraceptivo registrado em CONTRACEP1: Ogino Knaus — Internações (AIHs): 5.058.\nMétodo contraceptivo registrado em CONTRACEP1: Preservativo — Internações (AIHs): 351.270.\nMétodo contraceptivo registrado em CONTRACEP1: Temperatura basal — Internações (AIHs): 843.\nMétodo contraceptivo registrado em CONTRACEP1: Sem informação — Internações (AIHs): 37.020.978.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Especialidade do leito da AIH = 2"
+  ],
+  "sql": "SELECT ct.DESCRICAO AS contraceptivo, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN contraceptivos ct ON ct.CONTRACEPTIVO = i.CONTRACEP1\nWHERE i.ESPEC = ?\nGROUP BY 1\nORDER BY contraceptivo ASC NULLS LAST\nLIMIT 30001",
+  "params": [
+    2
+  ],
+  "rows": [
+    [
+      "Billings",
+      3256
+    ],
+    [
+      "Cinto térmico",
+      1723
+    ],
+    [
+      "Coito interrompido",
+      37108
+    ],
+    [
+      "DIU",
+      24195
+    ],
+    [
+      "Diafragma",
+      6754
+    ],
+    [
+      "Espermicida",
+      2799
+    ],
+    [
+      "Hormônio injetável",
+      22155
+    ],
+    [
+      "Hormônio oral",
+      316376
+    ],
+    [
+      "LAM",
+      29925
+    ],
+    [
+      "Ogino Knaus",
+      5058
+    ],
+    [
+      "Preservativo",
+      351270
+    ],
+    [
+      "Temperatura basal",
+      843
+    ],
+    [
+      null,
+      37020978
+    ]
+  ],
+  "columns": [
+    "contraceptivo",
+    "aihs"
+  ],
+  "sql_seconds": 0.33899,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.0209707909962162,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5648,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5645
+        },
+        "output_tokens": 112,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 5760
+      }
+    }
+  ],
+  "wall_seconds": 3.3767983749858104,
+  "system": "agent_datasus",
+  "id": "GT114",
+  "question": "Qual a distribuição dos métodos contraceptivos registrados no campo CONTRACEP1 por internação obstétrica (ESPEC = 2), incluindo os casos sem informação?"
+}

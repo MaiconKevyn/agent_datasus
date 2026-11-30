@@ -1,0 +1,51 @@
+{
+  "id": "GT060",
+  "system": "agent_datasus",
+  "category": "agregacao_simples",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "valor_medio",
+      "_base",
+      "_validos_valor_medio"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1601.577403386293,
+        211824495,
+        211824495
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1601.5774033675011,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa o valor médio nominal por AIH, R$ 1.601,58, que corresponde ao resultado da consulta (R$ 1.601,5774), arredondado a centavos. A consulta calcula a média de VAL_TOT para as internações, conforme solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A média calculada de VAL_TOT é R$ 1.601,58 por AIH, e a consulta confirma 211.824.495 AIHs com valor válido. O catálogo também informa essa média nominal e que a base cobre 2008–2025. A resposta não afirma uma contagem específica do subconjunto nem acrescenta fatos sem suporte."
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "state": "answered",
+  "answer": "O valor total faturado foi de R$ 3.156.243.536,03. Os valores são nominais.",
+  "sql": "SELECT SUM(VAL_TOT) AS valor_faturado_reais\nFROM internacao\nWHERE year(DT_SAIDA) = 2021\n  AND month(DT_SAIDA) = 4",
+  "rows": [
+    {
+      "valor_faturado_reais": 3156243536.030499
+    }
+  ],
+  "columns": [
+    "valor_faturado_reais"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.2185367919737473,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.538174957968295,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12325,
+        "completion_tokens": 184,
+        "total_tokens": 12509,
+        "prompt_tokens_details": {
+          "cached_tokens": 12322,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 36,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 454,
+        "completion_tokens": 29,
+        "total_tokens": 483,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 5.123148249927908,
+  "system": "health-system-chatbot",
+  "id": "NI10",
+  "question": "Somando o valor total de todas as AIHs com alta em abril de 2021, quanto foi faturado em reais?"
+}

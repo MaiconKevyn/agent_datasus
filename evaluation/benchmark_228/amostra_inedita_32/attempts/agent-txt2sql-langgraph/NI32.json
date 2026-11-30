@@ -1,0 +1,63 @@
+{
+  "state": "answerable",
+  "answer": "Em 2021, **2 municípios da Bahia** tinham população positiva e zero leitos SUS registrados, excluindo os registros sem informação de leitos.",
+  "sql": "SELECT COUNT(*) AS quantidade_municipios FROM socioeconomico s JOIN municipios m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D WHERE s.NU_ANO = 2021 AND m.SG_UF = 'BA' AND s.QT_POPULACAO > 0 AND s.QT_LEITOS_SUS IS NOT NULL AND s.QT_LEITOS_SUS = 0;",
+  "rows": [
+    {
+      "quantidade_municipios": 2
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.004901885986328125,
+  "executed": true,
+  "kind": "answered",
+  "latency": 12.903339416952804,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8684,
+        "completion_tokens": 194,
+        "total_tokens": 8878,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 39,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 230,
+        "completion_tokens": 34,
+        "total_tokens": 264,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 13.747434459044598,
+  "system": "agent-txt2sql-langgraph",
+  "id": "NI32",
+  "question": "No indicador municipal de 2021, quantos municípios da Bahia tinham população positiva e zero leitos SUS registrados? Exclua registros sem informação de leitos."
+}

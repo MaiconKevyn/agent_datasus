@@ -1,0 +1,83 @@
+{
+  "id": "GT234",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "capitulo_cid",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "I. Algumas doenças infecciosas e parasitárias",
+        501318,
+        501318
+      ],
+      [
+        "IX. Doenças do aparelho circulatório",
+        443207,
+        443207
+      ],
+      [
+        "XVI. Algumas afecções originadas no período perinatal",
+        280884,
+        280884
+      ],
+      [
+        "X. Doenças do aparelho respiratório",
+        232159,
+        232159
+      ],
+      [
+        "XIX. Lesões, envenenamento e outras consequências de causas externas",
+        120541,
+        120541
+      ],
+      [
+        "XIV. Doenças do aparelho geniturinário",
+        113983,
+        113983
+      ],
+      [
+        "XI. Doenças do aparelho digestivo",
+        89112,
+        89112
+      ],
+      [
+        "II. Neoplasias [tumores]",
+        86820,
+        86820
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 10 capítulos na ordem correta e seus números de internações em AIHs, todos iguais aos resultados obtidos. O SQL calcula a contagem e o ranking solicitados; a coluna auxiliar duplicada não altera os valores apresentados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez capítulos, rótulos e contagens apresentados correspondem às linhas retornadas pela execução. O filtro usa VAL_TOT acima do percentil 99 calculado sobre a base, e a contagem é de AIHs, conforme a unidade de análise indicada."
+  }
+}

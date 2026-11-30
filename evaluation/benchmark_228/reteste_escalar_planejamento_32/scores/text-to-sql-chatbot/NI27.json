@@ -1,0 +1,47 @@
+{
+  "id": "NI27",
+  "system": "text-to-sql-chatbot",
+  "category": "Procedimento",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs_com_multiplas_linhas_procedimento"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        52935
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 52935,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 52.935 AIHs com mais de uma linha de procedimento e delimita corretamente as entradas em 2019. O SQL conta as AIHs após agrupar as linhas de procedimento por AIH e aplicar COUNT(*) > 1; assim, linhas repetidas de um mesmo código também contam, conforme solicitado. O resultado obtido, 52.935, coincide com o esperado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A resposta informa 52.935 AIHs com mais de uma linha de procedimento entre as entradas de 2019. Esse número é sustentado diretamente pela execução, que agrupa as linhas por N_AIH e conta aquelas com COUNT(*) > 1; assim, também inclui repetições do mesmo código."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "GT022",
+  "system": "text-to-sql-chatbot",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "hospitais_com_obito"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        6019
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 6019,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 6.019 hospitais; a consulta retorna 6.019 CNES distintos com MORTE = TRUE. A explicação corresponde ao critério da pergunta.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O número de 6.019 hospitais é sustentado diretamente pela execução SQL, que conta CNES distintos entre internações com MORTE = TRUE. A explicação de que cada hospital teve ao menos uma internação com óbito descreve corretamente o filtro. “No período disponível” é uma referência genérica compatível com o intervalo da base."
+  }
+}

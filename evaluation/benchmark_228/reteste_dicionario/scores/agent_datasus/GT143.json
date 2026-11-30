@@ -1,0 +1,49 @@
+{
+  "id": "GT143",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        2703251,
+        2703251
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 2703251,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta informa 2.703.251 internações, valor confirmado pelo resultado da execução e pelo esperado. Porém, o SQL executado filtra por igualdade exata com I64, enquanto a referência inclui códigos iniciados por I64; a coincidência da contagem não comprova que os filtros selecionaram as mesmas internações.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A resposta informa 2.703.251 AIHs, exatamente o resultado da consulta. O catálogo confirma que cada linha de internacao corresponde a uma AIH, e o filtro usa o diagnóstico principal I64, conforme o contexto fornecido."
+  }
+}

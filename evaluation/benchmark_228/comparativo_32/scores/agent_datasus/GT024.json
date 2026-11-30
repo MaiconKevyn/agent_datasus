@@ -1,0 +1,106 @@
+{
+  "id": "GT024",
+  "system": "agent_datasus",
+  "category": "hospital",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "hospital",
+      "cnes",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 5788,
+    "rows": [
+      [
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        "2078015",
+        871017,
+        871017
+      ],
+      [
+        "IMIP",
+        "0000434",
+        818701,
+        818701
+      ],
+      [
+        "SANTA CASA DE BELO HORIZONTE",
+        "0027014",
+        730711,
+        730711
+      ],
+      [
+        "HOSPITAL DAS CLINICAS FAEPA RIBEIRAO PRETO",
+        "2082187",
+        691857,
+        691857
+      ],
+      [
+        "HOSPITAL DE BASE DE SAO JOSE DO RIO PRETO",
+        "2077396",
+        689236,
+        689236
+      ],
+      [
+        "HOSPITAL NOSSA SENHORA DA CONCEICAO",
+        "2237571",
+        667163,
+        667163
+      ],
+      [
+        "HOSPITAL DO ROCIO",
+        "0013846",
+        665496,
+        665496
+      ],
+      [
+        "HOSPITAL DA RESTAURACAO",
+        "0000655",
+        588204,
+        588204
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os hospitais com CNES e contagens de internações acima de 1.000, em ordem decrescente, e informa 5.788 grupos. Os primeiros resultados exibidos coincidem com os valores esperados; a execução também informa 5.788 linhas. Como a prévia não permite conferir todas as linhas da lista, não há comprovação suficiente para afirmar equivalência integral dos resultados no comparador.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os nomes, CNES e contagens exibidos correspondem às linhas fornecidas como prévia e às últimas linhas; os valores estão em ordem decrescente e todos os mostrados ultrapassam 1.000 AIHs. A execução informa 5.788 grupos no total, quantidade também declarada no texto. Não se pode verificar cada linha intermediária pela prévia, mas, conforme a orientação, a ausência de uma linha na amostra não é evidência de invenção."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta apresenta uma lista extensa de hospitais e os primeiros resultados conferem com a execução: por exemplo, CNES 2078015 tem 871.017 internações e CNES 0000434 tem 818.701. Também informa 5.788 grupos. Porém, a execução disponível está truncada após 65 linhas, então não é possível confirmar a lista completa nem todas as contagens declaradas no texto. O SQL efetivamente executado também não é semanticamente idêntico ao de referência: usa COUNT(*) em vez de COUNT(i.N_AIH) e LEFT JOIN em vez de JOIN, diferenças que podem alterar a contagem e o conjunto de hospitais.",
+    "review": {
+      "label": "Correct",
+      "complete": true,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": true,
+      "sql_equivalent_representation": false,
+      "cause": "nenhum",
+      "reason": "A resposta apresenta os hospitais com CNES e contagens de internações acima de 1.000, em ordem decrescente, e informa 5.788 grupos. Os primeiros resultados exibidos coincidem com os valores esperados; a execução também informa 5.788 linhas. Como a prévia não permite conferir todas as linhas da lista, não há comprovação suficiente para afirmar equivalência integral dos resultados no comparador."
+    }
+  }
+}

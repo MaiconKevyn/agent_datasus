@@ -1,0 +1,59 @@
+{
+  "id": "GT093",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf_res",
+      "ano_entrada",
+      "obitos",
+      "_base",
+      "_validos_obitos"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "MA",
+        2021,
+        17704,
+        456436,
+        456436
+      ],
+      [
+        "RS",
+        2021,
+        56408,
+        719533,
+        719533
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta identifica 2021 para ambas as UFs e informa os totais corretos: 17.704 óbitos no MA e 56.408 no RS. O SQL retorna esses mesmos anos e valores; as colunas auxiliares não alteram os resultados solicitados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os anos e as contagens correspondem às linhas retornadas pela execução: MA, 2021, 17.704 AIHs com óbito; RS, 2021, 56.408. O SQL agrupa pelo ano de entrada (DT_INTER) e pela UF de residência. A resposta explicita esse critério e não afirma informações além do resultado."
+  }
+}

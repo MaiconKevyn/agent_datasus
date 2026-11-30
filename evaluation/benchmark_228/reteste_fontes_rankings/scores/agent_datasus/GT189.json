@@ -1,0 +1,92 @@
+{
+  "id": "GT189",
+  "system": "agent_datasus",
+  "category": "socioeconomico",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf",
+      "media_medicos_por_mil",
+      "_base",
+      "_validos_media_medicos_por_mil"
+    ],
+    "row_count": 27,
+    "rows": [
+      [
+        "AC",
+        0.8197045454545456,
+        22,
+        22
+      ],
+      [
+        "AL",
+        1.5681549019607839,
+        102,
+        102
+      ],
+      [
+        "AM",
+        0.7720532258064516,
+        62,
+        62
+      ],
+      [
+        "AP",
+        0.79815625,
+        16,
+        16
+      ],
+      [
+        "BA",
+        1.3541318944844112,
+        417,
+        417
+      ],
+      [
+        "CE",
+        1.319524456521739,
+        184,
+        184
+      ],
+      [
+        "DF",
+        3.922,
+        1,
+        1
+      ],
+      [
+        "ES",
+        2.5559294871794878,
+        78,
+        78
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta as 27 UFs e suas médias municipais de médicos por mil habitantes em 2021. Os valores, arredondados a duas casas, coincidem com os esperados; por exemplo, DF = 3,92, RJ = 3,54 e AM = 0,77. O SQL efetivamente obtém a média por UF no ano solicitado; valores nulos são ignorados pela função AVG. A ordem alfabética e a ausência de arredondamento na saída SQL não alteram a equivalência dos resultados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores por UF correspondem às médias calculadas pela consulta, arredondadas a duas casas decimais. A consulta agrupa os registros de 2021 por UF e calcula a média de VL_MEDICOS_1000; a ressalva de que a média usa os valores disponíveis também é sustentada pelo contexto. O catálogo confirma que esse indicador representa médicos por mil habitantes e que há dados socioeconômicos para 2021."
+  }
+}

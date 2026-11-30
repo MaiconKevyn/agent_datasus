@@ -1,0 +1,173 @@
+{
+  "state": "answered",
+  "answer": "Em 2021, a média municipal de médicos por mil habitantes variou de **0,77 no Amazonas** a **3,92 no Distrito Federal**. Além do DF, as maiores médias foram no Rio de Janeiro (3,54), em São Paulo (2,96) e em Santa Catarina (2,66); as menores, no Amazonas (0,77), no Amapá e no Pará (0,80 cada).\n\nA média é aritmética simples entre os municípios de cada UF, sem ponderação pela população, e considera apenas municípios com registro correspondente.",
+  "sql": "SELECT m.SG_UF AS uf,\n       ROUND(AVG(s.VL_MEDICOS_1000), 2) AS media_medicos_por_mil_habitantes\nFROM socioeconomico s\nJOIN municipios m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D\nWHERE s.NU_ANO = 2021\nGROUP BY m.SG_UF\nORDER BY m.SG_UF\nLIMIT 10000",
+  "rows": [
+    [
+      "AC",
+      0.82
+    ],
+    [
+      "AL",
+      1.57
+    ],
+    [
+      "AM",
+      0.77
+    ],
+    [
+      "AP",
+      0.8
+    ],
+    [
+      "BA",
+      1.35
+    ],
+    [
+      "CE",
+      1.32
+    ],
+    [
+      "DF",
+      3.92
+    ],
+    [
+      "ES",
+      2.56
+    ],
+    [
+      "GO",
+      1.83
+    ],
+    [
+      "MA",
+      0.85
+    ],
+    [
+      "MG",
+      2.06
+    ],
+    [
+      "MS",
+      1.8
+    ],
+    [
+      "MT",
+      1.38
+    ],
+    [
+      "PA",
+      0.8
+    ],
+    [
+      "PB",
+      1.37
+    ],
+    [
+      "PE",
+      1.37
+    ],
+    [
+      "PI",
+      0.84
+    ],
+    [
+      "PR",
+      2.01
+    ],
+    [
+      "RJ",
+      3.54
+    ],
+    [
+      "RN",
+      1.56
+    ],
+    [
+      "RO",
+      1.39
+    ],
+    [
+      "RR",
+      0.88
+    ],
+    [
+      "RS",
+      2.61
+    ],
+    [
+      "SC",
+      2.66
+    ],
+    [
+      "SE",
+      1.25
+    ],
+    [
+      "SP",
+      2.96
+    ],
+    [
+      "TO",
+      0.99
+    ]
+  ],
+  "columns": [
+    "uf",
+    "media_medicos_por_mil_habitantes"
+  ],
+  "sql_seconds": 0.0026325000217184424,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.725532000011299,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12595,
+        "completion_tokens": 444,
+        "total_tokens": 13039,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 303,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 187,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 746,
+        "completion_tokens": 121,
+        "total_tokens": 867,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 6.367762999958359,
+  "system": "text-to-sql-chatbot",
+  "id": "GT189",
+  "question": "Qual a média municipal de médicos por mil habitantes, por UF, em 2021?"
+}

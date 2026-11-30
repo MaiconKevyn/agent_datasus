@@ -1,0 +1,32 @@
+{
+  "pergunta": "Quantas internações com entrada em março de 2021 começaram num sábado e terminaram no domingo imediatamente seguinte?",
+  "segundos": 2.776085374993272,
+  "estado": "respondido",
+  "resposta": "Internações iniciadas em março de 2021 no sábado e encerradas no domingo seguinte: 12.766.",
+  "turno": "a2ca6df914734c99a80f0da8e532de64",
+  "contexto": [],
+  "consulta": {
+    "linhas": [
+      [
+        12766
+      ]
+    ],
+    "colunas": [
+      "internacoes"
+    ],
+    "rotulos": [
+      "internacoes"
+    ],
+    "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao\nWHERE DT_INTER >= DATE '2021-03-01'\n  AND DT_INTER < DATE '2021-04-01'\n  AND dayofweek(DT_INTER) = 6\n  AND DT_SAIDA = DT_INTER + INTERVAL 1 DAY;",
+    "parametros": [],
+    "truncado": false
+  },
+  "opcoes": [],
+  "metricas": {
+    "modelo_ms": 2673.91,
+    "chamadas": 1,
+    "sql_ms": 100.67,
+    "total_ms": 2774.76,
+    "app_ms": 0.18
+  }
+}

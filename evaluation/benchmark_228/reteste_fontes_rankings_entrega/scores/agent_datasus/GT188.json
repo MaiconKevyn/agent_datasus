@@ -1,0 +1,83 @@
+{
+  "id": "GT188",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "regiao_saude_res",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "Região 10 - Capital e Vale do Gravataí",
+        2718214,
+        2718214
+      ],
+      [
+        "Região 08 - Vale do Caí e Metropolitana",
+        971380,
+        971380
+      ],
+      [
+        "Região 21 - Sul",
+        938095,
+        938095
+      ],
+      [
+        "Região 07 - Vale dos Sinos",
+        866291,
+        866291
+      ],
+      [
+        "Região 17 - Planalto",
+        577772,
+        577772
+      ],
+      [
+        "Região 03 - Fronteira Oeste",
+        556795,
+        556795
+      ],
+      [
+        "Região 23 - Caxias e Hortênsias",
+        509976,
+        509976
+      ],
+      [
+        "Região 01 - Verdes Campos",
+        463791,
+        463791
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta as 10 regiões e seus totais de internações, todos correspondentes aos resultados esperados. O SQL retorna os mesmos grupos e valores; a coluna auxiliar _base não altera o resultado solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os nomes das regiões e as dez contagens correspondem às linhas retornadas pela execução. O filtro usa UF de residência = RS, e contar linhas de internacao corresponde a contar AIHs, pois há uma linha por AIH."
+  }
+}

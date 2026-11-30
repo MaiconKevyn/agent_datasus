@@ -1,0 +1,47 @@
+{
+  "id": "NI10",
+  "system": "text-to-sql-chatbot",
+  "category": "Financeiro",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "valor_faturado_reais"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        3156243536.030505
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 3156243536.03,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "agregacao",
+  "reason": "A resposta informa R$ 3.156.243.536,03, que corresponde ao resultado esperado ao arredondar para centavos. A execução do SQL soma os valores sem arredondar cada AIH primeiro e retorna R$ 3.156.243.536,030505; portanto, a agregação não é numericamente idêntica à referência, embora a diferença seja inferior a um centavo.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta soma VAL_TOT para as AIHs com alta em abril de 2021 e retorna R$ 3.156.243.536,0304976; arredondado para centavos, corresponde a R$ 3.156.243.536,03. O catálogo confirma que VAL_TOT é expresso em reais e que DT_SAIDA é o critério temporal apropriado."
+  }
+}

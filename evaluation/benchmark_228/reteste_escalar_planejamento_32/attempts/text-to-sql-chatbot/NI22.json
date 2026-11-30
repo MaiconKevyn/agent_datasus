@@ -1,0 +1,46 @@
+{
+  "state": "answered",
+  "answer": "Estabelecimentos em Santa Catarina com código de gestão 2 no cadastro hospitalar: 175.",
+  "sql": "SELECT COUNT(DISTINCT h.CNES) AS estabelecimentos\nFROM hospital h\nJOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nWHERE m.SG_UF = 'SC'\n  AND h.GESTAO = '2'",
+  "rows": [
+    [
+      175
+    ]
+  ],
+  "columns": [
+    "estabelecimentos"
+  ],
+  "sql_seconds": 0.001069915946573019,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.762124583008699,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12997,
+        "completion_tokens": 308,
+        "total_tokens": 13305,
+        "prompt_tokens_details": {
+          "cached_tokens": 12508,
+          "cache_write_tokens": 486,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 63,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 4.373198417015374,
+  "system": "text-to-sql-chatbot",
+  "id": "NI22",
+  "question": "No cadastro hospitalar, quantos estabelecimentos de Santa Catarina possuem código de gestão 2? Conte CNES distintos, mesmo que não tenham internações no período."
+}

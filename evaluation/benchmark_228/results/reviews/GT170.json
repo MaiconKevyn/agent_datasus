@@ -1,0 +1,67 @@
+{
+  "id": "GT170",
+  "original": {
+    "id": "GT170",
+    "difficulty": "medium",
+    "question": "Qual a quantidade de internacoes por complexidade assistencial?",
+    "query": "SELECT c.\"DESCRICAO\" AS complexidade, COUNT(*) AS total_internacoes FROM internacoes i JOIN complexidade c ON i.\"COMPLEX\" = c.\"COMPLEX\" GROUP BY c.\"DESCRICAO\" ORDER BY total_internacoes DESC;",
+    "tables": [
+      "internacoes",
+      "complexidade"
+    ],
+    "notes": "Tema: carga assistencial. Metrica: distribution. Denominador/escopo: internacoes por complexidade. Agrupa internacoes pela dimensao complexidade.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...RICAO\" AS complexidade, COUNT(*) AS total_internacoes FROM internacoes i JOIN complexidade c ON i.\"COMPLEX\" = c.\"COMPLEX...\n                                                                      ^",
+    "seconds": 0.0006663749809376895,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual a quantidade de internacoes por complexidade assistencial?",
+    "sql": "SELECT c.\"DESCRICAO\" AS complexidade, COUNT(*) AS total_internacoes FROM internacao i JOIN complexidade c ON i.\"COMPLEX\" = c.\"COMPLEX\" GROUP BY c.\"DESCRICAO\" ORDER BY total_internacoes DESC",
+    "category": "join_dimensao",
+    "prior_reason": "INNER JOIN com complexidade perde 12 linhas com COMPLEX = 0; aceita incluí-las. Rótulo do bucket varia."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual a quantidade de internações do SUS por complexidade assistencial registrada, incluindo os registros sem classificação?",
+    "sql": "SELECT COALESCE(c.\"DESCRICAO\", 'Sem classificação') AS complexidade, COUNT(*) AS total_internacoes FROM internacao i LEFT JOIN complexidade c ON i.\"COMPLEX\" = c.\"COMPLEX\" GROUP BY 1 ORDER BY total_internacoes DESC;",
+    "reason": "A tabela fato é `internacao`, e cada linha representa uma AIH. O INNER JOIN candidato exclui 12 internações com COMPLEX = 0, código sem rótulo na dimensão. O LEFT JOIN mantém esses registros e os identifica como “Sem classificação”, sem alterar a contagem das demais complexidades.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Qual a quantidade de internações do SUS por complexidade assistencial registrada, incluindo os registros sem classificação?",
+      "reason": "A consulta conta as internações no grão de AIH e agrupa pela classificação de complexidade. O LEFT JOIN preserva os 12 registros com COMPLEX = 0, ausentes da dimensão, e os identifica como “Sem classificação”; os demais códigos correspondem às categorias documentadas."
+    }
+  },
+  "status": "Corrected",
+  "question": "Qual a quantidade de internações do SUS por complexidade assistencial registrada, incluindo os registros sem classificação?",
+  "sql": "SELECT COALESCE(c.\"DESCRICAO\", 'Sem classificação') AS complexidade, COUNT(*) AS total_internacoes FROM internacao i LEFT JOIN complexidade c ON i.\"COMPLEX\" = c.\"COMPLEX\" GROUP BY 1 ORDER BY total_internacoes DESC;",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "complexidade",
+      "total_internacoes"
+    ],
+    "rows": [
+      [
+        "Média complexidade",
+        197160052
+      ],
+      [
+        "Alta complexidade",
+        14664431
+      ],
+      [
+        "Sem classificação",
+        12
+      ]
+    ],
+    "truncated": false,
+    "seconds": 10.46698391600512
+  },
+  "difficulty": "medium",
+  "category": "join_dimensao"
+}

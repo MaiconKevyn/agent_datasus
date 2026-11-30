@@ -1,0 +1,51 @@
+{
+  "id": "GT101",
+  "system": "agent_datasus",
+  "category": "agregacao_simples",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "max_dias",
+      "_base",
+      "_validos_max_dias"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        364,
+        211824495,
+        211824495
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 364,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 364 dias, igual ao máximo esperado e ao valor calculado na execução. As colunas adicionais do SQL são auxiliares e não alteram o resultado solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A execução retorna max(DIAS_PERM) = 364. A unidade de análise AIHs é compatível com o catálogo, que define uma linha por AIH; o intervalo de anos também é respaldado pelos metadados da base."
+  }
+}

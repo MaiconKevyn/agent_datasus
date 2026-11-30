@@ -1,0 +1,53 @@
+{
+  "id": "GT168",
+  "system": "health-system-chatbot",
+  "category": "armadilha",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "internacoes",
+      "percentual_do_total"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "Feminino",
+        123759548,
+        58.43
+      ],
+      [
+        "Masculino",
+        88064947,
+        41.57
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente os dois sexos, as contagens e os percentuais: Feminino, 123.759.548 (58,43%); Masculino, 88.064.947 (41,57%). Porém, a afirmação de que os percentuais consideram a base no período de 2008 a 2025 não é sustentada pela consulta nem pelos resultados fornecidos, que não especificam esse período.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os números, rótulos e percentuais correspondem ao resultado da execução. A afirmação de que os percentuais consideram todas as internações também é sustentada pela consulta, que divide cada contagem pela soma de todas as categorias retornadas. O intervalo de 2008 a 2025 é compatível com o catálogo da base."
+  }
+}

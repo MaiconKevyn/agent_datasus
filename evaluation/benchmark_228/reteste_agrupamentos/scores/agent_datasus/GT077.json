@@ -1,0 +1,92 @@
+{
+  "id": "GT077",
+  "system": "agent_datasus",
+  "category": "outros",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_res",
+      "media_dias",
+      "_base",
+      "_validos_media_dias"
+    ],
+    "row_count": 51,
+    "rows": [
+      [
+        110001,
+        3.2503684858763906,
+        49527,
+        49527
+      ],
+      [
+        110002,
+        4.174912647238933,
+        111044,
+        111044
+      ],
+      [
+        110003,
+        3.7644927536231885,
+        8832,
+        8832
+      ],
+      [
+        110004,
+        4.50836191728722,
+        112534,
+        112534
+      ],
+      [
+        110005,
+        3.8320669158649427,
+        32638,
+        32638
+      ],
+      [
+        110006,
+        4.097063711911358,
+        27075,
+        27075
+      ],
+      [
+        110007,
+        4.157022390229718,
+        6878,
+        6878
+      ],
+      [
+        110008,
+        3.8256284798380293,
+        11854,
+        11854
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "truncamento",
+  "reason": "A resposta apresenta médias compatíveis com a execução para os códigos 110001 (3,25), 110002 (4,17), 110003 (3,76), 110004 (4,51) e 110005 (3,83). Porém, não identifica os municípios por nome e não fornece a relação completa solicitada. O SQL agrupa apenas por código e limita o resultado a 51 linhas, enquanto a referência contempla 5.588 grupos; portanto, não calcula nem apresenta o escopo integral pedido.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As cinco médias informadas correspondem aos resultados da consulta, arredondadas a duas casas decimais. Os códigos são valores de MUNIC_RES, identificador municipal de residência; apresentá-los separadamente atende ao pedido sem fundir municípios de mesmo nome. A referência aos demais grupos é compatível com as linhas adicionais retornadas pela consulta."
+  }
+}

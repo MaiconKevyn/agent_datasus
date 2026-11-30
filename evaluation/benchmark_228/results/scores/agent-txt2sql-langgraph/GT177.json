@@ -1,0 +1,50 @@
+{
+  "id": "GT177",
+  "system": "agent-txt2sql-langgraph",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "custo_medio_internacao"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "Feminino",
+        1336.0413861586349
+      ],
+      [
+        "Masculino",
+        1974.7408307169944
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa os custos médios para ambos os sexos: R$ 1.336,04 para mulheres e R$ 1.974,74 para homens, em concordância com os resultados. O SQL calcula a média por sexo; AVG desconsidera valores nulos, portanto a ausência do filtro explícito de VAL_TOT não altera o cálculo.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores informados correspondem às médias de VAL_TOT retornadas pela execução para Feminino e Masculino, arredondadas para centavos. O catálogo identifica VAL_TOT como o valor total da AIH em reais."
+  }
+}

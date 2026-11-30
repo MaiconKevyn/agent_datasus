@@ -1,0 +1,74 @@
+{
+  "id": "GT129",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid_principal",
+      "_base"
+    ],
+    "row_count": 8571,
+    "rows": [
+      [
+        "A00",
+        13
+      ],
+      [
+        "A000",
+        312
+      ],
+      [
+        "A001",
+        14
+      ],
+      [
+        "A009",
+        189
+      ],
+      [
+        "A01",
+        1
+      ],
+      [
+        "A010",
+        46
+      ],
+      [
+        "A011",
+        12
+      ],
+      [
+        "A012",
+        5
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta lista os 8.571 códigos distintos de diagnóstico principal em internações com óbito, conforme o total esperado. O SQL agrupa pelo código após excluir nulos, vazios, '0' e '0000', e limita os resultados; neste caso, o resultado executado tem 8.571 linhas, portanto não há truncamento efetivo. A coluna auxiliar de contagem não altera a lista solicitada.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta retorna 8.571 códigos distintos de DIAG_PRINC entre AIHs com MORTE = true, e a resposta lista esses códigos em ordem, indicando também o total. A amostra e as últimas linhas apresentadas são compatíveis com a execução; a prévia truncada não permite verificar cada item individualmente, mas a lista foi devolvida como resultado da consulta."
+  }
+}

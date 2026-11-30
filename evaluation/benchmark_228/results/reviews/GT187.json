@@ -1,0 +1,57 @@
+{
+  "id": "GT187",
+  "original": {
+    "id": "GT187",
+    "difficulty": "medium",
+    "question": "Qual o valor total de internacoes por estado de residencia MA e RS?",
+    "query": "SELECT m.\"SG_UF\" AS uf_residencia, ROUND(SUM(i.\"VAL_TOT\"), 2) AS valor_total FROM internacoes i LEFT JOIN municipios m ON i.\"MUNIC_RES\" = m.\"CO_MUNICIPIO_6D\" WHERE m.\"SG_UF\" IN ('MA', 'RS') GROUP BY m.\"SG_UF\" ORDER BY m.\"SG_UF\";",
+    "tables": [
+      "internacoes",
+      "municipios"
+    ],
+    "notes": "Tema: custos. Metrica: sum_cost. Denominador/escopo: internacoes de residentes MA/RS. Soma VAL_TOT por UF de residencia usando LEFT JOIN por cobertura likely.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... uf_residencia, ROUND(SUM(i.\"VAL_TOT\"), 2) AS valor_total FROM internacoes i LEFT JOIN municipios m ON i.\"MUNIC_RES\" =...\n                                                                          ^",
+    "seconds": 0.0006222090451046824,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual o valor total de internacoes por estado de residencia MA e RS?",
+    "sql": "SELECT m.\"SG_UF\" AS uf_residencia, ROUND(SUM(i.\"VAL_TOT\"), 2) AS valor_total FROM internacao i LEFT JOIN municipios m ON i.\"MUNIC_RES\" = m.\"CO_MUNICIPIO_6D\" WHERE m.\"SG_UF\" IN ('MA', 'RS') GROUP BY m.\"SG_UF\" ORDER BY m.\"SG_UF\"",
+    "category": "join_dimensao",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Qual o valor total de internações por estado de residência, MA e RS?",
+    "reason": "A consulta soma VAL_TOT por UF de residência, relacionando MUNIC_RES ao código municipal correto e filtrando Maranhão e Rio Grande do Sul. A junção não multiplica as internações; o filtro pela UF também restringe o resultado às residências identificadas nesses estados."
+  },
+  "status": "Corrected",
+  "question": "Qual o valor total de internações por estado de residência, MA e RS?",
+  "sql": "SELECT m.\"SG_UF\" AS uf_residencia, ROUND(SUM(i.\"VAL_TOT\"), 2) AS valor_total FROM internacao i LEFT JOIN municipios m ON i.\"MUNIC_RES\" = m.\"CO_MUNICIPIO_6D\" WHERE m.\"SG_UF\" IN ('MA', 'RS') GROUP BY m.\"SG_UF\" ORDER BY m.\"SG_UF\"",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "uf_residencia",
+      "valor_total"
+    ],
+    "rows": [
+      [
+        "MA",
+        7780473718.59
+      ],
+      [
+        "RS",
+        23982815639.1
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.6339920000173151
+  },
+  "difficulty": "medium",
+  "category": "join_dimensao"
+}

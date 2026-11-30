@@ -1,0 +1,92 @@
+{
+  "id": "GT024",
+  "system": "agent_datasus",
+  "category": "hospital",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "hospital",
+      "cnes",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 5788,
+    "rows": [
+      [
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        "2078015",
+        871017,
+        871017
+      ],
+      [
+        "IMIP",
+        "0000434",
+        818701,
+        818701
+      ],
+      [
+        "SANTA CASA DE BELO HORIZONTE",
+        "0027014",
+        730711,
+        730711
+      ],
+      [
+        "HOSPITAL DAS CLINICAS FAEPA RIBEIRAO PRETO",
+        "2082187",
+        691857,
+        691857
+      ],
+      [
+        "HOSPITAL DE BASE DE SAO JOSE DO RIO PRETO",
+        "2077396",
+        689236,
+        689236
+      ],
+      [
+        "HOSPITAL NOSSA SENHORA DA CONCEICAO",
+        "2237571",
+        667163,
+        667163
+      ],
+      [
+        "HOSPITAL DO ROCIO",
+        "0013846",
+        665496,
+        665496
+      ],
+      [
+        "HOSPITAL DA RESTAURACAO",
+        "0000655",
+        588204,
+        588204
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "truncamento",
+  "reason": "A resposta informa 5.788 grupos e apresenta a lista com nomes, CNES e contagens. Os itens visíveis na execução conferem com os primeiros itens da resposta; por exemplo, o CNES 2078015 tem 871.017 internações. Porém, a execução disponível está truncada após 64 linhas, então não é possível verificar todas as demais entradas da lista. Isso impede afirmar fidelidade integral, mas não demonstra que elas sejam inventadas ou contraditas. O SQL agrupa por hospital/CNES e conta registros de internação, atendendo semanticamente ao pedido; a equivalência integral com a consulta de referência não está comprovada.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os nomes, CNES e contagens apresentados correspondem às linhas fornecidas na execução SQL. A consulta agrupou por hospital e CNES e aplicou HAVING count(*) >= 1001; todas as linhas mostradas satisfazem o limiar. O total declarado de 5.788 grupos também coincide com a contagem de linhas da execução."
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "GT187",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf_res",
+      "valor_total",
+      "_base",
+      "_validos_valor_total"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "MA",
+        7780473718.55,
+        7794187,
+        7794187
+      ],
+      [
+        "RS",
+        23982815639.2,
+        13478037,
+        13478037
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta informa os totais solicitados por UF: MA — R$ 7.780.473.718,55 e RS — R$ 23.982.815.639,20, que correspondem aos resultados da execução e aos valores esperados. O SQL calcula a soma de VAL_TOT por estado para MA e RS. A consulta inclui colunas auxiliares de contagem, mas isso não altera os valores pedidos; não há evidência para considerar equivalentes eventuais diferenças de representação tabular.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores apresentados correspondem aos resultados da consulta para MA e RS, e os rótulos identificam corretamente as UFs de residência filtradas por MUNIC_RES. A unidade monetária em reais é respaldada pelo catálogo para VAL_TOT."
+  }
+}

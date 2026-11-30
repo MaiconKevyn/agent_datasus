@@ -1,0 +1,46 @@
+{
+  "state": "answered",
+  "answer": "AIHs com mais de uma linha de procedimento — entrada em 2019: 52.935.",
+  "sql": "SELECT COUNT(*) AS aihs_com_multiplas_linhas_procedimento\nFROM (\n    SELECT i.N_AIH\n    FROM internacao i\n    JOIN internacao_procedimento ip ON ip.N_AIH = i.N_AIH\n    WHERE year(i.DT_INTER) = 2019\n    GROUP BY i.N_AIH\n    HAVING COUNT(*) > 1\n) AS aihs_multiplas_linhas\nLIMIT 10000",
+  "rows": [
+    [
+      52935
+    ]
+  ],
+  "columns": [
+    "aihs_com_multiplas_linhas_procedimento"
+  ],
+  "sql_seconds": 1.0624043339630589,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.171566208009608,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 13003,
+        "completion_tokens": 397,
+        "total_tokens": 13400,
+        "prompt_tokens_details": {
+          "cached_tokens": 12508,
+          "cache_write_tokens": 492,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 150,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 5.864078165963292,
+  "system": "text-to-sql-chatbot",
+  "id": "NI27",
+  "question": "Entre as AIHs com entrada em 2019, quantas tiveram mais de uma linha de procedimento realizado, mesmo quando o código se repetiu?"
+}

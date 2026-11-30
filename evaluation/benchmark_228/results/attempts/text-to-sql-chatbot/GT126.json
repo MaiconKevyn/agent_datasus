@@ -1,0 +1,91 @@
+{
+  "state": "answered",
+  "answer": "Os hospitais estão distribuídos em quatro grupos de tamanho semelhante:\n\n| Quartil | Hospitais | Intervalo de internações |\n|---|---:|---:|\n| 1º | 1.768 | 1 a 1.905 |\n| 2º | 1.768 | 1.905 a 9.091 |\n| 3º | 1.768 | 9.092 a 30.096 |\n| 4º | 1.767 | 30.116 a 871.017 |\n\nO intervalo do 4º quartil é bem mais amplo, indicando maior dispersão entre os hospitais de maior volume. Consideram-se hospitais os estabelecimentos identificados por CNES, e o volume abrange internações registradas de 2008 a 2025; empates foram desempatados pelo CNES.",
+  "sql": "WITH volume_hospital AS (\n    SELECT i.CNES,\n           COUNT(*) AS internacoes\n    FROM internacao i\n    GROUP BY i.CNES\n), quartis AS (\n    SELECT CNES,\n           internacoes,\n           NTILE(4) OVER (ORDER BY internacoes, CNES) AS quartil\n    FROM volume_hospital\n)\nSELECT quartil,\n       COUNT(*) AS hospitais,\n       MIN(internacoes) AS internacoes_minimas,\n       MAX(internacoes) AS internacoes_maximas\nFROM quartis\nGROUP BY quartil\nORDER BY quartil\nLIMIT 10000",
+  "rows": [
+    [
+      1,
+      1768,
+      1,
+      1905
+    ],
+    [
+      2,
+      1768,
+      1905,
+      9091
+    ],
+    [
+      3,
+      1768,
+      9092,
+      30096
+    ],
+    [
+      4,
+      1767,
+      30116,
+      871017
+    ]
+  ],
+  "columns": [
+    "quartil",
+    "hospitais",
+    "internacoes_minimas",
+    "internacoes_maximas"
+  ],
+  "sql_seconds": 0.17263245902722701,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.829273125040345,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12476,
+        "completion_tokens": 334,
+        "total_tokens": 12810,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 184,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 686,
+        "completion_tokens": 180,
+        "total_tokens": 866,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 6.409748792008031,
+  "system": "text-to-sql-chatbot",
+  "id": "GT126",
+  "question": "Como se distribuem os hospitais em quartis de volume de internações? Mostre o número de hospitais e o intervalo de internações por quartil."
+}

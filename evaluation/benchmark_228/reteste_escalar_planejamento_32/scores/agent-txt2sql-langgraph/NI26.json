@@ -1,0 +1,61 @@
+{
+  "id": "NI26",
+  "system": "agent-txt2sql-langgraph",
+  "category": "Procedimento",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "total_aihs"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        0
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": {
+    "expected": 4134900,
+    "literal_found": false
+  },
+  "label": "Incorrect",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta fornece uma contagem, mas afirma que não houve nenhuma AIH. O resultado esperado é 4.134.900 AIHs distintas. O SQL filtrou códigos iniciados por '4' (`LIKE '4%'`), em vez de códigos iniciados por '04'; portanto, a consulta não calcula o que foi pedido.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A execução retornou total_aihs = 0 para a consulta, e a resposta afirma que nenhuma AIH distinta atende ao filtro aplicado: alta em 2011 e código de procedimento iniciado por '4'."
+  },
+  "answer_reconciliation": {
+    "first_label": "Incorrect",
+    "first_reason": "A resposta afirma que nenhuma AIH atende ao critério, mas o resultado esperado é 4.134.900 AIHs distintas. O SQL filtrou códigos iniciados por '4', em vez de códigos iniciados por '04', portanto não calcula o que foi pedido; o resultado 0 desse filtro não sustenta a conclusão.",
+    "review": {
+      "label": "Incorrect",
+      "complete": true,
+      "faithful": false,
+      "hallucination": true,
+      "sql_semantic": false,
+      "sql_equivalent_representation": false,
+      "cause": "filtro",
+      "reason": "A resposta fornece uma contagem, mas afirma que não houve nenhuma AIH. O resultado esperado é 4.134.900 AIHs distintas. O SQL filtrou códigos iniciados por '4' (`LIKE '4%'`), em vez de códigos iniciados por '04'; portanto, a consulta não calcula o que foi pedido."
+    }
+  }
+}

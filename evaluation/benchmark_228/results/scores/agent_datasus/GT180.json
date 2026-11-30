@@ -1,0 +1,83 @@
+{
+  "id": "GT180",
+  "system": "agent_datasus",
+  "category": "temporal",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "mes_entrada",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 12,
+    "rows": [
+      [
+        "2023-01",
+        1059726,
+        1059726
+      ],
+      [
+        "2023-02",
+        978941,
+        978941
+      ],
+      [
+        "2023-03",
+        1172498,
+        1172498
+      ],
+      [
+        "2023-04",
+        1082939,
+        1082939
+      ],
+      [
+        "2023-05",
+        1185252,
+        1185252
+      ],
+      [
+        "2023-06",
+        1117054,
+        1117054
+      ],
+      [
+        "2023-07",
+        1120308,
+        1120308
+      ],
+      [
+        "2023-08",
+        1167290,
+        1167290
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "truncamento",
+  "reason": "A resposta informa corretamente os totais de janeiro a maio, mas não apresenta os valores de junho a dezembro; dizer que estão nos detalhes da consulta não substitui os itens solicitados. O SQL calcula as internações por mês de entrada em 2023, e o resultado contém os 12 meses com os mesmos totais esperados; usar rótulos AAAA-MM em vez do número do mês é apenas uma diferença de representação.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores apresentados para janeiro a maio de 2023 correspondem aos resultados da consulta, que agrupa por mês da data de entrada e conta AIHs. A afirmação de que os demais meses estão nos detalhes também é compatível com os resultados. A resposta não apresenta todos os meses solicitados, mas a falta de cobertura não é alucinação."
+  }
+}

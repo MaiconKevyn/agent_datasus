@@ -1,0 +1,56 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 106.205.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Município de residência = Manaus",
+    "UF de residência = AM",
+    "Ano de entrada = 2011"
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nWHERE lower(strip_accents(mr.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(mr.SG_UF)) = lower(strip_accents(?)) AND year(i.DT_INTER) = ?\nLIMIT 30001",
+  "params": [
+    "Manaus",
+    "AM",
+    2011
+  ],
+  "rows": [
+    [
+      106205
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.13016,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.914727207971737,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8220,
+        "input_tokens_details": {
+          "cache_write_tokens": 8217,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 8217
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 219,
+        "output_tokens_details": {
+          "reasoning_tokens": 71
+        },
+        "total_tokens": 8439
+      }
+    }
+  ],
+  "wall_seconds": 5.340543958940543,
+  "system": "agent_datasus",
+  "id": "NI13",
+  "question": "Quantas internações de residentes de Manaus (AM) começaram em 2011, independentemente do local de atendimento?"
+}

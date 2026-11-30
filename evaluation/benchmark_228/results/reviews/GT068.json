@@ -1,0 +1,65 @@
+{
+  "id": "GT068",
+  "original": {
+    "id": "GT068",
+    "difficulty": "medium",
+    "question": "Quais são os 10 procedimentos mais comuns?",
+    "query": "SELECT p.\"NOME_PROC\", COUNT(a.\"id_atendimento\") AS total_procedimentos FROM internacao_procedimento a JOIN procedimentos p ON a.\"PROC_REA\" = p.\"PROC_REA\" GROUP BY p.\"NOME_PROC\" ORDER BY total_procedimentos DESC LIMIT 10;",
+    "tables": [
+      "internacao_procedimento",
+      "procedimentos"
+    ],
+    "notes": "CRITICAL: PROC_REA removed from internacoes — must use internacao_procedimento junction table. Top: PARTO NORMAL ~3.2M. See also GT021 (LIMIT 5).",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": true,
+    "columns": [
+      "NOME_PROC",
+      "total_procedimentos"
+    ],
+    "rows": [
+      [
+        "PARTO NORMAL",
+        17714531
+      ],
+      [
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        11962505
+      ],
+      [
+        "PARTO CESARIANO",
+        11426854
+      ],
+      [
+        "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+        4765150
+      ]
+    ],
+    "truncated": false,
+    "seconds": 2.160154458018951
+  },
+  "candidate": {
+    "question": "Quais são os 10 procedimentos mais comuns?",
+    "sql": "SELECT p.NOME_PROC AS procedimento, COUNT(DISTINCT ip.N_AIH) AS total\nFROM internacao_procedimento ip JOIN procedimentos p ON ip.PROC_REA = p.PROC_REA\nGROUP BY 1 ORDER BY total DESC LIMIT 10",
+    "category": "join_dimensao",
+    "prior_reason": "PROC_REA migrado para internacao_procedimento."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais são os 10 procedimentos mais comuns entre as internações, contando cada internação uma única vez por procedimento?",
+    "sql": "SELECT COALESCE(p.NOME_PROC, pm.NOME_PROC, ip.PROC_REA) AS procedimento, COUNT(DISTINCT ip.N_AIH) AS total_internacoes FROM internacao_procedimento ip LEFT JOIN procedimentos p ON ip.PROC_REA = p.PROC_REA LEFT JOIN procedimentos_manuais pm ON ip.PROC_REA = pm.PROC_REA GROUP BY ip.PROC_REA, COALESCE(p.NOME_PROC, pm.NOME_PROC, ip.PROC_REA) ORDER BY total_internacoes DESC LIMIT 10;",
+    "reason": "A tabela de procedimentos pode ter várias linhas para a mesma AIH repetindo o mesmo procedimento; contar linhas pode supercontar internações longas. A redação esclarece que o ranking conta internações distintas por procedimento. O JOIN interno da candidata também excluía códigos presentes apenas em procedimentos_manuais; os JOINs à esquerda preservam esses registros e usam o código como rótulo caso não haja descrição."
+  },
+  "status": "Unverifiable",
+  "question": "Quais são os 10 procedimentos mais comuns entre as internações, contando cada internação uma única vez por procedimento?",
+  "sql": "SELECT COALESCE(p.NOME_PROC, pm.NOME_PROC, ip.PROC_REA) AS procedimento, COUNT(DISTINCT ip.N_AIH) AS total_internacoes FROM internacao_procedimento ip LEFT JOIN procedimentos p ON ip.PROC_REA = p.PROC_REA LEFT JOIN procedimentos_manuais pm ON ip.PROC_REA = pm.PROC_REA GROUP BY ip.PROC_REA, COALESCE(p.NOME_PROC, pm.NOME_PROC, ip.PROC_REA) ORDER BY total_internacoes DESC LIMIT 10;",
+  "expected": {
+    "ok": false,
+    "error": "Out of Memory Error: failed to pin block of size 256.0 KiB (2.7 GiB/2.7 GiB used)\n\nPossible solutions:\n* Reducing the number of threads (SET threads=X)\n* Disabling insertion-order preservation (SET preserve_insertion_order=false)\n* Increasing the memory limit (SET memory_limit='...GB')\n\nSee also https://duckdb.org/docs/stable/guides/performance/how_to_tune_workloads",
+    "seconds": 65.29427175002638
+  },
+  "difficulty": "medium",
+  "category": "join_dimensao"
+}

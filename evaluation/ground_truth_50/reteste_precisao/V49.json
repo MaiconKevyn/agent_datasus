@@ -1,0 +1,32 @@
+{
+  "pergunta": "Qual era a mediana do número absoluto de leitos SUS dos municípios de Rondônia com pelo menos um leito SUS registrado em 2016? Use o indicador municipal.",
+  "segundos": 4.764507167041302,
+  "estado": "respondido",
+  "resposta": "A mediana era de **16,5 leitos SUS** por município em Rondônia, em 2016.",
+  "turno": "23693964e07b497081983b3d2273c749",
+  "contexto": [],
+  "consulta": {
+    "linhas": [
+      [
+        16.5
+      ]
+    ],
+    "colunas": [
+      "mediana_leitos_sus"
+    ],
+    "rotulos": [
+      "mediana_leitos_sus"
+    ],
+    "sql": "SELECT quantile_cont(s.QT_LEITOS_SUS, 0.5) AS mediana_leitos_sus\nFROM socioeconomico s\nJOIN municipios m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D\nWHERE s.NU_ANO = 2016\n  AND m.SG_UF = 'RO'\n  AND s.QT_LEITOS_SUS >= 1;",
+    "parametros": [],
+    "truncado": false
+  },
+  "opcoes": [],
+  "metricas": {
+    "modelo_ms": 4755.72,
+    "chamadas": 2,
+    "sql_ms": 6.39,
+    "total_ms": 4762.3,
+    "app_ms": 0.2
+  }
+}

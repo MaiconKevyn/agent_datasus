@@ -1,0 +1,116 @@
+{
+  "state": "answered",
+  "answer": "O Hospital da Restauração lidera, com 59.978 internações encerradas em óbito. Confira os 10 hospitais com maior número absoluto:\n\n| Hospital | Mortes |\n|---|---:|\n| Hospital da Restauração | 59.978 |\n| Hospital de Base de São José do Rio Preto | 42.062 |\n| Instituto do Câncer do Estado de São Paulo | 39.888 |\n| HGNI Hospital Geral de Nova Iguaçu | 38.185 |\n| Hospital Nossa Senhora da Conceição | 38.183 |\n| HC da FMUSP Hospital das Clínicas São Paulo | 37.063 |\n| Santa Casa de Belo Horizonte | 36.918 |\n| Hosp. Sta. Marcelina São Paulo | 36.647 |\n| HGF Hospital Geral de Fortaleza | 36.544 |\n| Hospital Geral do Estado Dr. Osvaldo Brandão Vilela | 34.095 |\n\nOs registros correspondem ao local do atendimento; representam internações encerradas em óbito, não necessariamente pessoas únicas.",
+  "sql": "SELECT i.CNES AS cnes,\n       h.NO_HOSPITAL AS hospital,\n       COUNT(*) AS mortes\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nWHERE i.MORTE = TRUE\nGROUP BY i.CNES, h.NO_HOSPITAL\nORDER BY mortes DESC\nLIMIT 10",
+  "rows": [
+    [
+      "0000655",
+      "HOSPITAL DA RESTAURACAO",
+      59978
+    ],
+    [
+      "2077396",
+      "HOSPITAL DE BASE DE SAO JOSE DO RIO PRETO",
+      42062
+    ],
+    [
+      "6123740",
+      "INSTITUTO DO CANCER DO ESTADO DE SAO PAULO",
+      39888
+    ],
+    [
+      "2798662",
+      "HGNI HOSPITAL GERAL DE NOVA IGUACU",
+      38185
+    ],
+    [
+      "2237571",
+      "HOSPITAL NOSSA SENHORA DA CONCEICAO",
+      38183
+    ],
+    [
+      "2078015",
+      "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+      37063
+    ],
+    [
+      "0027014",
+      "SANTA CASA DE BELO HORIZONTE",
+      36918
+    ],
+    [
+      "2077477",
+      "HOSP STA MARCELINA SAO PAULO",
+      36647
+    ],
+    [
+      "2497654",
+      "HGF HOSPITAL GERAL DE FORTALEZA",
+      36544
+    ],
+    [
+      "2006510",
+      "HOSPITAL GERAL DO ESTADO DR OSVALDO BRANDAO VILELA",
+      34095
+    ]
+  ],
+  "columns": [
+    "cnes",
+    "hospital",
+    "mortes"
+  ],
+  "sql_seconds": 0.27282837498933077,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.405677667004056,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12313,
+        "completion_tokens": 231,
+        "total_tokens": 12544,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 21,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 740,
+        "completion_tokens": 280,
+        "total_tokens": 1020,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 52,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 6.042784291959833,
+  "system": "text-to-sql-chatbot",
+  "id": "GT186",
+  "question": "Quais sao os 10 hospitais com maior numero absoluto de mortes?"
+}

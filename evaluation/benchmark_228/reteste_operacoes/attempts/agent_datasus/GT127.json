@@ -1,0 +1,117 @@
+{
+  "state": "respondido",
+  "answer": "CID principal (código)\tInternações (AIHs) (2008–2012)\tInternações (AIHs) (2019–2023)\tQueda absoluta\nA09 (Diarréia e gastroenterite de origem infecciosa presumível)\t1.023.825\t425.235\t598.590\nO800 (Parto espontâneo cefálico)\t4.100.669\t3.573.748\t526.921\nJ459 (Asma não especificada)\t764.752\t295.966\t468.786\nO808 (Outros tipos de parto único espontâneo)\t552.701\t214.717\t337.984\nO809 (Parto único espontâneo, não especificado)\t1.130.350\t794.469\t335.881\nA049 (Infecção intestinal bacteriana não especificada)\t463.823\t129.206\t334.617\nJ188 (Outras pneumonias devidas a microorganismos não especificados)\t436.925\t136.288\t300.637\nO821 (Parto por cesariana de emergência)\t622.829\t338.103\t284.726\nI10 (Hipertensão essencial (primária))\t477.572\t205.571\t272.001\nJ158 (Outras pneumonias bacterianas)\t496.080\t226.838\t269.242",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Cada grupo deve ter pelo menos 1001 AIHs.",
+    "Descrições dos diagnósticos: DATASUS CID-10 V2008."
+  ],
+  "sql": "WITH primeiro AS (SELECT i.DIAG_PRINC AS cid_principal, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE year(i.DT_INTER) >= ? AND year(i.DT_INTER) <= ?\nGROUP BY 1\nHAVING count(*) >= ?),\nsegundo AS (SELECT i.DIAG_PRINC AS cid_principal, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE year(i.DT_INTER) >= ? AND year(i.DT_INTER) <= ?\nGROUP BY 1)\nSELECT coalesce(p.cid_principal,s.cid_principal) AS cid_principal, coalesce(p.aihs,0) AS inicial, coalesce(s.aihs,0) AS final, inicial - final AS diferenca FROM primeiro p LEFT JOIN segundo s ON p.cid_principal IS NOT DISTINCT FROM s.cid_principal ORDER BY diferenca DESC, cid_principal LIMIT 10",
+  "params": [
+    2008,
+    2012,
+    1001,
+    2019,
+    2023
+  ],
+  "rows": [
+    [
+      "A09",
+      1023825,
+      425235,
+      598590
+    ],
+    [
+      "O800",
+      4100669,
+      3573748,
+      526921
+    ],
+    [
+      "J459",
+      764752,
+      295966,
+      468786
+    ],
+    [
+      "O808",
+      552701,
+      214717,
+      337984
+    ],
+    [
+      "O809",
+      1130350,
+      794469,
+      335881
+    ],
+    [
+      "A049",
+      463823,
+      129206,
+      334617
+    ],
+    [
+      "J188",
+      436925,
+      136288,
+      300637
+    ],
+    [
+      "O821",
+      622829,
+      338103,
+      284726
+    ],
+    [
+      "I10",
+      477572,
+      205571,
+      272001
+    ],
+    [
+      "J158",
+      496080,
+      226838,
+      269242
+    ]
+  ],
+  "columns": [
+    "cid_principal",
+    "inicial",
+    "final",
+    "diferenca"
+  ],
+  "sql_seconds": 0.41194,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.6333889590459876,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5692,
+        "input_tokens_details": {
+          "cache_write_tokens": 92,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 92
+          },
+          "cached_tokens": 5597
+        },
+        "output_tokens": 142,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 5834
+      }
+    }
+  ],
+  "wall_seconds": 3.8688794170157053,
+  "system": "agent_datasus",
+  "id": "GT127",
+  "question": "Quais são os 10 diagnósticos principais com maior queda absoluta no número de internações SUS, contando as internações pela data de entrada, entre 2008–2012 e 2019–2023? Considere apenas diagnósticos com mais de 1.000 internações no primeiro período; diagnósticos sem internações no segundo período contam como zero."
+}

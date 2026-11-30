@@ -1,0 +1,54 @@
+{
+  "state": "respondido",
+  "answer": "Registros de procedimento: 1.069.949.",
+  "context": [
+    "Unidade de análise: vínculos AIH–procedimento.",
+    "Anos disponíveis (saida): 2008–2025.",
+    "Código do procedimento = 0310010039",
+    "Ano de saída = 2012"
+  ],
+  "sql": "SELECT count(*) AS vinculos, count(*) AS _base\nFROM internacao_procedimento p\nLEFT JOIN internacao i ON i.N_AIH = p.N_AIH\nWHERE lower(strip_accents(p.PROC_REA)) = lower(strip_accents(?)) AND year(i.DT_SAIDA) = ?\nLIMIT 30001",
+  "params": [
+    "0310010039",
+    2012
+  ],
+  "rows": [
+    [
+      1069949
+    ]
+  ],
+  "columns": [
+    "vinculos"
+  ],
+  "sql_seconds": 0.57041,
+  "executed": true,
+  "kind": "answered",
+  "latency": 7.265939333010465,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8231,
+        "input_tokens_details": {
+          "cache_write_tokens": 51,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 51
+          },
+          "cached_tokens": 8177
+        },
+        "output_tokens": 210,
+        "output_tokens_details": {
+          "reasoning_tokens": 76
+        },
+        "total_tokens": 8441
+      }
+    }
+  ],
+  "wall_seconds": 8.650279333000071,
+  "system": "agent_datasus",
+  "id": "NI25",
+  "question": "Quantos registros do procedimento 0310010039 estão ligados a internações com alta em 2012? Conte linhas de procedimento, inclusive repetições na mesma AIH."
+}

@@ -1,0 +1,47 @@
+{
+  "id": "GT050",
+  "system": "health-system-chatbot",
+  "category": "taxa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "percentual_obitos"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1.75
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1.75,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 1,75%, que corresponde ao resultado da consulta para internações de pacientes com idade entre 30 e 45 anos, inclusive, usando todas essas internações como denominador. O SQL calcula corretamente o percentual de óbitos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O SQL filtra IDADE de 30 a 45 anos, inclusive, e calcula a porcentagem de linhas com MORTE verdadeira sobre todas as linhas desse subconjunto. A execução retorna 1,75. A nota sobre usar todo o período disponível é compatível com o intervalo da base informado no catálogo."
+  }
+}

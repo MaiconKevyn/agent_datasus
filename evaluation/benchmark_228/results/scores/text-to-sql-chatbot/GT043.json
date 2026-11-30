@@ -1,0 +1,61 @@
+{
+  "id": "GT043",
+  "system": "text-to-sql-chatbot",
+  "category": "filtro",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "internacoes_com_diagnostico_secundario"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        38440576
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": {
+    "expected": 38552374,
+    "literal_found": false
+  },
+  "label": "Incorrect",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "escopo",
+  "reason": "A resposta fornece uma contagem, mas 38.440.576 não corresponde ao resultado esperado de 38.552.374. O SQL restringe quais campos secundários são considerados por período, enquanto a referência verifica os campos secundários sem essa restrição temporal. A contagem citada corresponde à execução própria e a ressalva sobre a mudança da fonte em 2015 é sustentada pelos metadados; portanto, não há alegação inventada, mas o escopo da contagem não coincide com o da referência.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A contagem de 38.440.576 corresponde ao resultado da execução. O SQL considera DIAG_SECUN não vazio nem '0000' em 2008–2014 e ao menos um campo DIAGSEC1–9 preenchido em 2015–2025, conforme a mudança de cobertura indicada no catálogo. A ressalva de que a fonte muda em 2015 também é sustentada pelos metadados."
+  },
+  "answer_reconciliation": {
+    "first_label": "Incorrect",
+    "first_reason": "A resposta informa 38.440.576, valor obtido pela consulta executada, mas a referência espera 38.552.374. A consulta restringe a contagem a saídas entre 2008 e 2025, enquanto a referência não impõe esse filtro de período. Além disso, o SQL não verifica diagnóstico principal. A afirmação sobre a mudança da fonte dos diagnósticos secundários em 2015 não é confirmada pelos resultados disponíveis.",
+    "review": {
+      "label": "Incorrect",
+      "complete": true,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": false,
+      "sql_equivalent_representation": false,
+      "cause": "escopo",
+      "reason": "A resposta fornece uma contagem, mas 38.440.576 não corresponde ao resultado esperado de 38.552.374. O SQL restringe quais campos secundários são considerados por período, enquanto a referência verifica os campos secundários sem essa restrição temporal. A contagem citada corresponde à execução própria e a ressalva sobre a mudança da fonte em 2015 é sustentada pelos metadados; portanto, não há alegação inventada, mas o escopo da contagem não coincide com o da referência."
+    }
+  }
+}

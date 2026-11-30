@@ -1,0 +1,21 @@
+{
+  "state": "respondido",
+  "answer": "Trimestres de 2018 com mais internações iniciadas no último dia que no primeiro: 0. A comparação é nacional e considera a data de entrada (DT_INTER), conforme “iniciadas”. Os trimestres são os trimestres-calendário de 2018.",
+  "context": [
+    "A comparação é nacional e considera a data de entrada (DT_INTER), conforme “iniciadas”.",
+    "Os trimestres são os trimestres-calendário de 2018."
+  ],
+  "sql": "WITH limites AS (\n    SELECT * FROM (VALUES\n        (1, DATE '2018-01-01', DATE '2018-03-31'),\n        (2, DATE '2018-04-01', DATE '2018-06-30'),\n        (3, DATE '2018-07-01', DATE '2018-09-30'),\n        (4, DATE '2018-10-01', DATE '2018-12-31')\n    ) AS v(trimestre, primeiro_dia, ultimo_dia)\n), contagens AS (\n    SELECT l.trimestre,\n           COUNT(*) FILTER (WHERE i.DT_INTER = l.primeiro_dia) AS iniciadas_no_primeiro_dia,\n           COUNT(*) FILTER (WHERE i.DT_INTER = l.ultimo_dia) AS iniciadas_no_ultimo_dia\n    FROM limites l\n    LEFT JOIN internacao i\n      ON i.DT_INTER IN (l.primeiro_dia, l.ultimo_dia)\n    GROUP BY l.trimestre\n)\nSELECT COUNT(*) FILTER (\n           WHERE iniciadas_no_ultimo_dia > iniciadas_no_primeiro_dia\n       ) AS trimestres_com_mais_internacoes_no_ultimo_dia\nFROM contagens;",
+  "rows": [
+    [
+      0
+    ]
+  ],
+  "columns": [
+    "trimestres_com_mais_internacoes_no_ultimo_dia"
+  ],
+  "truncated": false,
+  "id": "V01",
+  "pergunta": "Em quantos dos quatro trimestres de 2018 as internações iniciadas no último dia do trimestre foram mais numerosas que as iniciadas no primeiro dia do mesmo trimestre?",
+  "segundos": 4.035708082956262
+}

@@ -1,0 +1,50 @@
+{
+  "id": "GT034",
+  "original": {
+    "id": "GT034",
+    "difficulty": "easy",
+    "question": "Quantas internações duraram mais de 30 dias?",
+    "query": "SELECT COUNT(*) FROM internacoes WHERE \"DIAS_PERM\" > 30;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "CRITICAL: Column renamed from QT_DIARIAS to DIAS_PERM. Result: ~313,285",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT COUNT(*) FROM internacoes WHERE \"DIAS_PERM\" > 30;\n                             ^",
+    "seconds": 0.0006095000426284969,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantas internações duraram mais de 30 dias?",
+    "sql": "SELECT COUNT(*) FROM internacao WHERE \"DIAS_PERM\" > 30",
+    "category": "filtro",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Quantas internações duraram mais de 30 dias?",
+    "reason": "DIAS_PERM representa os dias de permanência por AIH, e o filtro > 30 corresponde à intenção original. A nota de resultado esperado (~313.285) diverge da execução, mas não altera a correção semântica da consulta."
+  },
+  "status": "Corrected",
+  "question": "Quantas internações duraram mais de 30 dias?",
+  "sql": "SELECT COUNT(*) FROM internacao WHERE \"DIAS_PERM\" > 30",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "count_star()"
+    ],
+    "rows": [
+      [
+        3235236
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.37606787495315075
+  },
+  "difficulty": "easy",
+  "category": "filtro"
+}

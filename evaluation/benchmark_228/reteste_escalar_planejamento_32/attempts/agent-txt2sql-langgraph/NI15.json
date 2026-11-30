@@ -1,0 +1,93 @@
+{
+  "state": "answerable",
+  "answer": "Os três municípios de residência de Pernambuco com mais internações iniciadas em 2022 foram:\n\n1. Recife — 108.805 internações\n2. Jaboatão dos Guararapes — 42.335\n3. Olinda — 27.514",
+  "sql": "SELECT m.NO_MUNICIPIO AS municipio, COUNT(*) AS quantidade FROM internacao AS i JOIN municipios AS m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D WHERE m.SG_UF = 'PE' AND i.DT_INTER >= DATE '2022-01-01' AND i.DT_INTER < DATE '2023-01-01' GROUP BY m.CO_MUNICIPIO_6D, m.NO_MUNICIPIO ORDER BY quantidade DESC, m.CO_MUNICIPIO_6D ASC LIMIT 3;",
+  "rows": [
+    {
+      "municipio": "Recife",
+      "quantidade": 108805
+    },
+    {
+      "municipio": "Jaboatão dos Guararapes",
+      "quantidade": 42335
+    },
+    {
+      "municipio": "Olinda",
+      "quantidade": 27514
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.1507880687713623,
+  "executed": true,
+  "kind": "answered",
+  "latency": 9.449263916932978,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8687,
+        "completion_tokens": 224,
+        "total_tokens": 8911,
+        "prompt_tokens_details": {
+          "cached_tokens": 8684,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 9026,
+        "completion_tokens": 332,
+        "total_tokens": 9358,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 381,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 120,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 303,
+        "completion_tokens": 58,
+        "total_tokens": 361,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 10.430633750045672,
+  "system": "agent-txt2sql-langgraph",
+  "id": "NI15",
+  "question": "Quais os três municípios de residência de Pernambuco com mais internações iniciadas em 2022? Informe nome e quantidade; se houver empate, priorize o menor código municipal."
+}

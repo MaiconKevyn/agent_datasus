@@ -1,0 +1,106 @@
+{
+  "id": "GT211",
+  "system": "agent-txt2sql-langgraph",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano",
+      "capitulo_cid",
+      "total_internacoes",
+      "percentual"
+    ],
+    "row_count": 105,
+    "rows": [
+      [
+        2019,
+        "I. Algumas doenças infecciosas e parasitárias",
+        808752,
+        6.637037309371834
+      ],
+      [
+        2019,
+        "II. Neoplasias [tumores]",
+        886757,
+        7.277186694248225
+      ],
+      [
+        2019,
+        "III. Doenças do sangue e dos órgãos hematopoéticos",
+        110789,
+        0.9091918492541547
+      ],
+      [
+        2019,
+        "IV. Doenças endócrinas, nutricionais e metabólicas",
+        247137,
+        2.0281340751259065
+      ],
+      [
+        2019,
+        "IX. Doenças do aparelho circulatório",
+        1180508,
+        9.687859368523263
+      ],
+      [
+        2019,
+        "V. Transtornos mentais e comportamentais",
+        237225,
+        1.9467910752810917
+      ],
+      [
+        2019,
+        "VI. Doenças do sistema nervoso",
+        203923,
+        1.673497634922736
+      ],
+      [
+        2019,
+        "VII. Doenças do olho e anexos",
+        134964,
+        1.107584405877278
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "truncamento",
+  "reason": "A resposta apresenta corretamente cinco percentuais de 2019 (20,08%, 10,17%, 9,95%, 9,77% e 9,69%), mas não informa os demais capítulos de 2019 nem os resultados de 2020 a 2023, como solicitado. Ela reconhece explicitamente essa limitação. O SQL próprio também não calcula exatamente a métrica de referência: usa como denominador todas as internações do ano e faz junção apenas com cid, enquanto a referência calcula o percentual sobre os capítulos agregados e inclui cid_manuais como alternativa.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os cinco percentuais e rótulos apresentados para 2019 correspondem aos valores da execução, arredondados a duas casas. A resposta também deixa claro que só apresenta a amostra de 2019 e não afirma cobrir os demais anos."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta informa corretamente os cinco maiores percentuais de 2019: 20,08%, 10,17%, 9,95%, 9,77% e 9,69%. Porém, não apresenta os percentuais de todos os capítulos para cada ano de 2019 a 2023. Além disso, afirma que o resultado mostra apenas uma amostra de 2019, embora os dados disponíveis incluam linhas de 2019, 2020, 2021 e parte de 2022. O SQL usa JOIN apenas com cid, sem o LEFT JOIN e a alternativa cid_manuais da referência, e calcula os percentuais sobre o total anual de internações; assim, não reproduz corretamente o cálculo pedido.",
+    "review": {
+      "label": "Partially Correct",
+      "complete": false,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": false,
+      "sql_equivalent_representation": false,
+      "cause": "truncamento",
+      "reason": "A resposta apresenta corretamente cinco percentuais de 2019 (20,08%, 10,17%, 9,95%, 9,77% e 9,69%), mas não informa os demais capítulos de 2019 nem os resultados de 2020 a 2023, como solicitado. Ela reconhece explicitamente essa limitação. O SQL próprio também não calcula exatamente a métrica de referência: usa como denominador todas as internações do ano e faz junção apenas com cid, enquanto a referência calcula o percentual sobre os capítulos agregados e inclui cid_manuais como alternativa."
+    }
+  }
+}

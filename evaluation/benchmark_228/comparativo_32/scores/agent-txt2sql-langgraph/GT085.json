@@ -1,0 +1,92 @@
+{
+  "id": "GT085",
+  "system": "agent-txt2sql-langgraph",
+  "category": "taxa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "especialidade",
+      "total_internacoes",
+      "obitos",
+      "taxa_mortalidade_percentual"
+    ],
+    "row_count": 15,
+    "rows": [
+      [
+        "ENDOCRINOLOGIA",
+        404202,
+        95580,
+        23.646592545311503
+      ],
+      [
+        "CIRURGIA GERAL",
+        76642691,
+        7241505,
+        9.448396064277023
+      ],
+      [
+        "GINECOLOGIA",
+        120359,
+        7743,
+        6.4332538489020346
+      ],
+      [
+        "OFTALMOLOGIA",
+        107,
+        3,
+        2.803738317757009
+      ],
+      [
+        "BUCO MAXILO FACIAL",
+        67953885,
+        1409582,
+        2.0743214313648144
+      ],
+      [
+        "CIRURGICO/DIAGNOSTICO/TERAPEUTICO",
+        22636907,
+        353963,
+        1.563654433885336
+      ],
+      [
+        "ONCOLOGIA",
+        110301,
+        359,
+        0.32547302381664717
+      ],
+      [
+        "SAUDE MENTAL",
+        315805,
+        1014,
+        0.3210842133595098
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Incorrect",
+  "complete": false,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "escopo",
+  "reason": "A pergunta pede a taxa por especialidade do leito registrada na AIH, mas a consulta agrupa pela descrição de outra tabela de especialidades, que não corresponde às categorias do leito. A resposta, portanto, não identifica as taxas solicitadas: a maior taxa esperada é 44,64% para «Não documentado», não 23,65% para «Endocrinologia». Também erra a menor taxa: a referência é 0,01% para «Leito dia / geriatria», não 0,012% para «Ortopedia e Traumatologia».",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": true,
+    "reason": "Os percentuais e as contagens citados correspondem ao resultado da consulta. Porém, a junção rotula internacao.ESPEC com a dimensão especialidade, embora o catálogo diga que esses códigos representam domínios diferentes e não devem ser associados: por exemplo, ESPEC=1 é Cirúrgico na AIH, mas a dimensão o rotula como Buco Maxilo Facial. Assim, a resposta atribui taxas a especialidades clínicas que não são sustentadas pelos dados. Além disso, entre as linhas retornadas, a menor taxa exibida é 0,018% para Otorrinolaringologia; a taxa de Ortopedia e Traumatologia é 0,0118%, arredondada corretamente para 0,012%."
+  }
+}

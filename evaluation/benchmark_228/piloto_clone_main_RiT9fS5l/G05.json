@@ -1,0 +1,117 @@
+[
+  {
+    "question": "Preciso do número de internações iniciadas em outubro de 2014 em Campina Grande (PB). Qual é o total?",
+    "state": "esclarecer",
+    "answer": "Você quer considerar o local de residência do paciente ou o local da internação (município do hospital)?",
+    "result": null,
+    "options": [
+      "Local de residência",
+      "Local do hospital"
+    ],
+    "seconds": 2.218714249902405,
+    "metrics": {
+      "modelo_ms": 2200.34,
+      "chamadas": 1,
+      "sql_ms": 4.15,
+      "total_ms": 2204.66,
+      "app_ms": 0.17
+    },
+    "context": []
+  },
+  {
+    "question": "Use o endereço de quem foi internado, mesmo que o atendimento ocorresse fora da cidade.",
+    "state": "respondido",
+    "answer": "Internações de residentes em Campina Grande (PB), iniciadas em outubro de 2014: 1.996. Interpreto “endereço de quem foi internado” como município de residência (MUNIC_RES), não local do hospital. O período é definido pela data de entrada (DT_INTER), conforme solicitado: internações iniciadas em outubro de 2014.",
+    "result": {
+      "linhas": [
+        [
+          1996
+        ]
+      ],
+      "colunas": [
+        "total_internacoes"
+      ],
+      "rotulos": [
+        "total_internacoes"
+      ],
+      "sql": "SELECT COUNT(*) AS total_internacoes\nFROM internacao i\nJOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D\nWHERE strip_accents(m.NO_MUNICIPIO) = strip_accents('Campina Grande')\n  AND m.SG_UF = 'PB'\n  AND i.DT_INTER >= DATE '2014-10-01'\n  AND i.DT_INTER < DATE '2014-11-01';",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 4.0734378329943866,
+    "metrics": {
+      "modelo_ms": 3971.79,
+      "chamadas": 1,
+      "sql_ms": 88.37,
+      "total_ms": 4060.4,
+      "app_ms": 0.24
+    },
+    "context": [
+      "Interpreto “endereço de quem foi internado” como município de residência (MUNIC_RES), não local do hospital.",
+      "O período é definido pela data de entrada (DT_INTER), conforme solicitado: internações iniciadas em outubro de 2014."
+    ]
+  },
+  {
+    "question": "Consegue me dizer quantas daquelas internações tiveram permanência registrada de pelo menos sete dias?",
+    "state": "respondido",
+    "answer": "Internações de residentes em Campina Grande iniciadas em outubro de 2014, com permanência de pelo menos 7 dias: 402.",
+    "result": {
+      "linhas": [
+        [
+          402
+        ]
+      ],
+      "colunas": [
+        "internacoes_com_permanencia_minima_7_dias"
+      ],
+      "rotulos": [
+        "internacoes_com_permanencia_minima_7_dias"
+      ],
+      "sql": "SELECT COUNT(*) AS internacoes_com_permanencia_minima_7_dias\nFROM internacao i\nJOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D\nWHERE strip_accents(m.NO_MUNICIPIO) = strip_accents('Campina Grande')\n  AND m.SG_UF = 'PB'\n  AND i.DT_INTER >= DATE '2014-10-01'\n  AND i.DT_INTER < DATE '2014-11-01'\n  AND i.DIAS_PERM >= 7;",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 3.559146666084416,
+    "metrics": {
+      "modelo_ms": 3468.18,
+      "chamadas": 1,
+      "sql_ms": 86.07,
+      "total_ms": 3554.42,
+      "app_ms": 0.16
+    },
+    "context": []
+  },
+  {
+    "question": "Troque o limite de sete para dez dias e mantenha o restante.",
+    "state": "respondido",
+    "answer": "Internações de residentes de Campina Grande (PB), iniciadas em outubro de 2014, com permanência mínima de 10 dias: 261.",
+    "result": {
+      "linhas": [
+        [
+          261
+        ]
+      ],
+      "colunas": [
+        "internacoes_com_permanencia_minima_10_dias"
+      ],
+      "rotulos": [
+        "internacoes_com_permanencia_minima_10_dias"
+      ],
+      "sql": "SELECT COUNT(*) AS internacoes_com_permanencia_minima_10_dias\nFROM internacao i\nJOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D\nWHERE strip_accents(m.NO_MUNICIPIO) = strip_accents('Campina Grande')\n  AND m.SG_UF = 'PB'\n  AND i.DT_INTER >= DATE '2014-10-01'\n  AND i.DT_INTER < DATE '2014-11-01'\n  AND i.DIAS_PERM >= 10;",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 3.1456011249683797,
+    "metrics": {
+      "modelo_ms": 3045.04,
+      "chamadas": 1,
+      "sql_ms": 95.22,
+      "total_ms": 3140.43,
+      "app_ms": 0.17
+    },
+    "context": []
+  }
+]

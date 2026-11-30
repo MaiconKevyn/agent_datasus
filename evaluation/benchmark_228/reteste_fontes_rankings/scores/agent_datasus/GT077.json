@@ -1,0 +1,110 @@
+{
+  "id": "GT077",
+  "system": "agent_datasus",
+  "category": "outros",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_res",
+      "municipio_res",
+      "uf_res",
+      "media_dias",
+      "_base",
+      "_validos_media_dias"
+    ],
+    "row_count": 5588,
+    "rows": [
+      [
+        110001,
+        "Alta Floresta D'Oeste",
+        "RO",
+        3.2503684858763906,
+        49527,
+        49527
+      ],
+      [
+        110002,
+        "Ariquemes",
+        "RO",
+        4.174912647238933,
+        111044,
+        111044
+      ],
+      [
+        110003,
+        "Cabixi",
+        "RO",
+        3.7644927536231885,
+        8832,
+        8832
+      ],
+      [
+        110004,
+        "Cacoal",
+        "RO",
+        4.50836191728722,
+        112534,
+        112534
+      ],
+      [
+        110005,
+        "Cerejeiras",
+        "RO",
+        3.8320669158649427,
+        32638,
+        32638
+      ],
+      [
+        110006,
+        "Colorado do Oeste",
+        "RO",
+        4.097063711911358,
+        27075,
+        27075
+      ],
+      [
+        110007,
+        "Corumbiara",
+        "RO",
+        4.157022390229718,
+        6878,
+        6878
+      ],
+      [
+        110008,
+        "Costa Marques",
+        "RO",
+        3.8256284798380293,
+        11854,
+        11854
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta a média em dias por código municipal, mantendo códigos distintos separados mesmo quando os nomes se repetem, e informa 5.588 grupos. Os valores exibidos estão arredondados a duas casas e correspondem aos resultados esperados; “Sem informação” para os registros sem nome/UF está de acordo com a ressalva do contexto. O SQL calcula médias agrupadas por código e rótulos, mas a prévia da execução está truncada e não comprova que todos os resultados correspondem integralmente aos da referência; por isso, não há base suficiente para afirmar equivalência de representação.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": false,
+    "reason": "A observação de que “Sem informação” indica valor nulo na coluna da base é incorreta: os códigos MUNIC_RES apresentados para essas linhas estão preenchidos; os nomes e UFs ficam nulos porque esses códigos de regiões administrativas do DF não correspondem a linhas da dimensão municipios. O total de 5.588 grupos é compatível com a execução. A prévia não permite conferir individualmente todos os valores da tabela, então não os considero inventados apenas por isso."
+  }
+}

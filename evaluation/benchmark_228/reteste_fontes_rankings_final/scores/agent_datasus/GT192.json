@@ -1,0 +1,73 @@
+{
+  "id": "GT192",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "vinculo_previdenciario",
+      "percentual_aihs",
+      "_base"
+    ],
+    "row_count": 6,
+    "rows": [
+      [
+        "Aposentado",
+        2.1968603392277157,
+        487
+      ],
+      [
+        "Autônomo",
+        71.44983760375315,
+        15839
+      ],
+      [
+        "Desempregado",
+        2.490075784915193,
+        552
+      ],
+      [
+        "Empregado",
+        9.098700830025262,
+        2017
+      ],
+      [
+        "Empregador",
+        0.5909418982316853,
+        131
+      ],
+      [
+        "Não segurado",
+        14.173583543846986,
+        3142
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta as seis categorias de vínculo previdenciário e suas contagens de internações: Aposentado 487, Autônomo 15.839, Desempregado 552, Empregado 2.017, Empregador 131 e Não segurado 3.142. Os percentuais informados correspondem às contagens sobre o total de 22.168 internações, com arredondamento para duas casas. O SQL usa outra apresentação — percentuais e contagens auxiliares em ordem alfabética — mas calcula a distribuição solicitada e retorna as mesmas categorias e valores.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Todos os rótulos, percentuais e totais de AIHs correspondem às linhas retornadas pela execução. Os percentuais estão arredondados corretamente e somam 100%."
+  }
+}

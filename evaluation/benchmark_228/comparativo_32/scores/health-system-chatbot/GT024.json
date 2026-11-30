@@ -1,0 +1,97 @@
+{
+  "id": "GT024",
+  "system": "health-system-chatbot",
+  "category": "hospital",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cnes",
+      "hospital",
+      "internacoes"
+    ],
+    "row_count": 5788,
+    "rows": [
+      [
+        "2078015",
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        871017
+      ],
+      [
+        "0000434",
+        "IMIP",
+        818701
+      ],
+      [
+        "0027014",
+        "SANTA CASA DE BELO HORIZONTE",
+        730711
+      ],
+      [
+        "2082187",
+        "HOSPITAL DAS CLINICAS FAEPA RIBEIRAO PRETO",
+        691857
+      ],
+      [
+        "2077396",
+        "HOSPITAL DE BASE DE SAO JOSE DO RIO PRETO",
+        689236
+      ],
+      [
+        "2237571",
+        "HOSPITAL NOSSA SENHORA DA CONCEICAO",
+        667163
+      ],
+      [
+        "0013846",
+        "HOSPITAL DO ROCIO",
+        665496
+      ],
+      [
+        "0000655",
+        "HOSPITAL DA RESTAURACAO",
+        588204
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "truncamento",
+  "reason": "A resposta identifica corretamente os três hospitais com mais internações e seus totais: HC da FMUSP (871.017), IMIP (818.701) e Santa Casa de Belo Horizonte (730.711). Porém, a pergunta pede quais hospitais ultrapassam 1.000 internações, e o texto não lista os demais. A execução exibida contém 200 hospitais, mas o resultado esperado tem 5.788 linhas; a ressalva sobre a prévia limitada é adequada, mas não substitui a lista solicitada. A consulta efetivamente executada agrupa por CNES e conta internações acima de 1.000; com a informação do catálogo de que cada linha representa uma AIH, ela calcula a métrica pedida. Não há comprovação de equivalência integral entre os resultados diferentes.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os 200 hospitais informados correspondem exatamente ao total de linhas retornado pela consulta com COUNT(*) > 1000. Os três maiores nomes e totais citados coincidem com as primeiras linhas do resultado. A contagem é por hospital de atendimento, conforme a junção por CNES, e por AIHs da base; o catálogo informa que cada linha de internacao representa uma AIH e que a base cobre 2008–2025. A ressalva de que a prévia é limitada é compatível com a amostra exibida."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta identifica corretamente os três hospitais com maiores totais: HC da FMUSP (871.017), IMIP (818.701) e Santa Casa de Belo Horizonte (730.711). Porém, não informa quais são os demais hospitais solicitados e diz que há 200 na amostra, enquanto a execução aponta 5.788 resultados; a prévia exibida não sustenta o número 200. Também afirma que a contagem cobre 2008 a 2025, período não demonstrado pelos dados apresentados. O SQL usa COUNT(*), enquanto a referência usa COUNT(i.N_AIH); essas agregações podem divergir se houver registros sem N_AIH. Como os resultados estão truncados, não há comprovação de equivalência integral entre eles.",
+    "review": {
+      "label": "Partially Correct",
+      "complete": false,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": true,
+      "sql_equivalent_representation": false,
+      "cause": "truncamento",
+      "reason": "A resposta identifica corretamente os três hospitais com mais internações e seus totais: HC da FMUSP (871.017), IMIP (818.701) e Santa Casa de Belo Horizonte (730.711). Porém, a pergunta pede quais hospitais ultrapassam 1.000 internações, e o texto não lista os demais. A execução exibida contém 200 hospitais, mas o resultado esperado tem 5.788 linhas; a ressalva sobre a prévia limitada é adequada, mas não substitui a lista solicitada. A consulta efetivamente executada agrupa por CNES e conta internações acima de 1.000; com a informação do catálogo de que cada linha representa uma AIH, ela calcula a métrica pedida. Não há comprovação de equivalência integral entre os resultados diferentes."
+    }
+  }
+}

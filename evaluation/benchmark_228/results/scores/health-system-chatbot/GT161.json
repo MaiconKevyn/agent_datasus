@@ -1,0 +1,50 @@
+{
+  "id": "GT161",
+  "system": "health-system-chatbot",
+  "category": "hospital",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf",
+      "hospitais_cadastrados"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "MA",
+        353
+      ],
+      [
+        "RS",
+        371
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa os dois estados e seus valores: MA, 353; RS, 371. O resultado da execução confirma ambos. O SQL conta CNES distintos, mas retorna as mesmas entidades e contagens solicitadas.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os números e as siglas informados correspondem às duas linhas do resultado SQL: MA = 353 e RS = 371. O filtro usa o município do estabelecimento (hospital.MUNIC_MOV), conforme solicitado."
+  }
+}

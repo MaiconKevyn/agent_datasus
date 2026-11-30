@@ -1,0 +1,74 @@
+{
+  "id": "GT063",
+  "system": "health-system-chatbot",
+  "category": "agregacao_simples",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "idade",
+      "media_dias_internados"
+    ],
+    "row_count": 130,
+    "rows": [
+      [
+        0,
+        8.37
+      ],
+      [
+        1,
+        4.51
+      ],
+      [
+        2,
+        3.92
+      ],
+      [
+        3,
+        3.66
+      ],
+      [
+        4,
+        3.49
+      ],
+      [
+        5,
+        3.37
+      ],
+      [
+        6,
+        3.36
+      ],
+      [
+        7,
+        3.41
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente alguns valores da média por idade: 8,37 dias aos 0 anos, 3,66 aos 3 e 5,56 aos 49, compatíveis com os resultados exibidos após arredondamento. Porém, não apresenta os valores para todas as idades solicitadas e reconhece essa omissão. O SQL calcula a média por idade, embora ordene por idade em vez da média; como a prévia está truncada, não há comprovação de equivalência integral dos resultados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores citados conferem com o resultado: 8,37 dias aos 0 anos, mínimo de 3,66 aos 3 anos entre as idades de 1 a 13, e 5,56 aos 49 anos. O resultado tem 130 faixas etárias; a observação de que a prévia não exibe todas e não permite consultar aqui os valores restantes também é compatível com os dados fornecidos."
+  }
+}

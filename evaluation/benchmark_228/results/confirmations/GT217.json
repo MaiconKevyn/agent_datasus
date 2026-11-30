@@ -1,0 +1,105 @@
+{
+  "id": "GT217",
+  "original": {
+    "id": "GT217",
+    "difficulty": "hard",
+    "question": "Quais capitulos CID tem custo medio acima da media geral e mais de 100000 internacoes?",
+    "query": "WITH geral AS (SELECT AVG(\"VAL_TOT\") AS custo_medio_geral FROM internacoes WHERE \"VAL_TOT\" IS NOT NULL), por_capitulo AS (SELECT c.\"DS_CAPITULO\" AS capitulo_cid, COUNT(*) AS total_internacoes, AVG(i.\"VAL_TOT\") AS custo_medio FROM internacoes i JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" WHERE i.\"VAL_TOT\" IS NOT NULL GROUP BY c.\"DS_CAPITULO\") SELECT p.capitulo_cid, p.total_internacoes, ROUND(p.custo_medio, 2) AS custo_medio FROM por_capitulo p, geral g WHERE p.total_internacoes > 100000 AND p.custo_medio > g.custo_medio_geral ORDER BY p.custo_medio DESC;",
+    "tables": [
+      "internacoes",
+      "cid"
+    ],
+    "notes": "Tema: custos. Metrica: above_average_cost. Denominador/escopo: capitulos com >100000 internacoes. Usa CTE geral e filtro de volume minimo.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...(*) AS total_internacoes, AVG(i.\"VAL_TOT\") AS custo_medio FROM internacoes i JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" WHERE...\n                                                                          ^",
+    "seconds": 0.000991791021078825,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais capitulos CID tem custo medio acima da media geral e mais de 100000 internacoes?",
+    "sql": "WITH geral AS (SELECT AVG(\"VAL_TOT\") AS custo_medio_geral FROM internacao WHERE \"VAL_TOT\" IS NOT NULL), por_capitulo AS (SELECT c.\"DS_CAPITULO\" AS capitulo_cid, COUNT(*) AS total_internacoes, AVG(i.\"VAL_TOT\") AS custo_medio FROM internacao i LEFT JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" WHERE i.\"VAL_TOT\" IS NOT NULL GROUP BY c.\"DS_CAPITULO\") SELECT p.capitulo_cid, p.total_internacoes, ROUND(p.custo_medio, 2) AS custo_medio FROM por_capitulo p, geral g WHERE p.total_internacoes > 100000 AND p.custo_medio > g.custo_medio_geral ORDER BY p.custo_medio DESC",
+    "category": "agregacao_complexa",
+    "prior_reason": "Capítulo completado por cid_manuais muda o capítulo II; aceita as duas."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais capítulos da CID-10 têm custo médio por internação acima da média geral e mais de 100.000 internações?",
+    "sql": "WITH cid_completa AS (SELECT CID, DS_CAPITULO FROM cid UNION ALL SELECT CID, DS_CAPITULO FROM cid_manuais), geral AS (SELECT AVG(VAL_TOT) AS custo_medio_geral FROM internacao WHERE VAL_TOT IS NOT NULL), por_capitulo AS (SELECT c.DS_CAPITULO AS capitulo_cid, COUNT(*) AS total_internacoes, AVG(i.VAL_TOT) AS custo_medio FROM internacao i LEFT JOIN cid_completa c ON i.DIAG_PRINC = c.CID WHERE i.VAL_TOT IS NOT NULL GROUP BY c.DS_CAPITULO) SELECT p.capitulo_cid, p.total_internacoes, ROUND(p.custo_medio, 2) AS custo_medio FROM por_capitulo p CROSS JOIN geral g WHERE p.total_internacoes > 100000 AND p.custo_medio > g.custo_medio_geral ORDER BY p.custo_medio DESC",
+    "reason": "A candidata usa a tabela correta e preserva os critérios de comparação, mas a dimensão cid não contém 2.732 códigos de diagnóstico principal presentes em cid_manuais. O LEFT JOIN sem esse complemento deixa esses diagnósticos sem capítulo e não os contabiliza nas categorias correspondentes. A consulta corrigida reúne as duas dimensões; a média geral considera todas as internações com VAL_TOT informado, e a contagem é de internações (AIHs).",
+    "second_review": {
+      "status": "Valid",
+      "question": "Quais capítulos da CID-10 têm custo médio por internação acima da média geral e mais de 100.000 internações?",
+      "reason": "A consulta compara o custo médio de cada capítulo com a média geral das AIHs com VAL_TOT não nulo e aplica o limite de volume solicitado. O LEFT JOIN com a união de cid e cid_manuais preserva também diagnósticos principais que não constam na dimensão cid; esses códigos são cobertos por cid_manuais. A contagem é de internações, pois cada linha de internacao corresponde a uma AIH."
+    }
+  },
+  "status": "Corrected",
+  "question": "Quais capítulos da CID-10 têm custo médio por internação acima da média geral e mais de 100.000 internações?",
+  "sql": "WITH cid_completa AS (SELECT CID, DS_CAPITULO FROM cid UNION ALL SELECT CID, DS_CAPITULO FROM cid_manuais), geral AS (SELECT AVG(VAL_TOT) AS custo_medio_geral FROM internacao WHERE VAL_TOT IS NOT NULL), por_capitulo AS (SELECT c.DS_CAPITULO AS capitulo_cid, COUNT(*) AS total_internacoes, AVG(i.VAL_TOT) AS custo_medio FROM internacao i LEFT JOIN cid_completa c ON i.DIAG_PRINC = c.CID WHERE i.VAL_TOT IS NOT NULL GROUP BY c.DS_CAPITULO) SELECT p.capitulo_cid, p.total_internacoes, ROUND(p.custo_medio, 2) AS custo_medio FROM por_capitulo p CROSS JOIN geral g WHERE p.total_internacoes > 100000 AND p.custo_medio > g.custo_medio_geral ORDER BY p.custo_medio DESC",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "capitulo_cid",
+      "total_internacoes",
+      "custo_medio"
+    ],
+    "rows": [
+      [
+        "XVI. Algumas afecções originadas no período perinatal",
+        4904104,
+        4577.35
+      ],
+      [
+        "XVII. Malformações congênitas, deformidades e anomalias cromossômicas",
+        1479687,
+        4165.73
+      ],
+      [
+        "IX. Doenças do aparelho circulatório",
+        20838983,
+        3115.71
+      ],
+      [
+        "I. Algumas doenças infecciosas e parasitárias",
+        16650558,
+        2737.36
+      ],
+      [
+        "VIII. Doenças do ouvido e da apófise mastóide",
+        360225,
+        2555.04
+      ],
+      [
+        "VI. Doenças do sistema nervoso",
+        3472350,
+        2221.25
+      ],
+      [
+        "II. Neoplasias [tumores]",
+        14187103,
+        2180.51
+      ],
+      [
+        "XIII. Doenças do sistema osteomuscular e do tecido conjuntivo",
+        3858911,
+        1843.65
+      ],
+      [
+        "V. Transtornos mentais e comportamentais",
+        4453750,
+        1603.97
+      ]
+    ],
+    "truncated": false,
+    "seconds": 5.215076874999795
+  },
+  "difficulty": "hard",
+  "category": "agregacao_complexa",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta e o SQL são semanticamente consistentes: usam o diagnóstico principal para atribuir cada AIH a um capítulo CID, com os códigos complementares incluídos, e comparam a média de VAL_TOT por internação à média geral calculada sobre a mesma base de AIHs com VAL_TOT não nulo. A contagem é de internações/AIHs, não de pessoas únicas, como pede a pergunta. O escopo é todo o período disponível na base, sem restrição temporal; os rótulos de capítulo funcionam como agrupamento dos capítulos. A interpretação de custo como valor total faturado é razoável; os valores são nominais, não ajustados pela inflação."
+  }
+}

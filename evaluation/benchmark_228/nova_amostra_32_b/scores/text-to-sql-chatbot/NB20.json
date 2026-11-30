@@ -1,0 +1,54 @@
+{
+  "id": "NB20",
+  "system": "text-to-sql-chatbot",
+  "category": "Território",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "destino",
+      "internacoes"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        "AP",
+        2256
+      ],
+      [
+        "MA",
+        2152
+      ],
+      [
+        "TO",
+        871
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa os três destinos e volumes esperados: AP (2.256), MA (2.152) e TO (871). O SQL retorna esses mesmos resultados, considera altas de 2018 de residentes do Pará e contempla códigos de municípios do DF ao agrupar por UF.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os destinos e volumes (AP 2.256, MA 2.152 e TO 871) correspondem às linhas retornadas pela execução. O SQL usa o ano de alta, residentes do Pará e a UF do estabelecimento como destino; também completa os códigos de regiões administrativas do DF. A ordenação aplica desempate por sigla."
+  }
+}

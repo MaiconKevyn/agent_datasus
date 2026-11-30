@@ -1,0 +1,46 @@
+{
+  "state": "answered",
+  "answer": "Mediana dos dias de permanência — internações de urgência com uso de UTI, alta em 2018: 9 dias.",
+  "sql": "SELECT median(DIAS_PERM) AS mediana_dias_permanencia\nFROM internacao\nWHERE CAR_INT = 2\n  AND year(DT_SAIDA) = 2018\n  AND MARCA_UTI > 0",
+  "rows": [
+    [
+      9.0
+    ]
+  ],
+  "columns": [
+    "mediana_dias_permanencia"
+  ],
+  "sql_seconds": 0.2797869589412585,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.388338458025828,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12613,
+        "completion_tokens": 305,
+        "total_tokens": 12918,
+        "prompt_tokens_details": {
+          "cached_tokens": 12574,
+          "cache_write_tokens": 36,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 41,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 4.051992124994285,
+  "system": "text-to-sql-chatbot",
+  "id": "NI07",
+  "question": "Qual foi a mediana dos dias de permanência para as internações de urgência com alta em 2018 e uso de UTI?"
+}

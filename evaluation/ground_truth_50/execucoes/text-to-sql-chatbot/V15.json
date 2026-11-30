@@ -1,0 +1,23 @@
+{
+  "state": "answered",
+  "answer": "Hospitais com média nominal por AIH acima de R$ 3.000 em julho de 2022: 287. “Hospitais” corresponde aos estabelecimentos identificados por CNES, isto é, ao local de atendimento. “AIHs encerradas em julho de 2022” usa DT_SAIDA como data de competência. O valor total médio é nominal e calculado como AVG(VAL_TOT), sem arredondamento.",
+  "context": [
+    "“Hospitais” corresponde aos estabelecimentos identificados por CNES, isto é, ao local de atendimento.",
+    "“AIHs encerradas em julho de 2022” usa DT_SAIDA como data de competência.",
+    "O valor total médio é nominal e calculado como AVG(VAL_TOT), sem arredondamento."
+  ],
+  "sql": "WITH medias_hospital AS (\n  SELECT i.CNES,\n         COUNT(*) AS total_aihs,\n         AVG(i.VAL_TOT) AS valor_medio\n  FROM internacao i\n  WHERE year(i.DT_SAIDA) = 2022\n    AND month(i.DT_SAIDA) = 7\n  GROUP BY i.CNES\n)\nSELECT COUNT(*) AS hospitais\nFROM medias_hospital\nWHERE total_aihs >= 100\n  AND valor_medio > 3000;",
+  "rows": [
+    [
+      287
+    ]
+  ],
+  "columns": [
+    "hospitais"
+  ],
+  "truncated": false,
+  "error": null,
+  "id": "V15",
+  "pergunta": "Em quantos hospitais com pelo menos 100 AIHs encerradas em julho de 2022 o valor total nominal médio por AIH ficou acima de R$ 3.000?",
+  "segundos": 4.144544875016436
+}

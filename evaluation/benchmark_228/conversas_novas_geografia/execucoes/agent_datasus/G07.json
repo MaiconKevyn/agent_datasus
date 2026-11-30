@@ -1,0 +1,123 @@
+[
+  {
+    "state": "respondido",
+    "answer": "AIHs com óbito: 2.427.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "obitos"
+      ],
+      "rotulos": [
+        "AIHs com óbito"
+      ],
+      "linhas": [
+        [
+          2427
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT CASE WHEN count(i.MORTE) > 0 THEN count(*) FILTER (WHERE i.MORTE) END AS obitos, count(*) AS _base, count(i.MORTE) AS _validos_obitos\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nWHERE lower(strip_accents(mr.SG_UF)) = lower(strip_accents(?)) AND year(i.DT_SAIDA) = ? AND quarter(i.DT_SAIDA) = ?\nLIMIT 30001",
+      "parametros": [
+        "ES",
+        2022,
+        2
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (saida): 2008–2025.",
+      "UF de residência = ES",
+      "Ano de saída = 2022",
+      "Trimestre civil da saída (1–4) = 2"
+    ],
+    "history_used": false,
+    "question": "Das internações de residentes do Espírito Santo com saída no segundo trimestre de 2022, quantas terminaram em óbito na internação?",
+    "seconds": 3.6634861250640824
+  },
+  {
+    "state": "respondido",
+    "answer": "Saídas hospitalares registradas (AIHs com data de saída): 64.589.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "altas"
+      ],
+      "rotulos": [
+        "Saídas hospitalares registradas (AIHs com data de saída)"
+      ],
+      "linhas": [
+        [
+          64589
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(i.DT_SAIDA) AS altas, count(*) AS _base\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nWHERE lower(strip_accents(mr.SG_UF)) = lower(strip_accents(?)) AND year(i.DT_SAIDA) = ? AND quarter(i.DT_SAIDA) = ? AND i.MORTE = ?\nLIMIT 30001",
+      "parametros": [
+        "ES",
+        2022,
+        2,
+        false
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (saida): 2008–2025.",
+      "UF de residência = ES",
+      "Ano de saída = 2022",
+      "Trimestre civil da saída (1–4) = 2",
+      "Óbito na AIH = false"
+    ],
+    "history_used": true,
+    "question": "E no mesmo recorte de lugar e período, quantas terminaram sem óbito?",
+    "seconds": 4.3088950829114765
+  },
+  {
+    "state": "fora",
+    "answer": "A pressão arterial sistólica medida em casa após a alta não está disponível neste extrato; ele também não acompanha medições individuais após a internação.",
+    "choices": [],
+    "result": null,
+    "context": [],
+    "history_used": true,
+    "question": "Qual foi a mediana da pressão arterial sistólica medida em casa uma semana depois dessas altas?",
+    "seconds": 2.656933124992065
+  },
+  {
+    "state": "respondido",
+    "answer": "Internações (AIHs): 14.119.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "aihs"
+      ],
+      "rotulos": [
+        "Internações (AIHs)"
+      ],
+      "linhas": [
+        [
+          14119
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nWHERE lower(strip_accents(mr.SG_UF)) = lower(strip_accents(?)) AND year(i.DT_SAIDA) = ? AND quarter(i.DT_SAIDA) = ? AND i.MORTE = ? AND i.IDADE >= ?\nLIMIT 30001",
+      "parametros": [
+        "ES",
+        2022,
+        2,
+        false,
+        65
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (saida): 2008–2025.",
+      "UF de residência = ES",
+      "Ano de saída = 2022",
+      "Trimestre civil da saída (1–4) = 2",
+      "Óbito na AIH = false",
+      "Idade registrada em anos completos no SIHRD9 ≥ 65"
+    ],
+    "history_used": true,
+    "question": "Volte ao grupo que saiu com vida: quantas dessas AIHs eram de pessoas com 65 anos ou mais?",
+    "seconds": 3.604609249974601
+  }
+]

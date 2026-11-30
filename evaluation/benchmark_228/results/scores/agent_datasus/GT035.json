@@ -1,0 +1,83 @@
+{
+  "id": "GT035",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid_principal",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 51,
+    "rows": [
+      [
+        "O800",
+        13546739,
+        13546739
+      ],
+      [
+        "J189",
+        4719124,
+        4719124
+      ],
+      [
+        "O809",
+        3433207,
+        3433207
+      ],
+      [
+        "N390",
+        2827145,
+        2827145
+      ],
+      [
+        "I64",
+        2703251,
+        2703251
+      ],
+      [
+        "A09",
+        2516535,
+        2516535
+      ],
+      [
+        "I500",
+        2135024,
+        2135024
+      ],
+      [
+        "Z302",
+        2104129,
+        2104129
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "truncamento",
+  "reason": "A resposta identifica corretamente O800 (Parto espontâneo cefálico), com 13.546.739 internações; esse total é superior ao segundo colocado, J189, com 4.719.124, então não há empate no topo. Os demais diagnósticos listados não são apresentados como empatados. Porém, o SQL executado limita a saída a 51 grupos e não seleciona explicitamente todos os diagnósticos empatados no máximo, como pede a consulta. Não há evidência de que esse limite tenha omitido algum empate no topo.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta agrupa todas as AIHs por DIAG_PRINC e ordena pela contagem decrescente. O resultado mostra O800 em primeiro, com 13.546.739 AIHs; portanto, ele sustenta a identificação do diagnóstico principal mais comum. As demais contagens e descrições citadas correspondem aos códigos e valores retornados; não há empate no primeiro lugar. A resposta omite outros grupos exibidos, o que não configura alucinação."
+  }
+}

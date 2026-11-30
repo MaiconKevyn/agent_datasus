@@ -1,0 +1,50 @@
+{
+  "id": "GT155",
+  "original": {
+    "id": "GT155",
+    "difficulty": "easy",
+    "question": "Quantas internacoes ocorreram no primeiro trimestre?",
+    "query": "SELECT COUNT(*) AS internacoes_primeiro_trimestre FROM internacoes WHERE EXTRACT(QUARTER FROM \"DT_INTER\") = 1;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Tema: temporal. Metrica: count. Denominador/escopo: internacoes no primeiro trimestre. Conta internacoes com DT_INTER no primeiro trimestre.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT COUNT(*) AS internacoes_primeiro_trimestre FROM internacoes WHERE EXTRACT(QUARTER FROM \"DT_INTER\") = 1;\n                                                               ^",
+    "seconds": 0.07622929097851738,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantas internacoes ocorreram no primeiro trimestre? Considere a data de internação (entrada).",
+    "sql": "SELECT COUNT(*) AS internacoes_primeiro_trimestre FROM internacao WHERE EXTRACT(QUARTER FROM \"DT_INTER\") = 1",
+    "category": "temporal",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Quantas internações ocorreram no primeiro trimestre? Considere a data de internação (entrada).",
+    "reason": "A consulta conta linhas da tabela de internações, cujo grão é uma AIH, e filtra corretamente as entradas ocorridas no primeiro trimestre. O esclarecimento da pergunta corresponde à intenção original."
+  },
+  "status": "Corrected",
+  "question": "Quantas internações ocorreram no primeiro trimestre? Considere a data de internação (entrada).",
+  "sql": "SELECT COUNT(*) AS internacoes_primeiro_trimestre FROM internacao WHERE EXTRACT(QUARTER FROM \"DT_INTER\") = 1",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "internacoes_primeiro_trimestre"
+    ],
+    "rows": [
+      [
+        52237009
+      ]
+    ],
+    "truncated": false,
+    "seconds": 1.2499087500036694
+  },
+  "difficulty": "easy",
+  "category": "temporal"
+}

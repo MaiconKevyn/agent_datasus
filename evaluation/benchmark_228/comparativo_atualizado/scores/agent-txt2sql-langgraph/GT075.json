@@ -1,0 +1,50 @@
+{
+  "id": "GT075",
+  "system": "agent-txt2sql-langgraph",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "estado_residencia",
+      "total_internacoes_com_obito"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "MA",
+        190961
+      ],
+      [
+        "RS",
+        700133
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa os dois estados e seus totais corretamente: MA, 190.961, e RS, 700.133. O SQL retorna esses mesmos valores para o período solicitado; as diferenças de nomes das colunas e de ordenação não alteram o resultado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dois totais e seus respectivos estados correspondem exatamente às linhas retornadas pela execução SQL. O filtro seleciona internações com óbito e altas entre 2008-01-01 e 2025-12-31, de residentes em municípios associados a MA ou RS. A frase não afirma uma cobertura ou contagem adicional sem evidência."
+  }
+}

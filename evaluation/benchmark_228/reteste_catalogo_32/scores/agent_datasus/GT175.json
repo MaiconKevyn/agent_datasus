@@ -1,0 +1,56 @@
+{
+  "id": "GT175",
+  "system": "agent_datasus",
+  "category": "taxa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "Feminino",
+        3.412303994516851,
+        123759548,
+        123759548
+      ],
+      [
+        "Masculino",
+        5.572806397078738,
+        88064947,
+        88064947
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa as taxas por sexo: Feminino, 3,41%; Masculino, 5,57%, correspondentes aos valores de referência. O SQL calcula a taxa de óbitos entre AIHs com desfecho informado; os resultados mostram que todas as AIHs têm desfecho informado (_base e _validos_mortalidade são iguais em cada sexo). Os valores com mais casas decimais representam as mesmas taxas arredondadas a duas casas.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os percentuais apresentados correspondem aos resultados da execução, arredondados para duas casas decimais. A unidade de análise, AIHs, é compatível com os dados. Embora o texto fale em desfecho informado, a execução usa COUNT(i.MORTE) como denominador; o catálogo informa que MORTE é booleana e não registra valores nulos, e a evidência mostra que os totais e os denominadores coincidem em cada sexo."
+  }
+}

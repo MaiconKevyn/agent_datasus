@@ -1,0 +1,54 @@
+{
+  "id": "GT064",
+  "original": {
+    "id": "GT064",
+    "difficulty": "easy",
+    "question": "Quantas internações com idade acima de 60 anos?",
+    "query": "SELECT COUNT(*) AS total_internacoes FROM internacoes WHERE \"IDADE\" > 60;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Simple age filter. Result: ~4,791,849",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT COUNT(*) AS total_internacoes FROM internacoes WHERE \"IDADE\" > 60;\n                                                  ^",
+    "seconds": 0.0005893330089747906,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantas internações com idade acima de 60 anos?",
+    "sql": "SELECT COUNT(*) AS total_internacoes FROM internacao WHERE \"IDADE\" > 60",
+    "category": "filtro",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Quantas internações com idade acima de 60 anos?",
+    "reason": "A consulta conta linhas de `internacao` — uma por AIH — com `IDADE > 60`. O catálogo confirma que `IDADE` está em anos completos; portanto, o filtro corresponde à intenção, sem necessidade de conversão ou ajuste. A contagem observada difere da estimativa nas notas da referência, mas isso, por si só, não demonstra erro semântico."
+  },
+  "status": "Corrected",
+  "question": "Quantas internações com idade acima de 60 anos?",
+  "sql": "SELECT COUNT(*) AS total_internacoes FROM internacao WHERE \"IDADE\" > 60",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "total_internacoes"
+    ],
+    "rows": [
+      [
+        51891023
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.07152491604210809
+  },
+  "difficulty": "easy",
+  "category": "filtro",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta final é idêntica à original e o SQL corresponde diretamente: conta linhas da tabela `internacao` com `IDADE > 60`. Como cada linha representa uma AIH/internação, `COUNT(*)` mede internações, não pessoas únicas. `IDADE` está normalizada em anos, então o filtro significa idade acima de 60 anos. Não há joins, denominadores, recortes temporais ou filtros adicionais que alterem o escopo pedido."
+  }
+}

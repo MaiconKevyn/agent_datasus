@@ -1,0 +1,92 @@
+{
+  "id": "GT118",
+  "original": {
+    "id": "GT118",
+    "difficulty": "hard",
+    "question": "Quais são os 10 hospitais com mais de 1000 internações que nunca registraram nenhuma internação em UTI?",
+    "query": "SELECT \"CNES\", COUNT(*) AS total_internacoes FROM internacoes GROUP BY \"CNES\" HAVING COUNT(*) > 1000 AND SUM(CASE WHEN \"VAL_UTI\" > 0 THEN 1 ELSE 0 END) = 0 ORDER BY total_internacoes DESC LIMIT 10;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "HARD: HAVING clause with dual aggregate conditions — COUNT(*) > 1000 AND SUM(CASE WHEN) = 0 (anti-condition). Identifies hospitals that never had a UTI admission. 462 hospitals match total. Top: CNES 2772299 with 109,261 admissions.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT \"CNES\", COUNT(*) AS total_internacoes FROM internacoes GROUP BY \"CNES\" HAVING COUNT(*) > 1000 AND SUM...\n                                                          ^",
+    "seconds": 0.0006161669734865427,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais são os 10 hospitais com mais de 1000 internações que nunca registraram nenhuma internação em UTI?",
+    "sql": "SELECT \"CNES\", COUNT(*) AS total_internacoes FROM internacao GROUP BY \"CNES\" HAVING COUNT(*) > 1000 AND SUM(CASE WHEN MARCA_UTI > 0 THEN 1 ELSE 0 END) = 0 ORDER BY total_internacoes DESC LIMIT 10",
+    "category": "agregacao_simples",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Quais são os 10 hospitais com mais de 1000 internações que nunca registraram nenhuma internação em UTI?",
+    "reason": "A consulta conta internações por CNES, exige mais de 1000 e exclui estabelecimentos com qualquer registro de uso de UTI. MARCA_UTI > 0 é a medida adequada de utilização; VAL_UTI indica valor faturado e não deve definir se houve uso. O resultado pode conter menos de 10 hospitais que atendam aos critérios."
+  },
+  "status": "Corrected",
+  "question": "Quais são os 10 hospitais com mais de 1000 internações que nunca registraram nenhuma internação em UTI?",
+  "sql": "SELECT \"CNES\", COUNT(*) AS total_internacoes FROM internacao GROUP BY \"CNES\" HAVING COUNT(*) > 1000 AND SUM(CASE WHEN MARCA_UTI > 0 THEN 1 ELSE 0 END) = 0 ORDER BY total_internacoes DESC LIMIT 10",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "CNES",
+      "total_internacoes"
+    ],
+    "rows": [
+      [
+        "0010529",
+        197493
+      ],
+      [
+        "2082209",
+        171611
+      ],
+      [
+        "2338114",
+        140128
+      ],
+      [
+        "2351994",
+        128663
+      ],
+      [
+        "2772299",
+        125309
+      ],
+      [
+        "6303153",
+        122035
+      ],
+      [
+        "2006340",
+        117395
+      ],
+      [
+        "2328003",
+        115356
+      ],
+      [
+        "0004170",
+        113215
+      ],
+      [
+        "2577763",
+        113056
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.5023563330178149
+  },
+  "difficulty": "hard",
+  "category": "agregacao_simples",
+  "confirmation": {
+    "ok": true,
+    "reason": "A consulta corresponde à pergunta no escopo observável da base: agrupa as AIHs por CNES, conta internações e seleciona hospitais com mais de 1.000 internações e nenhuma com MARCA_UTI > 0, o indicador correto de uso de UTI. A interpretação de “nunca” fica limitada ao período coberto pela SIHRD9 (2008–2025); a contagem é de internações, não de pessoas únicas."
+  }
+}

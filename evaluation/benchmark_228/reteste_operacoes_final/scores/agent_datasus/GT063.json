@@ -1,0 +1,92 @@
+{
+  "id": "GT063",
+  "system": "agent_datasus",
+  "category": "agregacao_simples",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "idade",
+      "media_dias",
+      "_base",
+      "_validos_media_dias"
+    ],
+    "row_count": 130,
+    "rows": [
+      [
+        0,
+        8.374347494686274,
+        8934410,
+        8934410
+      ],
+      [
+        1,
+        4.511565082338965,
+        5373762,
+        5373762
+      ],
+      [
+        2,
+        3.923093317614563,
+        2463297,
+        2463297
+      ],
+      [
+        3,
+        3.659732570893361,
+        2028575,
+        2028575
+      ],
+      [
+        4,
+        3.4909893854748604,
+        1790000,
+        1790000
+      ],
+      [
+        5,
+        3.367943659344247,
+        1608075,
+        1608075
+      ],
+      [
+        6,
+        3.3569242431091375,
+        1437955,
+        1437955
+      ],
+      [
+        7,
+        3.4064749252556075,
+        1300432,
+        1300432
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": null,
+  "hallucination": null,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "redacao",
+  "reason": "A resposta apresenta as médias por todas as 130 idades, com valores compatíveis com os resultados disponíveis; a ordenação crescente não prejudica o pedido. Porém, a identificação «SIHRD9» não é sustentada pelos dados ou pelo contexto fornecidos. O SQL executado calcula corretamente a média por idade, embora ordene de modo diferente da referência. Não é possível comprovar equivalência integral entre as saídas comparadas: o resultado efetivamente exibido está truncado após a idade 64.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": null,
+    "hallucination": null,
+    "material_contradiction": false,
+    "reason": "A faixa etária em anos completos é compatível com o catálogo, e os valores visíveis na execução — idades 0–99 e 126–129 — correspondem à tabela após arredondamento para duas casas. A execução fornecida não permite verificar os valores das idades 100–125; como a tabela pode estar exibida por amostra, isso não basta para classificá-los como inventados."
+  }
+}

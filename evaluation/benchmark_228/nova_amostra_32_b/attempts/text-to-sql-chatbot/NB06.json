@@ -1,0 +1,46 @@
+{
+  "state": "answered",
+  "answer": "AIHs iniciadas em 2020 — indígenas do sexo feminino: 21.007.",
+  "sql": "SELECT COUNT(*) AS total_aih\nFROM internacao\nWHERE DT_INTER >= DATE '2020-01-01'\n  AND DT_INTER < DATE '2021-01-01'\n  AND RACA_COR = 5\n  AND SEXO = 3",
+  "rows": [
+    [
+      21007
+    ]
+  ],
+  "columns": [
+    "total_aih"
+  ],
+  "sql_seconds": 0.16549570800270885,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.3623863749671727,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12713,
+        "completion_tokens": 288,
+        "total_tokens": 13001,
+        "prompt_tokens_details": {
+          "cached_tokens": 12574,
+          "cache_write_tokens": 136,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 36,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 3.926357291988097,
+  "system": "text-to-sql-chatbot",
+  "id": "NB06",
+  "question": "Quantas AIHs iniciadas em 2020 registraram tanto raça/cor indígena quanto sexo feminino?"
+}

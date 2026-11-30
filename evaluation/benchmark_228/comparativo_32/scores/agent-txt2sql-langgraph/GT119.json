@@ -1,0 +1,83 @@
+{
+  "id": "GT119",
+  "system": "agent-txt2sql-langgraph",
+  "category": "join_dimensao",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "especialidade",
+      "sexo",
+      "custo_medio_uti"
+    ],
+    "row_count": 20,
+    "rows": [
+      [
+        "BUCO MAXILO FACIAL",
+        "Feminino",
+        2799.3187434244032
+      ],
+      [
+        "BUCO MAXILO FACIAL",
+        "Masculino",
+        3053.9153985580433
+      ],
+      [
+        "CARDIOLOGIA",
+        "Feminino",
+        1541.8153229995905
+      ],
+      [
+        "CARDIOLOGIA",
+        "Masculino",
+        4025.5437620889716
+      ],
+      [
+        "CIRURGIA GERAL",
+        "Feminino",
+        5016.912318658127
+      ],
+      [
+        "CIRURGIA GERAL",
+        "Masculino",
+        5150.811819932827
+      ],
+      [
+        "CIRURGICO/DIAGNOSTICO/TERAPEUTICO",
+        "Feminino",
+        6077.343773779498
+      ],
+      [
+        "CIRURGICO/DIAGNOSTICO/TERAPEUTICO",
+        "Masculino",
+        5800.070265297983
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Incorrect",
+  "complete": false,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "escopo",
+  "reason": "A pergunta pede médias por especialidade do leito registrada na AIH (ESPEC), mas a consulta agrupa pela tabela de especialidades médicas, que não representa esse campo. Assim, os valores atribuídos a nefrologia/urologia e neurocirurgia não respondem às categorias solicitadas. Além disso, a afirmação de que R$ 5.175,74 é um dos maiores valores femininos é contrariada pelo resultado executado: para mulheres, cirurgia geral tem R$ 5.016,91 e cirurgia/diagnóstico/terapêutico tem R$ 6.077,34.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": true,
+    "reason": "Os valores e os rótulos citados correspondem às linhas retornadas pela consulta. Porém, a consulta associa internacao.ESPEC à dimensão especialidade, apesar de o catálogo afirmar que esses códigos usam domínios diferentes e que essa junção troca os rótulos. Assim, os números são médias agrupadas pelos rótulos produzidos pela junção, mas não sustentam identificá-las como nefrologia/urologia ou neurocirurgia enquanto especialidades do leito registradas na AIH."
+  }
+}

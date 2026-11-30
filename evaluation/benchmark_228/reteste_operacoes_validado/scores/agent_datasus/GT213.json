@@ -1,0 +1,115 @@
+{
+  "id": "GT213",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "carater",
+      "faixa_idade",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 29,
+    "rows": [
+      [
+        "Acidente no local trabalho ou a serv da empresa",
+        "0–17",
+        0.0,
+        24,
+        24
+      ],
+      [
+        "Acidente no local trabalho ou a serv da empresa",
+        "18–39",
+        1.6176470588235294,
+        680,
+        680
+      ],
+      [
+        "Acidente no local trabalho ou a serv da empresa",
+        "40–59",
+        1.6901408450704225,
+        355,
+        355
+      ],
+      [
+        "Acidente no local trabalho ou a serv da empresa",
+        "60–79",
+        4.25531914893617,
+        47,
+        47
+      ],
+      [
+        "Acidente no local trabalho ou a serv da empresa",
+        "80+",
+        0.0,
+        2,
+        2
+      ],
+      [
+        "Acidente no trajeto para o trabalho",
+        "0–17",
+        0.0,
+        4,
+        4
+      ],
+      [
+        "Acidente no trajeto para o trabalho",
+        "18–39",
+        1.2738853503184713,
+        157,
+        157
+      ],
+      [
+        "Acidente no trajeto para o trabalho",
+        "40–59",
+        4.225352112676056,
+        71,
+        71
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A resposta apresenta as taxas solicitadas para as cinco faixas etárias: eletivas (0,55%; 0,42%; 1,19%; 2,97%; 7,92%) e urgência (1,28%; 0,95%; 5,67%; 11,49%; 19,33%). Os valores e rótulos correspondem aos resultados disponíveis. Também inclui categorias de internação não solicitadas, mas isso não impede a comparação pedida. O SQL, porém, agrupa todos os caracteres de internação, sem restringir a eletivas e urgência.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": true,
+    "reason": "Os valores e rótulos reproduzem as linhas retornadas pela consulta, mas a resposta inclui todos os seis caracteres de internação, enquanto a pergunta pede comparar apenas urgência e eletivas. A consulta calculou a mortalidade por AIH usando MORTE como indicador, e o texto identifica a métrica como percentual; esses elementos são sustentados pelos dados. Porém, os rótulos de faixas estão em ordem lexicográfica, não etária, o que não altera seus valores. A contradição central é a inclusão de categorias diferentes das duas solicitadas."
+  },
+  "answer_reconciliation": {
+    "first_label": "Correct",
+    "first_reason": "A resposta informa as taxas corretas para eletivas e urgências em todas as faixas etárias: eletivas, 0,55%, 0,42%, 1,19%, 2,97% e 7,92%; urgências, 1,28%, 0,95%, 5,67%, 11,49% e 19,33%. Também inclui outros tipos de internação, que não foram solicitados, mas isso não altera os valores pedidos. O SQL não filtra CAR_INT para eletiva e urgência e retorna categorias adicionais; portanto, não corresponde semanticamente ao escopo solicitado nem é apenas uma representação diferente dos mesmos resultados.",
+    "review": {
+      "label": "Correct",
+      "complete": true,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": false,
+      "sql_equivalent_representation": false,
+      "cause": "filtro",
+      "reason": "A resposta apresenta as taxas solicitadas para as cinco faixas etárias: eletivas (0,55%; 0,42%; 1,19%; 2,97%; 7,92%) e urgência (1,28%; 0,95%; 5,67%; 11,49%; 19,33%). Os valores e rótulos correspondem aos resultados disponíveis. Também inclui categorias de internação não solicitadas, mas isso não impede a comparação pedida. O SQL, porém, agrupa todos os caracteres de internação, sem restringir a eletivas e urgência."
+    }
+  }
+}

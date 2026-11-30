@@ -1,0 +1,133 @@
+{
+  "id": "GT122",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_proc",
+      "procedimento",
+      "vinculos",
+      "_base",
+      "soma",
+      "total",
+      "percentual_acumulado"
+    ],
+    "row_count": 111,
+    "rows": [
+      [
+        "0310010039",
+        "PARTO NORMAL",
+        17714531,
+        17714531,
+        17714531,
+        216161697,
+        8.195036977342012
+      ],
+      [
+        "0303140151",
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        11962505,
+        11962505,
+        29677036,
+        216161697,
+        13.729090959162853
+      ],
+      [
+        "0411010034",
+        "PARTO CESARIANO",
+        11426854,
+        11426854,
+        41103890,
+        216161697,
+        19.015343870102946
+      ],
+      [
+        "0303010061",
+        "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+        4765150,
+        4765150,
+        45869040,
+        216161697,
+        21.21978159710691
+      ],
+      [
+        "0303010037",
+        "TRATAMENTO DE OUTRAS DOENCAS BACTERIANAS",
+        4592711,
+        4592711,
+        50461751,
+        216161697,
+        23.34444617170081
+      ],
+      [
+        "0415010012",
+        "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+        4393964,
+        4393964,
+        54855715,
+        216161697,
+        25.377167075071583
+      ],
+      [
+        "0303170093",
+        "TRATAMENTO EM PSIQUIATRIA (POR DIA)",
+        4282808,
+        4282808,
+        59138523,
+        216161697,
+        27.35846536215896
+      ],
+      [
+        "0303140046",
+        "TRATAMENTO DAS DOENCAS CRONICAS DAS VIAS AEREAS INFERIORES",
+        4058453,
+        4058453,
+        63196976,
+        216161697,
+        29.235973290864756
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os procedimentos em ordem decrescente de volume e inclui os respectivos totais e percentuais acumulados até 80%, terminando em 79,96%, com 111 grupos. Os valores e rótulos conferem com os resultados disponíveis; os códigos são informação adicional.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os números, rótulos, percentuais acumulados e o total de 111 grupos são sustentados pela execução fornecida. A participação acumulada final é 79,96%, coerente com o filtro de até 80%. A referência ao intervalo de 2008–2025 é compatível com a cobertura geral da base."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta apresenta a lista solicitada e os itens visíveis na execução coincidem com os valores esperados; a execução também informa 111 linhas. Porém, as prévias estão truncadas, então não é possível confirmar os demais itens da lista nem sustentar todas as alegações do texto. O SQL não reproduz exatamente a junção de referência: substitui o UNION ALL por uma seleção de registros manuais apenas quando o código não aparece na tabela principal, o que pode alterar a associação de nomes e a agregação. Além disso, a checagem disponível informa que os resultados não são equivalentes após a soma decimal.",
+    "review": {
+      "label": "Correct",
+      "complete": true,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": true,
+      "sql_equivalent_representation": true,
+      "cause": "nenhum",
+      "reason": "A resposta apresenta os procedimentos em ordem decrescente de volume e inclui os respectivos totais e percentuais acumulados até 80%, terminando em 79,96%, com 111 grupos. Os valores e rótulos conferem com os resultados disponíveis; os códigos são informação adicional."
+    }
+  }
+}

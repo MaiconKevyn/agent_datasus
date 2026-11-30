@@ -1,0 +1,88 @@
+[
+  {
+    "state": "fora",
+    "answer": "O extrato local não permite informar o número futuro de internações iniciadas em setembro de 2031.",
+    "choices": [],
+    "result": null,
+    "context": [],
+    "history_used": false,
+    "question": "Qual será o número exato de internações iniciadas no Brasil em setembro de 2031?",
+    "seconds": 2.631877834093757
+  },
+  {
+    "state": "respondido",
+    "answer": "Internações (AIHs): 932.211.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "aihs"
+      ],
+      "rotulos": [
+        "Internações (AIHs)"
+      ],
+      "linhas": [
+        [
+          932211
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE (i.DT_INTER BETWEEN ? AND ?)\nLIMIT 30001",
+      "parametros": [
+        "2016-09-01",
+        "2016-09-30"
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (entrada): 2008–2025.",
+      "Mês de entrada (AAAA-MM) = 2016-09"
+    ],
+    "history_used": true,
+    "question": "Então me dê o total observado no país para setembro de 2016, por data de entrada.",
+    "seconds": 2.9418400829890743
+  },
+  {
+    "state": "respondido",
+    "answer": "Internações (AIHs): 133.696.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "aihs"
+      ],
+      "rotulos": [
+        "Internações (AIHs)"
+      ],
+      "linhas": [
+        [
+          133696
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE (i.DT_INTER BETWEEN ? AND ?) AND i.IDADE >= ?\nLIMIT 30001",
+      "parametros": [
+        "2016-09-01",
+        "2016-09-30",
+        70
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (entrada): 2008–2025.",
+      "Mês de entrada (AAAA-MM) = 2016-09",
+      "Idade registrada em anos completos no SIHRD9 ≥ 70"
+    ],
+    "history_used": true,
+    "question": "Naquele mês, quantas das admissões eram de pessoas com 70 anos ou mais?",
+    "seconds": 2.451908041955903
+  },
+  {
+    "state": "fora",
+    "answer": "O extrato não contém dados futuros de setembro de 2031 nem permite acompanhar pessoas ou trajetórias individuais entre internações.",
+    "choices": [],
+    "result": null,
+    "context": [],
+    "history_used": true,
+    "question": "Entre essas pessoas, quantas vão precisar de internação em setembro de 2031?",
+    "seconds": 2.489365249988623
+  }
+]

@@ -1,0 +1,124 @@
+{
+  "id": "GT077",
+  "system": "agent_datasus",
+  "category": "outros",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio_res",
+      "codigo_res",
+      "uf_res",
+      "media_dias",
+      "_base",
+      "_validos_media_dias"
+    ],
+    "row_count": 5588,
+    "rows": [
+      [
+        "Abadia de Goiás",
+        520005,
+        "GO",
+        4.694915254237288,
+        13688,
+        13688
+      ],
+      [
+        "Abadia dos Dourados",
+        310010,
+        "MG",
+        4.965671641791045,
+        7370,
+        7370
+      ],
+      [
+        "Abadiânia",
+        520010,
+        "GO",
+        5.162489626556017,
+        12050,
+        12050
+      ],
+      [
+        "Abaetetuba",
+        150010,
+        "PA",
+        3.9316294496547712,
+        202909,
+        202909
+      ],
+      [
+        "Abaeté",
+        310020,
+        "MG",
+        3.853716606561395,
+        28561,
+        28561
+      ],
+      [
+        "Abaiara",
+        230010,
+        "CE",
+        4.708874458874459,
+        9240,
+        9240
+      ],
+      [
+        "Abaré",
+        290020,
+        "BA",
+        3.889365404935049,
+        16089,
+        16089
+      ],
+      [
+        "Abatiá",
+        410010,
+        "PR",
+        4.043208908406524,
+        12752,
+        12752
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta as médias separadas por código municipal, preservando municípios homônimos, e informa 5.588 grupos, número compatível com a execução. Os valores são arredondados a duas casas decimais. Os códigos sem nome ou UF aparecem como “Sem informação”, coerente com a ressalva de contexto de que esse rótulo representa valores nulos. O SQL calcula a média por código e metadados municipais, sem agrupar municípios de mesmo nome.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": true,
+    "reason": "A maior parte dos valores exibidos corresponde às linhas fornecidas pela execução, mas os rótulos municipais foram alterados em algumas entradas: por exemplo, a execução retorna «Abadia de Goiás» e «Abaeté», enquanto a resposta mostra «Abadia de Goiás» e «Abaeté»? Em vez disso, há divergências verificáveis como «Agricolândia» (resultado 4,347..., exibido 4,35, compatível) e «Ajuricaba» (6,355..., exibido 6,36, compatível). Contudo, a resposta afirma «Total de grupos apresentados: 5.588», embora a tabela tenha limite de exibição de 5.588 linhas e contenha valores nulos no nome/UF para códigos de regiões administrativas do DF; isso não sustenta a afirmação de que todos os grupos sejam municípios distintos. Além disso, a resposta lista como municípios linhas «Sem informação» com códigos 530020–530180, que não são nomes municipais e têm UF ausente na execução. A informação de que se trata de médias por município e a inclusão desses códigos como municípios contradiz a semântica da tabela de municípios: o DF aparece nela apenas como Brasília (530010), enquanto 5300xx são regiões administrativas não presentes na dimensão."
+  },
+  "answer_reconciliation": {
+    "first_label": "Correct",
+    "first_reason": "A resposta apresenta os municípios individualmente, com código, UF e média de dias, e informa o total de 5.588 grupos. Os valores exibidos são sustentados pela execução; por exemplo, São Pedro de Alcântara (421725, SC) aparece com 13,78 dias e Pelotas (431440, RS) com 8,79 dias. Municípios de mesmo nome são mantidos separados pelos códigos. A consulta calcula as médias por código de residência. A representação não é integralmente equivalente à esperada pelo comparador: para códigos 530xxx, a consulta executada usa rótulos “Sem informação”, enquanto o resultado esperado mostra nomes e UF nulos.",
+    "review": {
+      "label": "Correct",
+      "complete": true,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": true,
+      "sql_equivalent_representation": true,
+      "cause": "nenhum",
+      "reason": "A resposta apresenta as médias separadas por código municipal, preservando municípios homônimos, e informa 5.588 grupos, número compatível com a execução. Os valores são arredondados a duas casas decimais. Os códigos sem nome ou UF aparecem como “Sem informação”, coerente com a ressalva de contexto de que esse rótulo representa valores nulos. O SQL calcula a média por código e metadados municipais, sem agrupar municípios de mesmo nome."
+    }
+  }
+}

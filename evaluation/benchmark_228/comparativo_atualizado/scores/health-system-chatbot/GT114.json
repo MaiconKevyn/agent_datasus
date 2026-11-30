@@ -1,0 +1,83 @@
+{
+  "id": "GT114",
+  "system": "health-system-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "metodo_contraceptivo",
+      "internacoes",
+      "percentual"
+    ],
+    "row_count": 13,
+    "rows": [
+      [
+        "Sem informação",
+        37020978,
+        97.88
+      ],
+      [
+        "Preservativo",
+        351270,
+        0.93
+      ],
+      [
+        "Hormônio oral",
+        316376,
+        0.84
+      ],
+      [
+        "Coito interrompido",
+        37108,
+        0.1
+      ],
+      [
+        "LAM",
+        29925,
+        0.08
+      ],
+      [
+        "DIU",
+        24195,
+        0.06
+      ],
+      [
+        "Hormônio injetável",
+        22155,
+        0.06
+      ],
+      [
+        "Diafragma",
+        6754,
+        0.02
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente o total e a proporção de “Sem informação”, além dos valores e percentuais de preservativo e hormônio oral. Porém, a pergunta pede a distribuição dos métodos registrados, e os demais métodos são apenas resumidos como representando individualmente até 0,10%, sem apresentar seus nomes e respectivas contagens. O SQL calcula a distribuição e seus resultados correspondem às categorias e contagens esperadas; a coluna de percentual é apenas adicional.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os totais, percentuais e rótulos citados correspondem ao resultado da consulta. ESPEC = 2 é obstétrico conforme o catálogo; “Sem informação” agrupa valores nulos ou sem correspondência na dimensão, como definido no SQL. Os demais métodos têm percentuais de 0,10% ou menos no resultado."
+  }
+}

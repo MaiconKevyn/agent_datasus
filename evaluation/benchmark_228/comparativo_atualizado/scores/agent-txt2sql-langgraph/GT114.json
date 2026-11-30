@@ -1,0 +1,28 @@
+{
+  "id": "GT114",
+  "system": "agent-txt2sql-langgraph",
+  "category": "join_dimensao",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": false,
+  "replay_ok": false,
+  "replay": {
+    "columns": null,
+    "row_count": 0,
+    "rows": [],
+    "truncated": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... AS metodo_contraceptivo, COUNT(*) AS total_internacoes FROM main.internacoes AS i LEFT JOIN main.contraceptivos AS c...\n                                                                        ^"
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Execution Error",
+  "complete": false,
+  "faithful": null,
+  "hallucination": null,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "execucao",
+  "reason": "(_duckdb.CatalogException) Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... AS metodo_contraceptivo, COUNT(*) AS total_internacoes FROM main.internacoes AS i LEFT JOIN main.contraceptivos AS c...\n                                                                        ^\n[SQL: EXPLAIN SELECT CASE WHEN i.CONTRACEP1 IS NULL OR i.CONTRACEP1 = 0 THEN 'Sem informação' WHEN c.DESCRICAO IS NOT NULL THEN c.DESCRICAO ELSE 'Código sem descrição' END AS metodo_contraceptivo, COUNT(*) AS total_internacoes FROM main.internacoes AS i LEFT JOIN main.contraceptivos AS c ON i.CONTRACEP1 = c.CONTRACEPTIVO WHERE i.ESPEC = 2 GROUP BY 1 ORDER BY total_internacoes DESC, metodo_contraceptivo;]\n(Background on this error at: https://sqlalche.me/e/20/f405)"
+}

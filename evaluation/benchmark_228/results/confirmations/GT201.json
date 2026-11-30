@@ -1,0 +1,169 @@
+{
+  "id": "GT201",
+  "original": {
+    "id": "GT201",
+    "difficulty": "hard",
+    "question": "Qual a taxa anual de mortalidade nas internacoes por COVID ou coronavirus?",
+    "query": "SELECT EXTRACT(YEAR FROM \"DT_INTER\") AS ano, COUNT(*) AS total_internacoes, SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM internacoes WHERE \"DIAG_PRINC\" IN ('B342', 'B972') AND \"DT_INTER\" IS NOT NULL GROUP BY ano ORDER BY ano;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Tema: doencas especificas. Metrica: mortality_rate_time_series. Denominador/escopo: internacoes B342/B972 por ano. Calcula taxa anual de mortalidade para DIAG_PRINC B342/B972.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM internacoes WHERE \"DIAG_PRINC\" IN ('B342', 'B972') AND ...\n                                                                        ^",
+    "seconds": 0.0006845419993624091,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual a taxa anual de mortalidade nas internacoes por COVID ou coronavirus?",
+    "sql": "SELECT year(DT_SAIDA) AS ano, COUNT(*) AS total_internacoes, SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM internacao WHERE \"DIAG_PRINC\" IN ('B342', 'B972') AND DT_SAIDA IS NOT NULL GROUP BY ano ORDER BY ano",
+    "category": "taxa",
+    "prior_reason": "COVID aceita B342 só ou B342+B972."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual a taxa anual de mortalidade durante a internação entre as AIHs cujo diagnóstico principal é B34.2 (B342) ou B97.2 (B972), agrupadas pelo ano de admissão?",
+    "sql": "SELECT year(DT_INTER) AS ano, COUNT(*) AS total_internacoes, SUM(CASE WHEN MORTE = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN MORTE = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM internacao WHERE DIAG_PRINC IN ('B342', 'B972') GROUP BY ano ORDER BY ano",
+    "reason": "A candidata agrupava pelo ano de alta, mas a consulta original define o recorte pelo ano de admissão; o SQL foi ajustado para preservar essa intenção e a pergunta explicita a convenção. Os códigos foram mantidos como diagnóstico principal, sem sugerir que cubram todos os casos de COVID-19.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Qual a taxa anual de mortalidade durante a internação entre as AIHs cujo diagnóstico principal é B34.2 (B342) ou B97.2 (B972), agrupadas pelo ano de admissão?",
+      "reason": "A pergunta mantém o escopo original, define os códigos de diagnóstico principal e explicita que o ano é o da admissão. O SQL calcula, por ano de DT_INTER, a proporção de AIHs com MORTE verdadeira entre as AIHs desses diagnósticos; cada linha de internacao corresponde a uma AIH."
+    }
+  },
+  "status": "Ambiguous",
+  "question": "Qual a taxa anual de mortalidade durante a internação entre as AIHs cujo diagnóstico principal é B34.2 (B342) ou B97.2 (B972), agrupadas pelo ano de admissão?",
+  "sql": "SELECT year(DT_INTER) AS ano, COUNT(*) AS total_internacoes, SUM(CASE WHEN MORTE = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN MORTE = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM internacao WHERE DIAG_PRINC IN ('B342', 'B972') GROUP BY ano ORDER BY ano",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "ano",
+      "total_internacoes",
+      "total_mortes",
+      "taxa_mortalidade"
+    ],
+    "rows": [
+      [
+        2008,
+        4,
+        0,
+        0.0
+      ],
+      [
+        2009,
+        3,
+        0,
+        0.0
+      ],
+      [
+        2010,
+        7,
+        0,
+        0.0
+      ],
+      [
+        2011,
+        6,
+        0,
+        0.0
+      ],
+      [
+        2012,
+        1,
+        0,
+        0.0
+      ],
+      [
+        2013,
+        6,
+        0,
+        0.0
+      ],
+      [
+        2014,
+        6,
+        0,
+        0.0
+      ],
+      [
+        2015,
+        6,
+        0,
+        0.0
+      ],
+      [
+        2016,
+        15,
+        0,
+        0.0
+      ],
+      [
+        2017,
+        16,
+        0,
+        0.0
+      ],
+      [
+        2018,
+        8,
+        0,
+        0.0
+      ],
+      [
+        2019,
+        12,
+        0,
+        0.0
+      ],
+      [
+        2020,
+        542705,
+        115829,
+        21.34
+      ],
+      [
+        2021,
+        1153020,
+        246511,
+        21.38
+      ],
+      [
+        2022,
+        153443,
+        29447,
+        19.19
+      ],
+      [
+        2023,
+        13957,
+        1734,
+        12.42
+      ],
+      [
+        2024,
+        5919,
+        559,
+        9.44
+      ],
+      [
+        2025,
+        2654,
+        211,
+        7.95
+      ]
+    ],
+    "truncated": false,
+    "seconds": 1.1936154160066508
+  },
+  "difficulty": "hard",
+  "category": "taxa",
+  "confirmation": {
+    "ok": false,
+    "status": "Ambiguous",
+    "reason": "A unidade está coerente: cada linha de internacao é uma AIH, e a taxa calculada é a proporção de AIHs com MORTE=true entre as AIHs filtradas; não representa pessoas únicas. B342 é o código de coronavírus usado na prática nesta base, e acrescentar B972 é uma interpretação plausível de “COVID ou coronavirus”; o diagnóstico principal, porém, não equivale a confirmação laboratorial. Agrupar por DT_INTER corresponde à pergunta esclarecida sobre ano de admissão, embora a convenção da base para competência seja DT_SAIDA. O ponto material é que a consulta inclui 2025, cujo período está incompleto, sem ressalva: essa taxa anual não é comparável a anos completos. Além disso, a cobertura de B342 como COVID começa na prática em 2019, então os anos anteriores não devem ser interpretados como série de COVID."
+  }
+}

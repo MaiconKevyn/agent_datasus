@@ -1,0 +1,225 @@
+{
+  "state": "answerable",
+  "answer": "Abaixo estão os três procedimentos com mais AIHs em cada combinação de sexo e faixa etária. Cada AIH foi contada uma única vez por procedimento.\n\n**Feminino**\n- **Menor de 18 anos:** Pneumonias ou influenza (gripe) — 2.274.193; parto normal — 2.120.493; doenças infecciosas intestinais — 1.267.067.\n- **18 a 64 anos:** Parto normal — 15.592.060; parto cesariano — 10.441.176; intercorrências clínicas na gravidez — 3.277.093.\n- **65 anos ou mais:** Pneumonias ou influenza (gripe) — 2.017.122; insuficiência cardíaca — 1.254.740; AVC — 1.041.721.\n\n**Masculino**\n- **Menor de 18 anos:** Pneumonias ou influenza (gripe) — 2.713.024; doenças infecciosas intestinais — 1.392.522; doenças crônicas das vias aéreas inferiores — 868.107.\n- **18 a 64 anos:** Pneumonias ou influenza (gripe) — 1.631.629; cirurgias múltiplas — 1.594.409; atendimento de urgência em clínica médica — 1.196.837.\n- **65 anos ou mais:** Pneumonias ou influenza (gripe) — 1.887.001; insuficiência cardíaca — 1.193.766; AVC — 1.050.630.",
+  "sql": "WITH contagens AS ( SELECT s.DESCRICAO AS sexo, CASE WHEN i.IDADE < 18 THEN 'Menor de 18 anos' WHEN i.IDADE BETWEEN 18 AND 64 THEN '18 a 64 anos' WHEN i.IDADE >= 65 THEN '65 anos ou mais' END AS faixa_etaria, p.PROC_REA, p.NOME_PROC AS procedimento, COUNT(DISTINCT i.N_AIH) AS total_aihs FROM internacao AS i JOIN sexo AS s ON i.SEXO = s.SEXO JOIN internacao_procedimento AS ip ON i.N_AIH = ip.N_AIH JOIN procedimentos AS p ON ip.PROC_REA = p.PROC_REA WHERE i.IDADE IS NOT NULL GROUP BY s.DESCRICAO, faixa_etaria, p.PROC_REA, p.NOME_PROC ), ranqueados AS ( SELECT sexo, faixa_etaria, PROC_REA, procedimento, total_aihs, ROW_NUMBER() OVER ( PARTITION BY sexo, faixa_etaria ORDER BY total_aihs DESC, procedimento, PROC_REA ) AS posicao FROM contagens ) SELECT sexo, faixa_etaria, posicao, PROC_REA, procedimento, total_aihs FROM ranqueados WHERE posicao <= 3 ORDER BY sexo, faixa_etaria, posicao;",
+  "rows": [
+    {
+      "sexo": "Feminino",
+      "faixa_etaria": "18 a 64 anos",
+      "posicao": 1,
+      "PROC_REA": "0310010039",
+      "procedimento": "PARTO NORMAL",
+      "total_aihs": 15592060
+    },
+    {
+      "sexo": "Feminino",
+      "faixa_etaria": "18 a 64 anos",
+      "posicao": 2,
+      "PROC_REA": "0411010034",
+      "procedimento": "PARTO CESARIANO",
+      "total_aihs": 10441176
+    },
+    {
+      "sexo": "Feminino",
+      "faixa_etaria": "18 a 64 anos",
+      "posicao": 3,
+      "PROC_REA": "0303100044",
+      "procedimento": "TRATAMENTO DE INTERCORRENCIAS CLINICAS NA GRAVIDEZ",
+      "total_aihs": 3277093
+    },
+    {
+      "sexo": "Feminino",
+      "faixa_etaria": "65 anos ou mais",
+      "posicao": 1,
+      "PROC_REA": "0303140151",
+      "procedimento": "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+      "total_aihs": 2017122
+    },
+    {
+      "sexo": "Feminino",
+      "faixa_etaria": "65 anos ou mais",
+      "posicao": 2,
+      "PROC_REA": "0303060212",
+      "procedimento": "TRATAMENTO DE INSUFICIENCIA CARDIACA",
+      "total_aihs": 1254740
+    },
+    {
+      "sexo": "Feminino",
+      "faixa_etaria": "65 anos ou mais",
+      "posicao": 3,
+      "PROC_REA": "0303040149",
+      "procedimento": "TRATAMENTO DE ACIDENTE VASCULAR CEREBRAL - AVC (ISQUEMICO OU HEMORRAGICO AGUDO)",
+      "total_aihs": 1041721
+    },
+    {
+      "sexo": "Feminino",
+      "faixa_etaria": "Menor de 18 anos",
+      "posicao": 1,
+      "PROC_REA": "0303140151",
+      "procedimento": "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+      "total_aihs": 2274193
+    },
+    {
+      "sexo": "Feminino",
+      "faixa_etaria": "Menor de 18 anos",
+      "posicao": 2,
+      "PROC_REA": "0310010039",
+      "procedimento": "PARTO NORMAL",
+      "total_aihs": 2120493
+    },
+    {
+      "sexo": "Feminino",
+      "faixa_etaria": "Menor de 18 anos",
+      "posicao": 3,
+      "PROC_REA": "0303010061",
+      "procedimento": "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+      "total_aihs": 1267067
+    },
+    {
+      "sexo": "Masculino",
+      "faixa_etaria": "18 a 64 anos",
+      "posicao": 1,
+      "PROC_REA": "0303140151",
+      "procedimento": "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+      "total_aihs": 1631629
+    },
+    {
+      "sexo": "Masculino",
+      "faixa_etaria": "18 a 64 anos",
+      "posicao": 2,
+      "PROC_REA": "0415010012",
+      "procedimento": "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+      "total_aihs": 1594409
+    },
+    {
+      "sexo": "Masculino",
+      "faixa_etaria": "18 a 64 anos",
+      "posicao": 3,
+      "PROC_REA": "0301060088",
+      "procedimento": "DIAGNOSTICO E/OU ATENDIMENTO DE URGENCIA EM CLINICA MEDICA",
+      "total_aihs": 1196837
+    },
+    {
+      "sexo": "Masculino",
+      "faixa_etaria": "65 anos ou mais",
+      "posicao": 1,
+      "PROC_REA": "0303140151",
+      "procedimento": "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+      "total_aihs": 1887001
+    },
+    {
+      "sexo": "Masculino",
+      "faixa_etaria": "65 anos ou mais",
+      "posicao": 2,
+      "PROC_REA": "0303060212",
+      "procedimento": "TRATAMENTO DE INSUFICIENCIA CARDIACA",
+      "total_aihs": 1193766
+    },
+    {
+      "sexo": "Masculino",
+      "faixa_etaria": "65 anos ou mais",
+      "posicao": 3,
+      "PROC_REA": "0303040149",
+      "procedimento": "TRATAMENTO DE ACIDENTE VASCULAR CEREBRAL - AVC (ISQUEMICO OU HEMORRAGICO AGUDO)",
+      "total_aihs": 1050630
+    },
+    {
+      "sexo": "Masculino",
+      "faixa_etaria": "Menor de 18 anos",
+      "posicao": 1,
+      "PROC_REA": "0303140151",
+      "procedimento": "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+      "total_aihs": 2713024
+    },
+    {
+      "sexo": "Masculino",
+      "faixa_etaria": "Menor de 18 anos",
+      "posicao": 2,
+      "PROC_REA": "0303010061",
+      "procedimento": "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+      "total_aihs": 1392522
+    },
+    {
+      "sexo": "Masculino",
+      "faixa_etaria": "Menor de 18 anos",
+      "posicao": 3,
+      "PROC_REA": "0303140046",
+      "procedimento": "TRATAMENTO DAS DOENCAS CRONICAS DAS VIAS AEREAS INFERIORES",
+      "total_aihs": 868107
+    }
+  ],
+  "error": null,
+  "sql_seconds": 98.50447797775269,
+  "executed": true,
+  "kind": "answered",
+  "latency": 109.53153699997347,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8703,
+        "completion_tokens": 433,
+        "total_tokens": 9136,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 58,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 9365,
+        "completion_tokens": 629,
+        "total_tokens": 9994,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 720,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 188,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 1716,
+        "completion_tokens": 348,
+        "total_tokens": 2064,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1713,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 110.8093197499984,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT227",
+  "question": "Quais são os três procedimentos com maior número de internações para cada combinação de sexo e faixa etária (menor de 18 anos, 18 a 64 anos e 65 anos ou mais)? Conte cada AIH uma única vez por procedimento."
+}

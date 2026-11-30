@@ -1,0 +1,101 @@
+{
+  "id": "GT132",
+  "system": "agent_datasus",
+  "category": "hospital",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf_hosp",
+      "hospital",
+      "cnes",
+      "servico_hospitalar_medio",
+      "aihs",
+      "_base",
+      "_validos_servico_hospitalar_medio"
+    ],
+    "row_count": 6,
+    "rows": [
+      [
+        "MA",
+        "CLINICA SAO FRANCISCO",
+        "2455781",
+        3872.2694292988053,
+        18854,
+        18854,
+        18854
+      ],
+      [
+        "MA",
+        "UTI GRAJAU",
+        "0145602",
+        3839.190936213991,
+        972,
+        972,
+        972
+      ],
+      [
+        "MA",
+        "CLINICA LA RAVARDIERE LTDA",
+        "2698056",
+        3259.4281905780613,
+        28954,
+        28954,
+        28954
+      ],
+      [
+        "RS",
+        "INSTITUTO DE CARDIOLOGIA",
+        "2237849",
+        5167.941618569338,
+        109084,
+        109084,
+        109084
+      ],
+      [
+        "RS",
+        "HOSPITAL SANATORIO PARTENON",
+        "2237121",
+        3934.1267559781063,
+        3471,
+        3471,
+        3471
+      ],
+      [
+        "RS",
+        "HOSPITAL REGIONAL DE SANTA MARIA",
+        "9575936",
+        3030.629031339038,
+        12987,
+        12987,
+        12987
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta lista os três hospitais de cada estado, com os nomes e valores médios correspondentes aos resultados esperados. As contagens de internações também são sustentadas pela execução e todas superam 500. O SQL aplica o filtro de VAL_SH informado, o limite de pelo menos 501 internações e o ranking separado por UF; as colunas auxiliares não alteram os resultados solicitados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os seis hospitais, UFs, CNES, médias arredondadas para centavos e contagens de AIHs correspondem às linhas retornadas pela execução. O filtro exige ao menos 501 AIHs com VAL_SH informado; todas as contagens exibidas atendem a esse critério. A consulta retorna os três primeiros por UF, conforme solicitado."
+  }
+}

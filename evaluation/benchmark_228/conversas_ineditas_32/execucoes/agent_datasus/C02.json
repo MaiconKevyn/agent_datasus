@@ -1,0 +1,133 @@
+[
+  {
+    "state": "esclarecer",
+    "answer": "Para Londrina, no Paraná, escolha o recorte da consulta: local de residência da pessoa ou local do hospital.",
+    "choices": [
+      "Local de residência",
+      "Local do hospital"
+    ],
+    "result": null,
+    "context": [],
+    "history_used": false,
+    "question": "Para Londrina, no Paraná, preciso do volume de internações de urgência iniciadas em agosto de 2019. Qual foi?",
+    "seconds": 2.466734459041618
+  },
+  {
+    "state": "respondido",
+    "answer": "Internações (AIHs): 3.485.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "aihs"
+      ],
+      "rotulos": [
+        "Internações (AIHs)"
+      ],
+      "linhas": [
+        [
+          3485
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN hospital h ON h.CNES = i.CNES\nLEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END\nLEFT JOIN car_int ci ON ci.CAR_INT = i.CAR_INT\nWHERE lower(strip_accents(mh.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(mh.SG_UF)) = lower(strip_accents(?)) AND (i.DT_INTER BETWEEN ? AND ?) AND lower(strip_accents(ci.DESCRICAO)) = lower(strip_accents(?))\nLIMIT 30001",
+      "parametros": [
+        "Londrina",
+        "PR",
+        "2019-08-01",
+        "2019-08-31",
+        "Urgência"
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (entrada): 2008–2025.",
+      "Município do hospital = Londrina",
+      "UF do hospital = PR",
+      "Mês de entrada (AAAA-MM) = 2019-08",
+      "Caráter da internação = Urgência"
+    ],
+    "history_used": true,
+    "question": "Quero pela cidade do hospital que atendeu.",
+    "seconds": 2.777580374968238
+  },
+  {
+    "state": "respondido",
+    "answer": "Internações (AIHs): 1.844.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "aihs"
+      ],
+      "rotulos": [
+        "Internações (AIHs)"
+      ],
+      "linhas": [
+        [
+          1844
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN hospital h ON h.CNES = i.CNES\nLEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END\nLEFT JOIN sexo sx ON sx.SEXO = i.SEXO\nLEFT JOIN car_int ci ON ci.CAR_INT = i.CAR_INT\nWHERE lower(strip_accents(mh.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(mh.SG_UF)) = lower(strip_accents(?)) AND (i.DT_INTER BETWEEN ? AND ?) AND lower(strip_accents(ci.DESCRICAO)) = lower(strip_accents(?)) AND lower(strip_accents(sx.DESCRICAO)) = lower(strip_accents(?))\nLIMIT 30001",
+      "parametros": [
+        "Londrina",
+        "PR",
+        "2019-08-01",
+        "2019-08-31",
+        "Urgência",
+        "Feminino"
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (entrada): 2008–2025.",
+      "Município do hospital = Londrina",
+      "UF do hospital = PR",
+      "Mês de entrada (AAAA-MM) = 2019-08",
+      "Caráter da internação = Urgência",
+      "Sexo = Feminino"
+    ],
+    "history_used": true,
+    "question": "Dentro desse total, conte só as mulheres.",
+    "seconds": 2.7682261670706794
+  },
+  {
+    "state": "respondido",
+    "answer": "Internações (AIHs): 2.496.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "aihs"
+      ],
+      "rotulos": [
+        "Internações (AIHs)"
+      ],
+      "linhas": [
+        [
+          2496
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN hospital h ON h.CNES = i.CNES\nLEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 530010 ELSE h.MUNIC_MOV END\nLEFT JOIN sexo sx ON sx.SEXO = i.SEXO\nLEFT JOIN car_int ci ON ci.CAR_INT = i.CAR_INT\nWHERE lower(strip_accents(mh.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(mh.SG_UF)) = lower(strip_accents(?)) AND (i.DT_INTER BETWEEN ? AND ?) AND lower(strip_accents(ci.DESCRICAO)) = lower(strip_accents(?)) AND lower(strip_accents(sx.DESCRICAO)) = lower(strip_accents(?))\nLIMIT 30001",
+      "parametros": [
+        "Londrina",
+        "PR",
+        "2025-08-01",
+        "2025-08-31",
+        "Urgência",
+        "Feminino"
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (entrada): 2008–2025.",
+      "Município do hospital = Londrina",
+      "UF do hospital = PR",
+      "Mês de entrada (AAAA-MM) = 2025-08",
+      "Caráter da internação = Urgência",
+      "Sexo = Feminino"
+    ],
+    "history_used": true,
+    "question": "Consegue repetir esse último recorte em agosto do ano anterior?",
+    "seconds": 2.5942428330890834
+  }
+]

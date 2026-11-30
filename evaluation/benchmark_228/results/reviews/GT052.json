@@ -1,0 +1,63 @@
+{
+  "id": "GT052",
+  "original": {
+    "id": "GT052",
+    "difficulty": "easy",
+    "question": "Quantos códigos CID-10 distintos existem?",
+    "query": "SELECT COUNT(DISTINCT \"CID\") FROM cid;",
+    "tables": [
+      "cid"
+    ],
+    "notes": "CRITICAL: cid10 table renamed to cid. Result: 14,262 distinct codes",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": true,
+    "columns": [
+      "count(DISTINCT CID)"
+    ],
+    "rows": [
+      [
+        14253
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.0012331249890848994
+  },
+  "candidate": {
+    "question": "Quantos códigos CID-10 estão disponíveis?",
+    "sql": "SELECT COUNT(*) AS total_cids FROM cid",
+    "category": "agregacao_simples",
+    "prior_reason": "'Disponíveis' aceita incluir cid_manuais."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quantos códigos CID-10 distintos existem na tabela cid?",
+    "sql": "SELECT COUNT(DISTINCT CID) FROM cid;",
+    "reason": "A redação candidata, “estão disponíveis”, pode ampliar o escopo para incluir códigos de cid_manuais, diferentemente da intenção original, que consulta cid. Além disso, COUNT(*) conta linhas, não códigos distintos. A consulta corrigida preserva o escopo e a contagem distintos pedidos.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Quantos códigos CID-10 distintos existem na tabela cid?",
+      "reason": "A consulta conta os valores distintos da coluna CID na dimensão cid, conforme a intenção original. O resultado verificado é 14.253; o número 14.262 nas notas de migração não corresponde à contagem observada no catálogo atual."
+    }
+  },
+  "status": "Corrected",
+  "question": "Quantos códigos CID-10 distintos existem na tabela cid?",
+  "sql": "SELECT COUNT(DISTINCT CID) FROM cid;",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "count(DISTINCT CID)"
+    ],
+    "rows": [
+      [
+        14253
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.0013007079833187163
+  },
+  "difficulty": "easy",
+  "category": "agregacao_simples"
+}

@@ -1,9 +1,23 @@
-from decimal import Decimal
+from decimal import Decimal, ROUND_HALF_UP, localcontext
 
 from .query import QueryResult
 
 
-def scalar_answer(plan: dict, res: QueryResult, attempts: int) -> str | None:
+PT_BR = str.maketrans(",.", ".,")
+
+
+def display_value(value, places):
+    if places is None or isinstance(value, bool) or not isinstance(value, (Decimal, int, float)):
+        return value
+    number = Decimal(str(value))
+    if not number.is_finite():
+        return value
+    with localcontext() as ctx:
+        ctx.rounding = ROUND_HALF_UP
+        return format(number, f"z,.{places}f").translate(PT_BR)
+
+
+def scalar_answer(plan: dict, res: QueryResult, attempts: int, places=None) -> str | None:
     spec = plan.get("escalar")
     if (not spec or attempts != 1 or res.truncated
             or res.columns != [spec["coluna"]] or len(res.rows) != 1):
@@ -18,11 +32,13 @@ def scalar_answer(plan: dict, res: QueryResult, attempts: int) -> str | None:
     unit = spec["unidade"]
     if unit == "contagem" and number != number.to_integral_value():
         return None
-    # Keep reported precision, including small rates; currency is displayed in cents.
-    formatted = format(number, ",.2f" if unit == "reais" else ",f")
-    if "." in formatted and unit != "reais":
-        formatted = formatted.rstrip("0").rstrip(".")
-    formatted = formatted.translate(str.maketrans(",.", ".,"))
+    if places is not None:
+        formatted = display_value(number, places)
+    else:
+        formatted = format(number, ",.2f" if unit == "reais" else ",f")
+        if "." in formatted and unit != "reais":
+            formatted = formatted.rstrip("0").rstrip(".")
+        formatted = formatted.translate(PT_BR)
     if unit == "reais":
         formatted = f"R$ {formatted} (valor nominal)"
     else:

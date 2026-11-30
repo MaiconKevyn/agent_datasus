@@ -1,0 +1,55 @@
+{
+  "state": "respondido",
+  "answer": "Códigos de procedimento distintos: 1.488.",
+  "context": [
+    "Unidade de análise: vínculos AIH–procedimento.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Mês de entrada (AAAA-MM) = 2013-03",
+    "Caráter da internação = Urgência"
+  ],
+  "sql": "SELECT count(distinct p.PROC_REA) AS codigos_distintos, count(*) AS _base\nFROM internacao_procedimento p\nLEFT JOIN internacao i ON i.N_AIH = p.N_AIH\nLEFT JOIN car_int ci ON ci.CAR_INT = i.CAR_INT\nWHERE (i.DT_INTER BETWEEN ? AND ?) AND lower(strip_accents(ci.DESCRICAO)) = lower(strip_accents(?))\nLIMIT 30001",
+  "params": [
+    "2013-03-01",
+    "2013-03-31",
+    "Urgência"
+  ],
+  "rows": [
+    [
+      1488
+    ]
+  ],
+  "columns": [
+    "codigos_distintos"
+  ],
+  "sql_seconds": 0.54596,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.1632530000060797,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8394,
+        "input_tokens_details": {
+          "cache_write_tokens": 47,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 47
+          },
+          "cached_tokens": 8344
+        },
+        "output_tokens": 214,
+        "output_tokens_details": {
+          "reasoning_tokens": 78
+        },
+        "total_tokens": 8608
+      }
+    }
+  ],
+  "wall_seconds": 4.343530874932185,
+  "system": "agent_datasus",
+  "id": "NB27",
+  "question": "Entre os registros de procedimentos ligados a AIHs iniciadas em março de 2013, quantos códigos de procedimento distintos aparecem em internações de urgência?"
+}

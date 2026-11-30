@@ -1,0 +1,47 @@
+{
+  "id": "NB26",
+  "system": "text-to-sql-chatbot",
+  "category": "Cadastros e procedimentos",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigos_natureza_distintos"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        6
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 6,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": true,
+  "cause": "filtro",
+  "reason": "A resposta informa corretamente 6 códigos distintos, conforme o resultado obtido, e cobre a pergunta. Porém, o SQL não remove espaços antes de contar; assim, poderia contar valores compostos apenas por espaços, ao contrário da referência, que aplica trim. O resultado exibido coincide com o esperado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A execução retorna 6 códigos distintos de NATUREZA após excluir valores nulos e vazios. O cadastro hospitalar identifica o município do estabelecimento por MUNIC_MOV, então a distinção em relação aos residentes de Londrina é sustentada."
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "GT187",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf_res",
+      "valor_total",
+      "_base",
+      "_validos_valor_total"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "MA",
+        7780473718.55,
+        7794187,
+        7794187
+      ],
+      [
+        "RS",
+        23982815639.2,
+        13478037,
+        13478037
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa os totais de internações por UF de residência para ambos os estados: MA, R$ 7.780.473.718,55, e RS, R$ 23.982.815.639,20. Os valores correspondem aos resultados esperados; as colunas auxiliares da consulta não alteram os totais solicitados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dois valores informados correspondem aos resultados da execução SQL para MA e RS. A consulta agrupa internações pela UF de residência e soma VAL_TOT; os valores e rótulos apresentados estão sustentados pelos dados."
+  }
+}

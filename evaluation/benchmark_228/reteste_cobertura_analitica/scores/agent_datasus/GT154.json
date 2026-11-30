@@ -1,0 +1,49 @@
+{
+  "id": "GT154",
+  "system": "agent_datasus",
+  "category": "temporal",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        17340897,
+        17340897
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 17340897,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 17.340.897 internações, igual ao resultado esperado para entradas no mês de janeiro em qualquer ano. O SQL conta as internações com mês de entrada igual a 1; a coluna auxiliar _base não altera o valor solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A resposta informa 17.340.897 internações, exatamente o resultado da consulta para month(DT_INTER) = 1. A unidade AIH e o uso da data de entrada também estão sustentados pelo contexto."
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "GT060",
+  "system": "agent_datasus",
+  "category": "agregacao_simples",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "valor_medio",
+      "_base",
+      "_validos_valor_medio"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1601.577403367475,
+        211824495,
+        211824495
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1601.5774033675011,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa a média nominal por AIH de R$ 1.601,58, arredondando corretamente a média calculada de R$ 1.601,5774. O resultado usa todas as 211.824.495 internações com valor válido e corresponde ao período coberto pela base.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A execução mostra média de VAL_TOT de R$ 1.601,5774 por AIH, arredondada corretamente para R$ 1.601,58. O catálogo confirma que VAL_TOT é o valor total da AIH em reais e que a média da base é R$ 1.601,58. A base contém 211.824.495 AIHs e cobre altas de 2008 a 2025; a menção a anos disponíveis é compatível com esse intervalo."
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "GT037",
+  "original": {
+    "id": "GT037",
+    "difficulty": "medium",
+    "question": "Quantos pacientes nasceram antes de 1950?",
+    "query": "SELECT COUNT(*) AS nascidos_antes_1950 FROM internacoes WHERE EXTRACT(YEAR FROM \"NASC\") < 1950;",
+    "tables": [
+      "internacoes"
+    ],
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT COUNT(*) AS nascidos_antes_1950 FROM internacoes WHERE EXTRACT(YEAR FROM \"NASC\") < 1950;\n                                                    ^",
+    "seconds": 0.0006316250073723495,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantos pacientes nasceram antes de 1950?",
+    "sql": "SELECT COUNT(*) AS nascidos_antes_1950 FROM internacao WHERE year(\"NASC\") < 1950",
+    "category": "temporal",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Invalid",
+    "question": "Quantos pacientes nasceram antes de 1950?",
+    "reason": "A tabela registra uma linha por AIH, não por paciente, e o catálogo não identifica uma chave única de paciente. A consulta conta internações de pessoas com data de nascimento anterior a 1950; não permite contar pacientes únicos. Não há ajuste verificável que responda à intenção original."
+  },
+  "status": "Invalid",
+  "question": "Quantos pacientes nasceram antes de 1950?",
+  "sql": "SELECT COUNT(*) AS nascidos_antes_1950 FROM internacao WHERE year(\"NASC\") < 1950",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "nascidos_antes_1950"
+    ],
+    "rows": [
+      [
+        35861281
+      ]
+    ],
+    "truncated": false,
+    "seconds": 1.6925502080121078
+  },
+  "difficulty": "medium",
+  "category": "temporal"
+}

@@ -1,0 +1,77 @@
+{
+  "id": "GT131",
+  "original": {
+    "id": "GT131",
+    "difficulty": "hard",
+    "question": "Quais são os 5 procedimentos mais realizados em internações de pacientes indígenas?",
+    "query": "SELECT p.\"NOME_PROC\", COUNT(*) AS total_procedimentos FROM internacao_procedimento a JOIN procedimentos p ON a.\"PROC_REA\" = p.\"PROC_REA\" JOIN internacoes i ON a.\"N_AIH\" = i.\"N_AIH\" WHERE i.\"RACA_COR\" = 5 GROUP BY p.\"NOME_PROC\" ORDER BY total_procedimentos DESC LIMIT 5;",
+    "tables": [
+      "internacao_procedimento",
+      "procedimentos",
+      "internacoes"
+    ],
+    "notes": "HARD: 3-table JOIN (internacao_procedimento + procedimentos + internacoes) + RACA_COR = 5 filter (indigenous). Non-obvious join chain: internacao_procedimento→procedimentos via PROC_REA, internacao_procedimento→internacoes via N_AIH. Result: PARTO NORMAL 24,746; TRATAMENTO DE PNEUMONIAS 16,110; PARTO CESARIANO 8,156.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... a JOIN procedimentos p ON a.\"PROC_REA\" = p.\"PROC_REA\" JOIN internacoes i ON a.\"N_AIH\" = i.\"N_AIH\" WHERE i.\"RACA_COR...\n                                                                       ^",
+    "seconds": 0.0008130419882945716,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais são os 5 procedimentos mais realizados em internações de pacientes indígenas?",
+    "sql": "SELECT p.NOME_PROC AS procedimento, COUNT(DISTINCT ip.N_AIH) AS total\nFROM internacao_procedimento ip JOIN internacao i ON i.N_AIH = ip.N_AIH\nJOIN procedimentos p ON ip.PROC_REA = p.PROC_REA\nWHERE i.RACA_COR = 5 GROUP BY 1 ORDER BY total DESC LIMIT 5",
+    "category": "join_dimensao",
+    "prior_reason": "PROC_REA migrado; RACA_COR é numérico no sihrd9 (5 = indígena)."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais são os 5 procedimentos mais frequentes entre as internações de pacientes indígenas registradas no SIH-RD de 2008 a 2025, contando cada procedimento no máximo uma vez por internação?",
+    "sql": "WITH procedimentos_completos AS (\n  SELECT PROC_REA, NOME_PROC FROM procedimentos\n  UNION\n  SELECT PROC_REA, NOME_PROC FROM procedimentos_manuais\n)\nSELECT p.NOME_PROC AS procedimento,\n       COUNT(DISTINCT ip.N_AIH) AS total_internacoes\nFROM internacao_procedimento ip\nJOIN internacao i ON i.N_AIH = ip.N_AIH\nLEFT JOIN procedimentos_completos p ON ip.PROC_REA = p.PROC_REA\nWHERE i.RACA_COR = 5\nGROUP BY p.PROC_REA, p.NOME_PROC\nORDER BY total_internacoes DESC\nLIMIT 5",
+    "reason": "O filtro RACA_COR = 5 identifica pacientes indígenas, e contar AIHs distintas evita contabilizar repetidamente o mesmo procedimento em internações longas. A junção candidata apenas com procedimentos exclui códigos presentes somente em procedimentos_manuais; a consulta corrigida inclui ambas as dimensões. A pergunta explicita o período coberto e a unidade de contagem.",
+    "second_review": {
+      "status": "Corrected",
+      "question": "Quais são os 5 procedimentos mais realizados nas internações de pacientes indígenas registradas no SIH-RD entre 2008 e 2025, contando os registros de procedimento, inclusive repetições do mesmo procedimento na mesma internação?",
+      "sql": "WITH procedimentos_completos AS (\n  SELECT PROC_REA, NOME_PROC FROM procedimentos\n  UNION ALL\n  SELECT PROC_REA, NOME_PROC FROM procedimentos_manuais\n)\nSELECT p.NOME_PROC AS procedimento,\n       COUNT(*) AS total_registros\nFROM internacao_procedimento ip\nJOIN internacao i ON i.N_AIH = ip.N_AIH\nLEFT JOIN procedimentos_completos p ON p.PROC_REA = ip.PROC_REA\nWHERE i.RACA_COR = 5\nGROUP BY ip.PROC_REA, p.NOME_PROC\nORDER BY total_registros DESC\nLIMIT 5",
+      "reason": "A candidata mudou o construto: contar AIHs distintas por procedimento elimina as repetições registradas na mesma internação, enquanto a pergunta original pede procedimentos mais realizados e o SQL original contava linhas de procedimento. O catálogo informa que algumas AIHs têm linhas repetidas do mesmo procedimento. A junção somente com `procedimentos` também excluiria códigos existentes apenas em `procedimentos_manuais`; a consulta corrigida inclui ambas as dimensões e preserva as linhas de procedimento. O período especificado corresponde aos anos disponíveis na base."
+    }
+  },
+  "status": "Unverifiable",
+  "question": "Quais são os 5 procedimentos mais frequentes entre as internações de pacientes indígenas registradas no SIH-RD de 2008 a 2025, contando cada procedimento no máximo uma vez por internação?",
+  "sql": "WITH procedimentos_completos AS (\n  SELECT PROC_REA, NOME_PROC FROM procedimentos\n  UNION\n  SELECT PROC_REA, NOME_PROC FROM procedimentos_manuais\n)\nSELECT p.NOME_PROC AS procedimento,\n       COUNT(DISTINCT ip.N_AIH) AS total_internacoes\nFROM internacao_procedimento ip\nJOIN internacao i ON i.N_AIH = ip.N_AIH\nLEFT JOIN procedimentos_completos p ON ip.PROC_REA = p.PROC_REA\nWHERE i.RACA_COR = 5\nGROUP BY p.PROC_REA, p.NOME_PROC\nORDER BY total_internacoes DESC\nLIMIT 5",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "procedimento",
+      "total_internacoes"
+    ],
+    "rows": [
+      [
+        "PARTO NORMAL",
+        115069
+      ],
+      [
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        82266
+      ],
+      [
+        "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+        40330
+      ],
+      [
+        "PARTO CESARIANO",
+        35339
+      ],
+      [
+        "TRATAMENTO DE INTERCORRENCIAS CLINICAS NA GRAVIDEZ",
+        15014
+      ]
+    ],
+    "truncated": false,
+    "seconds": 1.9418827079935
+  },
+  "difficulty": "hard",
+  "category": "join_dimensao"
+}

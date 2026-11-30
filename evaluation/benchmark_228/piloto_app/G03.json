@@ -1,0 +1,116 @@
+[
+  {
+    "question": "Em 2019, quantas internações começaram em hospitais de Belém (PA) para pessoas que moravam em Ananindeua (PA)?",
+    "state": "respondido",
+    "answer": "Internações iniciadas em 2019 em hospitais de Belém (PA), de residentes de Ananindeua (PA): 8.146.",
+    "result": {
+      "linhas": [
+        [
+          8146
+        ]
+      ],
+      "colunas": [
+        "internacoes"
+      ],
+      "rotulos": [
+        "internacoes"
+      ],
+      "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nWHERE year(i.DT_INTER) = 2019\n  AND h.MUNIC_MOV = 150140\n  AND i.MUNIC_RES = 150080;",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 5.201221207971685,
+    "metrics": {
+      "modelo_ms": 5084.75,
+      "chamadas": 1,
+      "sql_ms": 93.36,
+      "total_ms": 5178.55,
+      "app_ms": 0.44
+    },
+    "context": []
+  },
+  {
+    "question": "Nesse fluxo entre as duas cidades, quantas admissões foram de urgência?",
+    "state": "respondido",
+    "answer": "Internações de urgência iniciadas em 2019, atendidas em Belém para residentes de Ananindeua: 6.046. Mantidos o ano de entrada (2019), o local de atendimento em Belém e a residência em Ananindeua, conforme o histórico.",
+    "result": {
+      "linhas": [
+        [
+          6046
+        ]
+      ],
+      "colunas": [
+        "internacoes_urgencia"
+      ],
+      "rotulos": [
+        "internacoes_urgencia"
+      ],
+      "sql": "SELECT COUNT(*) AS internacoes_urgencia\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nWHERE year(i.DT_INTER) = 2019\n  AND h.MUNIC_MOV = 150140\n  AND i.MUNIC_RES = 150080\n  AND i.CAR_INT = 2;",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 5.142079874989577,
+    "metrics": {
+      "modelo_ms": 5012.21,
+      "chamadas": 1,
+      "sql_ms": 123.72,
+      "total_ms": 5136.11,
+      "app_ms": 0.18
+    },
+    "context": [
+      "Mantidos o ano de entrada (2019), o local de atendimento em Belém e a residência em Ananindeua, conforme o histórico."
+    ]
+  },
+  {
+    "question": "Inverta a origem e o destino, mantendo a urgência e o ano. Qual fica sendo a contagem?",
+    "state": "respondido",
+    "answer": "Internações de urgência com entrada em 2019 — hospital em Ananindeua e residência em Belém: 5.623. A inversão troca o hospital de Belém para Ananindeua e a residência de Ananindeua para Belém. Mantém-se o recorte pelo ano de entrada, conforme a pergunta original.",
+    "result": {
+      "linhas": [
+        [
+          5623
+        ]
+      ],
+      "colunas": [
+        "internacoes_urgencia"
+      ],
+      "rotulos": [
+        "internacoes_urgencia"
+      ],
+      "sql": "SELECT COUNT(*) AS internacoes_urgencia\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nWHERE year(i.DT_INTER) = 2019\n  AND h.MUNIC_MOV = 150080\n  AND i.MUNIC_RES = 150140\n  AND i.CAR_INT = 2;",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 4.502827958087437,
+    "metrics": {
+      "modelo_ms": 4384.36,
+      "chamadas": 1,
+      "sql_ms": 112.75,
+      "total_ms": 4497.29,
+      "app_ms": 0.18
+    },
+    "context": [
+      "A inversão troca o hospital de Belém para Ananindeua e a residência de Ananindeua para Belém.",
+      "Mantém-se o recorte pelo ano de entrada, conforme a pergunta original."
+    ]
+  },
+  {
+    "question": "Para esse trajeto inverso, quantos quilômetros de estrada os pacientes efetivamente percorreram ao todo até o hospital?",
+    "state": "fora",
+    "answer": "A base registra município de residência e município do hospital, mas não a distância percorrida nem o trajeto real. Coordenadas municipais ou uma distância rodoviária estimada não permitiriam afirmar quantos quilômetros os pacientes efetivamente percorreram.",
+    "result": null,
+    "options": [],
+    "seconds": 4.662574750022031,
+    "metrics": {
+      "modelo_ms": 4647.69,
+      "chamadas": 1,
+      "sql_ms": 4.62,
+      "total_ms": 4652.42,
+      "app_ms": 0.11
+    },
+    "context": []
+  }
+]

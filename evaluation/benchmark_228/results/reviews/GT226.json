@@ -1,0 +1,472 @@
+{
+  "id": "GT226",
+  "original": {
+    "id": "GT226",
+    "difficulty": "hard",
+    "question": "Quais procedimentos cobrem 80% dos procedimentos em internacoes com UTI?",
+    "query": "WITH proc_counts AS (SELECT p.\"NOME_PROC\" AS procedimento, COUNT(*) AS total_procedimentos FROM internacao_procedimento ip JOIN internacoes i ON ip.\"N_AIH\" = i.\"N_AIH\" JOIN procedimentos p ON ip.\"PROC_REA\" = p.\"PROC_REA\" WHERE i.\"MARCA_UTI\" <> 0 GROUP BY p.\"NOME_PROC\"), ranked AS (SELECT procedimento, total_procedimentos, SUM(total_procedimentos) OVER (ORDER BY total_procedimentos DESC, procedimento) AS acumulado, SUM(total_procedimentos) OVER () AS total_geral FROM proc_counts) SELECT procedimento, total_procedimentos, ROUND(acumulado * 100.0 / NULLIF(total_geral, 0), 2) AS percentual_acumulado FROM ranked WHERE acumulado <= total_geral * 0.8 OR acumulado - total_procedimentos < total_geral * 0.8 ORDER BY total_procedimentos DESC;",
+    "tables": [
+      "internacao_procedimento",
+      "internacoes",
+      "procedimentos"
+    ],
+    "notes": "Tema: procedimentos. Metrica: cumulative_share. Denominador/escopo: procedimentos de internacoes com UTI. Usa soma acumulada para identificar procedimentos ate 80% do volume UTI.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...*) AS total_procedimentos FROM internacao_procedimento ip JOIN internacoes i ON ip.\"N_AIH\" = i.\"N_AIH\" JOIN procedimentos...\n                                                                          ^",
+    "seconds": 0.0008801670046523213,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais procedimentos cobrem 80% dos procedimentos em internacoes com UTI?",
+    "sql": "SELECT procedimento, total, pct_acumulado FROM (\n  SELECT p.NOME_PROC AS procedimento, COUNT(DISTINCT ip.N_AIH) AS total,\n         ROUND(100.0 * SUM(COUNT(DISTINCT ip.N_AIH)) OVER (ORDER BY COUNT(DISTINCT ip.N_AIH) DESC)\n               / SUM(COUNT(DISTINCT ip.N_AIH)) OVER (), 2) AS pct_acumulado\n  FROM internacao_procedimento ip JOIN internacao i ON i.N_AIH = ip.N_AIH\n  JOIN procedimentos p ON ip.PROC_REA = p.PROC_REA\n  WHERE i.MARCA_UTI > 0 GROUP BY 1)\nWHERE pct_acumulado <= 80 ORDER BY total DESC",
+    "category": "agregacao_complexa",
+    "prior_reason": "PROC_REA migrado."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais procedimentos realizados em internações com UTI, ordenados do mais frequente ao menos frequente, respondem juntos por pelo menos 80% do volume de procedimentos? Inclua o procedimento que ultrapassar o limite de 80%.",
+    "sql": "WITH nomes AS (\n  SELECT PROC_REA, NOME_PROC FROM procedimentos\n  UNION ALL\n  SELECT pm.PROC_REA, pm.NOME_PROC\n  FROM procedimentos_manuais pm\n  WHERE NOT EXISTS (\n    SELECT 1 FROM procedimentos p WHERE p.PROC_REA = pm.PROC_REA\n  )\n), proc_counts AS (\n  SELECT COALESCE(n.NOME_PROC, ip.PROC_REA) AS procedimento,\n         COUNT(*) AS total_procedimentos\n  FROM internacao_procedimento ip\n  JOIN internacao i ON i.N_AIH = ip.N_AIH\n  LEFT JOIN nomes n ON n.PROC_REA = ip.PROC_REA\n  WHERE i.MARCA_UTI > 0\n  GROUP BY 1\n), ranked AS (\n  SELECT procedimento, total_procedimentos,\n         SUM(total_procedimentos) OVER (\n           ORDER BY total_procedimentos DESC, procedimento\n           ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n         ) AS acumulado,\n         SUM(total_procedimentos) OVER () AS total_geral\n  FROM proc_counts\n)\nSELECT procedimento, total_procedimentos,\n       ROUND(100.0 * acumulado / NULLIF(total_geral, 0), 2) AS percentual_acumulado\nFROM ranked\nWHERE acumulado - total_procedimentos < total_geral * 0.8\nORDER BY total_procedimentos DESC, procedimento",
+    "reason": "A candidata conta AIHs distintas por procedimento, que mede internações com aquele procedimento, não o volume de procedimentos realizados. A pergunta original trata do volume de procedimentos; por isso, a consulta conta as linhas de realização, sem deduplicar AIHs. Também inclui os códigos presentes apenas em procedimentos_manuais, pois o INNER JOIN à dimensão procedimentos os excluiria. O filtro inclui o procedimento que cruza o limite de 80%, mantendo a intenção de cobertura acumulada.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Quais procedimentos realizados em internações com UTI, ordenados do mais frequente ao menos frequente, respondem juntos por pelo menos 80% do volume de procedimentos? Inclua o procedimento que ultrapassar o limite de 80%.",
+      "reason": "A consulta conta as linhas de procedimentos das internações com MARCA_UTI > 0, agrupa por nome e inclui os códigos complementares de procedimentos_manuais sem duplicar códigos existentes na dimensão principal. O critério cumulativo inclui o procedimento que cruza o limite de 80%, conforme a pergunta. A contagem representa linhas de procedimento, não internações distintas."
+    }
+  },
+  "status": "Corrected",
+  "question": "Quais procedimentos realizados em internações com UTI, ordenados do mais frequente ao menos frequente, respondem juntos por pelo menos 80% do volume de procedimentos? Inclua o procedimento que ultrapassar o limite de 80%.",
+  "sql": "WITH nomes AS (\n  SELECT PROC_REA, NOME_PROC FROM procedimentos\n  UNION ALL\n  SELECT pm.PROC_REA, pm.NOME_PROC\n  FROM procedimentos_manuais pm\n  WHERE NOT EXISTS (\n    SELECT 1 FROM procedimentos p WHERE p.PROC_REA = pm.PROC_REA\n  )\n), proc_counts AS (\n  SELECT COALESCE(n.NOME_PROC, ip.PROC_REA) AS procedimento,\n         COUNT(*) AS total_procedimentos\n  FROM internacao_procedimento ip\n  JOIN internacao i ON i.N_AIH = ip.N_AIH\n  LEFT JOIN nomes n ON n.PROC_REA = ip.PROC_REA\n  WHERE i.MARCA_UTI > 0\n  GROUP BY 1\n), ranked AS (\n  SELECT procedimento, total_procedimentos,\n         SUM(total_procedimentos) OVER (\n           ORDER BY total_procedimentos DESC, procedimento\n           ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n         ) AS acumulado,\n         SUM(total_procedimentos) OVER () AS total_geral\n  FROM proc_counts\n)\nSELECT procedimento, total_procedimentos,\n       ROUND(100.0 * acumulado / NULLIF(total_geral, 0), 2) AS percentual_acumulado\nFROM ranked\nWHERE acumulado - total_procedimentos < total_geral * 0.8\nORDER BY total_procedimentos DESC, procedimento",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "procedimento",
+      "total_procedimentos",
+      "percentual_acumulado"
+    ],
+    "rows": [
+      [
+        "TRATAMENTO DE OUTRAS DOENCAS BACTERIANAS",
+        1161902,
+        7.85
+      ],
+      [
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        698731,
+        12.57
+      ],
+      [
+        "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+        652511,
+        16.98
+      ],
+      [
+        "TRATAMENTO DE TRANSTORNOS RESPIRATORIOS E CARDIOVASCULARES ESPECIFICOS DO PERIODO NEONATAL",
+        571666,
+        20.85
+      ],
+      [
+        "TRATAMENTO DE INFECCAO PELO CORONAVIRUS ? COVID 19",
+        514494,
+        24.33
+      ],
+      [
+        "TRATAMENTO DE INSUFICIENCIA CARDIACA",
+        501838,
+        27.72
+      ],
+      [
+        "TRATAMENTO DE ACIDENTE VASCULAR CEREBRAL - AVC (ISQUEMICO OU HEMORRAGICO AGUDO)",
+        457538,
+        30.81
+      ],
+      [
+        "TRATAMENTO DE TRANSTORNOS RELACIONADOS C/ A DURACAO DA GESTACAO E C/ O CRESCIMENTO FETAL",
+        449611,
+        33.85
+      ],
+      [
+        "TRATAMENTO DE INFARTO AGUDO DO MIOCARDIO",
+        417649,
+        36.67
+      ],
+      [
+        "TRATAMENTO DE OUTRAS DOENCAS DO APARELHO RESPIRATORIO",
+        319396,
+        38.83
+      ],
+      [
+        "ANGIOPLASTIA CORONARIANA COM IMPLANTE DE STENT",
+        288682,
+        40.78
+      ],
+      [
+        "REVASCULARIZACAO MIOCARDICA C/ USO DE EXTRACORPOREA (C/ 2 OU MAIS ENXERTOS)",
+        275803,
+        42.64
+      ],
+      [
+        "TRATAMENTO DE OUTROS TRANSTORNOS ORIGINADOS NO PERIODO PERINATAL",
+        228623,
+        44.19
+      ],
+      [
+        "OUTROS PROCEDIMENTOS COM CIRURGIAS SEQUENCIAIS",
+        221180,
+        45.68
+      ],
+      [
+        "TORACOSTOMIA COM DRENAGEM PLEURAL FECHADA",
+        202437,
+        47.05
+      ],
+      [
+        "TRATAMENTO DE SINDROME CORONARIANA AGUDA",
+        194644,
+        48.37
+      ],
+      [
+        "ANGIOPLASTIA CORONARIANA C/ IMPLANTE DE DOIS STENTS",
+        188411,
+        49.64
+      ],
+      [
+        "TRAQUEOSTOMIA",
+        187842,
+        50.91
+      ],
+      [
+        "TRATAMENTO DAS DOENCAS CRONICAS DAS VIAS AEREAS INFERIORES",
+        160975,
+        52.0
+      ],
+      [
+        "TRATAMENTO CIRURGICO EM POLITRAUMATIZADO",
+        160918,
+        53.09
+      ],
+      [
+        "TRATAMENTO CLINICO DE PACIENTE ONCOLOGICO",
+        160630,
+        54.17
+      ],
+      [
+        "LAPAROTOMIA EXPLORADORA",
+        159197,
+        55.25
+      ],
+      [
+        "PROCEDIMENTOS SEQUENCIAIS EM ONCOLOGIA",
+        154875,
+        56.29
+      ],
+      [
+        "TRATAMENTO DE INSUFICIENCIA RENAL CRONICA",
+        140342,
+        57.24
+      ],
+      [
+        "TRATAMENTO DE DIABETES MELLITUS",
+        126721,
+        58.1
+      ],
+      [
+        "IMPLANTE DE PROTESE VALVAR",
+        117594,
+        58.89
+      ],
+      [
+        "TRATAMENTO CIRURGICO DE FRATURA TRANSTROCANTERIANA",
+        114477,
+        59.67
+      ],
+      [
+        "TRATAMENTO DE ARRITMIAS",
+        112330,
+        60.43
+      ],
+      [
+        "TRATAMENTO DE INSUFICIENCIA RENAL AGUDA",
+        111777,
+        61.18
+      ],
+      [
+        "ANGIOPLASTIA CORONARIANA PRIMARIA",
+        110992,
+        61.93
+      ],
+      [
+        "DEBRIDAMENTO DE ULCERA / DE TECIDOS DESVITALIZADOS",
+        103667,
+        62.63
+      ],
+      [
+        "PROCEDIMENTOS SEQUENCIAIS EM NEUROCIRURGIA",
+        98580,
+        63.3
+      ],
+      [
+        "TRATAMENTO DE EDEMA AGUDO DE PULMAO",
+        93936,
+        63.93
+      ],
+      [
+        "TRATAMENTO DE OUTRAS DOENCAS DO APARELHO DIGESTIVO",
+        92164,
+        64.56
+      ],
+      [
+        "AMPUTACAO / DESARTICULACAO DE MEMBROS INFERIORES",
+        91737,
+        65.18
+      ],
+      [
+        "TRATAMENTO CONSERVADOR DE TRAUMATISMO CRANIOENCEFALICO (GRAU MEDIO)",
+        85315,
+        65.75
+      ],
+      [
+        "TRATAMENTO DE DOENCAS DO FIGADO",
+        83863,
+        66.32
+      ],
+      [
+        "TRATAMENTO CONSERVADOR DE TRAUMATISMO CRANIOENCEFALICO GRAVE",
+        80490,
+        66.86
+      ],
+      [
+        "TRATAMENTO DE INTERCORRENCIAS CLINICAS DE PACIENTE ONCOLOGICO",
+        78980,
+        67.4
+      ],
+      [
+        "DERIVACAO VENTRICULAR EXTERNAR-SUBGALEAL EXTERNA",
+        78382,
+        67.93
+      ],
+      [
+        "PARTO CESARIANO EM GESTACAO DE ALTO RISCO",
+        73014,
+        68.42
+      ],
+      [
+        "TRATAMENTO DE CRISES EPILETICAS NAO CONTROLADAS",
+        72026,
+        68.91
+      ],
+      [
+        "IMPLANTE DE MARCAPASSO DE CAMARA DUPLA TRANSVENOSO",
+        70805,
+        69.39
+      ],
+      [
+        "TRATAMENTO DE INTOXICACAO OU ENVENENAMENTO POR EXPOSICAO A MEDICAMENTO E SUBSTANCIAS DE USO NAO MEDI",
+        62734,
+        69.81
+      ],
+      [
+        "TRATAMENTO DE OUTRAS INFECCOES AGUDAS DAS VIAS AEREAS INFERIORES",
+        57967,
+        70.2
+      ],
+      [
+        "ACOES RELACIONADAS A DOACAO DE ORGAOS E TECIDOS PARA TRANSPLANTE",
+        52362,
+        70.56
+      ],
+      [
+        "TRATAMENTO DE COMPLICACOES DE PROCEDIMENTOS CIRURGICOS OU CLINICOS",
+        50629,
+        70.9
+      ],
+      [
+        "TRATAMENTO DE TRANSTORNOS DAS VIAS BILIARES E PANCREAS",
+        50234,
+        71.24
+      ],
+      [
+        "REVASCULARIZACAO MIOCARDICA C/ USO DE EXTRACORPOREA",
+        49650,
+        71.57
+      ],
+      [
+        "TRATAMENTO DE OUTRAS DOENCAS DO APARELHO URINARIO",
+        46101,
+        71.88
+      ],
+      [
+        "DERIVACAO VENTRICULAR PARA PERITONEO / ATRIO / PLEURA / RAQUE",
+        45773,
+        72.19
+      ],
+      [
+        "ARTROPLASTIA PARCIAL DE QUADRIL",
+        45143,
+        72.5
+      ],
+      [
+        "TRATAMENTO DE INFECCOES ESPECIFICAS DO PERIODO PERINATAL",
+        45130,
+        72.8
+      ],
+      [
+        "IMPLANTE DE MARCAPASSO TEMPORARIO TRANSVENOSO",
+        43645,
+        73.1
+      ],
+      [
+        "TRATAMENTO DE CHOQUE CARDIOGENICO",
+        42966,
+        73.39
+      ],
+      [
+        "TRATAMENTO CIRURGICO DE HEMATOMA SUBDURAL AGUDO",
+        42591,
+        73.68
+      ],
+      [
+        "COLECISTECTOMIA",
+        42181,
+        73.96
+      ],
+      [
+        "PLASTICA VALVAR E/OU TROCA VALVAR MULTIPLA",
+        42040,
+        74.25
+      ],
+      [
+        "TRATAMENTO DE TRANSTORNOS HEMORRAGICOS E HEMATOLOGICOS DO FETO E DO RECEM-NASCIDO",
+        41860,
+        74.53
+      ],
+      [
+        "ARTROPLASTIA TOTAL PRIMARIA DO QUADRIL NAO CIMENTADA / HIBRIDA",
+        40595,
+        74.8
+      ],
+      [
+        "CRANIOTOMIA DESCOMPRESSIVA",
+        39066,
+        75.07
+      ],
+      [
+        "GASTROPLASTIA C/ DERIVACAO INTESTINAL",
+        38670,
+        75.33
+      ],
+      [
+        "TRATAMENTO DE EMBOLIA PULMONAR",
+        38064,
+        75.59
+      ],
+      [
+        "DIAGNOSTICO E/OU ATENDIMENTO DE URGENCIA EM CLINICA MEDICA",
+        37909,
+        75.84
+      ],
+      [
+        "PARTO CESARIANO",
+        36974,
+        76.09
+      ],
+      [
+        "TRATAMENTO DE CRISE HIPERTENSIVA",
+        36922,
+        76.34
+      ],
+      [
+        "TRATAMENTO DE INTERCORRENCIA EM PACIENTE RENAL CRONICO SOB TRATAMENTO DIALITICO ( POR DIA)",
+        36846,
+        76.59
+      ],
+      [
+        "TRATAMENTO DE TRAUMATISMOS DE LOCALIZACAO ESPECIFICADA / NAO ESPECIFICADA",
+        35495,
+        76.83
+      ],
+      [
+        "TRATAMENTO DE MALFORMACOES CONGENITAS DO APARELHO CIRCULATORIO",
+        35131,
+        77.07
+      ],
+      [
+        "ENTERECTOMIA",
+        35009,
+        77.31
+      ],
+      [
+        "TRANSPLANTE DE RIM (ORGAO DE DOADOR FALECIDO)",
+        34874,
+        77.54
+      ],
+      [
+        "MICROCIRURGIA PARA TUMOR INTRACRANIANO (COM TECNICA COMPLEMENTAR)",
+        34378,
+        77.77
+      ],
+      [
+        "TRATAMENTO DE AFECCOES ASSOCIADAS AO HIV/AIDS",
+        33586,
+        78.0
+      ],
+      [
+        "TRATAMENTO DE GRANDE QUEIMADO",
+        32689,
+        78.22
+      ],
+      [
+        "TRATAMENTO CONSERVADOR DA HEMORRAGIA CEREBRAL",
+        32604,
+        78.44
+      ],
+      [
+        "TRATAMENTO CIRURGICO DE HEMATOMA SUBDURAL CRONICO",
+        32101,
+        78.66
+      ],
+      [
+        "COLECTOMIA PARCIAL (HEMICOLECTOMIA)",
+        31967,
+        78.87
+      ],
+      [
+        "MICROCIRURGIA PARA TUMOR INTRACRANIANO",
+        31753,
+        79.09
+      ],
+      [
+        "TRATAMENTO CIRURGICO DE FRATURA DA DIAFISE DO FEMUR",
+        31306,
+        79.3
+      ],
+      [
+        "RESSUTURA DE PAREDE ABDOMINAL (POR DEISCENCIA TOTAL / EVISCERACAO)",
+        31171,
+        79.51
+      ],
+      [
+        "TRATAMENTO CIRURGICO DE FRATURA / LESAO FISARIA PROXIMAL (COLO) DO FEMUR (SINTESE)",
+        30817,
+        79.72
+      ],
+      [
+        "TROCA VALVAR C/ REVASCULARIZACAO MIOCARDICA",
+        30471,
+        79.93
+      ],
+      [
+        "TRATAMENTO DE INTERCORRENCIA POS-TRANSPLANTE DE ORGAOS / CELULAS-TRONCO HEMATOPOETICAS",
+        29758,
+        80.13
+      ]
+    ],
+    "truncated": false,
+    "seconds": 131.34675166697707
+  },
+  "difficulty": "hard",
+  "category": "agregacao_complexa"
+}

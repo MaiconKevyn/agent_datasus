@@ -1,0 +1,88 @@
+{
+  "id": "GT193",
+  "original": {
+    "id": "GT193",
+    "difficulty": "medium",
+    "question": "Qual a taxa de mortalidade por nivel de instrucao?",
+    "query": "SELECT ins.\"DESCRICAO\" AS nivel_instrucao, COUNT(*) AS total_internacoes, SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM internacoes i JOIN instrucao ins ON i.\"INSTRU\" = ins.\"INSTRU\" GROUP BY ins.\"DESCRICAO\" ORDER BY taxa_mortalidade DESC;",
+    "tables": [
+      "internacoes",
+      "instrucao"
+    ],
+    "notes": "Tema: mortalidade hospitalar. Metrica: mortality_rate. Denominador/escopo: internacoes por instrucao. Calcula taxa de mortalidade por nivel de instrucao.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM internacoes i JOIN instrucao ins ON i.\"INSTRU\" = ins.\"INSTRU...\n                                                                        ^",
+    "seconds": 0.0006580000044777989,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual a taxa de mortalidade por nivel de instrucao?",
+    "sql": "SELECT ins.\"DESCRICAO\" AS nivel_instrucao, COUNT(*) AS total_internacoes, SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM internacao i LEFT JOIN instrucao ins ON i.\"INSTRU\" = ins.\"INSTRU\" GROUP BY ins.\"DESCRICAO\" ORDER BY taxa_mortalidade DESC",
+    "category": "taxa",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual a taxa de mortalidade hospitalar por nível de instrução registrado, incluindo uma categoria para registros não informados ou não classificados?",
+    "sql": "SELECT COALESCE(ins.\"DESCRICAO\", 'Não informado ou não classificado') AS nivel_instrucao, COUNT(*) AS total_internacoes, SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM internacao i LEFT JOIN instrucao ins ON i.\"INSTRU\" = ins.\"INSTRU\" GROUP BY COALESCE(ins.\"DESCRICAO\", 'Não informado ou não classificado') ORDER BY taxa_mortalidade DESC",
+    "reason": "A junção à esquerda mantém as internações cujos códigos de instrução não aparecem na dimensão, mas a consulta candidata as exibe com rótulo NULL. Como a dimensão cobre apenas os códigos 1 a 4 e o código 0 (não informado) é muito frequente, o resultado precisa identificar explicitamente essa categoria agrupada de códigos não classificados.",
+    "second_review": {
+      "status": "Corrected",
+      "question": "Qual a taxa de mortalidade hospitalar por nível de instrução, incluindo uma categoria para registros sem descrição disponível na dimensão de instrução?",
+      "sql": "SELECT COALESCE(ins.\"DESCRICAO\", 'Sem descrição disponível') AS nivel_instrucao, COUNT(*) AS total_internacoes, SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM internacao i LEFT JOIN instrucao ins ON i.\"INSTRU\" = ins.\"INSTRU\" GROUP BY COALESCE(ins.\"DESCRICAO\", 'Sem descrição disponível') ORDER BY taxa_mortalidade DESC",
+      "reason": "A intenção é comparar a mortalidade entre níveis de instrução. O INNER JOIN da consulta original excluiria a grande maioria das internações, pois INSTRU frequentemente contém códigos sem correspondência na dimensão. O LEFT JOIN preserva essas internações; o rótulo foi ajustado para não presumir que todos os códigos sem descrição significam necessariamente falta de informação."
+    }
+  },
+  "status": "Unverifiable",
+  "question": "Qual a taxa de mortalidade hospitalar por nível de instrução registrado, incluindo uma categoria para registros não informados ou não classificados?",
+  "sql": "SELECT COALESCE(ins.\"DESCRICAO\", 'Não informado ou não classificado') AS nivel_instrucao, COUNT(*) AS total_internacoes, SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN i.\"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM internacao i LEFT JOIN instrucao ins ON i.\"INSTRU\" = ins.\"INSTRU\" GROUP BY COALESCE(ins.\"DESCRICAO\", 'Não informado ou não classificado') ORDER BY taxa_mortalidade DESC",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "nivel_instrucao",
+      "total_internacoes",
+      "total_mortes",
+      "taxa_mortalidade"
+    ],
+    "rows": [
+      [
+        "Não informado ou não classificado",
+        209327510,
+        9130417,
+        4.36
+      ],
+      [
+        "Analfabeto",
+        136994,
+        29,
+        0.02
+      ],
+      [
+        "2º grau",
+        1166505,
+        141,
+        0.01
+      ],
+      [
+        "3º grau",
+        153580,
+        17,
+        0.01
+      ],
+      [
+        "1º grau",
+        1039906,
+        137,
+        0.01
+      ]
+    ],
+    "truncated": false,
+    "seconds": 2.634554832999129
+  },
+  "difficulty": "medium",
+  "category": "taxa"
+}

@@ -1,0 +1,52 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 38.552.374.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Há CID secundário registrado nos campos de qualquer período = true"
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE (coalesce(trim(i.DIAG_SECUN), '') NOT IN ('', '0000') OR coalesce(trim(i.DIAGSEC1), '') NOT IN ('', '0000') OR coalesce(trim(i.DIAGSEC2), '') NOT IN ('', '0000') OR coalesce(trim(i.DIAGSEC3), '') NOT IN ('', '0000') OR coalesce(trim(i.DIAGSEC4), '') NOT IN ('', '0000') OR coalesce(trim(i.DIAGSEC5), '') NOT IN ('', '0000') OR coalesce(trim(i.DIAGSEC6), '') NOT IN ('', '0000') OR coalesce(trim(i.DIAGSEC7), '') NOT IN ('', '0000') OR coalesce(trim(i.DIAGSEC8), '') NOT IN ('', '0000') OR coalesce(trim(i.DIAGSEC9), '') NOT IN ('', '0000')) = ?\nLIMIT 51",
+  "params": [
+    true
+  ],
+  "rows": [
+    [
+      38552374
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 9.12347,
+  "executed": true,
+  "kind": "answered",
+  "latency": 12.786317707970738,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5016,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5013
+        },
+        "output_tokens": 109,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 5125
+      }
+    }
+  ],
+  "wall_seconds": 14.00298108404968,
+  "system": "agent_datasus",
+  "id": "GT043",
+  "question": "Quantas internações tiveram diagnóstico principal e pelo menos um diagnóstico secundário registrado?"
+}

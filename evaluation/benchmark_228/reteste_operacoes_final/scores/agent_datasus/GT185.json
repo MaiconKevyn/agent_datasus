@@ -1,0 +1,92 @@
+{
+  "id": "GT185",
+  "system": "agent_datasus",
+  "category": "hospital",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "hospital",
+      "cnes",
+      "uso_uti",
+      "_base"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "HOSPITAL DO ROCIO",
+        "0013846",
+        150919,
+        665496
+      ],
+      [
+        "SANTA CASA DE BELO HORIZONTE",
+        "0027014",
+        148080,
+        730711
+      ],
+      [
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        "2078015",
+        140982,
+        871017
+      ],
+      [
+        "HOSPITAL DE BASE DE SAO JOSE DO RIO PRETO",
+        "2077396",
+        110335,
+        689236
+      ],
+      [
+        "HOSPITAL ANGELINA CARON",
+        "0013633",
+        110198,
+        526695
+      ],
+      [
+        "IMIP",
+        "0000434",
+        90156,
+        818701
+      ],
+      [
+        "HC DA FMUSP INSTITUTO DO CORACAO INCOR SAO PAULO",
+        "2071568",
+        83320,
+        226355
+      ],
+      [
+        "HOSPITAL DAS CLINICAS FAEPA RIBEIRAO PRETO",
+        "2082187",
+        81403,
+        691857
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": true,
+  "cause": "filtro",
+  "reason": "A resposta apresenta os 10 hospitais e os respectivos volumes de internações com UTI, todos coincidentes com os valores esperados. O SQL, porém, filtra MARCA_UTI <> 0, enquanto a referência exige MARCA_UTI > 0; esses critérios não são semanticamente equivalentes em geral. Apesar disso, as linhas exibidas para as colunas solicitadas coincidem integralmente com o resultado esperado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os nomes, CNES e contagens apresentados correspondem às linhas retornadas pela execução SQL. O filtro MARCA_UTI <> 0 é compatível com o catálogo para identificar internações com uso de UTI. A prévia de replay está truncada, mas a amostra de uma tabela maior não permite concluir que as duas últimas linhas foram inventadas; a execução informada retorna 10 linhas."
+  }
+}

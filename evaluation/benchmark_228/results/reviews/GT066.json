@@ -1,0 +1,126 @@
+{
+  "id": "GT066",
+  "original": {
+    "id": "GT066",
+    "difficulty": "medium",
+    "question": "Qual o total de internações por ano?",
+    "query": "SELECT EXTRACT(YEAR FROM \"DT_INTER\") AS ano, COUNT(*) AS total_internacoes FROM internacoes GROUP BY ano ORDER BY total_internacoes DESC;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Ordered by volume (peak years first). Top year: 2022 with ~1,247,704. See also GT050 for chronological ordering.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... FROM \"DT_INTER\") AS ano, COUNT(*) AS total_internacoes FROM internacoes GROUP BY ano ORDER BY total_internacoes DESC;\n                                                                        ^",
+    "seconds": 0.001135083963163197,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual o total de internações por ano?",
+    "sql": "SELECT year(DT_SAIDA) AS ano, COUNT(*) AS total_internacoes FROM internacao GROUP BY ano ORDER BY total_internacoes DESC",
+    "category": "temporal",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual o total de internações por ano de entrada (data de internação)?",
+    "sql": "SELECT year(DT_INTER) AS ano, COUNT(*) AS total_internacoes FROM internacao GROUP BY ano ORDER BY total_internacoes DESC",
+    "reason": "A consulta original agrupava pela data de internação (DT_INTER), enquanto a candidata usa a data de saída (DT_SAIDA), alterando a convenção temporal. O texto foi esclarecido para preservar a intenção original; a ordenação decrescente por volume foi mantida.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Qual o total de internações por ano de entrada (data de internação)?",
+      "reason": "A redação mantém a intenção do original e esclarece que o agrupamento anual usa a data de entrada, como no SQL original. A consulta conta linhas de internacao, cujo grão é uma AIH, e ordena os anos por volume decrescente."
+    }
+  },
+  "status": "Corrected",
+  "question": "Qual o total de internações por ano de entrada (data de internação)?",
+  "sql": "SELECT year(DT_INTER) AS ano, COUNT(*) AS total_internacoes FROM internacao GROUP BY ano ORDER BY total_internacoes DESC",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "ano",
+      "total_internacoes"
+    ],
+    "rows": [
+      [
+        2024,
+        14035832
+      ],
+      [
+        2025,
+        13733489
+      ],
+      [
+        2023,
+        13231522
+      ],
+      [
+        2022,
+        12363890
+      ],
+      [
+        2019,
+        12185437
+      ],
+      [
+        2018,
+        11857648
+      ],
+      [
+        2021,
+        11566528
+      ],
+      [
+        2017,
+        11522847
+      ],
+      [
+        2014,
+        11353704
+      ],
+      [
+        2010,
+        11348269
+      ],
+      [
+        2015,
+        11325421
+      ],
+      [
+        2011,
+        11267107
+      ],
+      [
+        2016,
+        11256224
+      ],
+      [
+        2013,
+        11179448
+      ],
+      [
+        2009,
+        11114932
+      ],
+      [
+        2012,
+        11103230
+      ],
+      [
+        2008,
+        10847124
+      ],
+      [
+        2020,
+        10531843
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.8489785420242697
+  },
+  "difficulty": "medium",
+  "category": "temporal"
+}

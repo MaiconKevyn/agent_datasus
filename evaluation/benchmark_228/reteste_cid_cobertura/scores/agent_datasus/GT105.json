@@ -1,0 +1,49 @@
+{
+  "id": "GT105",
+  "system": "agent_datasus",
+  "category": "temporal",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        42568836,
+        42568836
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 42568836,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta informa 42.568.836 internações, exatamente o total esperado de entradas em sábado ou domingo. A consulta executada retorna esse mesmo valor; a coluna auxiliar _base não altera a resposta.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A contagem de 42.568.836 é exatamente o valor retornado pela execução. O filtro foi aplicado a DT_INTER e correspondeu a sábado ou domingo, conforme a condição do SQL. A unidade AIHs também é compatível com o catálogo, que define uma linha por AIH."
+  }
+}

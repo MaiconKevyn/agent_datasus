@@ -1,0 +1,63 @@
+{
+  "id": "NI20",
+  "system": "health-system-chatbot",
+  "category": "Diagnóstico",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_cid",
+      "diagnostico",
+      "internacoes"
+    ],
+    "row_count": 4,
+    "rows": [
+      [
+        "I638",
+        "Outr infartos cerebrais",
+        13817
+      ],
+      [
+        "I639",
+        "Infarto cerebral NE",
+        2208
+      ],
+      [
+        "I635",
+        "Inf cer dev oclusao estenose NE art cerebr",
+        2044
+      ],
+      [
+        "I630",
+        "Infarto cerebr dev tromb arterias pre-cerebr",
+        1186
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa os quatro códigos e suas quantidades na ordem solicitada: I638 — 13.817; I639 — 2.208; I635 — 2.044; I630 — 1.186. Os valores e o escopo correspondem aos resultados obtidos, e o SQL aplica o filtro de alta em 2020 e diagnóstico iniciado por I63.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os códigos e as quantidades correspondem às quatro linhas retornadas pela execução. O filtro I63% seleciona códigos iniciados por I63, e o recorte usa altas em 2020. A ordem exibida é decrescente por quantidade; não há empate entre esses resultados."
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "GT049",
+  "system": "agent_datasus",
+  "category": "taxa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        7.839529250222019,
+        719533,
+        719533
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 7.84,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 7,84 óbitos por 100 AIHs. A consulta obteve 7,839529%, com 719.533 internações tanto na base quanto entre as que têm desfecho informado; arredondado a duas casas, corresponde a 7,84%. Os filtros de residência no RS e entrada em 2021 estão corretos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A taxa informada corresponde a 7,8395%, arredondada para 7,84%, calculada como óbitos divididos por AIHs com desfecho informado. A execução mostra 719.533 AIHs no recorte e a mesma quantidade com MORTE informado. O filtro usa residência no RS e ano de entrada em 2021, conforme descrito."
+  }
+}

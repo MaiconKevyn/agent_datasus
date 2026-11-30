@@ -1,0 +1,165 @@
+{
+  "state": "answerable",
+  "answer": "Considerando hospitais com mais de 500 internações em cada especialidade, estes tiveram a maior receita total nominal:\n\n| Especialidade | Hospital | Internações | Receita nominal |\n|---|---|---:|---:|\n| Buco maxilo facial | HC da FMUSP Hospital das Clínicas São Paulo | 402.874 | R$ 1.830.467.859 |\n| Cardiologia | Maternidade Dona Evangelina Rosa | 200.431 | R$ 158.162.597 |\n| Cirurgia geral | HC da FMUSP Hospital das Clínicas São Paulo | 347.061 | R$ 1.186.730.005 |\n| Cirúrgico/diagnóstico/terapêutico | IMIP | 236.082 | R$ 452.379.935 |\n| Endocrinologia | Casas André Luiz Guarulhos | 1.177 | R$ 262.814.507 |\n| Gastroenterologia | Instituto Américo Bairral de Psiquiatria | 30.669 | R$ 119.991.062 |\n| Ginecologia | Hospital Leonor Mendes de Barros | 4.518 | R$ 50.899.717 |\n| Nefrologia/urologia | SARAH Brasília | 56.861 | R$ 36.854.290 |\n| Neurocirurgia | Hospital das Clínicas FAEPA Ribeirão Preto | 58.031 | R$ 44.320.506 |\n| Obstetrícia cirúrgica | Hospital Nossa Senhora da Conceição | 5.771 | R$ 3.184.775 |\n| Oncologia | Hospital Amaral Carvalho Jaú | 26.558 | R$ 23.122.426 |\n| Ortopedia/traumatologia | HC da FMUSP Hospital das Clínicas São Paulo | 8.437 | R$ 537.191 |\n| Otorrinolaringologia | Clínica Dr. Helio Rotenberg | 32.916 | R$ 21.371.721 |\n| Saúde mental | ABEMP | 717 | R$ 0 |",
+  "sql": "WITH receita_por_hospital_especialidade AS ( SELECT e.DESCRICAO AS especialidade, h.CNES AS cnes, h.NO_HOSPITAL AS hospital, COUNT(*) AS total_internacoes, SUM(i.VAL_TOT) AS receita_total FROM internacao AS i JOIN especialidade AS e ON i.ESPEC = e.ESPEC JOIN hospital AS h ON i.CNES = h.CNES WHERE h.NO_HOSPITAL IS NOT NULL GROUP BY e.DESCRICAO, h.CNES, h.NO_HOSPITAL HAVING COUNT(*) > 500 ), classificados AS ( SELECT especialidade, cnes, hospital, total_internacoes, receita_total, ROW_NUMBER() OVER ( PARTITION BY especialidade ORDER BY receita_total DESC, hospital, cnes ) AS posicao FROM receita_por_hospital_especialidade ) SELECT especialidade, hospital, total_internacoes, ROUND(receita_total, 0) AS receita_total_nominal FROM classificados WHERE posicao = 1 ORDER BY especialidade;",
+  "rows": [
+    {
+      "especialidade": "BUCO MAXILO FACIAL",
+      "hospital": "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+      "total_internacoes": 402874,
+      "receita_total_nominal": 1830467859.0
+    },
+    {
+      "especialidade": "CARDIOLOGIA",
+      "hospital": "MATERNIDADE DONA EVANGELINA ROSA",
+      "total_internacoes": 200431,
+      "receita_total_nominal": 158162597.0
+    },
+    {
+      "especialidade": "CIRURGIA GERAL",
+      "hospital": "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+      "total_internacoes": 347061,
+      "receita_total_nominal": 1186730005.0
+    },
+    {
+      "especialidade": "CIRURGICO/DIAGNOSTICO/TERAPEUTICO",
+      "hospital": "IMIP",
+      "total_internacoes": 236082,
+      "receita_total_nominal": 452379935.0
+    },
+    {
+      "especialidade": "ENDOCRINOLOGIA",
+      "hospital": "CASAS ANDRE LUIZ GUARULHOS",
+      "total_internacoes": 1177,
+      "receita_total_nominal": 262814507.0
+    },
+    {
+      "especialidade": "GASTROENTEROLOGIA",
+      "hospital": "INSTITUTO AMERICO BAIRRAL DE PSIQUIATRIA",
+      "total_internacoes": 30669,
+      "receita_total_nominal": 119991062.0
+    },
+    {
+      "especialidade": "GINECOLOGIA",
+      "hospital": "HOSPITAL LEONOR MENDES DE BARROS",
+      "total_internacoes": 4518,
+      "receita_total_nominal": 50899717.0
+    },
+    {
+      "especialidade": "NEFROLOGIAUROLOGIA",
+      "hospital": "SARAH BRASILIA",
+      "total_internacoes": 56861,
+      "receita_total_nominal": 36854290.0
+    },
+    {
+      "especialidade": "NEUROCIRURGIA",
+      "hospital": "HOSPITAL DAS CLINICAS FAEPA RIBEIRAO PRETO",
+      "total_internacoes": 58031,
+      "receita_total_nominal": 44320506.0
+    },
+    {
+      "especialidade": "OBSTETRICIA CIRURGICA",
+      "hospital": "HOSPITAL NOSSA SENHORA DA CONCEICAO",
+      "total_internacoes": 5771,
+      "receita_total_nominal": 3184775.0
+    },
+    {
+      "especialidade": "ONCOLOGIA",
+      "hospital": "HOSPITAL AMARAL CARVALHO JAU",
+      "total_internacoes": 26558,
+      "receita_total_nominal": 23122426.0
+    },
+    {
+      "especialidade": "ORTOPEDIATRAUMATOLOGIA",
+      "hospital": "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+      "total_internacoes": 8437,
+      "receita_total_nominal": 537191.0
+    },
+    {
+      "especialidade": "OTORRINOLARINGOLOGIA",
+      "hospital": "CLINICA DR HELIO ROTENBERG",
+      "total_internacoes": 32916,
+      "receita_total_nominal": 21371721.0
+    },
+    {
+      "especialidade": "SAUDE MENTAL",
+      "hospital": "ABEMP",
+      "total_internacoes": 717,
+      "receita_total_nominal": 0.0
+    }
+  ],
+  "error": null,
+  "sql_seconds": 2.7759194374084473,
+  "executed": true,
+  "kind": "answered",
+  "latency": 14.070037874975242,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8699,
+        "completion_tokens": 563,
+        "total_tokens": 9262,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 54,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 178,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 9197,
+        "completion_tokens": 681,
+        "total_tokens": 9878,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 552,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 297,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 1104,
+        "completion_tokens": 444,
+        "total_tokens": 1548,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1101,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 15.42629016598221,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT115",
+  "question": "Para cada especialidade do leito registrada na AIH, qual hospital teve a maior receita total nominal de internações, considerando apenas hospitais com mais de 500 internações nessa especialidade? Considere todas as internações disponíveis na base."
+}

@@ -1,0 +1,47 @@
+{
+  "id": "NI06",
+  "system": "text-to-sql-chatbot",
+  "category": "Assistência",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "percentual_com_uso_uti"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        14.93
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 14.93,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 14,93% para internações de pessoas com pelo menos 75 anos iniciadas em 2022, usando a data de entrada e considerando o uso de UTI independentemente de cobrança. O resultado da execução é 14,93%, e o SQL aplica os filtros e o cálculo solicitados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O percentual de 14,93% corresponde ao resultado da consulta para IDADE >= 75 e ano de DT_INTER igual a 2022. O filtro MARCA_UTI > 0 mede uso de UTI, independentemente de cobrança, conforme o catálogo. A resposta também explicita corretamente que «começaram em 2022» foi interpretado pela data de entrada."
+  }
+}

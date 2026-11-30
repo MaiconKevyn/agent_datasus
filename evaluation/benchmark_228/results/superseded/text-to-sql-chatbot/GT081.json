@@ -1,0 +1,127 @@
+{
+  "state": "answered",
+  "answer": "Para o sexo feminino, os procedimentos mais frequentes foram **parto normal** (17.712.676 internações) e **parto cesariano** (11.425.181), seguidos pelo tratamento de pneumonias ou influenza (5.730.851). Para o sexo masculino, liderou o tratamento de pneumonias ou influenza (6.231.654), seguido por cirurgias múltiplas (2.530.770) e tratamento de outras doenças bacterianas (2.418.076).\n\nA contagem considera AIHs distintas com cada procedimento e abrange o período disponível na base, de 2008 a 2025.",
+  "sql": "WITH contagens AS (\n  SELECT\n    i.SEXO,\n    ip.PROC_REA,\n    COALESCE(p.NOME_PROC, pm.NOME_PROC) AS procedimento,\n    COUNT(DISTINCT i.N_AIH) AS internacoes\n  FROM internacao i\n  JOIN internacao_procedimento ip ON ip.N_AIH = i.N_AIH\n  LEFT JOIN procedimentos p ON p.PROC_REA = ip.PROC_REA\n  LEFT JOIN procedimentos_manuais pm ON pm.PROC_REA = ip.PROC_REA\n  GROUP BY i.SEXO, ip.PROC_REA, procedimento\n), ranqueados AS (\n  SELECT\n    CASE SEXO WHEN 1 THEN 'Masculino' WHEN 3 THEN 'Feminino' END AS sexo,\n    PROC_REA AS codigo_procedimento,\n    procedimento,\n    internacoes,\n    ROW_NUMBER() OVER (PARTITION BY SEXO ORDER BY internacoes DESC, PROC_REA) AS posicao\n  FROM contagens\n)\nSELECT sexo, codigo_procedimento, procedimento, internacoes\nFROM ranqueados\nWHERE posicao <= 5\nORDER BY sexo, internacoes DESC, codigo_procedimento\nLIMIT 10000",
+  "rows": [
+    [
+      "Feminino",
+      "0310010039",
+      "PARTO NORMAL",
+      17712676
+    ],
+    [
+      "Feminino",
+      "0411010034",
+      "PARTO CESARIANO",
+      11425181
+    ],
+    [
+      "Feminino",
+      "0303140151",
+      "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+      5730851
+    ],
+    [
+      "Feminino",
+      "0303100044",
+      "TRATAMENTO DE INTERCORRENCIAS CLINICAS NA GRAVIDEZ",
+      3641746
+    ],
+    [
+      "Feminino",
+      "0411020013",
+      "CURETAGEM POS-ABORTAMENTO / PUERPERAL",
+      3096343
+    ],
+    [
+      "Masculino",
+      "0303140151",
+      "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+      6231654
+    ],
+    [
+      "Masculino",
+      "0415010012",
+      "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+      2530770
+    ],
+    [
+      "Masculino",
+      "0303010037",
+      "TRATAMENTO DE OUTRAS DOENCAS BACTERIANAS",
+      2418076
+    ],
+    [
+      "Masculino",
+      "0303010061",
+      "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+      2271853
+    ],
+    [
+      "Masculino",
+      "0303060212",
+      "TRATAMENTO DE INSUFICIENCIA CARDIACA",
+      2091693
+    ]
+  ],
+  "columns": [
+    "sexo",
+    "codigo_procedimento",
+    "procedimento",
+    "internacoes"
+  ],
+  "sql_seconds": 55.40779566700803,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 62.90031087497482,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12632,
+        "completion_tokens": 651,
+        "total_tokens": 13283,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 340,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 197,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 982,
+        "completion_tokens": 139,
+        "total_tokens": 1121,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 63.606586584006436,
+  "system": "text-to-sql-chatbot",
+  "id": "GT081",
+  "question": "Quais são os 5 procedimentos mais realizados para cada sexo?"
+}

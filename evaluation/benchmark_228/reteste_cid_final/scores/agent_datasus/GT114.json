@@ -1,0 +1,83 @@
+{
+  "id": "GT114",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "contraceptivo",
+      "percentual_aihs",
+      "_base"
+    ],
+    "row_count": 13,
+    "rows": [
+      [
+        "Billings",
+        0.008608646084176483,
+        3256
+      ],
+      [
+        "Cinto térmico",
+        0.004555496683979141,
+        1723
+      ],
+      [
+        "Coito interrompido",
+        0.09811106845565754,
+        37108
+      ],
+      [
+        "DIU",
+        0.06396996069000307,
+        24195
+      ],
+      [
+        "Diafragma",
+        0.017857123971906624,
+        6754
+      ],
+      [
+        "Espermicida",
+        0.007400368670027634,
+        2799
+      ],
+      [
+        "Hormônio injetável",
+        0.058576337222030095,
+        22155
+      ],
+      [
+        "Hormônio oral",
+        0.8364769697565784,
+        316376
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 13 métodos, incluindo “Sem informação”, e seus percentuais entre as AIHs com ESPEC = 2. Os valores correspondem aos dados obtidos, arredondados para duas casas decimais. O SQL calcula percentuais e contagens por método; a categoria sem informação aparece como NULL, representação equivalente ao rótulo solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": false,
+    "reason": "Os rótulos e percentuais das categorias com descrição correspondem aos resultados da execução, arredondados a duas casas. Porém, o resultado contém uma categoria sem descrição (NULL), não uma linha rotulada «Sem informação». A tabela contraceptivos só é descrita como contendo os métodos 1 a 12; não foi fornecido metadado que sustente esse rótulo para CONTRACEP1 não casado ou vazio. Portanto, atribuir «Sem informação» aos 97,88% não está respaldado pelos dados apresentados."
+  }
+}

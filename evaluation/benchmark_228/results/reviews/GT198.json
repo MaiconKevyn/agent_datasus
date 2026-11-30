@@ -1,0 +1,144 @@
+{
+  "id": "GT198",
+  "original": {
+    "id": "GT198",
+    "difficulty": "medium",
+    "question": "Quais capitulos CID tem maior custo total de internacoes?",
+    "query": "SELECT c.\"DS_CAPITULO\" AS capitulo_cid, ROUND(SUM(i.\"VAL_TOT\"), 2) AS custo_total FROM internacoes i JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" WHERE i.\"VAL_TOT\" IS NOT NULL GROUP BY c.\"DS_CAPITULO\" ORDER BY custo_total DESC LIMIT 10;",
+    "tables": [
+      "internacoes",
+      "cid"
+    ],
+    "notes": "Tema: custos. Metrica: sum_cost. Denominador/escopo: custo por capitulo CID. Soma VAL_TOT por capitulo CID.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... capitulo_cid, ROUND(SUM(i.\"VAL_TOT\"), 2) AS custo_total FROM internacoes i JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" WHERE...\n                                                                         ^",
+    "seconds": 0.0006966670043766499,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais capitulos CID tem maior custo total de internacoes?",
+    "sql": "SELECT c.\"DS_CAPITULO\" AS capitulo_cid, ROUND(SUM(i.\"VAL_TOT\"), 2) AS custo_total FROM internacao i LEFT JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" WHERE i.\"VAL_TOT\" IS NOT NULL GROUP BY c.\"DS_CAPITULO\" ORDER BY custo_total DESC",
+    "category": "join_dimensao",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais capítulos da CID-10, segundo o diagnóstico principal, têm o maior custo total nominal das internações? Liste todos em ordem decrescente de custo.",
+    "sql": "SELECT COALESCE(c.\"DS_CAPITULO\", cm.\"DS_CAPITULO\") AS capitulo_cid, ROUND(SUM(i.\"VAL_TOT\"), 2) AS custo_total FROM internacao i LEFT JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" LEFT JOIN cid_manuais cm ON i.\"DIAG_PRINC\" = cm.\"CID\" WHERE i.\"VAL_TOT\" IS NOT NULL GROUP BY COALESCE(c.\"DS_CAPITULO\", cm.\"DS_CAPITULO\") ORDER BY custo_total DESC",
+    "reason": "A consulta candidata não cobre os códigos de diagnóstico principal que existem apenas em cid_manuais; o LEFT JOIN com cid os agrupa sem capítulo, em vez de atribuí-los ao capítulo correto. A consulta corrigida inclui essa dimensão complementar e explicita que o agrupamento usa o diagnóstico principal e custos nominais. Ordena todos os capítulos, sem limite arbitrário.",
+    "second_review": {
+      "status": "Corrected",
+      "question": "Quais são os 10 capítulos da CID-10 com maior custo total nominal das internações, segundo o diagnóstico principal? Liste-os em ordem decrescente de custo.",
+      "sql": "SELECT COALESCE(c.\"DS_CAPITULO\", cm.\"DS_CAPITULO\") AS capitulo_cid, ROUND(SUM(i.\"VAL_TOT\"), 2) AS custo_total FROM internacao i LEFT JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" LEFT JOIN cid_manuais cm ON i.\"DIAG_PRINC\" = cm.\"CID\" WHERE i.\"VAL_TOT\" IS NOT NULL AND COALESCE(c.\"DS_CAPITULO\", cm.\"DS_CAPITULO\") IS NOT NULL GROUP BY COALESCE(c.\"DS_CAPITULO\", cm.\"DS_CAPITULO\") ORDER BY custo_total DESC LIMIT 10",
+      "reason": "A redação candidata mudou o pedido de listar os capítulos de maior custo para listar todos. A pergunta final restaura o limite de 10 do SQL original. O SQL usa a tabela correta do SIHRD9, inclui os códigos complementares de CID e evita agrupar diagnósticos sem capítulo como se fossem um capítulo; VAL_TOT representa valores nominais."
+    }
+  },
+  "status": "Unverifiable",
+  "question": "Quais capítulos da CID-10, segundo o diagnóstico principal, têm o maior custo total nominal das internações? Liste todos em ordem decrescente de custo.",
+  "sql": "SELECT COALESCE(c.\"DS_CAPITULO\", cm.\"DS_CAPITULO\") AS capitulo_cid, ROUND(SUM(i.\"VAL_TOT\"), 2) AS custo_total FROM internacao i LEFT JOIN cid c ON i.\"DIAG_PRINC\" = c.\"CID\" LEFT JOIN cid_manuais cm ON i.\"DIAG_PRINC\" = cm.\"CID\" WHERE i.\"VAL_TOT\" IS NOT NULL GROUP BY COALESCE(c.\"DS_CAPITULO\", cm.\"DS_CAPITULO\") ORDER BY custo_total DESC",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "capitulo_cid",
+      "custo_total"
+    ],
+    "rows": [
+      [
+        "IX. Doenças do aparelho circulatório",
+        64928307872.48
+      ],
+      [
+        "I. Algumas doenças infecciosas e parasitárias",
+        45578598686.44
+      ],
+      [
+        "X. Doenças do aparelho respiratório",
+        33432402774.6
+      ],
+      [
+        "XIX. Lesões, envenenamento e outras consequências de causas externas",
+        31013547470.81
+      ],
+      [
+        "II. Neoplasias [tumores]",
+        30935114899.86
+      ],
+      [
+        "XV. Gravidez, parto e puerpério",
+        24517032771.99
+      ],
+      [
+        "XI. Doenças do aparelho digestivo",
+        22964949837.67
+      ],
+      [
+        "XVI. Algumas afecções originadas no período perinatal",
+        22447777155.29
+      ],
+      [
+        "XIV. Doenças do aparelho geniturinário",
+        15005156769.93
+      ],
+      [
+        "VI. Doenças do sistema nervoso",
+        7712962871.51
+      ],
+      [
+        "V. Transtornos mentais e comportamentais",
+        7143678271.06
+      ],
+      [
+        "XIII. Doenças do sistema osteomuscular e do tecido conjuntivo",
+        7114477562.24
+      ],
+      [
+        "XVII. Malformações congênitas, deformidades e anomalias cromossômicas",
+        6163974076.95
+      ],
+      [
+        "IV. Doenças endócrinas, nutricionais e metabólicas",
+        4568413858.13
+      ],
+      [
+        "XVIII. Sintomas, sinais e achados anormais",
+        4552098037.54
+      ],
+      [
+        "XXI. Fatores que influenciam o estado de saúde",
+        3033436316.45
+      ],
+      [
+        "XII. Doenças da pele e do tecido subcutâneo",
+        2956823845.22
+      ],
+      [
+        "VII. Doenças do olho e anexos",
+        2686570101.4
+      ],
+      [
+        "III. Doenças do sangue e dos órgãos hematopoéticos",
+        1534768708.08
+      ],
+      [
+        "VIII. Doenças do ouvido e da apófise mastóide",
+        920387964.48
+      ],
+      [
+        "XX. Causas externas de morbidade e de mortalidade",
+        25676950.73
+      ],
+      [
+        "XXII. Códigos para propósitos especiais",
+        17167854.29
+      ]
+    ],
+    "truncated": false,
+    "seconds": 2.997036415967159
+  },
+  "difficulty": "medium",
+  "category": "join_dimensao"
+}

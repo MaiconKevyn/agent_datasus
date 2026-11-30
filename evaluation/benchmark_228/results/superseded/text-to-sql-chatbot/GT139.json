@@ -1,0 +1,67 @@
+{
+  "state": "answered",
+  "answer": "Foram registradas **11.622.192 internações** com diagnóstico principal classificado nas categorias de pneumonia consideradas. A contagem abrange todo o período disponível (2008–2025) e inclui pneumonia congênita (P23).",
+  "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao\nWHERE DIAG_PRINC LIKE 'J12%'\n   OR DIAG_PRINC LIKE 'J13%'\n   OR DIAG_PRINC LIKE 'J14%'\n   OR DIAG_PRINC LIKE 'J15%'\n   OR DIAG_PRINC LIKE 'J16%'\n   OR DIAG_PRINC LIKE 'J17%'\n   OR DIAG_PRINC LIKE 'J18%'\n   OR DIAG_PRINC LIKE 'P23%'",
+  "rows": [
+    [
+      11622192
+    ]
+  ],
+  "columns": [
+    "internacoes"
+  ],
+  "sql_seconds": 0.7180609169881791,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 6.074744708021171,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12626,
+        "completion_tokens": 377,
+        "total_tokens": 13003,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 334,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 102,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 541,
+        "completion_tokens": 53,
+        "total_tokens": 594,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 6.661632291972637,
+  "system": "text-to-sql-chatbot",
+  "id": "GT139",
+  "question": "Quantas internações tiveram pneumonia como diagnóstico principal?"
+}

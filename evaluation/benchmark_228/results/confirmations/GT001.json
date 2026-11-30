@@ -1,0 +1,60 @@
+{
+  "id": "GT001",
+  "original": {
+    "id": "GT001",
+    "difficulty": "easy",
+    "question": "Quantas internações foram registradas no total?",
+    "query": "SELECT COUNT(*) AS total_internacoes FROM internacoes;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Main table - 18M+ records",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT COUNT(*) AS total_internacoes FROM internacoes;\n                                                  ^",
+    "seconds": 0.006036916980519891,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quantas internações existem na base no total?",
+    "sql": "SELECT COUNT(*) AS total_internacoes FROM internacao",
+    "category": "agregacao_simples",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quantas internações registradas há no total na base SIH-RD?",
+    "sql": "SELECT COUNT(*) AS total_internacoes FROM internacao;",
+    "reason": "A tabela válida é `internacao`, não `internacoes`. A tabela tem uma linha por AIH encerrada; portanto, contar suas linhas responde à pergunta sobre o total de internações registradas. A redação foi ajustada para explicitar o escopo da base.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Quantas internações registradas há no total na base SIH-RD?",
+      "reason": "A consulta conta as linhas de `internacao`, e cada linha corresponde a uma AIH encerrada; portanto, mede o total de internações registradas na base. A redação candidata preserva a intenção original."
+    }
+  },
+  "status": "Corrected",
+  "question": "Quantas internações registradas há no total na base SIH-RD?",
+  "sql": "SELECT COUNT(*) AS total_internacoes FROM internacao;",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "total_internacoes"
+    ],
+    "rows": [
+      [
+        211824495
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.0017681249883025885
+  },
+  "difficulty": "easy",
+  "category": "agregacao_simples",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta original e a reformulação são semanticamente equivalentes: ambas pedem a contagem total de internações registradas na base SIH-RD. `internacao` tem uma linha por AIH/internação encerrada, e `N_AIH` é único em todas as 211.824.495 linhas; portanto, `COUNT(*)` retorna corretamente o total de internações, sem joins, duplicação ou filtros adicionais."
+  }
+}

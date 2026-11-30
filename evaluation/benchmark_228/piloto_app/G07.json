@@ -1,0 +1,114 @@
+[
+  {
+    "question": "Das internações de residentes do Espírito Santo com saída no segundo trimestre de 2022, quantas terminaram em óbito na internação?",
+    "state": "respondido",
+    "answer": "Óbitos em internações de residentes do Espírito Santo, saídas no 2º trimestre de 2022: 2.427.",
+    "result": {
+      "linhas": [
+        [
+          2427
+        ]
+      ],
+      "colunas": [
+        "internacoes_com_obito"
+      ],
+      "rotulos": [
+        "internacoes_com_obito"
+      ],
+      "sql": "SELECT COUNT(*) AS internacoes_com_obito\nFROM internacao i\nJOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D\nWHERE m.SG_UF = 'ES'\n  AND i.DT_SAIDA >= DATE '2022-04-01'\n  AND i.DT_SAIDA < DATE '2022-07-01'\n  AND i.MORTE = TRUE;",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 3.755728874937631,
+    "metrics": {
+      "modelo_ms": 3620.92,
+      "chamadas": 1,
+      "sql_ms": 121.27,
+      "total_ms": 3742.37,
+      "app_ms": 0.18
+    },
+    "context": []
+  },
+  {
+    "question": "E no mesmo recorte de lugar e período, quantas terminaram sem óbito?",
+    "state": "respondido",
+    "answer": "Internações de residentes do Espírito Santo sem óbito, segundo trimestre de 2022: 64.589.",
+    "result": {
+      "linhas": [
+        [
+          64589
+        ]
+      ],
+      "colunas": [
+        "internacoes_sem_obito"
+      ],
+      "rotulos": [
+        "internacoes_sem_obito"
+      ],
+      "sql": "SELECT COUNT(*) AS internacoes_sem_obito\nFROM internacao i\nJOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D\nWHERE m.SG_UF = 'ES'\n  AND i.DT_SAIDA >= DATE '2022-04-01'\n  AND i.DT_SAIDA < DATE '2022-07-01'\n  AND i.MORTE = FALSE;",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 5.852708625025116,
+    "metrics": {
+      "modelo_ms": 5700.94,
+      "chamadas": 1,
+      "sql_ms": 146.21,
+      "total_ms": 5847.33,
+      "app_ms": 0.18
+    },
+    "context": []
+  },
+  {
+    "question": "Qual foi a mediana da pressão arterial sistólica medida em casa uma semana depois dessas altas?",
+    "state": "fora",
+    "answer": "Faltam na base as medições domiciliares de pressão arterial sistólica e o acompanhamento pós-alta necessário para identificar medidas feitas uma semana depois.",
+    "result": null,
+    "options": [],
+    "seconds": 5.1438127079745755,
+    "metrics": {
+      "modelo_ms": 5130.05,
+      "chamadas": 1,
+      "sql_ms": 4.25,
+      "total_ms": 5134.39,
+      "app_ms": 0.09
+    },
+    "context": []
+  },
+  {
+    "question": "Volte ao grupo que saiu com vida: quantas dessas AIHs eram de pessoas com 65 anos ou mais?",
+    "state": "respondido",
+    "answer": "AIHs sem óbito, residentes do Espírito Santo, 65 anos ou mais, 2º trimestre de 2022: 14.119. “Grupo que saiu com vida” mantém o recorte anterior de internações sem óbito durante a internação. A geografia é a residência do paciente, conforme o recorte anterior.",
+    "result": {
+      "linhas": [
+        [
+          14119
+        ]
+      ],
+      "colunas": [
+        "aihs_sem_obito_65_mais"
+      ],
+      "rotulos": [
+        "aihs_sem_obito_65_mais"
+      ],
+      "sql": "SELECT COUNT(*) AS aihs_sem_obito_65_mais\nFROM internacao i\nJOIN municipios m ON i.MUNIC_RES = m.CO_MUNICIPIO_6D\nWHERE m.SG_UF = 'ES'\n  AND i.DT_SAIDA >= DATE '2022-04-01'\n  AND i.DT_SAIDA < DATE '2022-07-01'\n  AND i.MORTE = FALSE\n  AND i.IDADE >= 65;",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 4.363524917047471,
+    "metrics": {
+      "modelo_ms": 4168.62,
+      "chamadas": 1,
+      "sql_ms": 187.07,
+      "total_ms": 4355.99,
+      "app_ms": 0.3
+    },
+    "context": [
+      "“Grupo que saiu com vida” mantém o recorte anterior de internações sem óbito durante a internação.",
+      "A geografia é a residência do paciente, conforme o recorte anterior."
+    ]
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "state": "answered",
+  "answer": "Códigos de ocupação distintos informados nas altas de março de 2010: 16.",
+  "context": [],
+  "sql": "SELECT COUNT(DISTINCT CBOR) AS codigos_ocupacao_distintos\nFROM internacao\nWHERE year(DT_SAIDA) = 2010\n  AND month(DT_SAIDA) = 3\n  AND CBOR <> '000000'\n  AND CBOR <> '';",
+  "rows": [
+    [
+      16
+    ]
+  ],
+  "columns": [
+    "codigos_ocupacao_distintos"
+  ],
+  "truncated": false,
+  "error": null,
+  "id": "V23",
+  "pergunta": "Entre as altas de março de 2010 com código de ocupação diferente de 000000 e não vazio, quantos códigos de ocupação distintos aparecem no fato?",
+  "segundos": 2.8939469170290977
+}

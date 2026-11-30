@@ -1,0 +1,133 @@
+[
+  {
+    "question": "Quantas internações começaram em julho de 2021 entre moradores de Niterói (RJ), mesmo que tenham procurado um hospital em outra cidade?",
+    "state": "respondido",
+    "answer": "Internações iniciadas em julho de 2021 entre residentes de Niterói (RJ): 1.649.",
+    "result": {
+      "linhas": [
+        [
+          1649
+        ]
+      ],
+      "colunas": [
+        "internacoes"
+      ],
+      "rotulos": [
+        "internacoes"
+      ],
+      "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao i\nWHERE i.MUNIC_RES = 330330\n  AND i.DT_INTER >= DATE '2021-07-01'\n  AND i.DT_INTER < DATE '2021-08-01';",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 5.198475292068906,
+    "metrics": {
+      "modelo_ms": 4806.72,
+      "chamadas": 1,
+      "sql_ms": 352.97,
+      "total_ms": 5160.07,
+      "app_ms": 0.38
+    },
+    "context": []
+  },
+  {
+    "question": "Separe para mim só as de pessoas de 40 a 59 anos completos: quantas ficam?",
+    "state": "respondido",
+    "answer": "Internações iniciadas em julho de 2021 de residentes de Niterói, com idade de 40 a 59 anos: 341. Conta internações (AIHs), não pessoas únicas: a base não identifica pacientes de forma única. Idade é considerada em anos completos, conforme a coluna IDADE.",
+    "result": {
+      "linhas": [
+        [
+          341
+        ]
+      ],
+      "colunas": [
+        "internacoes"
+      ],
+      "rotulos": [
+        "internacoes"
+      ],
+      "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao i\nWHERE i.MUNIC_RES = 330330\n  AND i.DT_INTER >= DATE '2021-07-01'\n  AND i.DT_INTER < DATE '2021-08-01'\n  AND i.IDADE BETWEEN 40 AND 59;",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 3.9501711659831926,
+    "metrics": {
+      "modelo_ms": 3846.51,
+      "chamadas": 1,
+      "sql_ms": 93.7,
+      "total_ms": 3940.52,
+      "app_ms": 0.31
+    },
+    "context": [
+      "Conta internações (AIHs), não pessoas únicas: a base não identifica pacientes de forma única.",
+      "Idade é considerada em anos completos, conforme a coluna IDADE."
+    ]
+  },
+  {
+    "question": "Nessa faixa, qual foi o total de dias de permanência somados?",
+    "state": "respondido",
+    "answer": "Total de dias de permanência — residentes de Niterói, 40 a 59 anos, entradas em julho de 2021: 2.867 dias. “Nessa faixa” refere-se a pessoas de 40 a 59 anos completos. O período é definido pela data de entrada (DT_INTER), conforme a pergunta anterior. A geografia é residência em Niterói, não local do hospital.",
+    "result": {
+      "linhas": [
+        [
+          2867
+        ]
+      ],
+      "colunas": [
+        "total_dias_permanencia"
+      ],
+      "rotulos": [
+        "total_dias_permanencia"
+      ],
+      "sql": "SELECT SUM(i.DIAS_PERM) AS total_dias_permanencia\nFROM internacao i\nWHERE i.MUNIC_RES = 330330\n  AND i.DT_INTER >= DATE '2021-07-01'\n  AND i.DT_INTER < DATE '2021-08-01'\n  AND i.IDADE BETWEEN 40 AND 59;",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 3.844658541958779,
+    "metrics": {
+      "modelo_ms": 3758.73,
+      "chamadas": 1,
+      "sql_ms": 79.6,
+      "total_ms": 3838.49,
+      "app_ms": 0.16
+    },
+    "context": [
+      "“Nessa faixa” refere-se a pessoas de 40 a 59 anos completos.",
+      "O período é definido pela data de entrada (DT_INTER), conforme a pergunta anterior.",
+      "A geografia é residência em Niterói, não local do hospital."
+    ]
+  },
+  {
+    "question": "Tire a restrição de idade e refaça a soma para o mesmo mês.",
+    "state": "respondido",
+    "answer": "Dias de permanência somados — residentes de Niterói, entradas em julho de 2021: 11.859 dias.",
+    "result": {
+      "linhas": [
+        [
+          11859
+        ]
+      ],
+      "colunas": [
+        "total_dias_permanencia"
+      ],
+      "rotulos": [
+        "total_dias_permanencia"
+      ],
+      "sql": "SELECT SUM(i.DIAS_PERM) AS total_dias_permanencia\nFROM internacao i\nWHERE i.MUNIC_RES = 330330\n  AND i.DT_INTER >= DATE '2021-07-01'\n  AND i.DT_INTER < DATE '2021-08-01';",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 3.7202081659343094,
+    "metrics": {
+      "modelo_ms": 3638.79,
+      "chamadas": 1,
+      "sql_ms": 75.33,
+      "total_ms": 3714.3,
+      "app_ms": 0.18
+    },
+    "context": []
+  }
+]

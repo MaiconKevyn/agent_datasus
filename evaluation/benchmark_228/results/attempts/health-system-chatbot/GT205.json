@@ -1,0 +1,865 @@
+{
+  "state": "answered",
+  "answer": "A taxa estadual agregada de uso de UTI foi de **7,82%**. Na prévia, **Bagé** teve a maior taxa (**13,18%**, em 136.302 internações), seguido por **Cidreira** (12,50%) e **Imbé** (12,13%); todos os municípios exibidos superaram a média estadual. A prévia contém apenas parte dos 114 municípios identificados. Os municípios são de **residência** dos pacientes; a taxa considera internações, não pacientes únicos.",
+  "sql": "WITH internacoes_rs AS (\n    SELECT i.N_AIH,\n           i.MUNIC_RES,\n           (i.MARCA_UTI > 0) AS usou_uti\n    FROM internacao i\n    JOIN municipios m\n      ON i.MUNIC_RES = m.CO_MUNICIPIO_6D\n    WHERE m.SG_UF = 'RS'\n),\nmunicipios_rs AS (\n    SELECT ir.MUNIC_RES AS codigo_municipio,\n           m.NO_MUNICIPIO AS municipio,\n           COUNT(*) AS internacoes,\n           100.0 * COUNT(*) FILTER (WHERE ir.usou_uti) / COUNT(*) AS taxa_uti_pct\n    FROM internacoes_rs ir\n    JOIN municipios m\n      ON ir.MUNIC_RES = m.CO_MUNICIPIO_6D\n    GROUP BY ir.MUNIC_RES, m.NO_MUNICIPIO\n    HAVING COUNT(*) > 1000\n),\nmedia_estadual AS (\n    SELECT 100.0 * COUNT(*) FILTER (WHERE usou_uti) / COUNT(*) AS taxa_estadual_uti_pct\n    FROM internacoes_rs\n)\nSELECT mr.codigo_municipio,\n       mr.municipio,\n       mr.internacoes,\n       ROUND(mr.taxa_uti_pct, 2) AS taxa_uti_pct,\n       ROUND(me.taxa_estadual_uti_pct, 2) AS taxa_estadual_uti_pct\nFROM municipios_rs mr\nCROSS JOIN media_estadual me\nWHERE mr.taxa_uti_pct > me.taxa_estadual_uti_pct\nORDER BY mr.taxa_uti_pct DESC, mr.municipio",
+  "rows": [
+    {
+      "codigo_municipio": 430160,
+      "municipio": "Bagé",
+      "internacoes": 136302,
+      "taxa_uti_pct": 13.18,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430545,
+      "municipio": "Cidreira",
+      "internacoes": 16470,
+      "taxa_uti_pct": 12.5,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431033,
+      "municipio": "Imbé",
+      "internacoes": 27105,
+      "taxa_uti_pct": 12.13,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431640,
+      "municipio": "Rosário do Sul",
+      "internacoes": 53202,
+      "taxa_uti_pct": 12.0,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 432160,
+      "municipio": "Tramandaí",
+      "internacoes": 60367,
+      "taxa_uti_pct": 11.93,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431800,
+      "municipio": "São Borja",
+      "internacoes": 93820,
+      "taxa_uti_pct": 11.9,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430190,
+      "municipio": "Barra do Ribeiro",
+      "internacoes": 11800,
+      "taxa_uti_pct": 11.78,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430163,
+      "municipio": "Balneário Pinhal",
+      "internacoes": 12450,
+      "taxa_uti_pct": 11.56,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430258,
+      "municipio": "Bozano",
+      "internacoes": 2322,
+      "taxa_uti_pct": 11.41,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430435,
+      "municipio": "Candiota",
+      "internacoes": 7109,
+      "taxa_uti_pct": 11.34,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431337,
+      "municipio": "Nova Santa Rita",
+      "internacoes": 25471,
+      "taxa_uti_pct": 11.29,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430466,
+      "municipio": "Capão do Leão",
+      "internacoes": 22432,
+      "taxa_uti_pct": 11.23,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 432180,
+      "municipio": "Três de Maio",
+      "internacoes": 27318,
+      "taxa_uti_pct": 11.22,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430107,
+      "municipio": "Arroio do Padre",
+      "internacoes": 2119,
+      "taxa_uti_pct": 11.18,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431245,
+      "municipio": "Morro Redondo",
+      "internacoes": 6100,
+      "taxa_uti_pct": 11.1,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430040,
+      "municipio": "Alegrete",
+      "internacoes": 104699,
+      "taxa_uti_pct": 11.08,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431115,
+      "municipio": "Jóia",
+      "internacoes": 6747,
+      "taxa_uti_pct": 11.06,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430930,
+      "municipio": "Guaíba",
+      "internacoes": 93811,
+      "taxa_uti_pct": 11.01,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430500,
+      "municipio": "Catuípe",
+      "internacoes": 8367,
+      "taxa_uti_pct": 10.97,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431036,
+      "municipio": "Imigrante",
+      "internacoes": 4783,
+      "taxa_uti_pct": 10.91,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431440,
+      "municipio": "Pelotas",
+      "internacoes": 341191,
+      "taxa_uti_pct": 10.84,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430210,
+      "municipio": "Bento Gonçalves",
+      "internacoes": 119709,
+      "taxa_uti_pct": 10.8,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431040,
+      "municipio": "Independência",
+      "internacoes": 8066,
+      "taxa_uti_pct": 10.77,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430450,
+      "municipio": "Canguçu",
+      "internacoes": 61216,
+      "taxa_uti_pct": 10.64,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430105,
+      "municipio": "Arroio do Sal",
+      "internacoes": 10334,
+      "taxa_uti_pct": 10.57,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431198,
+      "municipio": "Mariana Pimentel",
+      "internacoes": 4323,
+      "taxa_uti_pct": 10.53,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431830,
+      "municipio": "São Gabriel",
+      "internacoes": 87503,
+      "taxa_uti_pct": 10.37,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430460,
+      "municipio": "Canoas",
+      "internacoes": 473876,
+      "taxa_uti_pct": 10.34,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430587,
+      "municipio": "Coronel Barros",
+      "internacoes": 2873,
+      "taxa_uti_pct": 10.34,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431407,
+      "municipio": "Passo do Sobrado",
+      "internacoes": 6479,
+      "taxa_uti_pct": 10.33,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431725,
+      "municipio": "Santa Tereza",
+      "internacoes": 2484,
+      "taxa_uti_pct": 10.27,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431490,
+      "municipio": "Porto Alegre",
+      "internacoes": 1786945,
+      "taxa_uti_pct": 10.25,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430676,
+      "municipio": "Eldorado do Sul",
+      "internacoes": 40246,
+      "taxa_uti_pct": 10.24,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431720,
+      "municipio": "Santa Rosa",
+      "internacoes": 96374,
+      "taxa_uti_pct": 10.24,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 432190,
+      "municipio": "Três Passos",
+      "internacoes": 38692,
+      "taxa_uti_pct": 10.22,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431335,
+      "municipio": "Nova Roma do Sul",
+      "internacoes": 2082,
+      "taxa_uti_pct": 10.18,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431020,
+      "municipio": "Ijuí",
+      "internacoes": 92025,
+      "taxa_uti_pct": 10.15,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431175,
+      "municipio": "Manoel Viana",
+      "internacoes": 4911,
+      "taxa_uti_pct": 10.12,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 432300,
+      "municipio": "Viamão",
+      "internacoes": 270638,
+      "taxa_uti_pct": 9.94,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430045,
+      "municipio": "Alegria",
+      "internacoes": 4550,
+      "taxa_uti_pct": 9.89,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430745,
+      "municipio": "Esperança do Sul",
+      "internacoes": 6221,
+      "taxa_uti_pct": 9.85,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431225,
+      "municipio": "Minas do Leão",
+      "internacoes": 10063,
+      "taxa_uti_pct": 9.77,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 432147,
+      "municipio": "Tiradentes do Sul",
+      "internacoes": 9091,
+      "taxa_uti_pct": 9.65,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 432055,
+      "municipio": "Sertão Santana",
+      "internacoes": 6544,
+      "taxa_uti_pct": 9.6,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430865,
+      "municipio": "Garruchos",
+      "internacoes": 3255,
+      "taxa_uti_pct": 9.59,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430780,
+      "municipio": "Estrela",
+      "internacoes": 40837,
+      "taxa_uti_pct": 9.53,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 432183,
+      "municipio": "Três Forquilhas",
+      "internacoes": 3526,
+      "taxa_uti_pct": 9.47,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431140,
+      "municipio": "Lajeado",
+      "internacoes": 77087,
+      "taxa_uti_pct": 9.47,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431697,
+      "municipio": "Santa Margarida do Sul",
+      "internacoes": 2852,
+      "taxa_uti_pct": 9.47,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431403,
+      "municipio": "Pareci Novo",
+      "internacoes": 3739,
+      "taxa_uti_pct": 9.44,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430558,
+      "municipio": "Colinas",
+      "internacoes": 4241,
+      "taxa_uti_pct": 9.43,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431238,
+      "municipio": "Monte Belo do Sul",
+      "internacoes": 3147,
+      "taxa_uti_pct": 9.34,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430310,
+      "municipio": "Cachoeirinha",
+      "internacoes": 136229,
+      "taxa_uti_pct": 9.33,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431710,
+      "municipio": "Sant'Ana do Livramento",
+      "internacoes": 95877,
+      "taxa_uti_pct": 9.29,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431240,
+      "municipio": "Montenegro",
+      "internacoes": 64836,
+      "taxa_uti_pct": 9.23,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430265,
+      "municipio": "Brochier",
+      "internacoes": 4980,
+      "taxa_uti_pct": 9.22,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 432143,
+      "municipio": "Terra de Areia",
+      "internacoes": 10516,
+      "taxa_uti_pct": 9.21,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430060,
+      "municipio": "Alvorada",
+      "internacoes": 271243,
+      "taxa_uti_pct": 9.2,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430920,
+      "municipio": "Gravataí",
+      "internacoes": 246109,
+      "taxa_uti_pct": 9.18,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430655,
+      "municipio": "Dom Pedro de Alcântara",
+      "internacoes": 3436,
+      "taxa_uti_pct": 9.17,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430807,
+      "municipio": "Fazenda Vilanova",
+      "internacoes": 6341,
+      "taxa_uti_pct": 9.15,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430020,
+      "municipio": "Ajuricaba",
+      "internacoes": 8811,
+      "taxa_uti_pct": 9.1,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430955,
+      "municipio": "Harmonia",
+      "internacoes": 4163,
+      "taxa_uti_pct": 9.08,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430510,
+      "municipio": "Caxias do Sul",
+      "internacoes": 370322,
+      "taxa_uti_pct": 9.06,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430790,
+      "municipio": "Farroupilha",
+      "internacoes": 76970,
+      "taxa_uti_pct": 9.01,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430300,
+      "municipio": "Cachoeira do Sul",
+      "internacoes": 108787,
+      "taxa_uti_pct": 9.01,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430085,
+      "municipio": "Arambaré",
+      "internacoes": 4897,
+      "taxa_uti_pct": 9.01,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430905,
+      "municipio": "Glorinha",
+      "internacoes": 7050,
+      "taxa_uti_pct": 8.95,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431970,
+      "municipio": "São Valentim",
+      "internacoes": 4745,
+      "taxa_uti_pct": 8.83,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 432135,
+      "municipio": "Tavares",
+      "internacoes": 4679,
+      "taxa_uti_pct": 8.81,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 432000,
+      "municipio": "Sapucaia do Sul",
+      "internacoes": 173281,
+      "taxa_uti_pct": 8.76,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 432150,
+      "municipio": "Torres",
+      "internacoes": 49933,
+      "taxa_uti_pct": 8.76,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430155,
+      "municipio": "Áurea",
+      "internacoes": 5288,
+      "taxa_uti_pct": 8.76,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430463,
+      "municipio": "Capão da Canoa",
+      "internacoes": 65694,
+      "taxa_uti_pct": 8.75,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430468,
+      "municipio": "Capela de Santana",
+      "internacoes": 11365,
+      "taxa_uti_pct": 8.75,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431454,
+      "municipio": "Pinto Bandeira",
+      "internacoes": 1132,
+      "taxa_uti_pct": 8.75,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430187,
+      "municipio": "Barra do Quaraí",
+      "internacoes": 2784,
+      "taxa_uti_pct": 8.69,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430485,
+      "municipio": "Carlos Gomes",
+      "internacoes": 2069,
+      "taxa_uti_pct": 8.65,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 432250,
+      "municipio": "Vacaria",
+      "internacoes": 87000,
+      "taxa_uti_pct": 8.64,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 432240,
+      "municipio": "Uruguaiana",
+      "internacoes": 118716,
+      "taxa_uti_pct": 8.62,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430237,
+      "municipio": "Bom Progresso",
+      "internacoes": 3772,
+      "taxa_uti_pct": 8.62,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431990,
+      "municipio": "Sapiranga",
+      "internacoes": 98683,
+      "taxa_uti_pct": 8.58,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430783,
+      "municipio": "Eugênio de Castro",
+      "internacoes": 2986,
+      "taxa_uti_pct": 8.57,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430740,
+      "municipio": "Esmeralda",
+      "internacoes": 3925,
+      "taxa_uti_pct": 8.54,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 432252,
+      "municipio": "Vale Verde",
+      "internacoes": 4128,
+      "taxa_uti_pct": 8.53,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430693,
+      "municipio": "Entre-Ijuís",
+      "internacoes": 11474,
+      "taxa_uti_pct": 8.52,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431675,
+      "municipio": "Santa Clara do Sul",
+      "internacoes": 7370,
+      "taxa_uti_pct": 8.51,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431750,
+      "municipio": "Santo Ângelo",
+      "internacoes": 92879,
+      "taxa_uti_pct": 8.49,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431065,
+      "municipio": "Itati",
+      "internacoes": 3244,
+      "taxa_uti_pct": 8.48,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431306,
+      "municipio": "Nova Hartz",
+      "internacoes": 22470,
+      "taxa_uti_pct": 8.47,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431446,
+      "municipio": "Pinhal da Serra",
+      "internacoes": 2364,
+      "taxa_uti_pct": 8.46,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 432110,
+      "municipio": "Tapes",
+      "internacoes": 20010,
+      "taxa_uti_pct": 8.43,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431775,
+      "municipio": "Santo Antônio do Planalto",
+      "internacoes": 2971,
+      "taxa_uti_pct": 8.41,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 432380,
+      "municipio": "Xangri-lá",
+      "internacoes": 18317,
+      "taxa_uti_pct": 8.4,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431849,
+      "municipio": "São José do Inhacorá",
+      "internacoes": 2495,
+      "taxa_uti_pct": 8.38,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430470,
+      "municipio": "Carazinho",
+      "internacoes": 89590,
+      "taxa_uti_pct": 8.37,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 432120,
+      "municipio": "Taquara",
+      "internacoes": 64160,
+      "taxa_uti_pct": 8.33,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 432045,
+      "municipio": "Sério",
+      "internacoes": 2584,
+      "taxa_uti_pct": 8.2,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 432166,
+      "municipio": "Três Cachoeiras",
+      "internacoes": 12053,
+      "taxa_uti_pct": 8.2,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430770,
+      "municipio": "Esteio",
+      "internacoes": 116091,
+      "taxa_uti_pct": 8.19,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430710,
+      "municipio": "Herval",
+      "internacoes": 5694,
+      "taxa_uti_pct": 8.17,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431070,
+      "municipio": "Itatiba do Sul",
+      "internacoes": 4833,
+      "taxa_uti_pct": 8.15,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430517,
+      "municipio": "Cerro Grande do Sul",
+      "internacoes": 10445,
+      "taxa_uti_pct": 8.15,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430885,
+      "municipio": "Gentil",
+      "internacoes": 2155,
+      "taxa_uti_pct": 8.12,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430620,
+      "municipio": "Cruzeiro do Sul",
+      "internacoes": 14671,
+      "taxa_uti_pct": 8.1,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430910,
+      "municipio": "Gramado",
+      "internacoes": 51801,
+      "taxa_uti_pct": 8.08,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431560,
+      "municipio": "Rio Grande",
+      "internacoes": 241710,
+      "taxa_uti_pct": 8.07,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430965,
+      "municipio": "Hulha Negra",
+      "internacoes": 7025,
+      "taxa_uti_pct": 8.07,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431870,
+      "municipio": "São Leopoldo",
+      "internacoes": 208175,
+      "taxa_uti_pct": 8.03,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 432085,
+      "municipio": "Tabaí",
+      "internacoes": 4981,
+      "taxa_uti_pct": 8.01,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431339,
+      "municipio": "Novo Cabrais",
+      "internacoes": 5063,
+      "taxa_uti_pct": 7.98,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 430047,
+      "municipio": "Almirante Tamandaré do Sul",
+      "internacoes": 2860,
+      "taxa_uti_pct": 7.97,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431261,
+      "municipio": "Muitos Capões",
+      "internacoes": 3610,
+      "taxa_uti_pct": 7.92,
+      "taxa_estadual_uti_pct": 7.82
+    },
+    {
+      "codigo_municipio": 431413,
+      "municipio": "Paulo Bento",
+      "internacoes": 3223,
+      "taxa_uti_pct": 7.88,
+      "taxa_estadual_uti_pct": 7.82
+    }
+  ],
+  "columns": [
+    "codigo_municipio",
+    "municipio",
+    "internacoes",
+    "taxa_uti_pct",
+    "taxa_estadual_uti_pct"
+  ],
+  "attempts": 1,
+  "sql_seconds": 0.2675482080085203,
+  "executed": true,
+  "kind": "answered",
+  "latency": 8.17134637502022,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12335,
+        "completion_tokens": 732,
+        "total_tokens": 13067,
+        "prompt_tokens_details": {
+          "cached_tokens": 12332,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 175,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 1911,
+        "completion_tokens": 116,
+        "total_tokens": 2027,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1908,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 8.887296874949243,
+  "system": "health-system-chatbot",
+  "id": "GT205",
+  "question": "Quais municípios do RS de residência dos pacientes têm taxa de uso de UTI acima da média estadual, considerando apenas municípios com mais de 1.000 internações de residentes?"
+}

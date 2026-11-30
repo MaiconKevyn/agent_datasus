@@ -1,0 +1,117 @@
+{
+  "id": "GT200",
+  "original": {
+    "id": "GT200",
+    "difficulty": "medium",
+    "question": "Qual a distribuicao de internacoes por tipo de UTI registrada?",
+    "query": "SELECT m.\"DESCRICAO\" AS tipo_uti, COUNT(*) AS total_internacoes FROM internacoes i JOIN marca_uti m ON i.\"MARCA_UTI\" = m.\"MARCA_UTI\" WHERE i.\"MARCA_UTI\" <> 0 GROUP BY m.\"DESCRICAO\" ORDER BY total_internacoes DESC;",
+    "tables": [
+      "internacoes",
+      "marca_uti"
+    ],
+    "notes": "Tema: UTI. Metrica: distribution. Denominador/escopo: internacoes com UTI. Agrupa internacoes com MARCA_UTI diferente de zero pela dimensao marca_uti.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... m.\"DESCRICAO\" AS tipo_uti, COUNT(*) AS total_internacoes FROM internacoes i JOIN marca_uti m ON i.\"MARCA_UTI\" = m.\"MARCA_UTI...\n                                                                          ^",
+    "seconds": 0.0006391250062733889,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual a distribuicao de internacoes por tipo de UTI registrada?",
+    "sql": "SELECT m.\"DESCRICAO\" AS tipo_uti, COUNT(*) AS total_internacoes FROM internacao i JOIN marca_uti m ON i.\"MARCA_UTI\" = m.\"MARCA_UTI\" WHERE i.\"MARCA_UTI\" <> 0 GROUP BY m.\"DESCRICAO\" ORDER BY total_internacoes DESC",
+    "category": "join_dimensao",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Qual a distribuição de internações por tipo de UTI registrada?",
+    "reason": "A consulta considera internações com MARCA_UTI diferente de zero e agrupa pela descrição do tipo de UTI. Como cada linha de internacao corresponde a uma AIH e a junção com marca_uti classifica o código registrado, COUNT(*) conta internações sem multiplicar o resultado."
+  },
+  "status": "Corrected",
+  "question": "Qual a distribuição de internações por tipo de UTI registrada?",
+  "sql": "SELECT m.\"DESCRICAO\" AS tipo_uti, COUNT(*) AS total_internacoes FROM internacao i JOIN marca_uti m ON i.\"MARCA_UTI\" = m.\"MARCA_UTI\" WHERE i.\"MARCA_UTI\" <> 0 GROUP BY m.\"DESCRICAO\" ORDER BY total_internacoes DESC",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "tipo_uti",
+      "total_internacoes"
+    ],
+    "rows": [
+      [
+        "UTI adulto - tipo II",
+        9001779
+      ],
+      [
+        "UTI adulto - tipo III",
+        1764054
+      ],
+      [
+        "UTI neonatal - tipo II",
+        1430221
+      ],
+      [
+        "UTI infantil - tipo II",
+        821093
+      ],
+      [
+        "UTI adulto - tipo II COVID 19",
+        477515
+      ],
+      [
+        "UTI adulto - tipo I",
+        319858
+      ],
+      [
+        "UTI infantil - tipo III",
+        296712
+      ],
+      [
+        "UTI neonatal - tipo III",
+        246761
+      ],
+      [
+        "UTI coronariana tipo II - UCO tipo II",
+        209764
+      ],
+      [
+        "Utilizou mais de um tipo de UTI",
+        65263
+      ],
+      [
+        "UTI Doador",
+        51976
+      ],
+      [
+        "UTI de queimados",
+        36012
+      ],
+      [
+        "UTI infantil - tipo I",
+        30649
+      ],
+      [
+        "UTI coronariana tipo III - UCO tipo III",
+        23708
+      ],
+      [
+        "UTI neonatal - tipo I",
+        14861
+      ],
+      [
+        "UTI pediátrica - tipo II COVID 19",
+        5264
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.5246508339769207
+  },
+  "difficulty": "medium",
+  "category": "join_dimensao",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta pede a distribuição das internações por tipo de UTI registrada. MARCA_UTI representa uso e tipo de UTI, e excluir o valor 0 (não utilizou UTI) restringe corretamente a distribuição às internações com UTI. A junção com marca_uti rotula esses códigos; COUNT(*) conta internações, pois cada linha de internacao corresponde a uma AIH. O resultado apresenta contagens por categoria, incluindo a categoria de uso de mais de um tipo de UTI."
+  }
+}

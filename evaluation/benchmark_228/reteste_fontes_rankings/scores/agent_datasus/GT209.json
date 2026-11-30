@@ -1,0 +1,119 @@
+{
+  "id": "GT209",
+  "system": "agent_datasus",
+  "category": "outros",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "especialidade",
+      "hospital",
+      "cnes",
+      "mortalidade",
+      "aihs",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 15,
+    "rows": [
+      [
+        "Cirúrgico",
+        "HOSPITAL SAO JOSE DE DOENCAS INFECCIOSAS",
+        "2561417",
+        29.59309494451295,
+        1622,
+        1622,
+        1622
+      ],
+      [
+        "Clínico",
+        "HOSPITAL DE APOIO DE BRASILIA HAB",
+        "2649527",
+        68.82911392405063,
+        1264,
+        1264,
+        1264
+      ],
+      [
+        "Crônicos",
+        "HOSPITAL DE CANCER DE PERNAMBUCO",
+        "0000582",
+        70.94868147499726,
+        9139,
+        9139,
+        9139
+      ],
+      [
+        "Leito dia / AIDS",
+        "CENTRO DE REFERENCIA EM MOLESTIAS INFECCIOSAS",
+        "0009695",
+        0.7469244288224957,
+        2276,
+        2276,
+        2276
+      ],
+      [
+        "Leito dia / cirúrgico",
+        "HOSPITAL DAS CLINICAS FAEPA RIBEIRAO PRETO",
+        "2082187",
+        4.008202512450242,
+        58031,
+        58031,
+        58031
+      ],
+      [
+        "Leito dia / geriatria",
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        "2078015",
+        0.011852554225435581,
+        8437,
+        8437,
+        8437
+      ],
+      [
+        "Leito dia / intercorrência pós-transplante",
+        "IMIP",
+        "0000434",
+        2.5869647117920382,
+        7963,
+        7963,
+        7963
+      ],
+      [
+        "Leito dia / saúde mental",
+        "HOSPITAL DAS CLINICAS DA FACULDADE DE MEDICINA DE BOTUCATU",
+        "2748223",
+        0.13026487190620928,
+        2303,
+        2303,
+        2303
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta lista os 15 hospitais vencedores, um por especialidade, com hospital, CNES, taxa e número de internações correspondentes aos resultados esperados. As taxas estão corretamente arredondadas a duas casas decimais; não há empates adicionais a incluir. Os resultados exibidos também confirmam que, para esses grupos, o total de internações e o número de AIHs com desfecho informado coincidem.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os hospitais, códigos CNES, rótulos, contagens e taxas informados correspondem às linhas retornadas pela execução. As taxas foram arredondadas para duas casas decimais; por exemplo, 29,5931% aparece como 29,59%. A execução usa o domínio de ESPEC descrito no catálogo e inclui grupos com pelo menos 1.001 AIHs, conforme o filtro de 1.001. A saída contém 15 linhas, uma por especialidade apresentada, sem afirmações adicionais sem respaldo."
+  }
+}

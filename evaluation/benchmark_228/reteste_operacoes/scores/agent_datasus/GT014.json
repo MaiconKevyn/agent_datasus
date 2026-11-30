@@ -1,0 +1,51 @@
+{
+  "id": "GT014",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "obitos",
+      "_base",
+      "_validos_obitos"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        4591,
+        46808,
+        46808
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 4591,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 4.591 AIHs com óbito, correspondendo ao resultado de 4.591 internações com diagnóstico principal entre G00 e G03. A unidade AIH está explicitada no contexto. O SQL aplicado calcula essa contagem; as colunas adicionais são auxiliares.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A execução da consulta retorna 4.591 AIHs com MORTE entre as 46.808 que atendem ao filtro de categoria CID principal G00–G03. A resposta reproduz corretamente essa contagem."
+  }
+}

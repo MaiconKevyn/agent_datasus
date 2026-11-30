@@ -1,0 +1,128 @@
+{
+  "id": "GT113",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio_res",
+      "mortalidade",
+      "aihs",
+      "obitos",
+      "_base",
+      "_validos_mortalidade",
+      "_validos_obitos",
+      "referencia"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "Pinheiro Machado",
+        7.726550079491256,
+        12580,
+        972,
+        12580,
+        12580,
+        12580,
+        5.1946214422767945
+      ],
+      [
+        "Pirapó",
+        7.637954239569313,
+        2972,
+        227,
+        2972,
+        2972,
+        2972,
+        5.1946214422767945
+      ],
+      [
+        "Santo Antônio das Missões",
+        7.558522139701044,
+        10637,
+        804,
+        10637,
+        10637,
+        10637,
+        5.1946214422767945
+      ],
+      [
+        "Morro Redondo",
+        7.557377049180328,
+        6100,
+        461,
+        6100,
+        6100,
+        6100,
+        5.1946214422767945
+      ],
+      [
+        "Uruguaiana",
+        7.329256376562553,
+        118716,
+        8701,
+        118716,
+        118716,
+        118716,
+        5.1946214422767945
+      ],
+      [
+        "Rosário do Sul",
+        7.268523739709034,
+        53202,
+        3867,
+        53202,
+        53202,
+        53202,
+        5.1946214422767945
+      ],
+      [
+        "Bagé",
+        7.219996771874221,
+        136302,
+        9841,
+        136302,
+        136302,
+        136302,
+        5.1946214422767945
+      ],
+      [
+        "Bozano",
+        7.14900947459087,
+        2322,
+        166,
+        2322,
+        2322,
+        2322,
+        5.1946214422767945
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os 10 municípios esperados, com taxas e totais de internações correspondentes. Todos têm taxa acima da referência estadual de 5,19%. A execução mostra 972 óbitos em 12.580 internações para Pinheiro Machado e, da mesma forma, os demais pares de óbitos e internações sustentam as taxas informadas. O SQL retorna os mesmos municípios e valores relevantes; as colunas auxiliares não alteram a representação dos resultados pedidos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os nomes, contagens, taxas e referência estadual correspondem às linhas retornadas pela execução; as taxas estão arredondadas corretamente. O SQL calcula a mortalidade como óbitos por AIH, usa residência para agrupar municípios do RS, exige pelo menos 501 AIHs e retorna os 10 maiores valores acima da média estadual. O denominador informado no cabeçalho como AIHs com desfecho informado também é consistente com a execução: MORTE é booleana e não nula, e o total de casos válidos coincide com o total de AIHs em cada grupo. A execução usa todo o período disponível."
+  }
+}

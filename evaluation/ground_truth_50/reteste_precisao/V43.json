@@ -1,0 +1,35 @@
+{
+  "pergunta": "Nos vínculos de procedimentos das internações iniciadas em 1º de março de 2018, quantas linhas continuam sobrando depois de reservar uma linha para cada combinação distinta de AIH e código de procedimento? Conte as repetições excedentes do mesmo código na mesma AIH.",
+  "segundos": 3.4312009579734877,
+  "estado": "respondido",
+  "resposta": "Linhas excedentes nos vínculos de procedimentos para internações iniciadas em 1º/03/2018: 517. “Internações iniciadas em 1º de março de 2018” refere-se à data DT_INTER exatamente igual a 2018-03-01. Cada combinação AIH e código de procedimento deve conservar uma linha; linhas adicionais da mesma combinação são contadas como excedentes.",
+  "turno": "331fd23a0efc46f0b98b844b09ded209",
+  "contexto": [
+    "“Internações iniciadas em 1º de março de 2018” refere-se à data DT_INTER exatamente igual a 2018-03-01.",
+    "Cada combinação AIH e código de procedimento deve conservar uma linha; linhas adicionais da mesma combinação são contadas como excedentes."
+  ],
+  "consulta": {
+    "linhas": [
+      [
+        517
+      ]
+    ],
+    "colunas": [
+      "linhas_excedentes"
+    ],
+    "rotulos": [
+      "linhas_excedentes"
+    ],
+    "sql": "WITH contagens AS (\n    SELECT ip.N_AIH, ip.PROC_REA, COUNT(*) AS linhas\n    FROM internacao i\n    JOIN internacao_procedimento ip ON ip.N_AIH = i.N_AIH\n    WHERE i.DT_INTER = DATE '2018-03-01'\n    GROUP BY ip.N_AIH, ip.PROC_REA\n)\nSELECT COALESCE(SUM(linhas - 1), 0) AS linhas_excedentes\nFROM contagens;",
+    "parametros": [],
+    "truncado": false
+  },
+  "opcoes": [],
+  "metricas": {
+    "modelo_ms": 3053.23,
+    "chamadas": 1,
+    "sql_ms": 376.56,
+    "total_ms": 3429.99,
+    "app_ms": 0.2
+  }
+}

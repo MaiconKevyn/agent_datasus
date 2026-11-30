@@ -1,0 +1,74 @@
+{
+  "id": "GT019",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio_res",
+      "uf_res",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 5,
+    "rows": [
+      [
+        "São Paulo",
+        "SP",
+        1854412,
+        1854412
+      ],
+      [
+        "Rio de Janeiro",
+        "RJ",
+        932469,
+        932469
+      ],
+      [
+        "Brasília",
+        "DF",
+        617964,
+        617964
+      ],
+      [
+        "Manaus",
+        "AM",
+        560836,
+        560836
+      ],
+      [
+        "Salvador",
+        "BA",
+        511551,
+        511551
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os cinco municípios solicitados, com UF e contagem de internações corretas: São Paulo (1.854.412), Rio de Janeiro (932.469), Brasília (617.964), Manaus (560.836) e Salvador (511.551). O SQL filtra ESPEC = 2, agrupa por município de residência e ordena pela contagem; as linhas exibidas coincidem integralmente com as esperadas nas colunas solicitadas.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os cinco municípios, UFs e totais de AIHs apresentados correspondem exatamente às linhas retornadas pela consulta. O recorte usa ESPEC = 2, que o catálogo identifica como leito obstétrico, e a junção ajusta os códigos de residência do DF para Brasília."
+  }
+}

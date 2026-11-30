@@ -1,0 +1,63 @@
+{
+  "id": "GT027",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uso_uti",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        168889,
+        37822440
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 168889,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "A resposta informa 168.889 internações com UTI, valor igual ao esperado. O contexto identifica a especialidade do leito como 2, correspondente ao escopo obstétrico solicitado. A consulta retorna o mesmo total para esse escopo.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A resposta afirma 168.889 internações com UTI, valor sustentado diretamente pela execução SQL para ESPEC = 2. O catálogo identifica ESPEC = 2 como obstétrico e MARCA_UTI diferente de zero como uso de UTI. Embora a resposta não informe o total de internações obstétricas, isso é falta de cobertura, não alucinação."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta informa 168.889, igual ao valor esperado, e cobre a única informação solicitada. Porém, a execução contou MARCA_UTI diferente de zero, enquanto a referência exige MARCA_UTI maior que zero. Como os resultados agregados não demonstram que essas condições selecionam as mesmas internações, a coincidência numérica não basta para validar a conclusão.",
+    "review": {
+      "label": "Correct",
+      "complete": true,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": true,
+      "sql_equivalent_representation": true,
+      "cause": "nenhum",
+      "reason": "A resposta informa 168.889 internações com UTI, valor igual ao esperado. O contexto identifica a especialidade do leito como 2, correspondente ao escopo obstétrico solicitado. A consulta retorna o mesmo total para esse escopo."
+    }
+  }
+}

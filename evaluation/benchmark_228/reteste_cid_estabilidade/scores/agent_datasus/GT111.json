@@ -1,0 +1,49 @@
+{
+  "id": "GT111",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "hospitais",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1052,
+        3061041
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1052,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 1.052 estabelecimentos distintos com AIH. O contexto esclarece que se trata de estabelecimentos sem qualquer óbito em suas AIHs, e esse valor coincide com o resultado esperado. A coluna auxiliar _base não altera o valor solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A execução retorna 1.052 estabelecimentos distintos (CNES), e a condição seleciona os que não aparecem em nenhuma AIH com MORTE registrada. A resposta é sustentada pelos dados."
+  }
+}

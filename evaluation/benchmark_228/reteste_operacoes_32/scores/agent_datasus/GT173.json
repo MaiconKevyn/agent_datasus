@@ -1,0 +1,78 @@
+{
+  "id": "GT173",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid_principal",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 7,
+    "rows": [
+      [
+        "I219",
+        1456345,
+        1456345
+      ],
+      [
+        "I210",
+        284308,
+        284308
+      ],
+      [
+        "I214",
+        103792,
+        103792
+      ],
+      [
+        "I211",
+        87839,
+        87839
+      ],
+      [
+        "I213",
+        79753,
+        79753
+      ],
+      [
+        "I212",
+        31095,
+        31095
+      ],
+      [
+        "I21",
+        20153,
+        20153
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta lista os sete CIDs encontrados, embora a pergunta peça até 10: há apenas sete grupos no resultado. Todos os códigos, descrições e totais correspondem aos dados obtidos: I219 (1.456.345), I210 (284.308), I214 (103.792), I211 (87.839), I213 (79.753), I212 (31.095) e I21 (20.153). O SQL filtra os diagnósticos principais da categoria I21 e conta as internações por CID; portanto, calcula o solicitado. O resultado SQL corresponde integralmente às entidades e aos valores pedidos, apesar da coluna auxiliar adicional.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Todos os códigos, descrições e contagens apresentados correspondem às linhas da execução. O resultado contém sete códigos, embora o pedido mencione dez; essa falta de cobertura não é uma alucinação."
+  }
+}

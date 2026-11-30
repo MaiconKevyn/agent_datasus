@@ -1,0 +1,106 @@
+{
+  "id": "GT161",
+  "system": "agent_datasus",
+  "category": "hospital",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf",
+      "municipio",
+      "cadastrados",
+      "_base"
+    ],
+    "row_count": 475,
+    "rows": [
+      [
+        "MA",
+        "Afonso Cunha",
+        1,
+        1
+      ],
+      [
+        "MA",
+        "Alcântara",
+        1,
+        1
+      ],
+      [
+        "MA",
+        "Aldeias Altas",
+        2,
+        2
+      ],
+      [
+        "MA",
+        "Alto Alegre do Maranhão",
+        1,
+        1
+      ],
+      [
+        "MA",
+        "Alto Alegre do Pindaré",
+        1,
+        1
+      ],
+      [
+        "MA",
+        "Alto Parnaíba",
+        2,
+        2
+      ],
+      [
+        "MA",
+        "Amarante do Maranhão",
+        1,
+        1
+      ],
+      [
+        "MA",
+        "Anajatuba",
+        1,
+        1
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "granularidade",
+  "reason": "A resposta apresenta contagens por município, mas não informa os totais solicitados por UF: MA = 353 e RS = 371. As contagens municipais são pertinentes e compatíveis com a execução; ainda assim, a consulta agrupa também por município e, portanto, não calcula diretamente os totais estaduais pedidos.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os municípios e as contagens exibidos são compatíveis com as linhas retornadas pela consulta. A consulta agrupou hospitais por município do estabelecimento (`hospital.MUNIC_MOV`) e limitou o resultado a MA e RS. A prévia fornecida mostra apenas parte das 475 linhas; a orientação permite que tabelas grandes sejam exibidas por amostra, então as linhas não visíveis não são evidência de invenção."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta apresenta contagens por município, mas não informa os totais pedidos por UF: 353 hospitais no MA e 371 no RS. O SQL também agrupa por município, em vez de calcular esses totais por estado. A execução exibida está truncada, portanto não sustenta a lista completa apresentada; isso, por si só, não comprova que os itens restantes foram inventados.",
+    "review": {
+      "label": "Partially Correct",
+      "complete": false,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": false,
+      "sql_equivalent_representation": false,
+      "cause": "granularidade",
+      "reason": "A resposta apresenta contagens por município, mas não informa os totais solicitados por UF: MA = 353 e RS = 371. As contagens municipais são pertinentes e compatíveis com a execução; ainda assim, a consulta agrupa também por município e, portanto, não calcula diretamente os totais estaduais pedidos."
+    }
+  }
+}

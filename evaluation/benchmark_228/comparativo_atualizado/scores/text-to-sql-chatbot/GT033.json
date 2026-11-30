@@ -1,0 +1,47 @@
+{
+  "id": "GT033",
+  "system": "text-to-sql-chatbot",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "idade_media_anos"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        39.83804216315965
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 39.83804216315965,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 39,84 anos, arredondamento de 39,83804216315965. O SQL calcula a média da idade; o AVG ignora valores nulos, portanto produz o resultado esperado. A diferença no nome da coluna é apenas de alias.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A média calculada pela execução é 39,838 anos, que arredondada a duas casas resulta em 39,84 anos. A consulta calcula a média de IDADE sobre as internações, conforme solicitado."
+  }
+}

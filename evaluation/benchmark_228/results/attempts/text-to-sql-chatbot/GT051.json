@@ -1,0 +1,116 @@
+{
+  "state": "answered",
+  "answer": "Os municípios de residência com mais internações são: São Paulo (SP), com 10.422.020; Rio de Janeiro (RJ), com 3.969.784; Brasília (DF), com 2.910.843; Salvador (BA), com 2.576.301; Fortaleza (CE), com 2.529.412; Belo Horizonte (MG), com 2.456.799; Curitiba (PR), com 2.034.729; Manaus (AM), com 1.941.940; Recife (PE), com 1.875.925; e Porto Alegre (RS), com 1.786.945. A contagem considera AIHs na base, sem restrição de período, e Brasília reúne os códigos das regiões administrativas do DF.",
+  "sql": "WITH municipios_residencia AS (\n  SELECT\n    CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 'Brasília'\n         ELSE m.NO_MUNICIPIO END AS municipio,\n    CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 'DF'\n         ELSE m.SG_UF END AS uf,\n    COUNT(*) AS internacoes\n  FROM internacao i\n  LEFT JOIN municipios m\n    ON i.MUNIC_RES = m.CO_MUNICIPIO_6D\n  GROUP BY 1, 2\n)\nSELECT municipio, uf, internacoes\nFROM municipios_residencia\nORDER BY internacoes DESC\nLIMIT 10",
+  "rows": [
+    [
+      "São Paulo",
+      "SP",
+      10422020
+    ],
+    [
+      "Rio de Janeiro",
+      "RJ",
+      3969784
+    ],
+    [
+      "Brasília",
+      "DF",
+      2910843
+    ],
+    [
+      "Salvador",
+      "BA",
+      2576301
+    ],
+    [
+      "Fortaleza",
+      "CE",
+      2529412
+    ],
+    [
+      "Belo Horizonte",
+      "MG",
+      2456799
+    ],
+    [
+      "Curitiba",
+      "PR",
+      2034729
+    ],
+    [
+      "Manaus",
+      "AM",
+      1941940
+    ],
+    [
+      "Recife",
+      "PE",
+      1875925
+    ],
+    [
+      "Porto Alegre",
+      "RS",
+      1786945
+    ]
+  ],
+  "columns": [
+    "municipio",
+    "uf",
+    "internacoes"
+  ],
+  "sql_seconds": 1.2238319590105675,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 7.613450666016433,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12457,
+        "completion_tokens": 558,
+        "total_tokens": 13015,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 165,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 185,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 713,
+        "completion_tokens": 166,
+        "total_tokens": 879,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 8.214151999971364,
+  "system": "text-to-sql-chatbot",
+  "id": "GT051",
+  "question": "Quais são os 10 municípios de residência dos pacientes com mais internações? Considere as regiões administrativas do Distrito Federal como Brasília."
+}

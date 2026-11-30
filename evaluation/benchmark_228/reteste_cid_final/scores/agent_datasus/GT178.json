@@ -1,0 +1,68 @@
+{
+  "id": "GT178",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "raca",
+      "percentual_aihs",
+      "_base"
+    ],
+    "row_count": 5,
+    "rows": [
+      [
+        "Amarela",
+        1.6411001366628748,
+        2680163
+      ],
+      [
+        "Branca",
+        42.912797873170504,
+        70083044
+      ],
+      [
+        "Indígena",
+        0.36018977532005186,
+        588244
+      ],
+      [
+        "Parda",
+        50.208005058003884,
+        81997213
+      ],
+      [
+        "Preta",
+        4.87790715684269,
+        7966355
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa os percentuais das cinco categorias válidas, excluindo as sem informação. Os valores correspondem aos resultados: Amarela 1,64%, Branca 42,91%, Indígena 0,36%, Parda 50,21% e Preta 4,88%. O SQL calcula essas proporções; seus percentuais com mais casas decimais equivalem aos valores arredondados apresentados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os percentuais e rótulos correspondem à execução SQL. O filtro exclui as categorias sem informação e calcula cada percentual sobre as AIHs com raça/cor informada; os valores estão corretamente arredondados a duas casas decimais."
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "id": "GT185",
+  "system": "agent_datasus",
+  "category": "hospital",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "hospital",
+      "cnes",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "HOSPITAL DO ROCIO",
+        "0013846",
+        150919,
+        150919
+      ],
+      [
+        "SANTA CASA DE BELO HORIZONTE",
+        "0027014",
+        148080,
+        148080
+      ],
+      [
+        "HC DA FMUSP HOSPITAL DAS CLINICAS SAO PAULO",
+        "2078015",
+        140982,
+        140982
+      ],
+      [
+        "HOSPITAL DE BASE DE SAO JOSE DO RIO PRETO",
+        "2077396",
+        110335,
+        110335
+      ],
+      [
+        "HOSPITAL ANGELINA CARON",
+        "0013633",
+        110198,
+        110198
+      ],
+      [
+        "IMIP",
+        "0000434",
+        90156,
+        90156
+      ],
+      [
+        "HC DA FMUSP INSTITUTO DO CORACAO INCOR SAO PAULO",
+        "2071568",
+        83320,
+        83320
+      ],
+      [
+        "HOSPITAL DAS CLINICAS FAEPA RIBEIRAO PRETO",
+        "2082187",
+        81403,
+        81403
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta lista os 10 hospitais solicitados e seus volumes de internações em UTI, em ordem decrescente. Os nomes e valores correspondem às linhas obtidas: de HOSPITAL DO ROCIO, com 150.919 AIHs, a HOSPITAL DE CLINICAS, com 78.902. Os CNES adicionais também constam no resultado. O SQL calcula a contagem por hospital para internações com UTI; as colunas extras não alteram a correspondência das entidades nem dos valores pedidos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os 10 hospitais, CNES e totais apresentados correspondem exatamente às linhas retornadas pela consulta. A consulta filtra MARCA_UTI > 0 e conta AIHs por estabelecimento; a contagem é compatível com a unidade de análise informada."
+  }
+}

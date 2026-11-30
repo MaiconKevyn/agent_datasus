@@ -1,0 +1,101 @@
+{
+  "id": "GT077",
+  "system": "agent_datasus",
+  "category": "outros",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio_res",
+      "uf_res",
+      "media_dias",
+      "_base",
+      "_validos_media_dias"
+    ],
+    "row_count": 5570,
+    "rows": [
+      [
+        "Abadia de Goiás",
+        "GO",
+        4.694915254237288,
+        13688,
+        13688
+      ],
+      [
+        "Abadia dos Dourados",
+        "MG",
+        4.965671641791045,
+        7370,
+        7370
+      ],
+      [
+        "Abadiânia",
+        "GO",
+        5.162489626556017,
+        12050,
+        12050
+      ],
+      [
+        "Abaetetuba",
+        "PA",
+        3.9316294496547712,
+        202909,
+        202909
+      ],
+      [
+        "Abaeté",
+        "MG",
+        3.853716606561395,
+        28561,
+        28561
+      ],
+      [
+        "Abaiara",
+        "CE",
+        4.708874458874459,
+        9240,
+        9240
+      ],
+      [
+        "Abaré",
+        "BA",
+        3.889365404935049,
+        16089,
+        16089
+      ],
+      [
+        "Abatiá",
+        "PR",
+        4.043208908406524,
+        12752,
+        12752
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "granularidade",
+  "reason": "A resposta apresenta médias por município e UF, e os valores visíveis coincidem com os resultados da consulta executada. Porém, não preserva integralmente a separação solicitada: a consulta agrupa pelos nomes e UFs e converte códigos do DF para Brasília, em vez de manter cada código de município de residência como chave. O resultado tem 5.570 grupos, contra 5.588 na referência; por exemplo, a referência contém grupos distintos para os códigos 530180 e 530070, sem nome/UF associados, que não aparecem separadamente na resposta.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": false,
+    "reason": "Os valores exibidos correspondem, em geral, às médias retornadas pela execução, e os municípios repetidos estão separados por UF. Porém, a resposta afirma “Total de grupos apresentados: 5.570”, mas a lista fornecida não contém todos os 5.570 grupos: a execução mostra apenas uma amostra nas evidências, e a resposta termina em Óbidos, omitindo pelo menos outros municípios presentes na base. A afirmação de total apresentado não é sustentada pelo conteúdo efetivamente incluído."
+  }
+}

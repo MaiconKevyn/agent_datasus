@@ -1,0 +1,121 @@
+{
+  "id": "GT213",
+  "original": {
+    "id": "GT213",
+    "difficulty": "hard",
+    "question": "Como a taxa de mortalidade compara internacoes de urgencia e eletivas por faixa etaria?",
+    "query": "WITH base AS (SELECT CASE WHEN \"IDADE\" < 18 THEN '<18' WHEN \"IDADE\" BETWEEN 18 AND 39 THEN '18-39' WHEN \"IDADE\" BETWEEN 40 AND 59 THEN '40-59' WHEN \"IDADE\" BETWEEN 60 AND 79 THEN '60-79' ELSE '80+' END AS faixa_etaria, CASE WHEN \"IDADE\" < 18 THEN 1 WHEN \"IDADE\" BETWEEN 18 AND 39 THEN 2 WHEN \"IDADE\" BETWEEN 40 AND 59 THEN 3 WHEN \"IDADE\" BETWEEN 60 AND 79 THEN 4 ELSE 5 END AS ordem, CASE WHEN \"CAR_INT\" = 1 THEN 'eletiva' WHEN \"CAR_INT\" = 2 THEN 'urgencia' ELSE 'outros' END AS carater, \"MORTE\" FROM internacoes WHERE \"IDADE\" IS NOT NULL AND \"CAR_INT\" IN (1, 2)) SELECT faixa_etaria, carater, COUNT(*) AS total_internacoes, SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM base GROUP BY faixa_etaria, ordem, carater ORDER BY ordem, carater;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Tema: mortalidade hospitalar. Metrica: mortality_rate_cross_tab. Denominador/escopo: internacoes por faixa e carater. Cruzamento faixa etaria x urgencia/eletiva com taxa de mortalidade.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...= 2 THEN 'urgencia' ELSE 'outros' END AS carater, \"MORTE\" FROM internacoes WHERE \"IDADE\" IS NOT NULL AND \"CAR_INT\" IN ...\n                                                                          ^",
+    "seconds": 0.0007920829812064767,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Como a taxa de mortalidade compara internações de urgência e eletivas por faixa etária (menores de 18, 18-39, 40-59, 60-79, 80 ou mais)?",
+    "sql": "WITH base AS (SELECT CASE WHEN \"IDADE\" < 18 THEN '<18' WHEN \"IDADE\" BETWEEN 18 AND 39 THEN '18-39' WHEN \"IDADE\" BETWEEN 40 AND 59 THEN '40-59' WHEN \"IDADE\" BETWEEN 60 AND 79 THEN '60-79' ELSE '80+' END AS faixa_etaria, CASE WHEN \"IDADE\" < 18 THEN 1 WHEN \"IDADE\" BETWEEN 18 AND 39 THEN 2 WHEN \"IDADE\" BETWEEN 40 AND 59 THEN 3 WHEN \"IDADE\" BETWEEN 60 AND 79 THEN 4 ELSE 5 END AS ordem, CASE WHEN \"CAR_INT\" = 1 THEN 'eletiva' WHEN \"CAR_INT\" = 2 THEN 'urgencia' ELSE 'outros' END AS carater, \"MORTE\" FROM internacao WHERE \"IDADE\" IS NOT NULL AND \"CAR_INT\" IN (1, 2)) SELECT faixa_etaria, carater, COUNT(*) AS total_internacoes, SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM base GROUP BY faixa_etaria, ordem, carater ORDER BY ordem, carater",
+    "category": "agregacao_complexa",
+    "prior_reason": "Faixas não ditas (explicitadas). Rótulos de faixa e caráter são CASE."
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Como a taxa de mortalidade compara internações de urgência e eletivas por faixa etária (menores de 18, 18-39, 40-59, 60-79, 80 ou mais)?",
+    "reason": "A consulta usa a tabela correta e compara óbitos por internação faturada nas faixas etárias e nos dois tipos de caráter solicitados. IDADE está em anos completos; o filtro inclui apenas urgência e eletivas, e o denominador é o total de internações em cada grupo."
+  },
+  "status": "Corrected",
+  "question": "Como a taxa de mortalidade compara internações de urgência e eletivas por faixa etária (menores de 18, 18-39, 40-59, 60-79, 80 ou mais)?",
+  "sql": "WITH base AS (SELECT CASE WHEN \"IDADE\" < 18 THEN '<18' WHEN \"IDADE\" BETWEEN 18 AND 39 THEN '18-39' WHEN \"IDADE\" BETWEEN 40 AND 59 THEN '40-59' WHEN \"IDADE\" BETWEEN 60 AND 79 THEN '60-79' ELSE '80+' END AS faixa_etaria, CASE WHEN \"IDADE\" < 18 THEN 1 WHEN \"IDADE\" BETWEEN 18 AND 39 THEN 2 WHEN \"IDADE\" BETWEEN 40 AND 59 THEN 3 WHEN \"IDADE\" BETWEEN 60 AND 79 THEN 4 ELSE 5 END AS ordem, CASE WHEN \"CAR_INT\" = 1 THEN 'eletiva' WHEN \"CAR_INT\" = 2 THEN 'urgencia' ELSE 'outros' END AS carater, \"MORTE\" FROM internacao WHERE \"IDADE\" IS NOT NULL AND \"CAR_INT\" IN (1, 2)) SELECT faixa_etaria, carater, COUNT(*) AS total_internacoes, SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes, ROUND(SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS taxa_mortalidade FROM base GROUP BY faixa_etaria, ordem, carater ORDER BY ordem, carater",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "faixa_etaria",
+      "carater",
+      "total_internacoes",
+      "total_mortes",
+      "taxa_mortalidade"
+    ],
+    "rows": [
+      [
+        "<18",
+        "eletiva",
+        6253221,
+        34183,
+        0.55
+      ],
+      [
+        "<18",
+        "urgencia",
+        33085473,
+        423080,
+        1.28
+      ],
+      [
+        "18-39",
+        "eletiva",
+        11762067,
+        49312,
+        0.42
+      ],
+      [
+        "18-39",
+        "urgencia",
+        60450294,
+        572250,
+        0.95
+      ],
+      [
+        "40-59",
+        "eletiva",
+        14132750,
+        168681,
+        1.19
+      ],
+      [
+        "40-59",
+        "urgencia",
+        30291208,
+        1718215,
+        5.67
+      ],
+      [
+        "60-79",
+        "eletiva",
+        10474315,
+        311411,
+        2.97
+      ],
+      [
+        "60-79",
+        "urgencia",
+        30963315,
+        3558360,
+        11.49
+      ],
+      [
+        "80+",
+        "eletiva",
+        1532780,
+        121453,
+        7.92
+      ],
+      [
+        "80+",
+        "urgencia",
+        10950746,
+        2117099,
+        19.33
+      ]
+    ],
+    "truncated": false,
+    "seconds": 5.4197567499941215
+  },
+  "difficulty": "hard",
+  "category": "agregacao_complexa"
+}

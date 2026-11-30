@@ -1,0 +1,130 @@
+{
+  "id": "GT067",
+  "original": {
+    "id": "GT067",
+    "difficulty": "medium",
+    "question": "Qual a quantidade de internações por especialidade?",
+    "query": "SELECT e.\"DESCRICAO\" AS especialidade, COUNT(*) AS total_consultas FROM internacoes i JOIN especialidade e ON i.\"ESPEC\" = e.\"ESPEC\" GROUP BY e.\"DESCRICAO\" ORDER BY total_consultas DESC;",
+    "tables": [
+      "internacoes",
+      "especialidade"
+    ],
+    "notes": "JOIN with especialidade lookup. No LIMIT — question asks for all specialties. Top: CLINICOS ~7.4M, CIRURGICO ~5.6M, OBSTETRICOS ~2.9M",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...\"DESCRICAO\" AS especialidade, COUNT(*) AS total_consultas FROM internacoes i JOIN especialidade e ON i.\"ESPEC\" = e.\"ESPEC...\n                                                                          ^",
+    "seconds": 0.0013645830331370234,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual a quantidade de internações por especialidade?",
+    "sql": "SELECT i.ESPEC AS espec, CASE i.ESPEC WHEN 1 THEN 'Cirúrgico' WHEN 2 THEN 'Obstétrico' WHEN 3 THEN 'Clínico' WHEN 4 THEN 'Crônicos' WHEN 5 THEN 'Psiquiatria' WHEN 6 THEN 'Pneumologia sanitária' WHEN 7 THEN 'Pediátrico' WHEN 8 THEN 'Reabilitação' WHEN 9 THEN 'Leito dia / cirúrgico' WHEN 10 THEN 'Leito dia / AIDS' WHEN 11 THEN 'Leito dia / fibrose cística' WHEN 12 THEN 'Leito dia / intercorrência pós-transplante' WHEN 13 THEN 'Leito dia / geriatria' WHEN 14 THEN 'Leito dia / saúde mental' WHEN 17 THEN 'Não documentado' WHEN 87 THEN 'Saúde mental (longa permanência)' END AS especialidade, COUNT(*) AS internacoes FROM internacao i GROUP BY 1, 2 ORDER BY internacoes DESC",
+    "category": "join_dimensao",
+    "prior_reason": "Join ESPEC x especialidade troca os rótulos no sihrd9 (2 viraria CARDIOLOGIA). Agrupa pelo código ESPEC; rótulo conferido na resposta NL."
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Qual a quantidade de internações por especialidade?",
+    "reason": "A consulta conta as linhas de `internacao`, cuja granularidade é uma AIH por linha, e agrupa pelo domínio de `internacao.ESPEC`. Os rótulos do CASE correspondem aos valores desse campo; não usa a dimensão `especialidade`, que tem uma codificação diferente."
+  },
+  "status": "Corrected",
+  "question": "Qual a quantidade de internações por especialidade?",
+  "sql": "SELECT i.ESPEC AS espec, CASE i.ESPEC WHEN 1 THEN 'Cirúrgico' WHEN 2 THEN 'Obstétrico' WHEN 3 THEN 'Clínico' WHEN 4 THEN 'Crônicos' WHEN 5 THEN 'Psiquiatria' WHEN 6 THEN 'Pneumologia sanitária' WHEN 7 THEN 'Pediátrico' WHEN 8 THEN 'Reabilitação' WHEN 9 THEN 'Leito dia / cirúrgico' WHEN 10 THEN 'Leito dia / AIDS' WHEN 11 THEN 'Leito dia / fibrose cística' WHEN 12 THEN 'Leito dia / intercorrência pós-transplante' WHEN 13 THEN 'Leito dia / geriatria' WHEN 14 THEN 'Leito dia / saúde mental' WHEN 17 THEN 'Não documentado' WHEN 87 THEN 'Saúde mental (longa permanência)' END AS especialidade, COUNT(*) AS internacoes FROM internacao i GROUP BY 1, 2 ORDER BY internacoes DESC",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "espec",
+      "especialidade",
+      "internacoes"
+    ],
+    "rows": [
+      [
+        3,
+        "Clínico",
+        76642691
+      ],
+      [
+        1,
+        "Cirúrgico",
+        67953885
+      ],
+      [
+        2,
+        "Obstétrico",
+        37822440
+      ],
+      [
+        7,
+        "Pediátrico",
+        22636907
+      ],
+      [
+        5,
+        "Psiquiatria",
+        3121276
+      ],
+      [
+        9,
+        "Leito dia / cirúrgico",
+        2022913
+      ],
+      [
+        4,
+        "Crônicos",
+        404202
+      ],
+      [
+        87,
+        "Saúde mental (longa permanência)",
+        315805
+      ],
+      [
+        8,
+        "Reabilitação",
+        287498
+      ],
+      [
+        14,
+        "Leito dia / saúde mental",
+        248975
+      ],
+      [
+        10,
+        "Leito dia / AIDS",
+        125842
+      ],
+      [
+        6,
+        "Pneumologia sanitária",
+        120359
+      ],
+      [
+        12,
+        "Leito dia / intercorrência pós-transplante",
+        110301
+      ],
+      [
+        13,
+        "Leito dia / geriatria",
+        8476
+      ],
+      [
+        17,
+        "Não documentado",
+        2818
+      ],
+      [
+        11,
+        "Leito dia / fibrose cística",
+        107
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.8772668340243399
+  },
+  "difficulty": "medium",
+  "category": "join_dimensao"
+}

@@ -1,0 +1,79 @@
+{
+  "state": "respondido",
+  "answer": "AIHs com óbito: 13.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Ano de entrada = 2016",
+    "Categoria do CID principal (uma letra e dois dígitos) = J45",
+    "Idade registrada em anos completos no SIHRD9 ≥ 5",
+    "Idade registrada em anos completos no SIHRD9 ≤ 14"
+  ],
+  "sql": "SELECT CASE WHEN count(i.MORTE) > 0 THEN count(*) FILTER (WHERE i.MORTE) END AS obitos, count(*) AS _base, count(i.MORTE) AS _validos_obitos\nFROM internacao i\nWHERE year(i.DT_INTER) = ? AND upper(left(i.DIAG_PRINC, 3)) = ? AND i.IDADE >= ? AND i.IDADE <= ?\nLIMIT 30001",
+  "params": [
+    2016,
+    "J45",
+    5,
+    14
+  ],
+  "rows": [
+    [
+      13
+    ]
+  ],
+  "columns": [
+    "obitos"
+  ],
+  "sql_seconds": 0.9431799999999999,
+  "executed": true,
+  "kind": "answered",
+  "latency": 6.812100499984808,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8400,
+        "input_tokens_details": {
+          "cache_write_tokens": 53,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 53
+          },
+          "cached_tokens": 8344
+        },
+        "output_tokens": 292,
+        "output_tokens_details": {
+          "reasoning_tokens": 141
+        },
+        "total_tokens": 8692
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 8607,
+        "input_tokens_details": {
+          "cache_write_tokens": 260,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 260
+          },
+          "cached_tokens": 8344
+        },
+        "output_tokens": 234,
+        "output_tokens_details": {
+          "reasoning_tokens": 73
+        },
+        "total_tokens": 8841
+      }
+    }
+  ],
+  "wall_seconds": 8.144163000048138,
+  "system": "agent_datasus",
+  "id": "NB22",
+  "question": "Das internações iniciadas em 2016 com diagnóstico principal da categoria J45, quantas foram de pessoas com idade de 5 a 14 anos e terminaram em óbito?"
+}

@@ -1,0 +1,107 @@
+{
+  "id": "GT084",
+  "original": {
+    "id": "GT084",
+    "difficulty": "hard",
+    "question": "Quais são os 3 procedimentos mais comuns entre internações que resultaram em óbito para cada faixa etária: menor de 18, 18 a 64, e 65 ou mais?",
+    "query": "SELECT faixa_etaria, \"NOME_PROC\", total FROM (SELECT CASE WHEN i.\"IDADE\" < 18 THEN 'Menor de 18' WHEN i.\"IDADE\" BETWEEN 18 AND 64 THEN '18 a 64' ELSE '65 ou mais' END AS faixa_etaria, p.\"NOME_PROC\", COUNT(*) AS total, ROW_NUMBER() OVER (PARTITION BY CASE WHEN i.\"IDADE\" < 18 THEN 'Menor de 18' WHEN i.\"IDADE\" BETWEEN 18 AND 64 THEN '18 a 64' ELSE '65 ou mais' END ORDER BY COUNT(*) DESC) AS rn FROM internacao_procedimento a JOIN procedimentos p ON a.\"PROC_REA\" = p.\"PROC_REA\" JOIN internacoes i ON a.\"N_AIH\" = i.\"N_AIH\" WHERE i.\"MORTE\" = true GROUP BY faixa_etaria, p.\"NOME_PROC\") sub WHERE rn <= 3 ORDER BY faixa_etaria, rn;",
+    "tables": [
+      "internacao_procedimento",
+      "procedimentos",
+      "internacoes"
+    ],
+    "notes": "HARD: ROW_NUMBER() OVER (PARTITION BY faixa_etaria) + non-obvious internacao_procedimento junction + MORTE filter + CASE WHEN labels matching question wording. Returns 9 rows (3 per group).",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... a JOIN procedimentos p ON a.\"PROC_REA\" = p.\"PROC_REA\" JOIN internacoes i ON a.\"N_AIH\" = i.\"N_AIH\" WHERE i.\"MORTE\" ...\n                                                                       ^",
+    "seconds": 0.0007636250229552388,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais são os 3 procedimentos mais comuns entre internações que resultaram em óbito para cada faixa etária: menor de 18, 18 a 64, e 65 ou mais?",
+    "sql": "SELECT faixa, procedimento, total FROM (\n  SELECT CASE WHEN i.IDADE < 18 THEN 'menor de 18' WHEN i.IDADE <= 64 THEN '18 a 64' ELSE '65 ou mais' END AS faixa,\n         p.NOME_PROC AS procedimento, COUNT(DISTINCT ip.N_AIH) AS total\n  FROM internacao_procedimento ip JOIN internacao i ON i.N_AIH = ip.N_AIH\n  JOIN procedimentos p ON ip.PROC_REA = p.PROC_REA\n  WHERE i.MORTE GROUP BY 1, 2)\nQUALIFY ROW_NUMBER() OVER (PARTITION BY faixa ORDER BY total DESC) <= 3\nORDER BY faixa, total DESC",
+    "category": "join_dimensao",
+    "prior_reason": "Gold antigo devolvia o top 3 geral, mas a pergunta pede o top 3 DE CADA faixa etária. PROC_REA migrado. Rótulo de faixa é CASE: compara procedimento e total."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais são os 3 procedimentos mais comuns entre internações que resultaram em óbito em cada faixa etária — menor de 18 anos, 18 a 64 anos e 65 anos ou mais? Em caso de empate, use a ordem crescente do código SIGTAP.",
+    "sql": "WITH contagens AS (\n  SELECT\n    CASE\n      WHEN i.IDADE < 18 THEN 'menor de 18'\n      WHEN i.IDADE <= 64 THEN '18 a 64'\n      ELSE '65 ou mais'\n    END AS faixa,\n    ip.PROC_REA AS codigo_procedimento,\n    COALESCE(p.NOME_PROC, pm.NOME_PROC) AS procedimento,\n    COUNT(DISTINCT ip.N_AIH) AS total\n  FROM internacao_procedimento ip\n  JOIN internacao i ON i.N_AIH = ip.N_AIH\n  LEFT JOIN procedimentos p ON ip.PROC_REA = p.PROC_REA\n  LEFT JOIN procedimentos_manuais pm ON ip.PROC_REA = pm.PROC_REA\n  WHERE i.MORTE = TRUE\n  GROUP BY 1, 2, 3\n), ranqueados AS (\n  SELECT *, ROW_NUMBER() OVER (\n    PARTITION BY faixa\n    ORDER BY total DESC, codigo_procedimento ASC\n  ) AS rn\n  FROM contagens\n)\nSELECT faixa, procedimento, total\nFROM ranqueados\nWHERE rn <= 3\nORDER BY faixa, rn;",
+    "reason": "A candidata conta AIHs distintas por procedimento, evitando contar linhas repetidas da tabela de procedimentos como internações diferentes, e usa a idade em anos e o indicador de óbito adequadamente. Porém, a junção interna com procedimentos exclui códigos que só existem em procedimentos_manuais; a consulta corrigida inclui esses códigos. O código SIGTAP também distingue procedimentos que possam compartilhar o mesmo nome, e fornece desempate determinístico para o limite do top 3.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Quais são os 3 procedimentos mais comuns entre internações que resultaram em óbito em cada faixa etária — menor de 18 anos, 18 a 64 anos e 65 anos ou mais? Em caso de empate, use a ordem crescente do código SIGTAP.",
+      "reason": "A consulta conta cada AIH uma única vez por código de procedimento, evitando que linhas repetidas de internacao_procedimento inflem as contagens. Usa a tabela internacao, inclui os códigos complementares de procedimentos_manuais e aplica corretamente as faixas etárias e o filtro de óbito. O desempate pelo código SIGTAP esclarece a ordenação sem alterar o construto original. Retornar menos de três procedimentos em uma faixa é possível se não houver três candidatos."
+    }
+  },
+  "status": "Unverifiable",
+  "question": "Quais são os 3 procedimentos mais comuns entre internações que resultaram em óbito em cada faixa etária — menor de 18 anos, 18 a 64 anos e 65 anos ou mais? Em caso de empate, use a ordem crescente do código SIGTAP.",
+  "sql": "WITH contagens AS (\n  SELECT\n    CASE\n      WHEN i.IDADE < 18 THEN 'menor de 18'\n      WHEN i.IDADE <= 64 THEN '18 a 64'\n      ELSE '65 ou mais'\n    END AS faixa,\n    ip.PROC_REA AS codigo_procedimento,\n    COALESCE(p.NOME_PROC, pm.NOME_PROC) AS procedimento,\n    COUNT(DISTINCT ip.N_AIH) AS total\n  FROM internacao_procedimento ip\n  JOIN internacao i ON i.N_AIH = ip.N_AIH\n  LEFT JOIN procedimentos p ON ip.PROC_REA = p.PROC_REA\n  LEFT JOIN procedimentos_manuais pm ON ip.PROC_REA = pm.PROC_REA\n  WHERE i.MORTE = TRUE\n  GROUP BY 1, 2, 3\n), ranqueados AS (\n  SELECT *, ROW_NUMBER() OVER (\n    PARTITION BY faixa\n    ORDER BY total DESC, codigo_procedimento ASC\n  ) AS rn\n  FROM contagens\n)\nSELECT faixa, procedimento, total\nFROM ranqueados\nWHERE rn <= 3\nORDER BY faixa, rn;",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "faixa",
+      "procedimento",
+      "total"
+    ],
+    "rows": [
+      [
+        "18 a 64",
+        "TRATAMENTO DE OUTRAS DOENCAS BACTERIANAS",
+        416286
+      ],
+      [
+        "18 a 64",
+        "TRATAMENTO CLINICO DE PACIENTE ONCOLOGICO",
+        272384
+      ],
+      [
+        "18 a 64",
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        216865
+      ],
+      [
+        "65 ou mais",
+        "TRATAMENTO DE OUTRAS DOENCAS BACTERIANAS",
+        822721
+      ],
+      [
+        "65 ou mais",
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        719229
+      ],
+      [
+        "65 ou mais",
+        "TRATAMENTO DE ACIDENTE VASCULAR CEREBRAL - AVC (ISQUEMICO OU HEMORRAGICO AGUDO)",
+        382687
+      ],
+      [
+        "menor de 18",
+        "TRATAMENTO DE TRANSTORNOS RESPIRATORIOS E CARDIOVASCULARES ESPECIFICOS DO PERIODO NEONATAL",
+        104829
+      ],
+      [
+        "menor de 18",
+        "TRATAMENTO DE OUTRAS DOENCAS BACTERIANAS",
+        57600
+      ],
+      [
+        "menor de 18",
+        "TRATAMENTO DE TRANSTORNOS RELACIONADOS C/ A DURACAO DA GESTACAO E C/ O CRESCIMENTO FETAL",
+        53276
+      ]
+    ],
+    "truncated": false,
+    "seconds": 64.93803675001254
+  },
+  "difficulty": "hard",
+  "category": "join_dimensao",
+  "confirmation": {
+    "ok": false,
+    "status": "Unverifiable",
+    "reason": "A pergunta reformulada preserva o sentido original e o desempate pelo código SIGTAP é um esclarecimento razoável. O SQL também é semanticamente adequado: usa MORTE para internações com óbito, IDADE já expressa em anos para as faixas pedidas e COUNT(DISTINCT N_AIH) para contar internações por procedimento, sem inflar contagens pelas linhas repetidas de procedimentos. Porém, o resultado fornecido é inconsistente: row_count informa 9 linhas, mas são exibidas apenas 5, faltando a faixa menor de 18 e uma terceira linha para 65 ou mais. Assim, não é possível verificar que a saída apresentada corresponde integralmente à execução."
+  }
+}

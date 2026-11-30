@@ -1,0 +1,83 @@
+{
+  "id": "GT200",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "tipo_uti",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 16,
+    "rows": [
+      [
+        "UTI Doador",
+        51976,
+        51976
+      ],
+      [
+        "UTI adulto - tipo I",
+        319858,
+        319858
+      ],
+      [
+        "UTI adulto - tipo II",
+        9001779,
+        9001779
+      ],
+      [
+        "UTI adulto - tipo II COVID 19",
+        477515,
+        477515
+      ],
+      [
+        "UTI adulto - tipo III",
+        1764054,
+        1764054
+      ],
+      [
+        "UTI coronariana tipo II - UCO tipo II",
+        209764,
+        209764
+      ],
+      [
+        "UTI coronariana tipo III - UCO tipo III",
+        23708,
+        23708
+      ],
+      [
+        "UTI de queimados",
+        36012,
+        36012
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": true,
+  "cause": "filtro",
+  "reason": "A resposta apresenta os 16 tipos de UTI e suas contagens, todas correspondentes aos resultados disponíveis; a coluna auxiliar _base não altera a representação dos dados pedidos. Porém, o SQL usa MARCA_UTI > 0, enquanto a referência inclui todo valor diferente de zero (MARCA_UTI <> 0). Esses filtros não são semanticamente equivalentes.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os rótulos e os 16 totais apresentados correspondem exatamente às linhas nativas da consulta. O filtro MARCA_UTI > 0 seleciona internações com utilização de UTI, e a dimensão fornecida sustenta os rótulos exibidos."
+  }
+}

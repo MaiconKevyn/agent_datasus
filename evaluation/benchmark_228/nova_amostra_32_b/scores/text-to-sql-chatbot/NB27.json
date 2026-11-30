@@ -1,0 +1,47 @@
+{
+  "id": "NB27",
+  "system": "text-to-sql-chatbot",
+  "category": "Cadastros e procedimentos",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigos_procedimento_distintos"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1488
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1488,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 1.488 códigos distintos de procedimento em internações de urgência (CAR_INT=2) com data de entrada entre 1 e 31 de março de 2013. O resultado obtido pelo sistema é 1.488, e o SQL calcula essa contagem distinta no escopo solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A contagem de 1.488 é sustentada pelo resultado da execução. O SQL filtra internações de urgência (CAR_INT = 2) com data de entrada em março de 2013 e conta códigos PROC_REA distintos. A explicação de que não se contam linhas de procedimento também corresponde à métrica executada."
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "GT019": [
+    "Geografia e referência",
+    "O filtro de leito foi corrigido. O vínculo municipal usa 530000–530099, enquanto a referência desta pergunta atribui todos os códigos de 530000–539999 a Brasília e a coloca em terceiro lugar. GT051 adota o intervalo mais estreito.",
+    "Validar o conjunto de regiões administrativas nas duas referências e usar uma regra geográfica consistente."
+  ],
+  "GT047": [
+    "Granularidade da resposta",
+    "Foram informados três subtotais mensais para o inverno. A pergunta pedia também o total de 6.246.063.",
+    "Apresentar a soma das categorias selecionadas quando as contagens forem aditivas e completas."
+  ],
+  "GT063": [
+    "Limite de entrega",
+    "A referência tem 130 idades. O limite corta grupos após a agregação.",
+    "Entregar todas as idades em tabela paginada ou arquivo e conferir quantidade, rótulos e médias."
+  ],
+  "GT068": [
+    "Memória de execução",
+    "Contar AIHs distintas por procedimento na tabela com mais de 216 milhões de linhas excede a memória da consulta.",
+    "Validar deduplicação exata em partições por código e AIH antes de consolidar o top 10."
+  ],
+  "GT077": [
+    "Limite de entrega",
+    "A consulta agrupou por identidade municipal e executou. O primeiro lote de 50 não cobre os 5.588 códigos de residência.",
+    "Fornecer paginação ou exportação com todas as chaves e a quantidade total."
+  ],
+  "GT081": [
+    "Memória de execução",
+    "O ranking exige contar AIHs distintas em grupos de procedimentos após relacioná-los às internações. O DuckDB registrou esgotamento da memória.",
+    "Deduplicar pares AIH–procedimento em partições exatas, aplicar os recortes demográficos e só então classificar."
+  ],
+  "GT111": [
+    "População do filtro",
+    "O agente contou hospitais com pelo menos uma AIH sem óbito, incluindo hospitais que também registraram mortes.",
+    "Aplicar ausência ao histórico de cada hospital antes de contar os hospitais."
+  ],
+  "GT113": [
+    "Comparação entre agregações",
+    "A referência compara a taxa municipal à taxa estadual ponderada por internações, calculada antes de excluir municípios pequenos. O plano só aceita um nível de agregação para a taxa.",
+    "Modelar a população do denominador estadual separadamente e aplicar o mínimo municipal apenas no resultado local."
+  ],
+  "GT115": [
+    "Empates e limite de entrega",
+    "A execução escolheu uma linha por especialidade. Há 183 linhas de referência, inclusive 169 hospitais empatados na especialidade 87. Foram apresentados 15 vencedores.",
+    "Preservar todos os empates no extremo e fornecer a tabela integral."
+  ],
+  "GT116": [
+    "Comparação entre períodos",
+    "O pedido exige somar admissões por diagnóstico em dois intervalos e ordenar a diferença, com elegibilidade baseada no primeiro intervalo.",
+    "Implementar medidas condicionadas por período e testar limites, empates e diagnósticos ausentes."
+  ],
+  "GT118": [
+    "Comparação entre agregações",
+    "A elegibilidade exige mais de mil internações totais e zero internações com UTI por hospital. Filtrar apenas linhas sem UTI altera essa população.",
+    "Aplicar filtros sobre contagens condicionais após agrupar o hospital."
+  ],
+  "GT121": [
+    "Interseção de rankings",
+    "É necessário construir dois rankings sobre o mesmo conjunto de municípios elegíveis, com os desempates solicitados, e intersectá-los.",
+    "Permitir dois critérios independentes de posição, preservando as chaves municipais e a população compartilhada."
+  ],
+  "GT126": [
+    "Quartis e janelas",
+    "Os quartis são calculados sobre hospitais após agregar seu volume. Há ainda uma segunda agregação por quartil.",
+    "Introduzir NTILE sobre uma tabela agregada e resumir os volumes dentro de cada quartil."
+  ],
+  "GT127": [
+    "Comparação entre períodos",
+    "A queda por diagnóstico precisa incluir ausência no segundo intervalo como zero e usar o volume do primeiro para elegibilidade.",
+    "Alinhar as chaves dos períodos, preencher somente a contagem ausente com zero e ordenar a queda."
+  ],
+  "GT129": [
+    "Limite de entrega",
+    "A lista completa contém 8.571 códigos distintos nas AIHs com óbito; o limite da aplicação só entrega uma fração.",
+    "Oferecer listagem paginada/exportável com contagem total e validação das chaves."
+  ],
+  "GT166": [
+    "Terminologia do catálogo",
+    "O agente pediu esclarecimento entre código nulo e descrição ausente. O enunciado solicita a ausência do próprio código.",
+    "Distinguir as colunas de código e descrição antes da decisão de recusar."
+  ],
+  "GT205": [
+    "Comparação entre agregações",
+    "A taxa de uso de UTI municipal deve ser comparada à referência estadual calculada com todas as AIHs de residentes. A saída esperada contém 114 municípios.",
+    "Calcular numerador/denominador por município e estado, aplicar o corte local e paginar a lista."
+  ],
+  "GT210": [
+    "Planejamento de junções",
+    "O agente recusou o cruzamento sem executar SQL, embora a fonte procedimentos exponha as dimensões da AIH.",
+    "Indicar as relações disponíveis ao planejador e validar uma linha por capítulo/procedimento com todos os empates."
+  ],
+  "GT211": [
+    "Limite de entrega",
+    "O denominador por ano foi representado. Foram devolvidas apenas 50 das 105 combinações de ano e capítulo.",
+    "Entregar a matriz completa mantendo um denominador por ano."
+  ],
+  "GT216": [
+    "Quartis e janelas",
+    "A média móvel opera sobre proporções anuais de alta, com janelas iniciais de um e dois anos. A consulta tipada não representa a segunda etapa.",
+    "Agregar por ano de saída e aplicar janela móvel ordenada, com validação explícita de anos ausentes."
+  ],
+  "GT227": [
+    "Memória de execução",
+    "O ranking exige contar AIHs distintas em grupos de procedimentos após relacioná-los às internações. O DuckDB registrou esgotamento da memória.",
+    "Deduplicar pares AIH–procedimento em partições exatas, aplicar os recortes demográficos e só então classificar."
+  ]
+}

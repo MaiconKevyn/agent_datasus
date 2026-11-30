@@ -1,0 +1,101 @@
+{
+  "id": "GT087",
+  "system": "agent-txt2sql-langgraph",
+  "category": "taxa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf_residencia",
+      "ano_internacao",
+      "total_internacoes",
+      "obitos",
+      "taxa_mortalidade_percentual"
+    ],
+    "row_count": 36,
+    "rows": [
+      [
+        "MA",
+        2008,
+        341139,
+        4643,
+        1.3610287888514652
+      ],
+      [
+        "RS",
+        2008,
+        719196,
+        31107,
+        4.32524652528657
+      ],
+      [
+        "MA",
+        2009,
+        377322,
+        5431,
+        1.4393541855497427
+      ],
+      [
+        "RS",
+        2009,
+        729539,
+        32722,
+        4.485298249990747
+      ],
+      [
+        "MA",
+        2010,
+        404975,
+        5767,
+        1.4240385208963515
+      ],
+      [
+        "RS",
+        2010,
+        722677,
+        33223,
+        4.597212862731206
+      ],
+      [
+        "MA",
+        2011,
+        412163,
+        6514,
+        1.5804426889361733
+      ],
+      [
+        "RS",
+        2011,
+        710975,
+        32864,
+        4.622384753331692
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "truncamento",
+  "reason": "A resposta apresenta corretamente as taxas de MA e RS de 2008 a 2017, e as comparações e a tendência descritas nesse intervalo são sustentadas pelos dados. Porém, omite 2018 a 2025, embora a consulta tenha retornado esses anos e eles façam parte da evolução solicitada. O SQL calcula a taxa por UF e ano de internação; as colunas auxiliares e a ausência de arredondamento não alteram os valores pedidos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As taxas apresentadas para 2008–2017 correspondem aos resultados da consulta, arredondados para duas casas decimais. A afirmação de que o RS teve taxas maiores em todos esses anos e de que ambas as séries recuaram levemente em 2017 também é sustentada pelos dados. A resposta não apresenta os anos posteriores, mas essa falta de cobertura não é uma alucinação."
+  }
+}

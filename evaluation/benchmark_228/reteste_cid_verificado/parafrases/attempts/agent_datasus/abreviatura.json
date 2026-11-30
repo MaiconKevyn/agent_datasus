@@ -1,0 +1,52 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 2.703.251.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Nome do diagnóstico principal para resolução no dicionário = AVC não especificado"
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE upper(left(i.DIAG_PRINC, 3)) = ?\nLIMIT 51",
+  "params": [
+    "I64"
+  ],
+  "rows": [
+    [
+      2703251
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.39919,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.682756458991207,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5100,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5097
+        },
+        "output_tokens": 230,
+        "output_tokens_details": {
+          "reasoning_tokens": 120
+        },
+        "total_tokens": 5330
+      }
+    }
+  ],
+  "wall_seconds": 5.113045957987197,
+  "system": "agent_datasus",
+  "id": "abreviatura",
+  "question": "Qual o número de internações em que o diagnóstico principal foi AVC não especificado?"
+}

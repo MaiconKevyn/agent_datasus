@@ -1,0 +1,108 @@
+{
+  "id": "GT213",
+  "system": "text-to-sql-chatbot",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "faixa_etaria",
+      "carater",
+      "internacoes",
+      "taxa_mortalidade_pct"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "Menores de 18",
+        "Eletiva",
+        6253221,
+        0.55
+      ],
+      [
+        "Menores de 18",
+        "Urgência",
+        33085473,
+        1.28
+      ],
+      [
+        "18-39",
+        "Eletiva",
+        11762067,
+        0.42
+      ],
+      [
+        "18-39",
+        "Urgência",
+        60450294,
+        0.95
+      ],
+      [
+        "40-59",
+        "Eletiva",
+        14132750,
+        1.19
+      ],
+      [
+        "40-59",
+        "Urgência",
+        30291208,
+        5.67
+      ],
+      [
+        "60-79",
+        "Eletiva",
+        10474315,
+        2.97
+      ],
+      [
+        "60-79",
+        "Urgência",
+        30963315,
+        11.49
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta cobre as cinco faixas ao afirmar corretamente que a mortalidade é maior nas internações de urgência em todas elas. Os extremos também estão corretos: eletivas, de 0,42% a 7,92%; urgências, de 0,95% a 19,33%. As diferenças citadas nas faixas etárias comparadas são verificáveis: 1,28% − 0,55% = 0,73 ponto percentual e 19,33% − 7,92% = 11,41 pontos. O SQL calcula corretamente as taxas por faixa e caráter; os rótulos e a ausência de colunas auxiliares não alteram os resultados pedidos. A referência à série de 2008 a 2025 e à data de alta é sustentada pelo catálogo e pela ausência de filtro temporal.",
+  "projection_match": null,
+  "representation_only": true,
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As taxas e comparações correspondem aos resultados da consulta: urgência tem taxa maior em todas as faixas; os extremos informados são 0,42% e 7,92% para eletivas, e 0,95% e 19,33% para urgências. As diferenças citadas são aritmeticamente verificáveis: 1,28% − 0,55% = 0,73 ponto percentual e 19,33% − 7,92% = 11,41 pontos. A consulta não restringe datas; o catálogo informa que a base cobre altas de 2008 a 2025 e que DT_SAIDA é a referência temporal de competência."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta compara corretamente as taxas: urgência tem mortalidade maior em todas as faixas, e os valores citados correspondem ao resultado. Porém, o SQL atribui idades nulas à faixa “80 ou mais”, em vez de excluí-las como faz a referência; por isso, não calcula exatamente o mesmo escopo. A saída exibida coincide nos valores e nas faixas, com rótulos equivalentes. A afirmação de que a análise cobre 2008–2025 e usa a data de alta não é sustentada pela consulta executada, que não filtra período nem usa data; por isso, a resposta não é totalmente fiel.",
+    "review": {
+      "label": "Correct",
+      "complete": true,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": true,
+      "sql_equivalent_representation": true,
+      "cause": "nenhum",
+      "reason": "A resposta cobre as cinco faixas ao afirmar corretamente que a mortalidade é maior nas internações de urgência em todas elas. Os extremos também estão corretos: eletivas, de 0,42% a 7,92%; urgências, de 0,95% a 19,33%. As diferenças citadas nas faixas etárias comparadas são verificáveis: 1,28% − 0,55% = 0,73 ponto percentual e 19,33% − 7,92% = 11,41 pontos. O SQL calcula corretamente as taxas por faixa e caráter; os rótulos e a ausência de colunas auxiliares não alteram os resultados pedidos. A referência à série de 2008 a 2025 e à data de alta é sustentada pelo catálogo e pela ausência de filtro temporal."
+    }
+  }
+}

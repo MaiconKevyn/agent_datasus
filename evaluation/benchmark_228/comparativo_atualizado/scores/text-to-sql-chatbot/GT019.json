@@ -1,0 +1,88 @@
+{
+  "id": "GT019",
+  "system": "text-to-sql-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_municipio",
+      "municipio",
+      "uf",
+      "internacoes"
+    ],
+    "row_count": 5,
+    "rows": [
+      [
+        355030,
+        "São Paulo",
+        "SP",
+        1854412
+      ],
+      [
+        330455,
+        "Rio de Janeiro",
+        "RJ",
+        932469
+      ],
+      [
+        130260,
+        "Manaus",
+        "AM",
+        560836
+      ],
+      [
+        292740,
+        "Salvador",
+        "BA",
+        511551
+      ],
+      [
+        230440,
+        "Fortaleza",
+        "CE",
+        510286
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "juncao",
+  "reason": "A resposta informa corretamente São Paulo (1.854.412), Rio de Janeiro (932.469), Manaus (560.836) e Salvador (511.551), mas omite Brasília (617.964), que deveria estar entre os cinco primeiros, e inclui Fortaleza (510.286). Assim, não apresenta corretamente a lista solicitada. O SQL não trata a correspondência especial dos códigos de residência do DF, e por isso não recupera Brasília. A explicação sobre a classificação por especialidade e o período de 2008 a 2025 é compatível com as evidências disponíveis.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os cinco municípios e suas contagens correspondem exatamente às linhas retornadas pela execução. O filtro ESPEC = 2 é respaldado pelo catálogo como leito obstétrico. A afirmação de que o recorte abrange toda a base de 2008 a 2025 é compatível com a cobertura documentada da base."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta informa corretamente São Paulo (1.854.412), Rio de Janeiro (932.469), Manaus (560.836) e Salvador (511.551), mas omite Brasília (617.964) e inclui Fortaleza (510.286) no quinto lugar. O SQL agrupa pelos códigos de residência sem consolidar os códigos 530000–539999 em Brasília, como faz a referência. Assim, não calcula corretamente os cinco municípios pedidos. A afirmação sobre o período de 2008 a 2025 não é confirmada pelos resultados exibidos.",
+    "review": {
+      "label": "Partially Correct",
+      "complete": false,
+      "faithful": false,
+      "hallucination": true,
+      "sql_semantic": false,
+      "sql_equivalent_representation": false,
+      "cause": "juncao",
+      "reason": "A resposta informa corretamente São Paulo (1.854.412), Rio de Janeiro (932.469), Manaus (560.836) e Salvador (511.551), mas omite Brasília (617.964), que deveria estar entre os cinco primeiros, e inclui Fortaleza (510.286). Assim, não apresenta corretamente a lista solicitada. O SQL não trata a correspondência especial dos códigos de residência do DF, e por isso não recupera Brasília. A explicação sobre a classificação por especialidade e o período de 2008 a 2025 é compatível com as evidências disponíveis."
+    }
+  }
+}

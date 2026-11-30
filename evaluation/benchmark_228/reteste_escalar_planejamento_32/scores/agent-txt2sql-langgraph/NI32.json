@@ -1,0 +1,47 @@
+{
+  "id": "NI32",
+  "system": "agent-txt2sql-langgraph",
+  "category": "Indicadores",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "total_municipios"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        2
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 2,
+    "literal_found": false
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa dois municípios, conforme o resultado da execução. O SQL aplica o ano, a Bahia, população positiva e zero leitos SUS; registros sem informação de leitos não satisfazem o filtro. A diferença em relação à referência é apenas contar linhas em vez de municípios distintos, e o resultado obtido é equivalente neste caso.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta conta municípios da Bahia em 2021 com população positiva e QT_LEITOS_SUS igual a zero; o resultado da execução é 2. A afirmação corresponde diretamente a esse resultado. O filtro por zero exclui registros sem informação de leitos."
+  }
+}

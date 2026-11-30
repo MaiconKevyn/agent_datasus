@@ -1,0 +1,88 @@
+{
+  "state": "respondido",
+  "answer": "Capítulo do diagnóstico principal: XV. Gravidez, parto e puerpério — Internações (AIHs): 41.827.920.\nCapítulo do diagnóstico principal: X. Doenças do aparelho respiratório — Internações (AIHs): 22.409.110.\nCapítulo do diagnóstico principal: XIX. Lesões, envenenamento e outras consequências de causas externas — Internações (AIHs): 20.987.126.\nCapítulo do diagnóstico principal: IX. Doenças do aparelho circulatório — Internações (AIHs): 20.838.983.\nCapítulo do diagnóstico principal: XI. Doenças do aparelho digestivo — Internações (AIHs): 20.304.448.\nOs demais grupos exibidos estão nos detalhes da consulta.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Ranking solicitado: 10 grupos por Internações (AIHs)."
+  ],
+  "sql": "SELECT cd.DS_CAPITULO AS capitulo_cid, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN cid cd ON cd.CID = i.DIAG_PRINC\nGROUP BY 1\nORDER BY aihs DESC NULLS LAST, capitulo_cid ASC NULLS LAST\nLIMIT 10",
+  "params": [],
+  "rows": [
+    [
+      "XV. Gravidez, parto e puerpério",
+      41827920
+    ],
+    [
+      "X. Doenças do aparelho respiratório",
+      22409110
+    ],
+    [
+      "XIX. Lesões, envenenamento e outras consequências de causas externas",
+      20987126
+    ],
+    [
+      "IX. Doenças do aparelho circulatório",
+      20838983
+    ],
+    [
+      "XI. Doenças do aparelho digestivo",
+      20304448
+    ],
+    [
+      "I. Algumas doenças infecciosas e parasitárias",
+      16650558
+    ],
+    [
+      "XIV. Doenças do aparelho geniturinário",
+      14817348
+    ],
+    [
+      "II. Neoplasias [tumores]",
+      14187094
+    ],
+    [
+      "XVI. Algumas afecções originadas no período perinatal",
+      4904104
+    ],
+    [
+      "XXI. Fatores que influenciam o estado de saúde",
+      4872336
+    ]
+  ],
+  "columns": [
+    "capitulo_cid",
+    "aihs"
+  ],
+  "sql_seconds": 1.56857,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.343585875001736,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 2357,
+        "input_tokens_details": {
+          "cache_write_tokens": 34,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 34
+          },
+          "cached_tokens": 2320
+        },
+        "output_tokens": 95,
+        "output_tokens_details": {
+          "reasoning_tokens": 26
+        },
+        "total_tokens": 2452
+      }
+    }
+  ],
+  "wall_seconds": 4.617270041024312,
+  "system": "agent_datasus",
+  "id": "GT174",
+  "question": "Quais são os dez capítulos CID-10 do diagnóstico principal com maior número de internações?"
+}

@@ -1,0 +1,92 @@
+{
+  "id": "NB24",
+  "system": "agent_datasus",
+  "category": "Diagnósticos",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano_entrada",
+      "cid_principal",
+      "percentual_aihs",
+      "_base"
+    ],
+    "row_count": 12,
+    "rows": [
+      [
+        2020,
+        "N18",
+        0.5670678744261075,
+        457
+      ],
+      [
+        2020,
+        "N180",
+        28.295073830500062,
+        22803
+      ],
+      [
+        2020,
+        "N188",
+        11.63667948877032,
+        9378
+      ],
+      [
+        2020,
+        "N189",
+        59.501178806303514,
+        47952
+      ],
+      [
+        2021,
+        "N18",
+        0.9517735367708384,
+        776
+      ],
+      [
+        2021,
+        "N180",
+        27.709365647843793,
+        22592
+      ],
+      [
+        2021,
+        "N188",
+        11.51817691213266,
+        9391
+      ],
+      [
+        2021,
+        "N189",
+        59.82068390325271,
+        48773
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "nenhum",
+  "reason": "Os percentuais de N189 informados para 2020, 2021 e 2022 — 59,50%, 59,82% e 59,45% — correspondem aos resultados esperados. A resposta também lista as demais categorias N18, embora não tenham sido solicitadas. O SQL calcula os percentuais por categoria dentro de cada ano e inclui o resultado de N189, mas retorna categorias extras em relação ao resultado de referência.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": false,
+    "reason": "Os anos, códigos, percentuais e contagens apresentados correspondem aos resultados da execução; o denominador por ano reúne os códigos retornados no recorte N18. Porém, os rótulos descritivos dos códigos CID não aparecem na execução nem são fornecidos pelo catálogo, então não é possível fundamentá-los com os dados disponíveis. Não há contradição central direta com os resultados."
+  }
+}

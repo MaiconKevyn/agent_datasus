@@ -1,0 +1,73 @@
+{
+  "id": "GT108",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "raca",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 6,
+    "rows": [
+      [
+        "Amarela",
+        2680163,
+        2680163
+      ],
+      [
+        "Branca",
+        70083044,
+        70083044
+      ],
+      [
+        "Indígena",
+        588244,
+        588244
+      ],
+      [
+        "Parda",
+        81997213,
+        81997213
+      ],
+      [
+        "Preta",
+        7966355,
+        7966355
+      ],
+      [
+        null,
+        48509476,
+        48509476
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa as seis categorias e suas contagens, todas iguais às esperadas: Amarela 2.680.163; Branca 70.083.044; Indígena 588.244; Parda 81.997.213; Preta 7.966.355; e Sem informação 48.509.476. A consulta agrupa os registros e conta as AIHs por raça/cor; o grupo nulo, com 48.509.476 registros, corresponde à categoria «Sem informação» solicitada.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As contagens por raça/cor correspondem aos resultados da execução e à distribuição indicada no catálogo. A categoria sem informação aparece como valor nulo no resultado da junção, mas o catálogo identifica RACA_COR = 99 como “Sem informação”, sustentando o rótulo usado. AIHs é a unidade de análise indicada."
+  }
+}

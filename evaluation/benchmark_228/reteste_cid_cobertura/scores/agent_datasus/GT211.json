@@ -1,0 +1,92 @@
+{
+  "id": "GT211",
+  "system": "agent_datasus",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano_entrada",
+      "capitulo_cid",
+      "percentual_aihs",
+      "_base"
+    ],
+    "row_count": 51,
+    "rows": [
+      [
+        2019,
+        "I. Algumas doenças infecciosas e parasitárias",
+        6.637037309371834,
+        808752
+      ],
+      [
+        2019,
+        "II. Neoplasias [tumores]",
+        7.277186694248225,
+        886757
+      ],
+      [
+        2019,
+        "III. Doenças do sangue e dos órgãos hematopoéticos",
+        0.9091918492541547,
+        110789
+      ],
+      [
+        2019,
+        "IV. Doenças endócrinas, nutricionais e metabólicas",
+        2.0281340751259065,
+        247137
+      ],
+      [
+        2019,
+        "IX. Doenças do aparelho circulatório",
+        9.687859368523263,
+        1180508
+      ],
+      [
+        2019,
+        "V. Transtornos mentais e comportamentais",
+        1.9467910752810917,
+        237225
+      ],
+      [
+        2019,
+        "VI. Doenças do sistema nervoso",
+        1.673497634922736,
+        203923
+      ],
+      [
+        2019,
+        "VII. Doenças do olho e anexos",
+        1.107584405877278,
+        134964
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "truncamento",
+  "reason": "Os percentuais e as contagens apresentados correspondem aos dados para os grupos exibidos, mas a resposta cobre somente todos os capítulos de 2019 e 2020 e parte de 2021; faltam os demais capítulos de 2021 e todos os resultados de 2022 e 2023. O SQL calcula percentuais por ano corretamente, mas o LIMIT 51 restringe o resultado e impede cobrir os 105 grupos solicitados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": false,
+    "reason": "Os números, percentuais e rótulos apresentados para as linhas exibidas de 2019 e 2020, além das primeiras linhas de 2021, correspondem à execução e à aritmética verificável. Porém, a resposta termina no capítulo VII de 2021, sem informar que a listagem está incompleta nem apresentar os anos 2022 e 2023 pedidos. Isso é falta de cobertura, não alucinação; contudo, a afirmação de que a exibição foi limitada a 50 grupos após ordenação é imprecisa: a consulta usa LIMIT 51 e a evidência informa 51 linhas, enquanto o texto mostra apenas parte delas. Não há evidência de que os valores mostrados sejam inventados ou diretamente contraditos pelos dados."
+  }
+}

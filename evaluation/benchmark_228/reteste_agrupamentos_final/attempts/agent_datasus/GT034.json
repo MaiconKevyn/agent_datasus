@@ -1,0 +1,52 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 3.235.236.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Dias de permanência ≥ 31"
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE i.DIAS_PERM >= ?\nLIMIT 51",
+  "params": [
+    31
+  ],
+  "rows": [
+    [
+      3235236
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.08104,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.9846996659762226,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 3348,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 3345
+        },
+        "output_tokens": 74,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 3422
+      }
+    }
+  ],
+  "wall_seconds": 4.193656832969282,
+  "system": "agent_datasus",
+  "id": "GT034",
+  "question": "Quantas internações duraram mais de 30 dias?"
+}

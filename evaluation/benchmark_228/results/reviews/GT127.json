@@ -1,0 +1,117 @@
+{
+  "id": "GT127",
+  "original": {
+    "id": "GT127",
+    "difficulty": "hard",
+    "question": "Quais são os 10 diagnósticos com maior queda absoluta de internações entre os períodos 2008-2012 e 2019-2023, considerando diagnósticos com mais de 1000 internações no primeiro período?",
+    "query": "WITH p1 AS (SELECT \"DIAG_PRINC\", COUNT(*) AS n1 FROM internacoes WHERE EXTRACT(YEAR FROM \"DT_INTER\") BETWEEN 2008 AND 2012 AND \"DIAG_PRINC\" IS NOT NULL GROUP BY \"DIAG_PRINC\"), p2 AS (SELECT \"DIAG_PRINC\", COUNT(*) AS n2 FROM internacoes WHERE EXTRACT(YEAR FROM \"DT_INTER\") BETWEEN 2019 AND 2023 AND \"DIAG_PRINC\" IS NOT NULL GROUP BY \"DIAG_PRINC\") SELECT c.\"DESCRICAO\", p1.n1 AS periodo_2008_2012, p2.n2 AS periodo_2019_2023, (p1.n1 - p2.n2) AS queda_absoluta FROM p1 JOIN p2 ON p1.\"DIAG_PRINC\" = p2.\"DIAG_PRINC\" JOIN cid c ON p1.\"DIAG_PRINC\" = c.\"CID\" WHERE p1.n1 > 1000 ORDER BY queda_absoluta DESC LIMIT 10;",
+    "tables": [
+      "internacoes",
+      "cid"
+    ],
+    "notes": "HARD: two CTEs comparing two 5-year periods, ORDER BY queda_absoluta DESC (opposite of GT116 which ordered by crescimento). Top: Parto único espontâneo NE -97,759; Asma NE -51,552; DPOC NE -42,374.",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: WITH p1 AS (SELECT \"DIAG_PRINC\", COUNT(*) AS n1 FROM internacoes WHERE EXTRACT(YEAR FROM \"DT_INTER\") BETWEEN...\n                                                             ^",
+    "seconds": 0.0007832090486772358,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais são os 10 diagnósticos com maior queda absoluta de internações entre os períodos 2008-2012 e 2019-2023, considerando diagnósticos com mais de 1000 internações no primeiro período?",
+    "sql": "WITH p1 AS (SELECT \"DIAG_PRINC\", COUNT(*) AS n1 FROM internacao WHERE year(DT_SAIDA) BETWEEN 2008 AND 2012 AND \"DIAG_PRINC\" IS NOT NULL GROUP BY \"DIAG_PRINC\"), p2 AS (SELECT \"DIAG_PRINC\", COUNT(*) AS n2 FROM internacao WHERE year(DT_SAIDA) BETWEEN 2019 AND 2023 AND \"DIAG_PRINC\" IS NOT NULL GROUP BY \"DIAG_PRINC\") SELECT c.\"DESCRICAO\", p1.n1 AS periodo_2008_2012, p2.n2 AS periodo_2019_2023, (p1.n1 - p2.n2) AS queda_absoluta FROM p1 JOIN p2 ON p1.\"DIAG_PRINC\" = p2.\"DIAG_PRINC\" LEFT JOIN cid c ON p1.\"DIAG_PRINC\" = c.\"CID\" WHERE p1.n1 > 1000 ORDER BY queda_absoluta DESC LIMIT 10",
+    "category": "agregacao_complexa",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais são os 10 diagnósticos principais com maior queda absoluta no número de internações SUS, contando as internações pela data de entrada, entre 2008–2012 e 2019–2023? Considere apenas diagnósticos com mais de 1.000 internações no primeiro período; diagnósticos sem internações no segundo período contam como zero.",
+    "sql": "WITH p1 AS (SELECT DIAG_PRINC, COUNT(*) AS n1 FROM internacao WHERE year(DT_INTER) BETWEEN 2008 AND 2012 GROUP BY DIAG_PRINC), p2 AS (SELECT DIAG_PRINC, COUNT(*) AS n2 FROM internacao WHERE year(DT_INTER) BETWEEN 2019 AND 2023 GROUP BY DIAG_PRINC) SELECT c.DESCRICAO, p1.n1 AS periodo_2008_2012, COALESCE(p2.n2, 0) AS periodo_2019_2023, p1.n1 - COALESCE(p2.n2, 0) AS queda_absoluta FROM p1 LEFT JOIN p2 ON p1.DIAG_PRINC = p2.DIAG_PRINC LEFT JOIN cid c ON p1.DIAG_PRINC = c.CID WHERE p1.n1 > 1000 ORDER BY queda_absoluta DESC, p1.DIAG_PRINC LIMIT 10",
+    "reason": "A candidata trocou DT_INTER, explicitamente usado na intenção original, por DT_SAIDA, alterando a definição dos períodos; a pergunta final explicita a data de entrada. A junção interna com o segundo período também excluía diagnósticos sem internações nele, embora para a queda absoluta devam ser comparados como zero. A junção à dimensão CID permanece à esquerda para não eliminar diagnósticos ausentes dela; foi acrescentado desempate pelo código do diagnóstico.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Quais são os 10 diagnósticos principais com maior queda absoluta no número de internações SUS, contando as internações pela data de entrada, entre 2008–2012 e 2019–2023? Considere apenas diagnósticos com mais de 1.000 internações no primeiro período; diagnósticos sem internações no segundo período contam como zero.",
+      "reason": "A consulta conta AIHs por diagnóstico principal e data de entrada, usa os períodos e o limite do primeiro período pedidos, e inclui diagnósticos ausentes no segundo período como zero. O LEFT JOIN com cid evita excluir diagnósticos sem correspondência nessa dimensão; o desempate pelo código torna a ordenação determinística."
+    }
+  },
+  "status": "Corrected",
+  "question": "Quais são os 10 diagnósticos principais com maior queda absoluta no número de internações SUS, contando as internações pela data de entrada, entre 2008–2012 e 2019–2023? Considere apenas diagnósticos com mais de 1.000 internações no primeiro período; diagnósticos sem internações no segundo período contam como zero.",
+  "sql": "WITH p1 AS (SELECT DIAG_PRINC, COUNT(*) AS n1 FROM internacao WHERE year(DT_INTER) BETWEEN 2008 AND 2012 GROUP BY DIAG_PRINC), p2 AS (SELECT DIAG_PRINC, COUNT(*) AS n2 FROM internacao WHERE year(DT_INTER) BETWEEN 2019 AND 2023 GROUP BY DIAG_PRINC) SELECT c.DESCRICAO, p1.n1 AS periodo_2008_2012, COALESCE(p2.n2, 0) AS periodo_2019_2023, p1.n1 - COALESCE(p2.n2, 0) AS queda_absoluta FROM p1 LEFT JOIN p2 ON p1.DIAG_PRINC = p2.DIAG_PRINC LEFT JOIN cid c ON p1.DIAG_PRINC = c.CID WHERE p1.n1 > 1000 ORDER BY queda_absoluta DESC, p1.DIAG_PRINC LIMIT 10",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "DESCRICAO",
+      "periodo_2008_2012",
+      "periodo_2019_2023",
+      "queda_absoluta"
+    ],
+    "rows": [
+      [
+        "Diarreia e gastroenterite orig infecc presum",
+        1023825,
+        425235,
+        598590
+      ],
+      [
+        "Parto espontaneo cefalico",
+        4100669,
+        3573748,
+        526921
+      ],
+      [
+        "Asma NE",
+        764752,
+        295966,
+        468786
+      ],
+      [
+        "Outr tipos de parto unico espontaneo",
+        552701,
+        214717,
+        337984
+      ],
+      [
+        "Parto unico espontaneo NE",
+        1130350,
+        794469,
+        335881
+      ],
+      [
+        "Infecc intestinal bacter NE",
+        463823,
+        129206,
+        334617
+      ],
+      [
+        "Outr pneumonias dev microorg NE",
+        436925,
+        136288,
+        300637
+      ],
+      [
+        "Parto p/cesariana de emergencia",
+        622829,
+        338103,
+        284726
+      ],
+      [
+        "Hipertensao essencial",
+        477572,
+        205571,
+        272001
+      ],
+      [
+        "Outr pneumonias bacter",
+        496080,
+        226838,
+        269242
+      ]
+    ],
+    "truncated": false,
+    "seconds": 13.487851042009424
+  },
+  "difficulty": "hard",
+  "category": "agregacao_complexa"
+}

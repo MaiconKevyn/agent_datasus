@@ -1,0 +1,18 @@
+{
+  "state": "respondido",
+  "answer": "Categorias CID com pelo menos nove subcategorias cadastradas: 639.",
+  "context": [],
+  "sql": "WITH subcategorias_por_categoria AS (\n    SELECT LEFT(CID, 3) AS codigo_categoria,\n           COUNT(*) AS total_subcategorias\n    FROM cid\n    WHERE TP_NIVEL = 'SUBCAT'\n    GROUP BY LEFT(CID, 3)\n    HAVING COUNT(*) >= 9\n)\nSELECT COUNT(*) AS categorias_com_ao_menos_nove_subcategorias\nFROM subcategorias_por_categoria;",
+  "rows": [
+    [
+      639
+    ]
+  ],
+  "columns": [
+    "categorias_com_ao_menos_nove_subcategorias"
+  ],
+  "truncated": false,
+  "id": "V26",
+  "pergunta": "No dicionário CID principal (tabela cid), quantas categorias distintas de três caracteres têm pelo menos nove subcategorias cadastradas? Considere somente linhas SUBCAT para contar as filhas.",
+  "segundos": 3.6159955409821123
+}

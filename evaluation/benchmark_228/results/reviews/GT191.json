@@ -1,0 +1,89 @@
+{
+  "id": "GT191",
+  "original": {
+    "id": "GT191",
+    "difficulty": "medium",
+    "question": "Quais nacionalidades aparecem com maior volume de internacoes?",
+    "query": "SELECT n.\"DESCRICAO\" AS nacionalidade, COUNT(*) AS total_internacoes FROM internacoes i JOIN nacionalidade n ON i.\"NACIONAL\" = n.\"NACIONAL\" GROUP BY n.\"DESCRICAO\" ORDER BY total_internacoes DESC LIMIT 10;",
+    "tables": [
+      "internacoes",
+      "nacionalidade"
+    ],
+    "notes": "Tema: perfil demografico. Metrica: top_n. Denominador/escopo: internacoes por nacionalidade. Agrupa por nacionalidade informada nas internacoes.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...ICAO\" AS nacionalidade, COUNT(*) AS total_internacoes FROM internacoes i JOIN nacionalidade n ON i.\"NACIONAL\" = n....\n                                                                      ^",
+    "seconds": 0.0007703339797444642,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais nacionalidades aparecem com maior volume de internacoes? Liste os 10 primeiros.",
+    "sql": "SELECT n.\"DESCRICAO\" AS nacionalidade, COUNT(*) AS total_internacoes FROM internacao i JOIN nacionalidade n ON i.\"NACIONAL\" = n.\"NACIONAL\" GROUP BY n.\"DESCRICAO\" ORDER BY total_internacoes DESC\nLIMIT 10",
+    "category": "join_dimensao",
+    "prior_reason": "Rótulo 'Reservado' agrupa códigos que não são nacionalidade; aceita excluí-los."
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Quais nacionalidades aparecem com maior volume de internações? Liste as 10 primeiras.",
+    "reason": "A consulta conta internações por nacionalidade e ordena pelo volume, conforme a intenção original. O limite de 10 explicita o pedido de maiores volumes; códigos rotulados como reservados não representam nacionalidades."
+  },
+  "status": "Corrected",
+  "question": "Quais nacionalidades aparecem com maior volume de internações? Liste as 10 primeiras.",
+  "sql": "SELECT n.\"DESCRICAO\" AS nacionalidade, COUNT(*) AS total_internacoes FROM internacao i JOIN nacionalidade n ON i.\"NACIONAL\" = n.\"NACIONAL\" GROUP BY n.\"DESCRICAO\" ORDER BY total_internacoes DESC\nLIMIT 10",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "nacionalidade",
+      "total_internacoes"
+    ],
+    "rows": [
+      [
+        "Brasil",
+        211226986
+      ],
+      [
+        "Venezuela",
+        86048
+      ],
+      [
+        "Republica dominicana",
+        78242
+      ],
+      [
+        "Bolivia",
+        70770
+      ],
+      [
+        "Reservado",
+        57483
+      ],
+      [
+        "Portugal",
+        40609
+      ],
+      [
+        "Paraguai",
+        33205
+      ],
+      [
+        "Chile",
+        23422
+      ],
+      [
+        "Republica do haiti",
+        19067
+      ],
+      [
+        "Argentina",
+        17320
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.32560891698813066
+  },
+  "difficulty": "medium",
+  "category": "join_dimensao"
+}

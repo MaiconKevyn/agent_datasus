@@ -1,0 +1,104 @@
+{
+  "state": "respondido",
+  "answer": "Estabelecimento (nome): HRPL · CNES do estabelecimento: 0010529 — Internações (AIHs): 197.493.\nEstabelecimento (nome): PS E MATERNIDADE NAIR FONSECA LEITAO ARANTES · CNES do estabelecimento: 2082209 — Internações (AIHs): 171.611.\nEstabelecimento (nome): HOSPITAL SANTA LUCIA · CNES do estabelecimento: 2338114 — Internações (AIHs): 140.128.\nEstabelecimento (nome): HOSPITAL DE CARUARU JESUS NAZARENO · CNES do estabelecimento: 2351994 — Internações (AIHs): 128.663.\nEstabelecimento (nome): HOSPITAL MUNICIPAL SANTA INES · CNES do estabelecimento: 2772299 — Internações (AIHs): 125.309.\nEstabelecimento (nome): HOSPITAL NOSSA SENHORA DA GUIA · CNES do estabelecimento: 6303153 — Internações (AIHs): 122.035.\nEstabelecimento (nome): CASA DE SAUDE SANTO ANTONIO · CNES do estabelecimento: 2006340 — Internações (AIHs): 117.395.\nEstabelecimento (nome): HOSPITAL E CASA DE SAUDE DE RUSSAS · CNES do estabelecimento: 2328003 — Internações (AIHs): 115.356.\nEstabelecimento (nome): MATERNIDADE TSYLLA BALBINO · CNES do estabelecimento: 0004170 — Internações (AIHs): 113.215.\nEstabelecimento (nome): HOSPITAL DOUTOR EULALINO IGNACIO DE ANDRADE HZS · CNES do estabelecimento: 2577763 — Internações (AIHs): 113.056.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Estabelecimento sem qualquer uso de UTI em todas as suas AIHs no arquivo = true",
+    "Ranking solicitado: 10 grupos por Internações (AIHs).",
+    "Cada grupo deve ter pelo menos 1001 AIHs."
+  ],
+  "sql": "SELECT h.NO_HOSPITAL AS hospital, i.CNES AS cnes, count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN hospital h ON h.CNES = i.CNES\nWHERE (i.CNES IS NOT NULL AND i.CNES NOT IN (SELECT CNES FROM internacao WHERE CNES IS NOT NULL AND MARCA_UTI > 0)) = ?\nGROUP BY 1, 2\nHAVING count(*) >= ?\nORDER BY aihs DESC NULLS LAST, hospital ASC NULLS LAST, cnes ASC NULLS LAST\nLIMIT 10",
+  "params": [
+    true,
+    1001
+  ],
+  "rows": [
+    [
+      "HRPL",
+      "0010529",
+      197493
+    ],
+    [
+      "PS E MATERNIDADE NAIR FONSECA LEITAO ARANTES",
+      "2082209",
+      171611
+    ],
+    [
+      "HOSPITAL SANTA LUCIA",
+      "2338114",
+      140128
+    ],
+    [
+      "HOSPITAL DE CARUARU JESUS NAZARENO",
+      "2351994",
+      128663
+    ],
+    [
+      "HOSPITAL MUNICIPAL SANTA INES",
+      "2772299",
+      125309
+    ],
+    [
+      "HOSPITAL NOSSA SENHORA DA GUIA",
+      "6303153",
+      122035
+    ],
+    [
+      "CASA DE SAUDE SANTO ANTONIO",
+      "2006340",
+      117395
+    ],
+    [
+      "HOSPITAL E CASA DE SAUDE DE RUSSAS",
+      "2328003",
+      115356
+    ],
+    [
+      "MATERNIDADE TSYLLA BALBINO",
+      "0004170",
+      113215
+    ],
+    [
+      "HOSPITAL DOUTOR EULALINO IGNACIO DE ANDRADE HZS",
+      "2577763",
+      113056
+    ]
+  ],
+  "columns": [
+    "hospital",
+    "cnes",
+    "aihs"
+  ],
+  "sql_seconds": 1.8769,
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.405283625004813,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5713,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5710
+        },
+        "output_tokens": 209,
+        "output_tokens_details": {
+          "reasoning_tokens": 90
+        },
+        "total_tokens": 5922
+      }
+    }
+  ],
+  "wall_seconds": 6.304595457972027,
+  "system": "agent_datasus",
+  "id": "GT118",
+  "question": "Entre os hospitais com mais de 1.000 internações e nenhuma internação com uso de UTI, quais são os dez com maior volume de internações?"
+}

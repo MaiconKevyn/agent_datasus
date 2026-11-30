@@ -1,0 +1,56 @@
+{
+  "id": "GT187",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "uf_res",
+      "valor_total",
+      "_base",
+      "_validos_valor_total"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "MA",
+        7780473718.579008,
+        7794187,
+        7794187
+      ],
+      [
+        "RS",
+        23982815639.13888,
+        13478037,
+        13478037
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": true,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "agregacao",
+  "reason": "A resposta informa os dois estados e seus totais, compatíveis com a execução: MA R$ 7.780.473.718,58 e RS R$ 23.982.815.639,14. Há diferenças de poucos centavos em relação ao esperado (MA R$ 7.780.473.718,55; RS R$ 23.982.815.639,20), decorrentes da forma de agregar e arredondar os valores; não são materiais diante dos totais apresentados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os valores apresentados correspondem às somas de VAL_TOT para MA e RS na execução, arredondadas para centavos. O filtro usa a UF de residência, conforme pedido. A base de AIHs e a unidade monetária em reais também são sustentadas pelos metadados."
+  }
+}

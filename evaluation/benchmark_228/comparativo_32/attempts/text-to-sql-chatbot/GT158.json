@@ -1,0 +1,67 @@
+{
+  "state": "answered",
+  "answer": "Foram 307.112 internações de pacientes com idade zero que resultaram em morte. A interpretação de idade zero é idade em anos completos, incluindo menores de 1 ano.",
+  "sql": "SELECT COUNT(*) AS internacoes_com_obito\nFROM internacao\nWHERE IDADE = 0\n  AND MORTE = TRUE",
+  "rows": [
+    [
+      307112
+    ]
+  ],
+  "columns": [
+    "internacoes_com_obito"
+  ],
+  "sql_seconds": 0.11770120798610151,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.5644949169363827,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12313,
+        "completion_tokens": 181,
+        "total_tokens": 12494,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 21,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 449,
+        "completion_tokens": 40,
+        "total_tokens": 489,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 4.130501332925633,
+  "system": "text-to-sql-chatbot",
+  "id": "GT158",
+  "question": "Quantas internações de pacientes com idade zero resultaram em morte?"
+}

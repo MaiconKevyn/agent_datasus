@@ -1,0 +1,46 @@
+{
+  "state": "answered",
+  "answer": "Hospitais com pelo menos 500 internações e nenhum óbito em 2022: 313. Hospital é identificado pelo código CNES; são considerados os hospitais com internações observadas na base em 2022. “Encerradas em 2022” usa o ano da data de saída (DT_SAIDA).",
+  "sql": "WITH hospitais_2022 AS (\n  SELECT\n    CNES,\n    COUNT(*) AS internacoes,\n    COUNT(*) FILTER (WHERE MORTE) AS obitos\n  FROM internacao\n  WHERE year(DT_SAIDA) = 2022\n  GROUP BY CNES\n  HAVING COUNT(*) >= 500\n)\nSELECT COUNT(*) AS hospitais_sem_obitos\nFROM hospitais_2022\nWHERE obitos = 0\nLIMIT 10000",
+  "rows": [
+    [
+      313
+    ]
+  ],
+  "columns": [
+    "hospitais_sem_obitos"
+  ],
+  "sql_seconds": 0.2486897089984268,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 5.198435041005723,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12718,
+        "completion_tokens": 499,
+        "total_tokens": 13217,
+        "prompt_tokens_details": {
+          "cached_tokens": 12574,
+          "cache_write_tokens": 141,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 144,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 5.868981083040126,
+  "system": "text-to-sql-chatbot",
+  "id": "NB12",
+  "question": "Dos hospitais com pelo menos 500 internações encerradas em 2022, quantos não tiveram nenhum óbito nessas internações daquele ano?"
+}

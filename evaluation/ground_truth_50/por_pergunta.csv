@@ -1,0 +1,883 @@
+﻿agente,id,tema,classe,resposta_correta,resultado_equivalente,sql_semantico,segundos,pergunta,esperado,resposta,linhas_obtidas,sql_gerado,nota
+agent_datasus,V01,Calendário e fluxo temporal,correta,True,True,True,4.035708082956262,Em quantos dos quatro trimestres de 2018 as internações iniciadas no último dia do trimestre foram mais numerosas que as iniciadas no primeiro dia do mesmo trimestre?,trimestres = 0,"Trimestres de 2018 com mais internações iniciadas no último dia que no primeiro: 0. A comparação é nacional e considera a data de entrada (DT_INTER), conforme “iniciadas”. Os trimestres são os trimestres-calendário de 2018.",[[0]],"WITH limites AS (
+    SELECT * FROM (VALUES
+        (1, DATE '2018-01-01', DATE '2018-03-31'),
+        (2, DATE '2018-04-01', DATE '2018-06-30'),
+        (3, DATE '2018-07-01', DATE '2018-09-30'),
+        (4, DATE '2018-10-01', DATE '2018-12-31')
+    ) AS v(trimestre, primeiro_dia, ultimo_dia)
+), contagens AS (
+    SELECT l.trimestre,
+           COUNT(*) FILTER (WHERE i.DT_INTER = l.primeiro_dia) AS iniciadas_no_primeiro_dia,
+           COUNT(*) FILTER (WHERE i.DT_INTER = l.ultimo_dia) AS iniciadas_no_ultimo_dia
+    FROM limites l
+    LEFT JOIN internacao i
+      ON i.DT_INTER IN (l.primeiro_dia, l.ultimo_dia)
+    GROUP BY l.trimestre
+)
+SELECT COUNT(*) FILTER (
+           WHERE iniciadas_no_ultimo_dia > iniciadas_no_primeiro_dia
+       ) AS trimestres_com_mais_internacoes_no_ultimo_dia
+FROM contagens;",
+agent_datasus,V02,Calendário e fluxo temporal,correta,True,True,True,3.149342166027054,Quantas internações com entrada em março de 2021 começaram num sábado e terminaram no domingo imediatamente seguinte?,aihs = 12766,Internações com entrada em sábado de março de 2021 e alta no domingo seguinte: 12.766.,[[12766]],"SELECT COUNT(*) AS total_internacoes
+FROM internacao
+WHERE DT_INTER >= DATE '2021-03-01'
+  AND DT_INTER < DATE '2021-04-01'
+  AND dayofweek(DT_INTER) = 6
+  AND DT_SAIDA = DT_INTER + INTERVAL 1 DAY;",
+agent_datasus,V03,Calendário e fluxo temporal,correta,True,True,True,4.7482969999546185,Em quantos dias de julho de 2016 o total nacional de entradas superou o de saídas daquele mesmo dia?,dias = 15,"Dias de julho de 2016 com mais entradas que saídas: 15. “Entradas” é interpretado como data de internação (DT_INTER) e “saídas” como data de alta (DT_SAIDA). A comparação considera todos os 31 dias de julho de 2016, inclusive dias sem registros.",[[15]],"WITH dias AS (
+    SELECT CAST(d AS DATE) AS data
+    FROM generate_series(
+        DATE '2016-07-01',
+        DATE '2016-07-31',
+        INTERVAL 1 DAY
+    ) AS t(d)
+), entradas AS (
+    SELECT DT_INTER AS data, COUNT(*) AS total_entradas
+    FROM internacao
+    WHERE DT_INTER >= DATE '2016-07-01'
+      AND DT_INTER < DATE '2016-08-01'
+    GROUP BY DT_INTER
+), saidas AS (
+    SELECT DT_SAIDA AS data, COUNT(*) AS total_saidas
+    FROM internacao
+    WHERE DT_SAIDA >= DATE '2016-07-01'
+      AND DT_SAIDA < DATE '2016-08-01'
+    GROUP BY DT_SAIDA
+)
+SELECT COUNT(*) AS dias_com_mais_entradas_que_saidas
+FROM dias d
+LEFT JOIN entradas e ON d.data = e.data
+LEFT JOIN saidas s ON d.data = s.data
+WHERE COALESCE(e.total_entradas, 0) > COALESCE(s.total_saidas, 0);",
+agent_datasus,V04,Calendário e fluxo temporal,correta,True,True,True,21.48854637495242,"Para cada um dos dois primeiros meses de 2020, quantas AIHs tiveram alta no último dia civil do mês? Informe mês numérico e total em ordem cronológica.","mes = 1, aihs = 50350; mes = 2, aihs = 38902",1 — 50.350 AIHs; 2 — 38.902 AIHs.,"[[1, 50350], [2, 38902]]","SELECT month(DT_SAIDA) AS mes,
+       COUNT(*) AS total_aih
+FROM internacao
+WHERE year(DT_SAIDA) = 2020
+  AND month(DT_SAIDA) IN (1, 2)
+  AND DT_SAIDA = last_day(DT_SAIDA)
+GROUP BY month(DT_SAIDA)
+ORDER BY mes;",
+agent_datasus,V05,Calendário e fluxo temporal,correta,True,True,True,3.4535518339835107,"Qual a diferença, em número de internações, entre as entradas de segunda e as de sexta-feira em setembro de 2019? Calcule segunda menos sexta, somando todas as ocorrências do mês.",diferenca_aihs = 71606,"Diferença de internações — entradas de segunda menos sexta, setembro de 2019: 71.606. Interpretei “entradas” como a data de internação, DT_INTER, e não a data de alta.",[[71606]],"SELECT COUNT(*) FILTER (WHERE dayofweek(DT_INTER) = 1) - COUNT(*) FILTER (WHERE dayofweek(DT_INTER) = 5) AS diferenca_internacoes
+FROM internacao
+WHERE DT_INTER >= DATE '2019-09-01'
+  AND DT_INTER < DATE '2019-10-01';",
+agent_datasus,V06,Permanência e acompanhante,correta,True,True,True,3.181387250078842,"Em internações pediátricas (especialidade do leito) com alta em junho de 2018, quantas registraram mais diárias de acompanhante do que dias de permanência?",aihs = 1920,Internações pediátricas com mais diárias de acompanhante que dias de permanência — altas em junho de 2018: 1.920.,[[1920]],"SELECT COUNT(*) AS internacoes
+FROM internacao i
+WHERE i.ESPEC = 7
+  AND year(i.DT_SAIDA) = 2018
+  AND month(i.DT_SAIDA) = 6
+  AND i.DIAR_ACOM > i.DIAS_PERM;",
+agent_datasus,V07,Permanência e acompanhante,correta,True,True,True,2.524091125000268,"Nas internações com saída em agosto de 2014 e pelo menos uma diária de acompanhante, qual foi a mediana das diárias de acompanhante por AIH?",mediana_diarias = 3.0,Mediana de diárias de acompanhante por AIH com alta em agosto de 2014: 3 dias.,[[3.0]],"SELECT median(DIAR_ACOM) AS mediana_diarias_acompanhante
+FROM internacao
+WHERE DT_SAIDA >= DATE '2014-08-01'
+  AND DT_SAIDA < DATE '2014-09-01'
+  AND DIAR_ACOM >= 1;",
+agent_datasus,V08,Permanência e acompanhante,correta,True,True,True,2.5337116660084575,"Somando apenas os dias além do trigésimo dia de cada AIH, quantos dias excedentes tiveram as internações com alta em fevereiro de 2019 no país?",dias_excedentes = 163505,"Dias excedentes de internação — altas em fevereiro de 2019, país: 163.505 dias.",[[163505]],"SELECT SUM(GREATEST(DIAS_PERM - 30, 0)) AS dias_excedentes
+FROM internacao
+WHERE DT_SAIDA >= DATE '2019-02-01'
+  AND DT_SAIDA < DATE '2019-03-01';",
+agent_datasus,V09,Permanência e acompanhante,correta,True,True,True,3.2061066249152645,"Das AIHs com alta em setembro de 2012 e permanência positiva, que percentual teve exatamente uma diária de acompanhante para cada dia de permanência? Dê duas casas decimais.",percentual = 31.84,"Percentual de AIHs com uma diária de acompanhante por dia de permanência — alta em setembro de 2012: 31,84%.",[[31.84]],"SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE DIAR_ACOM = DIAS_PERM) / COUNT(*), 2) AS percentual
+FROM internacao
+WHERE DT_SAIDA >= DATE '2012-09-01'
+  AND DT_SAIDA < DATE '2012-10-01'
+  AND DIAS_PERM > 0;",
+agent_datasus,V10,Permanência e acompanhante,correta,True,True,True,3.8783939169952646,"Nas AIHs com alta em 12 de abril de 2022, qual a diferença entre o máximo e o mínimo de dias de permanência registrados, em dias?",amplitude_dias = 130,Diferença entre o máximo e o mínimo de dias de permanência nas AIHs com alta em 12/04/2022: 130 dias.,[[130]],"SELECT MAX(DIAS_PERM) - MIN(DIAS_PERM) AS diferenca_dias
+FROM internacao
+WHERE DT_SAIDA = DATE '2022-04-12';",
+agent_datasus,V11,Componentes financeiros,correta,True,True,True,5.900122667080723,"Nas internações com alta em 15 de março de 2019, qual a soma nominal, em reais, do valor total menos o valor dos serviços hospitalares de cada AIH? Arredonde a soma aos centavos.",diferenca_reais = 20643825.5,"Soma de valor total menos serviços hospitalares nas altas de 15/03/2019: R$ 20.643.825,50 (valor nominal). Os valores são nominais, sem correção pela inflação. A diferença é calculada por AIH antes de somar e arredondar.",[[20643825.5]],"SELECT ROUND(SUM(VAL_TOT - VAL_SH), 2) AS soma_diferenca_reais
+FROM internacao
+WHERE DT_SAIDA = DATE '2019-03-15';",
+agent_datasus,V12,Componentes financeiros,correta,True,True,True,3.6437597079202533,"Em novembro de 2017, quantas AIHs encerradas tiveram valor de serviços profissionais maior que o de serviços hospitalares e ambos positivos?",aihs = 38825,AIHs encerradas em novembro de 2017 com serviços profissionais acima dos hospitalares: 38.825.,[[38825]],"SELECT COUNT(*) AS quantidade_aih
+FROM internacao
+WHERE year(DT_SAIDA) = 2017
+  AND month(DT_SAIDA) = 11
+  AND VAL_SP > 0
+  AND VAL_SH > 0
+  AND VAL_SP > VAL_SH;",
+agent_datasus,V13,Componentes financeiros,correta,True,True,True,3.4513082910561934,"Considerando as saídas de janeiro de 2021 com valor de UTI positivo, que percentual da soma do valor total das AIHs correspondeu à soma dos valores de UTI? Dê duas casas decimais.",percentual = 40.59,"Percentual do valor total das AIHs correspondente ao valor de UTI — saídas em janeiro de 2021: 40,59%. O denominador é a soma de VAL_TOT das mesmas AIHs com VAL_UTI positivo, não a soma de VAL_TOT de todas as saídas do mês.",[[40.59]],"SELECT ROUND(100.0 * SUM(VAL_UTI) / SUM(VAL_TOT), 2) AS percentual_valor_uti
+FROM internacao
+WHERE DT_SAIDA >= DATE '2021-01-01'
+  AND DT_SAIDA < DATE '2021-02-01'
+  AND VAL_UTI > 0;",
+agent_datasus,V14,Componentes financeiros,correta,True,True,True,3.870769792003557,Qual foi o terceiro maior valor total nominal distinto entre as AIHs com saída em 1º de maio de 2016? Valores empatados ocupam uma única posição. Informe reais e centavos.,terceiro_valor_reais = 96678.81,"Terceiro maior valor total nominal distinto das AIHs com saída em 1º de maio de 2016: R$ 96.678,81 (valor nominal).",[[96678.81]],"WITH valores_distintos AS (
+  SELECT DISTINCT VAL_TOT AS valor
+  FROM internacao
+  WHERE DT_SAIDA = DATE '2016-05-01'
+)
+SELECT ROUND(valor, 2) AS terceiro_maior_valor_reais
+FROM valores_distintos
+ORDER BY valor DESC
+LIMIT 1 OFFSET 2;",
+agent_datasus,V15,Componentes financeiros,correta,True,True,True,5.721605625003576,Em quantos hospitais com pelo menos 100 AIHs encerradas em julho de 2022 o valor total nominal médio por AIH ficou acima de R$ 3.000?,hospitais = 287,"Hospitais com média nominal por AIH acima de R$ 3.000 — julho de 2022, mínimo de 100 AIHs encerradas por hospital: 287. “Hospitais” significa estabelecimentos executantes identificados por CNES. Julho de 2022 é definido pela data de alta (DT_SAIDA), critério de competência da base. VAL_TOT é usado em valores nominais, sem ajuste pela inflação.",[[287]],"WITH medias_por_hospital AS (
+    SELECT i.CNES,
+           COUNT(*) AS total_aihs,
+           AVG(i.VAL_TOT) AS valor_medio_nominal
+    FROM internacao i
+    WHERE year(i.DT_SAIDA) = 2022
+      AND month(i.DT_SAIDA) = 7
+    GROUP BY i.CNES
+    HAVING COUNT(*) >= 100
+)
+SELECT COUNT(*) AS hospitais
+FROM medias_por_hospital
+WHERE valor_medio_nominal > 3000;",
+agent_datasus,V16,Perfil e composição,correta,True,True,True,3.7141075829276815,"Das AIHs iniciadas em abril de 2013 com idade em anos completos igual a zero, quantas traziam a idade original codificada em dias, e quantas em meses? Informe os dois totais, nessa ordem.","em_dias = 24791, em_meses = 19866","Foram 24.791 AIHs com idade original codificada em dias e 19.866 em meses, nessa ordem.","[[24791, 19866]]","SELECT
+  COUNT(*) FILTER (WHERE COD_IDADE = 2) AS idade_original_dias,
+  COUNT(*) FILTER (WHERE COD_IDADE = 3) AS idade_original_meses
+FROM internacao
+WHERE DT_INTER >= DATE '2013-04-01'
+  AND DT_INTER < DATE '2013-05-01'
+  AND IDADE = 0;",
+agent_datasus,V17,Perfil e composição,correta,True,True,True,12.124815208022483,"Para as internações de pessoas com 90 anos completos ou mais encerradas em julho de 2018, qual a diferença entre as contagens feminina e masculina? Use feminina menos masculina.",diferenca_aihs = 2694,"Diferença entre contagens de internações femininas e masculinas (feminina menos masculina), idade ≥ 90 anos, altas em julho de 2018: 2.694.",[[2694]],"SELECT COUNT(*) FILTER (WHERE SEXO = 3) - COUNT(*) FILTER (WHERE SEXO = 1) AS diferenca_feminina_menos_masculina
+FROM internacao
+WHERE IDADE >= 90
+  AND DT_SAIDA >= DATE '2018-07-01'
+  AND DT_SAIDA < DATE '2018-08-01';",
+agent_datasus,V18,Perfil e composição,correta,True,True,True,3.4260897499043494,"Em 2011, entre as AIHs com saída em leitos obstétricos e com pelo menos um filho informado (NUM_FILHOS maior que zero), quantas registraram três filhos ou mais?",aihs = 10710,AIHs obstétricas com 3 ou mais filhos informados em 2011: 10.710.,[[10710]],"SELECT COUNT(*) AS total_aih
+FROM internacao
+WHERE year(DT_SAIDA) = 2011
+  AND ESPEC = 2
+  AND NUM_FILHOS >= 3;",
+agent_datasus,V19,Perfil e composição,correta,True,True,True,4.038529084064066,"Entre as internações iniciadas em junho de 2015 de pacientes de 18 a 64 anos, com raça/cor preta ou parda, que percentual tinha raça/cor preta? Dê duas casas decimais.",percentual = 8.75,"Percentual de internações com raça/cor preta entre as de raça/cor preta ou parda, iniciadas em junho de 2015, pacientes de 18 a 64 anos: 8,75%. O denominador inclui apenas internações com raça/cor preta ou parda; raça/cor preta corresponde a RACA_COR = 2 e parda a RACA_COR = 3. O período é definido pela data de entrada (DT_INTER), conforme “iniciadas em junho de 2015”.",[[8.75]],"SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE RACA_COR = 2) / COUNT(*), 2) AS percentual_preta
+FROM internacao
+WHERE DT_INTER >= DATE '2015-06-01'
+  AND DT_INTER < DATE '2015-07-01'
+  AND IDADE BETWEEN 18 AND 64
+  AND RACA_COR IN (2, 3);",
+agent_datasus,V20,Perfil e composição,correta,True,True,True,5.296939250081778,"Das AIHs eletivas com entrada no primeiro semestre de 2019, em quantas a pessoa completou exatamente 18 anos no dia da entrada? Use a data de nascimento registrada.",aihs = 23,"AIHs eletivas em que a pessoa completou 18 anos na entrada, 1º semestre de 2019: 23. Interpreto “completou exatamente 18 anos no dia da entrada” como a data de entrada coincidente com o 18º aniversário calculado pela data de nascimento registrada.",[[23]],"SELECT COUNT(*) AS total_aih
+FROM internacao i
+WHERE i.CAR_INT = 1
+  AND i.DT_INTER >= DATE '2019-01-01'
+  AND i.DT_INTER < DATE '2019-07-01'
+  AND i.NASC IS NOT NULL
+  AND i.DT_INTER = i.NASC + INTERVAL 18 YEAR;",
+agent_datasus,V21,Completude e consistência,correta,True,True,True,4.121157625108026,"Nas internações com alta em 2013, quantas tinham simultaneamente diagnóstico secundário antigo e CID de notificação preenchidos com códigos reais? Exclua nulos, brancos e 0000 nos dois campos.",aihs = 6678,Internações com diagnóstico secundário antigo e CID de notificação preenchidos — alta em 2013: 6.678.,[[6678]],"SELECT COUNT(*) AS internacoes
+FROM internacao
+WHERE year(DT_SAIDA) = 2013
+  AND DIAG_SECUN IS NOT NULL
+  AND DIAG_SECUN NOT IN ('', '0000')
+  AND CID_NOTIF IS NOT NULL
+  AND CID_NOTIF NOT IN ('', '0000');",
+agent_datasus,V22,Completude e consistência,correta,True,True,True,6.086794291972183,"Com saída em abril de 2020, quantas AIHs tinham preenchidos os dois primeiros novos campos de diagnóstico secundário e códigos diferentes entre eles? Desconsidere nulo, branco e 0000.",aihs = 18664,"AIHs com alta em abril de 2020, dois primeiros campos secundários preenchidos e códigos diferentes: 18.664.",[[18664]],"SELECT COUNT(*) AS total_aih
+FROM internacao i
+WHERE year(i.DT_SAIDA) = 2020
+  AND month(i.DT_SAIDA) = 4
+  AND i.DIAGSEC1 IS NOT NULL
+  AND i.DIAGSEC1 NOT IN ('', '0000')
+  AND i.DIAGSEC2 IS NOT NULL
+  AND i.DIAGSEC2 NOT IN ('', '0000')
+  AND i.DIAGSEC1 <> i.DIAGSEC2;",
+agent_datasus,V23,Completude e consistência,correta,True,True,True,2.4291366669349372,"Entre as altas de março de 2010 com código de ocupação diferente de 000000 e não vazio, quantos códigos de ocupação distintos aparecem no fato?",ocupacoes = 16,"Códigos de ocupação distintos em altas de março de 2010, excluindo não informado: 16.",[[16]],"SELECT COUNT(DISTINCT CBOR) AS codigos_ocupacao_distintos
+FROM internacao
+WHERE year(DT_SAIDA) = 2010
+  AND month(DT_SAIDA) = 3
+  AND CBOR <> '000000'
+  AND CBOR <> '';",
+agent_datasus,V24,Completude e consistência,correta,True,True,True,4.423801708035171,"Entre as AIHs encerradas em maio de 2012, quantas tinham um código de instrução maior que zero que não aparece no cadastro de graus de instrução?",aihs = 0,AIHs encerradas em maio de 2012 com código de instrução positivo fora do cadastro: 0. “AIHs encerradas em maio de 2012” é interpretado pela data de saída (DT_SAIDA). “Não aparece no cadastro de graus de instrução” significa código INSTRU sem correspondência na dimensão instrucao.,[[0]],"SELECT COUNT(*) AS total_aih
+FROM internacao i
+LEFT JOIN instrucao d ON i.INSTRU = d.INSTRU
+WHERE i.DT_SAIDA >= DATE '2012-05-01'
+  AND i.DT_SAIDA < DATE '2012-06-01'
+  AND i.INSTRU > 0
+  AND d.INSTRU IS NULL;",
+agent_datasus,V25,Completude e consistência,correta,True,True,True,6.3821650829631835,"Entre as internações com alta em 2014 por óbito e CID de causa da morte preenchido, quantas tinham a mesma categoria de três caracteres no CID de morte e no diagnóstico principal, mas códigos completos diferentes? Ignore causa nula, vazia ou 0000.",aihs = 6239,Internações com alta em 2014 por óbito: mesma categoria CID e códigos completos diferentes: 6.239.,[[6239]],"SELECT COUNT(*) AS internacoes_mesma_categoria_cid_diferente
+FROM internacao i
+WHERE year(i.DT_SAIDA) = 2014
+  AND i.MORTE = TRUE
+  AND i.CID_MORTE NOT IN ('', '0000')
+  AND substr(i.CID_MORTE, 1, 3) = substr(i.DIAG_PRINC, 1, 3)
+  AND i.CID_MORTE <> i.DIAG_PRINC;",
+agent_datasus,V26,Diagnósticos e dicionários,correta,True,True,True,3.6159955409821123,"No dicionário CID principal (tabela cid), quantas categorias distintas de três caracteres têm pelo menos nove subcategorias cadastradas? Considere somente linhas SUBCAT para contar as filhas.",categorias = 639,Categorias CID com pelo menos nove subcategorias cadastradas: 639.,[[639]],"WITH subcategorias_por_categoria AS (
+    SELECT LEFT(CID, 3) AS codigo_categoria,
+           COUNT(*) AS total_subcategorias
+    FROM cid
+    WHERE TP_NIVEL = 'SUBCAT'
+    GROUP BY LEFT(CID, 3)
+    HAVING COUNT(*) >= 9
+)
+SELECT COUNT(*) AS categorias_com_ao_menos_nove_subcategorias
+FROM subcategorias_por_categoria;",
+agent_datasus,V27,Diagnósticos e dicionários,correta,True,True,True,4.352837207959965,Quantas AIHs com saída em 2019 tiveram a categoria I50 como diagnóstico principal e a categoria I10 no primeiro campo novo de diagnóstico secundário (DIAGSEC1)?,aihs = 4686,"AIHs com saída em 2019: diagnóstico principal I50 e DIAGSEC1 I10: 4.686. Interpretei I50 e I10 como categorias CID, incluindo seus códigos de subcategoria. O período é definido pela data de saída, conforme a competência da base.",[[4686]],"SELECT COUNT(*) AS total_aihs
+FROM internacao i
+WHERE year(i.DT_SAIDA) = 2019
+  AND i.DIAG_PRINC LIKE 'I50%'
+  AND i.DIAGSEC1 IS NOT NULL
+  AND i.DIAGSEC1 <> ''
+  AND i.DIAGSEC1 LIKE 'I10%';",
+agent_datasus,V28,Diagnósticos e dicionários,correta,True,True,True,4.421332249999978,"Entre as internações com entrada em 2016 por diagnóstico principal da categoria K35, em quantos dias distintos do ano houve ao menos uma admissão eletiva e uma de urgência para essa categoria?",dias = 366,"Dias de 2016 com admissões eletivas e de urgência por apendicite aguda: 366. Interpreto a categoria K35 como o código K35 e suas subcategorias (prefixo K35). O ano de 2016 é definido pela data de entrada, conforme pedido.",[[366]],"WITH dias AS (
+    SELECT i.DT_INTER
+    FROM internacao i
+    WHERE year(i.DT_INTER) = 2016
+      AND i.DIAG_PRINC LIKE 'K35%'
+      AND i.CAR_INT IN (1, 2)
+    GROUP BY i.DT_INTER
+    HAVING COUNT(*) FILTER (WHERE i.CAR_INT = 1) > 0
+       AND COUNT(*) FILTER (WHERE i.CAR_INT = 2) > 0
+)
+SELECT COUNT(*) AS dias_com_eletiva_e_urgencia
+FROM dias;",
+agent_datasus,V29,Diagnósticos e dicionários,correta,True,True,True,6.568481250084005,"Das categorias de três caracteres do diagnóstico principal nas altas de leitos cirúrgicos em 3 de junho de 2021, quais duas apareceram em mais hospitais diferentes? Informe código e quantidade de CNES distintos. Desempate pelo código crescente.","categoria = S82, hospitais = 302; categoria = S52, hospitais = 258","As categorias com mais CNES distintos foram S82, presente em 302 hospitais, e S52, em 258. Interpretei as altas como saídas em 3 de junho de 2021 e “leitos cirúrgicos” como ESPEC = 1.","[[""S82"", 302], [""S52"", 258]]","SELECT c.CID AS codigo_cid,
+       COUNT(DISTINCT i.CNES) AS cnes_distintos
+FROM internacao i
+JOIN cid c
+  ON c.CID = LEFT(i.DIAG_PRINC, 3)
+ AND c.TP_NIVEL = 'CAT'
+WHERE i.DT_SAIDA = DATE '2021-06-03'
+  AND i.ESPEC = 1
+GROUP BY c.CID
+ORDER BY cnes_distintos DESC, codigo_cid ASC
+LIMIT 2;",
+agent_datasus,V30,Diagnósticos e dicionários,correta,True,True,True,3.080055999918841,"Entre as altas de 2021, quantas AIHs tiveram diagnóstico principal presente no cadastro complementar cid_manuais e ausente no cadastro principal cid?",aihs = 146,"AIHs com diagnóstico principal exclusivo de cid_manuais, altas em 2021: 146.",[[146]],"SELECT COUNT(*) AS total_aih
+FROM internacao i
+WHERE year(i.DT_SAIDA) = 2021
+  AND EXISTS (
+      SELECT 1
+      FROM cid_manuais cm
+      WHERE cm.CID = i.DIAG_PRINC
+  )
+  AND NOT EXISTS (
+      SELECT 1
+      FROM cid c
+      WHERE c.CID = i.DIAG_PRINC
+  );",
+agent_datasus,V31,Rede de atendimento,correta,True,True,True,17.532848624978215,"Em março de 2017, em quantos municípios de residência do Paraná houve pacientes com internações iniciadas tanto em hospitais do próprio Paraná quanto em hospitais de outro estado? Conte municípios, sem exigir que seja a mesma pessoa.",municipios = 112,"Municípios de residência do Paraná com internações iniciadas em março de 2017 em hospitais do próprio estado e de outros estados: 112. “Internações iniciadas em março de 2017” é filtrado pela data de entrada (DT_INTER), não pela data de alta. Municípios de residência são identificados por MUNIC_RES e UF de residência PR; o estado do hospital é identificado pelo município de atendimento. Cada município é contado uma vez, independentemente de quantas internações ocorreram; não é necessário vincular internações à mesma pessoa.",[[112]],SELECT COUNT(*) AS municipios_com_atendimento_nos_dois_tipos FROM ( SELECT i.MUNIC_RES FROM internacao i JOIN municipios mr ON i.MUNIC_RES = mr.CO_MUNICIPIO_6D AND mr.SG_UF = 'PR' JOIN hospital h ON i.CNES = h.CNES LEFT JOIN municipios mh ON h.MUNIC_MOV = mh.CO_MUNICIPIO_6D WHERE i.DT_INTER >= DATE '2017-03-01' AND i.DT_INTER < DATE '2017-04-01' GROUP BY i.MUNIC_RES HAVING COUNT(*) FILTER (WHERE mh.SG_UF = 'PR') > 0 AND COUNT(*) FILTER (WHERE mh.SG_UF IS DISTINCT FROM 'PR') > 0 ) municipios;,
+agent_datasus,V32,Rede de atendimento,correta,True,True,True,4.098535874974914,"Nos hospitais de Salvador (BA), quantos municípios distintos de residência da própria Bahia, excluindo Salvador, tiveram ao menos cinco AIHs com entrada em janeiro de 2020?",municipios = 259,"Municípios baianos de residência, exceto Salvador, com ao menos cinco AIHs atendidas em hospitais de Salvador, entradas em janeiro de 2020: 259. Municípios de residência que não casam com a dimensão `municipios` não entram na contagem, pois não é possível confirmar que ficam na Bahia. O período é definido pela data de entrada, conforme solicitado.",[[259]],"WITH municipios_elegiveis AS (
+    SELECT i.MUNIC_RES
+    FROM internacao i
+    JOIN hospital h ON i.CNES = h.CNES
+    JOIN municipios mh ON h.MUNIC_MOV = mh.CO_MUNICIPIO_6D
+    JOIN municipios mr ON i.MUNIC_RES = mr.CO_MUNICIPIO_6D
+    WHERE mh.CO_MUNICIPIO_6D = 292740
+      AND mh.SG_UF = 'BA'
+      AND mr.SG_UF = 'BA'
+      AND i.MUNIC_RES <> 292740
+      AND i.DT_INTER >= DATE '2020-01-01'
+      AND i.DT_INTER < DATE '2020-02-01'
+    GROUP BY i.MUNIC_RES
+    HAVING COUNT(*) >= 5
+)
+SELECT COUNT(*) AS municipios_residencia
+FROM municipios_elegiveis;",
+agent_datasus,V33,Rede de atendimento,correta,True,True,True,6.687095707980916,Qual foi o maior número de UFs de residência distintas atendidas por um único hospital do município de São Paulo (SP) nas altas de fevereiro de 2018? Informe somente esse máximo; use os dois primeiros dígitos do município de residência como UF.,maximo_ufs = 20,"Maior número de UFs de residência distintas atendidas por um hospital de São Paulo (SP), altas de fevereiro de 2018: 20. Cada CNES representa um hospital; as UFs de residência são identificadas conforme solicitado pelos dois primeiros dígitos do código municipal.",[[20]],"WITH ufs_por_hospital AS (
+    SELECT i.CNES,
+           COUNT(DISTINCT substr(CAST(i.MUNIC_RES AS VARCHAR), 1, 2)) AS ufs_residencia
+    FROM internacao i
+    JOIN hospital h ON i.CNES = h.CNES
+    JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D
+    WHERE year(i.DT_SAIDA) = 2018
+      AND month(i.DT_SAIDA) = 2
+      AND strip_accents(m.NO_MUNICIPIO) = strip_accents('São Paulo')
+      AND m.SG_UF = 'SP'
+    GROUP BY i.CNES
+)
+SELECT MAX(ufs_residencia) AS maximo_ufs_residencia
+FROM ufs_por_hospital;",
+agent_datasus,V34,Rede de atendimento,correta,True,True,True,5.118289417005144,"Das AIHs iniciadas em 2018 por residentes do Recife atendidos em Olinda ou em Jaboatão dos Guararapes (PE), que percentual correspondeu aos hospitais de Olinda? Arredonde a duas casas.",percentual_olinda = 13.78,"Percentual das AIHs de residentes do Recife atendidas em Olinda, entre Olinda e Jaboatão dos Guararapes, iniciadas em 2018: 13,78%. Recife é o município de residência (código IBGE 261160); Olinda e Jaboatão dos Guararapes são os municípios do hospital (260960 e 260790). O denominador inclui as AIHs iniciadas em 2018 de residentes do Recife atendidos em qualquer um dos dois municípios citados.",[[13.78]],"SELECT ROUND(
+         100.0 * COUNT(*) FILTER (WHERE h.MUNIC_MOV = 260960)
+         / NULLIF(COUNT(*), 0),
+         2
+       ) AS percentual_olinda
+FROM internacao i
+JOIN hospital h ON i.CNES = h.CNES
+WHERE i.MUNIC_RES = 261160
+  AND i.DT_INTER >= DATE '2018-01-01'
+  AND i.DT_INTER < DATE '2019-01-01'
+  AND h.MUNIC_MOV IN (260960, 260790);",
+agent_datasus,V35,Rede de atendimento,correta,True,True,True,7.1947076250799,"Dos hospitais do município de Goiânia (GO) que registraram saídas em janeiro de 2020, quantos também registraram pelo menos uma saída em cada um dos outros onze meses daquele ano?",hospitais = 33,"Hospitais de atendimento em Goiânia com saídas em todos os meses de 2020: 33. “Saídas” significa internações com DT_SAIDA no mês (competência da base). “Hospitais do município” significa estabelecimentos localizados em Goiânia, não hospitais de outros municípios que atendem residentes de Goiânia.",[[33]],"WITH hospitais_por_mes AS (
+    SELECT DISTINCT i.CNES, month(i.DT_SAIDA) AS mes
+    FROM internacao i
+    JOIN hospital h ON i.CNES = h.CNES
+    JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D
+    WHERE m.CO_MUNICIPIO_6D = 520870
+      AND m.SG_UF = 'GO'
+      AND year(i.DT_SAIDA) = 2020
+), hospitais_janeiro AS (
+    SELECT CNES
+    FROM hospitais_por_mes
+    WHERE mes = 1
+)
+SELECT COUNT(*) AS hospitais_com_saidas_em_todos_os_12_meses
+FROM hospitais_janeiro j
+WHERE (
+    SELECT COUNT(DISTINCT pm.mes)
+    FROM hospitais_por_mes pm
+    WHERE pm.CNES = j.CNES
+) = 12;",
+agent_datasus,V36,Cadastros e território,correta,True,True,True,7.577554916962981,"No cadastro de municípios, quantos nomes escritos exatamente da mesma forma aparecem em três ou mais UFs distintas? Conte nomes diferentes, respeitando a grafia cadastrada.",nomes = 29,Há **29 nomes de municípios** escritos exatamente da mesma forma em três ou mais UFs distintas.,[[29]],"WITH nomes_mult_uf AS (
+    SELECT NO_MUNICIPIO
+    FROM municipios
+    GROUP BY NO_MUNICIPIO
+    HAVING COUNT(DISTINCT SG_UF) >= 3
+)
+SELECT COUNT(*) AS nomes_em_tres_ou_mais_ufs
+FROM nomes_mult_uf;",
+agent_datasus,V37,Cadastros e território,correta,True,True,True,5.247466792003252,"No cadastro de municípios de Santa Catarina, quais as três regiões de saúde com mais municípios? Informe região e quantidade, exclua região ausente e desempate por nome em ordem crescente.","regiao = Extremo Oeste, municipios = 30; regiao = Alto Vale do Itajaí, municipios = 28; regiao = Oeste, municipios = 27","As três regiões de saúde com mais municípios em Santa Catarina são:
+
+- Extremo Oeste: 30 municípios
+- Alto Vale do Itajaí: 28 municípios
+- Oeste: 27 municípios","[[""Extremo Oeste"", 30], [""Alto Vale do Itajaí"", 28], [""Oeste"", 27]]","SELECT NO_REGIAO_SAUDE AS regiao_de_saude,
+       COUNT(*) AS quantidade_municipios
+FROM municipios
+WHERE SG_UF = 'SC'
+  AND NO_REGIAO_SAUDE IS NOT NULL
+GROUP BY NO_REGIAO_SAUDE
+ORDER BY quantidade_municipios DESC, regiao_de_saude ASC
+LIMIT 3;",
+agent_datasus,V38,Cadastros e território,incorreta,False,True,True,3.085615875083022,"Para o cadastro municipal do Acre, qual a diferença em graus entre a maior e a menor latitude cadastradas? Use as latitudes como registradas e arredonde a quatro casas.",amplitude_graus = 3.266,"Diferença entre as latitudes extremas cadastradas nos municípios do Acre: 3,2660000324249268.",[[3.2660000324249268]],"SELECT ROUND(MAX(latitude) - MIN(latitude), 4) AS diferenca_latitude_graus
+FROM municipios
+WHERE SG_UF = 'AC';","A consulta retorna a amplitude correta na tolerância numérica, mas a resposta exibiu 16 casas em vez das quatro pedidas."
+agent_datasus,V39,Cadastros e território,correta,True,True,True,4.007166250026785,"No cadastro hospitalar, quantos municípios de Minas Gerais abrigam pelo menos um hospital com código de gestão 1 e outro com código de gestão 2?",municipios = 15,"Municípios de Minas Gerais com hospitais nos códigos de gestão 1 e 2: 15. “Código de gestão 1 e código de gestão 2” significa haver pelo menos um hospital de cada código no município. A localização do hospital é determinada por `hospital.MUNIC_MOV`; códigos de gestão são tratados como códigos, sem inferir seus significados.",[[15]],"SELECT COUNT(*) AS municipios_com_hospitais_nas_duas_gestoes
+FROM (
+    SELECT m.CO_MUNICIPIO_6D
+    FROM hospital h
+    JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D
+    WHERE m.SG_UF = 'MG'
+      AND h.GESTAO IN ('1', '2')
+    GROUP BY m.CO_MUNICIPIO_6D
+    HAVING COUNT(DISTINCT h.GESTAO) = 2
+) municipios_com_ambas_gestoes;",
+agent_datasus,V40,Cadastros e território,correta,True,True,True,2.970020166016184,Quantos códigos de natureza distintos no cadastro hospitalar do estado do Amazonas aparecem em pelo menos três CNES diferentes? Desconsidere natureza nula ou em branco; use o local do estabelecimento.,naturezas = 5,Códigos de natureza distintos em estabelecimentos do Amazonas com pelo menos 3 CNES: 5.,[[5]],"WITH naturezas AS (
+    SELECT h.NATUREZA
+    FROM hospital h
+    JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D
+    WHERE m.SG_UF = 'AM'
+      AND h.NATUREZA IS NOT NULL
+      AND trim(h.NATUREZA) <> ''
+    GROUP BY h.NATUREZA
+    HAVING COUNT(DISTINCT h.CNES) >= 3
+)
+SELECT COUNT(*) AS codigos_natureza
+FROM naturezas;",
+agent_datasus,V41,Procedimentos e vínculos,correta,True,True,True,8.512999332975596,"No cadastro principal de procedimentos, quantos códigos distintos iniciados por 04 têm a palavra literal TRANSPLANTE no nome? Considere qualquer ocorrência dessa sequência de letras e ignore maiúsculas.",codigos = 9,Códigos distintos de procedimentos iniciados por 04 com TRANSPLANTE no nome: 9.,[[9]],"SELECT COUNT(DISTINCT PROC_REA) AS codigos_distintos
+FROM procedimentos
+WHERE PROC_REA LIKE '04%'
+  AND NOME_PROC ILIKE '%TRANSPLANTE%';",
+agent_datasus,V42,Procedimentos e vínculos,correta,True,True,True,7.398942625033669,Quantos códigos do cadastro complementar procedimentos_manuais iniciados por 04 não constam no cadastro principal procedimentos?,codigos = 12,Códigos complementares de procedimentos iniciados por 04 ausentes do cadastro principal: 12.,[[12]],"SELECT COUNT(DISTINCT pm.PROC_REA) AS quantidade_codigos
+FROM procedimentos_manuais pm
+WHERE pm.PROC_REA LIKE '04%'
+  AND NOT EXISTS (
+    SELECT 1
+    FROM procedimentos p
+    WHERE p.PROC_REA = pm.PROC_REA
+  );",
+agent_datasus,V43,Procedimentos e vínculos,correta,True,True,True,4.630367416073568,"Nos vínculos de procedimentos das internações iniciadas em 1º de março de 2018, quantas linhas continuam sobrando depois de reservar uma linha para cada combinação distinta de AIH e código de procedimento? Conte as repetições excedentes do mesmo código na mesma AIH.",linhas_repetidas = 517,Linhas excedentes de vínculos de procedimentos em internações iniciadas em 01/03/2018: 517. “Iniciadas em 1º de março de 2018” significa internações com DT_INTER exatamente nessa data. Uma linha é reservada para cada combinação distinta de N_AIH e PROC_REA; linhas adicionais dessa mesma combinação são excedentes.,[[517]],"WITH repeticoes_por_combinacao AS (
+    SELECT ip.N_AIH,
+           ip.PROC_REA,
+           COUNT(*) AS linhas
+    FROM internacao i
+    JOIN internacao_procedimento ip ON ip.N_AIH = i.N_AIH
+    WHERE i.DT_INTER = DATE '2018-03-01'
+    GROUP BY ip.N_AIH, ip.PROC_REA
+)
+SELECT COALESCE(SUM(linhas - 1), 0) AS linhas_excedentes
+FROM repeticoes_por_combinacao;",
+agent_datasus,V44,Procedimentos e vínculos,correta,True,True,True,6.172584332991391,"Para as AIHs com alta em 10 de fevereiro de 2020, quais os dois prefixos de dois dígitos de procedimento com mais linhas vinculadas? Informe prefixo e número de linhas; desempate pelo prefixo crescente.","prefixo = 03, linhas = 19230; prefixo = 04, linhas = 10642","Os dois prefixos com mais linhas vinculadas são **03**, com **19.230 linhas**, e **04**, com **10.642 linhas**. A contagem considera todas as linhas da tabela de procedimentos, inclusive eventuais repetições na mesma AIH.","[[""03"", 19230], [""04"", 10642]]","SELECT SUBSTR(ip.PROC_REA, 1, 2) AS prefixo,
+       COUNT(*) AS numero_de_linhas
+FROM internacao_procedimento ip
+JOIN internacao i ON i.N_AIH = ip.N_AIH
+WHERE i.DT_SAIDA = DATE '2020-02-10'
+GROUP BY SUBSTR(ip.PROC_REA, 1, 2)
+ORDER BY numero_de_linhas DESC, prefixo ASC
+LIMIT 2;",
+agent_datasus,V45,Procedimentos e vínculos,correta,True,True,True,5.296593333012424,Quantas AIHs encerradas em junho de 2022 em leitos obstétricos tiveram algum procedimento com prefixo 04 e pelo menos um com prefixo 03 na mesma internação?,aihs = 0,"AIHs em leitos obstétricos encerradas em junho de 2022, com procedimentos dos prefixos 04 e 03: 0. “Leitos obstétricos” corresponde a ESPEC = 2 no domínio da AIH. “Encerradas em junho de 2022” é definido pela data de saída (DT_SAIDA). Prefixos 04 e 03 são verificados entre os procedimentos realizados vinculados à mesma AIH.",[[0]],"SELECT COUNT(*) AS total_aih
+FROM internacao i
+WHERE i.DT_SAIDA >= DATE '2022-06-01'
+  AND i.DT_SAIDA < DATE '2022-07-01'
+  AND i.ESPEC = 2
+  AND EXISTS (
+      SELECT 1
+      FROM internacao_procedimento ip
+      WHERE ip.N_AIH = i.N_AIH
+        AND ip.PROC_REA LIKE '04%'
+  )
+  AND EXISTS (
+      SELECT 1
+      FROM internacao_procedimento ip
+      WHERE ip.N_AIH = i.N_AIH
+        AND ip.PROC_REA LIKE '03%'
+  );",
+agent_datasus,V46,Indicadores municipais,correta,True,True,True,2.9723893749760464,"Nos indicadores municipais de 2019 do Piauí, quantos municípios tinham nascidos vivos positivos e registraram exatamente zero óbitos infantis?",municipios = 65,"Municípios do Piauí com nascidos vivos positivos e zero óbitos infantis, 2019: 65.",[[65]],"SELECT COUNT(*) AS municipios
+FROM socioeconomico s
+JOIN municipios m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D
+WHERE s.NU_ANO = 2019
+  AND m.SG_UF = 'PI'
+  AND s.QT_NASCIDOS_VIVOS > 0
+  AND s.QT_OBITOS_INFANTIS = 0;",
+agent_datasus,V47,Indicadores municipais,correta,True,True,True,4.1449939999729395,"Entre os municípios do Paraná com número de técnicos de enfermagem informado em 2014 e 2019, quantos registraram queda de pelo menos dez técnicos entre esses dois anos?",municipios = 6,Municípios do Paraná com queda de pelo menos 10 técnicos de enfermagem entre 2014 e 2019: 6. “Número informado” significa que QT_TECNICOS_ENFERMAGEM não é NULL nos dois anos. A queda é calculada como o total de 2014 menos o total de 2019; considera-se queda de pelo menos 10 quando essa diferença é ≥ 10.,[[6]],"WITH indicadores AS (
+    SELECT
+        s.CO_MUNICIPIO_6D,
+        MAX(s.QT_TECNICOS_ENFERMAGEM) FILTER (WHERE s.NU_ANO = 2014) AS tecnicos_2014,
+        MAX(s.QT_TECNICOS_ENFERMAGEM) FILTER (WHERE s.NU_ANO = 2019) AS tecnicos_2019
+    FROM socioeconomico s
+    JOIN municipios m
+      ON m.CO_MUNICIPIO_6D = s.CO_MUNICIPIO_6D
+    WHERE m.SG_UF = 'PR'
+      AND s.NU_ANO IN (2014, 2019)
+    GROUP BY s.CO_MUNICIPIO_6D
+)
+SELECT COUNT(*) AS municipios_com_queda_de_10_ou_mais_tecnicos
+FROM indicadores
+WHERE tecnicos_2014 IS NOT NULL
+  AND tecnicos_2019 IS NOT NULL
+  AND tecnicos_2014 - tecnicos_2019 >= 10;",
+agent_datasus,V48,Indicadores municipais,correta,True,True,True,3.3585352080408484,"No cadastro de indicadores de 2018 de Alagoas, qual a soma de nascidos vivos nos municípios que registraram ao menos um óbito de trânsito naquele ano?",nascidos_vivos = 51378,Soma de nascidos vivos nos municípios de Alagoas com óbitos de trânsito registrados em 2018: 51.378. “Registraram ao menos um óbito de trânsito” refere-se ao indicador municipal QT_OBITOS_TRANSITO do ano de 2018. A soma considera apenas municípios de Alagoas presentes no cadastro de indicadores de 2018.,[[51378]],"SELECT COALESCE(SUM(s.QT_NASCIDOS_VIVOS), 0) AS soma_nascidos_vivos
+FROM socioeconomico s
+JOIN municipios m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D
+WHERE s.NU_ANO = 2018
+  AND m.SG_UF = 'AL'
+  AND s.QT_OBITOS_TRANSITO > 0;",
+agent_datasus,V49,Indicadores municipais,correta,True,True,True,5.550546874990687,Qual era a mediana do número absoluto de leitos SUS dos municípios de Rondônia com pelo menos um leito SUS registrado em 2016? Use o indicador municipal.,mediana_leitos = 16.5,"Mediana de leitos SUS nos municípios de Rondônia com leitos registrados, 2016: 16,5.",[[16.5]],"SELECT median(s.QT_LEITOS_SUS) AS mediana_leitos_sus
+FROM socioeconomico s
+JOIN municipios m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D
+WHERE s.NU_ANO = 2016
+  AND m.SG_UF = 'RO'
+  AND s.QT_LEITOS_SUS > 0;",
+agent_datasus,V50,Indicadores municipais,correta,True,True,True,12.441646167077124,"Segundo os indicadores municipais de 2021, quais os três municípios do Tocantins com maior soma de médicos e enfermeiros em números absolutos? Informe o nome e a soma, exclua registros se uma das duas quantidades faltar e desempate pelo menor código municipal.","municipio = Palmas, profissionais = 2327; municipio = Araguaína, profissionais = 1240; municipio = Gurupi, profissionais = 523","Os três municípios do Tocantins com maior soma de médicos e enfermeiros em 2021 foram Palmas, com 2.327; Araguaína, com 1.240; e Gurupi, com 523.","[[""Palmas"", 2327], [""Araguaína"", 1240], [""Gurupi"", 523]]","SELECT m.NO_MUNICIPIO AS municipio,
+       s.QT_MEDICOS + s.QT_ENFERMEIROS AS soma_medicos_e_enfermeiros
+FROM socioeconomico s
+JOIN municipios m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D
+WHERE s.NU_ANO = 2021
+  AND m.SG_UF = 'TO'
+  AND s.QT_MEDICOS IS NOT NULL
+  AND s.QT_ENFERMEIROS IS NOT NULL
+ORDER BY soma_medicos_e_enfermeiros DESC, s.CO_MUNICIPIO_6D ASC
+LIMIT 3;",
+text-to-sql-chatbot,V01,Calendário e fluxo temporal,correta,True,True,True,6.934157000039704,Em quantos dos quatro trimestres de 2018 as internações iniciadas no último dia do trimestre foram mais numerosas que as iniciadas no primeiro dia do mesmo trimestre?,trimestres = 0,"Trimestres de 2018 em que internações iniciadas no último dia superaram as do primeiro: 0. “Internações iniciadas” significa usar DT_INTER, não a data de saída. O primeiro e o último dia de cada trimestre são as datas de calendário, inclusive.",[[0]],"WITH contagens AS (
+  SELECT
+    date_trunc('quarter', DT_INTER)::DATE AS inicio_trimestre,
+    COUNT(*) FILTER (WHERE DT_INTER = date_trunc('quarter', DT_INTER)::DATE) AS no_primeiro_dia,
+    COUNT(*) FILTER (
+      WHERE DT_INTER = (date_trunc('quarter', DT_INTER) + INTERVAL '3 months' - INTERVAL '1 day')::DATE
+    ) AS no_ultimo_dia
+  FROM internacao
+  WHERE DT_INTER >= DATE '2018-01-01'
+    AND DT_INTER < DATE '2019-01-01'
+  GROUP BY 1
+)
+SELECT COUNT(*) FILTER (WHERE no_ultimo_dia > no_primeiro_dia) AS trimestres_com_mais_internacoes_no_ultimo_dia
+FROM contagens;",
+text-to-sql-chatbot,V02,Calendário e fluxo temporal,correta,True,True,True,3.1166658750735223,Quantas internações com entrada em março de 2021 começaram num sábado e terminaram no domingo imediatamente seguinte?,aihs = 12766,"Internações com entrada em sábado e alta no domingo seguinte, março de 2021: 12.766.",[[12766]],"SELECT COUNT(*) AS internacoes
+FROM internacao
+WHERE DT_INTER >= DATE '2021-03-01'
+  AND DT_INTER < DATE '2021-04-01'
+  AND dayofweek(DT_INTER) = 6
+  AND DT_SAIDA = DT_INTER + INTERVAL 1 DAY;",
+text-to-sql-chatbot,V03,Calendário e fluxo temporal,correta,True,True,True,5.624068207922392,Em quantos dias de julho de 2016 o total nacional de entradas superou o de saídas daquele mesmo dia?,dias = 15,"Dias de julho de 2016 com mais entradas que saídas nacionais: 15. “Entradas” significa internações pela data de entrada (DT_INTER); “saídas”, altas pela data de saída (DT_SAIDA). Compara os totais nacionais em cada dia do calendário, incluindo dias sem registros como total zero.",[[15]],"WITH dias AS (
+    SELECT CAST(d AS DATE) AS dia
+    FROM generate_series(DATE '2016-07-01', DATE '2016-07-31', INTERVAL '1 day') AS t(d)
+), entradas AS (
+    SELECT DT_INTER AS dia, COUNT(*) AS total_entradas
+    FROM internacao
+    WHERE DT_INTER >= DATE '2016-07-01' AND DT_INTER < DATE '2016-08-01'
+    GROUP BY DT_INTER
+), saidas AS (
+    SELECT DT_SAIDA AS dia, COUNT(*) AS total_saidas
+    FROM internacao
+    WHERE DT_SAIDA >= DATE '2016-07-01' AND DT_SAIDA < DATE '2016-08-01'
+    GROUP BY DT_SAIDA
+)
+SELECT COUNT(*) FILTER (
+           WHERE COALESCE(e.total_entradas, 0) > COALESCE(s.total_saidas, 0)
+       ) AS dias_com_mais_entradas_que_saidas
+FROM dias d
+LEFT JOIN entradas e ON e.dia = d.dia
+LEFT JOIN saidas s ON s.dia = d.dia;",
+text-to-sql-chatbot,V04,Calendário e fluxo temporal,correta,True,True,True,4.007027458050288,"Para cada um dos dois primeiros meses de 2020, quantas AIHs tiveram alta no último dia civil do mês? Informe mês numérico e total em ordem cronológica.","mes = 1, aihs = 50350; mes = 2, aihs = 38902","1 — 50.350 AIHs tiveram alta em 31 de janeiro de 2020.  
+2 — 38.902 AIHs tiveram alta em 29 de fevereiro de 2020.","[[1, 50350], [2, 38902]]","SELECT month(DT_SAIDA) AS mes,
+       COUNT(*) AS total_aih
+FROM internacao
+WHERE DT_SAIDA IN (DATE '2020-01-31', DATE '2020-02-29')
+GROUP BY mes
+ORDER BY mes;",
+text-to-sql-chatbot,V05,Calendário e fluxo temporal,correta,True,True,True,3.652794166933745,"Qual a diferença, em número de internações, entre as entradas de segunda e as de sexta-feira em setembro de 2019? Calcule segunda menos sexta, somando todas as ocorrências do mês.",diferenca_aihs = 71606,"Diferença de internações: entradas de segunda menos sexta-feira, setembro de 2019: 71.606. “Entradas” significa internações agrupadas pela data de entrada, DT_INTER, e não pela data de alta. A diferença é calculada como total de segundas-feiras menos total de sextas-feiras.",[[71606]],"SELECT
+  COUNT(*) FILTER (WHERE dayofweek(DT_INTER) = 1)
+  - COUNT(*) FILTER (WHERE dayofweek(DT_INTER) = 5) AS diferenca_internacoes
+FROM internacao
+WHERE DT_INTER >= DATE '2019-09-01'
+  AND DT_INTER < DATE '2019-10-01';",
+text-to-sql-chatbot,V06,Permanência e acompanhante,correta,True,True,True,3.23451474995818,"Em internações pediátricas (especialidade do leito) com alta em junho de 2018, quantas registraram mais diárias de acompanhante do que dias de permanência?",aihs = 1920,Internações pediátricas com mais diárias de acompanhante que dias de permanência — alta em junho de 2018: 1.920.,[[1920]],"SELECT COUNT(*) AS internacoes
+FROM internacao i
+WHERE i.ESPEC = 7
+  AND year(i.DT_SAIDA) = 2018
+  AND month(i.DT_SAIDA) = 6
+  AND i.DIAR_ACOM > i.DIAS_PERM;",
+text-to-sql-chatbot,V07,Permanência e acompanhante,correta,True,True,True,3.0106101660057902,"Nas internações com saída em agosto de 2014 e pelo menos uma diária de acompanhante, qual foi a mediana das diárias de acompanhante por AIH?",mediana_diarias = 3.0,"Mediana de diárias de acompanhante por AIH, saídas em agosto de 2014: 3 dias.",[[3.0]],"SELECT median(DIAR_ACOM) AS mediana_diarias_acompanhante
+FROM internacao
+WHERE year(DT_SAIDA) = 2014
+  AND month(DT_SAIDA) = 8
+  AND DIAR_ACOM >= 1;",
+text-to-sql-chatbot,V08,Permanência e acompanhante,correta,True,True,True,3.762632916914299,"Somando apenas os dias além do trigésimo dia de cada AIH, quantos dias excedentes tiveram as internações com alta em fevereiro de 2019 no país?",dias_excedentes = 163505,"Dias excedentes ao 30º dia por internação — altas em fevereiro de 2019, país: 163.505 dias.",[[163505]],"SELECT SUM(GREATEST(DIAS_PERM - 30, 0)) AS dias_excedentes
+FROM internacao
+WHERE year(DT_SAIDA) = 2019
+  AND month(DT_SAIDA) = 2;",
+text-to-sql-chatbot,V09,Permanência e acompanhante,correta,True,True,True,11.418106999946758,"Das AIHs com alta em setembro de 2012 e permanência positiva, que percentual teve exatamente uma diária de acompanhante para cada dia de permanência? Dê duas casas decimais.",percentual = 31.84,"Percentual de AIHs com DIAR_ACOM igual a DIAS_PERM — altas em setembro de 2012, permanência positiva: 31,84%.",[[31.84]],"SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE DIAR_ACOM = DIAS_PERM) / COUNT(*), 2) AS percentual
+FROM internacao
+WHERE year(DT_SAIDA) = 2012
+  AND month(DT_SAIDA) = 9
+  AND DIAS_PERM > 0;",
+text-to-sql-chatbot,V10,Permanência e acompanhante,correta,True,True,True,2.6210219169734046,"Nas AIHs com alta em 12 de abril de 2022, qual a diferença entre o máximo e o mínimo de dias de permanência registrados, em dias?",amplitude_dias = 130,Diferença entre permanência máxima e mínima nas AIHs com alta em 12/04/2022: 130 dias.,[[130]],"SELECT MAX(DIAS_PERM) - MIN(DIAS_PERM) AS diferenca_dias
+FROM internacao
+WHERE DT_SAIDA = DATE '2022-04-12';",
+text-to-sql-chatbot,V11,Componentes financeiros,correta,True,True,True,2.897773207980208,"Nas internações com alta em 15 de março de 2019, qual a soma nominal, em reais, do valor total menos o valor dos serviços hospitalares de cada AIH? Arredonde a soma aos centavos.",diferenca_reais = 20643825.5,"Soma nominal de VAL_TOT menos VAL_SH nas internações com alta em 15/03/2019: R$ 20.643.825,50 (valor nominal).",[[20643825.5]],"SELECT ROUND(SUM(VAL_TOT - VAL_SH), 2) AS soma_liquida_reais
+FROM internacao
+WHERE DT_SAIDA = DATE '2019-03-15';",
+text-to-sql-chatbot,V12,Componentes financeiros,correta,True,True,True,4.307743749930523,"Em novembro de 2017, quantas AIHs encerradas tiveram valor de serviços profissionais maior que o de serviços hospitalares e ambos positivos?",aihs = 38825,AIHs encerradas em novembro de 2017 com serviços profissionais acima dos hospitalares: 38.825.,[[38825]],"SELECT COUNT(*) AS total_aihs
+FROM internacao
+WHERE year(DT_SAIDA) = 2017
+  AND month(DT_SAIDA) = 11
+  AND VAL_SP > 0
+  AND VAL_SH > 0
+  AND VAL_SP > VAL_SH;",
+text-to-sql-chatbot,V13,Componentes financeiros,correta,True,True,True,8.82427474996075,"Considerando as saídas de janeiro de 2021 com valor de UTI positivo, que percentual da soma do valor total das AIHs correspondeu à soma dos valores de UTI? Dê duas casas decimais.",percentual = 40.59,"Percentual da soma do valor total das AIHs correspondente ao valor de UTI, altas em janeiro de 2021: 40,59%.",[[40.59]],"SELECT ROUND(100.0 * SUM(VAL_UTI) / SUM(VAL_TOT), 2) AS percentual_valor_uti
+FROM internacao
+WHERE year(DT_SAIDA) = 2021
+  AND month(DT_SAIDA) = 1
+  AND VAL_UTI > 0;",
+text-to-sql-chatbot,V14,Componentes financeiros,correta,True,True,True,6.697793083963916,Qual foi o terceiro maior valor total nominal distinto entre as AIHs com saída em 1º de maio de 2016? Valores empatados ocupam uma única posição. Informe reais e centavos.,terceiro_valor_reais = 96678.81,"Terceiro maior valor total nominal distinto das AIHs com saída em 1º de maio de 2016: R$ 96.678,81 (valor nominal).",[[96678.81]],"SELECT ROUND(valor_total, 2) AS valor_total_reais
+FROM (
+    SELECT DISTINCT VAL_TOT AS valor_total
+    FROM internacao
+    WHERE DT_SAIDA = DATE '2016-05-01'
+    ORDER BY valor_total DESC
+    LIMIT 1 OFFSET 2
+) AS terceiro;",
+text-to-sql-chatbot,V15,Componentes financeiros,correta,True,True,True,4.144544875016436,Em quantos hospitais com pelo menos 100 AIHs encerradas em julho de 2022 o valor total nominal médio por AIH ficou acima de R$ 3.000?,hospitais = 287,"Hospitais com média nominal por AIH acima de R$ 3.000 em julho de 2022: 287. “Hospitais” corresponde aos estabelecimentos identificados por CNES, isto é, ao local de atendimento. “AIHs encerradas em julho de 2022” usa DT_SAIDA como data de competência. O valor total médio é nominal e calculado como AVG(VAL_TOT), sem arredondamento.",[[287]],"WITH medias_hospital AS (
+  SELECT i.CNES,
+         COUNT(*) AS total_aihs,
+         AVG(i.VAL_TOT) AS valor_medio
+  FROM internacao i
+  WHERE year(i.DT_SAIDA) = 2022
+    AND month(i.DT_SAIDA) = 7
+  GROUP BY i.CNES
+)
+SELECT COUNT(*) AS hospitais
+FROM medias_hospital
+WHERE total_aihs >= 100
+  AND valor_medio > 3000;",
+text-to-sql-chatbot,V16,Perfil e composição,correta,True,True,True,4.497782457969151,"Das AIHs iniciadas em abril de 2013 com idade em anos completos igual a zero, quantas traziam a idade original codificada em dias, e quantas em meses? Informe os dois totais, nessa ordem.","em_dias = 24791, em_meses = 19866",Foram 24.791 AIHs com idade original codificada em dias e 19.866 em meses.,"[[24791, 19866]]","SELECT
+  COUNT(*) FILTER (WHERE COD_IDADE = 2) AS codificada_em_dias,
+  COUNT(*) FILTER (WHERE COD_IDADE = 3) AS codificada_em_meses
+FROM internacao
+WHERE DT_INTER >= DATE '2013-04-01'
+  AND DT_INTER < DATE '2013-05-01'
+  AND IDADE = 0;",
+text-to-sql-chatbot,V17,Perfil e composição,correta,True,True,True,3.6037317500449717,"Para as internações de pessoas com 90 anos completos ou mais encerradas em julho de 2018, qual a diferença entre as contagens feminina e masculina? Use feminina menos masculina.",diferenca_aihs = 2694,"Diferença de internações (feminina menos masculina), idade ≥ 90 anos, encerradas em julho de 2018: 2.694.",[[2694]],"SELECT COUNT(*) FILTER (WHERE SEXO = 3) - COUNT(*) FILTER (WHERE SEXO = 1) AS diferenca_feminina_menos_masculina
+FROM internacao
+WHERE IDADE >= 90
+  AND DT_SAIDA >= DATE '2018-07-01'
+  AND DT_SAIDA < DATE '2018-08-01';",
+text-to-sql-chatbot,V18,Perfil e composição,correta,True,True,True,3.0678457079920918,"Em 2011, entre as AIHs com saída em leitos obstétricos e com pelo menos um filho informado (NUM_FILHOS maior que zero), quantas registraram três filhos ou mais?",aihs = 10710,"AIHs com saída em leitos obstétricos e 3 ou mais filhos informados, 2011: 10.710. “Leitos obstétricos” corresponde ao código ESPEC = 2, conforme o domínio da AIH. “Pelo menos um filho informado” é interpretado como NUM_FILHOS > 0; o recorte final NUM_FILHOS >= 3 já satisfaz essa condição.",[[10710]],"SELECT COUNT(*) AS internacoes
+FROM internacao i
+WHERE year(i.DT_SAIDA) = 2011
+  AND i.ESPEC = 2
+  AND i.NUM_FILHOS >= 3;",
+text-to-sql-chatbot,V19,Perfil e composição,correta,True,True,True,4.24206574994605,"Entre as internações iniciadas em junho de 2015 de pacientes de 18 a 64 anos, com raça/cor preta ou parda, que percentual tinha raça/cor preta? Dê duas casas decimais.",percentual = 8.75,"Percentual de raça/cor preta entre preta e parda, internações iniciadas em junho de 2015, pacientes de 18 a 64 anos: 8,75%.",[[8.75]],"SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE RACA_COR = 2) / COUNT(*), 2) AS percentual_preta
+FROM internacao
+WHERE DT_INTER >= DATE '2015-06-01'
+  AND DT_INTER < DATE '2015-07-01'
+  AND IDADE BETWEEN 18 AND 64
+  AND RACA_COR IN (2, 3);",
+text-to-sql-chatbot,V20,Perfil e composição,correta,True,True,True,4.291398333036341,"Das AIHs eletivas com entrada no primeiro semestre de 2019, em quantas a pessoa completou exatamente 18 anos no dia da entrada? Use a data de nascimento registrada.",aihs = 23,"AIHs eletivas com 18 anos completos na entrada, 1º semestre de 2019: 23.",[[23]],"SELECT COUNT(*) AS aihs_com_18_anos_exatos
+FROM internacao i
+WHERE i.CAR_INT = 1
+  AND i.DT_INTER >= DATE '2019-01-01'
+  AND i.DT_INTER < DATE '2019-07-01'
+  AND i.NASC + INTERVAL '18 years' = i.DT_INTER;",
+text-to-sql-chatbot,V21,Completude e consistência,correta,True,True,True,4.152894125087187,"Nas internações com alta em 2013, quantas tinham simultaneamente diagnóstico secundário antigo e CID de notificação preenchidos com códigos reais? Exclua nulos, brancos e 0000 nos dois campos.",aihs = 6678,"Internações com diagnóstico secundário antigo e CID de notificação reais, alta em 2013: 6.678. Interpretei “internações com alta em 2013” pela data de saída (DT_SAIDA). Os procedimentos sugeridos não correspondem à pergunta e não foram usados como filtros.",[[6678]],"SELECT COUNT(*) AS internacoes
+FROM internacao
+WHERE year(DT_SAIDA) = 2013
+  AND DIAG_SECUN IS NOT NULL
+  AND DIAG_SECUN NOT IN ('', '0000')
+  AND CID_NOTIF IS NOT NULL
+  AND CID_NOTIF NOT IN ('', '0000');",
+text-to-sql-chatbot,V22,Completude e consistência,correta,True,True,True,3.971225499990396,"Com saída em abril de 2020, quantas AIHs tinham preenchidos os dois primeiros novos campos de diagnóstico secundário e códigos diferentes entre eles? Desconsidere nulo, branco e 0000.",aihs = 18664,"AIHs com DIAGSEC1 e DIAGSEC2 preenchidos e diferentes, saída em abril de 2020: 18.664.",[[18664]],"SELECT COUNT(*) AS aihs
+FROM internacao i
+WHERE year(i.DT_SAIDA) = 2020
+  AND month(i.DT_SAIDA) = 4
+  AND i.DIAGSEC1 IS NOT NULL AND i.DIAGSEC1 <> '' AND i.DIAGSEC1 <> '0000'
+  AND i.DIAGSEC2 IS NOT NULL AND i.DIAGSEC2 <> '' AND i.DIAGSEC2 <> '0000'
+  AND i.DIAGSEC1 <> i.DIAGSEC2;",
+text-to-sql-chatbot,V23,Completude e consistência,correta,True,True,True,2.8939469170290977,"Entre as altas de março de 2010 com código de ocupação diferente de 000000 e não vazio, quantos códigos de ocupação distintos aparecem no fato?",ocupacoes = 16,Códigos de ocupação distintos informados nas altas de março de 2010: 16.,[[16]],"SELECT COUNT(DISTINCT CBOR) AS codigos_ocupacao_distintos
+FROM internacao
+WHERE year(DT_SAIDA) = 2010
+  AND month(DT_SAIDA) = 3
+  AND CBOR <> '000000'
+  AND CBOR <> '';",
+text-to-sql-chatbot,V24,Completude e consistência,correta,True,True,True,3.5073471670039,"Entre as AIHs encerradas em maio de 2012, quantas tinham um código de instrução maior que zero que não aparece no cadastro de graus de instrução?",aihs = 0,"AIHs com código de instrução maior que zero ausente do cadastro, alta em maio de 2012: 0. “Encerradas em maio de 2012” significa alta (DT_SAIDA) nesse mês. “Código que não aparece no cadastro” significa que o código INSTRU não tem correspondência na dimensão instrucao.",[[0]],"SELECT COUNT(*) AS total_aih
+FROM internacao i
+LEFT JOIN instrucao d ON i.INSTRU = d.INSTRU
+WHERE year(i.DT_SAIDA) = 2012
+  AND month(i.DT_SAIDA) = 5
+  AND i.INSTRU > 0
+  AND d.INSTRU IS NULL;",
+text-to-sql-chatbot,V25,Completude e consistência,correta,True,True,True,4.810051582986489,"Entre as internações com alta em 2014 por óbito e CID de causa da morte preenchido, quantas tinham a mesma categoria de três caracteres no CID de morte e no diagnóstico principal, mas códigos completos diferentes? Ignore causa nula, vazia ou 0000.",aihs = 6239,"Internações com alta em 2014 e óbito: mesma categoria CID, códigos completos diferentes: 6.239. Interpreto “mesma categoria de três caracteres” como igualdade entre os três primeiros caracteres dos códigos CID sem ponto. O recorte de 2014 é por data de alta; a causa do óbito está disponível nesse período.",[[6239]],"SELECT COUNT(*) AS internacoes
+FROM internacao i
+WHERE year(i.DT_SAIDA) = 2014
+  AND i.MORTE = TRUE
+  AND i.CID_MORTE NOT IN ('', '0000')
+  AND i.DIAG_PRINC <> i.CID_MORTE
+  AND substr(i.DIAG_PRINC, 1, 3) = substr(i.CID_MORTE, 1, 3);",
+text-to-sql-chatbot,V26,Diagnósticos e dicionários,correta,True,True,True,3.3760747079504654,"No dicionário CID principal (tabela cid), quantas categorias distintas de três caracteres têm pelo menos nove subcategorias cadastradas? Considere somente linhas SUBCAT para contar as filhas.",categorias = 639,Categorias CID com pelo menos nove subcategorias cadastradas: 639.,[[639]],"WITH subcategorias_por_categoria AS (
+    SELECT substr(CID, 1, 3) AS codigo_categoria,
+           COUNT(*) AS quantidade_subcategorias
+    FROM cid
+    WHERE TP_NIVEL = 'SUBCAT'
+    GROUP BY substr(CID, 1, 3)
+)
+SELECT COUNT(*) AS categorias_com_pelo_menos_nove_subcategorias
+FROM cid c
+JOIN subcategorias_por_categoria s
+  ON s.codigo_categoria = c.CID
+WHERE c.TP_NIVEL = 'CAT'
+  AND s.quantidade_subcategorias >= 9;",
+text-to-sql-chatbot,V27,Diagnósticos e dicionários,correta,True,True,True,8.238723707967438,Quantas AIHs com saída em 2019 tiveram a categoria I50 como diagnóstico principal e a categoria I10 no primeiro campo novo de diagnóstico secundário (DIAGSEC1)?,aihs = 4686,"AIHs com saída em 2019, diagnóstico principal I50 e DIAGSEC1 I10: 4.686. Interpreto “categoria I50” e “categoria I10” como incluindo todas as subcategorias com esses prefixos. “Saída em 2019” refere-se ao ano de DT_SAIDA.",[[4686]],"SELECT COUNT(*) AS total_aihs
+FROM internacao i
+WHERE year(i.DT_SAIDA) = 2019
+  AND i.DIAG_PRINC LIKE 'I50%'
+  AND i.DIAGSEC1 IS NOT NULL
+  AND i.DIAGSEC1 <> ''
+  AND i.DIAGSEC1 LIKE 'I10%';",
+text-to-sql-chatbot,V28,Diagnósticos e dicionários,correta,True,True,True,4.698295542038977,"Entre as internações com entrada em 2016 por diagnóstico principal da categoria K35, em quantos dias distintos do ano houve ao menos uma admissão eletiva e uma de urgência para essa categoria?",dias = 366,"Dias de entrada em 2016 com internações eletivas e de urgência por K35: 366. K35 é interpretado como a categoria CID inteira, incluindo todas as subcategorias cujo código começa por K35. “Dias distintos do ano” refere-se a datas de entrada distintas (DT_INTER) no ano civil de 2016.",[[366]],"WITH internacoes_por_dia AS (
+  SELECT
+    i.DT_INTER,
+    COUNT(*) FILTER (WHERE i.CAR_INT = 1) AS eletivas,
+    COUNT(*) FILTER (WHERE i.CAR_INT = 2) AS urgencias
+  FROM internacao i
+  WHERE year(i.DT_INTER) = 2016
+    AND i.DIAG_PRINC LIKE 'K35%'
+  GROUP BY i.DT_INTER
+)
+SELECT COUNT(*) AS dias_com_eletiva_e_urgencia
+FROM internacoes_por_dia
+WHERE eletivas > 0 AND urgencias > 0;",
+text-to-sql-chatbot,V29,Diagnósticos e dicionários,correta,True,True,True,6.004107290995307,"Das categorias de três caracteres do diagnóstico principal nas altas de leitos cirúrgicos em 3 de junho de 2021, quais duas apareceram em mais hospitais diferentes? Informe código e quantidade de CNES distintos. Desempate pelo código crescente.","categoria = S82, hospitais = 302; categoria = S52, hospitais = 258","As duas categorias presentes em mais hospitais diferentes foram: **S82**, em **302 CNES distintos**, e **S52**, em **258 CNES distintos**.","[[""S82"", 302], [""S52"", 258]]","WITH contagem AS (
+  SELECT
+    substr(i.DIAG_PRINC, 1, 3) AS codigo_categoria,
+    COUNT(DISTINCT i.CNES) AS cnes_distintos
+  FROM internacao i
+  WHERE i.DT_SAIDA = DATE '2021-06-03'
+    AND i.ESPEC = 1
+  GROUP BY substr(i.DIAG_PRINC, 1, 3)
+)
+SELECT
+  codigo_categoria AS codigo,
+  cnes_distintos AS quantidade_cnes
+FROM contagem
+ORDER BY quantidade_cnes DESC, codigo ASC
+LIMIT 2;",
+text-to-sql-chatbot,V30,Diagnósticos e dicionários,correta,True,True,True,3.360281875007786,"Entre as altas de 2021, quantas AIHs tiveram diagnóstico principal presente no cadastro complementar cid_manuais e ausente no cadastro principal cid?",aihs = 146,"AIHs com diagnóstico principal exclusivo de cid_manuais, altas em 2021: 146.",[[146]],"SELECT COUNT(*) AS total_aihs
+FROM internacao i
+JOIN cid_manuais cm ON i.DIAG_PRINC = cm.CID
+LEFT JOIN cid c ON i.DIAG_PRINC = c.CID
+WHERE year(i.DT_SAIDA) = 2021
+  AND c.CID IS NULL;",
+text-to-sql-chatbot,V31,Rede de atendimento,correta,True,True,True,8.81705687509384,"Em março de 2017, em quantos municípios de residência do Paraná houve pacientes com internações iniciadas tanto em hospitais do próprio Paraná quanto em hospitais de outro estado? Conte municípios, sem exigir que seja a mesma pessoa.",municipios = 112,"Municípios de residência do Paraná com internações iniciadas em março de 2017 dentro e fora do estado: 112. Interpreto “em março de 2017” pela data de início da internação (DT_INTER), como indicado na pergunta. “Municípios de residência do Paraná” significa municípios de residência cuja UF é PR; contam-se municípios com internações nos dois tipos de local de atendimento, sem vincular as internações à mesma pessoa.",[[112]],"WITH por_municipio AS (
+    SELECT i.MUNIC_RES,
+           COUNT(*) FILTER (WHERE uf_atendimento = 'PR') AS no_parana,
+           COUNT(*) FILTER (WHERE uf_atendimento IS NOT NULL AND uf_atendimento <> 'PR') AS fora_do_parana
+    FROM internacao i
+    JOIN municipios mr
+      ON i.MUNIC_RES = mr.CO_MUNICIPIO_6D
+     AND mr.SG_UF = 'PR'
+    JOIN hospital h
+      ON i.CNES = h.CNES
+    LEFT JOIN municipios ma
+      ON h.MUNIC_MOV = ma.CO_MUNICIPIO_6D
+    CROSS JOIN LATERAL (
+        SELECT COALESCE(
+            ma.SG_UF,
+            CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 'DF' END
+        ) AS uf_atendimento
+    ) local_atendimento
+    WHERE year(i.DT_INTER) = 2017
+      AND month(i.DT_INTER) = 3
+    GROUP BY i.MUNIC_RES
+)
+SELECT COUNT(*) AS municipios
+FROM por_municipio
+WHERE no_parana > 0
+  AND fora_do_parana > 0;",
+text-to-sql-chatbot,V32,Rede de atendimento,correta,True,True,True,4.786228457931429,"Nos hospitais de Salvador (BA), quantos municípios distintos de residência da própria Bahia, excluindo Salvador, tiveram ao menos cinco AIHs com entrada em janeiro de 2020?",municipios = 259,"Municípios baianos de residência (exceto Salvador), com ≥5 AIHs em hospitais de Salvador, entrada em janeiro de 2020: 259. “Entrada em janeiro de 2020” foi interpretada como DT_INTER no intervalo de 1º a 31 de janeiro de 2020. “Nos hospitais de Salvador” refere-se ao município do estabelecimento; “residência” refere-se ao município de residência do paciente. Internações com código de residência sem correspondência na dimensão de municípios não entram na contagem da Bahia.",[[259]],"WITH aih_por_municipio AS (
+  SELECT i.MUNIC_RES,
+         COUNT(*) AS total_aihs
+  FROM internacao i
+  JOIN hospital h ON i.CNES = h.CNES
+  JOIN municipios mh ON h.MUNIC_MOV = mh.CO_MUNICIPIO_6D
+  JOIN municipios mr ON i.MUNIC_RES = mr.CO_MUNICIPIO_6D
+  WHERE mh.CO_MUNICIPIO_6D = 292740
+    AND mh.SG_UF = 'BA'
+    AND mr.SG_UF = 'BA'
+    AND i.MUNIC_RES <> 292740
+    AND i.DT_INTER >= DATE '2020-01-01'
+    AND i.DT_INTER < DATE '2020-02-01'
+  GROUP BY i.MUNIC_RES
+  HAVING COUNT(*) >= 5
+)
+SELECT COUNT(*) AS municipios_distintos
+FROM aih_por_municipio;",
+text-to-sql-chatbot,V33,Rede de atendimento,correta,True,True,True,5.732502416009083,Qual foi o maior número de UFs de residência distintas atendidas por um único hospital do município de São Paulo (SP) nas altas de fevereiro de 2018? Informe somente esse máximo; use os dois primeiros dígitos do município de residência como UF.,maximo_ufs = 20,"Maior número de UFs de residência distintas por hospital em São Paulo (SP), altas de fevereiro de 2018: 20.",[[20]],"SELECT MAX(ufs_distintas) AS maximo_ufs_residencia
+FROM (
+    SELECT i.CNES,
+           COUNT(DISTINCT substr(CAST(i.MUNIC_RES AS VARCHAR), 1, 2)) AS ufs_distintas
+    FROM internacao i
+    JOIN hospital h ON i.CNES = h.CNES
+    WHERE h.MUNIC_MOV = 355030
+      AND year(i.DT_SAIDA) = 2018
+      AND month(i.DT_SAIDA) = 2
+    GROUP BY i.CNES
+) por_hospital;",
+text-to-sql-chatbot,V34,Rede de atendimento,correta,True,True,True,5.65666149999015,"Das AIHs iniciadas em 2018 por residentes do Recife atendidos em Olinda ou em Jaboatão dos Guararapes (PE), que percentual correspondeu aos hospitais de Olinda? Arredonde a duas casas.",percentual_olinda = 13.78,"Percentual das AIHs iniciadas em 2018 de residentes do Recife atendidas em Olinda, entre Olinda e Jaboatão dos Guararapes: 13,78%. “AIHs iniciadas em 2018” refere-se ao ano de DT_INTER, conforme pedido explícito. O percentual é a parcela das AIHs de residentes do Recife atendidas em Olinda ou Jaboatão dos Guararapes que foram atendidas em Olinda.",[[13.78]],"SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE m_atend.CO_MUNICIPIO_6D = 260960) / NULLIF(COUNT(*), 0), 2) AS percentual_olinda
+FROM internacao i
+JOIN hospital h ON i.CNES = h.CNES
+JOIN municipios m_res ON i.MUNIC_RES = m_res.CO_MUNICIPIO_6D
+JOIN municipios m_atend ON h.MUNIC_MOV = m_atend.CO_MUNICIPIO_6D
+WHERE year(i.DT_INTER) = 2018
+  AND m_res.CO_MUNICIPIO_6D = 261160
+  AND m_atend.CO_MUNICIPIO_6D IN (260960, 260790);",
+text-to-sql-chatbot,V35,Rede de atendimento,correta,True,True,True,4.964786499971524,"Dos hospitais do município de Goiânia (GO) que registraram saídas em janeiro de 2020, quantos também registraram pelo menos uma saída em cada um dos outros onze meses daquele ano?",hospitais = 33,"Hospitais de Goiânia com saídas em janeiro e em todos os demais meses de 2020: 33. Interpretei “hospitais do município de Goiânia” como estabelecimentos localizados em Goiânia, usando o município do hospital (MUNIC_MOV), não a residência dos pacientes. “Em cada um dos outros onze meses” significa pelo menos uma saída em todos os meses de fevereiro a dezembro de 2020, além de janeiro.",[[33]],"WITH hospitais_mensais AS (
+  SELECT i.CNES
+  FROM internacao i
+  JOIN hospital h ON i.CNES = h.CNES
+  JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D
+  WHERE m.CO_MUNICIPIO_6D = 520870
+    AND m.SG_UF = 'GO'
+    AND year(i.DT_SAIDA) = 2020
+  GROUP BY i.CNES
+  HAVING COUNT(DISTINCT month(i.DT_SAIDA)) = 12
+)
+SELECT COUNT(*) AS hospitais
+FROM hospitais_mensais;",
+text-to-sql-chatbot,V36,Cadastros e território,correta,True,True,True,2.9155339999124408,"No cadastro de municípios, quantos nomes escritos exatamente da mesma forma aparecem em três ou mais UFs distintas? Conte nomes diferentes, respeitando a grafia cadastrada.",nomes = 29,Nomes de municípios com grafia idêntica em três ou mais UFs: 29.,[[29]],"SELECT COUNT(*) AS nomes_em_tres_ou_mais_ufs
+FROM (
+    SELECT NO_MUNICIPIO
+    FROM municipios
+    GROUP BY NO_MUNICIPIO
+    HAVING COUNT(DISTINCT SG_UF) >= 3
+) AS nomes",
+text-to-sql-chatbot,V37,Cadastros e território,correta,True,True,True,6.338888333062641,"No cadastro de municípios de Santa Catarina, quais as três regiões de saúde com mais municípios? Informe região e quantidade, exclua região ausente e desempate por nome em ordem crescente.","regiao = Extremo Oeste, municipios = 30; regiao = Alto Vale do Itajaí, municipios = 28; regiao = Oeste, municipios = 27","As três regiões de saúde de Santa Catarina com mais municípios são: Extremo Oeste, com 30; Alto Vale do Itajaí, com 28; e Oeste, com 27.","[[""Extremo Oeste"", 30], [""Alto Vale do Itajaí"", 28], [""Oeste"", 27]]","SELECT NO_REGIAO_SAUDE AS regiao_de_saude,
+       COUNT(*) AS quantidade_municipios
+FROM municipios
+WHERE SG_UF = 'SC'
+  AND NO_REGIAO_SAUDE IS NOT NULL
+GROUP BY NO_REGIAO_SAUDE
+ORDER BY quantidade_municipios DESC, regiao_de_saude ASC
+LIMIT 3;",
+text-to-sql-chatbot,V38,Cadastros e território,incorreta,False,True,True,3.5693422500044107,"Para o cadastro municipal do Acre, qual a diferença em graus entre a maior e a menor latitude cadastradas? Use as latitudes como registradas e arredonde a quatro casas.",amplitude_graus = 3.266,"Diferença entre as latitudes extremas cadastradas dos municípios do Acre: 3,2660000324249268. Interpreto “cadastro municipal do Acre” como os municípios da UF AC na dimensão municipios.",[[3.2660000324249268]],"SELECT ROUND(MAX(latitude) - MIN(latitude), 4) AS diferenca_latitude_graus
+FROM municipios
+WHERE SG_UF = 'AC';","SQL arredonda o FLOAT, mas o texto expõe 3,2660000324249268 em vez das quatro casas solicitadas. Valor numérico equivalente dentro da tolerância."
+text-to-sql-chatbot,V39,Cadastros e território,correta,True,True,True,4.190644499962218,"No cadastro hospitalar, quantos municípios de Minas Gerais abrigam pelo menos um hospital com código de gestão 1 e outro com código de gestão 2?",municipios = 15,"Municípios de MG com hospitais dos dois códigos de gestão: 15. Interpretei “abrigam” como município de localização do hospital (MUNIC_MOV), e considerei os códigos de gestão como valores cadastrais distintos, sem atribuir a eles rótulos não disponíveis.",[[15]],"WITH municipios_com_ambas_gestao AS (
+  SELECT m.CO_MUNICIPIO_6D
+  FROM hospital h
+  JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D
+  WHERE m.SG_UF = 'MG'
+  GROUP BY m.CO_MUNICIPIO_6D
+  HAVING COUNT(*) FILTER (WHERE h.GESTAO = '1') > 0
+     AND COUNT(*) FILTER (WHERE h.GESTAO = '2') > 0
+)
+SELECT COUNT(*) AS municipios
+FROM municipios_com_ambas_gestao;",
+text-to-sql-chatbot,V40,Cadastros e território,correta,True,True,True,25.425742125022225,Quantos códigos de natureza distintos no cadastro hospitalar do estado do Amazonas aparecem em pelo menos três CNES diferentes? Desconsidere natureza nula ou em branco; use o local do estabelecimento.,naturezas = 5,Códigos de natureza distintos em pelo menos 3 CNES no Amazonas (local do estabelecimento): 5.,[[5]],"SELECT COUNT(*) AS codigos_natureza
+FROM (
+    SELECT h.NATUREZA
+    FROM hospital h
+    JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D
+    WHERE m.SG_UF = 'AM'
+      AND h.NATUREZA IS NOT NULL
+      AND TRIM(h.NATUREZA) <> ''
+    GROUP BY h.NATUREZA
+    HAVING COUNT(DISTINCT h.CNES) >= 3
+) AS naturezas_qualificadas;",
+text-to-sql-chatbot,V41,Procedimentos e vínculos,correta,True,True,True,4.718428874970414,"No cadastro principal de procedimentos, quantos códigos distintos iniciados por 04 têm a palavra literal TRANSPLANTE no nome? Considere qualquer ocorrência dessa sequência de letras e ignore maiúsculas.",codigos = 9,Códigos distintos de procedimentos iniciados por 04 com TRANSPLANTE no nome: 9.,[[9]],"SELECT COUNT(DISTINCT PROC_REA) AS codigos_distintos
+FROM procedimentos
+WHERE PROC_REA LIKE '04%'
+  AND NOME_PROC ILIKE '%TRANSPLANTE%';",
+text-to-sql-chatbot,V42,Procedimentos e vínculos,correta,True,True,True,2.512928583077155,Quantos códigos do cadastro complementar procedimentos_manuais iniciados por 04 não constam no cadastro principal procedimentos?,codigos = 12,Códigos complementares de procedimentos iniciados por 04 ausentes do cadastro principal: 12.,[[12]],"SELECT COUNT(*) AS quantidade_codigos
+FROM procedimentos_manuais pm
+WHERE pm.PROC_REA LIKE '04%'
+  AND NOT EXISTS (
+    SELECT 1
+    FROM procedimentos p
+    WHERE p.PROC_REA = pm.PROC_REA
+  );",
+text-to-sql-chatbot,V43,Procedimentos e vínculos,correta,True,True,True,7.735851249890402,"Nos vínculos de procedimentos das internações iniciadas em 1º de março de 2018, quantas linhas continuam sobrando depois de reservar uma linha para cada combinação distinta de AIH e código de procedimento? Conte as repetições excedentes do mesmo código na mesma AIH.",linhas_repetidas = 517,Linhas excedentes de vínculos de procedimentos em internações iniciadas em 1º de março de 2018: 517. “Internações iniciadas” significa usar a data de entrada DT_INTER. Contam-se como excedentes as linhas repetidas de um mesmo código de procedimento dentro da mesma AIH; vínculos de códigos diferentes na mesma AIH não são repetições.,[[517]],"WITH vinculos AS (
+    SELECT ip.N_AIH, ip.PROC_REA
+    FROM internacao_procedimento ip
+    JOIN internacao i ON i.N_AIH = ip.N_AIH
+    WHERE i.DT_INTER = DATE '2018-03-01'
+)
+SELECT COUNT(*) - COUNT(DISTINCT (N_AIH, PROC_REA)) AS linhas_excedentes
+FROM vinculos;",
+text-to-sql-chatbot,V44,Procedimentos e vínculos,correta,True,True,True,11.986157375038601,"Para as AIHs com alta em 10 de fevereiro de 2020, quais os dois prefixos de dois dígitos de procedimento com mais linhas vinculadas? Informe prefixo e número de linhas; desempate pelo prefixo crescente.","prefixo = 03, linhas = 19230; prefixo = 04, linhas = 10642","Os dois prefixos com mais linhas vinculadas são **03**, com **19.230 linhas**, e **04**, com **10.642 linhas**.","[[""03"", 19230], [""04"", 10642]]","SELECT LEFT(ip.PROC_REA, 2) AS prefixo,
+       COUNT(*) AS linhas_vinculadas
+FROM internacao_procedimento ip
+JOIN internacao i ON i.N_AIH = ip.N_AIH
+WHERE i.DT_SAIDA = DATE '2020-02-10'
+GROUP BY 1
+ORDER BY linhas_vinculadas DESC, prefixo ASC
+LIMIT 2;",
+text-to-sql-chatbot,V45,Procedimentos e vínculos,correta,True,True,True,4.438342374982312,Quantas AIHs encerradas em junho de 2022 em leitos obstétricos tiveram algum procedimento com prefixo 04 e pelo menos um com prefixo 03 na mesma internação?,aihs = 0,"AIHs encerradas em junho de 2022, em leitos obstétricos, com procedimentos dos prefixos 04 e 03: 0.",[[0]],"SELECT COUNT(*) AS total_aih
+FROM internacao i
+WHERE i.ESPEC = 2
+  AND year(i.DT_SAIDA) = 2022
+  AND month(i.DT_SAIDA) = 6
+  AND EXISTS (
+    SELECT 1
+    FROM internacao_procedimento ip
+    WHERE ip.N_AIH = i.N_AIH
+      AND ip.PROC_REA LIKE '04%'
+  )
+  AND EXISTS (
+    SELECT 1
+    FROM internacao_procedimento ip
+    WHERE ip.N_AIH = i.N_AIH
+      AND ip.PROC_REA LIKE '03%'
+  );",
+text-to-sql-chatbot,V46,Indicadores municipais,correta,True,True,True,3.1122840830357745,"Nos indicadores municipais de 2019 do Piauí, quantos municípios tinham nascidos vivos positivos e registraram exatamente zero óbitos infantis?",municipios = 65,Municípios do Piauí com nascidos vivos positivos e zero óbitos infantis em 2019: 65.,[[65]],"SELECT COUNT(DISTINCT s.CO_MUNICIPIO_6D) AS municipios
+FROM socioeconomico s
+JOIN municipios m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D
+WHERE s.NU_ANO = 2019
+  AND m.SG_UF = 'PI'
+  AND s.QT_NASCIDOS_VIVOS > 0
+  AND s.QT_OBITOS_INFANTIS = 0;",
+text-to-sql-chatbot,V47,Indicadores municipais,correta,True,True,True,24.024119665962644,"Entre os municípios do Paraná com número de técnicos de enfermagem informado em 2014 e 2019, quantos registraram queda de pelo menos dez técnicos entre esses dois anos?",municipios = 6,6 municípios do Paraná registraram queda de pelo menos 10 técnicos de enfermagem entre 2014 e 2019. Consideraram-se apenas municípios com número informado nos dois anos; “queda de pelo menos 10” significa que o total de 2019 foi 10 ou mais abaixo do de 2014.,[[6]],"WITH tecnicos AS (
+  SELECT
+    s14.CO_MUNICIPIO_6D,
+    s14.QT_TECNICOS_ENFERMAGEM AS tecnicos_2014,
+    s19.QT_TECNICOS_ENFERMAGEM AS tecnicos_2019
+  FROM socioeconomico s14
+  JOIN socioeconomico s19
+    ON s14.CO_MUNICIPIO_6D = s19.CO_MUNICIPIO_6D
+  JOIN municipios m
+    ON m.CO_MUNICIPIO_6D = s14.CO_MUNICIPIO_6D
+  WHERE s14.NU_ANO = 2014
+    AND s19.NU_ANO = 2019
+    AND m.SG_UF = 'PR'
+    AND s14.QT_TECNICOS_ENFERMAGEM IS NOT NULL
+    AND s19.QT_TECNICOS_ENFERMAGEM IS NOT NULL
+)
+SELECT COUNT(*) AS municipios_com_queda_de_pelo_menos_10_tecnicos
+FROM tecnicos
+WHERE tecnicos_2014 - tecnicos_2019 >= 10;",
+text-to-sql-chatbot,V48,Indicadores municipais,correta,True,True,True,11.74354812502861,"No cadastro de indicadores de 2018 de Alagoas, qual a soma de nascidos vivos nos municípios que registraram ao menos um óbito de trânsito naquele ano?",nascidos_vivos = 51378,Soma de nascidos vivos — municípios de Alagoas com óbitos de trânsito registrados em 2018: 51.378.,[[51378]],"SELECT SUM(s.QT_NASCIDOS_VIVOS) AS nascidos_vivos
+FROM socioeconomico s
+JOIN municipios m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D
+WHERE s.NU_ANO = 2018
+  AND m.SG_UF = 'AL'
+  AND s.QT_OBITOS_TRANSITO > 0;",
+text-to-sql-chatbot,V49,Indicadores municipais,correta,True,True,True,21.476942416979,Qual era a mediana do número absoluto de leitos SUS dos municípios de Rondônia com pelo menos um leito SUS registrado em 2016? Use o indicador municipal.,mediana_leitos = 16.5,"A mediana era de **16,5 leitos SUS por município** em Rondônia, considerando os municípios com pelo menos um leito registrado em 2016.",[[16.5]],"SELECT median(s.QT_LEITOS_SUS) AS mediana_leitos_sus
+FROM socioeconomico s
+JOIN municipios m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D
+WHERE s.NU_ANO = 2016
+  AND m.SG_UF = 'RO'
+  AND s.QT_LEITOS_SUS > 0;",
+text-to-sql-chatbot,V50,Indicadores municipais,correta,True,True,True,5.010703666950576,"Segundo os indicadores municipais de 2021, quais os três municípios do Tocantins com maior soma de médicos e enfermeiros em números absolutos? Informe o nome e a soma, exclua registros se uma das duas quantidades faltar e desempate pelo menor código municipal.","municipio = Palmas, profissionais = 2327; municipio = Araguaína, profissionais = 1240; municipio = Gurupi, profissionais = 523","Os três municípios do Tocantins com maior soma de médicos e enfermeiros em 2021 foram **Palmas (2.327)**, **Araguaína (1.240)** e **Gurupi (523)**. Foram excluídos registros em que faltava uma das duas quantidades.","[[""Palmas"", 2327], [""Araguaína"", 1240], [""Gurupi"", 523]]","SELECT m.NO_MUNICIPIO AS municipio,
+       s.QT_MEDICOS + s.QT_ENFERMEIROS AS soma_medicos_enfermeiros
+FROM socioeconomico s
+JOIN municipios m ON s.CO_MUNICIPIO_6D = m.CO_MUNICIPIO_6D
+WHERE s.NU_ANO = 2021
+  AND m.SG_UF = 'TO'
+  AND s.QT_MEDICOS IS NOT NULL
+  AND s.QT_ENFERMEIROS IS NOT NULL
+ORDER BY soma_medicos_enfermeiros DESC, s.CO_MUNICIPIO_6D ASC
+LIMIT 3;",

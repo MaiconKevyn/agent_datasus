@@ -1,0 +1,75 @@
+{
+  "id": "GT126",
+  "system": "agent-txt2sql-langgraph",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "quartil",
+      "numero_hospitais",
+      "intervalo_internacoes_min",
+      "intervalo_internacoes_max"
+    ],
+    "row_count": 4,
+    "rows": [
+      [
+        1,
+        1768,
+        1,
+        1905
+      ],
+      [
+        2,
+        1768,
+        1905,
+        9091
+      ],
+      [
+        3,
+        1768,
+        9092,
+        30096
+      ],
+      [
+        4,
+        1767,
+        30116,
+        871017
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "escopo",
+  "reason": "A resposta informa corretamente os quatro quartis, com quantidade de hospitais e intervalos iguais aos resultados esperados. Porém, o SQL usa LEFT JOIN a partir da tabela hospital, podendo incluir hospitais sem internações; a referência agrupa apenas os CNES presentes em internacao. Os resultados exibidos coincidem, mas isso não comprova que o escopo das entidades seja equivalente.",
+  "projection_match": [
+    "ntile_grupo",
+    "total_hospitais",
+    "min_internacoes",
+    "max_internacoes"
+  ],
+  "representation_only": false,
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os números de hospitais e os limites mínimo e máximo de internações em cada quartil correspondem exatamente às linhas retornadas pela execução SQL. O intervalo compartilhado em 1.905 entre os dois primeiros quartis também reproduz os valores apresentados."
+  }
+}

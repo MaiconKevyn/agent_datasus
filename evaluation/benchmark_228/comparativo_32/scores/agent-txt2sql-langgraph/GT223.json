@@ -1,0 +1,92 @@
+{
+  "id": "GT223",
+  "system": "agent-txt2sql-langgraph",
+  "category": "outros",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "quintil",
+      "total_municipios",
+      "pib_per_capita_minimo",
+      "pib_per_capita_maximo",
+      "total_aihs",
+      "populacao_total",
+      "aihs_por_mil_habitantes"
+    ],
+    "row_count": 5,
+    "rows": [
+      [
+        1,
+        1114,
+        18051.0,
+        94741.0,
+        276564,
+        5236111,
+        52.81858998023533
+      ],
+      [
+        2,
+        1114,
+        94776.0,
+        184400.0,
+        543566,
+        9664862,
+        56.24146521698913
+      ],
+      [
+        3,
+        1114,
+        184428.0,
+        351480.0,
+        907877,
+        15561823,
+        58.34001581948336
+      ],
+      [
+        4,
+        1114,
+        352243.0,
+        924146.0,
+        1524756,
+        24995075,
+        61.00225744471661
+      ],
+      [
+        5,
+        1114,
+        924897.0,
+        828980747.0,
+        8313765,
+        157859768,
+        52.66550879512252
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": true,
+  "cause": "filtro",
+  "reason": "A resposta apresenta as cinco taxas corretamente arredondadas (52,8; 56,2; 58,3; 61,0; 52,7), descreve corretamente a alta até o quarto quintil e a queda no quinto, identifica o quarto como maior e o quinto como menor, e informa 1.114 municípios por quintil. O SQL, porém, aceita população nula e não exige população maior que zero, ao contrário da referência; por isso, seu filtro não calcula exatamente o conjunto solicitado. Nos resultados exibidos, todas as métricas pedidas coincidem com as esperadas; as colunas de PIB mínimo e máximo são auxiliares.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As taxas apresentadas correspondem aos valores retornados pela execução, arredondados para uma casa decimal. A descrição da variação e a identificação do quarto quintil como maior e do quinto como menor são compatíveis com esses valores. A execução também confirma 1.114 municípios em cada quintil."
+  }
+}

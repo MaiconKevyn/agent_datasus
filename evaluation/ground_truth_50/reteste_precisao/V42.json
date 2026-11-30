@@ -1,0 +1,32 @@
+{
+  "pergunta": "Quantos códigos do cadastro complementar procedimentos_manuais iniciados por 04 não constam no cadastro principal procedimentos?",
+  "segundos": 2.2926447079516947,
+  "estado": "respondido",
+  "resposta": "Códigos complementares de procedimentos iniciados por 04 ausentes do cadastro principal: 12.",
+  "turno": "e92595083e3040e1b547479ec76d6aef",
+  "contexto": [],
+  "consulta": {
+    "linhas": [
+      [
+        12
+      ]
+    ],
+    "colunas": [
+      "total_codigos"
+    ],
+    "rotulos": [
+      "total_codigos"
+    ],
+    "sql": "SELECT COUNT(DISTINCT pm.PROC_REA) AS total_codigos\nFROM procedimentos_manuais pm\nWHERE pm.PROC_REA LIKE '04%'\n  AND NOT EXISTS (\n    SELECT 1\n    FROM procedimentos p\n    WHERE p.PROC_REA = pm.PROC_REA\n  );",
+    "parametros": [],
+    "truncado": false
+  },
+  "opcoes": [],
+  "metricas": {
+    "modelo_ms": 2285.66,
+    "chamadas": 1,
+    "sql_ms": 5.76,
+    "total_ms": 2291.55,
+    "app_ms": 0.13
+  }
+}

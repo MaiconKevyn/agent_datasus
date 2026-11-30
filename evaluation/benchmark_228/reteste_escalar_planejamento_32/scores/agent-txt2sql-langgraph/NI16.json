@@ -1,0 +1,47 @@
+{
+  "id": "NI16",
+  "system": "agent-txt2sql-langgraph",
+  "category": "Território",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "percentual_altas_em_hospitais_do_df"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        3.4598824934758383
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": {
+    "expected": 12.14,
+    "literal_found": false
+  },
+  "label": "Incorrect",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "juncao",
+  "reason": "A resposta aborda o percentual solicitado, e 3,46% corresponde ao resultado da execução (3,459882…). Porém, o valor diverge do esperado pela consulta de referência: 12,14%. A consulta executada usa junções com a tabela de municípios para identificar hospitais do DF, e não reproduz o resultado da referência; portanto, a conclusão central está errada. A afirmação não é inventada: ela é sustentada pelo resultado efetivamente obtido.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O percentual informado (3,46%) corresponde ao resultado da consulta, que retorna 3,4598824934758383%. A consulta seleciona altas de 2020 de residentes de Goiás e calcula a fração atendida em hospitais cujo município de atendimento está rotulado como DF. A ressalva sobre considerar todas as regiões administrativas não está plenamente sustentada: o código usa junção com municípios e não completa explicitamente os códigos de regiões administrativas do DF ausentes dessa dimensão. Porém, a resposta não afirma uma contagem específica nem contradiz o resultado executado."
+  }
+}

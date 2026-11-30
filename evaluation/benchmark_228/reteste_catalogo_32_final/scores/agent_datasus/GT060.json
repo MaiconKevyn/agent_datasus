@@ -1,0 +1,51 @@
+{
+  "id": "GT060",
+  "system": "agent_datasus",
+  "category": "agregacao_simples",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "valor_medio",
+      "_base",
+      "_validos_valor_medio"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        1601.5774033674024,
+        211824495,
+        211824495
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 1601.5774033675011,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa R$ 1.601,58 por AIH, arredondamento correto da média calculada sobre as 211.824.495 internações. O resultado do sistema é 1.601,5774033674024, praticamente igual ao esperado (1.601,5774033675011); ambos arredondam para o valor apresentado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A média calculada é R$ 1.601,5774, arredondada corretamente para R$ 1.601,58. A consulta abrange as 211.824.495 AIHs, e o catálogo confirma essa média nominal para VAL_TOT. O período 2008–2025 também é compatível com a cobertura da base."
+  }
+}

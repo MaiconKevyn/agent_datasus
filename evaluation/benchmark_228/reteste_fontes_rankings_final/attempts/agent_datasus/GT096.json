@@ -1,0 +1,48 @@
+{
+  "state": "respondido",
+  "answer": "Total no cadastro de tipos de vínculo previdenciário: 6.",
+  "context": [
+    "Unidade de análise: registros do cadastro de tipos de vínculo previdenciário."
+  ],
+  "sql": "SELECT count(*) AS cadastrados, count(*) AS _base\nFROM vincprev d\nLIMIT 30001",
+  "params": [],
+  "rows": [
+    [
+      6
+    ]
+  ],
+  "columns": [
+    "cadastrados"
+  ],
+  "sql_seconds": 0.0009599999999999999,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.0056024589575827,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5629,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5626
+        },
+        "output_tokens": 117,
+        "output_tokens_details": {
+          "reasoning_tokens": 20
+        },
+        "total_tokens": 5746
+      }
+    }
+  ],
+  "wall_seconds": 3.3187984579708427,
+  "system": "agent_datasus",
+  "id": "GT096",
+  "question": "Quantos tipos de vínculo previdenciário estão listados na dimensão?"
+}

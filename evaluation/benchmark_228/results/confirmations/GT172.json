@@ -1,0 +1,107 @@
+{
+  "id": "GT172",
+  "original": {
+    "id": "GT172",
+    "difficulty": "medium",
+    "question": "Quais sao os 10 municipios de residencia com maior numero de obitos hospitalares?",
+    "query": "SELECT m.\"NO_MUNICIPIO\" AS municipio, m.\"SG_UF\" AS uf, COUNT(*) AS total_mortes FROM internacoes i LEFT JOIN municipios m ON i.\"MUNIC_RES\" = m.\"CO_MUNICIPIO_6D\" WHERE i.\"MORTE\" = true GROUP BY m.\"NO_MUNICIPIO\", m.\"SG_UF\" ORDER BY total_mortes DESC LIMIT 10;",
+    "tables": [
+      "internacoes",
+      "municipios"
+    ],
+    "notes": "Tema: mortalidade hospitalar. Metrica: top_n_deaths. Denominador/escopo: obitos hospitalares por municipio de residencia. Usa LEFT JOIN por cobertura likely de MUNIC_RES e agrupa por municipio de residencia.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ...\" AS municipio, m.\"SG_UF\" AS uf, COUNT(*) AS total_mortes FROM internacoes i LEFT JOIN municipios m ON i.\"MUNIC_RES\" =...\n                                                                          ^",
+    "seconds": 0.0007007920066826046,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Quais sao os 10 municipios de residencia com maior numero de obitos hospitalares?",
+    "sql": "SELECT m.NO_MUNICIPIO AS municipio, m.SG_UF AS uf, COUNT(*) AS total_mortes\nFROM internacao i JOIN municipios m\n  ON m.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nWHERE i.MORTE GROUP BY m.CO_MUNICIPIO_6D, 1, 2 ORDER BY total_mortes DESC LIMIT 10",
+    "category": "join_dimensao",
+    "prior_reason": "Gold antigo (LEFT JOIN) podia trazer um grupo NULL das regiões administrativas do DF; DF corrigido."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Quais são os 10 municípios de residência com maior número de óbitos hospitalares? Considere as regiões administrativas do Distrito Federal como parte de Brasília.",
+    "sql": "SELECT m.NO_MUNICIPIO AS municipio, m.SG_UF AS uf, COUNT(*) AS total_mortes\nFROM internacao i\nJOIN municipios m\n  ON m.CO_MUNICIPIO_6D = CASE\n    WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010\n    ELSE i.MUNIC_RES\n  END\nWHERE i.MORTE = TRUE\nGROUP BY m.CO_MUNICIPIO_6D, m.NO_MUNICIPIO, m.SG_UF\nORDER BY total_mortes DESC\nLIMIT 10",
+    "reason": "A consulta candidata agrega os códigos 5300xx das regiões administrativas do DF a Brasília, o que evita excluir essas internações e corresponde à dimensão, que só contém Brasília para o DF. A pergunta foi esclarecida para explicitar essa convenção. A contagem mede AIHs com óbito, agrupadas pelo município de residência.",
+    "second_review": {
+      "status": "Corrected",
+      "question": "Quais são os 10 municípios de residência com maior número de óbitos hospitalares? Considere as regiões administrativas do Distrito Federal como parte de Brasília.",
+      "sql": "SELECT m.NO_MUNICIPIO AS municipio, m.SG_UF AS uf, COUNT(*) AS total_mortes\nFROM internacao i\nJOIN municipios m\n  ON m.CO_MUNICIPIO_6D = CASE\n    WHEN i.MUNIC_RES BETWEEN 530000 AND 530099 THEN 530010\n    ELSE i.MUNIC_RES\n  END\nWHERE i.MORTE = TRUE\nGROUP BY m.CO_MUNICIPIO_6D, m.NO_MUNICIPIO, m.SG_UF\nORDER BY total_mortes DESC\nLIMIT 10",
+      "reason": "A redação candidata explicita como tratar as regiões administrativas do DF, mas o SQL usa uma faixa mais ampla que a indicada no catálogo para esses códigos. Ajustei a faixa para 5300xx, consolidando esses registros em Brasília sem alterar o construto de município de residência. O JOIN interno limita a contagem a códigos associados a municípios."
+    }
+  },
+  "status": "Unverifiable",
+  "question": "Quais são os 10 municípios de residência com maior número de óbitos hospitalares? Considere as regiões administrativas do Distrito Federal como parte de Brasília.",
+  "sql": "SELECT m.NO_MUNICIPIO AS municipio, m.SG_UF AS uf, COUNT(*) AS total_mortes\nFROM internacao i\nJOIN municipios m\n  ON m.CO_MUNICIPIO_6D = CASE\n    WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010\n    ELSE i.MUNIC_RES\n  END\nWHERE i.MORTE = TRUE\nGROUP BY m.CO_MUNICIPIO_6D, m.NO_MUNICIPIO, m.SG_UF\nORDER BY total_mortes DESC\nLIMIT 10",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "municipio",
+      "uf",
+      "total_mortes"
+    ],
+    "rows": [
+      [
+        "São Paulo",
+        "SP",
+        541000
+      ],
+      [
+        "Rio de Janeiro",
+        "RJ",
+        277627
+      ],
+      [
+        "Salvador",
+        "BA",
+        110052
+      ],
+      [
+        "Belo Horizonte",
+        "MG",
+        104151
+      ],
+      [
+        "Fortaleza",
+        "CE",
+        100363
+      ],
+      [
+        "Brasília",
+        "DF",
+        96718
+      ],
+      [
+        "Porto Alegre",
+        "RS",
+        91688
+      ],
+      [
+        "Recife",
+        "PE",
+        85471
+      ],
+      [
+        "Curitiba",
+        "PR",
+        84139
+      ],
+      [
+        "Manaus",
+        "AM",
+        78328
+      ]
+    ],
+    "truncated": false,
+    "seconds": 1.1491209170199
+  },
+  "difficulty": "medium",
+  "category": "join_dimensao"
+}

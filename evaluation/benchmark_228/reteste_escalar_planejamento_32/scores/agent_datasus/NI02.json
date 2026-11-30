@@ -1,0 +1,49 @@
+{
+  "id": "NI02",
+  "system": "agent_datasus",
+  "category": "Produção",
+  "difficulty": "fácil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        71501,
+        71501
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 71501,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 71.501 AIHs, igual ao resultado esperado para altas de pacientes com idade registrada de 90 anos ou mais no primeiro semestre de 2019. O SQL calcula essa contagem; a coluna auxiliar _base repete o valor e não altera o resultado solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta conta AIHs com alta entre janeiro e junho de 2019 e IDADE ≥ 90; a execução retorna 71.501. A resposta informa esse mesmo total como internações (AIHs)."
+  }
+}

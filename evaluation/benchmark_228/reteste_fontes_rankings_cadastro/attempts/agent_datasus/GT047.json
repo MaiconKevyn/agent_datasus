@@ -1,0 +1,56 @@
+{
+  "state": "respondido",
+  "answer": "Internações (AIHs): 6.246.063.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "Capítulo do diagnóstico principal = J",
+    "Mês de entrada em qualquer ano (1–12) em 6 / 7 / 8"
+  ],
+  "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN (SELECT CID, DS_CAPITULO FROM cid UNION ALL SELECT m.CID, m.DS_CAPITULO FROM cid_manuais m ANTI JOIN cid USING (CID)) cd ON cd.CID = i.DIAG_PRINC\nWHERE lower(strip_accents(cd.DS_CAPITULO)) = lower(strip_accents(?)) AND month(i.DT_INTER) IN (?, ?, ?)\nLIMIT 30001",
+  "params": [
+    "X. Doenças do aparelho respiratório",
+    6,
+    7,
+    8
+  ],
+  "rows": [
+    [
+      6246063
+    ]
+  ],
+  "columns": [
+    "aihs"
+  ],
+  "sql_seconds": 0.55584,
+  "executed": true,
+  "kind": "answered",
+  "latency": 2.4311955830198713,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5645,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5642
+        },
+        "output_tokens": 131,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 5776
+      }
+    }
+  ],
+  "wall_seconds": 4.185611749999225,
+  "system": "agent_datasus",
+  "id": "GT047",
+  "question": "Quantas internações por doença respiratória ocorrem no inverno (junho a agosto)? Considere a data de internação (entrada)."
+}

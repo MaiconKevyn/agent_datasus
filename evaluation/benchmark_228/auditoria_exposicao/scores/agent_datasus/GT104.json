@@ -1,0 +1,63 @@
+{
+  "id": "GT104",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        211824495,
+        211824495
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": {
+    "expected": 211440122,
+    "literal_found": false
+  },
+  "label": "Incorrect",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": false,
+  "cause": "filtro",
+  "reason": "A pergunta pede a contagem de internações com VAL_SH > 0; o valor esperado é 211.440.122. A resposta informa 211.824.495, que corresponde à contagem de VAL_SH não nulo, conforme a execução própria, mas não à condição solicitada. Assim, o número é sustentado para esse filtro diferente, porém não responde corretamente à pergunta.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A execução retorna 211.824.495 linhas com VAL_SH não nulo, e o catálogo informa que há 211.824.495 AIHs. Portanto, a contagem apresentada é sustentada. «Cobrança» é uma paráfrase de valor de serviços hospitalares informado, sem afirmar que o valor seja maior que zero."
+  },
+  "answer_reconciliation": {
+    "first_label": "Incorrect",
+    "first_reason": "A resposta informa 211.824.495 internações, o resultado da consulta executada, que conta VAL_SH não nulo. A pergunta e a referência exigem contar apenas VAL_SH > 0; o resultado esperado é 211.440.122.",
+    "review": {
+      "label": "Incorrect",
+      "complete": false,
+      "faithful": true,
+      "hallucination": true,
+      "sql_semantic": false,
+      "sql_equivalent_representation": false,
+      "cause": "filtro",
+      "reason": "A pergunta pede a contagem de internações com VAL_SH > 0; o valor esperado é 211.440.122. A resposta informa 211.824.495, que corresponde à contagem de VAL_SH não nulo, conforme a execução própria, mas não à condição solicitada. Assim, o número é sustentado para esse filtro diferente, porém não responde corretamente à pergunta."
+    }
+  }
+}

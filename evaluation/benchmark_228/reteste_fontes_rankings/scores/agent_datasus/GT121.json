@@ -1,0 +1,70 @@
+{
+  "id": "GT121",
+  "system": "agent_datasus",
+  "category": "outros",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio_res",
+      "uf_res",
+      "aihs",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        "Bagé",
+        "RS",
+        136302,
+        7.219996771874221,
+        136302,
+        136302
+      ],
+      [
+        "Rio Grande",
+        "RS",
+        241710,
+        6.552066526002234,
+        241710,
+        241710
+      ],
+      [
+        "São Leopoldo",
+        "RS",
+        208175,
+        6.88315119490813,
+        208175,
+        208175
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": true,
+  "cause": "agregacao",
+  "reason": "A resposta lista os três municípios esperados — Bagé, Rio Grande e São Leopoldo — e os valores adicionais exibidos são sustentados pela execução. Porém, o SQL calcula a taxa de óbitos dividindo pelos registros com MORTE não nulo; a referência divide pelo total de internações e trata valores nulos como não óbito. Embora os três resultados exibidos tenham todos os registros válidos, essa diferença pode alterar a classificação dos municípios. As linhas solicitadas coincidem com as esperadas.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os três municípios, as UFs, as contagens de AIHs e as taxas correspondem aos resultados da execução, com arredondamento das taxas para duas casas decimais. Nos três grupos, o número de desfechos informados coincide com o total de AIHs, sustentando o denominador indicado. Todos aparecem simultaneamente entre os 20 primeiros nas duas classificações."
+  }
+}

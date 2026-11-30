@@ -1,0 +1,50 @@
+{
+  "id": "GT059",
+  "original": {
+    "id": "GT059",
+    "difficulty": "easy",
+    "question": "Qual a maior idade registrada nas internações?",
+    "query": "SELECT MAX(\"IDADE\") FROM internacoes;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Simple aggregation - maximum age",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT MAX(\"IDADE\") FROM internacoes;\n                                 ^",
+    "seconds": 0.0009517919970676303,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual a maior idade registrada nas internações?",
+    "sql": "SELECT MAX(\"IDADE\") FROM internacao",
+    "category": "agregacao_simples",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Valid",
+    "question": "Qual a maior idade registrada nas internações?",
+    "reason": "A consulta usa a tabela correta e calcula o máximo de IDADE, registrada em anos completos. O resultado observado é 129 anos; os registros de 100 anos ou mais são compatíveis com essa medida."
+  },
+  "status": "Corrected",
+  "question": "Qual a maior idade registrada nas internações?",
+  "sql": "SELECT MAX(\"IDADE\") FROM internacao",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "max(IDADE)"
+    ],
+    "rows": [
+      [
+        129
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.01142041600542143
+  },
+  "difficulty": "easy",
+  "category": "agregacao_simples"
+}

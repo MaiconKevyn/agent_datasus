@@ -1,0 +1,82 @@
+{
+  "id": "GT126",
+  "system": "health-system-chatbot",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "quartil",
+      "numero_hospitais",
+      "minimo_internacoes",
+      "maximo_internacoes"
+    ],
+    "row_count": 4,
+    "rows": [
+      [
+        1,
+        1768,
+        1,
+        1905
+      ],
+      [
+        2,
+        1768,
+        1905,
+        9091
+      ],
+      [
+        3,
+        1768,
+        9092,
+        30096
+      ],
+      [
+        4,
+        1767,
+        30116,
+        871017
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta o número de hospitais e o intervalo de internações dos quatro quartis, com valores iguais aos resultados obtidos: 1.768, 1.768, 1.768 e 1.767 hospitais, respectivamente, e os intervalos correspondentes. A referência a internações faturadas entre 2008 e 2025 é compatível com o catálogo; hospitais sem internações não entram na contagem.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os números de hospitais e os intervalos por quartil correspondem exatamente ao resultado SQL. A descrição do volume como internações faturadas entre 2008 e 2025 é compatível com o catálogo; agrupar internacao por CNES conta AIHs por hospital, e hospitais sem internações não aparecem no resultado."
+  },
+  "answer_reconciliation": {
+    "first_label": "Partially Correct",
+    "first_reason": "A resposta informa corretamente os quatro quartis, com as quantidades de hospitais e os intervalos de internações correspondentes aos resultados. Porém, a afirmação de que o volume considera internações faturadas de 2008 a 2025 não é sustentada pela consulta nem pelos resultados disponíveis, que contam os registros da tabela internacao sem esse recorte. O SQL calcula os quartis e as métricas solicitadas; seus resultados coincidem nos campos pedidos.",
+    "review": {
+      "label": "Correct",
+      "complete": true,
+      "faithful": true,
+      "hallucination": false,
+      "sql_semantic": true,
+      "sql_equivalent_representation": true,
+      "cause": "nenhum",
+      "reason": "A resposta apresenta o número de hospitais e o intervalo de internações dos quatro quartis, com valores iguais aos resultados obtidos: 1.768, 1.768, 1.768 e 1.767 hospitais, respectivamente, e os intervalos correspondentes. A referência a internações faturadas entre 2008 e 2025 é compatível com o catálogo; hospitais sem internações não entram na contagem."
+    }
+  }
+}

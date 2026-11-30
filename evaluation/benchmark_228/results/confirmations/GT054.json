@@ -1,0 +1,60 @@
+{
+  "id": "GT054",
+  "original": {
+    "id": "GT054",
+    "difficulty": "easy",
+    "question": "Qual o maior valor de internação registrado?",
+    "query": "SELECT MAX(\"VAL_TOT\") FROM internacoes;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Simple aggregation - maximum cost",
+    "schema_migration_status": "migrated",
+    "schema_migration_note": "Migrated from ground_truth_v2_original.json to active DuckDB schema: atendimentos->internacao_procedimento; cid.CD_DESCRICAO->cid.DESCRICAO; municipios.codigo_6d/nome/estado->CO_MUNICIPIO_6D/NO_MUNICIPIO/SG_UF; socioeconomico long-format metrics mapped only when equivalent columns exist."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: SELECT MAX(\"VAL_TOT\") FROM internacoes;\n                                   ^",
+    "seconds": 0.0006204580422490835,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual o maior valor de internação registrado?",
+    "sql": "SELECT MAX(\"VAL_TOT\") FROM internacao",
+    "category": "agregacao_simples",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual foi o maior valor total nominal de uma AIH de internação registrado?",
+    "sql": "SELECT MAX(VAL_TOT) FROM internacao;",
+    "reason": "O SQL candidato usa a tabela correta e calcula o máximo de VAL_TOT, mas o texto pode ser mais preciso: VAL_TOT é o valor total nominal da AIH, não um valor ajustado ou uma medida genérica de custo. A tabela internacao tem uma linha por AIH; removi aspas desnecessárias e acrescentei essa precisão sem alterar o construto.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Qual foi o maior valor total nominal de uma AIH de internação registrado?",
+      "reason": "A pergunta corresponde ao máximo de VAL_TOT, que representa o valor total nominal da AIH. O SQL consulta internacao sem joins que alterem a granularidade."
+    }
+  },
+  "status": "Corrected",
+  "question": "Qual foi o maior valor total nominal de uma AIH de internação registrado?",
+  "sql": "SELECT MAX(VAL_TOT) FROM internacao;",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "max(VAL_TOT)"
+    ],
+    "rows": [
+      [
+        546207.48
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.012105542002245784
+  },
+  "difficulty": "easy",
+  "category": "agregacao_simples",
+  "confirmation": {
+    "ok": true,
+    "reason": "A pergunta esclarece razoavelmente “valor de internação” como o valor total nominal de uma AIH. `internacao` tem uma linha por AIH e `MAX(VAL_TOT)` retorna o maior valor total registrado, sem duplicação de joins nem filtro temporal ou de cobertura não solicitado. O resultado é nominal, conforme a pergunta, e a consulta não confunde faturamento de UTI com uso de UTI."
+  }
+}

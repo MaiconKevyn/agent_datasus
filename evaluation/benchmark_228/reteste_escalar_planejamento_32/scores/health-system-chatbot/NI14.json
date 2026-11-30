@@ -1,0 +1,47 @@
+{
+  "id": "NI14",
+  "system": "health-system-chatbot",
+  "category": "Território",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "altas"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        60314
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 60314,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 60.314 altas, correspondentes ao resultado obtido, e identifica corretamente o ano da alta, os hospitais de Curitiba e os pacientes residentes fora do município. A observação sobre residências não informadas também é compatível com o filtro SQL.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O total de 60.314 é sustentado pelo resultado da consulta. O SQL usa DT_SAIDA para definir 2017 e o município do hospital para Curitiba; a condição MUNIC_RES <> 410690 seleciona residentes de outros municípios e exclui residências sem código informado, como afirma a resposta."
+  }
+}

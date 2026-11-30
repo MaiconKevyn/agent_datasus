@@ -1,0 +1,46 @@
+{
+  "state": "answered",
+  "answer": "Internações iniciadas em 2011 de residentes de Manaus (AM): 106.205.",
+  "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao i\nWHERE i.MUNIC_RES = 130260\n  AND year(i.DT_INTER) = 2011",
+  "rows": [
+    [
+      106205
+    ]
+  ],
+  "columns": [
+    "internacoes"
+  ],
+  "sql_seconds": 0.3588026670040563,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.123487540986389,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12971,
+        "completion_tokens": 261,
+        "total_tokens": 13232,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 12968,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 54,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 4.984544791048393,
+  "system": "text-to-sql-chatbot",
+  "id": "NI13",
+  "question": "Quantas internações de residentes de Manaus (AM) começaram em 2011, independentemente do local de atendimento?"
+}

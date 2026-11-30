@@ -1,0 +1,80 @@
+{
+  "id": "GT192",
+  "system": "health-system-chatbot",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "codigo_vinculo",
+      "vinculo_previdenciario",
+      "internacoes",
+      "percentual_dos_informados"
+    ],
+    "row_count": 6,
+    "rows": [
+      [
+        1,
+        "Autônomo",
+        15839,
+        71.45
+      ],
+      [
+        4,
+        "Não segurado",
+        3142,
+        14.17
+      ],
+      [
+        5,
+        "Empregado",
+        2017,
+        9.1
+      ],
+      [
+        2,
+        "Desempregado",
+        552,
+        2.49
+      ],
+      [
+        3,
+        "Aposentado",
+        487,
+        2.2
+      ],
+      [
+        6,
+        "Empregador",
+        131,
+        0.59
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta apresenta os seis vínculos e suas contagens corretamente, além de percentuais compatíveis com o total de 22.168 registros exibidos. Porém, a afirmação de que o campo está preenchido em cerca de 0,01% das internações não pode ser verificada com os dados fornecidos: não há neles o total de internações usado como denominador. O SQL calcula a distribuição entre códigos diferentes de 0 e retorna as categorias e contagens solicitadas.",
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os rótulos e as contagens correspondem ao resultado SQL. Os percentuais são sustentados pelo resultado e usam como denominador as internações com vínculo informado. A observação de que o campo tem cobertura muito baixa é compatível com o catálogo, que informa apenas 22.168 linhas preenchidas em uma base de 211.824.495 internações (cerca de 0,01%)."
+  }
+}

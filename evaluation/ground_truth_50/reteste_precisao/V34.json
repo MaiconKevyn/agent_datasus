@@ -1,0 +1,40 @@
+{
+  "pergunta": "Das AIHs iniciadas em 2018 por residentes do Recife atendidos em Olinda ou em Jaboatão dos Guararapes (PE), que percentual correspondeu aos hospitais de Olinda? Arredonde a duas casas.",
+  "segundos": 3.64382595801726,
+  "estado": "respondido",
+  "resposta": "Percentual das AIHs iniciadas em 2018 de residentes do Recife atendidas em hospitais de Olinda, entre Olinda e Jaboatão dos Guararapes: 13,78%. “AIHs iniciadas em 2018” é interpretado pela data de entrada (DT_INTER), não pela data de alta. O denominador inclui as AIHs atendidas em hospitais de Olinda ou de Jaboatão dos Guararapes; o numerador inclui as atendidas em Olinda.",
+  "turno": "ebecc3214347473c9399a0307c2de61c",
+  "contexto": [
+    "“AIHs iniciadas em 2018” é interpretado pela data de entrada (DT_INTER), não pela data de alta.",
+    "O denominador inclui as AIHs atendidas em hospitais de Olinda ou de Jaboatão dos Guararapes; o numerador inclui as atendidas em Olinda."
+  ],
+  "consulta": {
+    "linhas": [
+      [
+        13.78
+      ]
+    ],
+    "colunas": [
+      "percentual_olinda"
+    ],
+    "rotulos": [
+      "percentual_olinda"
+    ],
+    "sql": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE h.MUNIC_MOV = 260960) / COUNT(*), 2) AS percentual_olinda\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nWHERE year(i.DT_INTER) = 2018\n  AND i.MUNIC_RES = 261160\n  AND h.MUNIC_MOV IN (260960, 260790);",
+    "parametros": [],
+    "truncado": false,
+    "linhas_formatadas": [
+      [
+        "13,78"
+      ]
+    ]
+  },
+  "opcoes": [],
+  "metricas": {
+    "modelo_ms": 3526.62,
+    "chamadas": 1,
+    "sql_ms": 115.75,
+    "total_ms": 3642.58,
+    "app_ms": 0.21
+  }
+}

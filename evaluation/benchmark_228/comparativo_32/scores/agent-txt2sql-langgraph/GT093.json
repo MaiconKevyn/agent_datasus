@@ -1,0 +1,53 @@
+{
+  "id": "GT093",
+  "system": "agent-txt2sql-langgraph",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "UF_residencia",
+      "ano_internacao",
+      "numero_obitos"
+    ],
+    "row_count": 2,
+    "rows": [
+      [
+        "MA",
+        2021,
+        17704
+      ],
+      [
+        "RS",
+        2021,
+        56408
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 2021 para ambos os estados e os respectivos totais: 17.704 óbitos no MA e 56.408 no RS. Isso corresponde aos resultados obtidos e cobre todos os componentes solicitados, inclusive a possibilidade de empate.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O texto reproduz os dois resultados da execução: 2021, com 17.704 óbitos no MA e 56.408 no RS. Não há afirmações factuais sem sustentação. A consulta usa DT_INTER para definir o ano, portanto os resultados correspondem ao ano de entrada na internação."
+  }
+}

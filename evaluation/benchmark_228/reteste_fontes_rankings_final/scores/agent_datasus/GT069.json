@@ -1,0 +1,83 @@
+{
+  "id": "GT069",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "cid_principal",
+      "aihs",
+      "_base"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "O800",
+        13546739,
+        13546739
+      ],
+      [
+        "J189",
+        4719124,
+        4719124
+      ],
+      [
+        "O809",
+        3433207,
+        3433207
+      ],
+      [
+        "N390",
+        2827145,
+        2827145
+      ],
+      [
+        "I64",
+        2703251,
+        2703251
+      ],
+      [
+        "A09",
+        2516535,
+        2516535
+      ],
+      [
+        "I500",
+        2135024,
+        2135024
+      ],
+      [
+        "Z302",
+        2104129,
+        2104129
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta lista os 10 códigos de diagnóstico principal mais frequentes e seus totais, na mesma ordem e com valores iguais aos resultados obtidos. As descrições são compatíveis com os diagnósticos. O SQL efetivo agrupa pelo CID principal e conta as internações; embora não retorne as descrições, elas não são solicitadas explicitamente na pergunta.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os 10 códigos e suas contagens coincidem com as linhas retornadas pela consulta. As descrições apresentadas são compatíveis com os rótulos CID-10 informados; a consulta agrupa pelo código de diagnóstico principal e conta AIHs."
+  }
+}

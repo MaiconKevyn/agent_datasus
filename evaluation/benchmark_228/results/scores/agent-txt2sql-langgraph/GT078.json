@@ -1,0 +1,103 @@
+{
+  "id": "GT078",
+  "system": "agent-txt2sql-langgraph",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "faixa_etaria",
+      "posicao",
+      "cid",
+      "motivo_internacao",
+      "total_internacoes"
+    ],
+    "row_count": 30,
+    "rows": [
+      [
+        "18 a 64 anos",
+        1,
+        "O800",
+        "Parto espontaneo cefalico",
+        11925481
+      ],
+      [
+        "18 a 64 anos",
+        2,
+        "O809",
+        "Parto unico espontaneo NE",
+        3026140
+      ],
+      [
+        "18 a 64 anos",
+        3,
+        "Z302",
+        "Esterilizacao",
+        2101812
+      ],
+      [
+        "18 a 64 anos",
+        4,
+        "O829",
+        "Parto p/cesariana NE",
+        1601452
+      ],
+      [
+        "18 a 64 anos",
+        5,
+        "O821",
+        "Parto p/cesariana de emergencia",
+        1566789
+      ],
+      [
+        "18 a 64 anos",
+        6,
+        "N390",
+        "Infecc do trato urinario de localiz NE",
+        1333748
+      ],
+      [
+        "18 a 64 anos",
+        7,
+        "O820",
+        "Parto p/cesariana eletiva",
+        1291337
+      ],
+      [
+        "18 a 64 anos",
+        8,
+        "J189",
+        "Pneumonia NE",
+        1266812
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": false,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta apresenta corretamente os 10 motivos e as contagens para as faixas de 18 a 64 anos e de 65 anos ou mais, mas não responde à faixa abaixo de 18 anos: afirma que os dados não a incluem, embora a execução mostre seus 10 motivos, de Pneumonia NE (1.722.176) a Apendicite aguda SOE (556.737). Essa afirmação é contradita pelos dados disponíveis. O SQL executado também exclui idades nulas, enquanto a referência as classificaria na faixa de 65 ou mais pelo ELSE; portanto, não é semanticamente equivalente. Apesar disso, as linhas exibidas para as três faixas correspondem aos valores esperados nas colunas solicitadas; códigos e posição são colunas auxiliares.",
+  "projection_match": null,
+  "representation_only": true,
+  "first_grounding": {
+    "faithful": false,
+    "hallucination": true
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": true,
+    "reason": "As listas e contagens das faixas de 18 a 64 anos e de 65 anos ou mais correspondem às linhas da execução. Porém, a resposta afirma que os dados fornecidos não incluem menores de 18 anos, contradizendo diretamente a execução, que traz os 10 motivos e suas contagens para essa faixa. Os rótulos resumidos na resposta são compatíveis com as descrições retornadas."
+  }
+}

@@ -1,0 +1,114 @@
+[
+  {
+    "question": "Nos hospitais de Maringá (PR), quantas internações tiveram saída em maio de 2016, independentemente de onde morava o paciente?",
+    "state": "respondido",
+    "answer": "Internações com saída em maio de 2016 em hospitais de Maringá (PR): 3.060.",
+    "result": {
+      "linhas": [
+        [
+          3060
+        ]
+      ],
+      "colunas": [
+        "internacoes"
+      ],
+      "rotulos": [
+        "internacoes"
+      ],
+      "sql": "SELECT COUNT(*) AS internacoes\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nWHERE h.MUNIC_MOV = 411520\n  AND year(i.DT_SAIDA) = 2016\n  AND month(i.DT_SAIDA) = 5;",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 3.9503362089162692,
+    "metrics": {
+      "modelo_ms": 3762.22,
+      "chamadas": 1,
+      "sql_ms": 168.11,
+      "total_ms": 3930.6,
+      "app_ms": 0.26
+    },
+    "context": []
+  },
+  {
+    "question": "Dentre essas saídas, quantas eram de pacientes do sexo masculino?",
+    "state": "respondido",
+    "answer": "Internações de pacientes masculinos com alta em maio de 2016 nos hospitais de Maringá (PR): 1.402.",
+    "result": {
+      "linhas": [
+        [
+          1402
+        ]
+      ],
+      "colunas": [
+        "internacoes_masculinas"
+      ],
+      "rotulos": [
+        "internacoes_masculinas"
+      ],
+      "sql": "SELECT COUNT(*) AS internacoes_masculinas\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nWHERE h.MUNIC_MOV = 411520\n  AND year(i.DT_SAIDA) = 2016\n  AND month(i.DT_SAIDA) = 5\n  AND i.SEXO = 1;",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 3.582709333044477,
+    "metrics": {
+      "modelo_ms": 3397.55,
+      "chamadas": 1,
+      "sql_ms": 179.76,
+      "total_ms": 3577.47,
+      "app_ms": 0.15
+    },
+    "context": []
+  },
+  {
+    "question": "Desses pacientes, qual foi o tempo médio em minutos entre a chamada da ambulância e sua chegada ao hospital?",
+    "state": "fora",
+    "answer": "O SIH/SUS descrito não contém horários de chamada da ambulância ou de chegada ao hospital, portanto não permite calcular o tempo médio entre esses eventos.",
+    "result": null,
+    "options": [],
+    "seconds": 5.741074457997456,
+    "metrics": {
+      "modelo_ms": 5728.79,
+      "chamadas": 1,
+      "sql_ms": 4.19,
+      "total_ms": 5733.08,
+      "app_ms": 0.1
+    },
+    "context": []
+  },
+  {
+    "question": "Voltando aos homens daquele levantamento, quantas dessas internações terminaram em óbito hospitalar?",
+    "state": "respondido",
+    "answer": "Internações masculinas com óbito hospitalar em hospitais de Maringá, maio de 2016: 67. Mantidos os recortes do levantamento anterior: hospitais de Maringá (PR), alta em maio de 2016 e pacientes do sexo masculino. “Terminaram em óbito hospitalar” corresponde a MORTE = TRUE.",
+    "result": {
+      "linhas": [
+        [
+          67
+        ]
+      ],
+      "colunas": [
+        "internacoes_com_obito"
+      ],
+      "rotulos": [
+        "internacoes_com_obito"
+      ],
+      "sql": "SELECT COUNT(*) AS internacoes_com_obito\nFROM internacao i\nJOIN hospital h ON i.CNES = h.CNES\nWHERE h.MUNIC_MOV = 411520\n  AND year(i.DT_SAIDA) = 2016\n  AND month(i.DT_SAIDA) = 5\n  AND i.SEXO = 1\n  AND i.MORTE = TRUE;",
+      "parametros": [],
+      "truncado": false
+    },
+    "options": [],
+    "seconds": 3.728206375031732,
+    "metrics": {
+      "modelo_ms": 3507.58,
+      "chamadas": 1,
+      "sql_ms": 213.01,
+      "total_ms": 3720.81,
+      "app_ms": 0.23
+    },
+    "context": [
+      "Mantidos os recortes do levantamento anterior: hospitais de Maringá (PR), alta em maio de 2016 e pacientes do sexo masculino.",
+      "“Terminaram em óbito hospitalar” corresponde a MORTE = TRUE."
+    ]
+  }
+]

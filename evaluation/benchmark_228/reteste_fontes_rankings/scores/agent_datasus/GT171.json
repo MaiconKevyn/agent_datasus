@@ -1,0 +1,74 @@
+{
+  "id": "GT171",
+  "system": "agent_datasus",
+  "category": "taxa",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "complexidade",
+      "mortalidade",
+      "aihs",
+      "obitos",
+      "_base",
+      "_validos_mortalidade",
+      "_validos_obitos"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        "Alta complexidade",
+        3.6200518110794753,
+        14664431,
+        530860,
+        14664431,
+        14664431,
+        14664431
+      ],
+      [
+        "Média complexidade",
+        4.361878033994432,
+        197160052,
+        8599881,
+        197160052,
+        197160052,
+        197160052
+      ],
+      [
+        null,
+        0.0,
+        12,
+        0,
+        12,
+        12,
+        12
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa as três categorias, seus totais de internações, óbitos e taxas: alta complexidade, 14.664.431 internações, 530.860 óbitos e 3,62%; média complexidade, 197.160.052, 8.599.881 e 4,36%; e categoria sem informação, 12, zero e 0,00%. Os valores coincidem com os resultados esperados. Embora o SQL use a contagem de valores não nulos de MORTE no denominador e retorne a categoria sem rótulo, a execução mostra que os registros válidos igualam o total de internações, e a resposta identifica a categoria nula como “Sem informação”; portanto, os resultados representam os mesmos valores e escopo pedidos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os rótulos e valores das categorias mapeadas, as contagens de AIHs e óbitos e as taxas arredondadas correspondem à execução. A categoria sem rótulo na dimensão corresponde aos 12 registros de COMPLEX = 0, conforme o catálogo; chamá-la «Sem informação» é compatível com essa ausência de rótulo. O denominador informado também corresponde à contagem de valores não nulos de MORTE usada na consulta."
+  }
+}

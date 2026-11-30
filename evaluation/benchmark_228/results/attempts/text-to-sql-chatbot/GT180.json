@@ -1,0 +1,113 @@
+{
+  "state": "answered",
+  "answer": "Em 2023, o total de internações por mês variou de 978.941, em fevereiro, a 1.185.252, em maio. Os maiores totais ocorreram em maio e março (1.172.498); o menor, em fevereiro. O recorte considera a data de entrada da internação.",
+  "sql": "SELECT month(DT_INTER) AS mes,\n       COUNT(*) AS internacoes\nFROM internacao\nWHERE year(DT_INTER) = 2023\nGROUP BY month(DT_INTER)\nORDER BY mes\nLIMIT 10000",
+  "rows": [
+    [
+      1,
+      1059726
+    ],
+    [
+      2,
+      978941
+    ],
+    [
+      3,
+      1172498
+    ],
+    [
+      4,
+      1082939
+    ],
+    [
+      5,
+      1185252
+    ],
+    [
+      6,
+      1117054
+    ],
+    [
+      7,
+      1120308
+    ],
+    [
+      8,
+      1167290
+    ],
+    [
+      9,
+      1089849
+    ],
+    [
+      10,
+      1125844
+    ],
+    [
+      11,
+      1089637
+    ],
+    [
+      12,
+      1042184
+    ]
+  ],
+  "columns": [
+    "mes",
+    "internacoes"
+  ],
+  "sql_seconds": 0.1327742920257151,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 4.796963832981419,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12402,
+        "completion_tokens": 277,
+        "total_tokens": 12679,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 110,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 123,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 521,
+        "completion_tokens": 72,
+        "total_tokens": 593,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 5.430947167042177,
+  "system": "text-to-sql-chatbot",
+  "id": "GT180",
+  "question": "Qual o total de internações por mês em 2023? Considere a data de internação (entrada)."
+}

@@ -1,0 +1,83 @@
+{
+  "id": "GT211",
+  "system": "text-to-sql-chatbot",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "ano",
+      "capitulo",
+      "percentual_internacoes"
+    ],
+    "row_count": 105,
+    "rows": [
+      [
+        2019,
+        "I. Algumas doenças infecciosas e parasitárias",
+        6.64
+      ],
+      [
+        2019,
+        "II. Neoplasias [tumores]",
+        7.28
+      ],
+      [
+        2019,
+        "III. Doenças do sangue e dos órgãos hematopoéticos",
+        0.91
+      ],
+      [
+        2019,
+        "IV. Doenças endócrinas, nutricionais e metabólicas",
+        2.03
+      ],
+      [
+        2019,
+        "IX. Doenças do aparelho circulatório",
+        9.69
+      ],
+      [
+        2019,
+        "V. Transtornos mentais e comportamentais",
+        1.95
+      ],
+      [
+        2019,
+        "VI. Doenças do sistema nervoso",
+        1.67
+      ],
+      [
+        2019,
+        "VII. Doenças do olho e anexos",
+        1.11
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": false,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": false,
+  "hallucination": true,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "truncamento",
+  "reason": "A resposta informa corretamente que a prévia está truncada e cita percentuais sustentados pelos dados visíveis: gravidez, parto e puerpério lidera em 2019 (20,08%) e 2020 (22,07%), e doenças infecciosas e parasitárias lidera em 2021 (15,11%). Porém, não apresenta a distribuição por capítulo para todos os anos de 2019 a 2023, como solicitado. O SQL calcula percentuais por capítulo dentro de cada ano; não há comprovação suficiente nas prévias exibidas para afirmar equivalência integral entre os resultados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": false,
+    "hallucination": true,
+    "material_contradiction": true,
+    "reason": "A resposta afirma que os dados de 2022 e 2023 não estão disponíveis, mas a execução contém linhas para ambos os anos. Também afirma que em 2021 o maior percentual exibido foi 15,11% para doenças infecciosas e parasitárias; os dados incluem todos os capítulos de 2021, e gravidez, parto e puerpério aparece com 19,99%, valor maior. A observação de que o resultado está truncado e a descrição do critério de data de internação são compatíveis com o contexto, mas essas afirmações centrais contradizem a execução."
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "id": "GT225",
+  "system": "health-system-chatbot",
+  "category": "agregacao_complexa",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "sexo",
+      "faixa_etaria",
+      "internacoes",
+      "taxa_obito_pct"
+    ],
+    "row_count": 8,
+    "rows": [
+      [
+        "Feminino",
+        "0–39",
+        151054,
+        7.06
+      ],
+      [
+        "Feminino",
+        "40–59",
+        277215,
+        15.38
+      ],
+      [
+        "Feminino",
+        "60–79",
+        313843,
+        25.87
+      ],
+      [
+        "Feminino",
+        "80 anos ou mais",
+        115024,
+        35.15
+      ],
+      [
+        "Masculino",
+        "0–39",
+        180950,
+        8.1
+      ],
+      [
+        "Masculino",
+        "40–59",
+        368539,
+        16.27
+      ],
+      [
+        "Masculino",
+        "60–79",
+        358297,
+        28.86
+      ],
+      [
+        "Masculino",
+        "80 anos ou mais",
+        106866,
+        38.63
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": false,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Partially Correct",
+  "complete": false,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "redacao",
+  "reason": "A resposta informa corretamente que as taxas aumentam com a idade e são maiores entre homens, além de apresentar as taxas das faixas extremas: mulheres, 7,06% e 35,15%; homens, 8,10% e 38,63%. Porém, omite as taxas das faixas de 40–59 e 60–79 anos, portanto não cobre todos os grupos pedidos. O SQL executado apresenta as oito combinações de sexo e faixa etária, com taxas que correspondem às esperadas; as diferenças nos rótulos das faixas são apenas de representação.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "As taxas citadas correspondem às linhas retornadas pela execução para cada sexo e faixa etária. A afirmação de que aumentam com a idade e são maiores entre homens em todas as faixas também é confirmada pelos valores. O uso de óbitos durante a internação é compatível com a métrica calculada a partir de MORTE, e a faixa etária usa IDADE, definida no catálogo como idade em anos completos."
+  }
+}

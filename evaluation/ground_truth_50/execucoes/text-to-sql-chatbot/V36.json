@@ -1,0 +1,19 @@
+{
+  "state": "answered",
+  "answer": "Nomes de municípios com grafia idêntica em três ou mais UFs: 29.",
+  "context": [],
+  "sql": "SELECT COUNT(*) AS nomes_em_tres_ou_mais_ufs\nFROM (\n    SELECT NO_MUNICIPIO\n    FROM municipios\n    GROUP BY NO_MUNICIPIO\n    HAVING COUNT(DISTINCT SG_UF) >= 3\n) AS nomes",
+  "rows": [
+    [
+      29
+    ]
+  ],
+  "columns": [
+    "nomes_em_tres_ou_mais_ufs"
+  ],
+  "truncated": false,
+  "error": null,
+  "id": "V36",
+  "pergunta": "No cadastro de municípios, quantos nomes escritos exatamente da mesma forma aparecem em três ou mais UFs distintas? Conte nomes diferentes, respeitando a grafia cadastrada.",
+  "segundos": 2.9155339999124408
+}

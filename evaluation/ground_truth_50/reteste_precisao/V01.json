@@ -1,0 +1,35 @@
+{
+  "pergunta": "Em quantos dos quatro trimestres de 2018 as internações iniciadas no último dia do trimestre foram mais numerosas que as iniciadas no primeiro dia do mesmo trimestre?",
+  "segundos": 4.577054833993316,
+  "estado": "respondido",
+  "resposta": "Trimestres de 2018 com mais internações iniciadas no último dia que no primeiro: 0. “Iniciadas” é interpretado explicitamente pela data de entrada (DT_INTER), não pela data de saída. Compara o primeiro e o último dia corridos de cada trimestre de 2018.",
+  "turno": "b21160c90e0442a38c640beadf51a10f",
+  "contexto": [
+    "“Iniciadas” é interpretado explicitamente pela data de entrada (DT_INTER), não pela data de saída.",
+    "Compara o primeiro e o último dia corridos de cada trimestre de 2018."
+  ],
+  "consulta": {
+    "linhas": [
+      [
+        0
+      ]
+    ],
+    "colunas": [
+      "trimestres_com_mais_internacoes_no_ultimo_dia"
+    ],
+    "rotulos": [
+      "trimestres_com_mais_internacoes_no_ultimo_dia"
+    ],
+    "sql": "WITH trimestres (trimestre, primeiro_dia, ultimo_dia) AS (\n    VALUES\n        (1, DATE '2018-01-01', DATE '2018-03-31'),\n        (2, DATE '2018-04-01', DATE '2018-06-30'),\n        (3, DATE '2018-07-01', DATE '2018-09-30'),\n        (4, DATE '2018-10-01', DATE '2018-12-31')\n), contagens AS (\n    SELECT\n        t.trimestre,\n        COUNT(*) FILTER (WHERE i.DT_INTER = t.primeiro_dia) AS iniciadas_no_primeiro_dia,\n        COUNT(*) FILTER (WHERE i.DT_INTER = t.ultimo_dia) AS iniciadas_no_ultimo_dia\n    FROM trimestres t\n    LEFT JOIN internacao i\n        ON i.DT_INTER IN (t.primeiro_dia, t.ultimo_dia)\n    GROUP BY t.trimestre\n)\nSELECT COUNT(*) FILTER (\n           WHERE iniciadas_no_ultimo_dia > iniciadas_no_primeiro_dia\n       ) AS trimestres_com_mais_internacoes_no_ultimo_dia\nFROM contagens;",
+    "parametros": [],
+    "truncado": false
+  },
+  "opcoes": [],
+  "metricas": {
+    "modelo_ms": 4271.98,
+    "chamadas": 1,
+    "sql_ms": 303.8,
+    "total_ms": 4575.95,
+    "app_ms": 0.18
+  }
+}

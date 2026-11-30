@@ -1,0 +1,70 @@
+{
+  "id": "GT121",
+  "system": "agent_datasus",
+  "category": "outros",
+  "difficulty": "hard",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "municipio_res",
+      "uf_res",
+      "aihs",
+      "mortalidade",
+      "_base",
+      "_validos_mortalidade"
+    ],
+    "row_count": 3,
+    "rows": [
+      [
+        "Bagé",
+        "RS",
+        136302,
+        7.219996771874221,
+        136302,
+        136302
+      ],
+      [
+        "Rio Grande",
+        "RS",
+        241710,
+        6.552066526002234,
+        241710,
+        241710
+      ],
+      [
+        "São Leopoldo",
+        "RS",
+        208175,
+        6.88315119490813,
+        208175,
+        208175
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": true,
+  "cause": "agregacao",
+  "reason": "A resposta apresenta os três municípios esperados — Bagé, Rio Grande e São Leopoldo — e os valores exibidos correspondem à execução. Porém, o SQL calcula a taxa dividindo os óbitos pela contagem de MORTE não nulos, enquanto a referência divide pelo total de internações; essa diferença pode alterar a classificação por taxa. Para os três municípios retornados, os denominadores coincidem: 136.302, 241.710 e 208.175.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os três municípios, as UFs, as contagens de AIHs e as taxas informadas correspondem ao resultado da execução, com arredondamento das taxas para duas casas decimais. A consulta aplica o mínimo de 501 AIHs e seleciona a interseção dos 20 primeiros em volume e em taxa de óbitos."
+  }
+}

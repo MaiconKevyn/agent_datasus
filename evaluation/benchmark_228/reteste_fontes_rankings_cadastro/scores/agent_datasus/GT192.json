@@ -1,0 +1,73 @@
+{
+  "id": "GT192",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "vinculo_previdenciario",
+      "percentual_aihs",
+      "_base"
+    ],
+    "row_count": 6,
+    "rows": [
+      [
+        "Aposentado",
+        2.1968603392277157,
+        487
+      ],
+      [
+        "Autônomo",
+        71.44983760375315,
+        15839
+      ],
+      [
+        "Desempregado",
+        2.490075784915193,
+        552
+      ],
+      [
+        "Empregado",
+        9.098700830025262,
+        2017
+      ],
+      [
+        "Empregador",
+        0.5909418982316853,
+        131
+      ],
+      [
+        "Não segurado",
+        14.173583543846986,
+        3142
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta apresenta os seis vínculos e suas contagens de internações: Autônomo 15.839, Não segurado 3.142, Empregado 2.017, Desempregado 552, Aposentado 487 e Empregador 131. Também fornece percentuais calculados sobre o total de 22.168 AIHs; os valores arredondados correspondem aos resultados da execução. A consulta agrupa corretamente por vínculo e calcula a distribuição solicitada. A ordenação alfabética, em vez de decrescente por contagem, não altera os dados apresentados.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Todos os rótulos, percentuais e números de AIHs correspondem aos resultados da execução. O denominador é o total de registros com vínculo que casou com um rótulo da dimensão, como definido pelo filtro `vp.DESCRICAO IS NOT NULL`; a resposta deixa esse recorte explícito."
+  }
+}

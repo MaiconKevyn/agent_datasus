@@ -1,0 +1,153 @@
+{
+  "state": "answered",
+  "answer": "O capítulo com maior volume é **XV. Gravidez, parto e puerpério**, com **41.827.920 internações**. Em seguida aparecem **X. Doenças do aparelho respiratório** (22.409.110), **XIX. Lesões, envenenamento e outras consequências de causas externas** (20.987.126) e **IX. Doenças do aparelho circulatório** (20.838.983).\n\nA contagem considera o capítulo CID do diagnóstico principal e todo o período disponível.",
+  "sql": "SELECT COALESCE(c.DS_CAPITULO, cm.DS_CAPITULO) AS capitulo_cid,\n       COUNT(*) AS internacoes\nFROM internacao i\nLEFT JOIN cid c ON i.DIAG_PRINC = c.CID\nLEFT JOIN cid_manuais cm ON i.DIAG_PRINC = cm.CID\nGROUP BY 1\nORDER BY internacoes DESC\nLIMIT 10000",
+  "rows": [
+    [
+      "XV. Gravidez, parto e puerpério",
+      41827920
+    ],
+    [
+      "X. Doenças do aparelho respiratório",
+      22409110
+    ],
+    [
+      "XIX. Lesões, envenenamento e outras consequências de causas externas",
+      20987126
+    ],
+    [
+      "IX. Doenças do aparelho circulatório",
+      20838983
+    ],
+    [
+      "XI. Doenças do aparelho digestivo",
+      20304448
+    ],
+    [
+      "I. Algumas doenças infecciosas e parasitárias",
+      16650558
+    ],
+    [
+      "XIV. Doenças do aparelho geniturinário",
+      14818424
+    ],
+    [
+      "II. Neoplasias [tumores]",
+      14187103
+    ],
+    [
+      "XVI. Algumas afecções originadas no período perinatal",
+      4904104
+    ],
+    [
+      "XXI. Fatores que influenciam o estado de saúde",
+      4872336
+    ],
+    [
+      "IV. Doenças endócrinas, nutricionais e metabólicas",
+      4609008
+    ],
+    [
+      "V. Transtornos mentais e comportamentais",
+      4453750
+    ],
+    [
+      "XII. Doenças da pele e do tecido subcutâneo",
+      4447383
+    ],
+    [
+      "XIII. Doenças do sistema osteomuscular e do tecido conjuntivo",
+      3858911
+    ],
+    [
+      "VI. Doenças do sistema nervoso",
+      3472350
+    ],
+    [
+      "XVIII. Sintomas, sinais e achados anormais",
+      3452775
+    ],
+    [
+      "VII. Doenças do olho e anexos",
+      2044578
+    ],
+    [
+      "III. Doenças do sangue e dos órgãos hematopoéticos",
+      1813188
+    ],
+    [
+      "XVII. Malformações congênitas, deformidades e anomalias cromossômicas",
+      1479687
+    ],
+    [
+      "VIII. Doenças do ouvido e da apófise mastóide",
+      360225
+    ],
+    [
+      "XX. Causas externas de morbidade e de mortalidade",
+      26739
+    ],
+    [
+      "XXII. Códigos para propósitos especiais",
+      5789
+    ]
+  ],
+  "columns": [
+    "capitulo_cid",
+    "internacoes"
+  ],
+  "sql_seconds": 2.1386557500227354,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 8.169455958006438,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12457,
+        "completion_tokens": 417,
+        "total_tokens": 12874,
+        "prompt_tokens_details": {
+          "cached_tokens": 12289,
+          "cache_write_tokens": 165,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 204,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 905,
+        "completion_tokens": 113,
+        "total_tokens": 1018,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 8.839233917009551,
+  "system": "text-to-sql-chatbot",
+  "id": "GT174",
+  "question": "Quais capítulos CID aparecem com maior volume de internações?"
+}

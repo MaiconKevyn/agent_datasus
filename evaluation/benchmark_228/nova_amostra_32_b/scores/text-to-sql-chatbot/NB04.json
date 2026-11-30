@@ -1,0 +1,47 @@
+{
+  "id": "NB04",
+  "system": "text-to-sql-chatbot",
+  "category": "Calendário",
+  "difficulty": "difícil",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "dias"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        20
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 20,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 20 dias, conforme o resultado obtido. O SQL conta as datas de janeiro de 2023 com mais de 35.000 registros por DT_INTER, contando dias — não AIHs — e aplica corretamente o período inclusivo de janeiro e o limiar estrito.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta conta as datas de internação (DT_INTER) em janeiro de 2023 com mais de 35.000 AIHs e retorna 20. O catálogo identifica a base como abrangendo o Brasil inteiro."
+  }
+}

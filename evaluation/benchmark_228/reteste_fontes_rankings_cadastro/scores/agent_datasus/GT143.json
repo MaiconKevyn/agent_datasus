@@ -1,0 +1,49 @@
+{
+  "id": "GT143",
+  "system": "agent_datasus",
+  "category": "filtro",
+  "difficulty": "easy",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "aihs",
+      "_base"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        2703251,
+        2703251
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 2703251,
+    "literal_found": true
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": true,
+  "cause": "nenhum",
+  "reason": "A resposta informa 2.703.251 internações, igual ao resultado esperado de 2.703.251 para o diagnóstico I64. O resultado da execução confirma a contagem; a coluna auxiliar não altera o valor solicitado.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "A consulta conta linhas de internacao com DIAG_PRINC = 'I64'; como cada linha corresponde a uma AIH, o resultado de 2.703.251 sustenta a resposta. O catálogo confirma que DIAG_PRINC usa códigos CID-10 sem ponto e que cada linha da tabela é uma AIH."
+  }
+}

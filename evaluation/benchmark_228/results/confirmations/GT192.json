@@ -1,0 +1,77 @@
+{
+  "id": "GT192",
+  "original": {
+    "id": "GT192",
+    "difficulty": "medium",
+    "question": "Qual a distribuicao de internacoes por vinculo previdenciario?",
+    "query": "SELECT v.\"DESCRICAO\" AS vinculo_previdenciario, COUNT(*) AS total_internacoes FROM internacoes i JOIN vincprev v ON i.\"VINCPREV\" = v.\"VINCPREV\" GROUP BY v.\"DESCRICAO\" ORDER BY total_internacoes DESC;",
+    "tables": [
+      "internacoes",
+      "vincprev"
+    ],
+    "notes": "Tema: perfil previdenciario. Metrica: distribution. Denominador/escopo: internacoes com vinculo mapeado. Agrupa internacoes pela dimensao vincprev.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... AS vinculo_previdenciario, COUNT(*) AS total_internacoes FROM internacoes i JOIN vincprev v ON i.\"VINCPREV\" = v.\"VINCPREV...\n                                                                          ^",
+    "seconds": 0.0006034160032868385,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual a distribuicao de internacoes por vinculo previdenciario?",
+    "sql": "SELECT v.\"DESCRICAO\" AS vinculo_previdenciario, COUNT(*) AS total_internacoes FROM internacao i JOIN vincprev v ON i.\"VINCPREV\" = v.\"VINCPREV\" GROUP BY v.\"DESCRICAO\" ORDER BY total_internacoes DESC",
+    "category": "join_dimensao",
+    "prior_reason": "INNER JOIN com vincprev descarta o 0 (99,99%); aceita incluir 'não informado'."
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual a distribuição das internações por vínculo previdenciário informado?",
+    "reason": "A junção interna exclui o código 0, que representa vínculo não informado e corresponde a 99,99% dos registros. Assim, a consulta distribui apenas as internações com vínculo mapeado; explicitar esse escopo evita sugerir que a distribuição abrange todas as internações."
+  },
+  "status": "Corrected",
+  "question": "Qual a distribuição das internações por vínculo previdenciário informado?",
+  "sql": "SELECT v.\"DESCRICAO\" AS vinculo_previdenciario, COUNT(*) AS total_internacoes FROM internacao i JOIN vincprev v ON i.\"VINCPREV\" = v.\"VINCPREV\" GROUP BY v.\"DESCRICAO\" ORDER BY total_internacoes DESC",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "vinculo_previdenciario",
+      "total_internacoes"
+    ],
+    "rows": [
+      [
+        "Autônomo",
+        15839
+      ],
+      [
+        "Não segurado",
+        3142
+      ],
+      [
+        "Empregado",
+        2017
+      ],
+      [
+        "Desempregado",
+        552
+      ],
+      [
+        "Aposentado",
+        487
+      ],
+      [
+        "Empregador",
+        131
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.014597375004086643
+  },
+  "difficulty": "medium",
+  "category": "join_dimensao",
+  "confirmation": {
+    "ok": true,
+    "reason": "A reformulação restringe razoavelmente a distribuição às internações com vínculo previdenciário informado. O JOIN à dimensão exclui os registros sem informação e conta internações, unidade compatível com a pergunta. A interpretação é, porém, apenas entre vínculos codificados: o campo está sem informação em 99,99% das internações, então a cobertura é ínfima e isso deve ser destacado. Há também uma inconsistência no resultado apresentado: row_count indica 6 linhas, mas rows lista 5."
+  }
+}

@@ -1,0 +1,369 @@
+{
+  "NB01": {
+    "sql": "select (select count(*) from internacao where dt_inter=date '2020-02-29'),(select count(*) from internacao where dt_saida=date '2020-02-29')",
+    "linhas": [
+      [
+        24523,
+        38902
+      ]
+    ],
+    "confere": true
+  },
+  "NB02": {
+    "sql": "select sum((dt_saida>=date '2021-12-02')::int) from internacao where year(dt_inter)=2021 and month(dt_inter)=11",
+    "linhas": [
+      [
+        122408
+      ]
+    ],
+    "confere": true
+  },
+  "NB03": {
+    "sql": "with m as (select month(dt_saida) mes,count(n_aih) n from internacao where car_int=1 and dt_saida between date '2010-01-01' and date '2010-12-31' group by 1) select mes,n from m qualify row_number() over(order by n,mes)=1",
+    "linhas": [
+      [
+        1,
+        156239
+      ]
+    ],
+    "confere": true
+  },
+  "NB04": {
+    "sql": "with t as (select dt_inter,count(n_aih) n from internacao where year(dt_inter)=2023 and month(dt_inter)=1 group by 1) select sum((n>35000)::int) from t",
+    "linhas": [
+      [
+        20
+      ]
+    ],
+    "confere": true
+  },
+  "NB05": {
+    "sql": "select sum((idade<1)::int) from internacao where espec=7 and dt_inter between date '2017-01-01' and date '2017-12-31'",
+    "linhas": [
+      [
+        460056
+      ]
+    ],
+    "confere": true
+  },
+  "NB06": {
+    "sql": "select sum((raca_cor=5 and sexo=3)::int) from internacao where dt_inter between date '2020-01-01' and date '2020-12-31'",
+    "linhas": [
+      [
+        21007
+      ]
+    ],
+    "confere": true
+  },
+  "NB07": {
+    "sql": "select round(100*avg(case when raca_cor=99 then 1 else 0 end),2) from internacao where dt_saida between date '2011-01-01' and date '2011-12-31' and idade>=18 and idade<25",
+    "linhas": [
+      [
+        35.56
+      ]
+    ],
+    "confere": true
+  },
+  "NB08": {
+    "sql": "with c as (select sexo,idade,count(n_aih) n from internacao where dt_inter between date '2018-01-01' and date '2018-12-31' and idade>=60 group by 1,2), t as (select sexo,first(idade order by n desc,idade) idade,max(n) n from c group by 1) select case sexo when 3 then 'Feminino' else 'Masculino' end,idade,n from t order by 1",
+    "linhas": [
+      [
+        "Feminino",
+        60,
+        64505
+      ],
+      [
+        "Masculino",
+        60,
+        73206
+      ]
+    ],
+    "confere": true
+  },
+  "NB09": {
+    "sql": "select sum(d) from (select dt_saida,sum(dias_perm) d from internacao where espec=8 and dt_saida between date '2015-01-01' and date '2015-12-31' group by 1)",
+    "linhas": [
+      [
+        175420
+      ]
+    ],
+    "confere": true
+  },
+  "NB10": {
+    "sql": "select sum(ind_vdrl::int) from internacao where espec=2 and dt_saida between date '2021-01-01' and date '2021-12-31'",
+    "linhas": [
+      [
+        1304832
+      ]
+    ],
+    "confere": true
+  },
+  "NB11": {
+    "sql": "select round(100*avg(case when dias_perm=0 then 1 else 0 end),2) from internacao where car_int=2 and dt_saida between date '2014-01-01' and date '2014-12-31'",
+    "linhas": [
+      [
+        2.83
+      ]
+    ],
+    "confere": true
+  },
+  "NB12": {
+    "sql": "with t as (select cnes,count(n_aih) n,sum(case when morte then 1 else 0 end) d from internacao where dt_saida between date '2022-01-01' and date '2022-12-31' group by 1) select sum((n>=500 and d=0)::int) from t",
+    "linhas": [
+      [
+        313
+      ]
+    ],
+    "confere": true
+  },
+  "NB13": {
+    "sql": "select val_sh from internacao where year(dt_saida)=2018 and month(dt_saida)=6 and val_sh is not null order by val_sh desc limit 1",
+    "linhas": [
+      [
+        225424.65999999997
+      ]
+    ],
+    "confere": true
+  },
+  "NB14": {
+    "sql": "select sum(case when val_tot>=5000 and val_sp<100 then 1 else 0 end) from internacao where dt_saida between date '2020-01-01' and date '2020-12-31'",
+    "linhas": [
+      [
+        962
+      ]
+    ],
+    "confere": true
+  },
+  "NB15": {
+    "sql": "select sum(round(val_uti*100)::bigint)/100.0 from internacao where dt_saida between date '2024-01-01' and date '2024-12-31' and morte is true and complex=3",
+    "linhas": [
+      [
+        118340508.0
+      ]
+    ],
+    "confere": true
+  },
+  "NB16": {
+    "sql": "with t as (select cnes,sum(val_tot::decimal(18,2))/count(val_tot) v,count(n_aih) n from internacao where dt_saida between date '2019-01-01' and date '2019-12-31' group by 1) select cnes,round(v,2) from t where n>=1000 qualify row_number() over(order by v desc nulls last,cnes)=1",
+    "linhas": [
+      [
+        "2077507",
+        13557.42
+      ]
+    ],
+    "confere": true
+  },
+  "NB17": {
+    "sql": "select count(*) from (select distinct cnes from internacao join municipios on munic_res=co_municipio_6d where sg_uf='AC' and no_municipio='Rio Branco' and dt_inter between date '2012-01-01' and date '2012-12-31' and cnes is not null)",
+    "linhas": [
+      [
+        74
+      ]
+    ],
+    "confere": true
+  },
+  "NB18": {
+    "sql": "with h0 as (select cnes,case when left(munic_mov::varchar,2)='53' then 'DF' else m.sg_uf end uf from hospital h left join municipios m on h.munic_mov=m.co_municipio_6d) select uf from h0 where uf is not null and cnes in (select cnes from internacao join municipios on munic_res=co_municipio_6d where sg_uf='TO' and no_municipio='Palmas' and year(dt_saida)=2016) group by 1 order by 1",
+    "linhas": [
+      [
+        "BA"
+      ],
+      [
+        "CE"
+      ],
+      [
+        "DF"
+      ],
+      [
+        "GO"
+      ],
+      [
+        "MA"
+      ],
+      [
+        "MG"
+      ],
+      [
+        "MS"
+      ],
+      [
+        "MT"
+      ],
+      [
+        "PA"
+      ],
+      [
+        "PB"
+      ],
+      [
+        "PE"
+      ],
+      [
+        "PI"
+      ],
+      [
+        "PR"
+      ],
+      [
+        "RJ"
+      ],
+      [
+        "RS"
+      ],
+      [
+        "SC"
+      ],
+      [
+        "SP"
+      ],
+      [
+        "TO"
+      ]
+    ],
+    "confere": true
+  },
+  "NB19": {
+    "sql": "with cidade as (select co_municipio_6d cod from municipios where sg_uf='MG' and no_municipio='Belo Horizonte') select count(*) from internacao where car_int=1 and munic_res in (select cod from cidade) and cnes in (select cnes from hospital where munic_mov in (select cod from cidade)) and dt_inter between date '2019-01-01' and date '2019-12-31'",
+    "linhas": [
+      [
+        26807
+      ]
+    ],
+    "confere": true
+  },
+  "NB20": {
+    "sql": "with c as (select cnes,count(n_aih) n from internacao where year(dt_saida)=2018 and munic_res in (select co_municipio_6d from municipios where sg_uf='PA') group by 1), t as (select case when left(h.munic_mov::varchar,2)='53' then 'DF' else m.sg_uf end uf,sum(n) n from c join hospital h using(cnes) left join municipios m on h.munic_mov=m.co_municipio_6d group by 1) select uf,n from t where uf<>'PA' order by n desc,uf limit 3",
+    "linhas": [
+      [
+        "AP",
+        2256
+      ],
+      [
+        "MA",
+        2152
+      ],
+      [
+        "TO",
+        871
+      ]
+    ],
+    "confere": true
+  },
+  "NB21": {
+    "sql": "select count(*) from (select diag_princ from internacao where dt_saida between date '2012-01-01' and date '2012-12-31' and left(diag_princ,3)='C50' group by 1)",
+    "linhas": [
+      [
+        9
+      ]
+    ],
+    "confere": true
+  },
+  "NB22": {
+    "sql": "select sum(morte::int) from internacao where dt_inter between date '2016-01-01' and date '2016-12-31' and starts_with(diag_princ,'J45') and idade>=5 and idade<15",
+    "linhas": [
+      [
+        13
+      ]
+    ],
+    "confere": true
+  },
+  "NB23": {
+    "sql": "select sum(case when cid_morte=diag_princ and length(trim(cid_morte))>0 and cid_morte<>'0000' then 1 else 0 end) from internacao where dt_saida between date '2010-01-01' and date '2010-12-31'",
+    "linhas": [
+      [
+        229030
+      ]
+    ],
+    "confere": true
+  },
+  "NB24": {
+    "sql": "with t as (select year(dt_inter) ano,diag_princ,count(n_aih) n from internacao where dt_inter between date '2020-01-01' and date '2022-12-31' and left(diag_princ,3)='N18' group by 1,2) select ano,round(100.0*sum(case when diag_princ='N189' then n else 0 end)/sum(n),2) from t group by 1 order by 1",
+    "linhas": [
+      [
+        2020,
+        59.5
+      ],
+      [
+        2021,
+        59.82
+      ],
+      [
+        2022,
+        59.45
+      ]
+    ],
+    "confere": true
+  },
+  "NB25": {
+    "sql": "select distinct co_municipio_7d from municipios where upper(strip_accents(no_municipio))='SANTAREM' and sg_uf='PA'",
+    "linhas": [
+      [
+        1506807
+      ]
+    ],
+    "confere": true
+  },
+  "NB26": {
+    "sql": "select count(*) from (select trim(natureza) from hospital join municipios on munic_mov=co_municipio_6d where sg_uf='PR' and no_municipio='Londrina' and length(trim(natureza))>0 group by 1)",
+    "linhas": [
+      [
+        6
+      ]
+    ],
+    "confere": true
+  },
+  "NB27": {
+    "sql": "select count(*) from (select proc_rea from internacao_procedimento where proc_rea is not null and n_aih in (select n_aih from internacao where year(dt_inter)=2013 and month(dt_inter)=3 and car_int=2) group by 1)",
+    "linhas": [
+      [
+        1488
+      ]
+    ],
+    "confere": true
+  },
+  "NB28": {
+    "sql": "select count(*) from (select n_aih from internacao_procedimento where n_aih in (select n_aih from internacao where dt_inter between date '2021-01-01' and date '2021-12-31') group by 1 having min(proc_rea)<>max(proc_rea))",
+    "linhas": [
+      [
+        0
+      ]
+    ],
+    "confere": true
+  },
+  "NB29": {
+    "sql": "select qt_medicos from socioeconomico join municipios using(co_municipio_6d) where no_municipio='Niterói' and sg_uf='RJ' and nu_ano=2014",
+    "linhas": [
+      [
+        3982
+      ]
+    ],
+    "confere": true
+  },
+  "NB30": {
+    "sql": "select count(*) from municipios m where sg_uf='SE' and exists(select 1 from socioeconomico s where s.co_municipio_6d=m.co_municipio_6d and nu_ano=2021 and qt_enfermeiros-qt_medicos>0)",
+    "linhas": [
+      [
+        22
+      ]
+    ],
+    "confere": true
+  },
+  "NB31": {
+    "sql": "select b.qt_populacao-a.qt_populacao from socioeconomico a join socioeconomico b using(co_municipio_6d) join municipios m using(co_municipio_6d) where a.nu_ano=2015 and b.nu_ano=2021 and m.sg_uf='SC' and m.no_municipio='Florianópolis'",
+    "linhas": [
+      [
+        46834
+      ]
+    ],
+    "confere": true
+  },
+  "NB32": {
+    "sql": "with x as (select qt_populacao p,qt_leitos_sus l from socioeconomico where nu_ano=2019 and co_municipio_6d in (select co_municipio_6d from municipios where sg_uf='MS') and qt_populacao>0 and qt_leitos_sus is not null) select round(sum(l)*10000.0/sum(p),2) from x",
+    "linhas": [
+      [
+        11.82
+      ]
+    ],
+    "confere": true
+  }
+}

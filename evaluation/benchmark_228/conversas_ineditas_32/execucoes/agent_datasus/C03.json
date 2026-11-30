@@ -1,0 +1,121 @@
+[
+  {
+    "state": "respondido",
+    "answer": "Internações (AIHs): 913.472.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "aihs"
+      ],
+      "rotulos": [
+        "Internações (AIHs)"
+      ],
+      "linhas": [
+        [
+          913472
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nWHERE (i.DT_INTER BETWEEN ? AND ?)\nLIMIT 30001",
+      "parametros": [
+        "2015-11-01",
+        "2015-11-30"
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (entrada): 2008–2025.",
+      "Mês de entrada (AAAA-MM) = 2015-11"
+    ],
+    "history_used": false,
+    "question": "Qual é a contagem nacional de internações iniciadas em novembro de 2015?",
+    "seconds": 2.172240167041309
+  },
+  {
+    "state": "esclarecer",
+    "answer": "Para Pelotas, no Rio Grande do Sul, escolha o recorte da consulta: local de residência da pessoa ou local do hospital.",
+    "choices": [
+      "Local de residência",
+      "Local do hospital"
+    ],
+    "result": null,
+    "context": [],
+    "history_used": true,
+    "question": "E se eu olhar apenas Pelotas, no Rio Grande do Sul?",
+    "seconds": 3.765027125016786
+  },
+  {
+    "state": "respondido",
+    "answer": "Internações (AIHs): 1.755.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "aihs"
+      ],
+      "rotulos": [
+        "Internações (AIHs)"
+      ],
+      "linhas": [
+        [
+          1755
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nWHERE (i.DT_INTER BETWEEN ? AND ?) AND lower(strip_accents(mr.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(mr.SG_UF)) = lower(strip_accents(?))\nLIMIT 30001",
+      "parametros": [
+        "2015-11-01",
+        "2015-11-30",
+        "Pelotas",
+        "RS"
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (entrada): 2008–2025.",
+      "Mês de entrada (AAAA-MM) = 2015-11",
+      "Município de residência = Pelotas",
+      "UF de residência = RS"
+    ],
+    "history_used": true,
+    "question": "Considere os moradores de lá, onde quer que tenham se internado.",
+    "seconds": 2.736312207998708
+  },
+  {
+    "state": "respondido",
+    "answer": "Internações (AIHs): 499.",
+    "choices": [],
+    "result": {
+      "colunas": [
+        "aihs"
+      ],
+      "rotulos": [
+        "Internações (AIHs)"
+      ],
+      "linhas": [
+        [
+          499
+        ]
+      ],
+      "truncado": false,
+      "sql": "SELECT count(*) AS aihs, count(*) AS _base\nFROM internacao i\nLEFT JOIN municipios mr ON mr.CO_MUNICIPIO_6D = CASE WHEN i.MUNIC_RES BETWEEN 530000 AND 539999 THEN 530010 ELSE i.MUNIC_RES END\nWHERE (i.DT_INTER BETWEEN ? AND ?) AND lower(strip_accents(mr.NO_MUNICIPIO)) = lower(strip_accents(?)) AND lower(strip_accents(mr.SG_UF)) = lower(strip_accents(?)) AND i.IDADE >= ?\nLIMIT 30001",
+      "parametros": [
+        "2015-11-01",
+        "2015-11-30",
+        "Pelotas",
+        "RS",
+        60
+      ]
+    },
+    "context": [
+      "Unidade de análise: AIHs.",
+      "Anos disponíveis (entrada): 2008–2025.",
+      "Mês de entrada (AAAA-MM) = 2015-11",
+      "Município de residência = Pelotas",
+      "UF de residência = RS",
+      "Idade registrada em anos completos no SIHRD9 ≥ 60"
+    ],
+    "history_used": true,
+    "question": "Nesse grupo, quantas AIHs eram de pessoas com pelo menos 60 anos completos?",
+    "seconds": 3.18266179098282
+  }
+]

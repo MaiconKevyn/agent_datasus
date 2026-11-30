@@ -1,0 +1,102 @@
+{
+  "state": "respondido",
+  "answer": "UF do hospital: MA · Estabelecimento (nome): CLINICA SAO FRANCISCO · CNES do estabelecimento: 2455781 — Valor médio de serviços hospitalares por AIH com VAL_SH informado (R$): 3.872,27, Internações (AIHs): 18.854.\nUF do hospital: MA · Estabelecimento (nome): UTI GRAJAU · CNES do estabelecimento: 0145602 — Valor médio de serviços hospitalares por AIH com VAL_SH informado (R$): 3.839,19, Internações (AIHs): 972.\nUF do hospital: MA · Estabelecimento (nome): CLINICA LA RAVARDIERE LTDA · CNES do estabelecimento: 2698056 — Valor médio de serviços hospitalares por AIH com VAL_SH informado (R$): 3.259,43, Internações (AIHs): 28.954.\nUF do hospital: RS · Estabelecimento (nome): INSTITUTO DE CARDIOLOGIA · CNES do estabelecimento: 2237849 — Valor médio de serviços hospitalares por AIH com VAL_SH informado (R$): 5.167,94, Internações (AIHs): 109.084.\nUF do hospital: RS · Estabelecimento (nome): HOSPITAL SANATORIO PARTENON · CNES do estabelecimento: 2237121 — Valor médio de serviços hospitalares por AIH com VAL_SH informado (R$): 3.934,13, Internações (AIHs): 3.471.\nUF do hospital: RS · Estabelecimento (nome): HOSPITAL REGIONAL DE SANTA MARIA · CNES do estabelecimento: 9575936 — Valor médio de serviços hospitalares por AIH com VAL_SH informado (R$): 3.030,63, Internações (AIHs): 12.987.",
+  "context": [
+    "Unidade de análise: AIHs.",
+    "Anos disponíveis (entrada): 2008–2025.",
+    "UF do hospital em MA / RS",
+    "Valor de serviços hospitalares (VAL_SH) informado com informação",
+    "Ranking solicitado: 3 grupos por Valor médio de serviços hospitalares por AIH com VAL_SH informado (R$).",
+    "Ranking separado por UF do hospital.",
+    "Cada grupo deve ter pelo menos 501 AIHs."
+  ],
+  "sql": "SELECT * FROM (\nSELECT mh.SG_UF AS uf_hosp, h.NO_HOSPITAL AS hospital, i.CNES AS cnes, avg(i.VAL_SH) AS servico_hospitalar_medio, count(*) AS aihs, count(*) AS _base, count(i.VAL_SH) AS _validos_servico_hospitalar_medio\nFROM internacao i\nLEFT JOIN hospital h ON h.CNES = i.CNES\nLEFT JOIN municipios mh ON mh.CO_MUNICIPIO_6D = h.MUNIC_MOV\nWHERE lower(strip_accents(mh.SG_UF)) IN (lower(strip_accents(?)), lower(strip_accents(?))) AND i.VAL_SH IS NOT NULL\nGROUP BY 1, 2, 3\nHAVING count(*) >= ?\n) AS grupos\nQUALIFY row_number() OVER (PARTITION BY uf_hosp ORDER BY servico_hospitalar_medio DESC NULLS LAST, uf_hosp ASC NULLS LAST, hospital ASC NULLS LAST, cnes ASC NULLS LAST) <= ?\nORDER BY uf_hosp, servico_hospitalar_medio DESC NULLS LAST, uf_hosp ASC NULLS LAST, hospital ASC NULLS LAST, cnes ASC NULLS LAST\nLIMIT 30001",
+  "params": [
+    "MA",
+    "RS",
+    501,
+    3
+  ],
+  "rows": [
+    [
+      "MA",
+      "CLINICA SAO FRANCISCO",
+      "2455781",
+      3872.269429298803,
+      18854
+    ],
+    [
+      "MA",
+      "UTI GRAJAU",
+      "0145602",
+      3839.190936213989,
+      972
+    ],
+    [
+      "MA",
+      "CLINICA LA RAVARDIERE LTDA",
+      "2698056",
+      3259.4281905780626,
+      28954
+    ],
+    [
+      "RS",
+      "INSTITUTO DE CARDIOLOGIA",
+      "2237849",
+      5167.941618569332,
+      109084
+    ],
+    [
+      "RS",
+      "HOSPITAL SANATORIO PARTENON",
+      "2237121",
+      3934.1267559781063,
+      3471
+    ],
+    [
+      "RS",
+      "HOSPITAL REGIONAL DE SANTA MARIA",
+      "9575936",
+      3030.6290313390396,
+      12987
+    ]
+  ],
+  "columns": [
+    "uf_hosp",
+    "hospital",
+    "cnes",
+    "servico_hospitalar_medio",
+    "aihs"
+  ],
+  "sql_seconds": 0.8397899999999999,
+  "executed": true,
+  "kind": "answered",
+  "latency": 3.8269037500140257,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 5714,
+        "input_tokens_details": {
+          "cache_write_tokens": 77,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 77
+          },
+          "cached_tokens": 5634
+        },
+        "output_tokens": 264,
+        "output_tokens_details": {
+          "reasoning_tokens": 106
+        },
+        "total_tokens": 5978
+      }
+    }
+  ],
+  "wall_seconds": 5.067964000045322,
+  "system": "agent_datasus",
+  "id": "GT132",
+  "question": "Quais são os 3 hospitais com maior valor médio de serviços hospitalares (VAL_SH) por internação em cada um dos estados do Maranhão e do Rio Grande do Sul, considerando hospitais com mais de 500 internações com VAL_SH informado? O estado é o do município onde o estabelecimento está localizado."
+}

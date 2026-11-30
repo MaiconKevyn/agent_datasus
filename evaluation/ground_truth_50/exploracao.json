@@ -1,0 +1,267 @@
+{
+  "territorios_usados": {
+    "sql": "select co_municipio_6d,no_municipio,sg_uf from municipios where co_municipio_6d in (292740,355030,260960,260790,261160,520870) order by 1",
+    "colunas": [
+      "CO_MUNICIPIO_6D",
+      "NO_MUNICIPIO",
+      "SG_UF"
+    ],
+    "dados": [
+      [
+        260790,
+        "Jaboatão dos Guararapes",
+        "PE"
+      ],
+      [
+        260960,
+        "Olinda",
+        "PE"
+      ],
+      [
+        261160,
+        "Recife",
+        "PE"
+      ],
+      [
+        292740,
+        "Salvador",
+        "BA"
+      ],
+      [
+        355030,
+        "São Paulo",
+        "SP"
+      ],
+      [
+        520870,
+        "Goiânia",
+        "GO"
+      ]
+    ]
+  },
+  "raca_cor": {
+    "sql": "select * from raca_cor order by 1",
+    "colunas": [
+      "RACA_COR",
+      "DESCRICAO"
+    ],
+    "dados": [
+      [
+        1,
+        "Branca"
+      ],
+      [
+        2,
+        "Preta"
+      ],
+      [
+        3,
+        "Parda"
+      ],
+      [
+        4,
+        "Amarela"
+      ],
+      [
+        5,
+        "Indígena"
+      ]
+    ]
+  },
+  "carater": {
+    "sql": "select * from car_int order by 1",
+    "colunas": [
+      "CAR_INT",
+      "DESCRICAO"
+    ],
+    "dados": [
+      [
+        1,
+        "Eletivo"
+      ],
+      [
+        2,
+        "Urgência"
+      ],
+      [
+        3,
+        "Acidente no local trabalho ou a serv da empresa"
+      ],
+      [
+        4,
+        "Acidente no trajeto para o trabalho"
+      ],
+      [
+        5,
+        "Outros tipo de acidente de trânsito"
+      ],
+      [
+        6,
+        "Out tp lesões e envenen por agent quím físicos"
+      ]
+    ]
+  },
+  "anos_indicadores": {
+    "sql": "select nu_ano,count(*) as linhas,count(distinct co_municipio_6d) as municipios from socioeconomico group by 1 order by 1",
+    "colunas": [
+      "NU_ANO",
+      "linhas",
+      "municipios"
+    ],
+    "dados": [
+      [
+        2008,
+        5565,
+        5565
+      ],
+      [
+        2009,
+        5565,
+        5565
+      ],
+      [
+        2011,
+        5565,
+        5565
+      ],
+      [
+        2012,
+        5570,
+        5570
+      ],
+      [
+        2013,
+        5570,
+        5570
+      ],
+      [
+        2014,
+        5570,
+        5570
+      ],
+      [
+        2015,
+        5570,
+        5570
+      ],
+      [
+        2016,
+        5570,
+        5570
+      ],
+      [
+        2017,
+        5570,
+        5570
+      ],
+      [
+        2018,
+        5570,
+        5570
+      ],
+      [
+        2019,
+        5570,
+        5570
+      ],
+      [
+        2020,
+        5570,
+        5570
+      ],
+      [
+        2021,
+        5570,
+        5570
+      ],
+      [
+        2024,
+        5570,
+        5570
+      ]
+    ]
+  },
+  "chaves_procedimentos": {
+    "sql": "describe internacao_procedimento",
+    "colunas": [
+      "column_name",
+      "column_type",
+      "null",
+      "key",
+      "default",
+      "extra"
+    ],
+    "dados": [
+      [
+        "id_atendimento",
+        "UBIGINT",
+        "NO",
+        "PRI",
+        null,
+        null
+      ],
+      [
+        "N_AIH",
+        "BIGINT",
+        "YES",
+        null,
+        null,
+        null
+      ],
+      [
+        "PROC_REA",
+        "VARCHAR",
+        "YES",
+        null,
+        null,
+        null
+      ]
+    ]
+  },
+  "cadastro_instrucao": {
+    "sql": "select * from instrucao order by 1",
+    "colunas": [
+      "INSTRU",
+      "DESCRICAO"
+    ],
+    "dados": [
+      [
+        1,
+        "Analfabeto"
+      ],
+      [
+        2,
+        "1º grau"
+      ],
+      [
+        3,
+        "2º grau"
+      ],
+      [
+        4,
+        "3º grau"
+      ]
+    ]
+  },
+  "sexo": {
+    "sql": "select * from sexo order by 1",
+    "colunas": [
+      "SEXO",
+      "DESCRICAO"
+    ],
+    "dados": [
+      [
+        1,
+        "Masculino"
+      ],
+      [
+        2,
+        "Feminino"
+      ],
+      [
+        3,
+        "Feminino"
+      ]
+    ]
+  }
+}

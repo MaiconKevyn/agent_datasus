@@ -1,0 +1,131 @@
+{
+  "id": "GT184",
+  "original": {
+    "id": "GT184",
+    "difficulty": "medium",
+    "question": "Qual a permanencia media por ano de internacao?",
+    "query": "SELECT EXTRACT(YEAR FROM \"DT_INTER\") AS ano, ROUND(AVG(\"DIAS_PERM\"), 2) AS media_dias_permanencia FROM internacoes WHERE \"DIAS_PERM\" IS NOT NULL AND \"DT_INTER\" IS NOT NULL GROUP BY ano ORDER BY ano;",
+    "tables": [
+      "internacoes"
+    ],
+    "notes": "Tema: permanencia. Metrica: avg_los. Denominador/escopo: internacoes com DIAS_PERM por ano. Calcula AVG(DIAS_PERM) por ano de entrada.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ..., ROUND(AVG(\"DIAS_PERM\"), 2) AS media_dias_permanencia FROM internacoes WHERE \"DIAS_PERM\" IS NOT NULL AND \"DT_INTER...\n                                                                       ^",
+    "seconds": 0.000570374948438257,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Qual a permanencia media por ano de internacao?",
+    "sql": "SELECT year(DT_SAIDA) AS ano, ROUND(AVG(\"DIAS_PERM\"), 2) AS media_dias_permanencia FROM internacao WHERE \"DIAS_PERM\" IS NOT NULL AND DT_SAIDA IS NOT NULL GROUP BY ano ORDER BY ano",
+    "category": "temporal",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Qual foi a permanência média, em dias, por ano de entrada (internação)?",
+    "sql": "SELECT year(DT_INTER) AS ano, ROUND(AVG(DIAS_PERM), 2) AS media_dias_permanencia FROM internacao WHERE DIAS_PERM IS NOT NULL AND DT_INTER IS NOT NULL GROUP BY ano ORDER BY ano;",
+    "reason": "A intenção original é agrupar pelo ano de entrada, DT_INTER. A consulta candidata usa DT_SAIDA, que agrupa pelo ano da alta e altera o construto temporal solicitado. A tabela correta no SIHRD9 é internacao.",
+    "second_review": {
+      "status": "Valid",
+      "question": "Qual foi a permanência média, em dias, por ano de entrada (internação)?",
+      "reason": "A pergunta preserva o construto original: média de DIAS_PERM agrupada pelo ano de DT_INTER. A consulta usa a tabela correta, internacao, e não introduz junções ou filtros que alterem a população."
+    }
+  },
+  "status": "Invalid",
+  "question": "Qual foi a permanência média, em dias, por ano de entrada (internação)?",
+  "sql": "SELECT year(DT_INTER) AS ano, ROUND(AVG(DIAS_PERM), 2) AS media_dias_permanencia FROM internacao WHERE DIAS_PERM IS NOT NULL AND DT_INTER IS NOT NULL GROUP BY ano ORDER BY ano;",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "ano",
+      "media_dias_permanencia"
+    ],
+    "rows": [
+      [
+        2008,
+        4.91
+      ],
+      [
+        2009,
+        4.84
+      ],
+      [
+        2010,
+        4.86
+      ],
+      [
+        2011,
+        4.9
+      ],
+      [
+        2012,
+        4.94
+      ],
+      [
+        2013,
+        4.97
+      ],
+      [
+        2014,
+        4.96
+      ],
+      [
+        2015,
+        4.99
+      ],
+      [
+        2016,
+        5.0
+      ],
+      [
+        2017,
+        4.96
+      ],
+      [
+        2018,
+        4.92
+      ],
+      [
+        2019,
+        4.88
+      ],
+      [
+        2020,
+        5.03
+      ],
+      [
+        2021,
+        5.25
+      ],
+      [
+        2022,
+        5.0
+      ],
+      [
+        2023,
+        4.89
+      ],
+      [
+        2024,
+        4.79
+      ],
+      [
+        2025,
+        4.57
+      ]
+    ],
+    "truncated": false,
+    "seconds": 0.6881507500074804
+  },
+  "difficulty": "medium",
+  "category": "temporal",
+  "confirmation": {
+    "ok": false,
+    "status": "Invalid",
+    "reason": "A média de DIAS_PERM agrupada por year(DT_INTER) corresponde à interpretação esclarecida de ano de entrada, e não há duplicação de joins. Porém, a consulta inclui 2025 como se fosse um ano completo: o SIHRD9 tem cobertura incompleta no fim de 2025, então a média desse ano pode ser enviesada e precisa ser identificada como parcial ou o ano excluído. Além disso, o SQL calcula a média sobre internações, não sobre pessoas únicas — distinção compatível com a unidade de análise do SIHRD9, mas que deve ficar clara ao interpretar o resultado."
+  }
+}

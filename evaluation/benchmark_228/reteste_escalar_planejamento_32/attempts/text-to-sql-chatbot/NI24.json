@@ -1,0 +1,85 @@
+{
+  "state": "answered",
+  "answer": "As cinco UFs com mais estabelecimentos são: **SP (906 CNES distintos), MG (662), BA (650), PR (523) e GO (411)**. A UF corresponde ao local do estabelecimento; o DF foi tratado conforme os códigos das regiões administrativas.",
+  "sql": "SELECT COALESCE(m.SG_UF, CASE WHEN h.MUNIC_MOV BETWEEN 530000 AND 539999 THEN 'DF' END) AS uf,\n       COUNT(DISTINCT h.CNES) AS cnes_distintos\nFROM hospital h\nLEFT JOIN municipios m ON h.MUNIC_MOV = m.CO_MUNICIPIO_6D\nGROUP BY 1\nORDER BY cnes_distintos DESC, uf ASC\nLIMIT 5",
+  "rows": [
+    [
+      "SP",
+      906
+    ],
+    [
+      "MG",
+      662
+    ],
+    [
+      "BA",
+      650
+    ],
+    [
+      "PR",
+      523
+    ],
+    [
+      "GO",
+      411
+    ]
+  ],
+  "columns": [
+    "uf",
+    "cnes_distintos"
+  ],
+  "sql_seconds": 0.004397750017233193,
+  "attempts": 1,
+  "errors": [],
+  "executed": true,
+  "kind": "answered",
+  "latency": 6.785698458086699,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 12899,
+        "completion_tokens": 375,
+        "total_tokens": 13274,
+        "prompt_tokens_details": {
+          "cached_tokens": 12508,
+          "cache_write_tokens": 388,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 115,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 575,
+        "completion_tokens": 58,
+        "total_tokens": 633,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 7.331188541953452,
+  "system": "text-to-sql-chatbot",
+  "id": "NI24",
+  "question": "Quais são as cinco UFs com mais estabelecimentos no cadastro hospitalar? Informe a UF e o número de CNES distintos. Atribua ao DF os códigos das regiões administrativas e desempate por sigla."
+}

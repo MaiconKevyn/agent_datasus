@@ -1,0 +1,92 @@
+{
+  "id": "GT068",
+  "system": "agent_datasus",
+  "category": "join_dimensao",
+  "difficulty": "medium",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "procedimento",
+      "codigo_proc",
+      "aihs_distintas",
+      "_base"
+    ],
+    "row_count": 10,
+    "rows": [
+      [
+        "PARTO NORMAL",
+        "0310010039",
+        17714531,
+        17714531
+      ],
+      [
+        "TRATAMENTO DE PNEUMONIAS OU INFLUENZA (GRIPE)",
+        "0303140151",
+        11962505,
+        11962505
+      ],
+      [
+        "PARTO CESARIANO",
+        "0411010034",
+        11426853,
+        11426854
+      ],
+      [
+        "TRATAMENTO DE DOENCAS INFECCIOSAS INTESTINAIS",
+        "0303010061",
+        4765150,
+        4765150
+      ],
+      [
+        "TRATAMENTO DE OUTRAS DOENCAS BACTERIANAS",
+        "0303010037",
+        4592711,
+        4592711
+      ],
+      [
+        "TRATAMENTO C/ CIRURGIAS MULTIPLAS",
+        "0415010012",
+        4393964,
+        4393964
+      ],
+      [
+        "TRATAMENTO DAS DOENCAS CRONICAS DAS VIAS AEREAS INFERIORES",
+        "0303140046",
+        4058453,
+        4058453
+      ],
+      [
+        "TRATAMENTO DE INSUFICIENCIA CARDIACA",
+        "0303060212",
+        4041532,
+        4041532
+      ]
+    ],
+    "truncated": true,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": null,
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": false,
+  "sql_equivalent_representation": true,
+  "cause": "rotulo",
+  "reason": "A resposta apresenta os 10 procedimentos e as contagens esperadas, na ordem correta; os códigos adicionais são compatíveis com os procedimentos listados. O SQL calcula as contagens distintas por AIH e os resultados exibidos coincidem nos campos solicitados, mas não usa um fallback para o código quando o nome do procedimento está ausente, como faz a referência com COALESCE. Essa diferença de rotulagem impede considerar o SQL semanticamente equivalente em geral.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "Os dez nomes, códigos e contagens apresentados coincidem com as linhas nativas retornadas pela consulta. A consulta conta AIHs distintas por procedimento; para cesariana, embora haja uma linha de procedimento a mais que AIHs distintas no dado de replay, a resposta usa corretamente a contagem distinta de 11.426.853."
+  }
+}

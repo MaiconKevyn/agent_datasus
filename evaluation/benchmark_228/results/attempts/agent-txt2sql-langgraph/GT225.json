@@ -1,0 +1,137 @@
+{
+  "state": "answerable",
+  "answer": "A taxa de óbito durante a internação foi:\n\n| Sexo | Faixa etária | Internações | Óbitos | Taxa de óbito |\n|---|---:|---:|---:|---:|\n| Feminino | 0–39 | 151.054 | 10.669 | 7,06% |\n| Feminino | 40–59 | 277.215 | 42.649 | 15,38% |\n| Feminino | 60–79 | 313.843 | 81.206 | 25,87% |\n| Feminino | 80 anos ou mais | 115.024 | 40.433 | 35,15% |\n| Masculino | 0–39 | 180.950 | 14.655 | 8,10% |\n| Masculino | 40–59 | 368.539 | 59.979 | 16,27% |\n| Masculino | 60–79 | 358.297 | 103.416 | 28,86% |\n| Masculino | 80 anos ou mais | 106.866 | 41.284 | 38,63% |\n\nEm todas as faixas etárias, a taxa foi maior entre os homens e aumentou com a idade.",
+  "sql": "SELECT s.DESCRICAO AS sexo, CASE WHEN i.IDADE BETWEEN 0 AND 39 THEN '0–39' WHEN i.IDADE BETWEEN 40 AND 59 THEN '40–59' WHEN i.IDADE BETWEEN 60 AND 79 THEN '60–79' WHEN i.IDADE >= 80 THEN '80 anos ou mais' END AS faixa_etaria, COUNT(*) AS total_internacoes, COUNT(*) FILTER (WHERE i.MORTE = TRUE) AS total_obitos, 100.0 * COUNT(*) FILTER (WHERE i.MORTE = TRUE) / COUNT(*) AS taxa_obito_percentual FROM internacao i JOIN sexo s ON i.SEXO = s.SEXO WHERE i.DIAG_PRINC IN ('B342', 'B972') AND i.IDADE >= 0 GROUP BY s.DESCRICAO, faixa_etaria ORDER BY s.DESCRICAO, MIN(i.IDADE);",
+  "rows": [
+    {
+      "sexo": "Feminino",
+      "faixa_etaria": "0–39",
+      "total_internacoes": 151054,
+      "total_obitos": 10669,
+      "taxa_obito_percentual": 7.063037059594582
+    },
+    {
+      "sexo": "Feminino",
+      "faixa_etaria": "40–59",
+      "total_internacoes": 277215,
+      "total_obitos": 42649,
+      "taxa_obito_percentual": 15.38480962429883
+    },
+    {
+      "sexo": "Feminino",
+      "faixa_etaria": "60–79",
+      "total_internacoes": 313843,
+      "total_obitos": 81206,
+      "taxa_obito_percentual": 25.87472079989039
+    },
+    {
+      "sexo": "Feminino",
+      "faixa_etaria": "80 anos ou mais",
+      "total_internacoes": 115024,
+      "total_obitos": 40433,
+      "taxa_obito_percentual": 35.15179440812352
+    },
+    {
+      "sexo": "Masculino",
+      "faixa_etaria": "0–39",
+      "total_internacoes": 180950,
+      "total_obitos": 14655,
+      "taxa_obito_percentual": 8.098922354241504
+    },
+    {
+      "sexo": "Masculino",
+      "faixa_etaria": "40–59",
+      "total_internacoes": 368539,
+      "total_obitos": 59979,
+      "taxa_obito_percentual": 16.274804023454777
+    },
+    {
+      "sexo": "Masculino",
+      "faixa_etaria": "60–79",
+      "total_internacoes": 358297,
+      "total_obitos": 103416,
+      "taxa_obito_percentual": 28.863205664574362
+    },
+    {
+      "sexo": "Masculino",
+      "faixa_etaria": "80 anos ou mais",
+      "total_internacoes": 106866,
+      "total_obitos": 41284,
+      "taxa_obito_percentual": 38.631557277337976
+    }
+  ],
+  "error": null,
+  "sql_seconds": 0.4112060070037842,
+  "executed": true,
+  "kind": "answered",
+  "latency": 10.66666233399883,
+  "calls": [
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 8710,
+        "completion_tokens": 506,
+        "total_tokens": 9216,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 65,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 146,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 9210,
+        "completion_tokens": 498,
+        "total_tokens": 9708,
+        "prompt_tokens_details": {
+          "cached_tokens": 8642,
+          "cache_write_tokens": 565,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 182,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "http": 200,
+      "served_model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 810,
+        "completion_tokens": 273,
+        "total_tokens": 1083,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 12.113730375014711,
+  "system": "agent-txt2sql-langgraph",
+  "id": "GT225",
+  "question": "Qual a taxa de óbito durante a internação, por sexo e faixa etária (0–39, 40–59, 60–79 e 80 anos ou mais), entre as internações cujo diagnóstico principal esteja codificado como B34.2 ou B97.2?"
+}

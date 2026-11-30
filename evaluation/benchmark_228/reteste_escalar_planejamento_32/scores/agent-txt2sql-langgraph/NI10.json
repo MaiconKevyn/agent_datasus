@@ -1,0 +1,47 @@
+{
+  "id": "NI10",
+  "system": "agent-txt2sql-langgraph",
+  "category": "Financeiro",
+  "difficulty": "média",
+  "syntax": true,
+  "executed": true,
+  "replay_ok": true,
+  "replay": {
+    "columns": [
+      "valor_total_faturado_reais"
+    ],
+    "row_count": 1,
+    "rows": [
+      [
+        3156243536.0
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "exact_result": true,
+  "decimal_match": false,
+  "result_accuracy": true,
+  "scalar_check": {
+    "expected": 3156243536.03,
+    "literal_found": false
+  },
+  "label": "Correct",
+  "complete": true,
+  "faithful": true,
+  "hallucination": false,
+  "sql_semantic": true,
+  "sql_equivalent_representation": false,
+  "cause": "agregacao",
+  "reason": "A consulta soma os valores das AIHs com alta em abril de 2021 e arredonda o resultado para reais inteiros. O resultado exato é R$ 3.156.243.536,03; a resposta apresenta o valor arredondado para R$ 3.156.243.536, diferença de três centavos.",
+  "first_grounding": {
+    "faithful": true,
+    "hallucination": false
+  },
+  "grounding_review": {
+    "faithful": true,
+    "hallucination": false,
+    "material_contradiction": false,
+    "reason": "O valor informado corresponde ao resultado da consulta: SUM(VAL_TOT) arredondada para reais inteiros, para AIHs com DT_SAIDA em abril de 2021. O catálogo confirma que VAL_TOT é o valor total da AIH em reais."
+  }
+}

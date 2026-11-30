@@ -1,0 +1,94 @@
+{
+  "id": "GT224",
+  "original": {
+    "id": "GT224",
+    "difficulty": "hard",
+    "question": "Como a taxa de mortalidade hospitalar em 2021 varia por quintil de leitos SUS por mil habitantes?",
+    "query": "WITH mun AS (SELECT s.\"CO_MUNICIPIO_6D\", s.\"VL_LEITOS_SUS_1000\", NTILE(5) OVER (ORDER BY s.\"VL_LEITOS_SUS_1000\") AS quintil_leitos FROM socioeconomico s WHERE s.\"NU_ANO\" = 2021 AND s.\"VL_LEITOS_SUS_1000\" IS NOT NULL), adm AS (SELECT \"MUNIC_RES\" AS municipio_codigo, COUNT(*) AS total_internacoes, SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes FROM internacoes WHERE EXTRACT(YEAR FROM \"DT_INTER\") = 2021 GROUP BY \"MUNIC_RES\") SELECT quintil_leitos, COUNT(*) AS municipios, SUM(COALESCE(adm.total_internacoes, 0)) AS total_internacoes, SUM(COALESCE(adm.total_mortes, 0)) AS total_mortes, ROUND(SUM(COALESCE(adm.total_mortes, 0)) * 100.0 / NULLIF(SUM(COALESCE(adm.total_internacoes, 0)), 0), 2) AS taxa_mortalidade FROM mun LEFT JOIN adm ON mun.\"CO_MUNICIPIO_6D\" = adm.municipio_codigo GROUP BY quintil_leitos ORDER BY quintil_leitos;",
+    "tables": [
+      "socioeconomico",
+      "internacoes"
+    ],
+    "notes": "Tema: socioeconomico. Metrica: mortality_by_resource_quintile. Denominador/escopo: municipios com leitos SUS por 1000 em 2021. Estratifica municipios por quintis de VL_LEITOS_SUS_1000 e calcula taxa ponderada.",
+    "schema_migration_status": "generated_validated",
+    "schema_migration_note": "Added in the 228-question expanded ground truth after schema review, duplicate screening, and DuckDB execution validation."
+  },
+  "original_execution": {
+    "ok": false,
+    "error": "Catalog Error: Table with name internacoes does not exist!\nDid you mean \"internacao\"?\n\nLINE 1: ... WHEN \"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes FROM internacoes WHERE EXTRACT(YEAR FROM \"DT_INTER\") = 2021 GROUP...\n                                                                        ^",
+    "seconds": 0.0008563339943066239,
+    "rows": []
+  },
+  "candidate": {
+    "question": "Como a taxa de mortalidade hospitalar em 2021 varia por quintil de leitos SUS por mil habitantes?",
+    "sql": "WITH mun AS (SELECT s.\"CO_MUNICIPIO_6D\", s.\"VL_LEITOS_SUS_1000\", NTILE(5) OVER (ORDER BY s.\"VL_LEITOS_SUS_1000\") AS quintil_leitos FROM socioeconomico s WHERE s.\"NU_ANO\" = 2021 AND s.\"VL_LEITOS_SUS_1000\" IS NOT NULL), adm AS (SELECT \"MUNIC_RES\" AS municipio_codigo, COUNT(*) AS total_internacoes, SUM(CASE WHEN \"MORTE\" = true THEN 1 ELSE 0 END) AS total_mortes FROM internacao WHERE EXTRACT(YEAR FROM \"DT_INTER\") = 2021 GROUP BY \"MUNIC_RES\") SELECT quintil_leitos, COUNT(*) AS municipios, SUM(COALESCE(adm.total_internacoes, 0)) AS total_internacoes, SUM(COALESCE(adm.total_mortes, 0)) AS total_mortes, ROUND(SUM(COALESCE(adm.total_mortes, 0)) * 100.0 / NULLIF(SUM(COALESCE(adm.total_internacoes, 0)), 0), 2) AS taxa_mortalidade FROM mun LEFT JOIN adm ON mun.\"CO_MUNICIPIO_6D\" = adm.municipio_codigo GROUP BY quintil_leitos ORDER BY quintil_leitos;",
+    "category": "outros",
+    "prior_reason": null
+  },
+  "review": {
+    "status": "Corrected",
+    "question": "Como a taxa de mortalidade hospitalar em internações com alta em 2021 varia entre quintis de municípios de residência, classificados pelo número de leitos SUS por mil habitantes em 2021?",
+    "sql": "WITH mun AS (SELECT s.CO_MUNICIPIO_6D, s.VL_LEITOS_SUS_1000, NTILE(5) OVER (ORDER BY s.VL_LEITOS_SUS_1000, s.CO_MUNICIPIO_6D) AS quintil_leitos FROM socioeconomico s WHERE s.NU_ANO = 2021 AND s.VL_LEITOS_SUS_1000 IS NOT NULL), adm AS (SELECT MUNIC_RES AS municipio_codigo, COUNT(*) AS total_internacoes, SUM(CASE WHEN MORTE THEN 1 ELSE 0 END) AS total_mortes FROM internacao WHERE year(DT_SAIDA) = 2021 GROUP BY MUNIC_RES) SELECT mun.quintil_leitos, COUNT(*) AS municipios, SUM(COALESCE(adm.total_internacoes, 0)) AS total_internacoes, SUM(COALESCE(adm.total_mortes, 0)) AS total_mortes, ROUND(SUM(COALESCE(adm.total_mortes, 0)) * 100.0 / NULLIF(SUM(COALESCE(adm.total_internacoes, 0)), 0), 2) AS taxa_mortalidade FROM mun LEFT JOIN adm ON mun.CO_MUNICIPIO_6D = adm.municipio_codigo GROUP BY mun.quintil_leitos ORDER BY mun.quintil_leitos",
+    "reason": "A consulta candidata usa a data de internação, mas a convenção da base para recortes anuais é a data de alta; a pergunta foi explicitada para essa convenção e para classificar municípios pela residência dos pacientes. O desempate pelo código municipal torna a distribuição em quintis determinística quando há valores iguais. Além disso, o resultado fornecido mostra apenas quatro grupos, embora NTILE(5) deva produzir cinco quintis para uma população não vazia; esse resultado não valida a estratificação apresentada.",
+    "second_review": {
+      "status": "Corrected",
+      "question": "Como a taxa de mortalidade hospitalar das internações iniciadas em 2021 varia entre quintis de municípios de residência, classificados pelo número de leitos SUS por mil habitantes em 2021?",
+      "sql": "WITH mun AS (SELECT s.CO_MUNICIPIO_6D, s.VL_LEITOS_SUS_1000, NTILE(5) OVER (ORDER BY s.VL_LEITOS_SUS_1000, s.CO_MUNICIPIO_6D) AS quintil_leitos FROM socioeconomico s WHERE s.NU_ANO = 2021 AND s.VL_LEITOS_SUS_1000 IS NOT NULL), adm AS (SELECT MUNIC_RES AS municipio_codigo, COUNT(*) AS total_internacoes, SUM(CASE WHEN MORTE THEN 1 ELSE 0 END) AS total_mortes FROM internacao WHERE year(DT_INTER) = 2021 GROUP BY MUNIC_RES) SELECT mun.quintil_leitos, COUNT(*) AS municipios, SUM(COALESCE(adm.total_internacoes, 0)) AS total_internacoes, SUM(COALESCE(adm.total_mortes, 0)) AS total_mortes, ROUND(SUM(COALESCE(adm.total_mortes, 0)) * 100.0 / NULLIF(SUM(COALESCE(adm.total_internacoes, 0)), 0), 2) AS taxa_mortalidade FROM mun LEFT JOIN adm ON mun.CO_MUNICIPIO_6D = adm.municipio_codigo GROUP BY mun.quintil_leitos ORDER BY mun.quintil_leitos",
+      "reason": "A consulta original define o período pela data de internação (DT_INTER), mas a candidata o alterou para a data de alta (DT_SAIDA), mudando a população analisada. A pergunta foi esclarecida como internações iniciadas em 2021, e o SQL ajustado para usar essa data. A taxa permanece ponderada pelo total de internações por município de residência."
+    }
+  },
+  "status": "Unverifiable",
+  "question": "Como a taxa de mortalidade hospitalar em internações com alta em 2021 varia entre quintis de municípios de residência, classificados pelo número de leitos SUS por mil habitantes em 2021?",
+  "sql": "WITH mun AS (SELECT s.CO_MUNICIPIO_6D, s.VL_LEITOS_SUS_1000, NTILE(5) OVER (ORDER BY s.VL_LEITOS_SUS_1000, s.CO_MUNICIPIO_6D) AS quintil_leitos FROM socioeconomico s WHERE s.NU_ANO = 2021 AND s.VL_LEITOS_SUS_1000 IS NOT NULL), adm AS (SELECT MUNIC_RES AS municipio_codigo, COUNT(*) AS total_internacoes, SUM(CASE WHEN MORTE THEN 1 ELSE 0 END) AS total_mortes FROM internacao WHERE year(DT_SAIDA) = 2021 GROUP BY MUNIC_RES) SELECT mun.quintil_leitos, COUNT(*) AS municipios, SUM(COALESCE(adm.total_internacoes, 0)) AS total_internacoes, SUM(COALESCE(adm.total_mortes, 0)) AS total_mortes, ROUND(SUM(COALESCE(adm.total_mortes, 0)) * 100.0 / NULLIF(SUM(COALESCE(adm.total_internacoes, 0)), 0), 2) AS taxa_mortalidade FROM mun LEFT JOIN adm ON mun.CO_MUNICIPIO_6D = adm.municipio_codigo GROUP BY mun.quintil_leitos ORDER BY mun.quintil_leitos",
+  "expected": {
+    "ok": true,
+    "columns": [
+      "quintil_leitos",
+      "municipios",
+      "total_internacoes",
+      "total_mortes",
+      "taxa_mortalidade"
+    ],
+    "rows": [
+      [
+        1,
+        688,
+        1400102,
+        88014,
+        6.29
+      ],
+      [
+        2,
+        688,
+        1608128,
+        106017,
+        6.59
+      ],
+      [
+        3,
+        688,
+        1819359,
+        118311,
+        6.5
+      ],
+      [
+        4,
+        688,
+        3107226,
+        215204,
+        6.93
+      ],
+      [
+        5,
+        688,
+        2826646,
+        184363,
+        6.52
+      ]
+    ],
+    "truncated": false,
+    "seconds": 19.99469149997458
+  },
+  "difficulty": "hard",
+  "category": "outros"
+}
