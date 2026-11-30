@@ -21,8 +21,9 @@ Preencha o arquivo de ambiente antes de iniciar em uma instalação nova. Abra [
 |---|---|
 | DATABASE_PATH | Arquivo DuckDB existente. Caminhos relativos são resolvidos a partir do diretório do .env. |
 | OPENAI_API_KEY | Credencial da API da OpenAI para a consulta de planejamento. |
-| SQL_MODEL | Identificador do modelo para a Responses API com saída estruturada. O serviço usa o valor configurado. |
-| ANSWER_MODEL | Compatibilidade com a configuração fornecida. O texto e os números da resposta são montados em Python, dispensando uma segunda chamada. |
+| SQL_MODEL | Modelo OpenAI de planejamento com saída estruturada. |
+| CHAT_ENGINE | `text_to_sql` (piloto padrão) ou `catalogo` (planejador anterior). Reinicie a aplicação após trocar. |
+| ANSWER_MODEL | Opcional para síntese no piloto. Usa SQL_MODEL quando vazio. Resultados escalares simples são formatados em Python. |
 
 ## Fazer uma pergunta
 
@@ -32,7 +33,15 @@ Experimente “Qual foi a permanência média das AIHs por ano de entrada?” e 
 
 A API recebe `POST /api/chat` com `{"pergunta":"Quantas internações por AIH constam na base inteira?"}`. Para continuar, envie o identificador `turno` da resposta anterior no corpo da próxima mensagem. `GET /api/status` mostra o modelo e os anos com dados. O contrato interativo fica em [/docs](http://127.0.0.1:8765/docs).
 
-## Como funciona
+## Motor de consultas do piloto
+
+O motor está em `datasus/text_to_sql/`. A aplicação importa o código deste repositório e lê o dicionário SIHRD9 distribuído com ele. O piloto requer o DuckDB e a chave OpenAI configurados acima. O endpoint `GET /api/status` informa o motor ativo.
+
+O chat busca termos nas dimensões locais, envia a pergunta e até três turnos analíticos ao modelo e recebe SQL estruturado ou um pedido de esclarecimento. O DuckDB valida a instrução SELECT e executa a consulta em um cursor próprio, com prazo e acesso externo bloqueado. O motor pode corrigir SQL inválido até duas vezes. A API devolve o SQL executado, os dados e as suposições pela interface habitual.
+
+Para respostas narrativas, o modelo de síntese recebe o SQL e uma amostra de até 50 linhas do resultado. Chamadas ao provedor usam `store=False`. Respostas escalares simples usam o valor retornado diretamente pelo banco. Pedidos ambíguos de geografia geram as opções de residência e de hospital antes da consulta. Cada identificador `turno` mantém o contexto da respectiva conversa.
+
+## Motor de catálogo (`CHAT_ENGINE=catalogo`)
 
 1. `config.py` lê o .env sem exportar credenciais para o navegador. `database.py` abre o DuckDB em modo somente leitura e carrega uma vez os anos disponíveis e o índice local de municípios homônimos. A mesma conexão verifica se todos os desfechos de óbito estão preenchidos para informar corretamente o denominador ao planejador.
 2. `planner.py` envia ao modelo a pergunta, o vocabulário de análise e até três turnos de contexto. Retorna uma decisão estruturada de consultar, esclarecer, indicar falta de cobertura ou explicar insuficiência. O repositório de avaliação não é lido pela aplicação.

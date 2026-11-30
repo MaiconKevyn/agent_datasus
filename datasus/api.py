@@ -9,6 +9,7 @@ from .config import Settings
 from .database import Database
 from .planner import Planner
 from .service import Agent, ExpiredContext
+from .text_to_sql.engine import TextToSQLAgent
 
 
 class Question(BaseModel):
@@ -27,12 +28,21 @@ class Question(BaseModel):
 async def lifespan(app):
     settings = Settings.load()
     db = Database(settings)
-    planner = Planner(settings, db.outcomes_complete)
-    app.state.agent = Agent(planner, db)
     try:
-        yield
+        if settings.engine == "text_to_sql":
+            agent = TextToSQLAgent(settings, db)
+            client = agent.client
+        else:
+            planner = Planner(settings, db.outcomes_complete)
+            agent = Agent(planner, db)
+            client = planner.client
+        app.state.agent = agent
+        app.state.engine = settings.engine
+        try:
+            yield
+        finally:
+            client.close()
     finally:
-        planner.client.close()
         db.close()
 
 
@@ -42,7 +52,7 @@ app = FastAPI(title="Consulta DATASUS", lifespan=lifespan)
 @app.get("/api/status")
 def status():
     agent = app.state.agent
-    return {"modelo": agent.planner.model, "anos": agent.db.periods}
+    return {"modelo": agent.db.settings.model, "anos": agent.db.periods, "motor": app.state.engine}
 
 
 @app.post("/api/chat")

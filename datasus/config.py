@@ -15,6 +15,9 @@ class Settings:
     model_timeout: float = 35
     display_rows: int = 50
 
+    engine: str = "text_to_sql"
+    answer_model: str | None = None
+
     @classmethod
     def load(cls, env_file: Path = ROOT / ".env"):
         values = dotenv_values(env_file, interpolate=False)
@@ -24,4 +27,8 @@ class Settings:
         path = (env_file.parent / Path(values["DATABASE_PATH"]).expanduser()).resolve()
         if not path.is_file():
             raise RuntimeError("DATABASE_PATH não aponta para um arquivo disponível.")
-        return cls(path, values["OPENAI_API_KEY"], values["SQL_MODEL"])
+        engine = values.get("CHAT_ENGINE") or "text_to_sql"
+        if engine not in {"text_to_sql", "catalogo"}:
+            raise ValueError("CHAT_ENGINE deve ser text_to_sql ou catalogo.")
+        return cls(path, values["OPENAI_API_KEY"], values["SQL_MODEL"],
+                   engine=engine, answer_model=values.get("ANSWER_MODEL") or None)
